@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 """Build all Bikeshed specs into an output directory (cross-platform).
 
-Mirrors build.ps1 for CI/Linux: stages shared boilerplate into each spec dir
-(Bikeshed chroots includes to the .bs directory), builds every specs/<part>/*.bs,
-copies the HTML into --out preserving a flat <part>.html layout, and writes an
-index.html overview page (the dashif.org/IOP landing summary).
+Stages shared boilerplate into each spec dir (Bikeshed chroots includes to the .bs
+directory), builds every specs/<part>/*.bs, copies the HTML into --out preserving a
+flat <part>.html layout, and writes an index.html overview page (the
+dashif.org/IOP landing summary).
 
 Usage:
     python tools/publication/build_all.py --out ../dist [--die-on warning]
+    python tools/publication/build_all.py --part part04-live-low-latency
 """
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]        # rag-authoring-starter/
@@ -36,6 +39,7 @@ PART_SUMMARY = {
     "part10-events": "Events: MPD and inband events and timed metadata tracks.",
     "part11-additional-technologies": "Additional functionalities: thumbnails, query/token mechanisms, metadata tracks.",
     "part12-conformance-reference-tools": "Conformance and reference tools: validator, dash.js, livesim2 and test assets.",
+    "part13-feature-inventory": "Feature inventory: DASH feature taxonomy and references to IOPv5 parts, DASH-IF-IOP extensions, tools and examples.",
 }
 
 
@@ -75,19 +79,26 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None) -> bool:
         return True  # nothing to build here
     staged = stage_shared(spec_dir)
     out_html = out_dir / f"{spec_dir.name}.html"
-    cmd = [sys.executable, "-m", "bikeshed"]
+    # --no-update: an automatic data update would replace Bikeshed's data files and
+    # drop the DASH-IF group registration in the middle of a build.
+    cmd = [sys.executable, "-m", "bikeshed", "--no-update"]
     if die_on:
         cmd += ["--die-on", die_on]
     cmd += ["spec", str(bs), str(out_html)]
     try:
-        print(f"[build] {spec_dir.name}")
-        res = subprocess.run(cmd, cwd=spec_dir)
+        out_html.unlink(missing_ok=True)
+        res = subprocess.run(
+            cmd, cwd=spec_dir, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, encoding="utf-8", errors="replace",
+            env={**os.environ, "PYTHONUTF8": "1"},
+        )
         ok = res.returncode == 0 and out_html.exists()
         if ok:
-            print(f"   -> {out_html} ({out_html.stat().st_size} bytes)")
             copy_images(spec_dir, out_dir)
+            summary = f"   -> {out_html} ({out_html.stat().st_size} bytes)"
         else:
-            print(f"   !! build failed for {spec_dir.name}", file=sys.stderr)
+            summary = f"   !! build failed for {spec_dir.name}"
+        print(f"[build] {spec_dir.name}\n{res.stdout.rstrip()}\n{summary}", flush=True)
         return ok
     finally:
         for f in staged:
@@ -142,22 +153,29 @@ def main() -> int:
     ap.add_argument("--out", default="dist", help="output directory")
     ap.add_argument("--die-on", choices=["nothing", "fatal", "link-error", "warning"],
                     default=None, help="Bikeshed error level that aborts the build")
+    ap.add_argument("--part", help="build only this specs/ folder; the index page is not written")
+    ap.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1),
+                    help="parts to build in parallel (default: up to 4)")
     args = ap.parse_args()
 
     out_dir = (ROOT / args.out).resolve() if not Path(args.out).is_absolute() else Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    built: list[str] = []
-    failed: list[str] = []
-    for spec_dir in sorted(p for p in SPECS.iterdir() if p.is_dir() and p.name != "_boilerplate"):
-        if not any(spec_dir.glob("*.bs")):
-            continue
-        if build_one(spec_dir, out_dir, args.die_on):
-            built.append(spec_dir.name)
-        else:
-            failed.append(spec_dir.name)
+    spec_dirs = [p for p in sorted(SPECS.iterdir())
+                 if p.is_dir() and p.name != "_boilerplate" and any(p.glob("*.bs"))]
+    if args.part:
+        spec_dirs = [p for p in spec_dirs if p.name == args.part]
+        if not spec_dirs:
+            print(f"Unknown part: {args.part}", file=sys.stderr)
+            return 2
 
-    write_index(out_dir, built)
+    with ThreadPoolExecutor(max(1, args.jobs)) as pool:
+        results = list(pool.map(lambda d: build_one(d, out_dir, args.die_on), spec_dirs))
+    built = [d.name for d, ok in zip(spec_dirs, results) if ok]
+    failed = [d.name for d, ok in zip(spec_dirs, results) if not ok]
+
+    if not args.part:
+        write_index(out_dir, built)
 
     print(f"\nBuilt {len(built)} spec(s); {len(failed)} failed.")
     if failed:

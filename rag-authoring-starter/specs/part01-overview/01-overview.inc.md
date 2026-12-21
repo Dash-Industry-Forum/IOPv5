@@ -62,7 +62,7 @@ For detailed guidance on conformance and additional interpretation of the
 conformance key words (such as "<span class=modal-keyword>shall</span>"), see DASH-IF IOP v5 Part 12,
 *Conformance and reference tools*.
 
-The key words *<span class=modal-keyword>shall</span>*, *<span class=modal-keyword><span class=modal-keyword>shall</span> not</span>*, *<span class=modal-keyword>should</span>*, *<span class=modal-keyword><span class=modal-keyword>should</span> not</span>*, *<span class=modal-keyword>may</span>*, *need not*,
+The key words *<span class=modal-keyword>shall</span>*, *<span class=modal-keyword>shall not</span>*, *<span class=modal-keyword>should</span>*, *<span class=modal-keyword>should not</span>*, *<span class=modal-keyword>may</span>*, *need not*,
 *will*, *will not*, *can*, and *cannot* are to be interpreted as described in the
 ETSI Drafting Rules. The words *must* and *must not* are not used to express
 normative requirements.

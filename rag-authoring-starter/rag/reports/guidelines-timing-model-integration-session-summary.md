@@ -8,7 +8,7 @@ This document summarizes the work completed in the Guidelines-TimingModel integr
 
 ### 1. Cloned Guidelines-TimingModel repository
 
-**Location:** `c:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\Guidelines-TimingModel`
+**Location:** `<workspace>\Guidelines-TimingModel`
 
 **Content reviewed:**
 - 01-Intro.inc.md (Purpose, interpretation, terminology)
@@ -246,7 +246,7 @@ From Guidelines-TimingModel 01-Intro.inc.md lines 108-130:
 
 ## References
 
-- Guidelines-TimingModel repository: `c:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\Guidelines-TimingModel`
+- Guidelines-TimingModel repository: `<workspace>\Guidelines-TimingModel`
 - Integration plan: `rag/reports/guidelines-timing-model-integration-plan.md`
 - Part 2 integration status: `rag/reports/part02-timing-model-integration-status.md`
 - Document porting status map: `rag/reports/document-porting-status-map.md`

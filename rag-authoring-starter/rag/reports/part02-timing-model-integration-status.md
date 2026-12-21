@@ -227,4 +227,4 @@ Current Part 2 segment information section (lines 207-246) already covers Segmen
 
 - Guidelines-TimingModel integration plan: `rag/reports/guidelines-timing-model-integration-plan.md`
 - Part 2 source: `specs/part02-core-cmaf/01-core-cmaf.inc.md`
-- Guidelines-TimingModel repository: `c:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\Guidelines-TimingModel`
+- Guidelines-TimingModel repository: `<workspace>\Guidelines-TimingModel`

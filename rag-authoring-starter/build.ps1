@@ -1,19 +1,14 @@
 # build.ps1 — local Bikeshed build wrapper for the IOPv5 workspace (Windows/PowerShell)
 #
-# Adapts the DASH-IF-IOP build workflow to a local `bikeshed` install (Option B,
-# no Docker) and to a corporate TLS-intercepting proxy.
+# Builds in place, next to the .bs file, and exits with 1 if any part fails.
+# For the full build into dist/, use tools/publication/build_all.py.
 #
 # Usage:
 #   ./build.ps1                       # build every specs/<part> that has a .bs file
 #   ./build.ps1 part04-live-low-latency
 #   ./build.ps1 part04-live-low-latency -Watch
 #
-# Prerequisites (one-time):
-#   pip install -r requirements.txt
-#   python tools/env/build_ca_bundle.py          # writes build-tools/corp-ca-bundle.pem
-#   python tools/env/install_dashif_boilerplate.py
-#   # then, with the CA bundle env vars set (this script sets them):
-#   python -m bikeshed update
+# Prerequisite (one-time): python tools/env/setup_env.py
 
 param(
     [string]$Part = "",
@@ -23,15 +18,11 @@ param(
 $ErrorActionPreference = "Stop"
 $Root = $PSScriptRoot
 
-# Point Python/requests at the merged corporate CA bundle so TLS verification
-# works behind the proxy (see tools/env/build_ca_bundle.py).
-$Bundle = Join-Path $Root "build-tools/corp-ca-bundle.pem"
-if (Test-Path $Bundle) {
-    $env:REQUESTS_CA_BUNDLE = $Bundle
-    $env:SSL_CERT_FILE = $Bundle
-} else {
-    Write-Warning "CA bundle not found at $Bundle. If bikeshed fails on TLS, run: python tools/env/build_ca_bundle.py"
+$Python = Join-Path $Root ".venv/Scripts/python.exe"
+if (-not (Test-Path $Python)) {
+    throw "Environment not found. Run: python tools/env/setup_env.py"
 }
+$Failed = @()
 
 function Build-One([string]$dir) {
     $bs = Get-ChildItem -Path $dir -Filter *.bs -File | Select-Object -First 1
@@ -55,11 +46,16 @@ function Build-One([string]$dir) {
     try {
         if ($Watch) {
             Write-Host "[watch] $($bs.Name) (Ctrl-C to stop)"
-            python -m bikeshed watch $bs.FullName $out
+            & $Python -m bikeshed --no-update watch $bs.FullName $out
         } else {
             Write-Host "[build] $($bs.Name)"
-            python -m bikeshed spec $bs.FullName $out
-            if (Test-Path $out) { Write-Host "   -> $out ($((Get-Item $out).Length) bytes)" }
+            Remove-Item $out -ErrorAction SilentlyContinue
+            & $Python -m bikeshed --no-update spec $bs.FullName $out
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out)) {
+                $script:Failed += $bs.Name
+            } else {
+                Write-Host "   -> $out ($((Get-Item $out).Length) bytes)"
+            }
         }
     } finally {
         # Clean up staged boilerplate (skip in watch mode, which stays running).
@@ -76,4 +72,9 @@ if ($Part) {
             Build-One $_.FullName
         }
     }
+}
+
+if ($Failed) {
+    Write-Host "[build] failed: $($Failed -join ', ')"
+    exit 1
 }

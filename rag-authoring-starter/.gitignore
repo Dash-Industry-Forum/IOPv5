@@ -29,8 +29,7 @@ __pycache__/
 venv/
 
 # --- Local environment artefacts (machine-specific, do not commit) ---
-# The corporate CA bundle is generated locally from your machine's trust store.
-build-tools/corp-ca-bundle.pem
+build-tools/
 
 # --- Bikeshed / Metanorma build output ---
 dist/
