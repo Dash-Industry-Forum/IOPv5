@@ -1,0 +1,7 @@
+﻿published clause,number,caption (start),draft caption,result
+5.1,Figure 1.,Content is provided in any format and then assumed to be encoded and prepared following the DASH Segment Forma,,check
+5.1,Figure 1,DASH-based distribution architecture,DASH-based distribution architecture,found
+5.2,Table 1.,Reference Point,,check
+5.3,Figure 2.,"The reference client is not a mandatory implementation, but is considered as a reference for developing the IO",,check
+5.3,Figure 2,DASH reference client,DASH reference client,found
+A,Table 1,DASH-IF Interoperability Points,DASH-IF Interoperability Points,found

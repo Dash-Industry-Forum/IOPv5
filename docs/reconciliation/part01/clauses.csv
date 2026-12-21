@@ -1,0 +1,31 @@
+﻿published clause,title,words,draft clause,draft title,anchor,published words kept,draft words added,same number
+,Executive summary,34,,Executive summary,exec_summary,100%,0%,yes
+,Introduction,144,,Introduction,intro,100%,0%,yes
+1,Scope,56,1,Scope,scope,100%,0%,yes
+3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",terms,100%,0%,yes
+3.1,Terms,11,3.1,Terms,terms-definitions,100%,0%,yes
+3.2,Symbols,11,3.2,Symbols,symbols,100%,0%,yes
+3.3,Abbreviations,54,3.3,Abbreviations,abbreviations,81%,0%,yes
+5,Architecture and interfaces,0,5,Architecture and interfaces,architecture,100%,0%,yes
+5.1,DASH-IF baseline architecture,292,5.1,DASH-IF baseline architecture,baseline-architecture,67%,0%,yes
+5.2,Interfaces,507,5.2,Interfaces,interfaces,100%,2%,yes
+5.3,DASH reference client,631,5.3,DASH reference client,reference-client,90%,0%,yes
+5.4.1,"Part 1: Overview, Architecture and Interfaces",30,5.4.1,"Part 1: Overview, Architecture and Interfaces",part-1-overview,100%,0%,yes
+5.4.2,Part 2: Core principles and CMAF mapping,27,5.4.2,Part 2: Core principles and CMAF mapping,part-2-core,100%,0%,yes
+5.4.3,Part 3: On-demand services,14,5.4.3,Part 3: On-demand services,part-3-on-demand,100%,0%,yes
+5.4.4,Part 4: Live and low-latency services,12,5.4.4,Part 4: Live and low-latency services,part-4-live,100%,0%,yes
+5.4.5,Part 5: Ad insertion and content replacement,90,5.4.5,Part 5: Ad insertion and content replacement,part-5-ad-insertion,100%,0%,yes
+5.4.6,Part 6: Content protection and security,96,5.4.6,Part 6: Content protection and security,part-6-content-protection,100%,0%,yes
+5.4.7,Part 7: Video,14,5.4.7,Part 7: Video,part-7-video,100%,0%,yes
+5.4.8,Part 8: Audio,55,5.4.8,Part 8: Audio,part-8-audio,100%,0%,yes
+5.4.9,Part 9: Text,56,5.4.9,Part 9: Text,part-9-text,100%,0%,yes
+5.4.10,Part 10: Events,12,5.4.10,Part 10: Events,part-10-events,100%,0%,yes
+5.4.11,Part 11: Additional Functionalities,18,5.4.11,Part 11: Additional Functionalities,part-11-additional,100%,0%,yes
+5.4.12,Part 12: Conformance and reference tools,34,5.4.12,Part 12: Conformance and reference tools,part-12-conformance,100%,0%,yes
+5.5,Protocols,0,5.5,Protocols,protocols,100%,0%,yes
+5.5.1,General,236,5.5.1,General,protocols-general,100%,0%,yes
+5.5.2,Server requirements and guidelines,78,5.5.2,Server requirements and guidelines,protocols-server,100%,0%,yes
+5.5.3,Client requirements and guidelines,97,5.5.3,Client requirements and guidelines,protocols-client,100%,0%,yes
+5.5.4,Transforming proxies and other adaptation middleboxes,170,5.5.4,Transforming proxies and other adaptation middleboxes,protocols-middleboxes,100%,0%,yes
+5.6,Features,258,5.6,Features,features,100%,0%,yes
+7,DASH-IF Identifiers,204,7,DASH-IF Identifiers,dash-if-identifiers,100%,0%,yes
