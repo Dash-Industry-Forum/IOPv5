@@ -9,7 +9,7 @@ Settled direction:
 - Nothing is published without explicit approval.
 - Review previews are separate from the public site.
 
-Related: [who can change the public site](safety.md), [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
+Related: [who can change the public site](safety.md), [rollback](rollback.md), [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
 
 ## What needs to change
 
@@ -123,6 +123,24 @@ A preview repository needs only a Pages site and one workflow. It holds one fold
 | Start WG or Community Review | Working Group decision | Tag; the issue with the decision is linked in the release |
 | Publish a version | DASH-IF approval, then a second person confirms the deployment | Protected tags, and a required reviewer on the `github-pages` environment |
 
+### Each document is released on its own
+
+A release contains only the documents listed in `publication/approvals.yaml` with their present content. Unfinished parts need no approval, so they do not hold up the others.
+
+| Document | Approved with its present content | Not approved |
+|---|---|---|
+| Published part (1, 5 to 10) | Web edition, PDFs, list of versions | PDFs and list of versions; links to it go to the latest PDF |
+| Draft without a published version | Web edition, marked as a draft | Not on the site; the home page lists it as "Not released yet" |
+| `specs/_boilerplate`, `publication/parts.yaml` | Needed for every release, because every page uses them | The release stops |
+
+The release also stops if an approval no longer matches the content it was given for, or if no document is approved. `check_approvals.py` shows what a release would contain; the release workflow writes the list to its summary and attaches it for the reviewer.
+
+```bash
+python publication/tools/check_approvals.py --released released.txt
+python publication/tools/build_all.py --template --only released.txt --out dist
+python publication/tools/assemble_site.py dist SITE --pdfs FOLDER --only released.txt
+```
+
 ## Separation from the RAG corpus
 
 Publishing does not need the RAG data: all 13 documents build without the `rag/` folder. To keep it that way:
@@ -139,4 +157,4 @@ Settled: independent versions, stable and historical addresses, explicit approva
 1. Is `https://dashif.org/IOPv5/` the permanent base address?
 2. Are drafts named after their target version (`5.2.0-draft.1`)?
 3. Who approves a publication, and who confirms the deployment?
-4. Should drafts be public at `/draft/`, or only from WG Review on?
+4. Which drafts may be public at `/draft/`? Each one needs its own approval.

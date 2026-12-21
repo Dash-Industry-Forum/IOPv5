@@ -1,12 +1,16 @@
 """Assemble the complete IOP v5 site locally: drafts, published versions, history, redirects.
 
     python publication/tools/build_all.py --template --out dist
-    python publication/tools/assemble_site.py dist SITE [--pdfs FOLDER]
+    python publication/tools/assemble_site.py dist SITE [--pdfs FOLDER] [--only FILE]
 
 This only writes files; it does not publish anything. A Pages deployment always
 replaces the whole site, so the whole site is made here and every internal link is
 checked. FOLDER holds copies of the published PDFs under their original file names.
 Without it, the version pages link to the PDFs' present addresses.
+
+--only FILE: a release. FILE lists the folders whose web edition is released, as written by
+check_approvals.py --released. Of the other documents a published part keeps its PDF pages,
+and a draft is left out; links to them go to the published version or to the home page.
 """
 from __future__ import annotations
 
@@ -70,20 +74,31 @@ def version_page(doc: dict, item: dict, pdf: str) -> str:
                 f'<p><a href="../versions/">All versions of this part</a></p>')
 
 
-def history_page(doc: dict) -> str:
+def history_page(doc: dict, with_draft: bool = True) -> str:
     rows = "".join(f'<tr><td><a href="../{v["version"]}/">V{v["version"]}</a><td>{v["date"]}'
                    f'<td>{"Published" if i == 0 else "Superseded"}' for i, v in enumerate(versions(doc)))
-    draft = template.bs_metadata(doc["folder"])["Revision"][0]
+    if with_draft:
+        draft = template.bs_metadata(doc["folder"])["Revision"][0]
+        rows += f'<tr><td><a href="../draft/">{draft}</a><td><td>{doc["status"]}'
     return page(f"{template.label(doc)}: versions",
                 f'<p><a href="../../">IOP v5 home</a></p><h1>{html.escape(template.label(doc))}: versions</h1>'
-                f"<table><tr><th>Version<th>Date<th>Status{rows}"
-                f'<tr><td><a href="../draft/">{draft}</a><td><td>{doc["status"]}</table>')
+                f"<table><tr><th>Version<th>Date<th>Status{rows}</table>")
 
 
-def rewrite(text: str, up: str, docs: list[dict]) -> str:
+def target(doc: dict, released: set[str] | None) -> str:
+    """Where a link to the web edition of doc goes: the web edition, the published PDF pages, or home."""
+    if released is None or doc["folder"] in released:
+        return f"{address(doc)}/draft/"
+    return f"{address(doc)}/" if "published" in doc else f"#{template.anchor(doc)}"
+
+
+def rewrite(text: str, up: str, docs: list[dict], released: set[str] | None = None) -> str:
     """Point links between the built files to the new addresses."""
     for doc in docs:
         text = text.replace(f'href="{OLD_ADDRESS}{doc["folder"]}.html', f'href="{doc["folder"]}.html')
+        if released is not None and doc["folder"] not in released:
+            # Not released: the clause is not on the site, so the link goes to the document as a whole.
+            text = re.sub(rf'href="{re.escape(doc["folder"])}\.html(?:#[^"]*)?"', f'href="{up}{target(doc, released)}"', text)
         text = text.replace(f'href="{doc["folder"]}.html', f'href="{up}{address(doc)}/draft/')
         text = text.replace(f'href="index.html#{template.anchor(doc)}"', f'href="{up}{address(doc)}/versions/"')
         for item in versions(doc):
@@ -97,21 +112,29 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def assemble(dist: Path, site: Path, pdfs: Path | None) -> None:
+def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | None = None) -> None:
+    """released: folders whose web edition goes on the site; None = all (a preview)."""
     data = template.catalogue()
     docs = data["parts"] + data["companions"]
-    write(site / "index.html", rewrite((dist / "index.html").read_text(encoding="utf-8"), "./", docs))
+    write(site / "index.html", rewrite((dist / "index.html").read_text(encoding="utf-8"), "./", docs, released))
     shutil.copy2(dist / template.LOGO, site / template.LOGO)
     write(site / "404.html", page("Page not found", '<h1>Page not found</h1><p>See the <a href="/IOPv5/">list of all parts</a>.</p>'))
     for doc in docs:
         folder, here = doc["folder"], site / address(doc)
-        source = (dist / f"{folder}.html").read_text(encoding="utf-8")
-        write(here / "draft/index.html", rewrite(source, "../../", docs))
-        for _, quoted, bare in REF.findall(source):
-            name = unquote(html.unescape(quoted or bare)).split("#")[0]
-            if name and not re.match(r"\w+:|/|\.\.", name) and not name.endswith(".html") and (dist / name).is_file():
-                (here / "draft" / name).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(dist / name, here / "draft" / name)
+        web = released is None or folder in released
+        if not web and "published" not in doc:
+            # A draft that is not released: only the addresses in use before stay, and lead home.
+            write(site / f"{folder}.html", forward(f"./#{template.anchor(doc)}", data["series"]))
+            write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../#{template.anchor(doc)}", data["series"]))
+            continue
+        if web:
+            source = (dist / f"{folder}.html").read_text(encoding="utf-8")
+            write(here / "draft/index.html", rewrite(source, "../../", docs, released))
+            for _, quoted, bare in REF.findall(source):
+                name = unquote(html.unescape(quoted or bare)).split("#")[0]
+                if name and not re.match(r"\w+:|/|\.\.", name) and not name.endswith(".html") and (dist / name).is_file():
+                    (here / "draft" / name).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(dist / name, here / "draft" / name)
         for item in versions(doc):
             pdf, name = item["url"], item["url"].rsplit("/", 1)[1]
             if pdfs:
@@ -119,12 +142,13 @@ def assemble(dist: Path, site: Path, pdfs: Path | None) -> None:
                 shutil.copy2(pdfs / name, here / item["version"] / name)
                 pdf = name
             write(here / item["version"] / "index.html", version_page(doc, item, pdf))
-        write(here / "versions/index.html", history_page(doc))
+        write(here / "versions/index.html", history_page(doc, web))
         latest = f"{doc['published']['version']}/" if "published" in doc else "draft/"
-        write(here / "index.html", forward(latest, template.label(doc), "draft/"))
+        clause = "draft/" if web else latest
+        write(here / "index.html", forward(latest, template.label(doc), clause))
         # Addresses in use before this structure existed.
-        write(site / f"{folder}.html", forward(f"{address(doc)}/", template.label(doc), f"{address(doc)}/draft/"))
-        write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../{address(doc)}/draft/", template.label(doc)))
+        write(site / f"{folder}.html", forward(f"{address(doc)}/", template.label(doc), f"{address(doc)}/{clause}"))
+        write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../{address(doc)}/{clause}", template.label(doc)))
     write(site / OLD_PREVIEW / "index.html", forward("../../", data["series"]))
 
 
@@ -155,12 +179,19 @@ def main() -> int:
     ap.add_argument("dist", type=Path)
     ap.add_argument("site", type=Path, help="new folder for the assembled site")
     ap.add_argument("--pdfs", type=Path, help="folder with the published PDFs")
+    ap.add_argument("--only", type=Path, help="file with the released folders (a release); default: all (a preview)")
     args = ap.parse_args()
     site = args.site.resolve()
     if site.exists() and any(site.iterdir()):
         print(f"{site} is not empty. Choose a new folder.", file=sys.stderr)
         return 2
-    assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve())
+    released = set(args.only.read_text(encoding="utf-8").split()) if args.only else None
+    if released is not None:
+        unknown = released - {d["folder"] for d in template.catalogue()["parts"] + template.catalogue()["companions"]}
+        if unknown or not released:
+            print(f"--only: unknown or no folders: {', '.join(sorted(unknown))}", file=sys.stderr)
+            return 2
+    assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve(), released)
     problems = check(site)
     print("\n".join(problems))
     print(f"{len(list(site.rglob('*.html')))} pages in {site}; {len(problems)} broken link(s)")

@@ -111,6 +111,8 @@ def main() -> int:
     ap.add_argument("--die-on", choices=["nothing", "fatal", "link-error", "warning"],
                     default=None, help="Bikeshed error level that aborts the build")
     ap.add_argument("--part", help="build only this specs/ folder; the index page is not written")
+    ap.add_argument("--only", type=Path, help="file with the specs/ folders to build, one per line, as written by "
+                    "check_approvals.py --released; the index page lists the others as not released")
     ap.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1),
                     help="parts to build in parallel (default: up to 4)")
     ap.add_argument("--template", action="store_true",
@@ -128,6 +130,13 @@ def main() -> int:
         if not spec_dirs:
             print(f"Unknown part: {args.part}", file=sys.stderr)
             return 2
+    if args.only:
+        wanted = args.only.read_text(encoding="utf-8").split()
+        unknown = set(wanted) - {p.name for p in spec_dirs}
+        if unknown or not wanted:
+            print(f"--only: unknown or no folders: {', '.join(sorted(unknown))}", file=sys.stderr)
+            return 2
+        spec_dirs = [p for p in spec_dirs if p.name in wanted]
 
     with ThreadPoolExecutor(max(1, args.jobs)) as pool:
         results = list(pool.map(lambda d: build_one(d, out_dir, args.die_on, args.template), spec_dirs))
@@ -135,7 +144,8 @@ def main() -> int:
     failed = [d.name for d, ok in zip(spec_dirs, results) if not ok]
 
     if not args.part:
-        (out_dir / "index.html").write_text(template.landing(built), encoding="utf-8")
+        note = "Not released yet" if args.only else "Not in this build"
+        (out_dir / "index.html").write_text(template.landing(built, note, release=bool(args.only)), encoding="utf-8")
 
     print(f"\nBuilt {len(built)} spec(s); {len(failed)} failed.")
     if failed:

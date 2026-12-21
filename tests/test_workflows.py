@@ -44,6 +44,9 @@ def check(name: str, text: str) -> list[str]:
             problems.append("a repeated run could deploy without the gate")
         if not any("check_approvals.py" in s.get("run", "") and "--list" not in s["run"] for s in data["jobs"]["build"]["steps"]):
             problems.append("the approvals of the documents are not checked")
+        build = " ".join(s.get("run", "") for s in data["jobs"]["build"]["steps"])
+        if not re.search(r"assemble_site\.py [^\n]*--only released\.txt", build) or "--released released.txt" not in build:
+            problems.append("the site is not limited to the approved documents")
     else:
         if any("deploy-pages" in u for u in uses) or any("environment" in j for j in jobs):
             problems.append("can deploy; only release-site.yml may")

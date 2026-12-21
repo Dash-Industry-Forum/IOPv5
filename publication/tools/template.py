@@ -210,7 +210,8 @@ def stage(spec_dir: Path) -> list[Path]:
     return [head]
 
 
-def landing(built: list[str]) -> str:
+def landing(built: list[str], note: str = "Not in this build", release: bool = False) -> str:
+    """release: rows of documents that are not built show only their status, nothing from their source."""
     data = catalogue()
     docs = data["parts"] + data["companions"]
 
@@ -226,14 +227,18 @@ def landing(built: list[str]) -> str:
                 f"<td data-l=Published>{long_date(p['date'])}")
 
     def draft(doc: dict) -> str:
-        folder, day = doc["folder"], revised(doc["folder"])
-        css_class, text = state(doc)
-        note = "" if folder in built else "<br>Not in this build"
+        folder = doc["folder"]
+        if release and folder not in built:
+            day, css_class, text = "", STATUS[doc["status"]][0], doc["status"]
+        else:
+            day = revised(folder)
+            css_class, text = state(doc)
+        missing = "" if folder in built else f"<br>{note}"
         base = f"V{doc['published']['version']}" if "published" in doc else (
             link(doc["related"]["url"], doc["related"]["label"]) if "related" in doc else "None yet")
         own = "" if "published" in doc else f" id={anchor(doc)}"
         return (f"<tr{own}>{name(doc, folder + '.html' if folder in built else '')}"
-                f'<td data-l=State><span class="pill {css_class}">{text}</span>{note}'
+                f'<td data-l=State><span class="pill {css_class}">{text}</span>{missing}'
                 f"<td data-l=Changed>{long_date(day) if day else ''}<td data-l=Published>{base}")
 
     def table(kind: str, heads: list[str], rows: list[str]) -> str:

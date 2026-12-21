@@ -7,9 +7,17 @@ name: Release the public site
 #   - has a required reviewer who is not the person who starts the release,
 #   - cannot be bypassed by administrators,
 #   - accepts deployments from main only.
-# The "build" job stops unless publication/approvals.yaml approves exactly the content
-# of every document. The "deploy" job then waits for the reviewer, who can download
-# and check the finished site first. A run cannot be repeated: start a new one.
+# The "build" job releases only the documents that publication/approvals.yaml approves
+# with exactly their present content; the others are left out (a published part keeps
+# its PDF pages). It stops if the shared text is not approved, if an approval no longer
+# matches, or if nothing is approved. The "deploy" job then waits for the reviewer, who
+# can download and check the finished site and the list of released documents first.
+# A run cannot be repeated: start a new one.
+#
+# Rollback: with "restore" set to a list in publication/rollback/, the build job does not
+# build anything. It takes the archive of that earlier site from the GitHub release of the
+# same name, and goes on only if the archive holds exactly the listed files with their
+# checksums. Gate and reviewer are the same. See docs/publication/rollback.md.
 
 on:
   workflow_dispatch:
@@ -21,6 +29,11 @@ on:
       confirm:
         description: 'Type: publish'
         required: true
+        type: string
+      restore:
+        description: 'Only to put back an earlier site: its name in publication/rollback/, for example site-2026-08-13. Leave empty for a release.'
+        required: false
+        default: ''
         type: string
 
 permissions: {}
@@ -35,6 +48,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: read
+      deployments: read
     steps:
       - name: Check branch, commit, confirmation and environment protection
         id: check
@@ -42,28 +56,47 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ inputs.commit }}
           CONFIRM: ${{ inputs.confirm }}
+          RESTORE: ${{ inputs.restore }}
         run: |
           set -euo pipefail
           stop() { echo "::error::$1"; exit 1; }
+          [ -z "${RESTORE:-}" ] || [[ "$RESTORE" =~ ^site-[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || stop "Not the name of an earlier site: $RESTORE"
           [ "$GITHUB_RUN_ATTEMPT" = "1" ] || stop "A release run cannot be repeated. Start a new one."
           [ "$GITHUB_REF" = "refs/heads/main" ] || stop "Releases are made from main only."
           [ "$COMMIT" = "$GITHUB_SHA" ] || stop "The named commit is not the head of main ($GITHUB_SHA)."
           head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha) || stop "The head of main cannot be read."
           [ "$COMMIT" = "$head" ] || stop "main has moved on to $head."
           [ "$CONFIRM" = "publish" ] || stop "The confirmation word is missing."
-          rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/github-pages") \
-            || stop "The protection of the github-pages environment cannot be read. Nothing is published."
-          jq -e '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?] | length > 0' <<<"$rules" >/dev/null \
-            || stop "The github-pages environment has no required reviewer."
-          jq -e '[.protection_rules[]? | select(.type == "required_reviewers") | .prevent_self_review] | length > 0 and all(. == true)' <<<"$rules" >/dev/null \
-            || stop "The person who starts a release could approve it. Turn on 'Prevent self-review'."
-          jq -e '.can_admins_bypass == false' <<<"$rules" >/dev/null \
-            || stop "Administrators can bypass the protection of the github-pages environment."
-          jq -e '.deployment_branch_policy.custom_branch_policies == true' <<<"$rules" >/dev/null \
-            || stop "The github-pages environment must accept selected branches only."
-          branches=$(gh api "repos/$GITHUB_REPOSITORY/environments/github-pages/deployment-branch-policies" --jq '[.branch_policies[].name] | join(",")') \
-            || stop "The branch rule of the github-pages environment cannot be read."
-          [ "$branches" = "main" ] || stop "The github-pages environment must accept main only, not: $branches"
+          if rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/github-pages" 2>rest-error); then
+            jq -e '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?] | length > 0' <<<"$rules" >/dev/null \
+              || stop "The github-pages environment has no required reviewer."
+            jq -e '[.protection_rules[]? | select(.type == "required_reviewers") | .prevent_self_review] | length > 0 and all(. == true)' <<<"$rules" >/dev/null \
+              || stop "The person who starts a release could approve it. Turn on 'Prevent self-review'."
+            jq -e '.can_admins_bypass == false' <<<"$rules" >/dev/null \
+              || stop "Administrators can bypass the protection of the github-pages environment."
+            jq -e '.deployment_branch_policy.custom_branch_policies == true' <<<"$rules" >/dev/null \
+              || stop "The github-pages environment must accept selected branches only."
+            branches=$(gh api "repos/$GITHUB_REPOSITORY/environments/github-pages/deployment-branch-policies" --jq '[.branch_policies[].name] | join(",")') \
+              || stop "The branch rule of the github-pages environment cannot be read."
+            [ "$branches" = "main" ] || stop "The github-pages environment must accept main only, not: $branches"
+          else
+            grep -q "HTTP 404" rest-error || stop "The protection of the github-pages environment cannot be read: $(cat rest-error)"
+            # The organisation hides the environment settings from the REST API. GraphQL shows
+            # the reviewers and the self-review rule, but not the administrator bypass or the
+            # branch names; those are checked by hand before each release (docs/publication/safety.md).
+            query='query($o:String!,$n:String!){repository(owner:$o,name:$n){environments(first:50){nodes{name protectionRules(first:20){nodes{type preventSelfReview reviewers(first:20){totalCount}}}}}}}'
+            env=$(gh api graphql -f query="$query" -f o="${GITHUB_REPOSITORY%%/*}" -f n="${GITHUB_REPOSITORY#*/}" \
+                  --jq '.data.repository.environments.nodes[] | select(.name == "github-pages") | .protectionRules.nodes') \
+              && [ -n "$env" ] \
+              || stop "The protection of the github-pages environment cannot be read. Nothing is published."
+            jq -e '[.[] | select(.type == "REQUIRED_REVIEWERS") | .reviewers.totalCount] | (add // 0) > 0' <<<"$env" >/dev/null \
+              || stop "The github-pages environment has no required reviewer."
+            jq -e '[.[] | select(.type == "REQUIRED_REVIEWERS") | .preventSelfReview] | length > 0 and all(. == true)' <<<"$env" >/dev/null \
+              || stop "The person who starts a release could approve it. Turn on 'Prevent self-review'."
+            jq -e 'any(.[]; .type == "BRANCH_POLICY")' <<<"$env" >/dev/null \
+              || stop "The github-pages environment must accept selected branches only."
+            echo "::warning::Administrator bypass and the branch list of github-pages cannot be read here. Confirm them on the settings page before approving."
+          fi
 
   build:
     needs: gate
@@ -84,30 +117,50 @@ jobs:
       - name: Install the locked toolchain and DASH-IF boilerplate
         run: python tools/env/setup_env.py --no-venv
 
-      - name: Check that exactly this content was approved
-        run: python publication/tools/check_approvals.py
+      - name: Decide which documents are released
+        if: inputs.restore == ''
+        run: |
+          python publication/tools/check_approvals.py --released released.txt
+          { echo "### Released documents"; sed 's/^/- /' released.txt; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Test
+        if: inputs.restore == ''
         run: |
           python tests/test_workflows.py
           python publication/tools/check_links.py
           python tests/run_mpd_tests.py
 
       - name: Build the complete site
+        if: inputs.restore == ''
         run: |
-          python publication/tools/build_all.py --template --out dist --die-on warning
-          for part in $(python publication/tools/template.py); do
+          python publication/tools/build_all.py --template --only released.txt --out dist --die-on warning
+          for part in $(python publication/tools/template.py | grep -Fx -f released.txt); do
             python publication/tools/make_pdf.py "dist/$part.html"
           done
           python publication/tools/fetch_published.py published
-          python publication/tools/assemble_site.py dist site --pdfs published
+          python publication/tools/assemble_site.py dist site --pdfs published --only released.txt
           (cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum) > SHA256SUMS
+
+      - name: Take the earlier site, only if every file matches its list
+        if: inputs.restore != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORE: ${{ inputs.restore }}
+        run: |
+          set -euo pipefail
+          gh release download "$RESTORE" --repo "$GITHUB_REPOSITORY" --pattern "$RESTORE.tar.gz" --dir archive
+          python publication/tools/restore_site.py "archive/$RESTORE.tar.gz" "$RESTORE" site
+          (cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum) > SHA256SUMS
+          echo "restore: $RESTORE" > released.txt
+          { echo "### Earlier site put back"; echo "$RESTORE, $(wc -l < SHA256SUMS) files"; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Attach the checksums
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: checksums
-          path: SHA256SUMS
+          path: |
+            SHA256SUMS
+            released.txt
 
       - name: Attach the site for the reviewer and for the deployment
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
