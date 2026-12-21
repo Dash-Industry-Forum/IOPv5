@@ -1,24 +1,31 @@
 # Part 7: editorial work items
 
-Found when the Bikeshed edition was compared with the published v5.1.0 (2026-11-24). They exist in the agreed text and were left unchanged in pull request #108. None of them reopens an agreed technical decision.
+Found when the Bikeshed edition was compared with the published v5.1.0 (2026-11-24). They were filed as issues on 2026-12-21. They exist in the agreed text and were left unchanged in pull request #108. None of them reopens an agreed technical decision.
 
 Clause numbers are those of the published PDF. In the current web layout they are one higher.
 
-| ID | Work item | Where | Proposed change | Who decides |
+| ID, issue | Work item | Where | Proposed change | Who decides |
 |---|---|---|---|---|
-| P7-E1 | Clause references are out of date | See the table below | Replace typed numbers with links to the clause | Editor; two cases need the author |
-| P7-E2 | The same Role scheme is used with two spellings: `captions` for `Accessibility`, `caption` for `Role` | 5.3, attribute table | Use the spelling defined in the MPEG-DASH Role scheme in both places | Editor, after checking ISO/IEC 23009-1 |
-| P7-E3 | Terms and Symbols announce a list, but the list is empty | 3.1, 3.2 | Add the entries, or write that there are none | Editor |
-| P7-E4 | The introduction calls the series "IOP V5.0.0" | Introduction | "IOP v5", because each part has its own version | Editor |
-| P7-E5 | Part 1 still describes Part 7 as covering "H.264/AVC, H.265/HEVC, and other video codecs" | Part 1, description of Part 7 | Use the Part 7 scope: CMAF media profiles and DASH signalling for video | Part 1 editor |
-| P7-E6 | Citation numbers in the PDF do not match its reference list ([12] to [14], [21], [x]) | Published PDF only | Correct in the next PDF. The web edition cites by name | Editor |
-| P7-E7 | `@schemIdUri` instead of `@schemeIdUri`; the codec link leads to the text page instead of the video page | Published PDF only | Already correct in the web edition. Correct in the next PDF | Editor |
+| P7-E1, [#111](https://github.com/Dash-Industry-Forum/IOPv5/issues/111) | Clause references are out of date | See the table below | Replace typed numbers with links to the clause | Editor; two cases need the author |
+| P7-E2, [#112](https://github.com/Dash-Industry-Forum/IOPv5/issues/112) | The same Role scheme is used with two spellings: `captions` for `Accessibility`, `caption` for `Role` | 5.3, attribute table | Use the spelling defined in the MPEG-DASH Role scheme in both places | Editor, after checking ISO/IEC 23009-1 |
+| P7-E3, [#113](https://github.com/Dash-Industry-Forum/IOPv5/issues/113) | Terms and Symbols announce a list, but the list is empty | 3.1, 3.2 | Add the entries, or write that there are none | Editor |
+| P7-E4, [#114](https://github.com/Dash-Industry-Forum/IOPv5/issues/114) | The introduction calls the series "IOP V5.0.0" | Introduction | "IOP v5", because each part has its own version | Editor |
+| P7-E5, [#115](https://github.com/Dash-Industry-Forum/IOPv5/issues/115) | Part 1 still describes Part 7 as covering "H.264/AVC, H.265/HEVC, and other video codecs" | Part 1, description of Part 7 | Use the Part 7 scope: CMAF media profiles and DASH signalling for video | Part 1 editor |
+| P7-E6, [#116](https://github.com/Dash-Industry-Forum/IOPv5/issues/116) | Citation numbers in the PDF do not match its reference list ([12] to [14], [21], [x]) | Published PDF only | Correct in the next PDF. The web edition cites by name | Editor |
+| P7-E7, [#117](https://github.com/Dash-Industry-Forum/IOPv5/issues/117) | `@schemIdUri` instead of `@schemeIdUri`; the codec link leads to the text page instead of the video page | Published PDF only | Already correct in the web edition. Correct in the next PDF | Editor |
+
+## P7-E2 in detail
+
+Besides the spelling, two more points came up when the issue was written. The text requires `@value` "caption" for open or closed *signing*, although the list above it contains `sign`. It also announces two accessibility schemes and lists one. The first point changes a "shall" and needs a Working Group decision. The same text is in v5.0.0.
 
 ## P7-E1 in detail
 
+Cause: v5.0.0 had a clause 5.1 "File format track definition", which v5.1.0 removed. The following clauses moved up by one; the typed references did not.
+
+
 | Text | Reference now | Should probably be |
 |---|---|---|
-| CMAF track definition: "ISO BMFF track defined in subclause 5.1" | 5.1, which is the same clause | No matching clause. **Ask the author** |
+| CMAF track definition: "ISO BMFF track defined in subclause 5.1" | 5.1, which is the same clause | The target was removed in v5.1.0. **Ask the author** |
 | CMAF switching set definition: "CMAF track … specified in subclause" | 5.2 | 5.1 |
 | Playback requirements: "CMAF switching set as defined in subclause" (twice) | 5.3 | 5.2 |
 | HDR dynamic mapping: "parameters in clause" | 5.5.1 | 5.4.1 or 5.4.2. **Ask the author** |
