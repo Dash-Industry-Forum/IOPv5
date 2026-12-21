@@ -216,7 +216,7 @@ With packages 1 and 2, and the mapping moved out, the tool part is ready for Wor
 - **13 of 16 records have no content or client requirement.** The other three paraphrase Part 4 without a clause reference.
 - The data has a second list with 23 features from ISO/IEC 23009-1. The two lists share no identifier. Only the text combines some of them (INV:624-650).
 - Links between features and examples disagree for three features: `availability-time-offset`, `service-description-latency` and `cmaf-chunked-delivery` name two examples, while all four examples claim to cover them.
-- ISO clause numbers disagree: `UTCTiming` is 5.8.5 here (INV:624) and 5.8.4.11 in Part 2 (P2:443). Failover content and Segment Sequences both have 5.3.9.7.
+- ISO clause numbers disagreed with Part 2 (for example for `UTCTiming`, P2:443), and two features had the same number. The timeline now has no clause numbers until they are checked against the published edition.
 - Broken: both links to GitHub files (INV:190, 343), all links to parts under `/Guidelines/iop-v5/`, and two commands (INV:387, 393) with paths that do not exist.
 - The text contains a review of features by another organisation (INV:428-589) and a link to an external document (INV:668).
 

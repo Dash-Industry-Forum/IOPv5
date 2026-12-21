@@ -105,12 +105,12 @@ sources:
     canonical_url: ""
     tags: [mpeg, cmaf, iso, external, 2024]
 
-  - id: iso-iec-23009-1-2026-merged-r5
-    title: "ISO/IEC 23009-1:2026 DASH merged r5"
+  - id: iso-iec-23009-1-2026
+    title: "ISO/IEC 23009-1:2026 (6th edition): Dynamic adaptive streaming over HTTP (DASH), Part 1"
     type: external-standard
-    status: draft
+    status: published
     target_part: multiple
-    corpus_path: rag/corpus/mpeg/ISO_IEC_23009-1_2026_merged_r5.docx
+    corpus_path: ""
     canonical_url: ""
     tags: [mpeg, dash, iso, external, 2026, segment-sequence, ari, events]
 
