@@ -600,8 +600,12 @@ Additional editorial context from the DVB review:
 
 ## DASH core feature timeline (ISO/IEC 23009-1 editions) ## {#dash-core-feature-timeline}
 
-This subsection lists DASH features by the edition of ISO/IEC 23009-1 that introduced
-them, up to ISO/IEC 23009-1:2026 (6th edition). The element and attribute lists are in
+This subsection lists DASH features by the first edition of ISO/IEC 23009-1 whose text
+contains them, up to ISO/IEC 23009-1:2026 (6th edition). "Schema" in the last column
+means that the edition was checked against the MPD schemas that MPEG publishes for each
+edition ([DASHSchema](https://github.com/MPEGGroup/DASHSchema)); "via 2nd Amd 1" means
+that an amendment added the feature before that edition. The schemas are not the edition
+texts, and no clause numbers are given. The element and attribute lists are in
 `rag/features/feature-inventory.yaml`.
 
 <table class="data">
@@ -610,42 +614,43 @@ them, up to ISO/IEC 23009-1:2026 (6th edition). The element and attribute lists 
       <th>Feature ID</th>
       <th>Feature</th>
       <th>Edition introduced</th>
+      <th>Checked</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td><code>utc-timing</code></td><td>UTCTiming</td><td>3rd</td></tr>
-    <tr><td><code>preselections</code></td><td>Preselections</td><td>3rd</td></tr>
-    <tr><td><code>random-access-signalling</code></td><td>RandomAccess signalling</td><td>3rd</td></tr>
-    <tr><td><code>switching-signalling</code></td><td>Switching signalling</td><td>3rd</td></tr>
-    <tr><td><code>labels-group-labels</code></td><td>Labels and Group Labels</td><td>3rd</td></tr>
-    <tr><td><code>service-description</code></td><td>Service Description</td><td>4th</td></tr>
-    <tr><td><code>initialization-set-group-presentation</code></td><td>Initialization Set / Group / Presentation</td><td>4th</td></tr>
-    <tr><td><code>producer-reference-time</code></td><td>Producer Reference Time</td><td>4th</td></tr>
-    <tr><td><code>leap-seconds</code></td><td>Leap seconds</td><td>4th</td></tr>
-    <tr><td><code>content-popularity-rate</code></td><td>Content Popularity Rate</td><td>4th</td></tr>
-    <tr><td><code>failover-content</code></td><td>Failover Content Signalling</td><td>4th</td></tr>
-    <tr><td><code>availability-time-offset</code></td><td>Availability Time Offset</td><td>2nd/4th</td></tr>
-    <tr><td><code>mpd-content-protection</code></td><td>MPD/Period-level ContentProtection</td><td>5th</td></tr>
-    <tr><td><code>mpd-patching</code></td><td>MPD Patch Framework</td><td>5th</td></tr>
-    <tr><td><code>resync</code></td><td>Resynchronization</td><td>5th</td></tr>
-    <tr><td><code>extended-bandwidth</code></td><td>Extended / variable bitrate bandwidth signalling</td><td>5th</td></tr>
-    <tr><td><code>output-protection</code></td><td>Output protection + robustness</td><td>5th</td></tr>
-    <tr><td><code>container-profiles</code></td><td>Container profile signalling</td><td>5th</td></tr>
-    <tr><td><code>content-steering</code></td><td>Content Steering</td><td>6th</td></tr>
-    <tr><td><code>segment-sequences</code></td><td>Segment Sequences</td><td>6th</td></tr>
-    <tr><td><code>duration-patterns</code></td><td>Duration Patterns</td><td>6th</td></tr>
-    <tr><td><code>cmcd-reporting</code></td><td>CMCD reporting via Service Description</td><td>6th</td></tr>
-    <tr><td><code>playback-restrictions</code></td><td>Event &amp; playback restrictions</td><td>6th</td></tr>
-    <tr><td><code>request-params</code></td><td>Improved query parameters / header extensions</td><td>6th</td></tr>
-    <tr><td><code>alternative-media-presentation</code></td><td>Alternative Media Presentations + insertion/replacement events</td><td>6th</td></tr>
-    <tr><td><code>supplementary-video</code></td><td>Supplementary video services + descriptor</td><td>5th/6th</td></tr>
-    <tr><td><code>edrap-esr</code></td><td>Main and External Stream Representations (EDRAP/ESR)</td><td>6th</td></tr>
+    <tr><td><code>utc-timing</code></td><td>UTCTiming</td><td>3rd</td><td>Schema; via 2nd Amd 1</td></tr>
+    <tr><td><code>preselections</code></td><td>Preselections</td><td>3rd</td><td>Schema</td></tr>
+    <tr><td><code>random-access-signalling</code></td><td>RandomAccess signalling</td><td>3rd</td><td>Schema</td></tr>
+    <tr><td><code>switching-signalling</code></td><td>Switching signalling</td><td>3rd</td><td>Schema</td></tr>
+    <tr><td><code>labels-group-labels</code></td><td>Labels and Group Labels</td><td>3rd</td><td>Schema</td></tr>
+    <tr><td><code>service-description</code></td><td>Service Description</td><td>4th</td><td>Schema</td></tr>
+    <tr><td><code>initialization-set-group-presentation</code></td><td>Initialization Set / Group / Presentation</td><td>4th</td><td>Schema</td></tr>
+    <tr><td><code>producer-reference-time</code></td><td>Producer Reference Time</td><td>4th</td><td>Schema</td></tr>
+    <tr><td><code>leap-seconds</code></td><td>Leap seconds</td><td>4th</td><td>Schema</td></tr>
+    <tr><td><code>content-popularity-rate</code></td><td>Content Popularity Rate</td><td>4th</td><td>Schema</td></tr>
+    <tr><td><code>failover-content</code></td><td>Failover Content Signalling</td><td>4th</td><td>Schema</td></tr>
+    <tr><td><code>availability-time-offset</code></td><td>Availability Time Offset</td><td>2nd/4th</td><td>Schema: 2nd. "4th" not checked</td></tr>
+    <tr><td><code>mpd-content-protection</code></td><td>MPD/Period-level ContentProtection</td><td>5th</td><td>Schema</td></tr>
+    <tr><td><code>mpd-patching</code></td><td>MPD Patch Framework</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
+    <tr><td><code>resync</code></td><td>Resynchronization</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
+    <tr><td><code>extended-bandwidth</code></td><td>Extended / variable bitrate bandwidth signalling</td><td>5th</td><td>Schema</td></tr>
+    <tr><td><code>output-protection</code></td><td>Output protection + robustness</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
+    <tr><td><code>container-profiles</code></td><td>Container profile signalling</td><td>5th</td><td>Schema</td></tr>
+    <tr><td><code>content-steering</code></td><td>Content Steering</td><td>6th</td><td>Schema</td></tr>
+    <tr><td><code>segment-sequences</code></td><td>Segment Sequences</td><td>6th</td><td>Schema</td></tr>
+    <tr><td><code>duration-patterns</code></td><td>Duration Patterns</td><td>6th</td><td>Schema</td></tr>
+    <tr><td><code>cmcd-reporting</code></td><td>CMCD reporting via Service Description</td><td>6th</td><td>Schema</td></tr>
+    <tr><td><code>playback-restrictions</code></td><td>Event &amp; playback restrictions</td><td>6th</td><td>Schema</td></tr>
+    <tr><td><code>request-params</code></td><td>Improved query parameters / header extensions</td><td>6th</td><td>Schema</td></tr>
+    <tr><td><code>alternative-media-presentation</code></td><td>Alternative Media Presentations + insertion/replacement events</td><td>6th</td><td>Schema</td></tr>
+    <tr><td><code>supplementary-video</code></td><td>Supplementary video services + descriptor</td><td>5th/6th</td><td>Not checked</td></tr>
+    <tr><td><code>edrap-esr</code></td><td>Main and External Stream Representations (EDRAP/ESR)</td><td>6th</td><td>Not checked</td></tr>
   </tbody>
 </table>
 
 <div class="note" role="note">
-  <p>This timeline is preliminary: the edition attributions have not yet been checked
-  against the published editions of ISO/IEC 23009-1. Segment-format and profile additions (clauses 6–8, e.g. ISO BMFF
+  <p>This timeline is preliminary: rows marked "Not checked" have no evidence in the
+  schemas, and no row was checked against the edition texts. Segment-format and profile additions (clauses 6–8, e.g. ISO BMFF
   Advanced Linear, List, and Single-Period Static profiles), Addressable Resource Index
   (ARI) tracks (Annex M), nonlinear playback (Annex L), and multi-key encryption are
   outside clause 4/5 and are tracked separately via the DVB feature review above.</p>
