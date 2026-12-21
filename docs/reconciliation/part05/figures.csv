@@ -1,0 +1,23 @@
+﻿published clause,number,caption (start),draft caption,result
+,Table 1,"Interfaces identified in the ad insertion architecture, example instantiations and references within the docum","Interfaces identified in the ad insertion architecture, example instantiations and references within the document",found
+4.2,Figure 1.,NOTE:,,check
+4.2,Figure 1,DASH-IF Ad Insertion Architecture,DASH-IF Ad Insertion Architecture,found
+4.3,Table 1,"Interfaces identified in the ad insertion architecture, example instantiations and references","Interfaces identified in the ad insertion architecture, example instantiations and references within the document",found
+5.1.2,Figure 2,Segmented Live Broadcast with Broadcast Events from SCTE-35 [3],Segmented Live Broadcast with Broadcast Events from SCTE-35 [SCTE35],found
+5.1.4,Figure 3.,"In addition, splice points are defined and at these splice points, at a specific media time tsplice, the ABR e",,check
+5.1.4,Figure 3,Abstracted Media Model with Splice Points,Abstracted Media Model with Splice Points,found
+5.2,Figure 1.,Those CMAF prepared content is assumed to be properly annotated through metadata. The metadata carries informa,,check
+5.2,Figure 1.,"The definition of this interface IF-1 is outside of the scope of this document, but in the following clauses s",,check
+5.2,Figure 4.,"In option 1, CMAF Fragment boundaries are aligned with splice points, and in option 2, splice points may occur",,check
+5.2,Figure 4,CMAF Encoder and Packager Options,CMAF Encoder and Packager Options,found
+5.4,Figure 5,CMAF Fragment to DASH Mapping for Option 1 and 3,CMAF Fragment to DASH Mapping for Option 1 and 3,found
+5.4,Table 2,DASH-IF Main live content MPD,DASH-IF Main live content MPD,found
+5.5.2,Table 2.,"The timing described within the SCTE-35 payload provide the Event properties @id, @presentationTime, and @dura",,check
+5.5.2,Table 3,Example of a SCTE-35 message embedded as an MPD event using SCTE 214,Example of a SCTE-35 message embedded as an MPD event using SCTE 214,found
+5.6.5,Table 4,DASH-IF Ad content MPD,DASH-IF Ad content MPD,found
+5.6.5,Figure 6,Recommended Ad Content Format,Recommended Ad Content Format,found
+5.7.1,Figure 7.,The Ad Insertion MPD Manipulator operates under the following assumptions:,,check
+5.7.1,Figure 7,MPD Manipulator Operation: Conforming IF-5 output,MPD Manipulator Operation: Conforming IF-5 output,found
+5.7.2,Table 5,Ad Content spliced into main content,Ad Content spliced into main content,found
+5.7.2,Table 3.,"In addition, if the Adaptation Set is compatible to an Initialization Set, it should include @initializationSe",,check
+5.7.2,Table 3.,"In addition, if the Adaptation Set is compatible to an Initialization Set, it should include @initializationSe",,check
