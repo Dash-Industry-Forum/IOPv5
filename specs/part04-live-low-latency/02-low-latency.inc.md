@@ -6,6 +6,9 @@
   Editorial: OCR artefacts from the source DOCX were corrected; normative
   keywords (shall/should/may) preserved from the source; tables and figures
   from the source are marked as Issue placeholders pending image/table triage.
+  Reconciled 2026-12-21 with the DASH-IF change request "Low-Latency Modes for
+  DASH", r8 (2020-03-27): lost requirements of r8 clauses 9.X.3 to 9.X.6 are
+  restored with r8's words. Every difference is in docs/reconciliation/part04/.
 -->
 
 # Low-Latency Live Services # {#low-latency}
@@ -78,13 +81,14 @@ Issue: Redraw the source architecture figure as Mermaid/draw.io. Original at
     offering.
 : <dfn>Low-Latency Chunked Adaptation Set</dfn>
 :: A [=Low-Latency Adaptation Set=] offered containing Representations that
-    provide early access to Segments as well as CMAF chunked content.
+    follow the requirements of this specification, namely providing early access to Segments as well as CMAF chunked content.
 : <dfn>Low-Latency Segment Adaptation Set</dfn>
 :: A [=Low-Latency Adaptation Set=] offered containing Representations that
-    provide short enough Segments to be consumed as a low-latency service.
+    follow the requirements of this specification, namely providing short enough Segments to be consumed as a low-latency service.
 : <dfn>Low-Latency DASH Client</dfn>
 :: A client that follows this specification in order to consume the Media
-    Presentation of a [=Low-Latency Service Offering=].
+    Presentation of a [=Low-Latency Service Offering=] and can meet the target
+    latency requirements.
 
 ## Low-Latency Service Offering ## {#ll-service-offering}
 
@@ -115,7 +119,56 @@ recommendations:
     elements) are expected to ignore this service description.
 - A <b>Latency</b> element <span class=modal-keyword>shall</span> be present including a `@target` attribute providing
     the service provider's preferred presentation latency in milliseconds
-    computed relative to the producer reference time.
+    computed relative to the producer reference time. Target latency <span class=modal-keyword>may</span> be
+    [=End-to-End Latency=] or [=Encoder-Display Latency=] as defined in
+    [[#ll-introduction]], depending on the type of the producer reference time.
+    The <b>Latency</b> element <span class=modal-keyword>may</span> also contain one of the following parameters:
+    - `@max`: The service provider's indication about the maximum presentation
+        latency in milliseconds. Indicates a content provider's desire for the
+        content not to be presented if the latency exceeds the maximum latency.
+    - `@min`: The service provider's indication about minimum presentation
+        latency in milliseconds for example to avoid inconsistencies with second
+        screen applications, overlays, etc.
+- A <b>PlaybackRate</b> element <span class=modal-keyword>may</span> be present to provide a permission on the
+    boundaries for this service. If present, it <span class=modal-keyword>shall</span> contain at least one of the
+    following:
+    - `@max`: The maximum playback rate that the content provider indicates is
+        appropriate for the purposes of automatically adjusting playback latency
+        and buffer occupancy during normal playback, where 1.0 is normal playback
+        speed.
+    - `@min`: The minimum playback rate that the content provider indicates is
+        appropriate for the purposes of automatically adjusting playback latency
+        and buffer occupancy during normal playback, where 1.0 is normal playback
+        speed.
+- Other service description parameters <span class=modal-keyword>may</span> be present, for details refer to Annex K
+    of ISO/IEC 23009-1.
+- At least one <b>UTCTiming</b> element description <span class=modal-keyword>shall</span> be present with the value
+    being millisecond accurate and <span class=modal-keyword>shall</span> be restricted to `@schemeIdUri` set to one
+    of the following:
+    - `urn:mpeg:dash:utc:http-xsdate:2014`
+    - `urn:mpeg:dash:utc:http-iso:2014`
+    - `urn:mpeg:dash:utc:http-ntp:2014`
+- Low latency content <span class=modal-keyword>should</span> provide a <b>LeapSecondInformation</b> element providing
+    correction for leap seconds. When the timing of a future leap second becomes
+    known, the <b>LeapSecondInformation</b> element <span class=modal-keyword>should</span> be updated to include
+    `@nextLeapChangeTime` and `@nextAvailabilityStartLeapOffset` attributes with
+    sufficient notice for players to receive the information before it is needed.
+    Such an update <span class=modal-keyword>should not</span> be made less than 24 hours after a previous leap
+    second has occurred to ensure that players have time to process the previous
+    leap second. For more details, refer to [[#ll-leap-second]].
+- Inband Event Streams carrying MPD validity expiration events as defined in
+    [[#live-segment-based]] <span class=modal-keyword>should</span> be present. If used, `@value` <span class=modal-keyword>shall</span> be set to `1`.
+- For each media type at least one [=Low-Latency Adaptation Set=] <span class=modal-keyword>shall</span> be present
+    as defined in [[#ll-adaptation-set]]. This includes that only [=Low-Latency
+    Segment Adaptation Set=]s as defined in [[#ll-segment-as]] or only [=Low-Latency
+    Chunked Adaptation Set=]s as defined in [[#ll-chunked-as]] or a combination of
+    both <span class=modal-keyword>may</span> be present.
+- For each [=Low-Latency Adaptation Set=] in the entire Media Presentation, the
+    <b>UTCTiming</b> elements included in each one <b>ProducerReferenceTime</b> element
+    <span class=modal-keyword>shall</span> be identical.
+- Event Message Streams <span class=modal-keyword>may</span> be used in low-latency media presentations. If Inband
+    Event Streams are present, then they <span class=modal-keyword>should</span> be carried in [=Low-Latency Segment
+    Adaptation Set=]s as defined in [[#ll-segment-as]], if present.
 
 Note: The scope <span class=modal-keyword>may</span>, for example, be used to offer content to clients on
 different network conditions for which the expectation of the target latency is
@@ -142,10 +195,14 @@ A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
     - `@presentationTime`: <span class=modal-keyword>shall</span> be the value of `@presentationTimeOffset`, if
         present, or 0 otherwise.
     - `@inband` <span class=modal-keyword>may</span> be set to `FALSE` or `TRUE`.
+    - For more details refer to [[#ll-prft]].
 - A [=Low-Latency Adaptation Set=] <span class=modal-keyword>shall</span> be either a [=Low-Latency Segment
     Adaptation Set=] or a [=Low-Latency Chunked Adaptation Set=].
-- One of the following <span class=modal-keyword>shall</span> be present: the <code><b>SegmentTemplate</b>@duration</code>
-    attribute, or <code><b>SegmentTemplate</b>@media</code> with `$Number$` and `$Time$`.
+- One of the two <span class=modal-keyword>shall</span> be present:
+    - the <code><b>SegmentTemplate</b>@duration</code> attribute and the
+        <code><b>SegmentTemplate</b>@media</code> with `$Number$`, or
+    - the <b>SegmentTimeline</b> element and the <code><b>SegmentTemplate</b>@media</code>
+        with `$Number$` and `$Time$`.
 
 The segment duration <span class=modal-keyword>shall not</span> vary more than indicated in the MPD.
 
@@ -185,6 +242,57 @@ recommendations:
 - A <b>Resync</b> element <span class=modal-keyword>should</span> be assigned to each Representation (possibly
     defaulted) signalling the properties of the Segments and the chunks used
     (chunk size, chunk duration, chunk properties). See [[#ll-resync]].
+- Any `emsg` box <span class=modal-keyword>shall</span> be placed as follows:
+    - It <span class=modal-keyword>may</span> be placed in between any `mdat` and `moof` box or before the first
+        `moof` box.
+    - If not placed before the first `moof` box, an equivalent `emsg` with the same
+        `id` value <span class=modal-keyword>shall</span> be present before the first `moof` box of the next Segment.
+- One of the following <span class=modal-keyword>should</span> be applied for any Adaptation Set that contains more
+    than one Representation:
+    - the segment duration is smaller than the anticipated client buffer size. An
+        upper bound to the client buffer size is the target latency as provided in
+        the service description. Hence, the maximum segment duration <span class=modal-keyword>shall</span> be
+        smaller than the signaled target latency and <span class=modal-keyword>should</span> be smaller than half of
+        the signaled target latency, or
+    - at least one Representation is present with `@bandwidth` value is the lowest in
+        the Adaptation Set and it contains a <b>Resync</b> element with the following
+        settings:
+
+        - the `@type` value is set to `1` or `2`.
+        - The `@dT` is set such that the value normalized by the `@timescale` of the
+            Representation is at most the signaled target latency and <span class=modal-keyword>should</span> be
+            smaller than half of the signaled target latency.
+        - `@marker` is set to `TRUE`.
+
+        The `@qualityRanking` <span class=modal-keyword>should</span> be used for this Representation with an
+        indication that quality is worse than the one of all other Representations.
+
+        If this mode is used, then in addition the following applies for all
+        Representations in Adaptation Set:
+
+        - CMAF chunks <span class=modal-keyword>shall</span> be generated such that the range of presentation times
+            contained in any CMAF chunk of the CMAF Track do not overlap with the
+            range of presentation times in any other CMAF chunk of the same CMAF
+            Track.
+        - CMAF chunks <span class=modal-keyword>shall</span> be aligned in decode and presentation time across all
+            Representations.
+
+        Additional Representations with higher values for `@bandwidth` <span class=modal-keyword>may</span> be
+        present with <b>Resync</b> set as above and permitting faster downswitching or
+        faster random access. In the latter case the `@type` value <span class=modal-keyword>may</span> be set also
+        `3`. The `@qualityRanking` <span class=modal-keyword>should</span> be used.
+
+Issue: The rules of the change request r8 (clause 9.X.4.5, item 5) for
+`@availabilityTimeOffset` and `@availabilityTimeComplete` are not included yet. They
+allow both attributes on Representation level, which [[#availability-window]] does not
+permit. The Working Group needs to decide.
+
+Note: The second option permits downswitching within Segments and Resynchronization
+within Segments. For details on content generation, refer to [[#ll-resync]].
+
+Note: Other options to support faster downswitching exist. As an example, an
+Adaptation Set with the same content <span class=modal-keyword>may</span> be provided with smaller Segment duration. The
+signaling for such an Adaptation Set is for further study.
 
 Note: The resynchronization feature was introduced in ISO/IEC
 23009-1:2020/Amd.1. As correct handling is not guaranteed by legacy DASH clients
@@ -243,7 +351,91 @@ includes:
     Adaptation Set do not align with the Segments of another (e.g. due to
     differing segment durations), or where the Segments of one Adaptation Set
     contain multiple `moof`/`mdat` pairs and the Segments of another have only a
-    single `moof`/`mdat` pair.
+    single `moof`/`mdat` pair. In particular playing back [=Low-Latency Segment
+    Adaptation Set=]s and [=Low-Latency Chunked Adaptation Set=]s at the same time
+    <span class=modal-keyword>shall</span> be supported.
+
+The client <span class=modal-keyword>should</span> be able to consume legacy low-latency content as defined in
+[[#ll-legacy]].
+
+The client <span class=modal-keyword>should</span> be able to consume DVB DASH low-latency content as defined in
+[[#ll-dvb]]. For detailed requirements on DVB-DASH clients, please refer to TS 103
+285, clause 10.20.
+
+In the following, more detailed requirements and recommendations are provided,
+assuming a DASH-IF [=Low-Latency Service Offering=] profile. Indications when
+consuming legacy low-latency content are also provided.
+
+Issue: The rules of the change request r8 for the computation of the presentation
+latency (clause 9.X.5, item 4) and for the tolerance to the target latency (item 5a) are
+not included yet. The text of r8 gives two different values for the presentation time
+anchor. The Working Group needs to decide.
+
+- The client <span class=modal-keyword>shall</span> implement means to support the service description functionality
+    (either in the DASH client signaled through MPD or by the means of an API,
+    precedence is implementation specific). The parameter interpretation is as
+    follows:
+    - If the max latency is set, the service provider indicates the maximum
+        presentation latency in milliseconds. This value indicates a content
+        provider's desire for the content not to be presented if the latency exceeds
+        the maximum latency. A client when consuming in live mode, <span class=modal-keyword>should not</span> exceed
+        the described max latency and, if it happens, inform the application that
+        this event happens. Examples to maintain the latency <span class=modal-keyword>may</span> be to switch to
+        lower available bitrates, drop certain media components, or other means to
+        maintain the latency, to the extreme to even terminate the service.
+    - If the min latency is set, the client <span class=modal-keyword>shall not</span> fall below the described min
+        latency.
+    - If the playback speed element is present, clients <span class=modal-keyword>should</span> use these tools to
+        adapt to the target latency but <span class=modal-keyword>should not</span> exceed the max/min playback
+        rates. DASH-IF low latency clients <span class=modal-keyword>should</span> implement the catch-up modes in
+        clause 10.20.6 of the DVB-DASH specification.
+- The client <span class=modal-keyword>shall</span> parse the `@availabilityTimeOffset` and <span class=modal-keyword>should</span> access Segments at
+    adjusted segment availability times (i.e., compensated by
+    `@availabilityTimeOffset`). Clients <span class=modal-keyword>shall</span> parse the `@availabilityTimeComplete`,
+    and if set to false, clients <span class=modal-keyword>should</span> request the next segment after the last HTTP
+    chunk of the previous Segment is received.
+- The Clients <span class=modal-keyword>should</span> implement an appropriate joining algorithm to support fast
+    enough random access and at the same time meet the latency constraints. The
+    following aspects <span class=modal-keyword>should</span> be considered:
+    - If random access within Segments is signaled (see the item on
+        Resynchronization Point information below), then client <span class=modal-keyword>should</span> use such
+        random access points in order to join within the joining time as well as to
+        keep the client in the target latency.
+    - If no such random Access points are present, or if they are too far spread
+        apart to meet the latency requirements, the client is recommended, depending
+        on the wall-clock time to
+        - Either download the latest available Segment from the beginning, but then
+            do seek or an accelerated decoding to reach the time. Note that this <span class=modal-keyword>may</span>
+            need a client that supports faster than real-time decoding.
+        - Or to wait for the next segment to appear if this is expected to happen
+            within the random access bounds and then request and start decoding the
+            new Segment. If the latency is too short and the client supports
+            decelerated decoding, it <span class=modal-keyword>may</span> apply this to reach the target latency.
+    - The guidelines on joining a low latency stream in DVB DASH, clause 10.20.7,
+        <span class=modal-keyword>should</span> be considered.
+    - Suitable combination of the above.
+- Clients <span class=modal-keyword>should</span> implement mechanisms to use Resynchronization Point information in
+    operation.
+    - If a <b>Resync</b> element is present, clients <span class=modal-keyword>should</span> support finding
+        Resynchronization Points in Segments using the functionality described in
+        ISO/IEC 23009-1:2020/Amd.1, Annex A.12.3.
+    - If the <b>Resync</b> element signals random access points within Segments,
+        clients <span class=modal-keyword>should</span> use this information in order to join a Representation such
+        that both, access times and latency requirements are supported. This is
+        documented in ISO/IEC 23009-1:2020/Amd.1, Annex A.12.2.
+    - If one or several Representations are available for which the client can
+        downswitch or resynchronize after losses or buffer underruns, the DASH client
+        <span class=modal-keyword>should</span> implement means for early Resynchronization in the Segment.
+- Clients <span class=modal-keyword>should</span> implement an appropriate bandwidth estimation when requesting
+    Segments that are not yet complete at the time of request. Clients <span class=modal-keyword>should</span> use
+    such an algorithm when requesting Segments of [=Low-Latency Chunked Adaptation
+    Set=]s. For more details, refer to [[#ll-client-guidelines]].
+- Clients <span class=modal-keyword>should</span> implement appropriate failover mechanisms to resume to the target
+    latency. For more details, refer to [[#ll-client-guidelines]].
+- Clients <span class=modal-keyword>should</span> implement the Buffer management and drift avoidance functions as
+    defined in clause 10.20.8 of the DVB DASH specification.
+- Clients <span class=modal-keyword>should</span> follow the Content Protection relevant recommendations and
+    guidelines as provided in Part 6.
 
 ## Guidelines for Low-Latency Service Offering (Informative) ## {#ll-guidelines}
 
@@ -298,7 +490,16 @@ equivalent rates, thus avoiding possible buffer overflow or underflow, and
 (ii) enable measuring and potentially controlling the latency between production
 of the media time and playout. The Producer Reference Time (`prft`) is defined in
 ISO/IEC 14496-12. The information <span class=modal-keyword>may</span> be provided inband as part of the Segments
-(in the `prft` box), in the MPD, or both.
+(in the `prft` box), in the MPD, or both. In the context of the low-latency DASH
+service offerings, providing information in the MPD is strongly recommended, whereas
+providing inband information is left to the deployment.
+
+Regardless, whether the inband information is present or not, it is recommended to
+provide information in the MPD for the `@wallclockTime` and the `@presentationTime`.
+
+Note that multiple producer reference time elements <span class=modal-keyword>may</span> be added, for example one to
+support measuring End-to-End Latency (EEL) (`@type="captured"`) and one to measure
+Encoding+Distribution Latency (EDL) (`@type="encoder"`).
 
 ### Service Description ### {#ll-service-description}
 
@@ -323,10 +524,26 @@ used by DASH clients for several purposes:
 - Understanding the applied chunk size and duration and hence support for rate
     adaptation.
 
-The following is recommended: provide <b>Resync</b> signalling for each [=Low-Latency
-Chunked Adaptation Set=] by adding a <b>Resync</b> element with the known parameters
-(for example, on Adaptation Set level, `@dT` providing the maximum and nominal
-duration of each chunk).
+The following is recommended:
+
+- Provide <b>Resync</b> signaling for each [=Low-Latency Chunked Adaptation Set=] by
+    adding a <b>Resync</b> element with the following parameters (if known), on
+    Adaptation Set level:
+    - `@dT` providing the maximum and nominal duration of each chunk.
+    - `@dImax` providing the maximum size of a chunk. If unknown, parameter <span class=modal-keyword>may</span> be
+        omitted.
+    - `@dImin` providing the minimum size of a chunk. If unknown, parameter <span class=modal-keyword>may</span> be
+        omitted.
+    - `@type` is set to `0` to indicate that these are CMAF chunks without any
+        promise for specific random-access capabilities beyond parsing.
+- Provide <b>Resync</b> signaling for each random-access Representation by adding a
+    <b>Resync</b> element with the following parameters, on Representation level:
+    - `@dT` providing the maximum and nominal distance of two random access points.
+    - `@dImax` providing the maximum size of the data in between the two random
+        access points. If unknown, parameter <span class=modal-keyword>may</span> be omitted.
+    - `@dImin` providing the minimum size of the data in between the two random
+        access points. If unknown, parameter <span class=modal-keyword>may</span> be omitted.
+    - `@type` is set to `1`, `2` or `3` to indicate that random access is possible.
 
 ### Fast Switching Adaptation Sets ### {#ll-fast-switching}
 
@@ -353,6 +570,11 @@ sequenceDiagram
 </pre>
 <figcaption>Fast tune-in with an Addressable Resync Representation.</figcaption>
 </figure>
+
+### Leap Second Information ### {#ll-leap-second}
+
+For details of settings and usage of Leap Second Information, please refer to
+DVB-DASH, clause 11.18.2.4.
 
 ### MPD Generation for CMAF Media ### {#ll-mpd-cmaf}
 
@@ -415,16 +637,16 @@ settings as follows:
 
 - Low-latency presentation: `-ldash 1` together with `-streaming 1` for chunked
   operation.
-- Target latency: `-target_latency &lt;TargetLatency&gt;` (in seconds).
-- UTC timing source: `-utc_timing_url &lt;UTCTime&gt;`.
+- Target latency: `-target_latency <TargetLatency>` (in seconds).
+- UTC timing source: `-utc_timing_url <UTCTime>`.
 - Addressing scheme: `-use_template 1`, with `-use_timeline 0` for `@duration`
   based addressing or `-use_timeline 1` for `SegmentTimeline`, and media segment
   names based on `$RepresentationID$-$Number$.m4s` or
   `$RepresentationID$-$Time$.m4s`.
 - Producer reference time: `-write_prft 1`.
-- Nominal segment duration: `-seg_duration &lt;SD[i]&gt;` (noting in the draft that
+- Nominal segment duration: `-seg_duration <SD[i]>` (noting in the draft that
   this could only be set globally).
-- Nominal chunk duration: `-frag_duration &lt;CD[i]&gt;` (also noted in the draft as
+- Nominal chunk duration: `-frag_duration <CD[i]>` (also noted in the draft as
   globally scoped).
 - Fragment type: `-frag_type duration` for time-based chunking (other values:
   `none`, `every_frame`, `pframes`).
@@ -435,14 +657,14 @@ settings as follows:
 - Format options for CMAF: `-format_options "movflags=cmaf"`.
 
 Note: The above guidance reflects FFmpeg 9.0 syntax validated against the DASH
-muxer. The historical command-line example in lines 388–411 uses shell variable
+muxer. The historical command-line example above uses shell variable
 expansion and may require adjustment for the installed FFmpeg version. Key
 differences from earlier FFmpeg releases:
 
 - `-ldash`, `-streaming`, `-target_latency`, `-utc_timing_url`, `-write_prft`,
   `-use_template`, `-use_timeline`, `-seg_duration`, `-frag_duration`,
   `-frag_type`, and `-adaptation_sets` are all confirmed present in FFmpeg 9.0.
-- `-export_side_data` (line 403) is a global codec option, not a DASH muxer
+- `-export_side_data` is a global codec option, not a DASH muxer
   option, and may not be required for producer reference time signalling when
   `-write_prft` is used.
 - The `-frag_type` parameter accepts enumerated values (`none`, `every_frame`,
@@ -632,17 +854,17 @@ specified within the `-adaptation_sets` parameter, overriding the global values.
 
 **Key Parameter Trade-offs:**
 
-- **Segment Duration (`-seg_duration`)**: Shorter segments reduce latency but
+- <b>Segment Duration (`-seg_duration`)</b>: Shorter segments reduce latency but
   increase manifest size and HTTP request overhead. Recommended: 1–2 seconds for
   low-latency, 0.5–1 second for ultra-low-latency.
-- **Chunk Duration (`-frag_duration`)**: Smaller chunks enable earlier playback
+- <b>Chunk Duration (`-frag_duration`)</b>: Smaller chunks enable earlier playback
   start but increase overhead. Recommended: 0.5–1.0 seconds for video, 0.5–2.0
   seconds for audio.
-- **Fragment Type (`-frag_type`)**: `duration` provides predictable timing,
+- <b>Fragment Type (`-frag_type`)</b>: `duration` provides predictable timing,
   `every_frame` minimizes latency but maximizes overhead, `none` disables chunking.
-- **Target Latency (`-target_latency`)**: Should be 2–3× the segment duration to
+- <b>Target Latency (`-target_latency`)</b>: Should be 2–3× the segment duration to
   allow for network jitter and buffering.
-- **Streaming Mode (`-streaming`)**: Set to `1` for chunked transfer encoding
+- <b>Streaming Mode (`-streaming`)</b>: Set to `1` for chunked transfer encoding
   (required for [=Low-Latency Chunked Adaptation Set=]s), `0` for complete segments.
 
 #### livesim2 Low-Latency Configuration #### {#ll-livesim2-config}
@@ -807,7 +1029,7 @@ Two backward-compatible reference profiles are described in the source:
 DASH segment and each CMAF chunk is offered as an HTTP chunk.
 
 Issue: A <b>Broadcast TV Profile</b> extension is explicitly deferred to a future
-version in both Low-Latency CR r8 (clause 6.6.4.4) and r9 (clause 9.X.6.4.4); no
+version in both Low-Latency CR r8 (clause 9.X.6.4.4) and r9; no
 normative text exists to migrate yet. Tracked as future work (see
 `rag/reports/reconcile-low-latency-r8-r9.md`).
 
