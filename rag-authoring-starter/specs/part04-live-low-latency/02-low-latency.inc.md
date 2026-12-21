@@ -147,7 +147,7 @@ A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
 - One of the following <span class=modal-keyword>shall</span> be present: the <code><b>SegmentTemplate</b>@duration</code>
     attribute, or <code><b>SegmentTemplate</b>@media</code> with `$Number$` and `$Time$`.
 
-The segment duration <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> vary more than indicated in the MPD.
+The segment duration <span class=modal-keyword>shall not</span> vary more than indicated in the MPD.
 
 Note: The producer reference time is provided at the start of the Period.
 
@@ -163,7 +163,7 @@ recommendations:
 - `@availabilityTimeComplete` and `@availabilityTimeOffset` for all
     Representations <span class=modal-keyword>shall</span> be absent, indicating that the Segments are completely
     available when requested.
-- The Segment duration <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> exceed 50% of the target latency and <span class=modal-keyword><span class=modal-keyword>should</span> not</span>
+- The Segment duration <span class=modal-keyword>shall not</span> exceed 50% of the target latency and <span class=modal-keyword>should not</span>
     exceed 30% of the target latency.
 
 A [=Low-Latency Segment Adaptation Set=] is identified by the settings above as

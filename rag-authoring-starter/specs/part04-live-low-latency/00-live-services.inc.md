@@ -139,7 +139,7 @@ definitions, aligned with ISO/IEC 23009-1, apply:
 <b>MPD information.</b> For a dynamic service without MPD updates: <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span>
 be `dynamic`; <code><b>MPD</b>@mediaPresentationDuration</code> <span class=modal-keyword>shall</span> be present, or the
 <code><b>Period</b>@duration</code> of the last Period <span class=modal-keyword>shall</span> be present; <code><b>MPD</b>@minimumUpdatePeriod</code>
-<span class=modal-keyword><span class=modal-keyword>shall</span> not</span> be present. It is recommended to provide <code><b>MPD</b>@timeShiftBufferDepth</code> and
+<span class=modal-keyword>shall not</span> be present. It is recommended to provide <code><b>MPD</b>@timeShiftBufferDepth</code> and
 <code><b>MPD</b>@suggestedPresentationDelay</code>.
 
 <b>Period information.</b> Each Period *i* is assigned a Period start time in
@@ -197,7 +197,7 @@ continuously become available and stop being available with the passage of time.
 
 An <dfn export id="dfn-availability-window">availability window</dfn> is a time span on the MPD timeline that
 determines which Media Segments clients can expect to be available. Each Adaptation
-Set has its own availability window. Services <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> define MPD attributes
+Set has its own availability window. Services <span class=modal-keyword>shall not</span> define MPD attributes
 that affect the availability window on the Representation level.
 
 <figure>
@@ -227,7 +227,7 @@ Media Segments that have their segment end point inside or at the end of the
 availability window are available [[!MPEGDASH]].
 
 Clients <span class=modal-keyword>may</span> at any point attempt to acquire any Media Segments that the MPD signals
-as available. Clients <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> attempt to acquire Media Segments that the MPD
+as available. Clients <span class=modal-keyword>shall not</span> attempt to acquire Media Segments that the MPD
 does not signal as available.
 
 Despite best efforts, DASH services occasionally fail to achieve the availability
@@ -265,13 +265,13 @@ the effective availability start time.
 </figure>
 
 Clients <span class=modal-keyword>may</span> present samples from Media Segments that overlap the time shift buffer,
-assuming no other constraints forbid it. Clients <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> present samples from Media
+assuming no other constraints forbid it. Clients <span class=modal-keyword>shall not</span> present samples from Media
 Segments that are entirely outside the time shift buffer.
 
 A dynamic presentation <span class=modal-keyword>shall</span> contain a Period that ends at or overlaps the end
 point of the time shift buffer, except when reaching the end of live content.
 
-Clients <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> allow seeking into regions of the time shift buffer that are not
+Clients <span class=modal-keyword>shall not</span> allow seeking into regions of the time shift buffer that are not
 covered by Periods.
 
 Note: DVB-DASH [[DVBDASH]] requires DVB-DASH Live players to support a minimum

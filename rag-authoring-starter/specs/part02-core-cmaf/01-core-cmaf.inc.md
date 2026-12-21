@@ -685,7 +685,7 @@ client operations through the MPD. In particular:
 - CMAF Switching Sets map to switchable DASH Representation sets; and
 - CMAF Selection Sets map to alternative media-component selections.
 
-The MPD <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> signal switching or selection capabilities that are not
+The MPD <span class=modal-keyword>shall not</span> signal switching or selection capabilities that are not
 supported by the underlying CMAF media.
 
 ## Period Connectivity ## {#period-connectivity}
@@ -979,7 +979,7 @@ Periods <span class=modal-keyword>should</span> be split when:
 - Metadata updates cannot be signalled within a single Period
 - Service operations require distinct content segments
 
-Periods <span class=modal-keyword><span class=modal-keyword>should</span> not</span> be split unnecessarily, as each Period boundary introduces
+Periods <span class=modal-keyword>should not</span> be split unnecessarily, as each Period boundary introduces
 complexity for both content authoring and client playback.
 
 ### How to Split Periods ### {#how-to-split}
@@ -1055,7 +1055,7 @@ Content authors <span class=modal-keyword>should</span>:
 
 Multi-Period content is common for ad insertion, program boundaries, blackout
 replacement, and service operations. For continuous CMAF multi-Period content,
-the Period boundary <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> require decoder reset or visible/audible disruption
+the Period boundary <span class=modal-keyword>shall not</span> require decoder reset or visible/audible disruption
 unless such discontinuity is intentionally signalled and expected by the service.
 
 A service offering continuous multi-Period CMAF content <span class=modal-keyword>should</span> ensure:
@@ -1109,9 +1109,9 @@ For static services:
 
 - <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be `static`;
 - the Media Presentation duration <span class=modal-keyword>shall</span> be determinable from the MPD;
-- <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> be present; and
+- <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>shall not</span> be present; and
 - dynamic-service-only attributes such as <code><b>MPD</b>@timeShiftBufferDepth</code> and
-    <code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword><span class=modal-keyword>should</span> not</span> be present.
+    <code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword>should not</span> be present.
 
 Client implementations <span class=modal-keyword>shall</span> ignore dynamic-only timing information if it is
 erroneously present in a static service unless a referenced profile specifies
@@ -1165,7 +1165,7 @@ ISO/IEC 23009-1 and any applicable DASH-IF part.
 
 Gaps <span class=modal-keyword>may</span> occur when a Representation has missing media for a portion of the MPD
 timeline. Gaps <span class=modal-keyword>shall</span> be signalled using the mechanisms of ISO/IEC 23009-1 and the
-selected Segment information mode. A client <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> infer media availability in
+selected Segment information mode. A client <span class=modal-keyword>shall not</span> infer media availability in
 an interval that is not signalled by the MPD or media data.
 
 Issue: The Part 2 draft has a placeholder for gap handling. Complete normative
@@ -1188,7 +1188,7 @@ where this part and ISO/IEC 23009-1 do not themselves impose such a limit.
 
 Content annotation and media-specific mapping are handled by the media parts and
 by descriptors defined in ISO/IEC 23009-1. This part defines only common
-principles: descriptors <span class=modal-keyword>shall</span> be used consistently, <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> contradict the
+principles: descriptors <span class=modal-keyword>shall</span> be used consistently, <span class=modal-keyword>shall not</span> contradict the
 media data, and <span class=modal-keyword>shall</span> provide enough information for a DASH client and the
 application to perform selection, switching, accessibility handling, and
 protection processing.
@@ -1305,7 +1305,7 @@ All units expressed in MPD fields of datatype `xs:duration` <span class=modal-ke
 * 30D = 1M (month)
 * 12M = 1Y
 
-MPD fields having datatype `xs:duration` <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> use the year and month units and <span class=modal-keyword>should</span> be expressed as a count of seconds, without using any of the larger units.
+MPD fields having datatype `xs:duration` <span class=modal-keyword>shall not</span> use the year and month units and <span class=modal-keyword>should</span> be expressed as a count of seconds, without using any of the larger units.
 
 
 # Open Issues and Work Items # {#open-issues}
