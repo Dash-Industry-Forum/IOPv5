@@ -1,0 +1,11 @@
+﻿r8 clause,number,caption,r8 page,result,note
+9.X.1,Figure 1,Different latencies and delays relevant for low-latency distribution,3,missing,Not mentioned in the draft
+9.X.2,Figure 2,Typical DASH-IF Low-Latency Architecture,4,missing,Issue in the draft: redraw the figure
+9.X.2,Figure 3,Basic operation flow Low-Latency DASH,5,missing,Not mentioned in the draft
+9.X.6.2.7,Figure X.X,Extended Client Model with service description,17,missing,Not mentioned in the draft
+9.X.6.3.2,Table 1,Configuration Parameters needed for ABR Encoder and DASH Packager,18,missing,Issue in the draft: migrate the tables
+9.X.6.3.4,Table 2,Proposed Default Parameters,20,missing,Issue in the draft: migrate the tables
+9.X.6.3.5,Table 3,MPD Mapping of Low-Latency Specific Service Parameters,22,missing,"Issue in the draft: migrate the tables. Contradicts item 5b of 9.X.4.5, see P1"
+9.X.6.3.6,Table 4,FFmpeg Settings for LL-DASH,24,as a list,The draft has the settings as a list
+9.X.6.3.7,Table X,Example Setting for LL-DASH,26,missing,Not mentioned in the draft
+,(none),Fast tune-in with an Addressable Resync Representation,,only in the draft,Not in r8
