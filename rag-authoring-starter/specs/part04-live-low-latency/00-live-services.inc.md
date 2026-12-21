@@ -195,7 +195,7 @@ Segment can be started and successfully performed to completion by a client
 [[!MPEGDASH]]. During playback of a dynamic presentation, new Media Segments
 continuously become available and stop being available with the passage of time.
 
-An <dfn export>availability window</dfn> is a time span on the MPD timeline that
+An <dfn export id="dfn-availability-window">availability window</dfn> is a time span on the MPD timeline that
 determines which Media Segments clients can expect to be available. Each Adaptation
 Set has its own availability window. Services <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> define MPD attributes
 that affect the availability window on the Representation level.
@@ -237,7 +237,7 @@ implement appropriate retry/fallback behavior.
 
 ### Time Shift Buffer ### {#time-shift-buffer}
 
-The <dfn export>time shift buffer</dfn> is a time span on the MPD timeline that defines
+The <dfn export id="dfn-time-shift-buffer">time shift buffer</dfn> is a time span on the MPD timeline that defines
 the set of Media Segments that a client is allowed to present at the current moment
 in time according to the wall clock (`now`).
 
@@ -288,7 +288,7 @@ buffer. It is legal for a client to present Media Segments as soon as they overl
 the time shift buffer, yet such Media Segments might not yet be available.
 
 The mechanism that allows DASH clients to resolve this conflict is the
-<dfn export>presentation delay</dfn>, which decreases the time shift buffer by moving its
+<dfn export id="dfn-presentation-delay">presentation delay</dfn>, which decreases the time shift buffer by moving its
 end point into the past, creating an <dfn export>effective time shift buffer</dfn> with a
 reduced duration.
 
