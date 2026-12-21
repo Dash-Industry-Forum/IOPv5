@@ -21,6 +21,7 @@ from urllib.parse import unquote
 
 import template
 
+OLD_ADDRESS = "https://dashif.org/Guidelines/iop-v5/"      # used in links between the parts
 OLD_PREVIEW = "previews/tstockhammer-rag-workflow"
 REF = re.compile(r'(\s(?:href|src)=)(?:"([^"]*)"|([^\s">]+))')
 STYLE = """body{font:1rem/1.5 system-ui,sans-serif;color:#1b1f24;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
@@ -44,14 +45,17 @@ def page(title: str, body: str, head: str = "") -> str:
             f"<title>{html.escape(title)}</title>\n<style>{STYLE}</style>\n{body}\n")
 
 
-def forward(target: str, title: str) -> str:
+def forward(target: str, title: str, clause: str | None = None) -> str:
     """A page that sends the browser to target and keeps the #clause part of the address.
+
+    clause: where an address with a #clause goes instead. The page of a published version
+    only offers the PDF, so clauses are found in the web edition.
 
     GitHub Pages cannot send HTTP redirects. Without JavaScript the reader gets a link.
     """
     return page(title, f'<p>This document has moved: <a href="{target}">{html.escape(title)}</a></p>',
                 f'<link rel="canonical" href="{target}">\n'
-                f"<script>location.replace({json.dumps(target)} + location.hash)</script>\n")
+                f"<script>location.replace((location.hash ? {json.dumps(clause or target)} : {json.dumps(target)}) + location.hash)</script>\n")
 
 
 def version_page(doc: dict, item: dict, pdf: str) -> str:
@@ -79,6 +83,7 @@ def history_page(doc: dict) -> str:
 def rewrite(text: str, up: str, docs: list[dict]) -> str:
     """Point links between the built files to the new addresses."""
     for doc in docs:
+        text = text.replace(f'href="{OLD_ADDRESS}{doc["folder"]}.html', f'href="{doc["folder"]}.html')
         text = text.replace(f'href="{doc["folder"]}.html', f'href="{up}{address(doc)}/draft/')
         text = text.replace(f'href="index.html#{template.anchor(doc)}"', f'href="{up}{address(doc)}/versions/"')
         for item in versions(doc):
@@ -116,9 +121,9 @@ def assemble(dist: Path, site: Path, pdfs: Path | None) -> None:
             write(here / item["version"] / "index.html", version_page(doc, item, pdf))
         write(here / "versions/index.html", history_page(doc))
         latest = f"{doc['published']['version']}/" if "published" in doc else "draft/"
-        write(here / "index.html", forward(latest, template.label(doc)))
+        write(here / "index.html", forward(latest, template.label(doc), "draft/"))
         # Addresses in use before this structure existed.
-        write(site / f"{folder}.html", forward(f"{address(doc)}/", template.label(doc)))
+        write(site / f"{folder}.html", forward(f"{address(doc)}/", template.label(doc), f"{address(doc)}/draft/"))
         write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../{address(doc)}/draft/", template.label(doc)))
     write(site / OLD_PREVIEW / "index.html", forward("../../", data["series"]))
 

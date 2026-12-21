@@ -6,8 +6,8 @@ Every word, number and table cell of the PDF from the foreword to Annex B was co
 
 | Line | Clause | Class | Reason |
 |---|---|---|---|
-| R006, R009, R023 | 4.2, 4.3.2 | editorial | The table number is replaced by a link with the table title; see below. |
-| R068 | Table 5-6 | editorial | The identifier ending in "2012" is broken over two lines in the PDF ("20" and "12"). |
+| R014, R017, R031 | 4.2, 4.3.2 | editorial | The table number is replaced by a link with the table title; see below. |
+| R076 | Table 5-6 | editorial | The identifier ending in "2012" is broken over two lines in the PDF ("20" and "12"). |
 
 No line is "missing". The lines in `additions.csv` are the same four sentences.
 

@@ -6,11 +6,11 @@ There is no **agreed change**, no **new proposal** and nothing known as **lost b
 
 | Row | Clause | Result | Reason |
 |---|---|---|---|
-| R001, R004 | 3.1 | missing | The text is there. The tool skips the defined terms (see README, point 5), and it reads several definitions as one sentence |
-| R002, R003 | 3.1 | changed | Same reason |
-| R156 | 5.6.5, Table 4, `@profiles` | changed | The narrow PDF cell breaks the values ("da shif", "201 9"). The line break is repaired |
-| R177 | 5.6.5 | changed | Caption of Figure 6. The number is generated |
-| R225 | 5.7.3 | changed | The list mark "ii." is generated, so the tool ends the sentence earlier |
+| R009, R012 | 3.1 | missing | The text is there. The tool skips the defined terms (see README, point 5), and it reads several definitions as one sentence |
+| R010, R011 | 3.1 | changed | Same reason |
+| R164 | 5.6.5, Table 4, `@profiles` | changed | The narrow PDF cell breaks the values ("da shif", "201 9"). The line break is repaired |
+| R185 | 5.6.5 | changed | Caption of Figure 6. The number is generated |
+| R233 | 5.7.3 | changed | The list mark "ii." is generated, so the tool ends the sentence earlier |
 
 ## Differences in presentation
 

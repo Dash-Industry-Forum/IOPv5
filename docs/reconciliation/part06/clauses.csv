@@ -1,7 +1,13 @@
 ﻿published clause,title,words,draft clause,draft title,anchor,published words kept,draft words added,same number
+,Intellectual Property Rights,341,,Intellectual Property Rights,ipr,0%,0%,yes
+,Foreword,14,,Foreword,foreword,100%,0%,yes
+,Modal verbs terminology,56,,Modal verbs terminology,ipr-modal-verbs,100%,0%,yes
 ,Executive summary,101,,Executive summary,exec_summary,100%,0%,yes
 ,Introduction,146,,Introduction,introduction,100%,0%,yes
 1,Scope,157,1,Scope,Scope,100%,0%,yes
+2,References,0,2,References,doc-references,100%,0%,yes
+2.1,Normative references,297,2.1,Normative references,normative-references,100%,0%,yes
+2.2,Informative references,143,2.2,Informative references,informative-references,100%,0%,yes
 3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",Definition,100%,0%,yes
 3.1,Terms,23,3.1,Terms,Terms,100%,0%,yes
 3.2,Symbols,1,3.2,Symbols,Symbols,100%,0%,yes
@@ -41,5 +47,5 @@
 11.4,Constraints on transport,33,11.4,Constraints on transport,ECCPConstraintsTransport,100%,0%,yes
 11.5,Constraints on access control,158,11.5,Constraints on access control,ECCPConstraintsAccess,100%,0%,yes
 11.6,Client requirements,26,11.6,Client requirements,ECCPClient,100%,0%,yes
-11.7,Examples,449,11.7,Examples,ECCPExample,100%,0%,yes
 A,XML schema for DASH-IF MPD extensions,206,A,XML schema for DASH-IF MPD extensions,XMLSchema,100%,0%,yes
+B,Change History,29,B,Change History,change-history,100%,17%,yes

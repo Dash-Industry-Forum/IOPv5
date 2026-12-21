@@ -4,13 +4,11 @@
 
 | Check | Result |
 |---|---|
-| Clauses | 30 compared by the tool, all 30 present with the same number |
-| Sentences with modal verbs | 27 compared by the tool: 27 identical, 0 changed, 0 missing |
+| Clauses | 41 compared by the tool, all 41 present with the same number |
+| Sentences with modal verbs | 46 compared by the tool: 46 identical, 0 changed, 0 missing |
 | All words, clauses 1 to 7, Annexes A and X | Same words in the same order, apart from the entries in `differences.md` |
 | Figures | 2 of 2, original vector drawings from the PDF |
 | Tables | 3 of 3, all cells |
-
-The tool skips clauses 2, 4, 5.4 (introduction), 6, Annex A and Annex X, because their titles look like front matter to it. They were compared with a separate word comparison and by eye.
 
 The tool reports less than 100 % for clauses 5.1 and 5.3, because labels inside the figures count as text in the PDF. Nothing is missing there.
 
@@ -52,9 +50,7 @@ The links still work. Only the visible words are wrong. Nothing was changed outs
 | File | Line | Now | Correct |
 |---|---|---|---|
 | `specs/part02` to `part11` and `part13`, `.bs` file | 13 | "Annex A: Document Status" | "Annex Z: Document Status" |
-| `specs/part12-conformance-reference-tools/*.bs` | 15 | "Annex A: Document Status" | "Annex Z: Document Status" |
 | `specs/part02` to `part11`, `.bs` file | 15 | "Part 1 §1.4 Contributing and Reviewing" | "Part 1 Annex Z.5 Contributing and Reviewing" |
-| `specs/part12-conformance-reference-tools/*.bs` | 17 | "Part 1 §1.4 Contributing and Reviewing" | "Part 1 Annex Z.5 Contributing and Reviewing" |
 | `specs/part13-feature-inventory/*.bs` | 15 | "Part 1 Annex A.1.4 Contributing and Reviewing" | "Part 1 Annex Z.5 Contributing and Reviewing" |
 | `README.md` | 111 | "Part 1 §1 for versioning" | "Part 1 Annex Z.1" |
 | `README.md` | 153 | "Part 1 §4 (DASH-IF Registries)" | "Part 1 Annex Y" |

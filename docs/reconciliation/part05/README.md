@@ -11,8 +11,8 @@ The specification text is now the published text of version 5.0.0, word for word
 
 | Check | Earlier draft | Now |
 |---|---|---|
-| Published words kept | 31.9 % | 96.5 % |
-| Sentences with a modal verb (260 published) | 36 identical, 85 changed, 139 missing | 257 identical, 3 changed, 0 missing |
+| Published words kept | 31.9 % | 94.7 % |
+| Sentences with a modal verb (268 published) | 36 identical, 85 changed, 139 missing (of 260; counted without the front clauses) | 265 identical, 3 changed, 0 missing |
 | Clause numbers (build with `--template`) | – | all numbered clauses as published |
 | Figures | 7 redrawn, with other content | 7 originals |
 | Tables | 4 rebuilt, 1 as plain example | 5 as published |

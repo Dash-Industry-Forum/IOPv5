@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-WORKTREE = Path(__file__).parent.parent
+WORKTREE = Path(__file__).parent.parent.parent
 SPECS_DIR = WORKTREE / "specs"
 
 # Heading pattern: ## Title ## {#id} or ### Title ### {#id} etc.

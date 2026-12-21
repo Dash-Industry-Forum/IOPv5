@@ -1,9 +1,13 @@
 ﻿published clause,title,words,draft clause,draft title,anchor,published words kept,draft words added,same number
-,Tables,0,,,,100%,,no
-,Examples,0,,,,100%,,no
+,Intellectual Property Rights,340,,Intellectual Property Rights,ipr,0%,0%,yes
+,Foreword,14,,Foreword,foreword,100%,0%,yes
+,Modal verbs terminology,56,,Modal verbs terminology,ipr-modal-verbs,100%,0%,yes
 ,Executive summary,126,,Executive summary,exec_summary,100%,0%,yes
 ,Introduction,65,,Introduction,intro,100%,0%,yes
 1,Scope,188,1,Scope,scope,100%,0%,yes
+2,References,0,2,References,doc-references,100%,0%,yes
+,Normative references,140,2.1,Normative references,normative-references,100%,0%,no
+,Informative references,129,2.2,Informative references,informative-references,100%,0%,no
 3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",definitions,100%,0%,yes
 ,Terms,30,3.1,Terms,terms,100%,0%,no
 ,Symbols,11,3.2,Symbols,symbols,100%,0%,no

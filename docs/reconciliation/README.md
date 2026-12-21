@@ -46,6 +46,8 @@ python tools/reconciliation/compare_published.py PUBLISHED.pdf OUT/partNN-name.h
 python tests/run_mpd_tests.py
 ```
 
+In `clauses.csv`, "Intellectual Property Rights" always shows 0 %. Its text is there, but the web edition has it under the sub-heading "Disclaimer". This lowers the total share of words kept. The sentences are compared correctly.
+
 Target: no `missing` line in `requirements.csv` and every `changed` line explained in `differences.md`. Then look at the pages in a browser next to the PDF. The tool compares words; numbers in tables, formulas and figures need a person.
 
 A part is called "Published" in HTML only after its editor has confirmed this comparison.

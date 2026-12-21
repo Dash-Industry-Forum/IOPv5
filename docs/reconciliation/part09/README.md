@@ -1,6 +1,6 @@
 # Part 9 (Text): comparison with version 5.0.0
 
-**Result:** the text follows the published version 5.0.0 word for word, with the same clause order and clause numbers. All 27 sentences with modal verbs are identical. The editor has not yet confirmed the comparison.
+**Result:** the text follows the published version 5.0.0 word for word, with the same clause order and clause numbers. All 36 sentences with modal verbs are identical. The editor has not yet confirmed the comparison.
 
 | Source | |
 |---|---|

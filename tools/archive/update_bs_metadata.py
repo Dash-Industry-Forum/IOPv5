@@ -11,7 +11,7 @@ Run from the repository root.
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parent.parent.parent
 SPECS = ROOT / "specs"
 
 # Part number extraction from shortname

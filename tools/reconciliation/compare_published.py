@@ -18,8 +18,9 @@ import csv, difflib, html, re, sys
 from pathlib import Path
 
 MODAL = re.compile(r"\b(shall|should|must|may|can(?:not)?|recommended|required|optional|mandatory)\b", re.I)
-FRONT = re.compile(r"^(Contents|Intellectual Property|IPR|Disclaimer|Foreword|Modal verbs|References|Index|Conformance|"
-                   r"Table of Contents|Issues Index|Terms defined|DASH-IF Interoperability Points|DASH-IF IOP|Change History|Normative references$|Informative references$)", re.I)
+# Cover, contents and generated lists only. Everything with text of its own is compared.
+FRONT = re.compile(r"^(Contents$|Table of Contents$|Tables$|Examples$|Index$|Issues Index$|Terms defined |DASH-IF IOP-?\d|"
+                   r"DASH-IF Interoperability Points;)", re.I)
 HEAD = re.compile(r"^((?:\d+|[A-Z])(?:\.\d+)*)\.?\s+(\S.*)$")
 
 

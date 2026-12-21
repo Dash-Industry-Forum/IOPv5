@@ -4,7 +4,7 @@ No sentence of clauses 1 to 11 was added, removed or changed. No error of the pu
 
 | No. | Place | Published | Here | Class |
 |---|---|---|---|---|
-| 1 | Captions of Tables 6-1 and 7-1 (R007 and R064 in `requirements.csv`), 6-2 and 10-1 | Number typed in the caption: "Table 6-1 Recommended usage ..." | Number is generated | editorial |
+| 1 | Captions of Tables 6-1 and 7-1 (R015 and R072 in `requirements.csv`), 6-2 and 10-1 | Number typed in the caption: "Table 6-1 Recommended usage ..." | Number is generated | editorial |
 | 2 | References to tables and examples | "Table 6-1", "Example 9-1" | The same words, as a link. The generated numbers are different, see below | editorial |
 | 3 | 7.2.1 | "Same as 6.2.1." | Link that shows the number and the title: "§ 6.2.1 Dispatch mode selection" | editorial |
 | 4 | Citations | [1] to [4], [i.1], [i.2] | [MPEGDASH], [ISOBMFF], [MPEGCMAF], [MPEGB18], [SCTE35], [SCTE214-1]. The lists in clause 2 keep the published order and wording | editorial |

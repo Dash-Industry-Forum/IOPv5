@@ -7,13 +7,13 @@
 | | Published PDF | HTML |
 |---|---|---|
 | Clauses with the same number and title | 55 | 55 |
-| Sentences with modal verbs | 129 | 125 identical, 4 changed (editorial), 0 missing |
+| Sentences with modal verbs | 137 | 133 identical, 4 changed (editorial), 0 missing |
 | Tables | 17 (15 with caption) | 17 (15 with caption) |
 | Figures | 0 | 0 |
 | Code or XML examples in blocks | 0 | 0 |
 | Short examples inside table cells | 3 | 3 |
 
-The comparison tool counts 56 clauses. One of them is the list of tables after the table of contents.
+The comparison tool counts 61 clauses, because it includes the clauses without a number.
 
 ## Sources
 
