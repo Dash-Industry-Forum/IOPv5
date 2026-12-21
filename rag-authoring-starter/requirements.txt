@@ -1,18 +1,13 @@
-# Optional dependencies for the RAG authoring toolchain.
+# Direct dependencies of the IOPv5 authoring toolchain, pinned to verified versions.
 #
-# The tools are designed to degrade gracefully:
-#   - build_inventory.py and the RAG index/query tools run with stdlib only.
-#   - Text extraction and nicer YAML parsing need the packages below.
+# Install from requirements.lock, not from this file:
+#   python tools/env/setup_env.py
 #
-# Install with:  pip install -r requirements.txt
+# After changing a pin, regenerate the lock (see docs/building.md) and rebuild
+# all parts. Bikeshed 9 and mcp 2 are known to break this toolchain; see
+# docs/decisions/0006-pinned-reproducible-toolchain.md.
 
-PyYAML>=6.0        # richer sources.yaml parsing (fallback parser used otherwise)
-python-docx>=1.1   # DOCX text extraction (tools/ingest/extract_text.py)
-pypdf>=4.0         # PDF text extraction (tools/ingest/extract_text.py)
-
-# Authoring / publication build:
-bikeshed>=7.1      # spec build (specs/<part>/<part>.bs -> HTML)
-wincertstore; sys_platform == "win32"   # export Windows trust store for the corporate CA bundle
-
-# Optional, for a stronger index/embedding backend (not required):
-# scikit-learn>=1.3
+PyYAML==6.0.5        # sources.yaml and registry parsing
+python-docx==1.2.0   # DOCX text extraction (tools/ingest/extract_text.py)
+pypdf==7.4.2        # PDF text extraction (tools/ingest/extract_text.py)
+bikeshed==8.0.3      # spec build (specs/<part>/<part>.bs -> HTML)
