@@ -1,8 +1,26 @@
+<h2 class="no-num" id="introduction">Introduction</h2>
+This document is Part 6 of a multipart set of documents, collectively called “IOP V5”. All the parts are:
+
+1. Overview, architecture and interfaces
+2. Core principles and CMAF mapping
+3. DASH on-demand services
+4. DASH live and low-latency live services
+5. Ad insertion and content replacement
+6. Content protection (this document)
+7. Video
+8. Audio
+9. Text
+10. Events
+11. Additional functionalities
+12. Conformance and reference tools
+
+The guidelines defined in this document support the creation of protected interoperable services for video distribution based on MPEG-DASH and related standards. These guidelines are provided in order to address DASH-IF members' needs and industry best practices. The guidelines support the implementation of conforming service offerings as well as DASH client implementations.
+
+While alternative interpretations may be equally valid in terms of standards conformance, services and clients created following the guidelines defined in this document can be expected to exhibit highly interoperable behavior between different implementations.
+
 # Scope # {#Scope}
 This document is an update to the "Content Protection and Security" section of the DASH-IF IOP Guidelines version 4.3. The scope remains the same, giving guidelines for interoperable behaviors of clients in front of well formed encrypted content. Some updates have been made. This means:
 * Updated encrypted content constraints for supporting CMAF. This includes the addition of the cbcs scheme support and recommendation for encrypting content when available using both cbcs and cenc protection schemes.
-
-Note: ETSI TS 103 285 [[DVBDASH]] (the "DVB-DASH" profile) defines its own content protection constraints for `cenc` protected content, including CENC signalling, key rotation, and HDCP output control. Alignment notes with DVB-DASH are provided in the relevant clauses below.
 
 In addition, this document introduces:
 * The DASH-IF XML schema where three elements are defined. These elements are namely the <b>`Laurl`</b> (License acquisition server URL), the <b>`Certurl`</b> (Certificate acquisition server URL), and the <b>`Authzurl`</b> (Authorization server URL).
@@ -214,8 +232,6 @@ Some DRM system implementations support both protection schemes. Even when this 
 Representations in the same adaptation set shall use the same protection scheme. Representations in different adaptation sets may use different protection schemes. If both protection schemes are used in the same period, all encrypted representations in that period shall be provided using both protection schemes.
 
 Representations that contain the same media content using different protection schemes should use different content keys. This protects against some cryptographic attacks [[EncryptionModes]].
-
-Note: ETSI TS 103 285 [[DVBDASH]] requires protected content to use the `cenc` protection scheme exclusively; `cbcs`-only content is not guaranteed to be supported by a DVB-DASH client. Services that need to serve both DVB-DASH and non-DVB-DASH players should provide `cenc`-protected representations for DVB-DASH compatibility, using `cbcs` only as an additional, non-exclusive protection scheme per [[#Encryption]].
 
 # Content protection constraints for the MPD # {#MPDConstraints}
 ## Introduction ## {#MPDConstraints-Introduction}
@@ -527,8 +543,6 @@ The <b>`ContentProtection`</b> descriptor provides the description of the DRM sy
 [[!MPEGDASH]] clause 5.8.5.14 defines an <b>`OutputProtection`</b> descriptor for HDCP with `@schemeIdUri="urn:mpeg:dash:output-protection:hdcp:2020"` and `@value` equal to the minimum HDCP version that a device shall enforce for the representations it is associated with. An <b>`MPD`</b> may contain this element and if present, it shall be defined at the <b>`AdaptationSet`</b> level. If a DASH client selects several adaptation sets for playback that have each an <b>`OutputProtection`</b> element, it shall enforce the highest HDCP version among those present in the different <b>`OutputProtection`</b> descriptors.
 
 NOTE: It is very likely that the highest HDCP version is requested for the adaptation set containing the representations with the highest resolution.
-
-Note: ETSI TS 103 285 [[DVBDASH]] defines its own HDCP output-control signalling using an <b>`EssentialProperty`</b> or <b>`SupplementalProperty`</b> descriptor with `@schemeIdUri="urn:dvb:dash:hdcp:2017"` and `@value` equal to the minimum required HDCP version, predating the [[!MPEGDASH]] `OutputProtection` descriptor used in this clause. Services that need to remain compatible with DVB-DASH players should signal both the DVB-DASH-specific descriptor and the [[!MPEGDASH]] `OutputProtection` descriptor with equivalent values.
 
 Below is a snippet of an <b>`MPD`</b> showing two adaptation sets with different required required HDCP version. A device consuming only the adaptation set with `@id="1"` shall enfoce HDCP 1.4 at minimum while a device consuming both adaptation sets shall enforce HDCP 2.3 at minimum.
 

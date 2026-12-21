@@ -4,25 +4,6 @@
   normalized into the IOPv5 part structure.
 -->
 
-# Migration Notes # {#migration-notes}
-
-This Part 6 draft is seeded from the DASH-IF `Guidelines-Security` repository,
-which is treated as the migration source for the current content-protection text.
-The immediate objective is to preserve the existing technical chapter structure
-and published content while aligning metadata, publication paths, and part-level
-editorial management with the IOP v5 multi-part publication.
-
-The standalone repository currently uses the DASH-IF specs builder container for
-HTML publication and GitHub Pages deployment. Its publication workflow builds via
-`make -f /tools/Makefile spec SRC=Guidelines-Security.bs.md NAME=Guidelines-Security`
-in the shared DASH-IF container image. The published standalone site also exposes
-an accompanying PDF output, indicating that PDF generation is likely provided by
-that shared builder environment rather than a repository-local script alone. That
-build path should be evaluated as an intermediate PDF option for Part 6 while
-Metanorma remains under investigation as the preferred long-term PDF/DOC
-generation path.
-
-
 # Open Issues and Work Items # {#open-issues}
 
 
@@ -47,6 +28,8 @@ generation path.
   <caption>Part 6 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>5.1.0<td>2025-12-08<td>Publication of version 5.1.0
+    <tr><td>5.0.0<td>2022-01-04<td>Publication of version 5.0.0
         <tr><td>0.2<td>Imported<td>Imported the standalone Guidelines-Security Bikeshed chapters, bibliography, and image assets into the IOP v5 Part 6 structure.
     <tr><td>0.1<td>Initial<td>Created initial Bikeshed/Markdown shell for Part 6.
 
