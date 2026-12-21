@@ -27,7 +27,7 @@ SPECS = ROOT / "specs"
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 IMAGE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 NOT_RENDERED = re.compile(r"<!--.*?-->|```.*?```|`[^`\n]*`", re.S)
-HTML_IMAGE = re.compile(r"<img\b[^>]*?\bsrc\s*=\s*[\"']?([^\"'\s>]+)", re.I)
+HTML_IMAGE = re.compile(r"""<img\b[^>]*?\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^"'\s>]+))""", re.I)
 HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 MODALS = ("shall", "should", "may", "must", "shall not", "should not")
 
@@ -69,7 +69,7 @@ def check_file(path: Path) -> list[str]:
         if not exists_exact(path.parent, target):
             issues.append(f"{rel}: broken link target -> {target}")
     for match in HTML_IMAGE.finditer(NOT_RENDERED.sub("", text)):
-        target = match.group(1)
+        target = next(g for g in match.groups() if g is not None)
         if not is_external(target) and not target.startswith("data:") and not exists_exact(path.parent, target):
             issues.append(f"{rel}: missing image -> {target}")
 
