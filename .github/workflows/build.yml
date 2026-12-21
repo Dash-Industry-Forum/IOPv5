@@ -67,7 +67,10 @@ jobs:
           echo part07-video > released.txt
           python publication/tools/build_all.py --template --only released.txt --out release-test --die-on warning
           python publication/tools/assemble_site.py release-test release-site --only released.txt
-          ! grep -rqi "feature inventory</h1>\|6th.edition" release-site/part-* || { echo "Unreleased content in the release"; exit 1; }
+          drafts=$(cd release-site && ls -d */draft | sort | tr '\n' ' ')
+          [ "$drafts" = "part-7/draft " ] || { echo "Drafts in the release other than Part 7: $drafts"; exit 1; }
+          ! grep -rqi "6th.edition" release-site || { echo "Unreleased content in the release"; exit 1; }
+          ! grep -qi "working draft 0\." release-site/index.html || { echo "The home page shows data of unreleased drafts"; exit 1; }
 
       - name: Upload the documents
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

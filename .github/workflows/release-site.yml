@@ -67,7 +67,7 @@ jobs:
           head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha) || stop "The head of main cannot be read."
           [ "$COMMIT" = "$head" ] || stop "main has moved on to $head."
           [ "$CONFIRM" = "publish" ] || stop "The confirmation word is missing."
-          if rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/github-pages"); then
+          if rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/github-pages" 2>rest-error); then
             jq -e '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?] | length > 0' <<<"$rules" >/dev/null \
               || stop "The github-pages environment has no required reviewer."
             jq -e '[.protection_rules[]? | select(.type == "required_reviewers") | .prevent_self_review] | length > 0 and all(. == true)' <<<"$rules" >/dev/null \
@@ -80,6 +80,7 @@ jobs:
               || stop "The branch rule of the github-pages environment cannot be read."
             [ "$branches" = "main" ] || stop "The github-pages environment must accept main only, not: $branches"
           else
+            grep -q "HTTP 404" rest-error || stop "The protection of the github-pages environment cannot be read: $(cat rest-error)"
             # The organisation hides the environment settings from the REST API. GraphQL shows
             # the reviewers and the self-review rule, but not the administrator bypass or the
             # branch names; those are checked by hand before each release (docs/publication/safety.md).

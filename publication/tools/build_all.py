@@ -145,7 +145,7 @@ def main() -> int:
 
     if not args.part:
         note = "Not released yet" if args.only else "Not in this build"
-        (out_dir / "index.html").write_text(template.landing(built, note), encoding="utf-8")
+        (out_dir / "index.html").write_text(template.landing(built, note, release=bool(args.only)), encoding="utf-8")
 
     print(f"\nBuilt {len(built)} spec(s); {len(failed)} failed.")
     if failed:

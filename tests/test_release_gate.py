@@ -27,7 +27,8 @@ case "$2" in
   graphql) [ "$FAKE_GQL" != fail ] || exit 1; echo "$FAKE_GQL";;
   */commits/main) echo "$FAKE_HEAD";;
   */deployment-branch-policies) [ "$FAKE_BRANCHES" != fail ] || exit 1; echo "$FAKE_BRANCHES";;
-  */environments/github-pages) [ "$FAKE_RULES" != fail ] || exit 1; echo "$FAKE_RULES";;
+  */environments/github-pages) [ "$FAKE_RULES" != fail ] || exit 1
+    [ "$FAKE_RULES" != 404 ] || { echo "gh: Not Found (HTTP 404)" >&2; exit 1; }; echo "$FAKE_RULES";;
   *) exit 9;;
 esac
 """
@@ -65,7 +66,7 @@ class Gate(unittest.TestCase):
         self.assertEqual(gate(RESTORE="site-2026-08-13"), (True, ""))
 
     def test_rules_from_graphql_pass_with_a_warning(self):
-        passed, output = gate(rules="fail", FAKE_GQL=json.dumps(GQL))
+        passed, output = gate(rules="404", FAKE_GQL=json.dumps(GQL))
         self.assertTrue(passed, output)
         self.assertIn("Confirm them on the settings page", output)
 
@@ -78,6 +79,7 @@ class Gate(unittest.TestCase):
             "main moved on": (dict(FAKE_HEAD="b" * 40), "moved on"),
             "no confirmation": (dict(CONFIRM=""), "confirmation"),
             "settings unreadable": (dict(rules="fail"), "cannot be read"),
+            "REST error other than 404": (dict(rules="fail", FAKE_GQL=json.dumps(GQL)), "cannot be read"),
             "no reviewer": (dict(rules=changed(protection_rules=[])), "no required reviewer"),
             "empty reviewer list": (dict(rules=changed(protection_rules=[{**reviewer, "reviewers": []}])), "no required reviewer"),
             "self-review": (dict(rules=changed(protection_rules=[{**reviewer, "prevent_self_review": False}])), "could approve it"),
@@ -85,12 +87,12 @@ class Gate(unittest.TestCase):
             "every branch": (dict(rules=changed(deployment_branch_policy=None)), "selected branches"),
             "extra branch": (dict(FAKE_BRANCHES="main,draft"), "main only"),
             "branch rule unreadable": (dict(FAKE_BRANCHES="fail"), "cannot be read"),
-            "GraphQL: no reviewer": (dict(rules="fail", FAKE_GQL=json.dumps(GQL[:1])), "no required reviewer"),
-            "GraphQL: reviewer list empty": (dict(rules="fail", FAKE_GQL=json.dumps(
+            "GraphQL: no reviewer": (dict(rules="404", FAKE_GQL=json.dumps(GQL[:1])), "no required reviewer"),
+            "GraphQL: reviewer list empty": (dict(rules="404", FAKE_GQL=json.dumps(
                 [GQL[0], {**GQL[1], "reviewers": {"totalCount": 0}}])), "no required reviewer"),
-            "GraphQL: self-review": (dict(rules="fail", FAKE_GQL=json.dumps([GQL[0], {**GQL[1], "preventSelfReview": False}])), "could approve it"),
-            "GraphQL: every branch": (dict(rules="fail", FAKE_GQL=json.dumps(GQL[1:])), "selected branches"),
-            "GraphQL: no environment": (dict(rules="fail", FAKE_GQL=""), "cannot be read"),
+            "GraphQL: self-review": (dict(rules="404", FAKE_GQL=json.dumps([GQL[0], {**GQL[1], "preventSelfReview": False}])), "could approve it"),
+            "GraphQL: every branch": (dict(rules="404", FAKE_GQL=json.dumps(GQL[1:])), "selected branches"),
+            "GraphQL: no environment": (dict(rules="404", FAKE_GQL=""), "cannot be read"),
             "restore: odd name": (dict(RESTORE="../site"), "Not the name of an earlier site"),
         }
         for name, (change, message) in cases.items():
