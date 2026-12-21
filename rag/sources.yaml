@@ -78,6 +78,24 @@ sources:
     canonical_url: "https://dashif.org/guidelines/iop-v5#part-6-content-protection-and-security"
     tags: [dash-if, iop, v5, part6, content-protection, drm, cenc, cbcs]
 
+  - id: dashif-iop-v5-part7-v5-1
+    title: "DASH-IF IOP v5.1 Part 7: Video"
+    type: specification
+    status: published
+    target_part: part07-video
+    corpus_path: rag/corpus/published/DASH-IF-IOP-Part-7-v5.1.0-Video.pdf
+    canonical_url: "https://dashif.org/guidelines/iop-v5#part-7-video"
+    tags: [dash-if, iop, v5, part7, video, cmaf, hdr, lcevc]
+
+  - id: dashif-iop-v5-part10
+    title: "DASH-IF IOP v5 Part 10: Events and Timed Metadata"
+    type: specification
+    status: published
+    target_part: part10-events
+    corpus_path: rag/corpus/published/DASH-IF-IOP-Part10-v5.0.0.pdf
+    canonical_url: "https://dashif.org/guidelines/iop-v5#part-10-events"
+    tags: [dash-if, iop, v5, part10, events, timed-metadata]
+
   - id: iso-iec-23000-19-2024
     title: "ISO/IEC 23000-19:2024 CMAF"
     type: external-standard
@@ -159,6 +177,8 @@ sources:
     canonical_url: ""
     tags: [dash-if, iop, v5, part12, conformance, reference-tools, dashjs, livesim2, draft]
 
+  # No licence statement in the file. Do not distribute it further until the author has
+  # confirmed the rights, also for third-party images (see docs/rag/plan.md).
   - id: dashif-tutorial-mhv-2022
     title: "Emmy Tutorial: Introduction to MPEG DASH (MHV 2022)"
     type: tutorial

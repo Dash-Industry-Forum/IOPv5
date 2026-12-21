@@ -62,8 +62,5 @@ Addresses [Part 2] Complete SegmentTemplate parameter table
 
 ## Preview
 
-<!-- After the PR CI build completes, the built HTML is available as a workflow
-artifact. For a full publication-style preview, ask a maintainer to run the
-preview-bikeshed workflow on this branch. The preview URL will be:
-https://dashif.org/IOPv5/previews/<branch-name>/
--->
+<!-- "Build and test" attaches the built documents to its run: Checks > Build and test
+> Artifacts > preview. Previews never change the public site. -->

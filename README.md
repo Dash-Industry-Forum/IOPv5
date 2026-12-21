@@ -14,7 +14,6 @@ the canonical source unless the project decides otherwise.
 | Resource | URL |
 |----------|-----|
 | Official publication | https://dashif.org/Guidelines/iop-v5/ |
-| Preview (current branch) | https://dashif.org/IOPv5/previews/tstockhammer-rag-workflow/ |
 | Issue tracker | https://github.com/Dash-Industry-Forum/IOPv5/issues |
 | DASH-IF Identifier Registry | https://dashif.org/identifiers/introduction/ |
 | DASH-IF Codec Registry | https://dashif.org/codecs/introduction/ |
@@ -68,22 +67,26 @@ adding it would need Working Group agreement.
 The publication infrastructure (CI workflow, `build_all.py`, shared boilerplate,
 image copying) is operational.
 
-| Part | Title | WD Version | Status |
+| Part | Title | Published | Text in this repository |
 |------|-------|-----------|--------|
-| 1 | Overview, Architecture and Interfaces | 0.3 | Substantially complete: architecture, registries, review workflow |
-| 2 | Core Principles and CMAF Mapping | 0.1 | Substantial content: full timing model, CMAF mapping, Period splitting |
-| 3 | On-Demand Services | 0.1 | Skeleton with initial MPD requirements |
-| 4 | Live and Low-Latency Services | 0.3 | Live services + low-latency (CR r8/r9) migrated |
-| 5 | Ad Insertion and Content Replacement | 0.12 | Substantial: IF-0 through IF-9 migrated from published v5.0.0 |
-| 6 | Content Protection and Security | — | Substantial: DRM workflows, license model, ECCP |
-| 7 | Video | — | Substantial: codec profiles, CMAF signalling |
-| 8 | Audio | — | Substantial: codec profiles, CMAF signalling |
-| 9 | Text (Subtitle) | — | Reconciled against published Part 9 FINAL |
-| 10 | Events | 0.4 | Events model, timed metadata, cross-refs to Parts 4 and 5 |
-| 11 | Additional Functionalities | 0.1 | Skeleton with issue placeholders only |
-| 12 | Conformance and Reference Tools | 0.6 | Substantially complete; conformance mappings for all parts |
+| 1 | Overview, Architecture and Interfaces | 5.0.0 | Follows the published version; new informative annexes Y and Z |
+| 2 | Core Principles and CMAF Mapping | – | Working draft |
+| 3 | On-Demand Services | – | Working draft |
+| 4 | Live and Low-Latency Services | – | Working draft; low latency reconciled with change request r8 |
+| 5 | Ad Insertion and Content Replacement | 5.0.0 | Follows the published version |
+| 6 | Content Protection and Security | 5.1.0 | Follows the published version |
+| 7 | Video | 5.1.0 | Follows the published version |
+| 8 | Audio | 5.1.0 | Follows the published version |
+| 9 | Text | 5.0.0 | Follows the published version |
+| 10 | Events and Timed Metadata | 5.0.0 | Follows the published version |
+| 11 | Additional Functionalities | – | Outline |
+| 12 | Conformance and Reference Tools | – | Working draft |
 
-For a detailed per-part status with done/remaining checklists, see:
+The PDF is the DASH-IF specification until the part's editor has confirmed the web
+edition. [`docs/reconciliation/`](docs/reconciliation/README.md) has the comparison,
+the known errors and the open proposals for each part.
+
+An older status report with checklists:
 
 ```text
 rag/reports/iop-v5-authoring-status.md
@@ -150,7 +153,7 @@ To register a new identifier, use the
 [DASH-IF Identifier Registration Form](https://docs.google.com/forms/d/e/1FAIpQLSfoMH4BL-1VwEpnVrYSnlvzwdO_7VAFeP1OfifxKW7nXVeWjg/viewform)
 or file an issue at [Dash-Industry-Forum/Identifiers/issues](https://github.com/Dash-Industry-Forum/Identifiers/issues).
 
-See Part 1 §4 (DASH-IF Registries) for the full description and registration
+See Part 1, Annex Y (registries) for the full description and registration
 workflow.
 
 ## Contributing and Reviewing
@@ -200,7 +203,7 @@ All projects are under the [Dash-Industry-Forum organization](https://github.com
 - **WG Review**: WG members review the release candidate; file issues or PRs.
 - **Community Review**: anyone may file issues with label `Community Review`.
 
-See Part 1 §1.4 (Contributing and Reviewing) for the full workflow.
+See Part 1, Annex Z.5 (contributing and reviewing) for the full workflow.
 
 ## Local setup
 
@@ -271,100 +274,17 @@ Many corpus documents are access-controlled and intentionally gitignored. Do not
 commit unpublished DASH-IF drafts, proprietary MPEG documents, or extracted
 binary images unless publication rights are confirmed.
 
-## GitHub Actions and GitHub Pages publication
+## Previews and publication
 
-Three workflows are present:
-
-### Pull-request build
-
-```text
-.github/workflows/build-pr.yml
-```
-
-Runs on pull requests to `main` and `tstockhammer-rag-workflow` when spec
-sources, tooling, tests or the workflow change. It:
-
-1. installs the hash-locked toolchain and the DASH-IF Bikeshed boilerplate,
-2. checks links and images,
-3. builds all specs into `dist/` and fails on any Bikeshed warning,
-4. runs the MPD example tests and the MCP server tests, and
-5. uploads the `dist` folder as a workflow artifact.
-
-Use this for review builds before merging.
-
-### Temporary branch preview
-
-```text
-.github/workflows/preview-bikeshed.yml
-```
-
-This is the immediate review environment. It is manual-only (`workflow_dispatch`)
-and is intended for publication-style review of a branch before merge.
-
-It builds the selected branch and deploys a **temporary preview-only** GitHub
-Pages artifact with a URL path such as:
-
-```text
-https://dashif.org/IOPv5/previews/tstockhammer-rag-workflow/
-```
-
-Important limitations:
-
-- The URL is unadvertised and pages are marked `noindex,nofollow`, but the
-  preview is **not private**.
-- GitHub Pages has one live deployment per repository. While a preview deployment
-  is active, it replaces the repository Pages deployment until the main
-  publication workflow is run again.
-- Do not use preview deployments for confidential drafts or access-controlled
-  material.
-
-Use this workflow when colleagues need a real browser/publication view without
-checking out the repository or downloading artifacts.
-
-### GitHub Pages publication
-
-```text
-.github/workflows/publish-bikeshed.yml
-```
-
-Runs on pushes to `main` that touch spec sources, and can also be run manually
-with `workflow_dispatch`. It:
-
-1. builds all specs into `dist/`,
-2. uploads `dist` as a Pages artifact, and
-3. deploys it using `actions/deploy-pages`.
-
-For publication to work, repository administrators must enable GitHub Pages with
-**Source: GitHub Actions** in the repository settings. The expected public URL is:
-
-```text
-https://dashif.org/Guidelines/iop-v5/
-```
-
-Recommended workflow policy:
-
-- Pull requests build and expose artifacts for review.
-- Manual branch previews are allowed for temporary publication-style review.
-- Only `main` is the official publication source.
-- After a temporary preview, rerun the main publication workflow to restore the
-  official Pages deployment.
-
-## Document Status and Versioning
-
-IOP v5 uses a **two-branch model**:
-
-- **`main` branch** — Working Draft. All development happens here. Preview
-  publications are built from `main`.
-- **`stable` branch** — Approved/stable. Updated when a version is formally
-  approved. Official publications are built from `stable`.
-
-Version numbers:
-- `0.x` — Working Draft
-- `1.0-rc` — WG Review release candidate
-- `1.0-beta` — Community Review
-- `1.x` — Approved
-
-See Part 1 §1.2 (Stable and Development Versions) for the full workflow.
+- **Preview:** every pull request builds all documents. Open the run of "Build and
+  test" and download `preview` (start with `index.html`) or `site` (the complete site;
+  serve it with `python -m http.server`). You can also start the workflow by hand for
+  any branch. A preview never changes the public site.
+- **Publication:** merging does not publish. The public site changes only through the
+  workflow "Release the public site", started by hand from `main` and approved by a
+  reviewer. See [`docs/publication/safety.md`](docs/publication/safety.md).
+- **Versions and status:** each part has its own version. See
+  [`docs/publication/architecture.md`](docs/publication/architecture.md).
 
 ## Metanorma / AsciiDoc experiment
 

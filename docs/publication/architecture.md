@@ -1,6 +1,6 @@
 # Publication architecture (proposal)
 
-Status: direction set by the project owner on 2026-12-21; details open for DASH-IF review. Nothing here is in force yet.
+Status: direction and layout approved by the project owner on 2026-12-21; details open for DASH-IF review. Not in force on the public site yet.
 
 Settled direction:
 
@@ -9,9 +9,7 @@ Settled direction:
 - Nothing is published without explicit approval.
 - Review previews are separate from the public site.
 
-The layout is a prototype for Parts 1 and 4 and waits for visual review.
-
-Related: [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
+Related: [who can change the public site](safety.md), [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
 
 ## What needs to change
 
@@ -48,7 +46,7 @@ Base: `https://dashif.org/IOPv5/`. This is the GitHub Pages address of this repo
 
 ```bash
 python publication/tools/build_all.py --template --out dist
-python publication/tools/assemble_site.py dist ../site --pdfs FOLDER_WITH_PUBLISHED_PDFS
+python publication/tools/assemble_site.py dist SITE --pdfs FOLDER_WITH_PUBLISHED_PDFS
 ```
 
 Result on 2026-12-21: 78 pages, 10 published PDFs in seven parts, no broken links. Forwarding, including the `#clause` part, was tested in Chrome.
@@ -68,6 +66,7 @@ GitHub Pages cannot send HTTP redirects. Old addresses get a small page that for
 | Status shown to readers | Meaning | Name in the current lifecycle guide |
 |---|---|---|
 | Working Draft | Being written; can change at any time | Skeleton, Draft |
+| Unconfirmed Web Edition | Web edition of a published version. The editor has not confirmed yet that it matches; the PDF counts | – |
 | WG Review | Complete for this version; under review in the Working Group | WG Review |
 | Community Review | Stable; open for public comment | Community Review |
 | Published | Approved by DASH-IF | Approved |
