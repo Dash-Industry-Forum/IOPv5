@@ -5,8 +5,10 @@ Reuses the DASH-IF-IOP boilerplate so `Group: dashif` builds without Docker. The
 files are fetched from a pinned commit of the public DASH-IF-IOP repository and
 verified by SHA-256, so every machine builds with the same boilerplate.
 
-`bikeshed update` replaces Bikeshed's data files and removes this registration.
-Run this script again after every `bikeshed update`.
+The script first resets Bikeshed's data files to the snapshot shipped with the
+installed version. Builds therefore give the same result whether or not
+`bikeshed update` was ever run; that command downloads newer data and removes the
+DASH-IF registration, so run this script again after it.
 
 Usage:
     python tools/env/install_dashif_boilerplate.py
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -46,10 +49,12 @@ def main() -> int:
     import bikeshed
     import requests
 
-    boilerplate = Path(bikeshed.__file__).parent / "spec-data" / "boilerplate"
+    spec_data = Path(bikeshed.__file__).parent / "spec-data"
+    shipped = spec_data / "readonly"
+    boilerplate = spec_data / "boilerplate"
     doctypes = boilerplate / "doctypes.kdl"
-    if not doctypes.is_file():
-        print(f"[error] {doctypes} not found; is the pinned Bikeshed version installed?", file=sys.stderr)
+    if not (shipped / "boilerplate" / "doctypes.kdl").is_file():
+        print(f"[error] no doctypes.kdl in {shipped}; is the pinned Bikeshed version installed?", file=sys.stderr)
         return 1
 
     # Fetch and verify everything before writing anything.
@@ -72,14 +77,17 @@ def main() -> int:
         defaults.pop(key, None)
     content["defaults.include"] = (json.dumps(defaults, indent=2) + "\n").encode("utf-8")
 
+    for entry in spec_data.iterdir():
+        if entry != shipped:
+            shutil.rmtree(entry) if entry.is_dir() else entry.unlink()
+    shutil.copytree(shipped, spec_data, dirs_exist_ok=True)
+
     dest = boilerplate / "org-dashif"
     dest.mkdir(parents=True, exist_ok=True)
     for name, data in content.items():
         (dest / name).write_bytes(data)
 
-    text = doctypes.read_text(encoding="utf-8")
-    if 'org "dashif"' not in text.lower():
-        doctypes.write_text(text + DOCTYPE, encoding="utf-8")
+    doctypes.write_text(doctypes.read_text(encoding="utf-8") + DOCTYPE, encoding="utf-8")
     print(f"[ok] installed {len(content)} DASH-IF boilerplate files (commit {COMMIT[:7]})")
     return 0
 

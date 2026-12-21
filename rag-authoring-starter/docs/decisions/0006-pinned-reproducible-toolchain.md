@@ -24,7 +24,8 @@ bundle of ADR 0003 was specific to one corporate network.
 - Use one environment for the build, the tests and the MCP server, created by
   `tools/env/setup_env.py` on Windows, Linux and CI.
 - Fetch the boilerplate from a fixed DASH-IF-IOP commit and verify its checksum.
-- Build with `--no-update`. Bikeshed uses the reference data shipped with 8.0.3.
+- Reset Bikeshed's reference data to the snapshot shipped with 8.0.3 during setup,
+  and build with `--no-update`.
 - Remove `build_ca_bundle.py` and every step that depended on it.
 - Keep the pull-request gate at `--die-on warning`.
 
