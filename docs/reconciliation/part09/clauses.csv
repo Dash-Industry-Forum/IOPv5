@@ -1,0 +1,17 @@
+﻿published clause,title,words,draft clause,draft title,anchor,published words kept,draft words added,same number
+,Executive Summary,44,,Executive Summary,exec_summary,100%,0%,yes
+,Introduction,54,,Introduction,part9-introduction,100%,0%,yes
+1,Scope,56,1,Scope,scope,100%,0%,yes
+3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",definitions,100%,0%,yes
+3.1,Terms,96,3.1,Terms,terms,90%,0%,yes
+3.2,Symbols,11,3.2,Symbols,symbols,100%,0%,yes
+3.3,Abbreviations,63,3.3,Abbreviations,symbols-abbreviations,100%,0%,yes
+4,CMAF Media Profiles,277,4,CMAF Media Profiles,text-cmaf-media-profiles,99%,0%,yes
+5,Adaptation Set requirements and recommendations,0,5,Adaptation Set requirements and recommendations,adaptation-set-requirements,100%,0%,yes
+5.1,Content requirements,0,5.1,Content requirements,content-requirements,100%,0%,yes
+5.1.1,Text tracks,483,5.1.1,Text tracks,text-tracks,100%,0%,yes
+5.1.2,Video tracks,0,5.1.2,Video tracks,video-tracks,100%,0%,yes
+5.1.2.1,General,172,5.1.2.1,General,video-tracks-general,99%,0%,yes
+5.1.2.2,CTA 608/708,116,5.1.2.2,CTA 608/708,codecs-cea608,100%,0%,yes
+5.1.3,Chunks and gaps,85,5.1.3,Chunks and gaps,chunks-and-gaps,100%,0%,yes
+5.2,Client recommendations,240,5.2,Client recommendations,client-recommendations,100%,0%,yes

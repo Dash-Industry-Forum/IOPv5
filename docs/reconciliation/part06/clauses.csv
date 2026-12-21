@@ -1,0 +1,45 @@
+﻿published clause,title,words,draft clause,draft title,anchor,published words kept,draft words added,same number
+,Executive summary,101,,Executive summary,exec_summary,100%,0%,yes
+,Introduction,146,,Introduction,introduction,100%,0%,yes
+1,Scope,157,1,Scope,Scope,100%,0%,yes
+3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",Definition,100%,0%,yes
+3.1,Terms,23,3.1,Terms,Terms,100%,0%,yes
+3.2,Symbols,1,3.2,Symbols,Symbols,100%,0%,yes
+3.3,Abbreviations,98,3.3,Abbreviations,Abbreviations,100%,0%,yes
+4,Core concepts of content protection and security,0,4,Core concepts of content protection and security,Core,100%,0%,yes
+4.1,Introduction,331,4.1,Introduction,Core-Introduction,99%,0%,yes
+4.2,Client reference architecture for content playback,256,4.2,Client reference architecture for content playback,ReferenceArchitecture,81%,0%,yes
+4.3,Compliances and robustness rules,467,4.3,Compliances and robustness rules,Compliances,100%,0%,yes
+4.4,W3C Encrypted Media Extensions,209,4.4,W3C Encrypted Media Extensions,W3CEME,100%,0%,yes
+5,DASH-IF XML schema,0,5,DASH-IF XML schema,Schema,100%,0%,yes
+5.1,Introduction,43,5.1,Introduction,Schema-Introduction,100%,0%,yes
+5.2,License acquisition URL,77,5.2,License acquisition URL,LAURL,100%,0%,yes
+5.3,Authorization server URL,78,5.3,Authorization server URL,AUTHURL,100%,0%,yes
+5.4,Certificate acquisition URL,109,5.4,Certificate acquisition URL,CERTURL,100%,0%,yes
+6,Content protection constraints for CMAF,0,6,Content protection constraints for CMAF,CMAFConstraints,100%,0%,yes
+6.1,Introduction,52,6.1,Introduction,Constraints-Introduction,100%,0%,yes
+6.2,Content protection data,366,6.2,Content protection data,Data,100%,0%,yes
+6.3,Content protection data constraints,287,6.3,Content protection data constraints,DataConstraints,100%,0%,yes
+6.4,Content encryption,296,6.4,Content encryption,Encryption,100%,0%,yes
+7,Content protection constraints for the MPD,0,7,Content protection constraints for the MPD,MPDConstraints,100%,0%,yes
+7.1,Introduction,150,7.1,Introduction,MPDConstraints-Introduction,100%,0%,yes
+7.2,Signaling encrypted content,293,7.2,Signaling encrypted content,SignalingContent,100%,0%,yes
+7.3,Signaling DRM system information,2022,7.3,Signaling DRM system information,SignalingDRM,97%,4%,yes
+7.4,Signaling HDCP output control information,584,7.4,Signaling HDCP output control information,SignalingHDCP,100%,0%,yes
+7.5,Using a content ID,388,7.5,Using a content ID,ContentID,100%,0%,yes
+8,Use of W3C Clear Key with DASH,614,8,Use of W3C Clear Key with DASH,ClearKey,100%,0%,yes
+9,Key rotation,0,9,Key rotation,KeyRotation,100%,0%,yes
+9.1,Introduction,48,9.1,Introduction,Introduction-KeyRotation,100%,0%,yes
+9.2,Manifest based key rotation signalling,221,9.2,Manifest based key rotation signalling,KeyRotationManifest,100%,0%,yes
+9.3,In-band key rotation signalling,443,9.3,In-band key rotation signalling,KeyRotationInband,100%,0%,yes
+9.4,In-band key hierarchy,768,9.4,In-band key hierarchy,KeyRotationHierarchy,100%,0%,yes
+10,HTTPS and DASH,366,10,HTTPS and DASH,HTTPS,97%,0%,yes
+11,Enhanced Clear Key Content Protection (ECCP),0,11,Enhanced Clear Key Content Protection (ECCP),ECCP,100%,0%,yes
+11.1,Background,170,11.1,Background,ECCPBackground,100%,0%,yes
+11.2,Constraints on DASH content generation,37,11.2,Constraints on DASH content generation,ECCPConstraintsDASH,100%,0%,yes
+11.3,Constraints on content protection,64,11.3,Constraints on content protection,ECCPConstraintsProtection,100%,0%,yes
+11.4,Constraints on transport,33,11.4,Constraints on transport,ECCPConstraintsTransport,100%,0%,yes
+11.5,Constraints on access control,158,11.5,Constraints on access control,ECCPConstraintsAccess,100%,0%,yes
+11.6,Client requirements,26,11.6,Client requirements,ECCPClient,100%,0%,yes
+11.7,Examples,449,11.7,Examples,ECCPExample,100%,0%,yes
+A,XML schema for DASH-IF MPD extensions,206,A,XML schema for DASH-IF MPD extensions,XMLSchema,100%,0%,yes
