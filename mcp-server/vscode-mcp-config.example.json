@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "iopv5": {
-      "command": "<path-to-IOPv5>/rag-authoring-starter/.venv/Scripts/python.exe",
+      "command": "<path-to-IOPv5>/.venv/Scripts/python.exe",
       "args": [
         "<path-to-IOPv5>/mcp-server/server.py"
       ]

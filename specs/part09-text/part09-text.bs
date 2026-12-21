@@ -1,0 +1,86 @@
+<pre class=metadata>
+Revision: 5.0.0
+Title: DASH-IF IOP v5 Part 9: Text
+Status: LD
+Repository: Dash-Industry-Forum/IOPv5
+Shortname: iop-v5-part9
+URL: https://dashif.org/Guidelines/iop-v5/part09-text.html
+Group: dashif
+Editor: Stephan Schreiner, Dolby, https://www.linkedin.com/in/stephanschreiner/
+Abstract: Subtitle and caption interoperability points, coding profiles, packaging, and DASH signalling. Working draft authored in the IOPv5 workspace.
+
+!Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F35" target="_blank">Currently open Part 9 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+9%5D%3A+" target="_blank">File a new Part 9 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/35" target="_blank">Part 9 project</a>)
+!Document Status: <strong>Working Draft</strong>, Bikeshed edition of the published version 5.0.0.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
+!Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
+!Key Words: Text, Subtitles, Captions, TTML, WebVTT
+</pre>
+
+<pre class=biblio>
+{
+  "DASHIF-IOP5-PART2": {
+    "href": "https://dashif.org/guidelines/iop-v5#part-2-core-principles-and-cmaf-mapping",
+    "title": "DASH-IF IOP v5.0.0, Part 2: Core principles and core mapping",
+    "publisher": "DASH-IF"
+  },
+  "MPEGDASH": {
+    "title": "Information technology - Dynamic adaptive streaming over HTTP (DASH) - Part 1: Media presentation description and segment formats",
+    "publisher": "ISO/IEC"
+  },
+  "ISO14496-30": {
+    "title": "Information technology - Coding of audio-visual objects - Part 30: Timed text and other visual overlays in ISO base media file format",
+    "publisher": "ISO/IEC"
+  },
+  "MPEGCMAF": {
+    "title": "Information technology - Multimedia application format (MPEG-A) - Part 19: Common media application format (CMAF) for segmented media",
+    "publisher": "ISO/IEC"
+  },
+  "SCTE214-1": {
+    "title": "MPEG DASH for IP-Based Cable Services Part 1: MPD Constraints and Extensions",
+    "publisher": "SCTE"
+  },
+  "CTA608-E": {
+    "title": "Line 21 Data Services",
+    "publisher": "CTA"
+  },
+  "CTA708-E": {
+    "title": "Digital Television (DTV) Closed Captioning",
+    "publisher": "CTA"
+  },
+  "DASHIF-IOP43": {
+    "href": "https://dashif.org/guidelines/earlier-versions/",
+    "title": "DASH-IF IOP v4.3: Guidelines for Implementation: DASH-IF Interoperability Points",
+    "publisher": "DASH-IF"
+  },
+  "DASHIF-IOP5-PART7": {
+    "href": "https://dashif.org/guidelines/iop-v5#part-7-video",
+    "title": "DASH-IF IOP v5.0.0, Part 7: Video",
+    "publisher": "DASH-IF"
+  },
+  "SCTE128-1": {
+    "title": "AVC Video Constraints for Cable Television Part 1- Coding",
+    "publisher": "SCTE",
+    "date": "2020"
+  },
+  "IMSC1": {
+    "title": "TTML Profiles for Internet Media Subtitles and Captions 1.0.1 (IMSC1)",
+    "publisher": "W3C"
+  },
+  "WEBVTT": {
+    "title": "WebVTT: The Web Video Text Tracks Format",
+    "publisher": "W3C"
+  }
+}
+</pre>
+
+<pre class=include>
+path: _shared-ipr.inc.md
+</pre>
+
+<pre class=include>
+path: _shared-diagram-style.inc.md
+</pre>
+
+<pre class=include>
+path: 09-text.inc.md
+</pre>

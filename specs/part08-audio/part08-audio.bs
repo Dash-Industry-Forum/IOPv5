@@ -1,0 +1,134 @@
+<pre class=metadata>
+Revision: 5.1.0
+Title: DASH-IF IOP v5 Part 8: Audio
+Status: LD
+Repository: Dash-Industry-Forum/IOPv5
+Shortname: iop-v5-part8
+URL: https://dashif.org/Guidelines/iop-v5/part08-audio.html
+Group: dashif
+Editor: Stephan Schreiner, Dolby, https://www.linkedin.com/in/stephanschreiner/
+Abstract: Audio interoperability points, coding profiles, ISO BMFF packaging, MPD parameters, and audio-specific constraints. Working draft authored in the IOPv5 workspace.
+
+!Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F34" target="_blank">Currently open Part 8 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+8%5D%3A+" target="_blank">File a new Part 8 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/34" target="_blank">Part 8 project</a>)
+!Document Status: <strong>Working Draft 0.3</strong>, Bikeshed edition of the published version 5.1.0.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
+!Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
+!Key Words: Audio, CMAF, Codecs, MPD Signalling
+</pre>
+
+<pre class=biblio>
+{
+  "MPEGDASH": {
+    "href": "https://www.iso.org/standard/23009-1",
+    "title": "Information technology - Dynamic adaptive streaming over HTTP (DASH) - Part 1: Media presentation description and segment formats",
+    "publisher": "ISO/IEC"
+  },
+  "DASHIF-IOP5_2": {
+    "title": "DASH-IF IOP-2, V5.0.0: DASH-IF Interoperability Points: Guidelines for Implementation; Part 2: Core principles and CMAF mapping",
+    "publisher": "DASH Industry Forum"
+  },
+  "MPEGCICP_3": {
+    "title": "ISO/IEC 23091-3:2018, Information technology - Coding-independent code points - Part 3: Audio",
+    "publisher": "ISO/IEC",
+    "date": "2018"
+  },
+  "ETSI_102_366": {
+    "href": "https://www.etsi.org/deliver/etsi_ts/102300_102399/102366/01.04.01_60/ts_102366v010401p.pdf",
+    "title": "ETSI TS 102 366 v1.4.1: Digital Audio Compression (AC-3, Enhanced AC-3) Standard",
+    "publisher": "ETSI"
+  },
+  "ETSI_103_190-2": {
+    "href": "https://www.etsi.org/deliver/etsi_ts/103100_103199/10319002/01.02.01_60/ts_10319002v010201p.pdf",
+    "title": "ETSI TS 103 190-2 V1.2.1: Digital Audio Compression (AC-4) Standard; Part 2: Immersive and personalized audio",
+    "publisher": "ETSI"
+  },
+  "ETSI_102_114": {
+    "href": "https://www.etsi.org/deliver/etsi_ts/102100_102199/102114/01.06.01_60/ts_102114v010601p.pdf",
+    "title": "ETSI TS 102 114 v1.6.1: DTS Coherent Acoustics; Core and Extensions with Additional Profiles",
+    "publisher": "ETSI"
+  },
+  "ETSI_103_491": {
+    "href": "https://www.etsi.org/deliver/etsi_ts/103400_103499/103491/01.02.01_60/ts_103491v010201p.pdf",
+    "title": "ETSI TS 103 491 v1.2.1: DTS-UHD Audio Format; Delivery of Channels, Objects and Ambisonic Sound Fields",
+    "publisher": "ETSI"
+  },
+  "MPEGH_3DA": {
+    "title": "ISO/IEC 23008-3:2019, Information technology - High efficiency coding and media delivery in heterogeneous environments - Part 3: 3D Audio, Second Edition",
+    "publisher": "ISO/IEC",
+    "date": "2019"
+  },
+  "ETSI_103_420": {
+    "href": "https://www.etsi.org/deliver/etsi_ts/103400_103499/103420/01.02.01_60/ts_103420v010201p.pdf",
+    "title": "ETSI TS 103 420 v1.2.1: Backwards-compatible object audio carriage using Enhanced AC-3",
+    "publisher": "ETSI"
+  },
+  "RFC6381": {
+    "href": "https://www.rfc-editor.org/info/rfc6381",
+    "title": "IETF RFC 6381: The 'Codecs' and 'Profiles' Parameters for \"Bucket\" Media Types",
+    "publisher": "IETF",
+    "date": "August 2011"
+  },
+  "MPEGSURROUND": {
+    "title": "ISO/IEC 23003-1:2007, Information technology - MPEG audio technologies - Part 1: MPEG Surround",
+    "publisher": "ISO/IEC",
+    "date": "2007"
+  },
+  "MPEGDASH_3": {
+    "title": "ISO/IEC TR 23009-3:2015, Information technology - Dynamic adaptive streaming over HTTP (DASH) - Part 3: Implementation Guidelines",
+    "publisher": "ISO/IEC",
+    "date": "2015"
+  },
+  "MPEG4AUDIO": {
+    "title": "ISO/IEC 14496-3:2019, Information technology - Coding of audio-visual objects - Part 3: Audio",
+    "publisher": "ISO/IEC",
+    "date": "2019"
+  },
+  "MPEG4MP4": {
+    "title": "ISO/IEC 14496-14:2020, Information technology - Coding of audio-visual objects - Part 14: MP4 file format",
+    "publisher": "ISO/IEC",
+    "date": "2020"
+  },
+  "MPEGD_DRC": {
+    "title": "ISO/IEC 23003-4:2020, Information technology - MPEG audio technologies - Part 4: Dynamic range control",
+    "publisher": "ISO/IEC",
+    "date": "2020"
+  },
+  "MPEGCMAF": {
+    "href": "https://www.iso.org/standard/85623.html",
+    "title": "Information technology - Multimedia application format (MPEG-A) - Part 19: Common media application format (CMAF) for segmented media",
+    "publisher": "ISO/IEC"
+  },
+  "DASHIF-IOP4_3": {
+    "href": "https://dash-industry-forum.github.io/docs/DASH-IF-IOP-v4.3.pdf",
+    "title": "Guidelines for Implementation: DASH-IF Interoperability Points, Version 4.3",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-IOP4_3_AUDIO": {
+    "title": "Audio Amendment to Guidelines for Implementation: DASH-IF Interoperability Points, Version 1.1",
+    "publisher": "DASH Industry Forum"
+  },
+  "BCP47": {
+    "href": "https://www.rfc-editor.org/info/bcp47",
+    "title": "Tags for Identifying Languages",
+    "publisher": "IETF",
+    "date": "September 2009"
+  },
+  "DVBDASH": {
+    "href": "https://www.etsi.org/deliver/etsi_ts/103200_103299/103285/01.03.01_60/ts_103285v010301p.pdf",
+    "title": "ETSI TS 103 285 v1.3.1: Digital Video Broadcasting (DVB); MPEG-DASH Profile for Transport of ISO BMFF Based DVB Services over IP Based Networks",
+    "publisher": "ETSI"
+  }
+}
+</pre>
+
+<pre class=include>
+path: _shared-ipr.inc.md
+</pre>
+
+<pre class=include>
+path: _shared-diagram-style.inc.md
+</pre>
+
+<pre class=include>
+path: 08-audio.inc.md
+</pre>

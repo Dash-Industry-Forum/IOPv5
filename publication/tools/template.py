@@ -1,0 +1,306 @@
+"""Publication template: cover page, series navigation and landing page.
+
+Everything is generated from publication/parts.yaml and the metadata of each .bs
+file. The specification sources are not changed: build_all.py stages the files made
+here next to the .bs file and removes them after the build.
+"""
+from __future__ import annotations
+
+import datetime
+import html
+import re
+import subprocess
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLICATION = ROOT / "publication"
+TEMPLATE = PUBLICATION / "template"
+LOGO = "dashif-logo.jpg"
+MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.esm.min.mjs"
+
+# Reader-facing statuses: CSS class and the sentence shown on the cover.
+STATUS = {
+    "Working Draft": ("draft", "This draft is under development in the DASH-IF Working Group. It can change at "
+                               "any time and is not an approved DASH-IF specification."),
+    "Unconfirmed Web Edition": ("review", "This is a web edition of the published version. Its editor has not yet "
+                                          "confirmed that it matches the PDF. Until then, the PDF is the DASH-IF "
+                                          "specification."),
+    "WG Review": ("draft", "This draft is complete for this version and is being reviewed by the DASH-IF Working "
+                           "Group. It is not an approved DASH-IF specification."),
+    "Community Review": ("review", "This document is technically stable and open for public comment. It will be "
+                                   "replaced by a published version after the review period."),
+    "Published": ("published", "This document is approved and published by DASH-IF."),
+    "Superseded": ("draft", "A newer version replaces this document. It is kept for reference."),
+    "Withdrawn": ("draft", "DASH-IF no longer maintains or recommends this document."),
+}
+
+
+def catalogue() -> dict:
+    data = yaml.safe_load((PUBLICATION / "parts.yaml").read_text(encoding="utf-8"))
+    for doc in data["parts"] + data["companions"]:
+        if doc["status"] not in STATUS:
+            raise ValueError(f"{doc['folder']}: unknown status {doc['status']!r}")
+    return data
+
+
+def uses_template(folder: str) -> bool:
+    data = catalogue()
+    return any(d["folder"] == folder and d.get("template") for d in data["parts"] + data["companions"])
+
+
+def bs_metadata(folder: str) -> dict[str, list[str]]:
+    bs = next((ROOT / "specs" / folder).glob("*.bs"))
+    block = re.search(r"<pre class=metadata>(.*?)</pre>", bs.read_text(encoding="utf-8"), re.S)[1]
+    meta: dict[str, list[str]] = {}
+    for key, value in re.findall(r"^(!?[A-Z][\w /-]*):[ \t]*(.*)$", block, re.M):
+        meta.setdefault(key, []).append(value.strip())
+    return meta
+
+
+def link(url: str, text: str) -> str:
+    return f'<a href="{html.escape(url)}">{html.escape(text)}</a>'
+
+
+def label(doc: dict) -> str:
+    return f"Part {doc['number']}: {doc['title']}" if "number" in doc else doc["title"]
+
+
+def editor(entry: str) -> str:
+    fields = [f.strip() for f in entry.split(",")]
+    name = link(fields[2], fields[0]) if len(fields) > 2 else html.escape(fields[0])
+    return name + (f" ({html.escape(fields[1])})" if len(fields) > 1 else "")
+
+
+def published(doc: dict) -> str:
+    if "published" in doc:
+        p = doc["published"]
+        return link(p["url"], f"V{p['version']} (PDF)") + f", {long_date(p['date'])}"
+    if "related" in doc:
+        return "None yet. See " + link(doc["related"]["url"], doc["related"]["label"])
+    return "None yet"
+
+
+def long_date(value) -> str:
+    day = datetime.date.fromisoformat(str(value))
+    return f"{day.day} {day:%B %Y}"
+
+
+def git(*args: str) -> str:
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""                                         # an exported copy without Git
+
+
+def revised(folder: str) -> str:
+    """Date of the document: "Date" in the .bs file, otherwise the last commit that changed the part.
+
+    This is not the date of the build, which the cover shows separately.
+    """
+    return bs_metadata(folder).get("Date", [""])[0] or git("log", "-1", "--format=%cs", "--", f"specs/{folder}")
+
+
+def anchor(doc: dict) -> str:
+    return f"part-{doc['number']}" if "number" in doc else doc["folder"]
+
+
+def state(doc: dict) -> tuple[str, str]:
+    """CSS class and short name with version, for example ("draft", "Working Draft 0.3")."""
+    return STATUS[doc["status"]][0], f"{doc['status']} {bs_metadata(doc['folder'])['Revision'][0]}"
+
+
+def navigation(data: dict, doc: dict) -> str:
+    parts = data["parts"]
+    index = next((i for i, d in enumerate(parts) if d is doc), None)
+    steps = [] if index is None else [i for i in (index - 1, index + 1) if 0 <= i < len(parts)]
+    links = "".join(f'<a class=step href="{parts[i]["folder"]}.html">{"← " if i < index else ""}Part {parts[i]["number"]}'
+                    f'{" →" if i > index else ""}</a>' for i in steps)
+    items = "".join(
+        f"<li aria-current=page>{html.escape(d['title'])}" if d is doc
+        else f"<li>{link(d['folder'] + '.html', d['title'])}" for d in parts)
+    css_class, name = state(doc)
+    return (f'<nav class="iop-nav {css_class}" aria-label="IOP v5">{link("index.html", "IOP v5 home")}'
+            f"<details><summary>All parts</summary><ol>{items}</ol></details>{links}"
+            f'<span class=end><b class=iop-pill>{name}</b><span id=iop-pdf hidden></span>'
+            f'<a href="index.html#{anchor(doc)}">Versions</a></span></nav>')
+
+
+def header(folder: str) -> str:
+    data = catalogue()
+    doc = next(d for d in data["parts"] + data["companions"] if d["folder"] == folder)
+    meta = bs_metadata(folder)
+    version, day = meta["Revision"][0], revised(folder)
+    css_class, sentence = STATUS[doc["status"]]
+    doc_id = f"{data['short']}-{doc['number']}" if "number" in doc else data["short"]
+    title = html.escape(label(doc))
+    shown = title if "number" not in doc else (
+        f'<span class=no>Part {doc["number"]}</span><span class=sep>: </span>{html.escape(doc["title"])}')
+    issues = f"{data['repository']}/issues"
+    number = doc.get("number")
+    new_issue = f"{issues}/new" + (f"?title=%5BPart+{number}%5D%3A+" if number else "")
+    use = (f"<p><strong>To implement this part, use the published version {published(doc)}.</strong></p>"
+           if "published" in doc and doc["status"] != "Published" else "")
+    commit = git("rev-parse", "--short", "HEAD")
+    rows = [
+        ("Version", version + (f", {long_date(day)}" if day else "")),
+        ("Latest published version", published(doc)),
+        ("Other versions", link(f"index.html#{anchor(doc)}", "All versions of this document")),
+        ("Editors" if len(meta["Editor"]) > 1 else "Editor", "<br>".join(editor(e) for e in meta["Editor"])),
+        ("Feedback", f"{link(new_issue, 'Report an issue')} or see the {link(issues, 'open issues')}"),
+        ("Publisher", link("https://dashif.org/", "DASH Industry Forum") + ", " + link("mailto:admin@dashif.org", "admin@dashif.org")),
+        ("This copy", f"Built on {long_date(datetime.date.today())} from "
+                      + link(data["repository"] + (f"/tree/{commit}" if commit else ""), f"source {commit}".strip())),
+    ]
+    rows_html = "".join(f"<dt>{k}<dd>{v}" for k, v in rows)
+    css = (TEMPLATE / "iop.css").read_text(encoding="utf-8")
+    script = (TEMPLATE / "iop.js").read_text(encoding="utf-8").replace("MERMAID_URL", MERMAID)
+    running = f"{doc_id} V{version} {doc['status']}" + (f" ({day})" if day else "")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{doc_id} {title} [{doc['status']} {version}]</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style data-fill-with="stylesheet"></style>
+  <script type="module">
+{script}  </script>
+</head>
+<body class="h-entry{' by-clause' if doc.get('numbering') == 'clause' else ''}">
+<a class="skip" href="#content">Skip to content</a>
+{navigation(data, doc)}
+<header class="head iop-cover {css_class}">
+  <p class="logo"><a href="https://dashif.org/"><img src="{LOGO}" width="283" height="100" alt="DASH Industry Forum"></a></p>
+  <div class="iop-panel">
+    <p class="iop-series">{html.escape(data['series'])}</p>
+    <h1 id="title" class="p-name no-ref">{shown}</h1>
+    <p class="iop-id"><b>{doc_id}</b> V{version}{f' (<time datetime="{day}">{day}</time>)' if day else ''}</p>
+  </div>
+  <div class="iop-status"><p><strong>{doc['status']}.</strong> {sentence}</p>{use}</div>
+  <dl class="iop-meta">{rows_html}</dl>
+</header>
+<div class="iop-front p-summary" data-fill-with="abstract"></div>
+<nav data-fill-with="table-of-contents" id="toc"></nav>
+<main id="content">
+<style>
+{css}
+@media print {{
+  @page {{ @top-left {{ content: "DASH-IF"; font: bold 9pt Arial, sans-serif; }} @top-right {{ content: "{running}"; font: 9pt Arial, sans-serif; }} }}
+  @page :first {{ @top-left {{ content: ""; }} @top-right {{ content: ""; }} @bottom-center {{ content: ""; }} }}
+}}
+</style>
+"""
+
+
+def ipr(shared: str) -> str:
+    """The shared IPR text with unnumbered headings, so that Scope is clause 1."""
+    def heading(m: re.Match[str]) -> str:
+        level = len(m[1]) + 1
+        return f'<h{level} class="no-num" id="{m[3]}">{m[2]}</h{level}>'
+    return re.sub(r"^(#+) (.+?) #+ \{#([\w-]+)\}\s*$", heading, shared, flags=re.M)
+
+
+def stage(spec_dir: Path) -> list[Path]:
+    """Write the template files into spec_dir; the caller deletes them."""
+    head = spec_dir / "header.include"
+    head.write_text(header(spec_dir.name), encoding="utf-8")
+    shared = spec_dir / "_shared-ipr.inc.md"
+    shared.write_text(ipr(shared.read_text(encoding="utf-8")), encoding="utf-8")
+    return [head]
+
+
+def landing(built: list[str]) -> str:
+    data = catalogue()
+    docs = data["parts"] + data["companions"]
+
+    def name(doc: dict, target: str) -> str:
+        text = link(target, doc["title"]) if target else html.escape(doc["title"])
+        return f"<td class=no>{doc.get('number', '')}<th scope=row>{text}<p>{html.escape(doc['summary'])}</p>"
+
+    def final(doc: dict) -> str:
+        p = doc["published"]
+        older = "".join(f"<br><span class=old>{link(e['url'], 'V' + e['version'])}, {long_date(e['date'])}, superseded</span>"
+                        for e in doc.get("earlier", []))
+        return (f"<tr id={anchor(doc)}>{name(doc, p['url'])}<td data-l=Version>{link(p['url'], 'V' + p['version'] + ' (PDF)')}{older}"
+                f"<td data-l=Published>{long_date(p['date'])}")
+
+    def draft(doc: dict) -> str:
+        folder, day = doc["folder"], revised(doc["folder"])
+        css_class, text = state(doc)
+        note = "" if folder in built else "<br>Not in this build"
+        base = f"V{doc['published']['version']}" if "published" in doc else (
+            link(doc["related"]["url"], doc["related"]["label"]) if "related" in doc else "None yet")
+        own = "" if "published" in doc else f" id={anchor(doc)}"
+        return (f"<tr{own}>{name(doc, folder + '.html' if folder in built else '')}"
+                f'<td data-l=State><span class="pill {css_class}">{text}</span>{note}'
+                f"<td data-l=Changed>{long_date(day) if day else ''}<td data-l=Published>{base}")
+
+    def table(kind: str, heads: list[str], rows: list[str]) -> str:
+        cells = "".join(f"<th scope=col>{h}" for h in ["Part", "Title", *heads])
+        return f"<table class={kind}><thead><tr>{cells}<tbody>{''.join(rows)}</table>"
+
+    return f"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(data['series'])}</title>
+<style>
+body {{ font: 1rem/1.5 system-ui, sans-serif; color: #1b1f24; margin: 0; }}
+header > *, main {{ max-width: 68rem; margin: 0 auto; padding: 0 1rem; }}
+header .band {{ max-width: none; background: #0a2f6b; color: #fff; }}
+header .band > * {{ max-width: 66rem; margin: 0 auto; padding: 0; }}
+header img {{ display: block; width: 180px; height: auto; margin: 1rem 0 1rem -10px; }}
+a {{ color: #0b57d0; }}
+h1 {{ font-size: clamp(1.6rem, 4.5vw, 2.3rem); font-weight: 600; line-height: 1.2; }}
+header .band h1 {{ padding: 1.75rem 0 .5rem; }}
+header .band p {{ padding-bottom: 1.75rem; }}
+h2 {{ margin: 2.5rem 0 .25rem; font-size: 1.4rem; }}
+h2 + p {{ margin-top: 0; max-width: 46rem; }}
+main {{ padding-bottom: 3rem; }}
+table {{ border-collapse: collapse; width: 100%; border-top: 4px solid #b45309; }}
+table.final {{ border-top-color: #15803d; }}
+th, td {{ text-align: left; vertical-align: top; padding: .7rem .75rem; border-bottom: 1px solid #d0d7de; }}
+thead th {{ background: #f6f8fa; }}
+tbody th {{ font-weight: 600; }}
+tbody th p {{ margin: .1rem 0 0; font-weight: 400; color: #57606a; }}
+tr:target {{ background: #e3ecfb; }}
+td:nth-child(n+3) {{ width: 10rem; }}
+.old {{ color: #57606a; font-size: .9em; }}
+.pill {{ padding: .1em .55em; font-size: .85em; font-weight: 600; color: #fff; background: #b45309; white-space: nowrap; }}
+.pill.review {{ background: #1d4ed8; }}
+.pill.published {{ background: #15803d; }}
+@media (max-width: 44rem) {{
+  thead {{ position: absolute; left: -999em; }}
+  tr {{ display: grid; grid-template-columns: 2rem 1fr; padding: .75rem 0; border-bottom: 1px solid #d0d7de; }}
+  th, td {{ border: 0; padding: .1rem 0; }}
+  td:nth-child(n+3) {{ grid-column: 2; width: auto; }}
+  td[data-l]::before {{ content: attr(data-l) ": "; color: #57606a; }}
+}}
+</style>
+<header>
+<div><a href="https://dashif.org/"><img src="{LOGO}" width="283" height="100" alt="DASH Industry Forum"></a></div>
+<div class=band><h1>{html.escape(data['series'])}</h1>
+<p>How to use MPEG-DASH (ISO/IEC 23009-1) with CMAF content (ISO/IEC 23000-19) so that services and players work together.
+There are 12 parts, and each part has its own version.</p></div>
+</header>
+<main>
+<h2 id=published>Published specifications</h2>
+<p>Approved by DASH-IF. Use these to implement IOP v5.</p>
+{table("final", ["Version", "Published"], [final(d) for d in docs if "published" in d])}
+<h2 id=drafts>Drafts</h2>
+<p>Work in progress, shown for review. Drafts can change at any time. Do not implement or cite them.</p>
+{table("work", ["State", "Last changed", "Published version"], [draft(d) for d in data["parts"]])}
+<h2 id=companions>Companion documents</h2>
+<p>Drafts of documents outside the 12 parts.</p>
+{table("work", ["State", "Last changed", "Published version"], [draft(d) for d in data["companions"]])}
+<h2>Feedback</h2>
+<p>{link(data['repository'] + '/issues', 'Report an issue')} and name the part in the title, for example “[Part 4]”.
+More about IOP on {link(data['website'], 'dashif.org')}.</p>
+</main>
+"""
+
+
+if __name__ == "__main__":
+    # Folder names of the documents that use this template, one per line, for scripts.
+    print("\n".join(d["folder"] for d in catalogue()["parts"] + catalogue()["companions"] if d.get("template")))
