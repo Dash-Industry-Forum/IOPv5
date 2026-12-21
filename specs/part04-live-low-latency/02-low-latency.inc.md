@@ -144,8 +144,11 @@ A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
     - `@inband` <span class=modal-keyword>may</span> be set to `FALSE` or `TRUE`.
 - A [=Low-Latency Adaptation Set=] <span class=modal-keyword>shall</span> be either a [=Low-Latency Segment
     Adaptation Set=] or a [=Low-Latency Chunked Adaptation Set=].
-- One of the following <span class=modal-keyword>shall</span> be present: the <code><b>SegmentTemplate</b>@duration</code>
-    attribute, or <code><b>SegmentTemplate</b>@media</code> with `$Number$` and `$Time$`.
+- One of the two <span class=modal-keyword>shall</span> be present:
+    - the <code><b>SegmentTemplate</b>@duration</code> attribute and the
+        <code><b>SegmentTemplate</b>@media</code> with `$Number$`, or
+    - the <b>SegmentTimeline</b> element and the <code><b>SegmentTemplate</b>@media</code>
+        with `$Number$` and `$Time$`.
 
 The segment duration <span class=modal-keyword>shall not</span> vary more than indicated in the MPD.
 
