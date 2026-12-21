@@ -1,6 +1,29 @@
-# Putting back the site of 2026-08-13
+# Putting back an earlier site
 
 The procedure for the case that a release has to be undone, or the first release of the new site fails. Tested on 2026-12-21 without deploying anything.
+
+## Two kinds of rollback point
+
+| | Recovery archive `site-2026-08-13` | Rollback point of an approved release `site-<date>` |
+|---|---|---|
+| What it is | A copy of the live site, taken on 2026-12-21, of the deployment of 2026-08-13 | The site that a run of `release-site.yml` deployed |
+| Content | The drafts of August as they were then, including the preview of Part 13. Nobody approved them under the present rules | Only documents approved in `publication/approvals.yaml` with the id of their content |
+| Use | Last resort, if the first release of the new site fails and no approved release exists | The normal way back: put back the previous approved release |
+| Check before use | Whether showing the August drafts again is still acceptable | Nothing more: its content was approved |
+
+After the first approved release, the recovery archive is no longer the normal rollback point. Keep it, but use it only if no approved release can be put back.
+
+## Making a rollback point after a release
+
+For every approved release, after the deployment:
+
+1. Download the `checksums` artifact of the run. Its lines name the files as `./path`; the checker accepts that.
+2. In a pull request, add it as `publication/rollback/site-<date>.sha256`, where `<date>` is the date of the deployment. The reviewer of the pull request compares it with the live site.
+3. Make the archive from the live site or from the run's Pages artifact, with the names of the list:
+   `python publication/tools/restore_site.py --pack FOLDER site-<date> site-<date>.tar.gz`.
+4. Create a GitHub release with the tag `site-<date>` and attach the archive. The content is already public, so this publishes nothing new.
+
+The steps are manual. Making them part of the release workflow is planned; until then, a release is not finished before its rollback point exists.
 
 ## What is kept
 
@@ -13,7 +36,9 @@ The list covers every file that can be reached from the home page. GitHub no lon
 
 The archive is not in the repository. Putting it back shows the drafts of August again, as they were then. Check before a restore whether that is still acceptable.
 
-## Steps
+## Steps to put back the recovery archive
+
+For a rollback point of a release, use its name in place of `site-2026-08-13`; steps 1 and 2 are already done.
 
 Two people: one starts the run, the other approves the deployment, as for a release.
 
@@ -29,6 +54,7 @@ Two people: one starts the run, the other approves the deployment, as for a rele
 ## Tests
 
 - `tests/test_restore.py` (in every CI run): an exact copy passes; a changed file, an extra file, a missing file, folders merged as on Windows, a link and a name outside the site are refused.
+- `tests/test_restore.py` also accepts a list in the format of the `checksums` artifact (`./path`).
 - `tests/test_release_gate.py`: the gate accepts only names of the form `site-YYYY-MM-DD`.
 - On 2026-12-21, in a Linux container: the archive was unpacked as the workflow does it and served under `/IOPv5/`; all 42 addresses gave files identical to the list. A changed file, a renamed folder and a name outside the site were refused, and nothing was unpacked.
 

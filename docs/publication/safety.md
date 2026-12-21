@@ -58,7 +58,7 @@ The release gate reads these settings through the REST API. If the API hides the
 
 ## Rollback
 
-`release-site.yml` can also put back the site of 2026-08-13, with the same gate and reviewer. It checks every file against `publication/rollback/site-2026-08-13.sha256`. See [rollback](rollback.md).
+`release-site.yml` can also put back an earlier site, with the same gate and reviewer: the recovery archive of 2026-08-13, or the rollback point of an approved release. It checks every file against `publication/rollback/<name>.sha256`. See [rollback](rollback.md) and the [release checklist](release-checklist.md).
 
 ## Not tested
 

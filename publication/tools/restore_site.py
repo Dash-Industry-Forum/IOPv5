@@ -27,7 +27,7 @@ def expected(name: str) -> dict[str, str]:
     if not re.fullmatch(r"site-\d{4}-\d{2}-\d{2}", name) or not (LISTS / f"{name}.sha256").is_file():
         raise SystemExit(f"No list named {name!r} in {LISTS}")
     pairs = (line.split(None, 1) for line in (LISTS / f"{name}.sha256").read_text(encoding="utf-8").splitlines() if line.strip())
-    return {path.strip().lstrip("*"): digest for digest, path in pairs}
+    return {path.strip().lstrip("*").removeprefix("./"): digest for digest, path in pairs}
 
 
 def members(archive: Path) -> dict[str, bytes]:

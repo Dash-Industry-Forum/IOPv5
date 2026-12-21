@@ -9,7 +9,7 @@ Settled direction:
 - Nothing is published without explicit approval.
 - Review previews are separate from the public site.
 
-Related: [who can change the public site](safety.md), [rollback](rollback.md), [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
+Related: [who can change the public site](safety.md), [rollback](rollback.md), [release checklist](release-checklist.md), [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
 
 ## What needs to change
 

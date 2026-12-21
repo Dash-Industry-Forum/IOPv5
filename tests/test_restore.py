@@ -62,6 +62,13 @@ class Restore(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.found({**SITE, "../evil": b"x"})
 
+    def test_list_from_a_release_with_dot_slash(self):
+        lists = restore_site.LISTS
+        (lists / "site-2000-01-02.sha256").write_text(
+            "".join(f"{hashlib.sha256(d).hexdigest()}  ./{n}\n" for n, d in SITE.items()), encoding="utf-8")
+        self.assertEqual(restore_site.problems(restore_site.expected("site-2000-01-02"),
+                                               restore_site.members(archive(self.dir, SITE))), [])
+
     def test_only_listed_names(self):
         for name in ("../x", "site-2000-01-01/../x", "other"):
             with self.assertRaises(SystemExit):
