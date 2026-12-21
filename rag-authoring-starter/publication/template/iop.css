@@ -1,0 +1,84 @@
+/* DASH-IF IOP v5 publication template. Loaded after Bikeshed's own styles. */
+:root { --iop-blue: #0b57d0; --iop-ink: #1b1f24; --iop-muted: #57606a; --iop-line: #d0d7de; --iop-wash: #f6f8fa; }
+body { color: var(--iop-ink); }
+.skip { position: absolute; left: -999em; }
+.skip:focus { left: 1em; top: 1em; background: #fff; padding: .5em 1em; z-index: 10; }
+
+/* Series navigation */
+.iop-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25em 1.25em; font-size: .9em; padding: .5em 0; border-bottom: 1px solid var(--iop-line); }
+.iop-nav a { border: 0; text-decoration: none; color: var(--iop-blue); }
+.iop-nav a:hover { text-decoration: underline; background: none; }
+.iop-nav details { position: relative; margin-left: auto; }
+.iop-nav summary { cursor: pointer; padding: .3em 0; }
+.iop-nav ol { position: absolute; right: 0; z-index: 5; margin: 0; padding: .5em 1em .5em 2.75em; width: min(24em, 80vw); background: #fff; border: 1px solid var(--iop-line); box-shadow: 0 4px 16px rgb(0 0 0 / .15); }
+.iop-nav li { padding: .15em 0; }
+.iop-nav [aria-current] { font-weight: 600; color: inherit; }
+.iop-nav .off { color: var(--iop-muted); }
+
+/* Cover */
+.iop-cover { margin: 1.5em 0 2em; }
+.iop-cover .logo { float: none; margin: 0; }
+.iop-cover .logo img { width: 200px; height: auto; }
+.iop-cover .logo a { border: 0; }
+.iop-id { margin: 1.5em 0 0; font-size: 1.05em; color: var(--iop-muted); }
+.iop-id b { color: var(--iop-ink); }
+.iop-series { margin: 0; font-size: 1.05em; }
+h1#title { margin: .15em 0 .5em; font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.2; color: var(--iop-ink); text-align: left; }
+.iop-status { margin: 1em 0; padding: .75em 1em; background: var(--iop-wash); border: 1px solid var(--iop-line); }
+.iop-status p { margin: 0; }
+.iop-status.draft { background: #fff8e1; border-color: #d9a400; }
+.iop-status.review { background: #e8f1ff; border-color: #6b9bea; }
+.iop-status.published { background: #e9f7ee; border-color: #58a873; }
+.iop-meta { display: grid; grid-template-columns: max-content 1fr; gap: .35em 1.5em; margin: 1em 0; }
+.iop-meta dt { font-weight: 600; margin: 0; }
+.iop-meta dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 34em) { .iop-meta { grid-template-columns: 1fr; gap: 0; } .iop-meta dd { margin-bottom: .6em; } }
+
+/* Figures below, tables above; both numbered. Bikeshed numbers figures itself. */
+figcaption { font-style: normal !important; font-weight: 600; color: var(--iop-ink) !important; text-align: center; margin-top: .6em; }
+dfn { font-weight: bold; }
+main { counter-reset: iop-table; }
+figcaption:not(.no-marker)::before { content: "Figure " counter(figure) ": " !important; }
+.mermaid { text-align: center; }
+main table > caption { font-style: normal !important; font-size: 90%; caption-side: top; text-align: left; font-weight: 600; color: var(--iop-ink); margin-bottom: .4em; counter-increment: iop-table; }
+main table > caption::before { content: "Table " counter(iop-table) ": "; }
+main table.data { border-collapse: collapse; border: 1px solid var(--iop-line); }
+main table.data :is(th, td) { border: 1px solid var(--iop-line); padding: .45em .7em; text-align: left; vertical-align: top; }
+main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid #8c959f; }
+
+/* Requirement words look like normal text, as in the published PDFs. Only part of
+   them is marked up in the sources, and emphasis on some would suggest that the
+   others are not requirements. */
+.modal-keyword { font: inherit !important; }
+
+@media screen and (max-width: 48em) { main table.data { display: block; overflow-x: auto; } }
+
+@media print {
+  @page { size: A4; margin: 22mm 18mm 20mm; @bottom-center { content: counter(page); font: 9pt sans-serif; } }
+  @page :first { @top-right { content: ""; } @bottom-center { content: ""; } }
+  html { font-size: 10pt; }
+  body { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+  .iop-nav, .skip, #toc-nav, .self-link, #back-to-top, .dfn-panel { display: none !important; }
+  .iop-cover { min-height: 235mm; break-after: page; margin: 0; }
+  .iop-cover .logo { text-align: right; margin-bottom: 45mm; }
+  h1#title { font-size: 26pt; }
+  .iop-front { break-after: page; }
+  body { font-family: Arial, Helvetica, sans-serif; }
+  #toc { display: block !important; outline: 0 !important; box-shadow: none !important; position: static !important; width: auto !important; max-width: none !important; border: 0 !important; background: none !important; padding: 0 !important; break-after: page; }
+  #toc .toc, #toc .toc ol, #toc .toc li { display: block !important; margin: 0 !important; padding: 0 !important; float: none !important; }
+  #toc .toc > li { margin-top: 1.5mm !important; }
+  #toc .toc a { display: flex; gap: .6em; color: inherit; border: 0; text-decoration: none; padding: .4mm 0; align-items: baseline; }
+  #toc .toc .content { margin: 0 !important; padding: 0 !important; }
+  #toc .toc ol a { padding-left: 5mm; }
+  #toc .toc ol ol a { padding-left: 10mm; }
+  #toc .toc ol ol ol a { padding-left: 15mm; }
+  #toc .toc .secno { margin: 0 !important; width: auto !important; min-width: 2em; float: none !important; font-size: inherit !important; }
+  #toc a .pg { margin-left: auto; padding-left: 1em; font-weight: normal; }
+  h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, pre, tr, .note, .issue, .example { break-inside: avoid; }
+  thead { display: table-header-group; }
+  p, li { orphans: 3; widows: 3; }
+  main table.data { font-size: 9pt; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8pt; }
+  main img, main svg { max-width: 100% !important; max-height: 200mm; height: auto; }
+}

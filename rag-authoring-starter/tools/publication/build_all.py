@@ -20,6 +20,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import template
+
 ROOT = Path(__file__).resolve().parents[2]        # rag-authoring-starter/
 SPECS = ROOT / "specs"
 SHARED = SPECS / "_boilerplate"
@@ -73,11 +75,12 @@ def copy_images(spec_dir: Path, out_dir: Path) -> None:
             shutil.copy2(img_file, out_dir / img_file.name)
 
 
-def build_one(spec_dir: Path, out_dir: Path, die_on: str | None) -> bool:
+def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: bool = False) -> bool:
     bs = next(iter(sorted(spec_dir.glob("*.bs"))), None)
     if not bs:
         return True  # nothing to build here
     staged = stage_shared(spec_dir)
+    templated = new_template and template.uses_template(spec_dir.name)
     out_html = out_dir / f"{spec_dir.name}.html"
     # --no-update: an automatic data update would replace Bikeshed's data files and
     # drop the DASH-IF group registration in the middle of a build.
@@ -85,7 +88,11 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None) -> bool:
     if die_on:
         cmd += ["--die-on", die_on]
     cmd += ["spec", str(bs), str(out_html)]
+    if templated:
+        cmd += ["--md-Local-Boilerplate=header yes", "--md-Boilerplate=copyright off, conformance off"]
     try:
+        if templated:
+            staged += template.stage(spec_dir)
         out_html.unlink(missing_ok=True)
         res = subprocess.run(
             cmd, cwd=spec_dir, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -156,6 +163,8 @@ def main() -> int:
     ap.add_argument("--part", help="build only this specs/ folder; the index page is not written")
     ap.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1),
                     help="parts to build in parallel (default: up to 4)")
+    ap.add_argument("--template", action="store_true",
+                    help="use the new publication template for the parts that enable it (prototype)")
     args = ap.parse_args()
 
     out_dir = (ROOT / args.out).resolve() if not Path(args.out).is_absolute() else Path(args.out)
@@ -170,12 +179,15 @@ def main() -> int:
             return 2
 
     with ThreadPoolExecutor(max(1, args.jobs)) as pool:
-        results = list(pool.map(lambda d: build_one(d, out_dir, args.die_on), spec_dirs))
+        results = list(pool.map(lambda d: build_one(d, out_dir, args.die_on, args.template), spec_dirs))
     built = [d.name for d, ok in zip(spec_dirs, results) if ok]
     failed = [d.name for d, ok in zip(spec_dirs, results) if not ok]
 
     if not args.part:
-        write_index(out_dir, built)
+        if args.template:
+            (out_dir / "index.html").write_text(template.landing(built), encoding="utf-8")
+        else:
+            write_index(out_dir, built)
 
     print(f"\nBuilt {len(built)} spec(s); {len(failed)} failed.")
     if failed:
