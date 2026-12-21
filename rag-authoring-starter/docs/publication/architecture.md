@@ -1,8 +1,17 @@
 # Publication architecture (proposal)
 
-Status: proposal for DASH-IF review. Nothing here is in force yet. The template exists as a prototype for Parts 1 and 4.
+Status: direction set by the project owner on 2026-12-21; details open for DASH-IF review. Nothing here is in force yet.
 
-Related: [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md).
+Settled direction:
+
+- Each part has its own version.
+- Every published version keeps its address for good, and each part has a stable address for its latest version.
+- Nothing is published without explicit approval.
+- Review previews are separate from the public site.
+
+The layout is a prototype for Parts 1 and 4 and waits for visual review.
+
+Related: [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
 
 ## What needs to change
 
@@ -24,11 +33,25 @@ Base: `https://dashif.org/IOPv5/`. This is the GitHub Pages address of this repo
 | `/IOPv5/` | Home page with all parts | With every release |
 | `/IOPv5/part-7/` | Latest published version. If there is none, forwards to the draft | With every release of the part |
 | `/IOPv5/part-7/5.1.0/` | That version, as HTML where available, and PDF | Never |
+| `/IOPv5/part-7/versions/` | All versions of the part with date and status | With every release of the part |
+| `/IOPv5/feature-inventory/draft/` | Candidate companion document, outside the 12 parts | With every approved draft update |
 | `/IOPv5/part-7/draft/` | Current draft from `main`, marked as a draft | With every approved draft update |
 
+- The page of an older version stays, with a notice that links to the latest one.
 - A specification or MPD that cites IOP v5 uses the address with the version.
 - Published PDFs are stored at the versioned address. Two of them (Parts 6 and 7) exist today only as GitHub issue attachments, which is not a dependable home.
 - `https://dashif.org/guidelines/iop-v5/` remains the page on the DASH-IF website and links to the addresses above.
+
+### Try it
+
+`assemble_site.py` builds this complete address tree on a local disk and checks every internal link. It publishes nothing.
+
+```bash
+python tools/publication/build_all.py --template --out ../dist
+python tools/publication/assemble_site.py ../dist ../site --pdfs FOLDER_WITH_PUBLISHED_PDFS
+```
+
+Result on 2026-12-21: 78 pages, 10 published PDFs in seven parts, no broken links. Forwarding, including the `#clause` part, was tested in Chrome.
 
 ### Redirects
 
@@ -90,6 +113,8 @@ The `.bs` file then keeps only what belongs to that document: title, short name,
 
 Pull requests from forks can contain any code. They are built without secrets or write access. A separate job, started by a maintainer, publishes the result.
 
+A preview repository needs only a Pages site and one workflow. It holds one folder per open pull request, such as `/IOPv5-previews/pr-123/`, and no other content. The public site and the previews then cannot overwrite each other, because they are deployed from different repositories.
+
 ## Approval
 
 | Step | Who | Enforced by |
@@ -109,6 +134,8 @@ Publishing does not need the RAG data: all 13 documents build without the `rag/`
 - Proposed check: the build fails if a built page contains `rag/`.
 
 ## Decisions needed
+
+Settled: independent versions, stable and historical addresses, explicit approval, separate previews. Open:
 
 1. Is `https://dashif.org/IOPv5/` the permanent base address?
 2. Are drafts named after their target version (`5.2.0-draft.1`)?

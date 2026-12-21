@@ -1,42 +1,83 @@
-# Moving production files out of `rag-authoring-starter/` (proposal)
+# Repository restructuring plan
 
-This is a separate proposal. Nothing has been moved. It details the direction accepted in [ADR 0005](../decisions/0005-publication-previews-and-repository-layout.md).
+Status: plan for approval. Nothing has been moved in the repository. The steps were rehearsed in a throwaway copy on 2026-12-21. The plan details the direction of [ADR 0005](../decisions/0005-publication-previews-and-repository-layout.md).
 
-## Target
+## Goals
 
-| Now | Then | Content |
+1. The name `rag-authoring-starter` disappears.
+2. Four areas are separate: specifications, publication, tools, and RAG.
+3. Publishing never needs the RAG area.
+
+## New layout
+
+| Folder | Content | Comes from (`rag-authoring-starter/`) |
 |---|---|---|
-| `rag-authoring-starter/specs/` | `specs/` | Specification sources |
-| `rag-authoring-starter/publication/` | `publication/` | Catalogue and template |
-| `rag-authoring-starter/tools/publication/`, `tools/env/` | `tools/publication/`, `tools/env/` | Build and setup |
-| `rag-authoring-starter/tests/` | `tests/` | MPD and MCP tests |
-| `rag-authoring-starter/docs/` | `docs/` | Decisions and guides |
-| `rag-authoring-starter/requirements.*` | `requirements.*` | Locked environment |
-| `rag-authoring-starter/rag/`, `authoring/`, other tools | `research/` | Source list, reports, RAG tools |
-| `rag-authoring-starter/rag/corpus/` and derived data (not in Git) | Outside the repository, `IOP_CORPUS_DIR` | Licensed documents |
-| `mcp-server/` | unchanged | |
+| `specs/` | Specification sources | `specs/` |
+| `publication/` | Catalogue, template, and `publication/tools/`: build, link check, PDF, site | `publication/`, `tools/publication/` |
+| `tools/` | Environment setup, MPD validators, Metanorma export | `tools/env/`, `tools/validation/`, `tools/metanorma/` |
+| `tools/archive/` | Three scripts that were used once | `tools/fix_*.py`, `tools/update_bs_metadata.py` |
+| `tests/` | MPD and MCP tests, list of executable examples, low-latency smoke test | `tests/`, `rag/examples/`, `tools/ll_dash_smoketest.bat` |
+| `rag/` | Source list, reports, feature inventory data, and `rag/tools/`: text extraction, index, search, comparison | `rag/`, `tools/ingest/`, `tools/rag/`, `tools/migration/`, `tools/features/` |
+| `docs/` | Guides and decisions. The old README becomes `docs/authoring-guide.md` | `docs/`, `README.md` |
+| `authoring/`, `dist-validation/` | Generated Metanorma files and a test page. Candidates for removal | the same |
+| `mcp-server/`, `.github/` | Unchanged place, new paths inside | – |
 
-This differs from ADR 0005 in one point: RAG tools and reports go together into `research/`, so that `specs/`, `publication/` and `tools/` hold only what a publication needs.
+Allowed dependencies:
 
-## Size
+```text
+publication → specs            builds the documents
+tools, tests → specs           check the examples
+rag → specs                    reads and compares
+mcp-server → all of the above
+```
 
-About 300 tracked files move. 37 files mention `rag-authoring-starter`, 96 times in total: workflows, scripts, the MCP server, README and guides. One mention is in specification text (Part 1, A.5.5) and needs an editorial change.
+`specs/` and `publication/` depend on nothing in `rag/`. The build proves it: it also runs in a checkout without `rag/`, `mcp-server/` and `docs/`.
+
+## Licensed documents
+
+- The corpus and everything derived from it stay outside Git, as today. After the move they also leave the working folder; the RAG tools find them through `IOP_CORPUS_DIR`. This needs a small change in the RAG tools, separate from the move.
+- Two documents are in public Git today and need a decision:
+  - `DASH-IF-IOPv5.0-Part8-DRAFT-20210701.docx`, in the main folder since 2021. It is a draft replaced by the published Part 8.
+  - `rag/corpus/tutorials/DASH-Tutorial-MHV-2022.pdf`. Check that it may be redistributed.
+- Deleting a file does not remove it from the Git history. Removing it from the history rewrites the repository and should be done only if there is a legal need.
+- The 53 reports in `rag/reports/` discuss licensed documents. Someone who knows the licence terms should check them.
+
+## Rehearsal result
+
+| Check | Result |
+|---|---|
+| Moves | 313 files, all recognized by Git as unchanged renames |
+| Path changes | 40 text files, in a second commit |
+| Built documents | 114 files, identical to the build before the move, apart from the revision id |
+| Links; MPD examples; MCP tests | 42 files OK; 45 of 45; 5 of 5 |
+| Build and site without `rag/`, `mcp-server/`, `docs/` | 13 of 13 documents, 78 pages, no broken link |
+
+Not rehearsed: the workflows on GitHub, Linux, and the RAG tools, which need the corpus.
+
+Left for hand editing, because a script gets them wrong:
+
+- `cd rag-authoring-starter` in `README.md` (4 places) and `AGENTS.md`, and other prose in the guides.
+- The build workflow must also start on changes in `publication/`.
+- Three specification texts name the old folder: Part 1 (A.5.5), Part 4 (low latency) and Part 13 (two links). This is an editorial change for the part editors.
 
 ## Steps
 
-1. Merge or close the open pull requests that touch the folder, at least #108 and #38.
-2. Announce a short freeze.
-3. One commit with only moves, so that Git recognizes the renames. A second commit changes the paths.
-4. Check: the HTML of all 13 parts is byte-identical to the build before the move, apart from the revision id. All tests pass from a fresh clone, on Windows and Linux.
-5. Keep `rag-authoring-starter/README.md` with a pointer to the new location for one release.
+1. Preconditions: the plan and the layout prototype are approved, and #38 is settled. Pull request #108 is merged.
+2. Announce a freeze of one day. Editors push their work.
+3. Commit 1: only moves. Commit 2: only paths. Commit 3: hand edits.
+4. Run all checks above on Windows and in the pull request on GitHub. Compare the built documents with the last build before the move.
+5. Merge with a merge commit, not a squash. Otherwise Git no longer recognizes the renames and the file history breaks off.
+6. Leave `rag-authoring-starter/README.md` with a pointer to the new place for one release.
+7. Bring the move to `main` together with the next planned merge. It touches `specs/`, so today it would publish the site at once. Step 1 of the [migration plan](migration.md) must therefore come first.
 
-Going back is a revert of the two commits.
+Going back: revert the merge commit.
 
-## When
+## Order with the other work
 
-After #108 is merged and before the template is rolled out to all parts. That way each specification file changes place once, and the rollout pull requests already use the final paths.
+1. This move, 2. template rollout, 3. switch of the public site. The reconciliation of individual parts can start now, but pull requests that are open during the move have to be updated.
 
 ## Decisions needed
 
-1. Is `research/` acceptable, or should `rag/` stay at the top level as ADR 0005 says?
-2. The 53 reports under `rag/reports/` are public today and discuss licensed documents. Someone who knows the licence terms should check them. Moving them does not settle that question.
+1. Approve the layout and the folder names.
+2. What should happen to the two documents in public Git?
+3. May the generated Metanorma files and `dist-validation/` be deleted?
