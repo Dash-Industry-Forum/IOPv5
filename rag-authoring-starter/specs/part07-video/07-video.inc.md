@@ -1,19 +1,17 @@
 <!--
   Part 7: Video.
-  Converted 2026-08-10:
-  - Added DASH-IF Codec Registry section (dashif.org/codecs, GitHub Codecs repo)
-  - H.264/AVC and H.265/HEVC codec requirements retained as normative baseline
-  - HDR, UHD 4K, Dolby Vision, VP9 moved to informative Annex A
-  - Video adaptation set constraints retained
-  Source grounding:
-  - Dash-Industry-Forum/DASH-IF-IOP v5 Google Doc: https://docs.google.com/document/d/14FSYrs2OrUrI1jJu7xhpWShjABik63Ts/
+  Bikeshed edition of DASH-IF IOP-7 v5.1.0, published 2026-11-24:
+  https://github.com/user-attachments/files/35342815/DASH-IF-IOP-Part-7-v5.1.0-Video.pdf
+  Clause numbers in the text are typed by hand and were taken over unchanged from the
+  published document. Executive summary, Introduction and the annex are unnumbered, as
+  published. The shared IPR clause is still numbered, so headings here are one higher.
 -->
 
-# Executive summary # {#exec_summary}
+<h2 class="no-num" id="exec_summary">Executive summary</h2>
 
 The present document defines the CMAF Media Profiles and the DASH signalling for video tracks. This work was derived from IOP v4.3 [[DASHIF-IOP4_3]], but does not contain non-CMAF profiles.
 
-# Introduction # {#intro}
+<h2 class="no-num" id="intro">Introduction</h2>
 
 The present document is Part 7 of a multipart set of documents, collectively called “IOP V5.0.0”.  All the parts are:
 
@@ -33,7 +31,7 @@ The present document is Part 7 of a multipart set of documents, collectively cal
 # Scope # {#scope}
 
 The present document defines the CMAF Media Profiles and the DASH signalling for video tracks. This work was derived from IOP v4.3 [[DASHIF-IOP4_3]], but does not contain non-CMAF profiles.
-<!--
+
 # References # {#references_local}
 
 ## Normative references ## {#normative-references}
@@ -44,15 +42,15 @@ NOTE:	While any hyperlinks included in this clause were valid at the time of pub
 
 The following referenced documents are necessary for the application of the present document.
 
-1. DASH-IF IOP v5.0.0, Part 2, “Core principles and CMAF mapping”
+1. DASH-IF IOP v5.0.0, Part 2, “Core principles and CMAF mapping” [[!DASHIF-IOP5_2]].
 
 2. ISO/IEC 23009-1: “Information technology — Dynamic adaptive streaming over HTTP (DASH) — Part 1: Media presentation description and segment formats” [[!MPEGDASH]].
 
 3. ISO/IEC 23000-19 “Information technology — Multimedia application format (MPEG-A) — Part 19: Common media application format (CMAF) for segmented media” [[!MPEGCMAF]].
 
-4. ISO/IEC 14496-12: Information technology — Coding of audio-visual objects -Part 12: ISO base media file format [[!ISOBMFF]].
+4. ISO/IEC 14496-12: Information technology — Coding of audio-visual objects -Part 12: ISO base media file format [[!MPEGISOBMFF]].
 
-5. ISO/IEC 14496-15: Information technology — Coding of audio-visual objects — Part 15: Carriage of network abstraction layer (NAL) unit structured video in ISO base media file format [[!NALUFF]].
+5. ISO/IEC 14496-15: Information technology — Coding of audio-visual objects — Part 15: Carriage of network abstraction layer (NAL) unit structured video in ISO base media file format [[!MPEGNALUFF]].
 
 6. ITU-T Rec. H.264: Advanced video coding for generic audiovisual services | ISO/IEC 14496-10: Information technology — Coding of audio-visual objects —Part 10: Advanced Video Coding [[!AVC]].
 
@@ -66,17 +64,17 @@ The following referenced documents are necessary for the application of the pres
 
 11. ISO/IEC 23094-2: Information technology – General video coding — Part 2: Low complexity enhancement video coding [[!MPEG5LCEVC]].
 
-12. SCTE 215-1-1:2020b, “HEVC Video Constraints for Cable Television Part 1-1 HDR”
+12. SCTE 215-1-1:2020b, “HEVC Video Constraints for Cable Television Part 1-1 HDR” [[!SCTE_215-1-1]].
 
-13. ITU-T Rec. H.273: Coding-independent code points for video signal type identification | ISO/IEC 23091-2: Information technology — Coding-independent code points — Part 2: Video
+13. ITU-T Rec. H.273: Coding-independent code points for video signal type identification | ISO/IEC 23091-2: Information technology — Coding-independent code points — Part 2: Video [[!MPEGCICP_2]].
 
-14. ISO/IEC 23091-1: Information technology — Coding-independent code points — Part 1: Systems
+14. ISO/IEC 23091-1: Information technology — Coding-independent code points — Part 1: Systems [[!MPEGCICP_1]].
 
-15. ISO/IEC 13818-1: Information technology — Generic coding of moving pictures and associated audio information — Part 1: Systems
+15. ISO/IEC 13818-1: Information technology — Generic coding of moving pictures and associated audio information — Part 1: Systems [[!MPEG_TS]].
 
-16. CTA-5003-B: Web Application Video Ecosystem (WAVE): Device Playback Capabilities Specification, 2024 edition, available at [https://shop.cta.tech/products/cta-5003](https://shop.cta.tech/products/cta-5003) [https://cdn.cta.tech/cta/media/media/resources/standards/pdfs/cta-5003-final.pdf](https://cdn.cta.tech/cta/media/media/resources/standards/pdfs/cta-5003-final.pdf)
+16. CTA-5003-B: Web Application Video Ecosystem (WAVE): Device Playback Capabilities Specification, 2024 edition, available at [https://shop.cta.tech/products/cta-5003](https://shop.cta.tech/products/cta-5003) [[!CTA_WAVE]].
 
-17. ETSI TS 103 285: “Digital Video Broadcasting (DVB); MPEG-DASH Profile for Transport of ISOBMFF Based DVB Services over IP Based Networks”
+17. ETSI TS 103 285: “Digital Video Broadcasting (DVB); MPEG-DASH Profile for Transport of ISOBMFF Based DVB Services over IP Based Networks” [[!DVBDASH]].
 
 ## Informative references ## {#informative-references}
 
@@ -86,13 +84,13 @@ NOTE:	While any hyperlinks included in this clause were valid at the time of pub
 
 The following referenced documents are not necessary for the application of the present document, but they assist the user with regard to a particular subject area.
 
-1. DASH-IF IOP v4.3, “Guidelines for Implementation: DASH-IF Interoperability Points”  
-2. SCTE 214-1: 2024: “MPEG DASH for IP-Based Cable Services, Part 1: MPD Constraints and Extensions”  
-3. SMPTE ST 2094-10:2021: "Dynamic Metadata for Color Volume Transform - Application #1".  
-4. SMPTE ST 2094-40:2020: "Dynamic Metadata for Color Volume Transform - Application #4".  
-5. ETSI TS 103 433-2: "High-Performance Single Layer High Dynamic Range (HDR) System for use in Consumer Electronics devices; Part 2: Enhancements for Perceptual Quantization (PQ) transfer function based High Dynamic Range (HDR) Systems (SL-HDR2)".
--->
-# Definition of terms, symbols and abbreviations # {#definition-of-terms,-symbols-and-abbreviations}
+1. DASH-IF IOP v4.3, “Guidelines for Implementation: DASH-IF Interoperability Points” [[DASHIF-IOP4_3]].
+2. SCTE 214-1: 2024: “MPEG DASH for IP-Based Cable Services, Part 1: MPD Constraints and Extensions” [[SCTE_214-1]].
+3. SMPTE ST 2094-10:2021: "Dynamic Metadata for Color Volume Transform - Application #1" [[SMPTE_2094_10]].
+4. SMPTE ST 2094-40:2020: "Dynamic Metadata for Color Volume Transform - Application #4" [[SMPTE_2094_40]].
+5. ETSI TS 103 433-2: "High-Performance Single Layer High Dynamic Range (HDR) System for use in Consumer Electronics devices; Part 2: Enhancements for Perceptual Quantization (PQ) transfer function based High Dynamic Range (HDR) Systems (SL-HDR2)" [[ETSI_103_433-2]].
+
+# Definition of terms, symbols and abbreviations # {#definitions}
 
 ## Terms ## {#terms}
 
@@ -127,7 +125,7 @@ For the purposes of the present document, the following abbreviations apply:
 
 # CMAF Media Profiles # {#cmaf-media-profiles}
 
-All video tracks <span class=modal-keyword>should</span> conform to CMAF Media Profiles, as outlined in draft DASH-IF v5.0.0, Part 2 [[!DASHIF-IOP5_2]]. DASH-IF IOPs do not require support for any specific codecs, but rather permits to add different codecs as long as they are addressing basic CMAF media profile related requirements. Codecs validated to fulfill these requirements are documented in the online DASH-IF specification repository found here: [https://dashif.org/codecs/video/](https://dashif.org/codecs/text) including the Media profile name, the CMAF brand, a reference to the relevant specifications, a recommended <code>`@codecs`</code> parameter and any additional information.
+All video tracks <span class=modal-keyword>should</span> conform to CMAF Media Profiles, as outlined in draft DASH-IF v5.0.0, Part 2 [[!DASHIF-IOP5_2]]. DASH-IF IOPs do not require support for any specific codecs, but rather permits to add different codecs as long as they are addressing basic CMAF media profile related requirements. Codecs validated to fulfill these requirements are documented in the online DASH-IF specification repository found here: [https://dashif.org/codecs/video/](https://dashif.org/codecs/video/) including the Media profile name, the CMAF brand, a reference to the relevant specifications, a recommended <code>`@codecs`</code> parameter and any additional information.
 
 Additional non-CMAF video profiles can be found in DASH-IF IOP v4.3 [[DASHIF-IOP4_3]].
 
@@ -171,7 +169,7 @@ In addition to the general provisions defined in draft IOP V5 part 2 [[DASHIF-IO
       <td><code>`@codecs`</code></td>
       <td>M</td>
       <td>See ISO/IEC 23009-1 [[!MPEGDASH]], clause 5.3.7.2, Table 14.<br>
-        This element <span class=modal-keyword>shall</span> be present and set to a valid value, including the codec, profile and level. See [https://dashif.org/codecs/video/](https://dashif.org/codecs/text) for example values for this attribute.</td>
+        This element <span class=modal-keyword>shall</span> be present and set to a valid value, including the codec, profile and level. See [https://dashif.org/codecs/video/](https://dashif.org/codecs/video/) for example values for this attribute.</td>
     </tr>
     <tr>
       <td><code>@lang</code></td>
@@ -193,13 +191,13 @@ In addition to the general provisions defined in draft IOP V5 part 2 [[DASHIF-IO
         <li><code>captions</code></li>
         <li>the scheme when CEA-608 is used as defined in clause 6.4.3.3, with <code>@schemeIdUri</code> set to <code>"urn:scte:dash:cc:cea-608:2015"</code>
       </ul>
-      If the video contains open or closed signing, the <code><b>Accessibility</b></code> element <span class=modal-keyword>shall</span> be present. In DASH IOPs only the Role scheme as defined in ISO/IEC 23009-1 [[!MPEGDASH]], clause 5.8.5.5, <span class=modal-keyword>should</span> be used, with `@schemIdUri` set to <code>urn:mpeg:dash:role:2011</code>; and the <code>@value</code> <span class=modal-keyword>shall</span> be set to `"caption"`</td>
+      If the video contains open or closed signing, the <code><b>Accessibility</b></code> element <span class=modal-keyword>shall</span> be present. In DASH IOPs only the Role scheme as defined in ISO/IEC 23009-1 [[!MPEGDASH]], clause 5.8.5.5, <span class=modal-keyword>should</span> be used, with `@schemeIdUri` set to <code>urn:mpeg:dash:role:2011</code>; and the <code>@value</code> <span class=modal-keyword>shall</span> be set to `"caption"`</td>
     </tr>
     <tr>
       <td><code><b>Role</b></code></td>
       <td>0 … N</td>
       <td>See ISO/IEC 23009-1 [[!MPEGDASH]], clause 5.3.3.2, Table 5.<br>
-      In DASH-IF IOPs only the Role scheme as defined by MPEG-DASH  (ISO/IEC 23009-1 [[!MPEGDASH]]), clause 5.8.5.5, <span class=modal-keyword>should</span> be used, with <code>@schemIdUri</code> set to <code>urn:mpeg:dash:role:2011</code>.<br>
+      In DASH-IF IOPs only the Role scheme as defined by MPEG-DASH  (ISO/IEC 23009-1 [[!MPEGDASH]]), clause 5.8.5.5, <span class=modal-keyword>should</span> be used, with <code>@schemeIdUri</code> set to <code>urn:mpeg:dash:role:2011</code>.<br>
       The DASH role scheme with the following values is expected to be recognized by a DASH-IF client for media type “video” together with the Role descriptor:
       <ul>
         <li><code>caption</code></li>
@@ -217,7 +215,7 @@ In addition to the general provisions defined in draft IOP V5 part 2 [[DASHIF-IO
 
 ## Video source metadata signalling ## {#video-source-metadata-signalling}
 
-### General ### {#5.45.1-general}
+### General ### {#video-source-metadata-general}
 
 Video source data <span class=modal-keyword>may</span> be used to provide details of the video content source. In general, such characteristics of video are logically independent of the compression format. In the context of DASH they are typically used in order to select a proper Adaptation Set. This clause focuses on source format description using either an <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptor.
 
@@ -269,7 +267,7 @@ The [table below](#t_video_src_metadata) lists a set of `@schemeIdUri` values (d
       <td>Indicating the intended interpretation of the constituent frames. The`@value`is the value as defined for <code><b>PackedContentInterpretationType</b></code> in [[!MPEGCICP_2]].
     <tr>
       <td>`urn:mpeg:dash:14496:10:frame_packing_arrangement_type:2011`
-      <td>[[MPEGDASH]] ISO/IEC 23009-1 [[!MPEGDASH]]
+      <td>ISO/IEC 23009-1 [[!MPEGDASH]]
       <td>5.8.5.3
       <td>For Adaptation Sets or Representations that contain a video component that conforms to ISO/IEC 14496-10 [[!AVC]], this value of `@schemeIdUri` (in this case the descriptor becomes the <code><b>FramePacking</b></code> element as defined in [[!MPEGDASH]]) <span class=modal-keyword>may</span> also be used for backward-compatibility. In this case the `@value` is the value as defined for <code><b>VideoFramePackingType</b></code> in [[!MPEGCICP_2]]. However, it is recommended to use the value `urn:mpeg:mpegB:cicp:VideoFramePackingType` instead.
     <tr>
@@ -286,7 +284,7 @@ The [table below](#t_video_src_metadata) lists a set of `@schemeIdUri` values (d
 
 NOTE:	The composition of the overall `@schemeIdUri` string for all codepoints defined in ISO/IEC 23091-2 [[!MPEGCICP_2]] is specified in ISO/IEC 23091-1 [[!MPEGCICP_1]].
 
-### Source metadata signalling for HDR video ### {#5.45.2-source-metadata-signalling-for-hdr-video}
+### Source metadata signalling for HDR video ### {#source-metadata-signalling-for-hdr-video}
 
 Information on colour primaries, matrix coefficients and transfer characteristics <span class=modal-keyword>may</span> be signalled using <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptors. This signalling <span class=modal-keyword>shall</span> only be applied at the <code><b>AdaptationSet</b></code> level, i.e. all Representations in one <code><b>AdaptationSet</b></code> are required to have the same colour primaries, matrix coefficients and transfer characteristics. In each case, where no descriptor is present, it <span class=modal-keyword>may</span> be assumed that the Recommendation Recommendation ITU-R BT.709 [[ITU_BT709]] value applies.
 
@@ -307,7 +305,7 @@ The [table below](#t_hdr_config) lists parameter sets for typical Wide Color Gam
     <tr><td>`"urn:mpeg:mpegB:cicp:TransferCharacteristics"`<td>14<td>18<td>16
 </table>
 
-### Signalling for presence of HDR dynamic mapping information ### {#5.45.3-signalling-for-presence-of-hdr-dynamic-mapping-information}
+### Signalling for presence of HDR dynamic mapping information ### {#signalling-for-presence-of-hdr-dynamic-mapping-information}
 
 In addition to parameters in clause 5.5.1, if a bitstream using PQ10 contains SEI messages carrying HDR dynamic mapping information, the presence of HDR dynamic mapping information <span class=modal-keyword>should</span> be signalled using a <code><b>SupplementalProperty</b></code> with `@schemeIdUri="urn:dvb:dash:hdr-dmi"` as defined in ETSI TS 103 285 [[!DVBDASH]], with the`@value`set to one of the following options: 
 
@@ -325,7 +323,7 @@ It is important to note that HDR dynamic metadata can be carried in different ty
 
 ## Codec-specific signaling ## {#codec-specific}
 
-### “Backward-compatible” scalable LCEVC ### {#LCEVC_NBC}
+### “Backward-compatible” scalable LCEVC ### {#LCEVC_BC}
 
 General Requirements:
 
@@ -362,11 +360,11 @@ General Requirements:
    3. `@height`;  
    4. `@sar`.  
 5. The <code><b>SubRepresentation</b>@width</code>, <code><b>SubRepresentation</b>@height</code> and <code><b>SubRepresentation</b>@sar</code> <span class=modal-keyword>shall</span> correspond to the characteristics of the LCEVC-enhanced output video.  
-6. The <code><b>SubRepresentation</b></code> element <span class=modal-keyword>shall</span> not include the <code>@bandwidth</code> attribute, to avoid ambiguity with the <code>@bandwidth</code> attribute of the parent <code><b>Representation</b></code> element.
+6. The <code><b>SubRepresentation</b></code> element <span class=modal-keyword>shall not</span> include the <code>@bandwidth</code> attribute, to avoid ambiguity with the <code>@bandwidth</code> attribute of the parent <code><b>Representation</b></code> element.
 
 # Playback requirements and recommendations # {#playback-requirements-and-recommendations}
 
-## General ## {#6.1-general}
+## General ## {#playback-general}
 
 For a client supporting a media profile as outlined in clause 4, the following applies:
 
@@ -392,7 +390,7 @@ For a client supporting a media profile as outlined in clause 4, the following a
 
   * 8.12 Playback of Encrypted Content
 
-## Recommendations for track selection ## {#6.2-recommendations-for-track-selection}
+## Recommendations for track selection ## {#recommendations-for-track-selection}
 
 It is expected that DASH clients conforming to this IOP recognize the descriptors, elements, and attributes and their values as documented in clause 5.4.
 
@@ -419,13 +417,13 @@ Based on the video Adaptation Sets the client selects one from the signalling as
 3. If multiple video Adaptation Sets remain, then the ones with the highest value of `@selectionPriority` is chosen.  
 4. If multiple video Adaptation Sets remain, then the DASH client makes a choice for itself, possibly on a random basis.
 
-## Capability discovery for HDR metadata ## {#6.3-capability-discovery-for-hdr-metadata}
+## Capability discovery for HDR metadata ## {#capability-discovery-for-hdr-metadata}
 
-### General ### {#6.3.1-general}
+### General ### {#hdr-capability-general}
 
 This clause provides guidance on how HDR video source metadata parameters specified in clause 5.5.2 <span class=modal-keyword>should</span> be mapped to media capabilities API fields for capability discovery. This mapping enables DASH clients to properly assess device capabilities before selecting HDR content streams.
 
-### Video metadata parameter mapping ### {#6.3.2-video-metadata-parameter-mapping}
+### Video metadata parameter mapping ### {#video-metadata-parameter-mapping}
 
 The video metadata parameters including SDR and HDR  signaled through <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptors as defined in clause 5.5.2 <span class=modal-keyword>may</span> be mapped to the corresponding media capabilities API fields as specified in the tables below. Note that tables document additional code points beyond those identified in clause 5.
 
@@ -451,7 +449,7 @@ Also note that CTA-5003-B [[!CTA_WAVE]] provides detailed mapping recommendation
 
 Note: Media Capabilities API does not provide a direct mapping for DASH descriptor values with `@schemeIdUri="urn:mpeg:mpegB:cicp:MatrixCoefficients"`.
 
-### HDR dynamic metadata capability mapping ### {#6.3.3-hdr-dynamic-metadata-capability-mapping}
+### HDR dynamic metadata capability mapping ### {#hdr-dynamic-metadata-capability-mapping}
 
 When HDR dynamic metadata is present as signaled by a descriptor with `@schemeIdUri="urn:dvb:dash:hdr-dmi"`, it is recommended that the capability discovery includes dynamic metadata support assessment as specified in the [table below](#t_mca_hdr-dmi).
 
@@ -484,24 +482,16 @@ If a <code><b>SubRepresentation</b></code> element is present and signals an LCE
 
 Clients that do not support this feature <span class=modal-keyword>should</span> ignore the <code><b>SubRepresentation</b></code> element in accordance with existing DASH processing rules.
 
-# Annex A (informative) # {#annex}
-## Document Status ## {#document_status}
-This Bikeshed edition of Part 7 of version 5 of DASH-IF Interoperabiliuty Guidelines is a consolidated working draft based on the previously published documents authored in Word or Google Docs.
+<h2 class="no-num" id="annex">Annex A (informative)</h2>
+<h3 class="no-num" id="document-status">Document Status</h3>
+This Bikeshed edition of Part 7 of version 5 of DASH-IF Interoperability Guidelines is based on the published version 5.1.0, which was authored in Google Docs.
 
-The following work items remain before Part 2 can be considered complete:
+The following topics may be progressed in later versions of Part 7:
 
 <table class="data">
   <caption>Part 7 open issues and topics to progress</caption>
   <thead><tr><th>Topic<th>Status<th>Next action
   <tbody>
-    <tr>
-      <td>LCEVC
-      <td>Initial draft
-      <td>draft under community review (Google Docs version); any changes need to get migrated to this Biskeshed edition
-    <tr>
-      <td>Video base codec description (AVC, HEVC)
-      <td>Open
-      <td>Migrate from [[DASHIF-IOP4_3]]
     <tr>
       <td>New video codec description (VVC, AV1)
       <td>Open
@@ -514,7 +504,7 @@ The following work items remain before Part 2 can be considered complete:
 
 See [https://github.com/orgs/Dash-Industry-Forum/projects/33](https://github.com/orgs/Dash-Industry-Forum/projects/33) and [https://github.com/Dash-Industry-Forum/IOPv5/issues](https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aissue%20state%3Aopen%20%5BPart%207%5D) for a full list of open issues.
 
-## Change History ## {#change_history}
+<h3 class="no-num" id="change-history">Change History</h3>
 
 <table class="data">
   <caption>Part 7 Video - Change History</caption>
@@ -523,7 +513,7 @@ See [https://github.com/orgs/Dash-Industry-Forum/projects/33](https://github.com
     <tr>
       <td>2021-07-09
       <td>Initial draft
-      <td> By Michael Dolan, with a Skelton of which codecs <span class=modal-keyword>should</span> be in this document, with the intent to capture all known CMAF video profiles and aligning with WAVE.
+      <td> By Michael Dolan, with a Skelton of which codecs should be in this document, with the intent to capture all known CMAF video profiles and aligning with WAVE.
     <tr>
       <td>2021-09-02
       <td>Second draft
@@ -569,11 +559,11 @@ See [https://github.com/orgs/Dash-Industry-Forum/projects/33](https://github.com
       <td>v5.0.2
       <td>DASH-IF WG Call addressing updates
     <tr>
-      <td>2026-08-10
+      <td>2026-08-20
       <td>v5.0.3
-      <td>By Stephan Schreiner, with the following changes:
-        <ul>
-          <li>added LCEVC per amendment document,
-          <li>converted to Bikeshed
-        </ul>
+      <td>Sent for community review
+    <tr>
+      <td>2026-11-24
+      <td>v5.1.0
+      <td>Publication of version 5.1.0
 </table>
