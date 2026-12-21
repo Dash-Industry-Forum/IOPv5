@@ -8,7 +8,7 @@ has subsections, all content must be in subsections.
 Fix: insert a "General" subsection before the hanging text.
 
 Usage: python fix_hanging_paragraphs.py [--dry-run]
-Run from the IOPv5-tstock-worktree directory.
+Run from the repository root.
 """
 
 import re

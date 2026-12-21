@@ -44,6 +44,7 @@ rag-authoring-starter/
                                Part 11: Additional Functionalities
     part12-conformance-reference-tools/
                                Part 12: Conformance and Reference Tools
+    part13-feature-inventory/  candidate informative companion (not a published part)
 
   tools/
     env/                       local Bikeshed/DASH-IF boilerplate setup
@@ -67,6 +68,9 @@ PULL_REQUEST_TEMPLATE.md       PR template with checklist
 ## Current part status
 
 All 12 parts are in the Bikeshed authoring workspace as Working Draft documents.
+The workspace also builds `part13-feature-inventory`, a candidate informative
+companion document. It is not one of the 12 parts of the published architecture;
+adding it would need Working Group agreement.
 The publication infrastructure (CI workflow, `build_all.py`, shared boilerplate,
 image copying) is operational.
 
@@ -209,17 +213,12 @@ See Part 1 §1.4 (Contributing and Reviewing) for the full workflow.
 From `rag-authoring-starter/`:
 
 ```powershell
-pip install -r requirements.txt
-pip install bikeshed
-python tools/env/build_ca_bundle.py
-$env:REQUESTS_CA_BUNDLE = "$PWD\build-tools\corp-ca-bundle.pem"
-$env:SSL_CERT_FILE      = $env:REQUESTS_CA_BUNDLE
-python -m bikeshed update
-python tools/env/install_dashif_boilerplate.py
+python tools/env/setup_env.py
 ```
 
-The CA bundle step is needed on machines behind a corporate TLS-intercepting
-proxy. Do not disable TLS verification.
+This creates `.venv`, installs the hash-locked dependencies and registers the
+DASH-IF Bikeshed boilerplate. Python 3.12 or later is required. See
+[`docs/building.md`](rag-authoring-starter/docs/building.md) for Linux, updates and troubleshooting.
 
 ## Building locally
 
@@ -227,7 +226,7 @@ Build all parts into `dist/`:
 
 ```powershell
 cd rag-authoring-starter
-python tools/publication/build_all.py --out ../dist
+.venv\Scripts\python tools/publication/build_all.py --out ../dist
 ```
 
 Build one part in place:
@@ -252,11 +251,16 @@ Run before committing:
 
 ```powershell
 cd rag-authoring-starter
-python tools/publication/check_links.py
+.venv\Scripts\python tools/publication/check_links.py
+.venv\Scripts\python tools/publication/build_all.py --out ../dist --die-on warning
+.venv\Scripts\python tests/run_mpd_tests.py
+.venv\Scripts\python tests/test_mcp_server.py
 ```
 
-This checks authored sources for broken local links, duplicate headings, and
-modal-keyword counts.
+`check_links.py` checks authored sources for broken local links and images,
+duplicate headings, and modal-keyword counts. The strict build is the same gate
+that pull requests must pass. The two test runners cover the MPD examples and the
+MCP server.
 
 ## RAG / migration tooling
 
@@ -287,12 +291,13 @@ Three workflows are present:
 .github/workflows/build-pr.yml
 ```
 
-Runs on pull requests to `main` when spec sources or the workflow change. It:
+Runs on pull requests to `main` and `tstockhammer-rag-workflow` when spec
+sources, tooling, tests or the workflow change. It:
 
-1. installs Python and Bikeshed,
-2. updates Bikeshed data,
-3. installs the DASH-IF Bikeshed boilerplate/group,
-4. builds all specs into `dist/`, and
+1. installs the hash-locked toolchain and the DASH-IF Bikeshed boilerplate,
+2. checks links and images,
+3. builds all specs into `dist/` and fails on any Bikeshed warning,
+4. runs the MPD example tests and the MCP server tests, and
 5. uploads the `dist` folder as a workflow artifact.
 
 Use this for review builds before merging.

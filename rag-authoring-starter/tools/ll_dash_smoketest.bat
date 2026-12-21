@@ -1,10 +1,11 @@
 @echo off
 setlocal enabledelayedexpansion
-set FFMPEG="C:\Users\tsto\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0-full_build\bin\ffmpeg.exe"
+rem Set FFMPEG to use a specific build; the default is ffmpeg on PATH.
+if not defined FFMPEG set FFMPEG=ffmpeg
 set OUT=%TEMP%\dashif-ll-smoketest
 if not exist "%OUT%" mkdir "%OUT%"
 
-%FFMPEG% -hide_banner -y ^
+"%FFMPEG%" -hide_banner -y ^
   -f lavfi -i "testsrc2=size=640x360:rate=25" ^
   -f lavfi -i "sine=frequency=1000:sample_rate=48000" ^
   -t 4 ^

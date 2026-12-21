@@ -9,7 +9,7 @@ Fixes:
 5. Add export to unexported dfns
 
 Usage: python fix_part2_build_errors.py
-Run from the IOPv5-tstock-worktree directory.
+Run from the repository root.
 """
 
 import re

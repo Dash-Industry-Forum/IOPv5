@@ -25,6 +25,7 @@ specs/
   part10-events/             Part 10: Events
   part11-additional-technologies/  Part 11: Additional Functionalities
   part12-conformance-reference-tools/  Part 12: Conformance and Reference Tools
+  part13-feature-inventory/  candidate informative companion (not a published part)
 
 tools/
   env/                       Bikeshed and DASH-IF boilerplate setup
@@ -75,10 +76,10 @@ rag/reports/iop-v5-authoring-status.md
 
 ## Building
 
-Build all 12 parts into `../dist/`:
+Build the 12 parts and the feature-inventory companion into `../dist/`:
 
 ```powershell
-python tools/publication/build_all.py --out ../dist
+.venv\Scripts\python tools/publication/build_all.py --out ../dist
 ```
 
 Build one part in place:
@@ -92,14 +93,12 @@ Build one part in place:
 ## Local setup
 
 ```powershell
-pip install -r requirements.txt
-pip install bikeshed
-python tools/env/build_ca_bundle.py
-$env:REQUESTS_CA_BUNDLE = "$PWD\build-tools\corp-ca-bundle.pem"
-$env:SSL_CERT_FILE      = $env:REQUESTS_CA_BUNDLE
-python -m bikeshed update
-python tools/env/install_dashif_boilerplate.py
+python tools/env/setup_env.py
 ```
+
+This creates `.venv`, installs the hash-locked dependencies and registers the
+DASH-IF Bikeshed boilerplate. Python 3.12 or later is required. See
+[`docs/building.md`](docs/building.md) for Linux, updates and troubleshooting.
 
 ---
 
