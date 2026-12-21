@@ -1,4 +1,6 @@
-# Migration plan and release automation (proposal)
+# Migration plan and release automation
+
+Status on 2026-12-21: step 0 is done. Step 1 is prepared but not in effect, because the old workflows are still on `main`; see [safety.md](safety.md). Steps 2 and 2b are in progress on branches.
 
 Goal: replace the temporary preview at `https://dashif.org/IOPv5/` with the permanent site described in [architecture.md](architecture.md).
 
@@ -7,21 +9,23 @@ Each step ends with a decision. Steps 1 to 4 do not change the public site.
 | Step | Work | Done when | Needs |
 |---|---|---|---|
 | 0. Approve the prototype | Review Parts 1 and 4 and the home page | Layout and the four decisions in architecture.md are settled | Project owner, Working Group |
-| 1. Make publishing safe | Protect `main`; add a required reviewer to `github-pages`; publish only from tags or by hand; strict build in the publish workflow | A test merge to `main` publishes nothing | Repository administrator |
+| 1. Make publishing safe | Remove the two old publishing workflows from `main`; protect `main`; add a required reviewer to `github-pages`; publish only by hand from a named commit | A test merge to `main` publishes nothing | Repository administrator |
 | 2. Roll out the template | Two or three parts per pull request; set versions and addresses | All 13 documents use the template, and the text check shows only clause numbers changed | Editors |
 | 2b. Reconcile | Work through the [reconciliation matrix](reconciliation-matrix.md). Can run in parallel with the other steps | A part is shown as an edition of its published version only after its check | Part editors |
 | 3. Collect published versions | Copy the published PDFs to GitHub Releases, with checksums | Every published version has a permanent address | Approval by DASH-IF |
 | 4. Rehearse | Build the complete site with `assemble_site.py` and check every old and new address in it. A first local run passed on 2026-12-21 | No broken link | Editors |
 | 5. Switch over | Save a copy of the current site, then deploy | The address list passes on the live site | Publication approval |
-| 6. Clean up | Update links on the DASH-IF website and add its redirects; retire the preview workflow | Website links go to `/IOPv5/part-N/` | Website maintainers |
+| 6. Clean up | Update links on the DASH-IF website and add its redirects | Website links go to `/IOPv5/part-N/` | Website maintainers |
 
 **Before step 2:** correct typed clause numbers, because unnumbered front matter lowers clause numbers by one. In Parts 1 and 4 none of the typed numbers refers to a clause of the same document, apart from one entry in Part 4's change history. The other parts still have to be checked.
 
-**Before a part is called Published in HTML:** compare it with the published PDF. Part 7 passes. Part 6 is close. Parts 1, 5, 8, 9 and 10 differ in substance; see the [reconciliation matrix](reconciliation-matrix.md). Until then the PDF remains the published version, and the HTML is a draft.
+**Before a part is called Published in HTML:** compare it with the published PDF. The results are in the [reconciliation matrix](reconciliation-matrix.md). Until the part's editor confirms the HTML, it is shown as "Unconfirmed Web Edition" and the PDF counts.
 
 **Going back:** deploy the copy saved in step 5. It must be saved beforehand, because GitHub keeps Pages build files only for a short time.
 
-## Release automation
+## Release automation (goal)
+
+The first version is `release-site.yml`: started by hand on `main`, for a named commit, with approval. The full process below is not built yet.
 
 A tag such as `part-7/v5.2.0` starts the release:
 

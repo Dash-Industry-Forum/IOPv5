@@ -83,7 +83,7 @@ GitHub Pages cannot send HTTP redirects. Old addresses get a small page that for
 
 Examples: Part 7 is published as 5.1.0, so its next technical draft is `5.2.0-draft.1`. Part 2 has never been published, so its draft is `5.0.0-draft.1`.
 
-This replaces the version rules in `docs/governance/status-lifecycle.md` and in Part 1, Annex A.3. Annex A.3 is part of a specification, so changing it needs Working Group agreement.
+This replaces the version rules in `docs/governance/status-lifecycle.md` and in Part 1, Annex Z.3. That annex is part of a specification, so changing it needs Working Group agreement.
 
 **Branches:** `main` holds the drafts, and tags mark the releases. The `stable` branch described in Part 1 was never created and is not needed, because each part is released separately.
 

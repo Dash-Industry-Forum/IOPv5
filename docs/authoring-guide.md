@@ -8,28 +8,11 @@ from the repository root.
 
 ---
 
-## Part status (2026-07-28)
+## Status of the parts
 
-| Part | Title | WD | Status |
-|------|-------|----|--------|
-| 1 | Overview, Architecture and Interfaces | 0.3 | Substantially complete |
-| 2 | Core Principles and CMAF Mapping | 0.1 | Substantial content |
-| 3 | On-Demand Services | 0.1 | Skeleton |
-| 4 | Live and Low-Latency Services | 0.3 | Substantial content |
-| 5 | Ad Insertion and Content Replacement | 0.12 | Substantial content |
-| 6 | Content Protection and Security | — | Substantial content |
-| 7 | Video | — | Substantial content |
-| 8 | Audio | — | Substantial content |
-| 9 | Text (Subtitle) | — | Reconciled |
-| 10 | Events | 0.4 | Substantial content |
-| 11 | Additional Functionalities | 0.1 | Skeleton |
-| 12 | Conformance and Reference Tools | 0.6 | Substantially complete |
-
-Full per-part status with done/remaining checklists:
-
-```text
-rag/reports/iop-v5-authoring-status.md
-```
+- Title, status and published version of every part: [`publication/parts.yaml`](../publication/parts.yaml).
+- How each text compares with its published version: [reconciliation matrix](publication/reconciliation-matrix.md).
+- What Parts 2, 3, 11, 12 and the feature inventory still need: [maturity assessment](reconciliation/maturity-parts-2-3-11-12-13.md).
 
 ---
 
@@ -38,8 +21,10 @@ rag/reports/iop-v5-authoring-status.md
 Build the 12 parts and the feature-inventory companion into `dist/`:
 
 ```powershell
-.venv\Scripts\python publication/tools/build_all.py --out dist
+.venv\Scripts\python publication/tools/build_all.py --template --out dist
 ```
+
+`--template` uses the publication layout; see [`publication/template.md`](publication/template.md).
 
 Build one part in place:
 
@@ -63,6 +48,12 @@ DASH-IF Bikeshed boilerplate. Python 3.12 or later is required. See
 
 ## Authoring rules
 
+- For a part with a published version, that version is the baseline. Keep its
+  requirements, clause numbers and errors. Record errors and new ideas separately,
+  as described in the [reconciliation guide](reconciliation/README.md).
+- Style, order of clauses, figures and tables: see the style rules in
+  [`publication/template.md`](publication/template.md).
+- Set `Date` in the `.bs` file when the text changes.
 - Edit `.bs` and `.inc.md` source files, not generated HTML.
 - Every `.bs` file must have `!Repository:`, `!Issue Tracking:`, and
   `!Document Status:` custom metadata fields.
@@ -105,10 +96,12 @@ under the [Dash-Industry-Forum organization](https://github.com/orgs/Dash-Indust
 
 ---
 
-## Status reports
+## Older status reports
+
+These describe the state of July 2026 and are kept for reference:
 
 ```text
-rag/reports/iop-v5-authoring-status.md          ← primary status (2026-07-28)
+rag/reports/iop-v5-authoring-status.md
 rag/reports/project-status-update-2026-07-21.md
 rag/reports/editorial-backlog.md
 rag/reports/part05-f0010-issue-index.md
@@ -123,6 +116,7 @@ Do **not** commit:
 
 - Unpublished DASH-IF drafts
 - Proprietary MPEG documents
+- Text extracts, indexes or summaries of such documents
 - Extracted binary images unless publication rights are confirmed
 
 Published DASH-IF documents and MPEG publicly available documents may be

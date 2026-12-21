@@ -36,9 +36,9 @@ mcp-server → all of the above
 ## Licensed documents
 
 - The corpus and everything derived from it stay outside Git, as today. After the move they also leave the working folder; the RAG tools find them through `IOP_CORPUS_DIR`. This needs a small change in the RAG tools, separate from the move.
-- Two documents are in public Git today and need a decision:
-  - `DASH-IF-IOPv5.0-Part8-DRAFT-20210701.docx`, in the main folder since 2021. It is a draft replaced by the published Part 8.
-  - `rag/corpus/tutorials/DASH-Tutorial-MHV-2022.pdf`. Check that it may be redistributed.
+- Two documents are in public Git today:
+  - `DASH-IF-IOPv5.0-Part8-DRAFT-20210701.docx`. Decided: kept in `archive/` for its history, not used as a source. The published Part 8 replaced it.
+  - `rag/corpus/tutorials/DASH-Tutorial-MHV-2022.pdf`. The file has no licence statement. Do not distribute it further until its author has confirmed the rights.
 - Deleting a file does not remove it from the Git history. Removing it from the history rewrites the repository and should be done only if there is a legal need.
 - The 53 reports in `rag/reports/` discuss licensed documents. Someone who knows the licence terms should check them.
 
@@ -52,9 +52,9 @@ mcp-server → all of the above
 | Links; MPD examples; MCP tests | 42 files OK; 45 of 45; 5 of 5 |
 | Build and site without `rag/`, `mcp-server/`, `docs/` | 13 of 13 documents, 78 pages, no broken link |
 
-Not rehearsed: the workflows on GitHub, Linux, and the RAG tools, which need the corpus.
+The real move was also checked on Linux, with the same result. The RAG tools need the corpus and were not run.
 
-Left for hand editing, because a script gets them wrong:
+Left for hand editing in the rehearsal, because a script gets them wrong. Done in the real move:
 
 - `cd rag-authoring-starter` in `README.md` (4 places) and `AGENTS.md`, and other prose in the guides.
 - The build workflow must also start on changes in `publication/`.
@@ -76,8 +76,6 @@ Going back: revert the merge commit.
 
 1. This move, 2. template rollout, 3. switch of the public site. The reconciliation of individual parts can start now, but pull requests that are open during the move have to be updated.
 
-## Decisions needed
+## Decision needed
 
-1. Approve the layout and the folder names.
-2. What should happen to the two documents in public Git?
-3. May the generated Metanorma files and `dist-validation/` be deleted?
+1. May the generated Metanorma files and `dist-validation/` be deleted?
