@@ -8,7 +8,7 @@ This plan defines how content from the DASH-IF Guidelines-TimingModel repository
 
 **Source:** https://github.com/Dash-Industry-Forum/Guidelines-TimingModel
 
-**Local clone:** `c:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\Guidelines-TimingModel`
+**Local clone:** `<workspace>\Guidelines-TimingModel`
 
 **Published output:** https://dashif.org/Guidelines-TimingModel/
 

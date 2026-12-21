@@ -56,7 +56,7 @@ part:
 
 - ISO/IEC 23009-1 [[!MPEGDASH]].
 - ISO/IEC 23000-19 [[!MPEGCMAF]].
-- DASH-IF IOP v5 Part 1, *Overview, Architectures and Interfaces*.
+- DASH-IF IOP v5 Part 1, *Overview, Architectures and Interfaces* [[!DASHIF-IOP5-PART1]].
 - DASH-IF IOP v5 Part 2, *Core Principles and CMAF Mapping*.
 - DASH-IF IOP v5 Part 12, *Conformance and Reference Tools*.
 - ANSI/SCTE 35, *Digital Program Insertion Cueing Message for Cable*.
@@ -70,7 +70,7 @@ part:
 - SMPTE RP 2092-1, *Advertising Digital Identifier Representations*.
 
 Informative references to migrate include CableLabs VoD, MPEG-2 Systems, RIST,
-W3C MSE, W3C EME, IAB VAST, Open Measurement SDK, and ITU-R BS.1770-4.
+W3C MSE, W3C EME, IAB VAST, Open Measurement SDK, and ITU-R BS.1770-4 [[ITU-R-BS1770-4]].
 
 Issue: Published Part 5 references have been listed as migration placeholders.
 The corresponding Bikeshed bibliography aliases still need to be added to

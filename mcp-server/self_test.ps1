@@ -1,46 +1,15 @@
-param(
-    [switch]$RecreateVenv,
-    [switch]$StartServer
-)
-
+# Run the smoke test and the stdio tests that call every MCP tool.
 $ErrorActionPreference = 'Stop'
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-Set-Location $ScriptDir
-
-$VenvDir = Join-Path $ScriptDir '.venv'
-$PythonExe = Join-Path $VenvDir 'Scripts\python.exe'
-$ActivateScript = Join-Path $VenvDir 'Scripts\Activate.ps1'
-
-if ($RecreateVenv -and (Test-Path $VenvDir)) {
-    Write-Host '[mcp-server] removing existing virtual environment...'
-    Remove-Item -Recurse -Force $VenvDir
+$Root = Split-Path -Parent $PSScriptRoot
+$Python = Join-Path $Root 'rag-authoring-starter/.venv/Scripts/python.exe'
+if (-not (Test-Path $Python)) {
+    throw "Environment not found. Run: python rag-authoring-starter/tools/env/setup_env.py"
 }
 
-if (-not (Test-Path $PythonExe)) {
-    Write-Host '[mcp-server] creating virtual environment...'
-    python -m venv .venv
-}
+& $Python (Join-Path $PSScriptRoot 'smoke_test.py')
+if ($LASTEXITCODE -ne 0) { throw 'Smoke test failed.' }
 
-Write-Host '[mcp-server] activating virtual environment...'
-. $ActivateScript
+& $Python (Join-Path $Root 'rag-authoring-starter/tests/test_mcp_server.py')
+if ($LASTEXITCODE -ne 0) { throw 'MCP tool tests failed.' }
 
-Write-Host '[mcp-server] installing requirements...'
-pip install -r requirements.txt
-
-Write-Host '[mcp-server] running smoke test...'
-python smoke_test.py
-if ($LASTEXITCODE -ne 0) {
-    throw 'Smoke test failed.'
-}
-
-if ($StartServer) {
-    Write-Host '[mcp-server] starting MCP server...'
-    python server.py
-}
-else {
-    Write-Host '[mcp-server] self-test completed successfully.'
-    Write-Host '[mcp-server] to start the server now, run:'
-    Write-Host '  ./start.ps1'
-    Write-Host 'or:'
-    Write-Host '  ./self_test.ps1 -StartServer'
-}
+Write-Host '[mcp-server] self-test completed successfully.'

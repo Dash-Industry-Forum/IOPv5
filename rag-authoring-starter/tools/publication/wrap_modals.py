@@ -17,7 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SPECS = ROOT / "specs"
 
-MODALS = ["shall not", "should not", "shall", "should", "may"]
+# One pattern, longest first: separate passes would wrap the "shall" inside an
+# already wrapped "shall not" a second time.
+MODAL_RE = re.compile(r"\b(?:shall not|should not|shall|should|may)\b", re.I)
 PLACEHOLDER = "\uE000{}\uE001"
 
 SPAN_RE = re.compile(r"<span\s+class=modal-keyword>.*?</span>", re.I | re.S)
@@ -45,14 +47,7 @@ def wrap_segment(segment: str) -> str:
     segment = protect(CODE_RE, segment, protected)
     segment = protect(TAG_RE, segment, protected)
 
-    for modal in MODALS:
-        pat = re.compile(rf"\b{re.escape(modal)}\b", re.I)
-
-        def repl(m: re.Match[str]) -> str:
-            word = m.group(0)
-            return f"<span class=modal-keyword>{word}</span>"
-
-        segment = pat.sub(repl, segment)
+    segment = MODAL_RE.sub(r"<span class=modal-keyword>\g<0></span>", segment)
 
     return restore(segment, protected)
 

@@ -4,7 +4,8 @@ Basic publication checks over authored Markdown/Bikeshed sources in specs/.
 
 Current checks (stdlib only, no network by default):
 - Relative link targets exist on disk.
-- Figure/image references resolve.
+- Figure/image references resolve, in Markdown and HTML, with exact case
+  (Windows ignores case, the Linux build and the web server do not).
 - Duplicate top-level headings within a file.
 - Reports counts of normative modal verbs (shall/should/may/must) per file,
   which DASH-IF authoring guidelines care about.
@@ -18,18 +19,33 @@ from __future__ import annotations
 import re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 SPECS = ROOT / "specs"
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 IMAGE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+NOT_RENDERED = re.compile(r"<!--.*?-->|```.*?```|`[^`\n]*`", re.S)
+HTML_IMAGE = re.compile(r"""<img\b[^>]*?\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^"'\s>]+))""", re.I)
 HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 MODALS = ("shall", "should", "may", "must", "shall not", "should not")
 
 
 def is_external(target: str) -> bool:
     return target.startswith(("http://", "https://", "mailto:", "#"))
+
+
+def exists_exact(base: Path, target: str) -> bool:
+    current = base
+    for name in Path(unquote(target)).parts:
+        if name == "..":
+            current = current.parent
+        elif name not in {p.name for p in current.iterdir()} if current.is_dir() else True:
+            return False
+        else:
+            current = current / name
+    return True
 
 
 def check_file(path: Path) -> list[str]:
@@ -50,9 +66,12 @@ def check_file(path: Path) -> list[str]:
         target = match.group(1).split(" ")[0].split("#")[0]
         if not target or is_external(target):
             continue
-        resolved = (path.parent / target).resolve()
-        if not resolved.exists():
+        if not exists_exact(path.parent, target):
             issues.append(f"{rel}: broken link target -> {target}")
+    for match in HTML_IMAGE.finditer(NOT_RENDERED.sub("", text)):
+        target = next(g for g in match.groups() if g is not None)
+        if not is_external(target) and not target.startswith("data:") and not exists_exact(path.parent, target):
+            issues.append(f"{rel}: missing image -> {target}")
 
     modal_counts = Counter()
     lowered = text.lower()

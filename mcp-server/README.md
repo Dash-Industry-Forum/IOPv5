@@ -54,169 +54,35 @@ machine and exposing a few repository-specific tools.
 
 ## Setup
 
-From the repository root:
+The server uses the same environment as the specification build, because its
+build tools call Bikeshed. Create it once, from the repository root:
 
 ```powershell
-cd mcp-server
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python rag-authoring-starter/tools/env/setup_env.py
 ```
 
-A helper startup script is also provided:
-
-```powershell
-cd mcp-server
-./start.ps1
-```
-
-To recreate the virtual environment from scratch:
-
-```powershell
-cd mcp-server
-./start.ps1 -RecreateVenv
-```
-
-A one-command self-test wrapper is also included:
+## Test
 
 ```powershell
 cd mcp-server
 ./self_test.ps1
 ```
 
-To self-test and then start the server immediately:
+This runs `smoke_test.py`, which calls the Python functions directly, and
+`rag-authoring-starter/tests/test_mcp_server.py`, which starts the server and
+calls every tool over the stdio protocol, including the build tools. On Linux,
+run the two scripts with `rag-authoring-starter/.venv/bin/python`.
 
-```powershell
-cd mcp-server
-./self_test.ps1 -StartServer
-```
+## Use from an MCP client
 
-If the corporate TLS environment requires it, keep using the same CA bundle
-approach already documented for Bikeshed.
+Copy `vscode-mcp-config.example.json` into the client's configuration and replace
+`<path-to-IOPv5>` with your checkout. `command` must point at the Python in
+`rag-authoring-starter/.venv`; on Linux that is `.venv/bin/python`. A different
+Python lacks the pinned packages.
 
-## Run
-
-Manual start:
-
-```powershell
-cd mcp-server
-.\.venv\Scripts\Activate.ps1
-python server.py
-```
-
-Convenience start:
-
-```powershell
-cd mcp-server
-./start.ps1
-```
-
-## VS Code / MCP client configuration example
-
-A ready-made example file is included:
-
-```text
-mcp-server/vscode-mcp-config.example.json
-```
-
-Adjust the path to your local checkout. Example:
-
-```json
-{
-  "mcpServers": {
-    "iopv5": {
-      "command": "python",
-      "args": [
-        "C:\\Users\\tsto\\OneDrive - Qualcomm\\Projects\\DASH-IF\\IOP\\IOPv5\\mcp-server\\server.py"
-      ]
-    }
-  }
-}
-```
-
-## Smoke test
-
-A small local smoke test is included:
-
-```powershell
-cd mcp-server
-.\.venv\Scripts\Activate.ps1
-python smoke_test.py
-```
-
-or simply:
-
-```powershell
-cd mcp-server
-./self_test.ps1
-```
-
-This checks that the repository paths are present and that a representative set
-of MCP tool functions can be invoked locally.
-
-## How to start and include the server in VS Code
-
-1. Open the `IOPv5` repository in VS Code.
-2. Open a terminal in the repository root.
-3. Run the self-test once:
-
-```powershell
-cd mcp-server
-./self_test.ps1
-```
-
-4. Copy the example MCP configuration from:
-
-```text
-mcp-server/vscode-mcp-config.example.json
-```
-
-5. Add it to the MCP client configuration used by your VS Code AI extension.
-   The exact location depends on the extension, but it is typically a JSON config
-   area for `mcpServers`.
-
-Typical configuration:
-
-```json
-{
-  "mcpServers": {
-    "iopv5": {
-      "command": "python",
-      "args": [
-        "C:\\Users\\tsto\\OneDrive - Qualcomm\\Projects\\DASH-IF\\IOP\\IOPv5\\mcp-server\\server.py"
-      ]
-    }
-  }
-}
-```
-
-6. Restart or reload the AI extension/client if needed.
-7. The client should then discover tools such as:
-   - `search_iop`
-   - `read_clause`
-   - `build_iop`
-   - `git_status`
-   - `list_parts`
-   - `validate_links`
-
-### Manual server start
-
-If your MCP client expects you to start the server yourself first:
-
-```powershell
-cd mcp-server
-./start.ps1
-```
-
-or:
-
-```powershell
-cd mcp-server
-./self_test.ps1 -StartServer
-```
-
-If your MCP client launches the server itself from the JSON config, you usually
-should **not** start it separately.
+The client starts the server itself. `./start.ps1` starts it by hand, which is
+only useful for debugging: the server then waits for protocol messages on
+standard input.
 
 ## Notes
 

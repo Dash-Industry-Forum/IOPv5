@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "iopv5": {
-      "command": "python",
+      "command": "<path-to-IOPv5>/rag-authoring-starter/.venv/Scripts/python.exe",
       "args": [
-        "C:\\Users\\tsto\\OneDrive - Qualcomm\\Projects\\DASH-IF\\IOP\\IOPv5\\mcp-server\\server.py"
+        "<path-to-IOPv5>/mcp-server/server.py"
       ]
     }
   }

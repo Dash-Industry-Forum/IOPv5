@@ -35,12 +35,12 @@
 
 Run this Python script (or copy manually):
 ```
-python "C:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\IOP\IOPv5-tstock-worktree\rag-authoring-starter\tools\integrate_phase8.py"
+python "<IOPv5>\rag-authoring-starter\tools\integrate_phase8.py"
 ```
 
 Or copy manually:
 
-**From:** `C:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\Guidelines-TimingModel\Images\Timing\`
+**From:** `<workspace>\Guidelines-TimingModel\Images\Timing\`
 
 **To Part 2** (`specs\part02-core-cmaf\images\`):
 - `MissingSegment.png` → `MissingSegment.png`
@@ -54,7 +54,7 @@ Or copy manually:
 ### Step 2: Commit All Changes
 
 ```bash
-cd "C:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\IOP\IOPv5-tstock-worktree"
+cd "<IOPv5>"
 git add -A
 git commit -m "Phase 6-8: Live service timing, timing constraints, MPD updates, segment loss
 

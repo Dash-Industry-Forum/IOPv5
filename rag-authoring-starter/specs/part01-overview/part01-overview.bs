@@ -46,7 +46,16 @@ Abstract: Overview of DASH-IF Interoperability Guidelines (IOP) v5: scope, the m
     "href": "https://dashif.org/codecs/introduction/",
     "title": "DASH-IF Codec Registry",
     "publisher": "DASH Industry Forum"
-  },
+  }
+}
+</pre>
+
+<!--
+  Kept for a technical decision, not used by the build. These five references were
+  normative in Part 1 until 2026-07-29 (commit 5b2c0eb), when the reference list was
+  removed; no citation replaced them. If Part 1 cites them again, move the entries
+  back into the biblio block above.
+
   "RFC9110": {
     "href": "https://www.rfc-editor.org/rfc/rfc9110",
     "title": "HTTP Semantics",
@@ -81,14 +90,8 @@ Abstract: Overview of DASH-IF Interoperability Guidelines (IOP) v5: scope, the m
     "authors": ["E. Rescorla"],
     "publisher": "IETF",
     "date": "2018"
-  },
-  "DASHIF-TIMING": {
-    "href": "https://dashif.org/docs/DASH-IF-IOP-v4.3.pdf",
-    "title": "DASH-IF Guidelines-TimingModel",
-    "publisher": "DASH Industry Forum"
   }
-}
-</pre>
+-->
 
 <pre class=include>
 path: _shared-ipr.inc.md

@@ -220,7 +220,7 @@ Relevant feature entries include:
 Latest validation command:
 
 ```powershell
-python "c:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\IOP\IOPv5-tstock-worktree\rag-authoring-starter\tools\publication\check_links.py"
+python "<IOPv5>\rag-authoring-starter\tools\publication\check_links.py"
 ```
 
 Latest result:

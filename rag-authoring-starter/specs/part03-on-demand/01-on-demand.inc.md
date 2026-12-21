@@ -64,12 +64,12 @@ For an on-demand service:
 - <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be `static`.
 - The Media Presentation duration <span class=modal-keyword>shall</span> be determinable from
     <code><b>MPD</b>@mediaPresentationDuration</code> or from the duration of the last Period.
-- <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> be present.
-- <code><b>MPD</b>@timeShiftBufferDepth</code> <span class=modal-keyword><span class=modal-keyword>should</span> not</span> be present; if present, a client is
+- <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>shall not</span> be present.
+- <code><b>MPD</b>@timeShiftBufferDepth</code> <span class=modal-keyword>should not</span> be present; if present, a client is
     expected to ignore it.
-- <code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword><span class=modal-keyword>should</span> not</span> be present; if present, a client is
+- <code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword>should not</span> be present; if present, a client is
     expected to ignore it.
-- Segment availability <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> depend on wall-clock publication over time.
+- Segment availability <span class=modal-keyword>shall not</span> depend on wall-clock publication over time.
 
 ## Period Timing ## {#period-timing}
 
@@ -121,7 +121,7 @@ On-demand content <span class=modal-keyword>may</span> use Segment structures al
 example <b>SegmentTemplate</b> with `$Number$` or `$Time$`. This can simplify reuse of
 live packagers and client logic. When such structures are used for an on-demand
 service, the MPD remains static and the dynamic-service attributes listed in
-[[#common-mpd-requirements]] <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> be used.
+[[#common-mpd-requirements]] <span class=modal-keyword>shall not</span> be used.
 
 Issue: Reconstruct the v4.3 table "Information related to Segment Information
 for Using Live Profiles for On-Demand Services" and align it with the Part 2

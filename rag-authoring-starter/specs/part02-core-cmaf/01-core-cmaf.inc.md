@@ -255,7 +255,7 @@ DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]].
 
 ### MPD Timeline ### {#mpd-timeline}
 
-The MPD defines the <dfn export>MPD timeline</dfn> of a DASH Media Presentation, which
+The MPD defines the <dfn export id="dfn-mpd-timeline">MPD timeline</dfn> of a DASH Media Presentation, which
 serves as the baseline for all scheduling decisions made during playback and
 establishes the relative timing of Periods and Media Segments. The MPD timeline
 informs DASH clients when they can download and present which Media Segments.
@@ -350,11 +350,11 @@ now fully specified in the current MPEG-DASH edition.
 
 Representations provide the content for periods. A representation is a sequence of media segments, an initialization segment, an optional index segment and related metadata (see ISO/IEC 23009-1 [[!MPEGDASH]] clauses 5.3.1 and 5.3.5).
 
-The MPD describes each representation using a <b>Representation</b> element. For each representation, the MPD defines a set of <dfn>segment references</dfn> to the media segments and metadata describing the media samples provided by the representation.
+The MPD describes each representation using a <b>Representation</b> element. For each representation, the MPD defines a set of <dfn export>segment references</dfn> to the media segments and metadata describing the media samples provided by the representation.
 
 #### Sample Timeline #### {#timing-sampletimeline}
 
-The samples within a representation exist on a linear <dfn>sample timeline</dfn> defined by the encoder that creates the samples. Sample timelines are mapped onto the MPD timeline by metadata stored in or referenced by the MPD (see ISO/IEC 23009-1 [[!MPEGDASH]] clause 7.3.2).
+The samples within a representation exist on a linear <dfn export>sample timeline</dfn> defined by the encoder that creates the samples. Sample timelines are mapped onto the MPD timeline by metadata stored in or referenced by the MPD (see ISO/IEC 23009-1 [[!MPEGDASH]] clause 7.3.2).
 
 <figure>
 	<img src="images/TimelineAlignment.png">
@@ -365,7 +365,7 @@ The sample timeline does not determine what samples are presented. It merely con
 
 The same sample timeline <span class=modal-keyword>shall</span> be shared by all representations in the same adaptation set [[!MPEGCMAF]]. Representations in different adaptation sets <span class=modal-keyword>may</span> use different sample timelines.
 
-A sample timeline is measured in <dfn>timescale units</dfn> defined as a number of units per second. This value (the <dfn>timescale</dfn>) <span class=modal-keyword>shall</span> be present in the MPD as <code><b>SegmentTemplate</b>@timescale</code> or <code><b>SegmentBase</b>@timescale</code> (depending on the addressing mode).
+A sample timeline is measured in <dfn export>timescale units</dfn> defined as a number of units per second. This value (the <dfn export>timescale</dfn>) <span class=modal-keyword>shall</span> be present in the MPD as <code><b>SegmentTemplate</b>@timescale</code> or <code><b>SegmentBase</b>@timescale</code> (depending on the addressing mode).
 
 <figure>
 	<img src="images/PresentationTimeOffset.png">
@@ -436,7 +436,7 @@ See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for detailed d
 
 ### Clock Synchronization ### {#clock-sync}
 
-During playback of dynamic presentations, a <dfn>wall clock</dfn> is used as the timing reference for DASH client decisions. This is a synchronized clock shared by the DASH client and service.
+During playback of dynamic presentations, a <dfn export>wall clock</dfn> is used as the timing reference for DASH client decisions. This is a synchronized clock shared by the DASH client and service.
 
 It is critical to synchronize the clocks of the DASH client and service when using a dynamic presentation because the MPD timeline of a dynamic presentation is mapped to wall clock time and many playback decisions are clock driven.
 
@@ -470,7 +470,7 @@ where switching is expected.
 #### General #### {#segment-information-general}
 
 DASH-IF IOP v5 uses the Segment information mechanisms of ISO/IEC 23009-1. This
-part defines three <dfn>addressing modes</dfn> for referencing Media Segments,
+part defines three <dfn export>addressing modes</dfn> for referencing Media Segments,
 Initialization Segments, and Index Segments in interoperable DASH presentations:
 
 1. <b>Indexed addressing</b> (SegmentBase) - Uses an index segment to reference all
@@ -685,7 +685,7 @@ client operations through the MPD. In particular:
 - CMAF Switching Sets map to switchable DASH Representation sets; and
 - CMAF Selection Sets map to alternative media-component selections.
 
-The MPD <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> signal switching or selection capabilities that are not
+The MPD <span class=modal-keyword>shall not</span> signal switching or selection capabilities that are not
 supported by the underlying CMAF media.
 
 ## Period Connectivity ## {#period-connectivity}
@@ -751,7 +751,7 @@ remains unambiguous.
 ### Period Continuity ### {#period-continuity}
 
 In addition to period connectivity, [[!MPEGDASH]] clause 5.3.2.4 defines
-<dfn export>period continuity</dfn>. Continuity is a special case of period connectivity
+<dfn export id="dfn-period-continuity">period continuity</dfn>. Continuity is a special case of period connectivity
 that indicates no timeline discontinuity is present at the transition point between
 the media samples of the two continuous Periods. Under continuity conditions, the
 client is expected to be able to continue seamless playback by merely appending
@@ -979,7 +979,7 @@ Periods <span class=modal-keyword>should</span> be split when:
 - Metadata updates cannot be signalled within a single Period
 - Service operations require distinct content segments
 
-Periods <span class=modal-keyword><span class=modal-keyword>should</span> not</span> be split unnecessarily, as each Period boundary introduces
+Periods <span class=modal-keyword>should not</span> be split unnecessarily, as each Period boundary introduces
 complexity for both content authoring and client playback.
 
 ### How to Split Periods ### {#how-to-split}
@@ -1055,7 +1055,7 @@ Content authors <span class=modal-keyword>should</span>:
 
 Multi-Period content is common for ad insertion, program boundaries, blackout
 replacement, and service operations. For continuous CMAF multi-Period content,
-the Period boundary <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> require decoder reset or visible/audible disruption
+the Period boundary <span class=modal-keyword>shall not</span> require decoder reset or visible/audible disruption
 unless such discontinuity is intentionally signalled and expected by the service.
 
 A service offering continuous multi-Period CMAF content <span class=modal-keyword>should</span> ensure:
@@ -1109,9 +1109,9 @@ For static services:
 
 - <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be `static`;
 - the Media Presentation duration <span class=modal-keyword>shall</span> be determinable from the MPD;
-- <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> be present; and
+- <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>shall not</span> be present; and
 - dynamic-service-only attributes such as <code><b>MPD</b>@timeShiftBufferDepth</code> and
-    <code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword><span class=modal-keyword>should</span> not</span> be present.
+    <code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword>should not</span> be present.
 
 Client implementations <span class=modal-keyword>shall</span> ignore dynamic-only timing information if it is
 erroneously present in a static service unless a referenced profile specifies
@@ -1165,7 +1165,7 @@ ISO/IEC 23009-1 and any applicable DASH-IF part.
 
 Gaps <span class=modal-keyword>may</span> occur when a Representation has missing media for a portion of the MPD
 timeline. Gaps <span class=modal-keyword>shall</span> be signalled using the mechanisms of ISO/IEC 23009-1 and the
-selected Segment information mode. A client <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> infer media availability in
+selected Segment information mode. A client <span class=modal-keyword>shall not</span> infer media availability in
 an interval that is not signalled by the MPD or media data.
 
 Issue: The Part 2 draft has a placeholder for gap handling. Complete normative
@@ -1188,7 +1188,7 @@ where this part and ISO/IEC 23009-1 do not themselves impose such a limit.
 
 Content annotation and media-specific mapping are handled by the media parts and
 by descriptors defined in ISO/IEC 23009-1. This part defines only common
-principles: descriptors <span class=modal-keyword>shall</span> be used consistently, <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> contradict the
+principles: descriptors <span class=modal-keyword>shall</span> be used consistently, <span class=modal-keyword>shall not</span> contradict the
 media data, and <span class=modal-keyword>shall</span> provide enough information for a DASH client and the
 application to perform selection, switching, accessibility handling, and
 protection processing.
@@ -1305,7 +1305,7 @@ All units expressed in MPD fields of datatype `xs:duration` <span class=modal-ke
 * 30D = 1M (month)
 * 12M = 1Y
 
-MPD fields having datatype `xs:duration` <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> use the year and month units and <span class=modal-keyword>should</span> be expressed as a count of seconds, without using any of the larger units.
+MPD fields having datatype `xs:duration` <span class=modal-keyword>shall not</span> use the year and month units and <span class=modal-keyword>should</span> be expressed as a count of seconds, without using any of the larger units.
 
 
 # Open Issues and Work Items # {#open-issues}

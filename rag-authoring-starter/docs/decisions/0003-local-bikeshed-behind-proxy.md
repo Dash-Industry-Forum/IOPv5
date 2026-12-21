@@ -1,6 +1,6 @@
 # ADR 0003: Local Bikeshed build behind a TLS-intercepting proxy
 
-- Status: accepted
+- Status: superseded by ADR 0006 (the CA bundle and its script were removed)
 - Date: 2025
 
 ## Context

@@ -139,7 +139,7 @@ definitions, aligned with ISO/IEC 23009-1, apply:
 <b>MPD information.</b> For a dynamic service without MPD updates: <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span>
 be `dynamic`; <code><b>MPD</b>@mediaPresentationDuration</code> <span class=modal-keyword>shall</span> be present, or the
 <code><b>Period</b>@duration</code> of the last Period <span class=modal-keyword>shall</span> be present; <code><b>MPD</b>@minimumUpdatePeriod</code>
-<span class=modal-keyword><span class=modal-keyword>shall</span> not</span> be present. It is recommended to provide <code><b>MPD</b>@timeShiftBufferDepth</code> and
+<span class=modal-keyword>shall not</span> be present. It is recommended to provide <code><b>MPD</b>@timeShiftBufferDepth</code> and
 <code><b>MPD</b>@suggestedPresentationDelay</code>.
 
 <b>Period information.</b> Each Period *i* is assigned a Period start time in
@@ -195,9 +195,9 @@ Segment can be started and successfully performed to completion by a client
 [[!MPEGDASH]]. During playback of a dynamic presentation, new Media Segments
 continuously become available and stop being available with the passage of time.
 
-An <dfn export>availability window</dfn> is a time span on the MPD timeline that
+An <dfn export id="dfn-availability-window">availability window</dfn> is a time span on the MPD timeline that
 determines which Media Segments clients can expect to be available. Each Adaptation
-Set has its own availability window. Services <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> define MPD attributes
+Set has its own availability window. Services <span class=modal-keyword>shall not</span> define MPD attributes
 that affect the availability window on the Representation level.
 
 <figure>
@@ -227,7 +227,7 @@ Media Segments that have their segment end point inside or at the end of the
 availability window are available [[!MPEGDASH]].
 
 Clients <span class=modal-keyword>may</span> at any point attempt to acquire any Media Segments that the MPD signals
-as available. Clients <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> attempt to acquire Media Segments that the MPD
+as available. Clients <span class=modal-keyword>shall not</span> attempt to acquire Media Segments that the MPD
 does not signal as available.
 
 Despite best efforts, DASH services occasionally fail to achieve the availability
@@ -237,7 +237,7 @@ implement appropriate retry/fallback behavior.
 
 ### Time Shift Buffer ### {#time-shift-buffer}
 
-The <dfn export>time shift buffer</dfn> is a time span on the MPD timeline that defines
+The <dfn export id="dfn-time-shift-buffer">time shift buffer</dfn> is a time span on the MPD timeline that defines
 the set of Media Segments that a client is allowed to present at the current moment
 in time according to the wall clock (`now`).
 
@@ -265,13 +265,13 @@ the effective availability start time.
 </figure>
 
 Clients <span class=modal-keyword>may</span> present samples from Media Segments that overlap the time shift buffer,
-assuming no other constraints forbid it. Clients <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> present samples from Media
+assuming no other constraints forbid it. Clients <span class=modal-keyword>shall not</span> present samples from Media
 Segments that are entirely outside the time shift buffer.
 
 A dynamic presentation <span class=modal-keyword>shall</span> contain a Period that ends at or overlaps the end
 point of the time shift buffer, except when reaching the end of live content.
 
-Clients <span class=modal-keyword><span class=modal-keyword>shall</span> not</span> allow seeking into regions of the time shift buffer that are not
+Clients <span class=modal-keyword>shall not</span> allow seeking into regions of the time shift buffer that are not
 covered by Periods.
 
 Note: DVB-DASH [[DVBDASH]] requires DVB-DASH Live players to support a minimum
@@ -288,7 +288,7 @@ buffer. It is legal for a client to present Media Segments as soon as they overl
 the time shift buffer, yet such Media Segments might not yet be available.
 
 The mechanism that allows DASH clients to resolve this conflict is the
-<dfn export>presentation delay</dfn>, which decreases the time shift buffer by moving its
+<dfn export id="dfn-presentation-delay">presentation delay</dfn>, which decreases the time shift buffer by moving its
 end point into the past, creating an <dfn export>effective time shift buffer</dfn> with a
 reduced duration.
 

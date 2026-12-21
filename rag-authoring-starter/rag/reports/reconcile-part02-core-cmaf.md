@@ -192,4 +192,4 @@ Modal verbs are wrapped in `<span class=modal-keyword>` tags for Bikeshed proces
 - Guidelines-TimingModel integration plan: `rag/reports/guidelines-timing-model-integration-plan.md`
 - Part 2 integration status: `rag/reports/part02-timing-model-integration-status.md`
 - Part 2 source: `specs/part02-core-cmaf/01-core-cmaf.inc.md`
-- Guidelines-TimingModel repository: `c:\Users\tsto\OneDrive - Qualcomm\Projects\DASH-IF\Guidelines-TimingModel`
+- Guidelines-TimingModel repository: `<workspace>\Guidelines-TimingModel`

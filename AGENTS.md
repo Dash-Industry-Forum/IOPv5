@@ -7,8 +7,7 @@ plan, see `rag-authoring-starter/docs/roadmap.md`; for decisions, see
 `rag-authoring-starter/docs/decisions/`.
 
 Conventions here are adapted from proven RAG-authoring workflows (e.g. Qualabs
-`sgai-for-mpeg-dash`), tailored to a **local, offline-first** environment behind
-a TLS-intercepting corporate proxy.
+`sgai-for-mpeg-dash`), tailored to a **local, offline-first** environment.
 
 ## Golden rule: act, then report
 
@@ -38,8 +37,9 @@ regenerate.
 ## The toolchain (run in this order)
 
 ```bash
-pip install -r rag-authoring-starter/requirements.txt   # optional deps
 cd rag-authoring-starter
+python tools/env/setup_env.py                # once: .venv, locked deps, boilerplate
+# then use the .venv Python for the commands below
 python tools/ingest/build_inventory.py       # manifest -> docs/document-inventory.md
 python tools/ingest/extract_text.py          # corpus -> *.extracted.txt + .json
 python tools/ingest/extract_images.py        # DOCX images -> specs/<part>/Images/ + manifest
@@ -79,40 +79,35 @@ figures, keep original raster only for screenshots/photos.
 
 ## Building specs with Bikeshed (local, no Docker)
 
-The environment sits behind a corporate TLS-intercepting proxy. This is fully
-solved with a one-time setup; use the wrapper thereafter.
+One-time setup, on Windows or Linux:
 
-One-time setup:
-```powershell
-pip install -r requirements.txt              # includes wincertstore on Windows
-python tools/env/build_ca_bundle.py          # -> build-tools/corp-ca-bundle.pem (from the OS trust store)
-$env:REQUESTS_CA_BUNDLE = "$PWD\build-tools\corp-ca-bundle.pem"
-$env:SSL_CERT_FILE      = $env:REQUESTS_CA_BUNDLE
-python -m bikeshed update                    # now works through the proxy
-python tools/env/install_dashif_boilerplate.py   # installs the `dashif` group boilerplate
+```bash
+python tools/env/setup_env.py
 ```
 
-Build (sets the CA env vars for you):
+It installs the exact versions in `requirements.lock`. Do not install or upgrade
+Bikeshed separately, and do not run `bikeshed update` without re-running the setup:
+the update removes the DASH-IF group. See `docs/building.md`.
+
+Build one part in place, or all parts into `dist/`:
 ```powershell
 ./build.ps1                       # build all specs/<part> with a .bs file
 ./build.ps1 part04-live-low-latency
 ./build.ps1 part04-live-low-latency -Watch
+.venv\Scripts\python tools/publication/build_all.py --out ../dist --die-on warning
 ```
 
-The generated `build-tools/corp-ca-bundle.pem` and `specs/**/*.html` are
-gitignored (machine-specific / build output).
+Generated `specs/**/*.html` and `dist/` are gitignored.
+
+Before handing over a change, run the strict build above, `check_links.py`,
+`tests/run_mpd_tests.py` and `tests/test_mcp_server.py`.
 
 ## Environment caveats (important)
 
-- **Proxy/TLS (resolved)**: a corporate proxy re-signs TLS, so `requests`/Bikeshed
-  fail with `self-signed certificate in certificate chain`. Fixed by
-  `tools/env/build_ca_bundle.py`, which exports the OS trust store (incl. the
-  proxy root) into a merged bundle that `REQUESTS_CA_BUNDLE`/`SSL_CERT_FILE`
-  point at. Never disable verification. Document, don't hide.
 - **`Group: dashif`** is a custom Bikeshed group, not built in. Installed locally
   via `tools/env/install_dashif_boilerplate.py` (reuses the DASH-IF-IOP
   boilerplate assets; registers the org in bikeshed's `doctypes.kdl`).
-- **No Docker** on this machine currently → local `bikeshed` is the build path.
+- The local `bikeshed` in `.venv` is the build path; Docker is not needed.
 - **Windows/PowerShell**: quote paths with spaces (several corpus files have
   spaces/parentheses in their names).
 
