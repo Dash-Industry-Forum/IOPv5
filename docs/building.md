@@ -78,3 +78,7 @@ Bikeshed 9 and mcp 2 do not work with this repository yet; see
 - **TLS certificate errors**: the network intercepts TLS. Point
   `REQUESTS_CA_BUNDLE` and `PIP_CERT` at the CA file supplied by your
   administrator. Never disable certificate verification.
+
+## One build at a time
+
+Do not run two builds in the same checkout at the same time, and do not build while the MCP tests run. A build places helper files next to the sources, so the second one fails. Use separate worktrees to build in parallel.
