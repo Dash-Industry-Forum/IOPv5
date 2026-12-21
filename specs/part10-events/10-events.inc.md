@@ -6,10 +6,6 @@
   the text of the earlier draft are in docs/reconciliation/part10/.
 -->
 
-<h2 class="no-num" id="foreword">Foreword</h2>
-
-This Technical Specification (TS) has been produced by the DASH-IF Technical Working Group.
-
 <h2 class="no-num" id="exec_summary">Executive summary</h2>
 
 Part 10 of DASH-IF IOP v5 provides a common timing and client processing model for application MPD events, inband events, and timed metadata tracks. This processing model describes a timing model for the DASH client to process and use a common processing pipeline to parse the event and metadata instances, and dispatch them to the Application. This part also includes a sample API for applications to subscribe to one or more event and/or timed metadata schemes. Additionally, this part provides authoring guidelines and best practices for using the DASH events and metadata tracks to carry application-specific sparse events through the DASH client. Finally, a few event schemes and their timing characteristics that are currently defined in some consortia specifications are described as examples.

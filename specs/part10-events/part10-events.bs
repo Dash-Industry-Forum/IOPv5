@@ -1,6 +1,6 @@
 <pre class=metadata>
 Revision: 5.0.0
-Title: DASH-IF IOP v5 Part 10: Events
+Title: DASH-IF IOP v5 Part 10: Events and Timed Metadata
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5
 Shortname: iop-v5-part10

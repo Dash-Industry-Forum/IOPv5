@@ -6,10 +6,6 @@
   References to tables are links with the table title, because table numbers are generated.
 -->
 
-<h2 class="no-num" id="foreword">Foreword</h2>
-
-This Technical Specification (TS) has been produced by the DASH-IF Technical Working Group.
-
 <h2 class="no-num" id="exec_summary">Executive Summary</h2>
 
 Part 8 of DASH-IOP v5 describes the audio interoperability points for the DASH-IF ecosystem. Audio coding profiles, ISOBMFF packaging and MPD parameters are defined for these points of interoperability. Also defined is the application of audio Preselections as applied to object-based audio. Preselections <span class=modal-keyword>may</span> include audio components from one or more streams.

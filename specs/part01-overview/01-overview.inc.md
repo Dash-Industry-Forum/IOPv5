@@ -8,10 +8,6 @@
   template, where the shared IPR clause has no number.
 -->
 
-<h2 class="no-num" id="foreword">Foreword</h2>
-
-This Technical Specification (TS) has been produced by the DASH-IF Technical Working Group.
-
 <h2 class="no-num" id="exec_summary">Executive summary</h2>
 
 This part of DASH-IF Guidelines provides an overview of DASH services, the architecture and introduces interfaces. It also provides an overview of basic functions and introduces the remaining parts of DASH-IF Guidelines.
