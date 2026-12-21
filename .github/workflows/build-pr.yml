@@ -5,10 +5,17 @@ name: Build Pull Request
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, tstockhammer-rag-workflow]
     paths:
       - 'rag-authoring-starter/specs/**'
+      - 'rag-authoring-starter/tools/**'
+      - 'rag-authoring-starter/tests/**'
+      - 'rag-authoring-starter/requirements*'
+      - 'mcp-server/**'
       - '.github/workflows/build-pr.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -20,19 +27,24 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Bikeshed
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install bikeshed
-          bikeshed update
+      - name: Install the locked toolchain and DASH-IF boilerplate
+        run: python rag-authoring-starter/tools/env/setup_env.py --no-venv
 
-      - name: Install DASH-IF boilerplate (dashif group)
+      - name: Check links and images
         working-directory: rag-authoring-starter
-        run: python tools/env/install_dashif_boilerplate.py
+        run: python tools/publication/check_links.py
 
-      - name: Build all specs (fails on Bikeshed errors)
+      - name: Build all specs (fails on Bikeshed warnings)
         working-directory: rag-authoring-starter
         run: python tools/publication/build_all.py --out ../dist --die-on warning
+
+      - name: Test the MPD examples
+        working-directory: rag-authoring-starter
+        run: python tests/run_mpd_tests.py
+
+      - name: Test the MCP server tools
+        working-directory: rag-authoring-starter
+        run: python tests/test_mcp_server.py
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

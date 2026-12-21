@@ -46,15 +46,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Bikeshed
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install bikeshed
-          bikeshed update
-
-      - name: Install DASH-IF boilerplate (dashif group)
-        working-directory: rag-authoring-starter
-        run: python tools/env/install_dashif_boilerplate.py
+      - name: Install the locked toolchain and DASH-IF boilerplate
+        run: python rag-authoring-starter/tools/env/setup_env.py --no-venv
 
       - name: Build all specs
         working-directory: rag-authoring-starter
