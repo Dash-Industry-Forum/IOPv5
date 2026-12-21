@@ -24,13 +24,13 @@ Part 12 is the pilot because it is relatively small and self-contained. The
 current converter is:
 
 ```text
-rag-authoring-starter/tools/metanorma/bikeshed_to_adoc.py
+tools/metanorma/bikeshed_to_adoc.py
 ```
 
 Current local status is documented in:
 
 ```text
-rag-authoring-starter/rag/reports/metanorma-part12-poc-status.md
+rag/reports/metanorma-part12-poc-status.md
 ```
 
 ## ISO-based template approach

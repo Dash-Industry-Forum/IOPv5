@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'rag-authoring-starter/specs/part06-content-protection/**'
+      - 'specs/part06-content-protection/**'
       - '.github/workflows/build-part6.yml'
 
 jobs:
@@ -19,14 +19,13 @@ jobs:
           python-version: '3.12'
 
       - name: Install the locked toolchain and DASH-IF boilerplate
-        run: python rag-authoring-starter/tools/env/setup_env.py --no-venv
+        run: python tools/env/setup_env.py --no-venv
 
       - name: Install PDF converter
         run: python -m pip install weasyprint
 
       - name: Build all specs
-        working-directory: rag-authoring-starter
-        run: python tools/publication/build_all.py --out ../dist
+        run: python publication/tools/build_all.py --out dist
 
       - name: Render PDFs from built HTML
         shell: bash

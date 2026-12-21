@@ -47,8 +47,8 @@ Base: `https://dashif.org/IOPv5/`. This is the GitHub Pages address of this repo
 `assemble_site.py` builds this complete address tree on a local disk and checks every internal link. It publishes nothing.
 
 ```bash
-python tools/publication/build_all.py --template --out ../dist
-python tools/publication/assemble_site.py ../dist ../site --pdfs FOLDER_WITH_PUBLISHED_PDFS
+python publication/tools/build_all.py --template --out dist
+python publication/tools/assemble_site.py dist ../site --pdfs FOLDER_WITH_PUBLISHED_PDFS
 ```
 
 Result on 2026-12-21: 78 pages, 10 published PDFs in seven parts, no broken links. Forwarding, including the `#clause` part, was tested in Chrome.
@@ -129,7 +129,7 @@ A preview repository needs only a Pages site and one workflow. It holds one fold
 Publishing does not need the RAG data: all 13 documents build without the `rag/` folder. To keep it that way:
 
 - The licensed documents and everything derived from them (text, chunks, index) live outside the repository. The tools find them through an environment variable, `IOP_CORPUS_DIR`.
-- Publication workflows use only `specs/`, `publication/` and `tools/publication/`.
+- Publication workflows use only `specs/`, `publication/` and `publication/tools/`.
 - Specification text does not mention `rag/` paths or the authoring workspace. Today, Parts 4, 5, 6, 9, 12 and 13 have such mentions in their source folders. Some are only comments; the visible ones, for example in Part 4 clauses 1 and 3, must go before a review starts.
 - Proposed check: the build fails if a built page contains `rag/`.
 

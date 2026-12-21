@@ -11,7 +11,7 @@ Output: rag/indexes/index.json (always) and, if available,
 rag/indexes/tfidf.pkl for the sklearn backend.
 
 Usage:
-    python tools/rag/build_index.py
+    python rag/tools/build_index.py
 """
 
 from __future__ import annotations
@@ -86,7 +86,7 @@ def main() -> None:
     records = load_chunks()
     if not records:
         print(
-            "No chunks found. Run tools/rag/chunk.py first "
+            "No chunks found. Run rag/tools/chunk.py first "
             "(which needs extracted corpus text)."
         )
         return

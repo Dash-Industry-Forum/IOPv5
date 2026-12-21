@@ -2,11 +2,11 @@
 
 ## Try it
 
-From `rag-authoring-starter/`, in the project environment:
+From the repository root, in the project environment:
 
 ```bash
-python tools/publication/build_all.py --template --die-on warning --out ../dist
-python tools/publication/make_pdf.py ../dist/part04-live-low-latency.html
+python publication/tools/build_all.py --template --die-on warning --out dist
+python publication/tools/make_pdf.py dist/part04-live-low-latency.html
 ```
 
 Without `--template` the build is the same as before. With it, the parts marked `template: true` in `publication/parts.yaml` use the new layout, and `index.html` becomes the new home page.
@@ -15,8 +15,8 @@ Without `--template` the build is the same as before. With it, the parts marked 
 |---|---|
 | `publication/parts.yaml` | The list of documents: titles, status, published versions |
 | `publication/template/iop.css` | Layout for screen, phone and print |
-| `tools/publication/template.py` | Makes the cover, navigation and home page |
-| `tools/publication/make_pdf.py` | Makes the PDF with Chrome, with page numbers in the contents list |
+| `publication/tools/template.py` | Makes the cover, navigation and home page |
+| `publication/tools/make_pdf.py` | Makes the PDF with Chrome, with page numbers in the contents list |
 
 The template does not change any file in `specs/`.
 

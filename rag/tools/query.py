@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Query the local RAG index built by tools/rag/build_index.py.
+Query the local RAG index built by rag/tools/build_index.py.
 
 Ranks chunks by a TF-IDF cosine-like score and prints the top matches with
 provenance (source id, status, target part, heading). Supports filtering by
 target part or status to support cross-document comparison and migration work.
 
 Usage:
-    python tools/rag/query.py "addressable resync representation"
-    python tools/rag/query.py "segment sequence" --part part04-live-low-latency
-    python tools/rag/query.py "cbcs" --status published --top 10
+    python rag/tools/query.py "addressable resync representation"
+    python rag/tools/query.py "segment sequence" --part part04-live-low-latency
+    python rag/tools/query.py "cbcs" --status published --top 10
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def load_index() -> dict:
     path = INDEXES / "index.json"
     if not path.exists():
         raise SystemExit(
-            "No index found. Run tools/rag/build_index.py first."
+            "No index found. Run rag/tools/build_index.py first."
         )
     return json.loads(path.read_text(encoding="utf-8"))
 

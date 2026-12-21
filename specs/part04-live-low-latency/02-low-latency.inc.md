@@ -458,7 +458,7 @@ surrounding workflow components.
 
 For a minimal validated low-latency DASH encoding example using FFmpeg 9.0 with
 synthetic test sources, see the smoke-test script in the IOPv5 repository at
-`rag-authoring-starter/tools/ll_dash_smoketest.bat` (or equivalent shell script
+`tests/ll_dash_smoketest.bat` (or equivalent shell script
 for non-Windows platforms).
 
 #### FFmpeg Command-Line Examples #### {#ll-ffmpeg-examples}

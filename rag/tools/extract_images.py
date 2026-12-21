@@ -16,8 +16,8 @@ vector drawings that do not render in HTML and are best re-authored as text
 diagrams (Mermaid/PlantUML) for a diffable, tool-independent source.
 
 Usage:
-    python tools/ingest/extract_images.py                 # all DOCX sources
-    python tools/ingest/extract_images.py --id dashif-iop-v5-part4-draft-r1
+    python rag/tools/extract_images.py                 # all DOCX sources
+    python rag/tools/extract_images.py --id dashif-iop-v5-part4-draft-r1
 """
 
 from __future__ import annotations

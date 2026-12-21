@@ -47,11 +47,10 @@ jobs:
           python-version: '3.12'
 
       - name: Install the locked toolchain and DASH-IF boilerplate
-        run: python rag-authoring-starter/tools/env/setup_env.py --no-venv
+        run: python tools/env/setup_env.py --no-venv
 
       - name: Build all specs
-        working-directory: rag-authoring-starter
-        run: python tools/publication/build_all.py --out ../site-build
+        run: python publication/tools/build_all.py --out site-build
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

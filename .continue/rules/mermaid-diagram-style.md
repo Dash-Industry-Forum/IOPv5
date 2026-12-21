@@ -1,5 +1,5 @@
 ---
-globs: rag-authoring-starter/specs/**/*.inc.md
+globs: specs/**/*.inc.md
 alwaysApply: false
 ---
 

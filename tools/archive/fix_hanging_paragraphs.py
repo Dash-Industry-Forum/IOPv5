@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 WORKTREE = Path(__file__).parent.parent
-SPECS_DIR = WORKTREE / "rag-authoring-starter" / "specs"
+SPECS_DIR = WORKTREE / "specs"
 
 # Heading pattern: ## Title ## {#id} or ### Title ### {#id} etc.
 HEADING_RE = re.compile(r'^(#{1,6})\s+(.+?)\s+\1\s*(?:\{#[^}]+\})?\s*$')

@@ -562,9 +562,9 @@ When a part reaches Community Review status:
 2. <b>Create a branch</b> from `main` with a descriptive name (e.g.
     `fix-part2-timescale-clarification`).
 3. <b>Make your changes</b> to the relevant `.inc.md` or `.bs` files in the
-    `rag-authoring-starter/specs/` directory.
+    `specs/` directory.
 4. <b>Build locally</b> (optional but recommended) using
-    `python tools/publication/build_all.py --out ../dist` to verify the changes
+    `python publication/tools/build_all.py --out dist` to verify the changes
     compile without errors.
 5. <b>Submit a pull request</b> against the `main` branch of the IOPv5 repository.
     Reference the issue(s) the PR addresses in the PR description.

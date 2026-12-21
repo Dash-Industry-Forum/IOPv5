@@ -1,6 +1,6 @@
-# Repository restructuring plan
+# Repository layout and restructuring
 
-Status: plan for approval. Nothing has been moved in the repository. The steps were rehearsed in a throwaway copy on 2026-12-21. The plan details the direction of [ADR 0005](../decisions/0005-publication-previews-and-repository-layout.md).
+Status: approved by the project owner and carried out on the branch `restructure/repository-layout`. Not yet on `main`. The move details the direction of [ADR 0005](../decisions/0005-publication-previews-and-repository-layout.md).
 
 ## Goals
 

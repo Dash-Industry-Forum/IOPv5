@@ -1,51 +1,10 @@
-# DASH-IF IOP v5 Authoring Workspace — `rag-authoring-starter`
+# DASH-IF IOP v5 authoring guide
 
-This directory is the canonical authoring workspace for the multi-part
-**DASH-IF Interoperability Guidelines, Version 5 (IOP v5)**. It contains all
-Bikeshed/Markdown source files, tooling, and status reports.
+How to edit, build and review the parts of the **DASH-IF Interoperability
+Guidelines, Version 5 (IOP v5)**.
 
-For the top-level repository overview, see [`../README.md`](../README.md).
-
----
-
-## Directory structure
-
-```text
-specs/
-  _boilerplate/              shared IPR notice and diagram/table CSS
-  part01-overview/           Part 1: Overview, Architecture and Interfaces
-  part02-core-cmaf/          Part 2: Core Principles and CMAF Mapping
-  part03-on-demand/          Part 3: On-Demand Services
-  part04-live-low-latency/   Part 4: Live and Low-Latency Services
-  part05-ad-insertion/       Part 5: Ad Insertion and Content Replacement
-  part06-content-protection/ Part 6: Content Protection and Security
-  part07-video/              Part 7: Video
-  part08-audio/              Part 8: Audio
-  part09-text/               Part 9: Text (Subtitle)
-  part10-events/             Part 10: Events
-  part11-additional-technologies/  Part 11: Additional Functionalities
-  part12-conformance-reference-tools/  Part 12: Conformance and Reference Tools
-  part13-feature-inventory/  candidate informative companion (not a published part)
-
-tools/
-  env/                       Bikeshed and DASH-IF boilerplate setup
-  ingest/                    source inventory and text/image extraction
-  rag/                       offline chunk/index/query tools
-  migration/                 source delta/migration helpers
-  publication/               build_all.py, check_links.py, wrap_modals.py
-  validation/                per-part MPD validation scripts
-  metanorma/                 experimental Bikeshed-to-AsciiDoc tooling
-
-rag/
-  sources.yaml               source manifest
-  corpus/                    local source documents (mostly gitignored)
-  chunks/, indexes/          derived RAG artifacts (gitignored/generated)
-  reports/                   migration and status reports
-
-authoring/                   DASH-IF boilerplate, templates, style guide
-docs/                        roadmap, decisions, migration maps
-website/                     website integration stubs
-```
+The [README](../README.md) shows the folders of the repository. All commands run
+from the repository root.
 
 ---
 
@@ -76,10 +35,10 @@ rag/reports/iop-v5-authoring-status.md
 
 ## Building
 
-Build the 12 parts and the feature-inventory companion into `../dist/`:
+Build the 12 parts and the feature-inventory companion into `dist/`:
 
 ```powershell
-.venv\Scripts\python tools/publication/build_all.py --out ../dist
+.venv\Scripts\python publication/tools/build_all.py --out dist
 ```
 
 Build one part in place:
@@ -98,7 +57,7 @@ python tools/env/setup_env.py
 
 This creates `.venv`, installs the hash-locked dependencies and registers the
 DASH-IF Bikeshed boilerplate. Python 3.12 or later is required. See
-[`docs/building.md`](docs/building.md) for Linux, updates and troubleshooting.
+[`building.md`](building.md) for Linux, updates and troubleshooting.
 
 ---
 

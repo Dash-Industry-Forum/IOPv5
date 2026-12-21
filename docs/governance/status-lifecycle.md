@@ -1,7 +1,7 @@
 # Part status lifecycle and versioning — authoring guide
 
 This is the practical, authoring-facing companion to
-`rag-authoring-starter/docs/decisions/0005-status-lifecycle-and-feature-branches.md`.
+`docs/decisions/0005-status-lifecycle-and-feature-branches.md`.
 Read that decision record for rationale; this file defines the concrete format
 editors and tools should use.
 
@@ -105,7 +105,7 @@ Use the **part-local** "Open Issues and Work Items" table for:
 - anything not yet scoped enough to be a tracked feature.
 
 Use the **feature registry**
-(`rag-authoring-starter/docs/governance/feature-registry.md`) for:
+(`docs/governance/feature-registry.md`) for:
 
 - anything touching more than one part,
 - anything that should be reviewable/approvable as a unit before merging into

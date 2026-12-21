@@ -22,7 +22,7 @@ from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[1]
 PART = "part11-additional-technologies"   # smallest part
 CALL_TIMEOUT = 120                        # a hanging tool must fail the test, not block it
 
@@ -61,8 +61,8 @@ class McpServerTest(unittest.IsolatedAsyncioTestCase):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(REPO / name, target)
         subprocess.run(["git", "init", "-q", "-b", "test"], cwd=cls.root, stdin=subprocess.DEVNULL, check=True)
-        cls.specs = cls.root / "rag-authoring-starter" / "specs"
-        cls.dist = cls.root / "rag-authoring-starter" / "dist"
+        cls.specs = cls.root / "specs"
+        cls.dist = cls.root / "dist"
 
     @classmethod
     def tearDownClass(cls) -> None:

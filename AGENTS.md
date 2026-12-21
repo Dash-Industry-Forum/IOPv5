@@ -2,9 +2,9 @@
 
 This workspace makes `Dash-Industry-Forum/IOPv5` the canonical place to author,
 migrate, and RAG-assist DASH-IF IOP v5. This file tells an agent **how to act**
-here. For *what* the project is, see `rag-authoring-starter/README.md`; for the
-plan, see `rag-authoring-starter/docs/roadmap.md`; for decisions, see
-`rag-authoring-starter/docs/decisions/`.
+here. For *what* the project is, see `README.md`; for the
+plan, see `docs/roadmap.md`; for decisions, see
+`docs/decisions/`.
 
 Conventions here are adapted from proven RAG-authoring workflows (e.g. Qualabs
 `sgai-for-mpeg-dash`), tailored to a **local, offline-first** environment.
@@ -37,17 +37,16 @@ regenerate.
 ## The toolchain (run in this order)
 
 ```bash
-cd rag-authoring-starter
 python tools/env/setup_env.py                # once: .venv, locked deps, boilerplate
 # then use the .venv Python for the commands below
-python tools/ingest/build_inventory.py       # manifest -> docs/document-inventory.md
-python tools/ingest/extract_text.py          # corpus -> *.extracted.txt + .json
-python tools/ingest/extract_images.py        # DOCX images -> specs/<part>/Images/ + manifest
-python tools/rag/chunk.py                    # -> rag/chunks/*.jsonl
-python tools/rag/build_index.py              # -> rag/indexes/index.json
-python tools/rag/query.py "<q>" --part <p>   # grounded search
-python tools/migration/delta_report.py A B   # structural delta between two sources
-python tools/publication/check_links.py      # specs/ link/heading/modal checks
+python rag/tools/build_inventory.py       # manifest -> docs/document-inventory.md
+python rag/tools/extract_text.py          # corpus -> *.extracted.txt + .json
+python rag/tools/extract_images.py        # DOCX images -> specs/<part>/Images/ + manifest
+python rag/tools/chunk.py                    # -> rag/chunks/*.jsonl
+python rag/tools/build_index.py              # -> rag/indexes/index.json
+python rag/tools/query.py "<q>" --part <p>   # grounded search
+python rag/tools/delta_report.py A B   # structural delta between two sources
+python publication/tools/check_links.py      # specs/ link/heading/modal checks
 ```
 
 Every tool degrades gracefully: chunk/index/query run on stdlib alone;
@@ -94,7 +93,7 @@ Build one part in place, or all parts into `dist/`:
 ./build.ps1                       # build all specs/<part> with a .bs file
 ./build.ps1 part04-live-low-latency
 ./build.ps1 part04-live-low-latency -Watch
-.venv\Scripts\python tools/publication/build_all.py --out ../dist --die-on warning
+.venv\Scripts\python publication/tools/build_all.py --out dist --die-on warning
 ```
 
 Generated `specs/**/*.html` and `dist/` are gitignored.
@@ -113,7 +112,7 @@ Before handing over a change, run the strict build above, `check_links.py`,
 
 ## Decisions
 
-Record non-trivial choices as ADRs in `rag-authoring-starter/docs/decisions/`
+Record non-trivial choices as ADRs in `docs/decisions/`
 (`NNNN-title.md`). Keep them short: context, decision, consequences.
 
 ## Public/private policy

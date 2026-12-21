@@ -13,7 +13,7 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 
 ROOT = Path(__file__).resolve().parents[1]
-AUTHORING_ROOT = ROOT / "rag-authoring-starter"
+AUTHORING_ROOT = ROOT
 SPECS = AUTHORING_ROOT / "specs"
 REPORTS = AUTHORING_ROOT / "rag" / "reports"
 METANORMA_REPORT = REPORTS / "metanorma-part12-poc-status.md"
@@ -157,10 +157,10 @@ def search_part(part: str, query: str, limit: int = 10) -> str:
 
 @mcp.tool()
 def build_iop(part: str | None = None) -> str:
-    """Build all parts, or one part by folder name, into rag-authoring-starter/dist/."""
+    """Build all parts, or one part by folder name, into dist/."""
     if not AUTHORING_ROOT.exists():
-        return json.dumps({"error": "rag-authoring-starter not found in this checkout"}, indent=2)
-    command = [sys.executable, str(AUTHORING_ROOT / "tools" / "publication" / "build_all.py"), "--out", "dist"]
+        return json.dumps({"error": "repository root not found"}, indent=2)
+    command = [sys.executable, str(AUTHORING_ROOT / "publication" / "tools" / "build_all.py"), "--out", "dist"]
     if part:
         if part not in {p.name for p in _part_dirs()}:
             return json.dumps({"error": f"part not found: {part}"}, indent=2)
@@ -186,17 +186,17 @@ def build_and_validate_part(part: str) -> str:
 @mcp.tool()
 def build_publication_bundle() -> str:
     """Build the publication bundle into repository-root dist/."""
-    script = AUTHORING_ROOT / "tools" / "publication" / "build_all.py"
+    script = AUTHORING_ROOT / "publication" / "tools" / "build_all.py"
     if not script.exists():
         return json.dumps({"error": "build_all.py not found"}, indent=2)
-    result = _run([sys.executable, str(script), "--out", "../dist"], cwd=AUTHORING_ROOT)
+    result = _run([sys.executable, str(script), "--out", "dist"], cwd=AUTHORING_ROOT)
     return json.dumps(result, indent=2)
 
 
 @mcp.tool()
 def validate_links() -> str:
     """Run the repository publication checker over authored specs."""
-    checker = AUTHORING_ROOT / "tools" / "publication" / "check_links.py"
+    checker = AUTHORING_ROOT / "publication" / "tools" / "check_links.py"
     if not checker.exists():
         return json.dumps({"error": "check_links.py not found"}, indent=2)
     result = _run([sys.executable, str(checker)], cwd=AUTHORING_ROOT)
@@ -233,7 +233,7 @@ def find_broken_refs(limit: int = 100) -> str:
 @mcp.tool()
 def wrap_modals() -> str:
     """Run the modal-keyword normalization helper over authored sources."""
-    script = AUTHORING_ROOT / "tools" / "publication" / "wrap_modals.py"
+    script = AUTHORING_ROOT / "publication" / "tools" / "wrap_modals.py"
     if not script.exists():
         return json.dumps({"error": "wrap_modals.py not found"}, indent=2)
     result = _run([sys.executable, str(script)], cwd=AUTHORING_ROOT)

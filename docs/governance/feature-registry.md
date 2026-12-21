@@ -1,7 +1,7 @@
 # Feature registry (Features × Parts matrix)
 
 This is the tracked matrix of cross-cutting **features** referenced in
-`rag-authoring-starter/docs/decisions/0005-status-lifecycle-and-feature-branches.md`.
+`docs/decisions/0005-status-lifecycle-and-feature-branches.md`.
 A feature is a discrete, independently reviewable unit of work that targets
 one or more parts. Once a feature reaches **Approved**, it is **Integrated**
 into each target part (each gets a `MINOR` version bump and a Change History

@@ -11,8 +11,8 @@ The script degrades gracefully:
 - If an optional dependency is missing, that format is skipped and reported.
 
 Usage:
-    python tools/ingest/extract_text.py            # extract everything present
-    python tools/ingest/extract_text.py --id ...   # extract a single source id
+    python rag/tools/extract_text.py            # extract everything present
+    python rag/tools/extract_text.py --id ...   # extract a single source id
 """
 
 from __future__ import annotations

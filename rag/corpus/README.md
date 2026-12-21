@@ -23,7 +23,7 @@ kept locally while the folder structure and manifest stay public.
 ## Workflow
 
 1. Add files matching the `corpus_path` entries in `rag/sources.yaml`.
-2. `python tools/ingest/extract_text.py`  -> `*.extracted.txt` + `.json`
-3. `python tools/rag/chunk.py`            -> `rag/chunks/*.jsonl`
-4. `python tools/rag/build_index.py`      -> `rag/indexes/index.json`
-5. `python tools/rag/query.py "..."`      -> ranked, provenance-tagged results
+2. `python rag/tools/extract_text.py`  -> `*.extracted.txt` + `.json`
+3. `python rag/tools/chunk.py`            -> `rag/chunks/*.jsonl`
+4. `python rag/tools/build_index.py`      -> `rag/indexes/index.json`
+5. `python rag/tools/query.py "..."`      -> ranked, provenance-tagged results

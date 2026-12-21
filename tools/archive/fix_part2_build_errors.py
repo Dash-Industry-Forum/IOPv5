@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 
 WORKTREE = Path(__file__).parent.parent.parent
-PART2 = WORKTREE / "rag-authoring-starter" / "specs" / "part02-core-cmaf" / "01-core-cmaf.inc.md"
+PART2 = WORKTREE / "specs" / "part02-core-cmaf" / "01-core-cmaf.inc.md"
 
 
 def fix_file(path: Path) -> int:

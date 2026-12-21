@@ -1,7 +1,7 @@
 """Assemble the complete IOP v5 site locally: drafts, published versions, history, redirects.
 
-    python tools/publication/build_all.py --template --out ../dist
-    python tools/publication/assemble_site.py ../dist ../site [--pdfs FOLDER]
+    python publication/tools/build_all.py --template --out dist
+    python publication/tools/assemble_site.py dist SITE [--pdfs FOLDER]
 
 This only writes files; it does not publish anything. A Pages deployment always
 replaces the whole site, so the whole site is made here and every internal link is

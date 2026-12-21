@@ -7,8 +7,8 @@ flat <part>.html layout, and writes an index.html overview page (the
 dashif.org/IOP landing summary).
 
 Usage:
-    python tools/publication/build_all.py --out ../dist [--die-on warning]
-    python tools/publication/build_all.py --part part04-live-low-latency
+    python publication/tools/build_all.py --out dist [--die-on warning]
+    python publication/tools/build_all.py --part part04-live-low-latency
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import template
 
-ROOT = Path(__file__).resolve().parents[2]        # rag-authoring-starter/
+ROOT = Path(__file__).resolve().parents[2]        # 
 SPECS = ROOT / "specs"
 SHARED = SPECS / "_boilerplate"
 

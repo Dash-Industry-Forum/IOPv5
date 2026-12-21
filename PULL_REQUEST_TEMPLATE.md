@@ -51,9 +51,9 @@ Addresses [Part 2] Complete SegmentTemplate parameter table
 
 ### Build
 
-- [ ] Bikeshed builds without errors (`python tools/publication/build_all.py --out ../dist`)
+- [ ] Bikeshed builds without errors (`python publication/tools/build_all.py --out dist`)
 - [ ] Images are present in the correct directory (`images/`, `Images/`, or `Diagrams/`)
-- [ ] No broken local links (`python tools/publication/check_links.py`)
+- [ ] No broken local links (`python publication/tools/check_links.py`)
 
 ### Review
 

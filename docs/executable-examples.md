@@ -55,7 +55,7 @@ Each executable example should include:
 ## Current verified examples
 
 The first verified examples are the Part 4 low-latency livesim2 streams. They are
-also listed in `rag/examples/executable-examples.yaml`.
+also listed in `tests/executable-examples.yaml`.
 
 | Part | Feature | MPD | dash.js launch |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Use the registry as the source of truth and add examples in stages:
 Run:
 
 ```bash
-python tools/validation/check_executable_examples.py rag/examples/executable-examples.yaml
+python tools/validation/check_executable_examples.py tests/executable-examples.yaml
 ```
 
 The checker validates MPD URLs and dash.js launch-link syntax. It does not verify

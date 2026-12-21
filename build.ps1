@@ -1,7 +1,7 @@
 # build.ps1 — local Bikeshed build wrapper for the IOPv5 workspace (Windows/PowerShell)
 #
 # Builds in place, next to the .bs file, and exits with 1 if any part fails.
-# For the full build into dist/, use tools/publication/build_all.py.
+# For the full build into dist/, use publication/tools/build_all.py.
 #
 # Usage:
 #   ./build.ps1                       # build every specs/<part> that has a .bs file

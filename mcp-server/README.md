@@ -9,7 +9,7 @@ machine and exposing a few repository-specific tools.
 ### Core tools
 
 - `search_iop(query, limit=10)`
-  Search authored source files under `rag-authoring-starter/specs/`.
+  Search authored source files under `specs/`.
 - `read_clause(path, start_line=None, end_line=None)`
   Read a specific clause/source file or a line range.
 - `build_iop(part=None)`
@@ -36,7 +36,7 @@ machine and exposing a few repository-specific tools.
 - `find_broken_refs(limit=100)`
   Return broken relative links and duplicate headings from authored specs.
 - `search_rag_reports(query, limit=10)`
-  Search Markdown reports under `rag-authoring-starter/rag/reports/`.
+  Search Markdown reports under `rag/reports/`.
 - `build_and_validate_part(part)`
   Build one part and run publication checks.
 - `build_publication_bundle()`
@@ -58,7 +58,7 @@ The server uses the same environment as the specification build, because its
 build tools call Bikeshed. Create it once, from the repository root:
 
 ```powershell
-python rag-authoring-starter/tools/env/setup_env.py
+python tools/env/setup_env.py
 ```
 
 ## Test
@@ -69,15 +69,15 @@ cd mcp-server
 ```
 
 This runs `smoke_test.py`, which calls the Python functions directly, and
-`rag-authoring-starter/tests/test_mcp_server.py`, which starts the server and
+`tests/test_mcp_server.py`, which starts the server and
 calls every tool over the stdio protocol, including the build tools. On Linux,
-run the two scripts with `rag-authoring-starter/.venv/bin/python`.
+run the two scripts with `.venv/bin/python`.
 
 ## Use from an MCP client
 
 Copy `vscode-mcp-config.example.json` into the client's configuration and replace
 `<path-to-IOPv5>` with your checkout. `command` must point at the Python in
-`rag-authoring-starter/.venv`; on Linux that is `.venv/bin/python`. A different
+`.venv`; on Linux that is `.venv/bin/python`. A different
 Python lacks the pinned packages.
 
 The client starts the server itself. `./start.ps1` starts it by hand, which is
@@ -87,7 +87,6 @@ standard input.
 ## Notes
 
 - This server is local-only. It is not intended as a shared or deployed service.
-- It assumes the canonical authored source currently lives under
-  `rag-authoring-starter/` on the working branch.
+- It reads the authored sources in `specs/`.
 - The first version intentionally exposes only read/build/status tools to keep
   the agent interaction predictable.

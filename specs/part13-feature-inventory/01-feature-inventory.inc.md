@@ -187,7 +187,7 @@ The [livesim2](https://github.com/Dash-Industry-Forum/livesim2) live source simu
 
 The machine-readable source for the seed inventory is maintained at:
 
-[`rag/features/feature-inventory.yaml`](https://github.com/Dash-Industry-Forum/IOPv5/blob/tstockhammer-rag-workflow/rag-authoring-starter/rag/features/feature-inventory.yaml)
+[`rag/features/feature-inventory.yaml`](https://github.com/Dash-Industry-Forum/IOPv5/blob/tstockhammer-rag-workflow/rag/features/feature-inventory.yaml)
 
 The current seed is intentionally incomplete. It is included here to establish the publication structure and to support review of feature granularity.
 
@@ -340,7 +340,7 @@ Executable examples are maintained separately from feature definitions and point
 
 The current example registry is maintained at:
 
-[`rag/examples/executable-examples.yaml`](https://github.com/Dash-Industry-Forum/IOPv5/blob/tstockhammer-rag-workflow/rag-authoring-starter/rag/examples/executable-examples.yaml)
+[`tests/executable-examples.yaml`](https://github.com/Dash-Industry-Forum/IOPv5/blob/tstockhammer-rag-workflow/tests/executable-examples.yaml)
 
 The initial examples focus on Part 4 low-latency livesim2 streams.
 

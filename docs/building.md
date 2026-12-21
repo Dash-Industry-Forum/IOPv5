@@ -7,7 +7,7 @@ path of the virtual-environment Python differs.
 
 Requirements: Git, Python 3.12 or later, and network access to PyPI and GitHub.
 
-From `rag-authoring-starter/`:
+From the repository root:
 
 ```text
 python tools/env/setup_env.py
@@ -22,22 +22,22 @@ On Debian and Ubuntu, `python3-venv` must be installed and the command is
 
 ## Build and test
 
-Windows (PowerShell), from `rag-authoring-starter/`:
+Windows (PowerShell), from the repository root:
 
 ```powershell
 $py = ".venv\Scripts\python"
-& $py tools/publication/check_links.py
-& $py tools/publication/build_all.py --out ../dist --die-on warning
+& $py publication/tools/check_links.py
+& $py publication/tools/build_all.py --out dist --die-on warning
 & $py tests/run_mpd_tests.py
 & $py tests/test_mcp_server.py
 ```
 
-Linux, from `rag-authoring-starter/`:
+Linux, from the repository root:
 
 ```bash
 py=.venv/bin/python
-$py tools/publication/check_links.py
-$py tools/publication/build_all.py --out ../dist --die-on warning
+$py publication/tools/check_links.py
+$py publication/tools/build_all.py --out dist --die-on warning
 $py tests/run_mpd_tests.py
 $py tests/test_mcp_server.py
 ```
@@ -57,12 +57,12 @@ To build one part, add `--part part04-live-low-latency`. On Windows,
 
 ## Change a dependency
 
-1. Edit the version in `requirements.txt` or `../mcp-server/requirements.txt`.
+1. Edit the version in `requirements.txt` or `mcp-server/requirements.txt`.
 2. Regenerate the lock with [uv](https://docs.astral.sh/uv/), from
-   `rag-authoring-starter/`:
+   the repository root:
 
    ```text
-   uv pip compile requirements.txt ../mcp-server/requirements.txt --universal --python-version 3.12 --generate-hashes --custom-compile-command "see docs/building.md" -o requirements.lock
+   uv pip compile requirements.txt mcp-server/requirements.txt --universal --python-version 3.12 --generate-hashes --custom-compile-command "see docs/building.md" -o requirements.lock
    ```
 
 3. Delete `.venv`, run the setup again, and run all four checks above.

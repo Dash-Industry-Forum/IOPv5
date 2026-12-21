@@ -15,7 +15,7 @@ Chunking strategy (stdlib only):
   boundaries so a chunk stays within a single section where possible.
 
 Usage:
-    python tools/rag/chunk.py
+    python rag/tools/chunk.py
 """
 
 from __future__ import annotations
@@ -131,7 +131,7 @@ def main() -> None:
     sidecars = sorted(CORPUS.rglob("*.extracted.json"))
     if not sidecars:
         print(
-            "No extracted sources found. Run tools/ingest/extract_text.py first, "
+            "No extracted sources found. Run rag/tools/extract_text.py first, "
             "after adding documents under rag/corpus/."
         )
         return

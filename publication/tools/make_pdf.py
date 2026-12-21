@@ -1,6 +1,6 @@
 """Make a PDF from a built specification page, with page numbers in the contents list.
 
-    python tools/publication/make_pdf.py ../dist/part01-overview.html
+    python publication/tools/make_pdf.py dist/part01-overview.html
 
 Needs Chrome, Edge or Chromium (set CHROME to choose one) and network access for the
 Mermaid diagrams. The page is printed twice: the first PDF gives the page of each

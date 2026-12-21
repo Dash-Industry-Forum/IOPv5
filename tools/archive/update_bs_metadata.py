@@ -5,7 +5,7 @@
 3. Add !Document Status pointing to Part 1 §1
 
 Usage: python tools/update_bs_metadata.py
-Run from the rag-authoring-starter directory.
+Run from the repository root.
 """
 
 import re

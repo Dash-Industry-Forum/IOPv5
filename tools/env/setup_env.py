@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create the IOPv5 authoring environment (Windows, Linux, macOS).
 
-Creates rag-authoring-starter/.venv, installs the hash-locked dependencies from
+Creates .venv, installs the hash-locked dependencies from
 requirements.lock and registers the DASH-IF Bikeshed boilerplate. Safe to re-run.
 
 Usage (from any directory, Python 3.12 or later):

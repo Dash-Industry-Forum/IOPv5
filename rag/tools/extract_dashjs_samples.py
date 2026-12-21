@@ -5,7 +5,7 @@ The script reads dash.js `samples.json` and emits a compact list that can be use
 to map dash.js sample coverage into `rag/features/feature-inventory.yaml`.
 
 Usage:
-  python tools/features/extract_dashjs_samples.py \
+  python rag/tools/extract_dashjs_samples.py \
     --input path/to/samples.json
 
 If no input is supplied, the current public dash.js samples catalog is fetched.

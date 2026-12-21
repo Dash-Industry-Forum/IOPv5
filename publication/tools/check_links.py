@@ -11,7 +11,7 @@ Current checks (stdlib only, no network by default):
   which DASH-IF authoring guidelines care about.
 
 Usage:
-    python tools/publication/check_links.py
+    python publication/tools/check_links.py
 """
 
 from __future__ import annotations
