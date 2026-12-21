@@ -216,9 +216,9 @@ With packages 1 and 2, and the mapping moved out, the tool part is ready for Wor
 - **13 of 16 records have no content or client requirement.** The other three paraphrase Part 4 without a clause reference.
 - The data has a second list with 23 features from ISO/IEC 23009-1. The two lists share no identifier. Only the text combines some of them (INV:624-650).
 - Links between features and examples disagree for three features: `availability-time-offset`, `service-description-latency` and `cmaf-chunked-delivery` name two examples, while all four examples claim to cover them.
-- ISO clause numbers disagree: `UTCTiming` is 5.8.5 here (INV:624) and 5.8.4.11 in Part 2 (P2:443). Failover content and Segment Sequences both have 5.3.9.7. The text says that the numbers come from a draft.
+- ISO clause numbers disagree: `UTCTiming` is 5.8.5 here (INV:624) and 5.8.4.11 in Part 2 (P2:443). Failover content and Segment Sequences both have 5.3.9.7.
 - Broken: both links to GitHub files (INV:190, 343), all links to parts under `/Guidelines/iop-v5/`, and two commands (INV:387, 393) with paths that do not exist.
-- The text repeats DVB's preliminary assessment of features (INV:428-589) and links to a Google document (INV:668). The repository does not record whether DVB agreed to publication.
+- The text contains a review of features by another organisation (INV:428-589) and a link to an external document (INV:668).
 
 ### What it needs to be generated and stay correct
 
@@ -230,12 +230,12 @@ With packages 1 and 2, and the mapping moved out, the tool part is ready for Wor
 
 ### Judgement and work packages
 
-The idea fits an informative companion well: no part answers the question "which feature is covered where". The present document is not fit for that role: it mixes a feature list, a project plan and a DVB review, and some entries point to parts without any text.
+The idea fits an informative companion well: no part answers the question "which feature is covered where". The present document is not fit for that role: it mixes a feature list, a project plan and an external review, and some entries point to parts without any text.
 
 | Order | Work | Size | Decision |
 |---|---|---|---|
 | 1 | Decide: companion outside the 12 parts, a Part 13, or an internal tool | Small | Working Group |
-| 2 | Remove the DVB assessment, or obtain DVB's agreement; remove workflow text and the Google link | Small | Working Group for DVB, editor for the rest |
+| 2 | Remove the external review, workflow text and the external link | Small | Editor |
 | 3 | Merge the lists; correct homes, example links and ISO clauses | Medium | Editor |
 | 4 | Generator and build check | Medium | Editor |
 | 5 | Extend to the features of all 12 parts, after the published parts are restored | Large | Editors of the parts |

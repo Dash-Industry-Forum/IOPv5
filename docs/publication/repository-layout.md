@@ -36,11 +36,9 @@ mcp-server → all of the above
 ## Licensed documents
 
 - The corpus and everything derived from it stay outside Git, as today. After the move they also leave the working folder; the RAG tools find them through `IOP_CORPUS_DIR`. This needs a small change in the RAG tools, separate from the move.
-- Two documents are in public Git today:
-  - `DASH-IF-IOPv5.0-Part8-DRAFT-20210701.docx`. Decided: kept in `archive/` for its history, not used as a source. The published Part 8 replaced it.
-  - `rag/corpus/tutorials/DASH-Tutorial-MHV-2022.pdf`. The file has no licence statement. Do not distribute it further until its author has confirmed the rights.
+- `DASH-IF-IOPv5.0-Part8-DRAFT-20210701.docx` is kept in `archive/` for its history, not used as a source. The published Part 8 replaced it.
+- Questions about individual sources are handled by the project owner, outside the repository.
 - Deleting a file does not remove it from the Git history. Removing it from the history rewrites the repository and should be done only if there is a legal need.
-- The 53 reports in `rag/reports/` discuss licensed documents. Someone who knows the licence terms should check them.
 
 ## Rehearsal result
 

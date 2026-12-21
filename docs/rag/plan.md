@@ -87,6 +87,4 @@ Steps 1 to 4 need no licensed document.
 
 ## Open points
 
-- **Feature list from an unpublished ISO draft.** `rag/reports/iso-23009-1-6th-edition-feature-extraction.md` and part of `rag/features/feature-inventory.yaml` list elements, attributes and clause numbers in our own words, taken from a merged draft of ISO/IEC 23009-1. They have been public since August 2026. The project owner has to decide whether they stay, wait for the published edition, or are removed.
-- **Tutorial.** `rag/corpus/tutorials/DASH-Tutorial-MHV-2022.pdf` has no licence statement. `redistribution: unverified` until its author confirms the rights, also for third-party images. It must not be distributed further before that.
-- **DVB assessment** in the feature inventory: the permission to reproduce it is not recorded.
+Questions about the use and redistribution of individual sources are handled by the project owner, outside the repository.
