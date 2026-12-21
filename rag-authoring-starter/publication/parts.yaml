@@ -3,6 +3,7 @@
 #
 # Version and editors of a draft are read from the part's .bs file, not repeated here.
 # "published" lists what https://dashif.org/guidelines/iop-v5/ showed on 2026-12-21.
+# "earlier" lists older published versions, newest first. They keep their address.
 # status: see docs/publication/architecture.md, "Status and version".
 # template: true = built with the new template when build_all.py runs with --template.
 
@@ -27,13 +28,16 @@ parts:
      published: {version: 5.0.0, date: 2021-11-29, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part5-v5.0.0.pdf"}}
   - {number: 6, folder: part06-content-protection, title: "Content Protection and Security", status: Working Draft,
      summary: "Common encryption, key rotation, enhanced clear key and the content protection schema.",
-     published: {version: 5.1.0, date: 2025-12-09, url: "https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf"}}
+     published: {version: 5.1.0, date: 2025-12-09, url: "https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf"},
+     earlier: [{version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part6-v5.0.0.pdf"}]}
   - {number: 7, folder: part07-video, title: "Video", status: Working Draft,
      summary: "CMAF media profiles and DASH signalling for video.",
-     published: {version: 5.1.0, date: 2026-11-24, url: "https://github.com/user-attachments/files/35342815/DASH-IF-IOP-Part-7-v5.1.0-Video.pdf"}}
+     published: {version: 5.1.0, date: 2026-11-24, url: "https://github.com/user-attachments/files/35342815/DASH-IF-IOP-Part-7-v5.1.0-Video.pdf"},
+     earlier: [{version: 5.0.0, date: 2022-05-31, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part7-v5.0.0.pdf"}]}
   - {number: 8, folder: part08-audio, title: "Audio", status: Working Draft,
      summary: "Audio coding profiles, packaging and MPD parameters.",
-     published: {version: 5.1.0, date: 2024-03-12, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.1.0.pdf"}}
+     published: {version: 5.1.0, date: 2024-03-12, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.1.0.pdf"},
+     earlier: [{version: 5.0.0, date: 2022-01-03, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.0.0.pdf"}]}
   - {number: 9, folder: part09-text, title: "Text", status: Working Draft,
      summary: "Subtitles and captions.",
      published: {version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part9-v5.0.0.pdf"}}
