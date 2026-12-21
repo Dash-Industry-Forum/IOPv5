@@ -1,5 +1,8 @@
-# Approvals for the public site. release-site.yml publishes nothing unless every document
-# listed by check_approvals.py --list has an entry here with exactly the same id.
+# Approvals for the public site. release-site.yml releases each document listed here with
+# exactly the id of its present content, and leaves the others out: a published part then
+# keeps only its PDF pages, a draft is not shown. specs/_boilerplate and publication/parts.yaml
+# are needed for every release. A wrong or outdated entry stops the release.
+# check_approvals.py --list shows the present ids; check_approvals.py shows what a release contains.
 #
 # The id is Git's fingerprint of the content. Any later change to the document changes
 # the id, so an approval never covers text that the approver has not seen.

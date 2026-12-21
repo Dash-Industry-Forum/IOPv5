@@ -8,8 +8,8 @@ Checked on 2026-12-21. The public site is `https://dashif.org/IOPv5/`, deployed 
 - The public site is the same as before: all 42 files have the same checksum. It still comes from deployment 5883328795 of 2026-08-13 (b576c78, branch `tstockhammer-rag-workflow`).
 - No branch has a workflow that publishes by itself. On the old branches the two workflows react to a push to `main` only, or need a manual start, which GitHub offers only for files on `main`.
 - The runs of August are more than 30 days old, so GitHub no longer lets anyone repeat them.
-- **Keep the order:** pull request #119 goes into `tstockhammer-rag-workflow` before that branch goes into `main`. A test merge showed that the branch without #119 brings `publish-bikeshed.yml` back to `main` without a conflict, and the push would publish at once. The same holds for the other old branches. With #119 the test merge has only `build.yml`, `release-site.yml` and the old `build-pr.yml`, which should be deleted in that merge.
-- **Still open:** the settings below. Until they are changed, a person with write access can still publish on purpose, by adding a new workflow.
+- #119 was merged into `tstockhammer-rag-workflow` (9cf4623), then `main` (#120, 2e56fbc). The branch now has only `build.yml` and `release-site.yml`.
+- **Never merge another old branch into `main`.** `maintenance/iopv5-toolchain`, `mcp-bootstrap` and `workflow-bootstrap` still contain the old publishing workflows. `maintenance/iopv5-toolchain` would bring `publish-bikeshed.yml` back without a conflict, and the push would publish at once.
 
 ## Findings before the change
 
@@ -31,28 +31,35 @@ GitHub lets a person start a workflow by hand only if a file of that name exists
 - `release-site.yml` is the only workflow that deploys. It starts by hand and stops unless all of these are true:
   - It runs on `main`, for the named commit, which is still the head of `main`, and it is not a repeated run.
   - The `github-pages` environment has a required reviewer who is not the person who starts the release, cannot be bypassed by administrators, and accepts `main` only. If the rules cannot be read, the release stops.
-  - `publication/approvals.yaml` has an approval for every document, tied to its exact content. A later change to the text makes the approval invalid. The list is empty now, so nothing can be released.
+  - Only documents approved in `publication/approvals.yaml` are released, each tied to its exact content. A later change to the text makes the approval invalid and stops the release. Unapproved documents are left out. The list is empty now, so nothing can be released.
   - After the build, the reviewer approves the finished site.
-- `tests/test_release_gate.py` checks this with one correct and 13 wrong cases, without contacting GitHub.
+- `tests/test_release_gate.py` checks this with two correct and 18 wrong cases, without contacting GitHub, and tests which documents a release contains.
 - `tests/test_workflows.py` fails if another workflow gets the right to publish, starts the release automatically, or uses an action that is not pinned to a commit.
 
-## Order
+## Settings
 
-1. Merge the small pull request that only removes the two workflows from `main`. It cannot publish: a push runs the workflow version it contains, and there is none.
-2. Change the settings below.
-3. Only then bring other changes to `main`.
+Changed on 2026-12-21:
 
-## Settings to change
+| Setting | Value |
+|---|---|
+| Ruleset "Protect main" | Pull request with one approval by someone other than the last pusher; stale approvals dismissed; check `build` from GitHub Actions must pass; no force push, no deletion; nobody may bypass |
+| Ruleset "Keep the working branch" | `tstockhammer-rag-workflow`: no force push, no deletion |
+| Workflow permissions | Read only; workflows cannot approve pull requests |
+| Environment `github-pages` | Required reviewer; the person who starts a deployment cannot approve it |
 
-For a repository administrator. These have not been changed.
+Still to do on the settings page, because the organisation hides the environment settings from the API ("Not Found", for every repository of the organisation):
 
-1. Environment `github-pages`: required reviewers; "Prevent self-review" on; "Allow administrators to bypass" off; deployment branches: selected, `main` only. This needs at least two people: one starts the release, another approves it.
-2. Ruleset for `main`: pull request with one approval, the check "Build and test" must pass, no force push.
-3. Actions, workflow permissions: read only.
+1. Environment `github-pages`, "Deployment branches and tags": selected branches, `main` only. Today's rule is unknown; the deployments of August came from `tstockhammer-rag-workflow`.
+2. Same page: "Allow administrators to bypass configured protection rules" off. Until then an administrator can deploy without the reviewer.
+3. Add a second reviewer, so that releases do not depend on one person.
 4. Delete `mcp-bootstrap` and `workflow-bootstrap` after checking that nothing in them is needed.
 
-What remains without step 1 of the settings: anyone with write access can push a new workflow that deploys from a branch. The repository files alone cannot prevent that.
+The release gate reads these settings through the REST API. If the API hides them, it reads the reviewers and the self-review rule through GraphQL instead, and reports that the bypass and the branch list must be checked by hand before approving.
+
+## Rollback
+
+`release-site.yml` can also put back the site of 2026-08-13, with the same gate and reviewer. It checks every file against `publication/rollback/site-2026-08-13.sha256`. See [rollback](rollback.md).
 
 ## Not tested
 
-`release-site.yml` has not run on GitHub, because that needs the file on `main`. Whether the environment rules become readable for it after they are set is open. If not, the release stops instead of publishing.
+`release-site.yml` has not run on GitHub, because that needs the file on `main`. Whether its token may read the environment rules is open. If it can read them neither through REST nor through GraphQL, the release stops instead of publishing.

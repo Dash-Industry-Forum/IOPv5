@@ -1,7 +1,13 @@
-"""Check that every document of the site was approved with exactly its present content.
+"""Decide which documents may be released: those approved with exactly their present content.
 
-    python publication/tools/check_approvals.py          fails if an approval is missing or out of date
-    python publication/tools/check_approvals.py --list   shows the present ids, for publication/approvals.yaml
+    python publication/tools/check_approvals.py                   shows what a release would contain
+    python publication/tools/check_approvals.py --released FILE   writes the released folders to FILE, for the release
+    python publication/tools/check_approvals.py --list            shows the present ids, for publication/approvals.yaml
+
+Each document is released on its own. A document without an approval is left out:
+a published part then keeps only its PDF pages, a draft is not shown. The release stops
+if the shared text (_boilerplate, parts.yaml) is not approved with its present content,
+if an approval no longer matches the content it was given for, or if nothing is approved.
 """
 from __future__ import annotations
 
@@ -12,46 +18,72 @@ import yaml
 import template
 
 FILE = template.PUBLICATION / "approvals.yaml"
+SHARED = ("specs/_boilerplate", "publication/parts.yaml")
+
+
+def documents() -> list[str]:
+    data = template.catalogue()
+    return [f"specs/{d['folder']}" for d in data["parts"] + data["companions"]]
 
 
 def items() -> dict[str, str]:
     """Path and Git id of everything a reader of the site sees as DASH-IF content."""
-    data = template.catalogue()
-    paths = [f"specs/{d['folder']}" for d in data["parts"] + data["companions"]]
-    return {p: template.git("rev-parse", f"HEAD:{p}") for p in [*paths, "specs/_boilerplate", "publication/parts.yaml"]}
+    return {p: template.git("rev-parse", f"HEAD:{p}") for p in [*documents(), *SHARED]}
 
 
-def problems(present: dict[str, str], approvals: list[dict]) -> list[str]:
+def decide(present: dict[str, str], approvals: list[dict]) -> tuple[list[str], list[str]]:
+    """The documents to release, and the problems that stop the release."""
     found, given = [], {}
     for a in approvals:
         missing = [k for k in ("item", "id", "by", "date", "reference") if not a.get(k)]
         if missing:
             found.append(f"{a.get('item', '?')}: entry without {', '.join(missing)}")
+        elif a["item"] not in present:
+            found.append(f"{a['item']}: not a document of the site")
         elif a["item"] in given:
             found.append(f"{a['item']}: more than one entry")
         else:
             given[a["item"]] = str(a["id"])
+    released = []
     for item, tree in present.items():
         if not tree:
             found.append(f"{item}: no Git id; is it committed?")
         elif item not in given:
-            found.append(f"{item}: not approved")
+            if item in SHARED:
+                found.append(f"{item}: not approved; every release needs it")
         elif given[item] != tree:
             found.append(f"{item}: changed since its approval (approved {given[item][:12]}, now {tree[:12]})")
-    return found
+        elif item not in SHARED:
+            released.append(item)
+    if not released and not found:
+        found.append("no document is approved, so there is nothing to release")
+    return released, found
+
+
+def problems(present: dict[str, str], approvals: list[dict]) -> list[str]:
+    return decide(present, approvals)[1]
 
 
 def main() -> int:
+    args = sys.argv[1:]
     present = items()
-    if "--list" in sys.argv[1:]:
+    if "--list" in args:
         print("\n".join(f"{tree}  {item}" for item, tree in present.items()))
         return 0
     if template.git("status", "--porcelain", "--", "specs", "publication"):
         print("Uncommitted changes in specs/ or publication/.")
         return 1
-    found = problems(present, (yaml.safe_load(FILE.read_text(encoding="utf-8")) or {}).get("approvals") or [])
-    print("\n".join(found) or f"OK: {len(present)} items approved with their present content")
-    return 1 if found else 0
+    released, found = decide(present, (yaml.safe_load(FILE.read_text(encoding="utf-8")) or {}).get("approvals") or [])
+    if found:
+        print("The release stops:\n" + "\n".join(f"  {p}" for p in found))
+        return 1
+    print("Released with their present content:\n" + "\n".join(f"  {r}" for r in released))
+    print("Left out:\n" + "\n".join(f"  {d}" for d in documents() if d not in released))
+    if "--released" in args:
+        out = args[args.index("--released") + 1]
+        with open(out, "w", encoding="utf-8", newline="\n") as f:
+            f.write("".join(r.removeprefix("specs/") + "\n" for r in released))
+    return 0
 
 
 if __name__ == "__main__":
