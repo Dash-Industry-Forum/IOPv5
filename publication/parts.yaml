@@ -18,17 +18,17 @@ parts:
   - {number: 1, folder: part01-overview, title: "Overview, Architecture and Interfaces", status: Unconfirmed Web Edition, template: true,
      summary: "Reference architecture, interfaces, registries, and how the parts fit together.",
      published: {version: 5.0.0, date: 2022-06-23, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part1-v5.0.0.pdf", sha256: 624e4b8c2fbf20096ba152aeca52062440e24d3a19ddd5e597c4dada2cca3bc4}}
-  - {number: 2, folder: part02-core-cmaf, title: "Core Principles and CMAF Mapping", status: Working Draft,
+  - {number: 2, folder: part02-core-cmaf, title: "Core Principles and CMAF Mapping", status: Working Draft, template: true,
      summary: "The DASH data and timing model, and how CMAF structures map to DASH."}
-  - {number: 3, folder: part03-on-demand, title: "On-Demand Services", status: Working Draft,
+  - {number: 3, folder: part03-on-demand, title: "On-Demand Services", status: Working Draft, template: true,
      summary: "Requirements and recommendations for on-demand services."}
   - {number: 4, folder: part04-live-low-latency, title: "Live and Low-Latency Services", status: Working Draft, template: true,
      summary: "Live service offerings, including low-latency live.",
      related: {label: "Low-Latency Modes for DASH (pre-published)", url: "https://dash-industry-forum.github.io/docs/CR-Low-Latency-Live-r8.pdf"}}
-  - {number: 5, folder: part05-ad-insertion, title: "Ad Insertion and Content Replacement", status: Working Draft,
+  - {number: 5, folder: part05-ad-insertion, title: "Ad Insertion and Content Replacement", status: Unconfirmed Web Edition, template: true,
      summary: "Server-side and server-guided ad insertion for CMAF content delivered with DASH.",
      published: {version: 5.0.0, date: 2021-11-29, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part5-v5.0.0.pdf", sha256: 9b121f10b4e2ccb5898cd218f693f33d2cfe144f325a2cb89d2418799d7cd7fa}}
-  - {number: 6, folder: part06-content-protection, title: "Content Protection and Security", status: Working Draft,
+  - {number: 6, folder: part06-content-protection, title: "Content Protection and Security", status: Unconfirmed Web Edition, template: true,
      summary: "Common encryption, key rotation, enhanced clear key and the content protection schema.",
      published: {version: 5.1.0, date: 2025-12-09, url: "https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf", sha256: a2dd9f0280c926981d21018c52374459da4b2a47aac82b59446930dcd685ba38},
      earlier: [{version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part6-v5.0.0.pdf", sha256: b2b3e95963474329e279412632ee30a8ace1e45827f22fc0e1bd0abcd922a2ca}]}
@@ -40,18 +40,18 @@ parts:
      summary: "Audio coding profiles, packaging and MPD parameters.",
      published: {version: 5.1.0, date: 2024-03-12, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.1.0.pdf", sha256: 051dc189aa826b0656b383e0601e30ab12a9e99143857b2fb531c373d7a52e19},
      earlier: [{version: 5.0.0, date: 2022-01-03, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.0.0.pdf", sha256: 4e4460a6ee40d567b5a3576e6a18670eb618861ae5280cf35ad0796a66759323}]}
-  - {number: 9, folder: part09-text, title: "Text", status: Working Draft,
+  - {number: 9, folder: part09-text, title: "Text", status: Unconfirmed Web Edition, template: true,
      summary: "Subtitles and captions.",
      published: {version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part9-v5.0.0.pdf", sha256: 038d25eefdf6a2988d1308d80c9f711e7ed09c8eb060df588638641ced0237ba}}
   - {number: 10, folder: part10-events, title: "Events and Timed Metadata", status: Unconfirmed Web Edition, template: true, numbering: clause,
      summary: "MPD events, inband events and timed metadata tracks.",
      published: {version: 5.0.0, date: 2023-01-26, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part10-v5.0.0.pdf", sha256: b3b2f7d90b0cfe2f3ea4473b5de9c7fbcf0f8b4b3d9bc6eaef9622935a7fd873}}
-  - {number: 11, folder: part11-additional-technologies, title: "Additional Functionalities", status: Working Draft,
+  - {number: 11, folder: part11-additional-technologies, title: "Additional Functionalities", status: Working Draft, template: true,
      summary: "Thumbnails, query and token mechanisms, metadata tracks."}
-  - {number: 12, folder: part12-conformance-reference-tools, title: "Conformance and Reference Tools", status: Working Draft,
+  - {number: 12, folder: part12-conformance-reference-tools, title: "Conformance and Reference Tools", status: Working Draft, template: true,
      summary: "Conformance software, the dash.js reference client, live simulator and test assets."}
 
 # Not one of the 12 parts. Status is open until the Working Group decides.
 companions:
-  - {folder: part13-feature-inventory, title: "Feature Inventory", status: Working Draft,
+  - {folder: part13-feature-inventory, title: "Feature Inventory", status: Working Draft, template: true,
      summary: "Candidate informative companion: which DASH feature is covered where."}

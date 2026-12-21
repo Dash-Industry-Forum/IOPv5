@@ -1,12 +1,4 @@
 ﻿published clause,number,caption (start),draft caption,result
 4,Table 1,CMAF Media Profile parameters,CMAF Media Profile parameters,found
 5.1.1,Table 2,Text track Adaptation Set attributes and elements,Text track Adaptation Set attributes and elements,found
-5.1.1,Table 13.,This shall be set to one of the @mimeTypes values defined in Table 1.,,check
-5.1.1,Table 13.,"If @mimeType is set to ""application/mp4"", then this element shall be present and set to one of the @codecs val",,check
-5.1.1,Table 1.,"For CTA 608/708, this attribute is not applicable since it is signalled in a video Adaptation Set and an appro",,check
-5.1.1,Table 5.,"The @lang attribute shall be present, and shall be set according to DASH , clause 8.12.4.3, AdaptationSet Cons",,check
-5.1.1,Table 5.,"If the text track is closed captions, then this element shall be present with the DASH role scheme as defined ",,check
-5.1.1,Table 5.,Role elements may be present depending on the nature of the text. In all cases Role shall be used as defined i,,check
 5.1.2.1,Table 3,Video track Adaptation Set attributes and elements,Video track Adaptation Set attributes and elements,found
-5.1.2.1,Table 13.,"If the video Adaptation Set contains CTA 608/708 closed captions, then this element shall be present and used ",,check
-5.2,Table 3.,"If caption or subtitle text rendering is enabled, based on the text Adaptation Sets the client selects one fro",,check

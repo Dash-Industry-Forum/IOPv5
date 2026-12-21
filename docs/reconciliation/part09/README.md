@@ -12,9 +12,9 @@ Files: [differences](differences.md), [defects in the published text](defects.md
 
 ## How the numbers were checked
 
-`publication/parts.yaml` does not enable the template for Part 9, so `build_all.py --template` has no effect here. The comparison used a build with the template switched on by a temporary script outside the repository. In that build the clause and table numbers are the same as in the PDF. In the normal build the IPR clause has number 1, so every clause number is one higher.
+The CSV files were made on 2026-12-21 with `compare_published.py` from the build with `--template`. In a build without it, the IPR text is clause 1 and every clause number is one higher.
 
-In `clauses.csv`, clause 3.1 shows 90 %. The six defined terms are in the HTML, but the tool does not read them, because it drops every element whose class contains `dfn-panel`, including `dfn-paneled`. In `figures.csv`, the eight "check" lines are text such as "Table 13." and not captions.
+In `figures.csv`, the eight "check" lines are text such as "Table 13." and not captions.
 
 ## Anchors
 

@@ -1,5 +1,29 @@
 # Reconciliation matrix: published versions and authoring sources
 
+## Status on 2026-12-21
+
+All seven published parts now carry the text of their published version, on the branch `restructure/repository-layout`. No published sentence with a requirement word is missing. Part 4 has the low-latency requirements of r8 back, except three points that need a decision.
+
+"Changed" means the same requirement with a link instead of a typed number, a repaired line break or similar. Each case is explained in the part's folder.
+
+| Part | Baseline | Requirement sentences: published / identical / changed / missing | Records | Open |
+|---|---|---|---|---|
+| 1 | 5.0.0 | 27 / 27 / 0 / 0 | [part01](../reconciliation/part01/README.md) | Editor confirms; annexes Y and Z are new and informative |
+| 5 | 5.0.0 | 260 / 257 / 3 / 0 | [part05](../reconciliation/part05/README.md) | Editor confirms; 20 proposals from the earlier draft |
+| 6 | 5.1.0 | 143 / 143 / 0 / 0 | [part06](../reconciliation/part06/README.md) | Editor confirms |
+| 7 | 5.1.0 | 62 / 53 / 9 / 0 | [part07](../reconciliation/part07/README.md) | Issues #111 to #117 |
+| 8 | 5.1.0 | 129 / 125 / 4 / 0 | [part08](../reconciliation/part08/README.md) | Editor confirms |
+| 9 | 5.0.0 | 27 / 27 / 0 / 0 | [part09](../reconciliation/part09/README.md) | Editor confirms |
+| 10 | 5.0.0 | 123 / 121 / 2 / 0 | [part10](../reconciliation/part10/README.md) | Editor confirms; clause 6.1 seems to lack a "not" |
+| 4 | Change request r8 | See the record | [part04](../reconciliation/part04/README.md) | Working Group decides P1, P2 and P5 |
+| 2, 3, 11, 12, 13 | none | – | [maturity assessment](../reconciliation/maturity-parts-2-3-11-12-13.md) | First review not possible yet |
+
+Errors in the published texts are kept and listed in each `defects.md`. Text that was only in the earlier drafts is in each `proposals.md`. It is not part of the specification until the Working Group accepts it.
+
+The rest of this page is the assessment made **before** this work. It is kept to show what was changed and why.
+
+# Assessment before the reconciliation
+
 Compared on 2026-12-21: the latest published PDF of each part against the sources at 1a93715. No source was changed.
 
 ## Result

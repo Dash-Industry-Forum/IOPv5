@@ -1,16 +1,10 @@
 ﻿published clause,number,caption (start),draft caption,result
-4.1,Table 4-1.,It should be noted that the present specification does not deprecate Version 4.3 of the DASH Industry Forum Gu,,check
 4.1,Table 4-1,CMAF Audio Profiles,CMAF Audio Profiles,found
 4.1,Table 4-2,Additional Audio Profiles,Additional Audio Profiles,found
-4.2,Table 4-3.,Additional information on the usage if the listed Elements and Attributes may be provided in the codec specifi,,check
 4.2,Table 4-3,Audio MPD elements and attributes,Audio MPD elements and attributes,found
-4.3.2,Table 4-4.,Note that additional guidance in applying these parameters to specific NGA Audio codecs may be included in the,,check
 4.3.2,Table 4-4,Elements and attributes for NGA Preselections,Elements and attributes for NGA Preselections,found
-4.3.2,Table 4-5.,Note that additional guidance in applying these parameters to specific NGA Audio codecs may be included in the,,check
 4.3.2,Table 4-5,NGA Preselection experience signalling,NGA Preselection experience signalling,found
-5.1.2,Table 4-1.,Table 5-1 provides information on the ISO BMFF encapsulation.,,check
 5.1.2,Table 5-1,MPEG 4 AAC stereo profiles and ISO BMFF encapsulation,MPEG 4 AAC stereo profiles and ISO BMFF encapsulation,found
-5.2.2,Table 4-1.,Table 5-2 provides information on the ISO BMFF encapsulation.,,check
 5.2.2,Table 5-2,MPEG-4 AAC multichannel profiles and ISO BMFF encapsulation Codec,MPEG-4 AAC multichannel profiles and ISO BMFF encapsulation,found
 5.3.1,Table 5-3,Dolby profiles and ISO BMFF encapsulation,Dolby profiles and ISO BMFF encapsulation,found
 5.3.5,Table 5-4,AC-4 element and attribute settings,AC-4 element and attribute settings,found

@@ -7,16 +7,16 @@ Source: [DASH-IF-IOP-Part10-v5.0.0.pdf](https://dash-industry-forum.github.io/do
 ## Result of the comparison
 
 ```text
-clauses: 59, in draft 57, same number 22; published words kept 99.3%
+clauses: 59, in draft 57, same number 22; published words kept 99.6%
 sentences with modal verbs: 123; identical 121, changed 2, missing 0
 draft sentences not in the published version: changed 0, new 0
-figure and table captions: 2, found 2, to check 0
+figure and table captions: 4, found 4, to check 0
 ```
 
 - Clauses 57 of 59: the other two are the lists "Tables" and "Examples" after the contents.
 - Same number 22: the numbers of 37 clauses are pictures in the PDF, so the tool does not see them. They were read from the page images. All 57 clause numbers and titles in the HTML are the same as in the PDF.
 - The two changed sentences are captions. The tool counts the typed number "Table 6-1" or "Table 7- 1" as words.
-- Words kept 99.3 %: the rest is typed table and example numbers, and terms and abbreviations that the tool does not read (see below). A second comparison of all words, numbers and punctuation from the executive summary to the annex found no difference except clause, list, table and example numbers and list marks. The strings in code font were compared too.
+- Words kept 99.6 %: the rest is typed table and example numbers. A second comparison of all words, numbers and punctuation from the executive summary to the annex found no difference except clause, list, table and example numbers and list marks. The strings in code font were compared too.
 
 | | PDF | HTML |
 |---|---|---|
@@ -30,16 +30,14 @@ The 75 images are the logo on the cover, 37 clause numbers in the contents and t
 
 ## How the checks were run
 
-`publication/parts.yaml` does not enable the template for Part 10, so `--template` has no effect and the shared IPR clause takes number 1. For the check, the template was switched on from outside, without a change to the repository. With the template the clause numbers are those of the PDF; without it they are one higher.
+The CSV files were made on 2026-12-21 with `compare_published.py` from the build with `--template`. In a build without it, the IPR text is clause 1 and every clause number is one higher.
 
 ## Open
 
-1. The numbers of tables and examples differ: the text says "Table 6-1", the generated caption says "Table 1" (with the template) or has no number. See `differences.md`.
-2. The title is still "Part 10: Events". The published title is "Events and Timed Metadata". It is in the `.bs` file and in `publication/parts.yaml`.
-3. The abstract in the `.bs` file is not from the published version, and "Working Draft 0.4" is still the number of the earlier draft.
-4. The errors in `defects.md`, above all D01 and D07.
-5. The proposals in `proposals.md`, above all where the text on MPD validity expiration and on DASH Callback events belongs.
-6. The editor has to confirm the comparison. The PDF names no editor.
+1. The abstract in the `.bs` file is not from the published version, and "Working Draft 0.4" is still the number of the earlier draft.
+2. The errors in `defects.md`, above all D01 and D07.
+3. The proposals in `proposals.md`, above all where the text on MPD validity expiration and on DASH Callback events belongs.
+4. The editor has to confirm the comparison. The PDF names no editor.
 
 ## Anchors
 
@@ -63,17 +61,9 @@ No file in the repository links to an anchor of this part, and none uses its thr
 
 | File | Text | Problem |
 |---|---|---|
-| `specs/part05-ad-insertion/05-ad-insertion.inc.md`, line 1509 to 1513 | "The general DASH event model, including MPD events, inband events, and the `urn:mpeg:dash:event:callback:2015` scheme, is specified in Part 10" | Part 10 only lists the callback scheme in Table 10-1 and refers to ISO/IEC 23009-1 |
 | `rag/reports/dash-if-iop-legacy-issues-analysis.md`, lines 39 to 41 | "Part 10 §3 (Update Signaling via In-Band Events)", "Part 10 §3", "Part 10 §2 (DASH Events Overview) and §3" | These clauses no longer exist. Issues #264, #259 and #233 are no longer answered by Part 10 |
 | `rag/reports/dash-if-iop-legacy-issues-analysis.md`, line 64 | "Part 10 §4 (Timed Metadata Tracks) covers `@mimeType` but `@codecs` needs clarification" (#290) | Now clause 9.2.5, which does define `@codecs` |
-| `docs/publication/reconciliation-matrix.md`, "Part 10: Events" | Lists the clauses that are missing | Out of date with this conversion |
-
-The Part 5 change history (version 0.13) says that IF-6 was aligned with the "Part 10 event guidance"; that guidance was the earlier draft.
 
 ## Tool
 
-Three points in `tools/reconciliation/compare_published.py` (not changed here):
-
-- `read_html` removes every element whose class contains `dfn-panel`. Bikeshed gives each `<dfn>` the class `dfn-paneled`, so all defined terms are lost. This is why "Terms" shows 93 % and "Abbreviations" 81 %.
-- The caption pattern does not accept a space inside a number. "Table 7- 1" and "Table 10 - 1" are not in `figures.csv`; they were checked by eye. Captions of examples are never listed.
-- An abbreviation "DASH-IF" at the start of a line is dropped as a running header.
+One point is open in `tools/reconciliation/compare_published.py`: an abbreviation "DASH-IF" at the start of a line is dropped as a running header.

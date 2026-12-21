@@ -12,10 +12,7 @@
 
 The tool skips clauses 2, 4, 5.4 (introduction), 6, Annex A and Annex X, because their titles look like front matter to it. They were compared with a separate word comparison and by eye.
 
-The tool reports less than 100 % for three clauses. Nothing is missing there:
-
-- 3.3 and 5.1: the tool removes terms marked with `<dfn>` from the HTML.
-- 5.1 and 5.3: labels inside the figures count as text in the PDF.
+The tool reports less than 100 % for clauses 5.1 and 5.3, because labels inside the figures count as text in the PDF. Nothing is missing there.
 
 In `figures.csv`, "check" marks three sentences that only mention a figure or table.
 
@@ -26,7 +23,7 @@ In `figures.csv`, "check" marks three sentences that only mention a figure or ta
 
 ## What is open
 
-1. The shared IPR text lacks one published paragraph and changes the modal verbs clause (differences 1 and 3).
+1. The shared IPR text, foreword and modal verbs clause now follow the published wording (differences 1 and 3 are closed).
 2. `proposals.md`: five proposals with requirements (P1 to P5), newer references, and other additions.
 3. `defects.md`: 34 entries. Most important: a wrong reference for Part 10 (D1), a lost name in Annex A (D2) and a missing table of extensions (D3).
 4. Questions about the kept text, at the end of `differences.md`.

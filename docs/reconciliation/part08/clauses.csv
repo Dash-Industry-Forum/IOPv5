@@ -4,9 +4,9 @@
 ,Introduction,183,,Introduction,intro,100%,0%,yes
 1,Scope,158,1,Scope,scope,100%,0%,yes
 3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",definitions,100%,0%,yes
-3.1,Terms,35,3.1,Terms,terms,91%,0%,yes
+3.1,Terms,35,3.1,Terms,terms,100%,0%,yes
 3.2,Symbols,11,3.2,Symbols,symbols,100%,0%,yes
-3.3,Abbreviations,150,3.3,Abbreviations,abbreviations,78%,0%,yes
+3.3,Abbreviations,150,3.3,Abbreviations,abbreviations,100%,0%,yes
 4,CMAF Media Profiles,0,4,CMAF Media Profiles,cmaf-media-profiles,100%,0%,yes
 4.1,Media Profiles,467,4.1,Media Profiles,media-profiles,97%,2%,yes
 4.2,CMAF Audio Adaptation Sets,204,4.2,CMAF Audio Adaptation Sets,audio-constraints,97%,4%,yes

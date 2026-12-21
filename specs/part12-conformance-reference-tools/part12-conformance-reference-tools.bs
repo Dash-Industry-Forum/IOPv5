@@ -1,6 +1,7 @@
 <pre class=metadata>
 
-Revision: 0.1
+Revision: 0.6
+Date: 2026-07-30
 Title: DASH-IF IOP v5 Part 12: Conformance and Reference Tools
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5

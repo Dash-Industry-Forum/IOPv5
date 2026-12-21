@@ -1,5 +1,6 @@
 <pre class=metadata>
 Revision: 0.1
+Date: 2026-08-12
 Title: DASH-IF IOP v5 Part 13: Feature Inventory
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5

@@ -5,9 +5,9 @@
 ,Introduction,65,,Introduction,intro,100%,0%,yes
 1,Scope,188,1,Scope,scope,100%,0%,yes
 3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",definitions,100%,0%,yes
-,Terms,30,3.1,Terms,terms,93%,0%,no
+,Terms,30,3.1,Terms,terms,100%,0%,no
 ,Symbols,11,3.2,Symbols,symbols,100%,0%,no
-,Abbreviations,54,3.3,Abbreviations,abbreviations,81%,0%,no
+,Abbreviations,54,3.3,Abbreviations,abbreviations,100%,0%,no
 4,Introduction,135,4,Introduction,events-introduction,100%,0%,yes
 5,Client processing for DASH Event streams and timed metadata tracks,22,5,Client processing for DASH Event streams and timed metadata tracks,client-processing,100%,0%,yes
 6,Inband event authoring,0,6,Inband event authoring,inband-event-authoring,100%,0%,yes

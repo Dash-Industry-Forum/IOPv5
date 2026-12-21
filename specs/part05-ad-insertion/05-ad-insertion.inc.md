@@ -7,16 +7,6 @@
   Figures: the original drawings from the PDF, in images/.
 -->
 
-<h2 class="no-num" id="foreword">Foreword</h2>
-
-This Technical Specification (TS) has been produced by the DASH-IF Technical Working Group.
-
-<h2 class="no-num" id="modal-verbs">Modal verbs terminology</h2>
-
-In the present document "<b>shall</b>", "<b>shall not</b>", "<b>should</b>", "<b>should not</b>", "<b>may</b>", "<b>need not</b>", "<b>will</b>", "<b>will not</b>", "<b>can</b>" and "<b>cannot</b>" are to be interpreted as described in clause 3.2 of the ETSI Drafting Rules (Verbal forms for the expression of provisions).
-
-"<b>must</b>" and "<b>must not</b>" are <b>NOT</b> allowed in deliverables except when used in direct citation.
-
 <h2 class="no-num" id="part5-executive-summary">Executive summary</h2>
 
 Part 5 of DASH-IF IOP v5 provides guidelines for advertisement insertion in a MPEG CMAF based content serving workflow utilizing MPEG DASH as the delivery protocol. This part details the general architecture of an ad enabled content serving workflow along with the conditioning, packaging, and signalling requirements to enable both SSAI and SGAI insertion forms. This part defines guidelines for the creation, storage, and serving of ad content. In addition, this part provides informative references and recommendations for auxiliary content and ad systems involved in the ad insertion architecture.

@@ -11,13 +11,13 @@ The specification text is now the published text of version 5.0.0, word for word
 
 | Check | Earlier draft | Now |
 |---|---|---|
-| Published words kept | 31.9 % | 95.9 % |
-| Sentences with a modal verb (260 published) | 36 identical, 85 changed, 139 missing | 253 identical, 5 changed, 2 missing |
+| Published words kept | 31.9 % | 96.5 % |
+| Sentences with a modal verb (260 published) | 36 identical, 85 changed, 139 missing | 257 identical, 3 changed, 0 missing |
 | Clause numbers (build with `--template`) | – | all numbered clauses as published |
 | Figures | 7 redrawn, with other content | 7 originals |
 | Tables | 4 rebuilt, 1 as plain example | 5 as published |
 
-The 2 "missing" and 5 "changed" sentences are present; `differences.md` explains each of them. The missing words are mainly labels inside figures, defined terms that the tool skips, and the list of tables.
+The 3 "changed" sentences differ only in presentation; `differences.md` explains them. The missing words are mainly labels inside figures and the list of tables.
 
 A second comparison looked at every character except spaces (letters, case, numbers, punctuation), including the XML in Table 3 and all table cells. It found no difference in the numbered clauses apart from the points in `differences.md`. All 51 citations point to the same reference as in the PDF. Figures, tables and layout were compared by eye.
 
@@ -54,5 +54,3 @@ No other part links to an anchor in Part 5.
 4. Other parts name things in Part 5 that do not fit:
    - Part 10 refers twice to a section "IF-3 Opportunity Metadata and SCTE-35 MPD Events". The published title is "IF-3: Ad Avail Signalling".
    - Part 12 expects tests for IF-7 URL parameters and remote Periods. The published clause 5.9 is informational only.
-5. The tool `compare_published.py` skips defined terms: it drops every element with a class that contains `dfn-panel`, and this also matches `dfn-paneled`. With an exact match on the class, the terms in 3.1 and 3.3 compare as identical.
-6. Printed from a browser (Edge), the last row of Table 4 overlaps the next line, and the header row of a table repeats above the key. On the screen the tables are correct.

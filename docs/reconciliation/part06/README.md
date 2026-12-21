@@ -20,9 +20,7 @@ Files: [differences](differences.md), [defects in the published text](defects.md
 
 ## How the numbers were checked
 
-`publication/parts.yaml` does not enable the template for Part 6, so `build_all.py --template` has no effect here. The comparison used a build with the template switched on by a temporary script outside the repository. There all 44 clause numbers are the same as in the PDF. In the normal build the IPR clause has number 1, so every clause number is one higher.
-
-The CSV files come from the corrected `compare_published.py` of the branch `restructure/repository-layout`, which no longer drops defined terms.
+The CSV files were made on 2026-12-21 with `compare_published.py` from the build with `--template`. In a build without it, the IPR text is clause 1 and every clause number is one higher.
 
 ## Anchors
 

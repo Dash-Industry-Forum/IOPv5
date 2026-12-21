@@ -154,8 +154,9 @@ main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid
   p, li, dd, td { orphans: 3; widows: 3; }
   caption { break-after: avoid; }
   thead { display: table-header-group; }
-  main .overlarge { overflow: visible; }
-  main table.data { font-size: 8.5pt; line-height: 1.32; width: 100% !important; }
+  /* Not grid: Chrome then forgets the height of a repeated table header, and the text after the table overlaps it */
+  main .overlarge { display: block; overflow: visible; }
+  main table.data { font-size: 8.5pt; line-height: 1.32; width: 100% !important; max-width: none !important; }
   main table.data :is(th, td) { padding: 1.1mm 1.7mm; overflow-wrap: break-word; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8pt; line-height: 1.35; }
   main img, main svg { max-width: 100% !important; max-height: 165mm; height: auto; }

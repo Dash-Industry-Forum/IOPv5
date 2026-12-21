@@ -1,5 +1,6 @@
 <pre class=metadata>
 Revision: 0.1
+Date: 2026-08-06
 Title: DASH-IF IOP v5 Part 3: On-Demand Services
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5
