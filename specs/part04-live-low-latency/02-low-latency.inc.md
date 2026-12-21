@@ -415,16 +415,16 @@ settings as follows:
 
 - Low-latency presentation: `-ldash 1` together with `-streaming 1` for chunked
   operation.
-- Target latency: `-target_latency &lt;TargetLatency&gt;` (in seconds).
-- UTC timing source: `-utc_timing_url &lt;UTCTime&gt;`.
+- Target latency: `-target_latency <TargetLatency>` (in seconds).
+- UTC timing source: `-utc_timing_url <UTCTime>`.
 - Addressing scheme: `-use_template 1`, with `-use_timeline 0` for `@duration`
   based addressing or `-use_timeline 1` for `SegmentTimeline`, and media segment
   names based on `$RepresentationID$-$Number$.m4s` or
   `$RepresentationID$-$Time$.m4s`.
 - Producer reference time: `-write_prft 1`.
-- Nominal segment duration: `-seg_duration &lt;SD[i]&gt;` (noting in the draft that
+- Nominal segment duration: `-seg_duration <SD[i]>` (noting in the draft that
   this could only be set globally).
-- Nominal chunk duration: `-frag_duration &lt;CD[i]&gt;` (also noted in the draft as
+- Nominal chunk duration: `-frag_duration <CD[i]>` (also noted in the draft as
   globally scoped).
 - Fragment type: `-frag_type duration` for time-based chunking (other values:
   `none`, `every_frame`, `pframes`).
@@ -435,14 +435,14 @@ settings as follows:
 - Format options for CMAF: `-format_options "movflags=cmaf"`.
 
 Note: The above guidance reflects FFmpeg 9.0 syntax validated against the DASH
-muxer. The historical command-line example in lines 388–411 uses shell variable
+muxer. The historical command-line example above uses shell variable
 expansion and may require adjustment for the installed FFmpeg version. Key
 differences from earlier FFmpeg releases:
 
 - `-ldash`, `-streaming`, `-target_latency`, `-utc_timing_url`, `-write_prft`,
   `-use_template`, `-use_timeline`, `-seg_duration`, `-frag_duration`,
   `-frag_type`, and `-adaptation_sets` are all confirmed present in FFmpeg 9.0.
-- `-export_side_data` (line 403) is a global codec option, not a DASH muxer
+- `-export_side_data` is a global codec option, not a DASH muxer
   option, and may not be required for producer reference time signalling when
   `-write_prft` is used.
 - The `-frag_type` parameter accepts enumerated values (`none`, `every_frame`,
@@ -807,7 +807,7 @@ Two backward-compatible reference profiles are described in the source:
 DASH segment and each CMAF chunk is offered as an HTTP chunk.
 
 Issue: A <b>Broadcast TV Profile</b> extension is explicitly deferred to a future
-version in both Low-Latency CR r8 (clause 6.6.4.4) and r9 (clause 9.X.6.4.4); no
+version in both Low-Latency CR r8 (clause 9.X.6.4.4) and r9; no
 normative text exists to migrate yet. Tracked as future work (see
 `rag/reports/reconcile-low-latency-r8-r9.md`).
 
