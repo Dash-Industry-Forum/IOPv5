@@ -244,7 +244,7 @@ The [table below](#t_video_src_metadata) lists a set of `@schemeIdUri` values (d
       <td>`urn:mpeg:mpegB:cicp:VideoFullRangeFlag`
       <td>ISO/IEC 23091-2 [[!MPEGCICP_2]]
       <td>8.3
-      <td>Indicating the scaling and offset values applied in association with the matrix colour coefficients. The`@value`is the value as defined for <code><b>VideoFullRangeFlag</b></code> in [[!MPEGCICP_2]].
+      <td>Indicating the scaling and offset values applied in association with the matrix colour coefficients. The `@value` is the value as defined for <code><b>VideoFullRangeFlag</b></code> in [[!MPEGCICP_2]].
     <tr>
       <td>`urn:dvb:dash:hdr-dmi`
       <td>ETSI TS 103 285 [[!DVBDASH]]
@@ -254,17 +254,17 @@ The [table below](#t_video_src_metadata) lists a set of `@schemeIdUri` values (d
       <td>`urn:mpeg:mpegB:cicp:VideoFramePackingType`
       <td>ISO/IEC 23091-2 [[!MPEGCICP_2]]
       <td>8.4
-      <td>Indicating the type of packing arrangement used in video frames. The`@value`is the value as defined for <code><b>VideoFramePackingType</b></code> in [[!MPEGCICP_2]].
+      <td>Indicating the type of packing arrangement used in video frames. The `@value` is the value as defined for <code><b>VideoFramePackingType</b></code> in [[!MPEGCICP_2]].
     <tr>
       <td>`urn:mpeg:mpegB:cicp:QuincunxSamplingFlag`
       <td>ISO/IEC 23091-2 [[!MPEGCICP_2]]
       <td>8.4
-      <td>Indicating whether a quincunx sampling structure is used in the frame packed video representation. The`@value`is the value as defined for <code><b>QuincunxSamplingFlag</b></code> in [[!MPEGCICP_2]].
+      <td>Indicating whether a quincunx sampling structure is used in the frame packed video representation. The `@value` is the value as defined for <code><b>QuincunxSamplingFlag</b></code> in [[!MPEGCICP_2]].
     <tr>
       <td>`urn:mpeg:mpegB:cicp:PackedContentInterpretationType`
       <td>ISO/IEC 23091-2 [[!MPEGCICP_2]]
       <td>8.5
-      <td>Indicating the intended interpretation of the constituent frames. The`@value`is the value as defined for <code><b>PackedContentInterpretationType</b></code> in [[!MPEGCICP_2]].
+      <td>Indicating the intended interpretation of the constituent frames. The `@value` is the value as defined for <code><b>PackedContentInterpretationType</b></code> in [[!MPEGCICP_2]].
     <tr>
       <td>`urn:mpeg:dash:14496:10:frame_packing_arrangement_type:2011`
       <td>ISO/IEC 23009-1 [[!MPEGDASH]]
@@ -521,14 +521,14 @@ See [https://github.com/orgs/Dash-Industry-Forum/projects/33](https://github.com
         <ul>
           <li>Added a bunch of references, including for the codec specs, some additional file format specs, the latest CICP video and systems specs, and CTA-5003.
           <li>Split the VVC and EVC media profiles to a separate table, such that they are “CMAF Video Media Profiles provided for information”, while the AVC and HEVC media profiles are “Recommended CMAF Video Media Profiles”.
-          <li>Added four columns to the tables, for video codec, profile, tier, and level, and added missing example `@codecs`values.
+          <li>Added four columns to the tables, for video codec, profile, tier, and level, and added missing example `@codecs` values.
           <li>Changed the title of Clause 5 from “Adaption Set requirements and recommendations” to “Mapping to delivery”, in a manner similar to what is in 3GPP TS 26.511, and then added the following subclauses similarly as in 3GPP TS 26.511:
             <ul>
               <li>5.1 File format track definition
               <li>5.2 CMAF track definition
               <li>5.3 CMAF switching set definition
             </ul>
-          <li>Added a subclause with the integration of the video source metadata signalling (i.e., the`@schemeIdUri`values) from [https://dashif.org/identifiers/video_source_metadata/](https://dashif.org/identifiers/video_source_metadata/), with some updates, e.g., by referencing to the latest CICP specs, etc.
+          <li>Added a subclause with the integration of the video source metadata signalling (i.e., the `@schemeIdUri` values) from [https://dashif.org/identifiers/video_source_metadata/](https://dashif.org/identifiers/video_source_metadata/), with some updates, e.g., by referencing to the latest CICP specs, etc.
           <li>Added Clause 6, titled "Playback requirements and recommendations", similarly as in 3GPP TS 26.511.
         </ul>
     <tr>
