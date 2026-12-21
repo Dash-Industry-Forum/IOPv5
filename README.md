@@ -14,8 +14,6 @@ the canonical source unless the project decides otherwise.
 ```text
 .github/workflows/
   build-pr.yml                 PR build check for all specs
-  publish-bikeshed.yml         GitHub Pages publication workflow from main
-  preview-bikeshed.yml         manual temporary Pages preview for review branches
 
 rag-authoring-starter/
   specs/
@@ -184,7 +182,7 @@ binary images unless publication rights are confirmed.
 
 ## GitHub Actions and GitHub Pages publication
 
-Three workflows are present:
+One workflow is present. It builds the documents and does not publish them.
 
 ### Pull-request build
 
@@ -202,72 +200,14 @@ Runs on pull requests to `main` when spec sources or the workflow change. It:
 
 Use this for review builds before merging.
 
-### Temporary branch preview
+### Publication
 
-```text
-.github/workflows/preview-bikeshed.yml
-```
+Nothing in this branch publishes to GitHub Pages. The two workflows that did so were
+removed: one published on every merge to `main`, the other could replace the public
+site with a preview from any branch. The site keeps showing what was last deployed.
 
-This is the immediate review environment. It is manual-only (`workflow_dispatch`)
-and is intended for publication-style review of a branch before merge.
-
-It builds the selected branch and deploys a **temporary preview-only** GitHub
-Pages artifact with a URL path such as:
-
-```text
-https://dash-industry-forum.github.io/IOPv5/previews/tstockhammer-rag-workflow/
-```
-
-Important limitations:
-
-- The URL is unadvertised and pages are marked `noindex,nofollow`, but the
-  preview is **not private**.
-- GitHub Pages has one live deployment per repository. While a preview deployment
-  is active, it replaces the repository Pages deployment until the main
-  publication workflow is run again.
-- Do not use preview deployments for confidential drafts or access-controlled
-  material.
-
-Use this workflow when colleagues need a real browser/publication view without
-checking out the repository or downloading artifacts.
-
-### GitHub Pages publication
-
-```text
-.github/workflows/publish-bikeshed.yml
-```
-
-Runs on pushes to `main` that touch spec sources, and can also be run manually
-with `workflow_dispatch`. It:
-
-1. builds all specs into `dist/`,
-2. uploads `dist` as a Pages artifact, and
-3. deploys it using `actions/deploy-pages`.
-
-For publication to work, repository administrators must enable GitHub Pages with
-**Source: GitHub Actions** in the repository settings. After deployment, GitHub
-shows the Pages URL in the workflow summary. The expected public URL is typically
-of the form:
-
-```text
-https://dash-industry-forum.github.io/IOPv5/
-```
-
-Recommended workflow policy:
-
-- Pull requests build and expose artifacts for review.
-- Manual branch previews are allowed for temporary publication-style review.
-- Only `main` is the official publication source.
-- After a temporary preview, rerun the main publication workflow to restore the
-  official Pages deployment.
-
-Longer-term preview direction:
-
-- If preview URLs become a regular review mechanism, create a separate preview
-  Pages environment (preferred) or move to a `gh-pages` branch/subdirectory
-  strategy with cleanup of old previews.
-- A separate preview repository/site avoids any risk that branch previews obscure
-  or confuse the official publication.
+Use the `dist` artifact of the pull-request build to review a document. A release
+workflow with an explicit approval step is prepared separately.
 
 ## Metanorma / AsciiDoc experiment
 
