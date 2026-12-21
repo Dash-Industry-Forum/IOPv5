@@ -1,41 +1,49 @@
 # Part 6 (Content protection): comparison with version 5.1.0
 
-**Result:** all 143 sentences with modal verbs are in the draft: 125 identical, 18 with small differences, none missing. The draft is **not yet complete**: the executive summary and clause 2 are missing, two example values are damaged, and the three figures are older drawings. This work was limited to the points under "Changed"; the rest is listed and not corrected.
+**Result:** the text follows the published version 5.1.0, with the same clause order and clause numbers. All 143 sentences with modal verbs are identical. The figures are the published drawings. The editor has not yet confirmed the comparison.
 
 | Source | |
 |---|---|
 | Published version | DASH-IF IOP-6 V5.1.0 (2025-12), [PDF](https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf), 26 pages |
 | Earlier draft | `specs/part06-content-protection` at commit 637da81 |
-| Compared on | 2026-12-21, with `compare_published.py`, a word-by-word comparison of the full text, and by eye for figures |
+| Compared on | 2026-12-21, with `compare_published.py`, a comparison of the full text word by word, and by eye for figures and layout |
 
-Files: [differences](differences.md), [defects in the published text](defects.md), [text moved out](proposals.md), and the four CSV files.
+Files: [differences](differences.md), [defects in the published text](defects.md), [text and drawings moved out](proposals.md), and the four CSV files.
 
-## Changed
+## What was changed
 
-- `Revision` is 5.1.0. The document status names the published version 5.1.0; the old draft number 0.1 is removed.
-- The Introduction is restored. The whole clause was missing, not only one sentence, so all of it was taken from the PDF.
-- The two published rows were added to the change history. The two draft rows stay.
-- Three notes on DVB-DASH, their bibliography entry and clause 12, "Migration Notes", are now in [proposals.md](proposals.md). Clauses 13 and 14 became 12 and 13.
+- Restored: executive summary, Introduction, clause 2 (References), 3.2 (Symbols), Annex A (it was clause 5.5) and Annex B.
+- Restored: the published wording where the draft had corrected or shortened it, and the published example values. In the draft, two PlayReady `cenc:pssh` values had lost one letter each, and one `Representation` element had no end tag.
+- The bibliography has the editions that the PDF names.
+- Moved to [proposals.md](proposals.md): three notes on DVB-DASH, "Migration Notes", "Open Issues and Work Items", and the draft rows of the change history.
+- `Revision` is 5.1.0. The document status names the published version; the old draft number 0.1 is removed.
 
-Anchors: `migration-notes` and `biblio-dvbdash` removed, `introduction` new.
+## How the numbers were checked
 
-## Clause numbers
+`publication/parts.yaml` does not enable the template for Part 6, so `build_all.py --template` has no effect here. The comparison used a build with the template switched on by a temporary script outside the repository. There all 44 clause numbers are the same as in the PDF. In the normal build the IPR clause has number 1, so every clause number is one higher.
 
-The numbers match the PDF from clause 3 on only because the IPR clause has number 1 and pushes the Scope to 2. With the publication template the IPR clause has no number. All clauses would then be one too low, until clause 2, References, is added. The template is not enabled for Part 6 in `publication/parts.yaml`.
+The CSV files come from the corrected `compare_published.py` of the branch `restructure/repository-layout`, which no longer drops defined terms.
 
-## Source files that no build uses
+## Anchors
 
-`part06-content-protection.bs` includes only `01-spec-text.inc.md` and `06-content-protection.inc.md`. These files in `specs/part06-content-protection` are not used by the text. They were not deleted.
+- Kept: all anchors of clauses 1 to 11. `XMLSchema` is now Annex A, `change-history` is Annex B.
+- Removed: `migration-notes`, `open-issues`, `biblio-dvbdash`.
+- New: `exec_summary`, `introduction`, `doc-references`, `normative-references`, `informative-references`, `Symbols`, `fig-core-elements`, `fig-client-architecture`, `fig-key-hierarchy`.
 
-- `01-intro.inc.md`, `10-general.inc.md`, `40-license-request-model.inc.md`, `60-client-workflows.inc.md`, `80-misc.inc.md`, `90-enhanced-clear-key.inc.md`
-- `biblio.json`
-- `Diagrams/`: all 16 files, 8 `.png` and 8 `.wsd`
-- `Images/`: `AuthzTokenSharingAndSelection.graphml` and `.png`, `CapabilityNegotiation.graphml` and `.png`, `DASH-IF.png`, `KeyHierarchy-NightlyUpdates.graphml`, `SelectionAlgorithm-SystemConfigurations.graphml` and `.png`
+## Figures
 
-The build copies both image folders to the output, also the files that no page shows. `Diagrams/DrmBigPicture.png` and `Diagrams/SoftwareComponents.png` are identical to the used files in `Images/`, so their `.wsd` files are probably the sources of the used figures.
+The three files `Images/part06-*.svg` were cut out of the PDF as vector graphics, pages 8 and 21. Empty text-box images were removed. The result was compared with the PDF by eye, side by side.
+
+## Source files that no page uses
+
+They were not deleted. The build copies both image folders to the output.
+
+- `01-intro.inc.md`, `10-general.inc.md`, `40-license-request-model.inc.md`, `60-client-workflows.inc.md`, `80-misc.inc.md`, `90-enhanced-clear-key.inc.md`, `biblio.json`
+- `Diagrams/`: all 16 files
+- `Images/`: every file except `part06-*.svg`
 
 ## Open
 
-1. Correct the lines marked "lost by mistake" in [differences.md](differences.md).
-2. The editor confirms the comparison.
-3. The Working Group decides on the [proposals](proposals.md) and the [defects](defects.md).
+1. The editor confirms the comparison.
+2. The Working Group decides on the [proposals](proposals.md) and the [defects](defects.md).
+3. Enable the template for Part 6 in `publication/parts.yaml`.
