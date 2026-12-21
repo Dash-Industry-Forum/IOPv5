@@ -33,7 +33,7 @@ Limits:
 |---|---|---|
 | 6th edition | ISO/IEC 23009-1:2025 | ISO/IEC 23009-1:2026 |
 | 4th edition | "2020 revision" | ISO/IEC 23009-1:2019 |
-| `SegmentBase@timeShiftBufferDepth` | 3rd | 1st (already in the first schema) |
+| `SegmentBase@timeShiftBufferDepth` | 3rd | 1st: in the 1st schema, absent from the 2nd and 2nd Amd 1 schemas, again from 3rd; text not checked |
 | `MPD.EssentialProperty`, `MPD.SupplementalProperty`, `Period.SupplementalProperty` | 2nd | 3rd, via 2nd edition Amd 1 |
 | `MPD.UTCTiming` | 3rd | 3rd, via 2nd edition Amd 1 |
 | `SegmentTimeline.S@n` | 2nd and 3rd (listed twice) | 3rd, via 2nd edition Amd 1 |

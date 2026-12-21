@@ -600,12 +600,13 @@ Additional editorial context from the DVB review:
 
 ## DASH core feature timeline (ISO/IEC 23009-1 editions) ## {#dash-core-feature-timeline}
 
-This subsection lists DASH features by the first edition of ISO/IEC 23009-1 whose text
-contains them, up to ISO/IEC 23009-1:2026 (6th edition). "Schema" in the last column
+This subsection lists DASH features by the first edition of ISO/IEC 23009-1 whose
+published MPD schema contains them, up to ISO/IEC 23009-1:2026 (6th edition). "Schema" in the last column
 means that the edition was checked against the MPD schemas that MPEG publishes for each
 edition ([DASHSchema](https://github.com/MPEGGroup/DASHSchema)); "via 2nd Amd 1" means
 that an amendment added the feature before that edition. The schemas are not the edition
-texts, and no clause numbers are given. The element and attribute lists are in
+texts, which have not been checked, and no clause numbers are given. The element and
+attribute lists are in
 `rag/features/feature-inventory.yaml`.
 
 <table class="data">
@@ -631,7 +632,7 @@ texts, and no clause numbers are given. The element and attribute lists are in
     <tr><td><code>failover-content</code></td><td>Failover Content Signalling</td><td>4th</td><td>Schema</td></tr>
     <tr><td><code>availability-time-offset</code></td><td>Availability Time Offset</td><td>2nd/4th</td><td>Schema: 2nd. "4th" not checked</td></tr>
     <tr><td><code>mpd-content-protection</code></td><td>MPD/Period-level ContentProtection</td><td>5th</td><td>Schema</td></tr>
-    <tr><td><code>mpd-patching</code></td><td>MPD Patch Framework</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
+    <tr><td><code>mpd-patching</code></td><td>MPD Patching</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
     <tr><td><code>resync</code></td><td>Resynchronization</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
     <tr><td><code>extended-bandwidth</code></td><td>Extended / variable bitrate bandwidth signalling</td><td>5th</td><td>Schema</td></tr>
     <tr><td><code>output-protection</code></td><td>Output protection + robustness</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
@@ -650,10 +651,11 @@ texts, and no clause numbers are given. The element and attribute lists are in
 
 <div class="note" role="note">
   <p>This timeline is preliminary: rows marked "Not checked" have no evidence in the
-  schemas, and no row was checked against the edition texts. Segment-format and profile additions (clauses 6–8, e.g. ISO BMFF
-  Advanced Linear, List, and Single-Period Static profiles), Addressable Resource Index
-  (ARI) tracks (Annex M), nonlinear playback (Annex L), and multi-key encryption are
-  outside clause 4/5 and are tracked separately via the DVB feature review above.</p>
+  schemas, and no row was checked against the edition texts. Segment-format and profile
+  additions (for example the ISO BMFF Advanced Linear, List, and Single-Period Static
+  profiles), Addressable Resource Index (ARI) tracks, nonlinear playback, and multi-key
+  encryption are not in this table; they are tracked through the DVB feature review
+  above.</p>
 </div>
 
 ## Features beyond IOPv5 ## {#features-beyond-iopv5}

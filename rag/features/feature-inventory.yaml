@@ -13,8 +13,8 @@ sources:
   iso_23009_1: "ISO/IEC 23009-1:2026 (6th edition) and earlier editions; licensed, not in Git"
 
 # DASH core feature timeline: elements and attributes by the first edition of
-# ISO/IEC 23009-1 whose text contains them. "via 2nd Amd1" means that an amendment
-# added it before that edition.
+# ISO/IEC 23009-1 whose published MPD schema contains them; the edition texts have not
+# been checked. "via 2nd Amd1" means that an amendment added it before that edition.
 #
 # Checked on 2026-12-21 against the MPD schemas of the MPEG repository
 # https://github.com/MPEGGroup/DASHSchema: branches 1st-Ed, 2nd-Ed, 2nd-Ed+AMD1, 3rd-Ed,
@@ -27,11 +27,14 @@ sources:
 dash_editions:
   checked_against: MPEGGroup/DASHSchema (schemas), catalogue listings (dates)
   source: iso_23009_1
+  # Items that disappear from a later schema and come back. Text not checked.
+  schema_gaps:
+    SegmentBase@timeShiftBufferDepth: "in the 1st schema, absent from the 2nd and 2nd Amd1 schemas, again from 3rd"
   editions:
     - edition: 1st
       iso: "ISO/IEC 23009-1:2012"
       added_elements_attributes:
-        - SegmentBase@timeShiftBufferDepth
+        - SegmentBase@timeShiftBufferDepth   # absent from the 2nd and 2nd Amd1 schemas, again from 3rd
     - edition: 2nd
       iso: "ISO/IEC 23009-1:2014"
       added_elements_attributes:
@@ -102,10 +105,10 @@ dash_editions:
       iso: "ISO/IEC 23009-1:2026"
       added_elements_attributes:
         - MPD.ContentSteering
-        - RequestParam
+        - MPD.RequestParam
         - Location@serviceLocation
         - PatchLocation@serviceLocation
-        - SegmentSequenceProperties
+        - RepresentationBase.SegmentSequenceProperties
         - MultipleSegmentBase@tolerance
         - SegmentTimeline.Pattern
         - SegmentTimeline.S@p
@@ -184,7 +187,7 @@ dash_editions:
     - id: segment-sequences
       title: Segment Sequences
       edition: 6th
-      checked: schema (SegmentSequenceProperties)
+      checked: schema (RepresentationBase.SegmentSequenceProperties)
     - id: duration-patterns
       title: Duration Patterns
       edition: 6th
@@ -200,7 +203,7 @@ dash_editions:
     - id: request-params
       title: Improved query parameters / header extensions
       edition: 6th
-      checked: schema (RequestParam)
+      checked: schema (MPD.RequestParam)
     - id: alternative-media-presentation
       title: Alternative Media Presentations + insertion/replacement events
       edition: 6th
@@ -365,6 +368,7 @@ features:
 
   - id: utc-timing
     title: UTCTiming
+    timeline: {edition: 3rd, checked: schema (MPD.UTCTiming), via: 2nd Amd1}
     status: draft
     category: core
     granularity: sub-feature
@@ -413,6 +417,7 @@ features:
 
   - id: availability-time-offset
     title: Availability Time Offset
+    timeline: {edition: 2nd/4th, schema_edition: 2nd, checked: schema (SegmentBase@availabilityTimeOffset), note: "the 4th-edition change is not checked"}
     status: draft
     category: live
     granularity: sub-feature
@@ -625,6 +630,7 @@ features:
 
   - id: mpd-patching
     title: MPD Patching
+    timeline: {edition: 5th, checked: schema (MPD.PatchLocation), via: 4th Amd1}
     status: external
     category: live
     granularity: feature
@@ -729,6 +735,7 @@ features:
 
   - id: content-steering
     title: Content Steering
+    timeline: {edition: 6th, checked: schema (MPD.ContentSteering)}
     status: external
     category: delivery
     granularity: feature
