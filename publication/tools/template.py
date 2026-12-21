@@ -123,7 +123,7 @@ def navigation(data: dict, doc: dict) -> str:
     css_class, name = state(doc)
     return (f'<nav class="iop-nav {css_class}" aria-label="IOP v5">{link("index.html", "IOP v5 home")}'
             f"<details><summary>All parts</summary><ol>{items}</ol></details>{links}"
-            f'<span class=end><b class=iop-pill>{name}</b><!--pdf-->'
+            f'<span class=end><b class=iop-pill>{name}</b><span id=iop-pdf hidden></span>'
             f'<a href="index.html#{anchor(doc)}">Versions</a></span></nav>')
 
 

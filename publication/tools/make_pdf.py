@@ -111,7 +111,11 @@ def main() -> int:
         print(f"ERROR: wrong page numbers. No page found: {missing}; moved: {moved}", file=sys.stderr)
         return 1
     if target.parent == source.parent:                    # now the page can offer the PDF
-        text = source.read_text(encoding="utf-8").replace("<!--pdf-->", f'<a href="{target.name}">PDF</a>')
+        text, found = re.subn(r'<span\b[^>]*\bid="?iop-pdf"?[^>]*>.*?</span>',
+                              f'<span id="iop-pdf"><a href="{target.name}">PDF</a></span>', html, count=1)
+        if "iop-nav" in html and not found:
+            print("ERROR: no place for the link to the PDF in the page.", file=sys.stderr)
+            return 1
         source.write_text(text, encoding="utf-8")
     print(f"{target}: {len(PdfReader(target).pages)} pages")
     return 0
