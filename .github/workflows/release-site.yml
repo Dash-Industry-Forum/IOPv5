@@ -3,10 +3,13 @@ name: Release the public site
 # The only workflow that may change https://dashif.org/IOPv5/.
 #
 # It starts only by hand, only from main, and only for a commit the person names.
-# The "gate" job stops the release unless the github-pages environment has a
-# required reviewer and accepts deployments from selected branches only. After the
-# build, the "deploy" job waits for that reviewer, who can download and check the
-# finished site first.
+# The "gate" job stops the release unless the github-pages environment
+#   - has a required reviewer who is not the person who starts the release,
+#   - cannot be bypassed by administrators,
+#   - accepts deployments from main only.
+# The "build" job stops unless publication/approvals.yaml approves exactly the content
+# of every document. The "deploy" job then waits for the reviewer, who can download
+# and check the finished site first. A run cannot be repeated: start a new one.
 
 on:
   workflow_dispatch:
@@ -34,6 +37,7 @@ jobs:
       actions: read
     steps:
       - name: Check branch, commit, confirmation and environment protection
+        id: check
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ inputs.commit }}
@@ -41,15 +45,25 @@ jobs:
         run: |
           set -euo pipefail
           stop() { echo "::error::$1"; exit 1; }
+          [ "$GITHUB_RUN_ATTEMPT" = "1" ] || stop "A release run cannot be repeated. Start a new one."
           [ "$GITHUB_REF" = "refs/heads/main" ] || stop "Releases are made from main only."
           [ "$COMMIT" = "$GITHUB_SHA" ] || stop "The named commit is not the head of main ($GITHUB_SHA)."
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha) || stop "The head of main cannot be read."
+          [ "$COMMIT" = "$head" ] || stop "main has moved on to $head."
           [ "$CONFIRM" = "publish" ] || stop "The confirmation word is missing."
           rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/github-pages") \
             || stop "The protection of the github-pages environment cannot be read. Nothing is published."
           jq -e '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?] | length > 0' <<<"$rules" >/dev/null \
             || stop "The github-pages environment has no required reviewer."
-          jq -e '.deployment_branch_policy != null' <<<"$rules" >/dev/null \
-            || stop "The github-pages environment accepts every branch."
+          jq -e '[.protection_rules[]? | select(.type == "required_reviewers") | .prevent_self_review] | length > 0 and all(. == true)' <<<"$rules" >/dev/null \
+            || stop "The person who starts a release could approve it. Turn on 'Prevent self-review'."
+          jq -e '.can_admins_bypass == false' <<<"$rules" >/dev/null \
+            || stop "Administrators can bypass the protection of the github-pages environment."
+          jq -e '.deployment_branch_policy.custom_branch_policies == true' <<<"$rules" >/dev/null \
+            || stop "The github-pages environment must accept selected branches only."
+          branches=$(gh api "repos/$GITHUB_REPOSITORY/environments/github-pages/deployment-branch-policies" --jq '[.branch_policies[].name] | join(",")') \
+            || stop "The branch rule of the github-pages environment cannot be read."
+          [ "$branches" = "main" ] || stop "The github-pages environment must accept main only, not: $branches"
 
   build:
     needs: gate
@@ -69,6 +83,9 @@ jobs:
 
       - name: Install the locked toolchain and DASH-IF boilerplate
         run: python tools/env/setup_env.py --no-venv
+
+      - name: Check that exactly this content was approved
+        run: python publication/tools/check_approvals.py
 
       - name: Test
         run: |
@@ -99,6 +116,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.run_attempt == 1 # "Re-run failed jobs" would skip the gate
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

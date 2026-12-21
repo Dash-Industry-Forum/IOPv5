@@ -13,23 +13,23 @@
 3.2,Symbols,11,3.2,Symbols,symbols,100%,0%,yes
 3.3,Abbreviations,150,3.3,Abbreviations,abbreviations,100%,0%,yes
 4,CMAF Media Profiles,0,4,CMAF Media Profiles,cmaf-media-profiles,100%,0%,yes
-4.1,Media Profiles,467,4.1,Media Profiles,media-profiles,97%,2%,yes
-4.2,CMAF Audio Adaptation Sets,204,4.2,CMAF Audio Adaptation Sets,audio-constraints,97%,4%,yes
+4.1,Media Profiles,467,4.1,Media Profiles,media-profiles,99%,0%,yes
+4.2,CMAF Audio Adaptation Sets,204,4.2,CMAF Audio Adaptation Sets,audio-constraints,99%,0%,yes
 4.3,NGA and Preselections,0,4.3,NGA and Preselections,nga-preselections,100%,0%,yes
 4.3.1,Overview,83,4.3.1,Overview,nga-overview,100%,0%,yes
-4.3.2,Signalling of Preselections,541,4.3.2,Signalling of Preselections,preselection-signalling,98%,2%,yes
+4.3.2,Signalling of Preselections,541,4.3.2,Signalling of Preselections,preselection-signalling,99%,0%,yes
 5,Media Profile Specific Information,0,5,Media Profile Specific Information,codecs,100%,0%,yes
 5.1,"MPEG High Efficiency AAC, Stereo",0,5.1,"MPEG High Efficiency AAC, Stereo",codecs-heaacv2,100%,0%,yes
 5.1.1,General,85,5.1.1,General,heaacv2-general,100%,0%,yes
-5.1.2,DASH-specific aspects for HE-AACv2 audio Level 2,231,5.1.2,DASH-specific aspects for HE-AACv2 audio Level 2,heaacv2-dash,97%,5%,yes
+5.1.2,DASH-specific aspects for HE-AACv2 audio Level 2,231,5.1.2,DASH-specific aspects for HE-AACv2 audio Level 2,heaacv2-dash,99%,0%,yes
 5.1.3,AAC Audio Metadata,0,5.1.3,AAC Audio Metadata,aac-metadata,100%,0%,yes
 5.1.3.1,General,11,5.1.3.1,General,aac-metadata-general,100%,0%,yes
 5.1.3.2,ISO/IEC 23009-1 audio data,85,5.1.3.2,ISO/IEC 23009-1 audio data,aac-metadata-dash,100%,0%,yes
 5.2,"MPEG-4 High Efficiency AAC Profile v2, Multichannel",0,5.2,"MPEG-4 High Efficiency AAC Profile v2, Multichannel",codecs-heaacv2-multichannel,100%,0%,yes
 5.2.1,Overview,57,5.2.1,Overview,heaacv2-multichannel-overview,100%,0%,yes
-5.2.2,DASH-specific issues,232,5.2.2,DASH-specific issues,heaacv2-multichannel-dash,97%,5%,yes
+5.2.2,DASH-specific issues,232,5.2.2,DASH-specific issues,heaacv2-multichannel-dash,99%,0%,yes
 5.3,Dolby Multichannel Technologies,0,5.3,Dolby Multichannel Technologies,codecs-dolby,100%,0%,yes
-5.3.1,Overview,84,5.3.1,Overview,dolby-overview,94%,7%,yes
+5.3.1,Overview,84,5.3.1,Overview,dolby-overview,96%,0%,yes
 5.3.2,DASH-specific issues,194,5.3.2,DASH-specific issues,dolby-dash,100%,0%,yes
 5.3.3,Dolby Enhanced AC-3 specific issues,71,5.3.3,Dolby Enhanced AC-3 specific issues,codecs-eac3,100%,0%,yes
 5.3.4,Dolby AC-4 specific issues,0,5.3.4,Dolby AC-4 specific issues,codecs-ac4,100%,0%,yes
@@ -38,10 +38,10 @@
 5.3.4.3,ISO Based Media File Format Packaging,21,5.3.4.3,ISO Based Media File Format Packaging,ac4-isobmff,100%,0%,yes
 5.3.4.4,"Random Access Points, Stream Access Points and CMAF Switching Sets",63,5.3.4.4,"Random Access Points, Stream Access Points and CMAF Switching Sets",ac4-random-access,100%,0%,yes
 5.3.4.5,Dynamic Range Control and Loudness,26,5.3.4.5,Dynamic Range Control and Loudness,ac4-drc-loudness,100%,0%,yes
-5.3.5,AC-4 MPD Element and Attribute Settings,666,5.3.5,AC-4 MPD Element and Attribute Settings,ac4-mpd,98%,1%,yes
+5.3.5,AC-4 MPD Element and Attribute Settings,666,5.3.5,AC-4 MPD Element and Attribute Settings,ac4-mpd,98%,0%,yes
 5.4,DTS Audio Technologies,0,5.4,DTS Audio Technologies,codecs-dts-hd,100%,0%,yes
 5.4.1,Overview,21,5.4.1,Overview,dts-overview,100%,0%,yes
-5.4.2,DASH specific issues,473,5.4.2,DASH specific issues,dts-dash,96%,4%,yes
+5.4.2,DASH specific issues,473,5.4.2,DASH specific issues,dts-dash,97%,0%,yes
 5.4.3,DTS-UHD specific issues,0,5.4.3,DTS-UHD specific issues,dts-uhd-issues,100%,0%,yes
 5.4.3.1,Sink frames and non-sync frames,42,5.4.3.1,Sink frames and non-sync frames,dts-uhd-sync-frames,100%,0%,yes
 5.4.3.2,DTS-UHD Profiles,14,5.4.3.2,DTS-UHD Profiles,dts-uhd-profiles,100%,0%,yes
@@ -49,14 +49,14 @@
 5.5,MPEG-H 3D Audio,0,5.5,MPEG-H 3D Audio,codecs-mpegh-3d,100%,0%,yes
 5.5.1,Overview,155,5.5.1,Overview,mpegh-overview,100%,0%,yes
 5.5.2,DASH-specific Issues,60,5.5.2,DASH-specific Issues,mpegh-dash,100%,0%,yes
-5.5.3,Element and Attribute Settings,635,5.5.3,Element and Attribute Settings,mpegh-mpd,99%,2%,yes
+5.5.3,Element and Attribute Settings,635,5.5.3,Element and Attribute Settings,mpegh-mpd,100%,0%,yes
 5.5.4,MHM Encapsulation,506,5.5.4,MHM Encapsulation,mpegh-mhm,99%,0%,yes
 5.5.5,MHM Configuration Change Constraints,223,5.5.5,MHM Configuration Change Constraints,mpegh-config-change,100%,0%,yes
 5.5.6,MPEG-H Audio Multi-Stream Constraints,267,5.5.6,MPEG-H Audio Multi-Stream Constraints,mpegh-multi-stream,100%,0%,yes
 5.5.7,Loudness and Dynamic Range Control,254,5.5.7,Loudness and Dynamic Range Control,mpegh-loudness-drc,100%,0%,yes
 5.6,MPEG-D Unified Speech and Audio Coding,0,5.6,MPEG-D Unified Speech and Audio Coding,codecs-mpegd-speech-and-audio,100%,0%,yes
 5.6.1,Overview,75,5.6.1,Overview,usac-overview,100%,0%,yes
-5.6.2,DASH-specific issues,182,5.6.2,DASH-specific issues,usac-dash,97%,2%,yes
+5.6.2,DASH-specific issues,182,5.6.2,DASH-specific issues,usac-dash,98%,0%,yes
 6,Client recommendations,269,6,Client recommendations,client-recommendations,100%,0%,yes
 A,(Informative): Legacy DASH-IF interoperability points for audio,224,A,(Informative): Legacy DASH-IF interoperability points for audio,legacy-interoperability-points,100%,0%,yes
 B,(Informative): Change History,23,B,(Informative): Change History,change-history,100%,0%,yes

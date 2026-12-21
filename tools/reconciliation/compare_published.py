@@ -171,12 +171,12 @@ def main():
     for c in pub:
         if c[1] == "front":
             continue
-        for m in re.finditer(r"(?:^|¶|\s)((?:Figure|Table)\s+[A-Z]?\d+(?:[.\- ]{1,3}\d+)?\w?)\s*[:–—-]?\s+([A-Z][^¶]{3,110})", c[2]):
+        for m in re.finditer(r"(?:^|¶|\s)((?:Figure|Table)\s+[A-Z]?\d+(?:[.\- ]{1,3}\d+)?\w?)\s*[:–—-]?\s+([A-Z@][^¶]{3,200})", c[2]):
             cap = " ".join(m[2].split())
             if re.search(r"^(shows|provides|and|or|The following)\b", cap):
                 continue
-            s = max(((difflib.SequenceMatcher(None, words(cap)[:9], words(re.sub(r"^(Figure|Table)\s*[\d.\-]+", "", x))[:9]).ratio(), x) for x in captions), default=(0, ""))
-            figs.append([c[0], m[1], cap[:110], s[1] if s[0] >= .5 else "", "found" if s[0] >= .5 else "check"])
+            s = max(((difflib.SequenceMatcher(None, words(cap)[:25], words(re.sub(r"^(Figure|Table)\s*[\d.\-]+", "", x))[:25]).ratio(), x) for x in captions), default=(0, ""))
+            figs.append([c[0], m[1], cap[:200], s[1] if s[0] >= .5 else "", "found" if s[0] >= .5 else "check"])
     write(out / "figures.csv", ["published clause", "number", "caption (start)", "draft caption", "result"], figs)
     n = lambda rs, i, v: sum(r[i] == v for r in rs)
     total = sum(r[2] for r in rows) or 1

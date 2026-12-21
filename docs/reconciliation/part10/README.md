@@ -8,19 +8,19 @@ Source: [DASH-IF-IOP-Part10-v5.0.0.pdf](https://dash-industry-forum.github.io/do
 
 ```text
 clauses: 63, in draft 63, same number 26; published words kept 93.3%
-sentences with modal verbs: 131; identical 129, changed 2, missing 0
+sentences with modal verbs: 131; identical 128, changed 3, missing 0
 draft sentences not in the published version: changed 0, new 0
 figure and table captions: 4, found 4, to check 0
 ```
 
 - Same number 26: the numbers of 37 clauses are pictures in the PDF, so the tool does not see them. They were read from the page images. All clause numbers and titles in the HTML are the same as in the PDF.
-- The two changed sentences are captions. The tool counts the typed number "Table 6-1" or "Table 7- 1" as words.
+- Two changed sentences are captions, the third is the address of the IPR policy, see the [guide](../README.md). The tool counts the typed number "Table 6-1" or "Table 7- 1" as words.
 - Words kept 93.3 %: the rest is the IPR text, see the note in the [guide](../README.md), and typed table and example numbers. A second comparison of all words, numbers and punctuation from the executive summary to the annex found no difference except clause, list, table and example numbers and list marks. The strings in code font were compared too.
 
 | | PDF | HTML |
 |---|---|---|
 | Tables with a caption | 4 (6-1, 6-2, 7-1, 10-1) | 4 |
-| Change history table | 1, no caption | 1, with a caption |
+| Change history table | 1, no caption | 1, no caption |
 | Examples | 2 (9-1, 9-2) | 2 |
 | Figures | 0 | 0 |
 | Images | 75 | 0 |

@@ -1,6 +1,6 @@
 # Part 6 (Content protection): comparison with version 5.1.0
 
-**Result:** the text follows the published version 5.1.0, with the same clause order and clause numbers. Of 152 sentences with modal verbs, 151 are identical. The other one is in the shared IPR text: the PDF gives `https://www.dashif.org/`, the shared text `http://dashif.org/`. The figures are the published drawings. The editor has not yet confirmed the comparison.
+**Result:** the text follows the published version 5.1.0, with the same clause order and clause numbers. All 152 sentences with modal verbs are identical, including the HTTPS address of the IPR policy. The figures are the published drawings. The editor has not yet confirmed the comparison.
 
 | Source | |
 |---|---|

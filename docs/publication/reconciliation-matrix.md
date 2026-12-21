@@ -4,17 +4,17 @@
 
 All seven published parts now carry the text of their published version, on the branch `restructure/repository-layout`. No published sentence with a requirement word is missing. Part 4 has the low-latency requirements of r8 back, except three points that need a decision.
 
-"Changed" means the same requirement with a link instead of a typed number, a repaired line break or similar. Each case is explained in the part's folder.
+"Changed" covers 16 sentences: the HTTPS address of the IPR policy in six parts, eight with repaired line breaks or generated numbers, and a spelling correction in two sentences of Part 7. Each case is explained in the part's folder.
 
 | Part | Baseline | Requirement sentences: published / identical / changed / missing | Records | Open |
 |---|---|---|---|---|
-| 1 | 5.0.0 | 46 / 46 / 0 / 0 | [part01](../reconciliation/part01/README.md) | Editor confirms; annexes Y and Z are new and informative |
-| 5 | 5.0.0 | 268 / 265 / 3 / 0 | [part05](../reconciliation/part05/README.md) | Editor confirms; 20 proposals from the earlier draft |
-| 6 | 5.1.0 | 152 / 151 / 1 / 0 | [part06](../reconciliation/part06/README.md) | Editor confirms |
-| 7 | 5.1.0 | 73 / 66 / 7 / 0 | [part07](../reconciliation/part07/README.md) | Issues #111 to #117 |
-| 8 | 5.1.0 | 137 / 133 / 4 / 0 | [part08](../reconciliation/part08/README.md) | Editor confirms |
-| 9 | 5.0.0 | 36 / 36 / 0 / 0 | [part09](../reconciliation/part09/README.md) | Editor confirms |
-| 10 | 5.0.0 | 131 / 129 / 2 / 0 | [part10](../reconciliation/part10/README.md) | Editor confirms; clause 6.1 seems to lack a "not" |
+| 1 | 5.0.0 | 46 / 45 / 1 / 0 | [part01](../reconciliation/part01/README.md) | Editor confirms; annexes Y and Z are new and informative |
+| 5 | 5.0.0 | 268 / 264 / 4 / 0 | [part05](../reconciliation/part05/README.md) | Editor confirms; 20 proposals from the earlier draft |
+| 6 | 5.1.0 | 152 / 152 / 0 / 0 | [part06](../reconciliation/part06/README.md) | Editor confirms |
+| 7 | 5.1.0 | 73 / 68 / 5 / 0 | [part07](../reconciliation/part07/README.md) | Issues #111 to #117 |
+| 8 | 5.1.0 | 137 / 135 / 2 / 0 | [part08](../reconciliation/part08/README.md) | Editor confirms |
+| 9 | 5.0.0 | 36 / 35 / 1 / 0 | [part09](../reconciliation/part09/README.md) | Editor confirms |
+| 10 | 5.0.0 | 131 / 128 / 3 / 0 | [part10](../reconciliation/part10/README.md) | Editor confirms; clause 6.1 seems to lack a "not" |
 | 4 | Change request r8 | See the record | [part04](../reconciliation/part04/README.md) | Working Group decides P1, P2 and P5 |
 | 2, 3, 11, 12, 13 | none | – | [maturity assessment](../reconciliation/maturity-parts-2-3-11-12-13.md) | First review not possible yet |
 

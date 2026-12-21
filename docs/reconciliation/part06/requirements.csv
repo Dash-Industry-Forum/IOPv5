@@ -1,6 +1,6 @@
 ﻿id,published clause,title,published text,result,similarity,draft clause,closest draft text
 R001,,Intellectual Property Rights,"The technology embodied in this document may involve the use of intellectual property rights, including patents and patent applications owned or controlled by any of the authors or developers of this document.",identical,1.00,,
-R002,,Intellectual Property Rights,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at https://www.dashif.org/.,changed,0.91,,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at http://dashif.org/.
+R002,,Intellectual Property Rights,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at https://www.dashif.org/.,identical,1.00,,
 R003,,Intellectual Property Rights,"In addition, this document may include references to documents and/or technologies controlled by third parties.",identical,1.00,,
 R004,,Intellectual Property Rights,Those third-party documents and technologies may be subject to third party rules and licensing terms.,identical,1.00,,
 R005,,Intellectual Property Rights,"Note that technologies included in this document and for which no test and conformance material is provided, are only published as candidate technologies, and may be removed if no test material is provided before releasing a new version of this guidelines document.",identical,1.00,,

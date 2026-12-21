@@ -40,6 +40,10 @@ def check(name: str, text: str) -> list[str]:
             problems.append("the deploy job does not use the github-pages environment")
         if data["jobs"]["build"].get("needs") != "gate" or deploy.get("needs") != "build":
             problems.append("the order gate, build, deploy is broken")
+        if deploy.get("if") != "github.run_attempt == 1":
+            problems.append("a repeated run could deploy without the gate")
+        if not any("check_approvals.py" in s.get("run", "") and "--list" not in s["run"] for s in data["jobs"]["build"]["steps"]):
+            problems.append("the approvals of the documents are not checked")
     else:
         if any("deploy-pages" in u for u in uses) or any("environment" in j for j in jobs):
             problems.append("can deploy; only release-site.yml may")

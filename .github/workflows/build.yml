@@ -42,7 +42,9 @@ jobs:
         run: python tools/env/setup_env.py --no-venv
 
       - name: Check that no other workflow can publish
-        run: python tests/test_workflows.py
+        run: |
+          python tests/test_workflows.py
+          python tests/test_release_gate.py
 
       - name: Check links and images
         run: python publication/tools/check_links.py

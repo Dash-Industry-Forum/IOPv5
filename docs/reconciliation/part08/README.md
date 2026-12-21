@@ -7,7 +7,7 @@
 | | Published PDF | HTML |
 |---|---|---|
 | Clauses with the same number and title | 55 | 55 |
-| Sentences with modal verbs | 137 | 133 identical, 4 changed (editorial), 0 missing |
+| Sentences with modal verbs | 137 | 135 identical, 2 changed (editorial), 0 missing |
 | Tables | 17 (15 with caption) | 17 (15 with caption) |
 | Figures | 0 | 0 |
 | Code or XML examples in blocks | 0 | 0 |

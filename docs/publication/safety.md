@@ -2,7 +2,16 @@
 
 Checked on 2026-12-21. The public site is `https://dashif.org/IOPv5/`, deployed through GitHub Pages. The last deployment was on 2026-08-13.
 
-## Findings
+## Status on 2026-12-21, after pull request #118
+
+- `publish-bikeshed.yml` and `preview-bikeshed.yml` were disabled, then removed from `main` (merge 286e98f, before that 7798ef4). No run was queued or in progress, and the merge started none.
+- The public site is the same as before: all 42 files have the same checksum. It still comes from deployment 5883328795 of 2026-08-13 (b576c78, branch `tstockhammer-rag-workflow`).
+- No branch has a workflow that publishes by itself. On the old branches the two workflows react to a push to `main` only, or need a manual start, which GitHub offers only for files on `main`.
+- The runs of August are more than 30 days old, so GitHub no longer lets anyone repeat them.
+- **Keep the order:** pull request #119 goes into `tstockhammer-rag-workflow` before that branch goes into `main`. A test merge showed that the branch without #119 brings `publish-bikeshed.yml` back to `main` without a conflict, and the push would publish at once. The same holds for the other old branches. With #119 the test merge has only `build.yml`, `release-site.yml` and the old `build-pr.yml`, which should be deleted in that merge.
+- **Still open:** the settings below. Until they are changed, a person with write access can still publish on purpose, by adding a new workflow.
+
+## Findings before the change
 
 | Finding | Evidence |
 |---|---|
@@ -19,7 +28,12 @@ GitHub lets a person start a workflow by hand only if a file of that name exists
 
 - `publish-bikeshed.yml`, `preview-bikeshed.yml` and `build-part6.yml` are removed. Once `main` no longer contains the first two, they cannot be started on any branch.
 - `build.yml` builds, tests and attaches the results to the run. It has no right to publish. Previews are downloads: `preview` (the documents), `site` (the complete site).
-- `release-site.yml` is the only workflow that deploys. It starts by hand, from `main`, for a named commit. It stops if the environment has no required reviewer or accepts every branch, or if it cannot find out.
+- `release-site.yml` is the only workflow that deploys. It starts by hand and stops unless all of these are true:
+  - It runs on `main`, for the named commit, which is still the head of `main`, and it is not a repeated run.
+  - The `github-pages` environment has a required reviewer who is not the person who starts the release, cannot be bypassed by administrators, and accepts `main` only. If the rules cannot be read, the release stops.
+  - `publication/approvals.yaml` has an approval for every document, tied to its exact content. A later change to the text makes the approval invalid. The list is empty now, so nothing can be released.
+  - After the build, the reviewer approves the finished site.
+- `tests/test_release_gate.py` checks this with one correct and 13 wrong cases, without contacting GitHub.
 - `tests/test_workflows.py` fails if another workflow gets the right to publish, starts the release automatically, or uses an action that is not pinned to a commit.
 
 ## Order
@@ -32,7 +46,7 @@ GitHub lets a person start a workflow by hand only if a file of that name exists
 
 For a repository administrator. These have not been changed.
 
-1. Environment `github-pages`: required reviewers; deployment branches: `main` only; no self-review.
+1. Environment `github-pages`: required reviewers; "Prevent self-review" on; "Allow administrators to bypass" off; deployment branches: selected, `main` only. This needs at least two people: one starts the release, another approves it.
 2. Ruleset for `main`: pull request with one approval, the check "Build and test" must pass, no force push.
 3. Actions, workflow permissions: read only.
 4. Delete `mcp-bootstrap` and `workflow-bootstrap` after checking that nothing in them is needed.

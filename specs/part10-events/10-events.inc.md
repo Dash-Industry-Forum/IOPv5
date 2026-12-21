@@ -613,7 +613,6 @@ These event schemes are cataloged at [https://dashif.org/identifiers/event_schem
 <h2 class="no-num" id="change-history">Annex A (Informative): Change History</h2>
 
 <table class="data">
-  <caption>Change History</caption>
   <thead><tr><th>Date</th><th>Version</th><th>Information about changes</th></tr></thead>
   <tbody>
     <tr><td>2022-05</td><td>0.9</td><td>Initial version for community review</td></tr>

@@ -1,0 +1,15 @@
+# Approvals for the public site. release-site.yml publishes nothing unless every document
+# listed by check_approvals.py --list has an entry here with exactly the same id.
+#
+# The id is Git's fingerprint of the content. Any later change to the document changes
+# the id, so an approval never covers text that the approver has not seen.
+#
+# What an approval means:
+#   web edition of a published version  its editor confirms that it matches the PDF
+#   working draft                       DASH-IF agrees to show this draft publicly, marked as a draft
+#   _boilerplate, parts.yaml            the shared legal text, and the list of versions and statuses
+#
+# Example:
+#   - {item: specs/part07-video, id: 0123..., by: Name, date: 2027-01-31, reference: "link to the decision"}
+
+approvals: []

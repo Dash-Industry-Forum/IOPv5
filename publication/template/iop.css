@@ -88,14 +88,16 @@ h1#title .sep { position: absolute; left: -999em; }
 figure { margin: 1.75em 0; }
 figcaption { font-style: normal !important; font-weight: 600; font-size: .95em; color: var(--iop-ink) !important; text-align: center; margin: .75em auto 0; max-width: 44em; }
 dfn { font-weight: bold; }
-main { counter-reset: iop-table; }
+body:not(.by-clause) main { counter-reset: iop-table; }  /* a reset here would keep the numbers running across the clauses */
 figcaption:not(.no-marker)::before { content: "Figure " counter(figure) ": " !important; }
 figure:not(.overlarge) img { max-width: 100%; height: auto; }
 .mermaid { text-align: center; }
 main table > caption { font-style: normal !important; font-size: .95em; caption-side: top; text-align: left; font-weight: 600; color: var(--iop-ink); margin-bottom: .5em; counter-increment: iop-table; }
 main table > caption::before { content: "Table " counter(iop-table) ": "; }
 /* Parts with "numbering: clause" in parts.yaml: Table 6-1, Figure 6-1 */
-.by-clause main > h2:not(.no-num) { counter-increment: iop-clause; counter-reset: iop-table iop-figure; }
+.by-clause main > h2:not(.no-num) { counter-increment: iop-clause; counter-reset: iop-table iop-figure iop-example; }
+.by-clause main .example { counter-increment: iop-example; }
+.by-clause main .example::before { content: "Example " counter(iop-clause) "-" counter(iop-example) !important; }
 .by-clause main table > caption::before { content: "Table " counter(iop-clause) "-" counter(iop-table) ": "; }
 .by-clause main figcaption:not(.no-marker) { counter-increment: iop-figure; }
 .by-clause main figcaption:not(.no-marker)::before { content: "Figure " counter(iop-clause) "-" counter(iop-figure) ": " !important; }

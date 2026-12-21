@@ -46,6 +46,10 @@ python tools/reconciliation/compare_published.py PUBLISHED.pdf OUT/partNN-name.h
 python tests/run_mpd_tests.py
 ```
 
+**Address of the IPR policy.** The PDFs of Parts 1, 5, 7, 8, 9 and 10 print `http://dashif.org/`, the PDF of Part 6 prints `https://www.dashif.org/`. The web editions use the HTTPS address in all parts. This is intentional, so that no part goes back to HTTP. It is line R002 in `requirements.csv` of the six parts.
+
+**Structure.** The tool compares sentences, not the nesting of lists. On 2026-12-21 all lists were compared by their indent, and the printed numbers of all tables, figures and examples by a separate script.
+
 In `clauses.csv`, "Intellectual Property Rights" always shows 0 %. Its text is there, but the web edition has it under the sub-heading "Disclaimer". This lowers the total share of words kept. The sentences are compared correctly.
 
 Target: no `missing` line in `requirements.csv` and every `changed` line explained in `differences.md`. Then look at the pages in a browser next to the PDF. The tool compares words; numbers in tables, formulas and figures need a person.

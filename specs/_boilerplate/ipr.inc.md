@@ -1,6 +1,8 @@
 <!--
   Shared front matter of every part: IPR text, foreword and modal verbs.
-  Word for word as in the published parts (the same in all of them, for example Part 7 v5.1.0).
+  Word for word as in the published parts, with one intentional difference: the address of
+  the IPR policy is https://www.dashif.org/ everywhere, as published in Part 6. The PDFs of
+  Parts 1, 5, 7, 8, 9 and 10 print http://dashif.org/.
   Included in every part's .bs file. Edit only this file.
 -->
 
@@ -17,7 +19,7 @@ DASH-IF disclaims any duty to do so. The rights and obligations which apply to
 DASH-IF documents, as such rights and obligations are set forth and defined in the
 DASH-IF Bylaws and IPR Policy including, but not limited to, patent and other
 intellectual property license rights and obligations. A copy of the DASH-IF Bylaws
-and IPR Policy can be obtained at [http://dashif.org/](https://dashif.org/).
+and IPR Policy can be obtained at [https://www.dashif.org/](https://www.dashif.org/).
 
 The material contained herein is provided on an "AS IS" basis and to the maximum
 extent permitted by applicable law, this material is provided AS IS, and the

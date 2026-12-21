@@ -175,9 +175,9 @@ For the purposes of the present document, the following abbreviations apply:
 
 ## Media Profiles ## {#media-profiles}
 
-The CMAF Audio Profiles described in the present specification and their properties are shown in [Table “CMAF Audio Profiles”](#t-cmaf-audio-profiles). It <span class=modal-keyword>should</span> be noted that the present specification does not deprecate Version 4.3 of the DASH Industry Forum Guidelines for Implementation [[!DASHIF-IOP4_3]] nor the Audio Amendment [[!DASHIF-IOP4_3_AUDIO]] that accompanies it.
+The CMAF Audio Profiles described in the present specification and their properties are shown in [Table 4-1](#t-cmaf-audio-profiles). It <span class=modal-keyword>should</span> be noted that the present specification does not deprecate Version 4.3 of the DASH Industry Forum Guidelines for Implementation [[!DASHIF-IOP4_3]] nor the Audio Amendment [[!DASHIF-IOP4_3_AUDIO]] that accompanies it.
 
-[Table “CMAF Audio Profiles”](#t-cmaf-audio-profiles) is a comprehensive list of the audio media profiles that support CMAF packaging along with some important parameters. These codecs, along with any additional codecs added since this publication can be found in the online DASH-IF specification repository found here: [https://dashif.org/codecs/audio/](https://dashif.org/codecs/audio/).
+[Table 4-1](#t-cmaf-audio-profiles) is a comprehensive list of the audio media profiles that support CMAF packaging along with some important parameters. These codecs, along with any additional codecs added since this publication can be found in the online DASH-IF specification repository found here: [https://dashif.org/codecs/audio/](https://dashif.org/codecs/audio/).
 
 <table id="t-cmaf-audio-profiles" class="data">
   <caption>CMAF Audio Profiles</caption>
@@ -201,7 +201,7 @@ The CMAF Audio Profiles described in the present specification and their propert
     <tr><td>MPEG-D USAC (xHE-AAC)<td>`casu`<td>`mp4a.40.42`<td>ISO/IEC 23000-19 [[!MPEGCMAF]] Annex K<td>[[#codecs-mpegd-speech-and-audio]]
 </table>
 
-[Table “Additional Audio Profiles”](#t-additional-audio-profiles) lists the additional audio formats defined in Version 4.3 of the DASH-IF Guidelines [[!DASHIF-IOP4_3]]. Depending on the use case, these profiles <span class=modal-keyword>may</span> still be viable for CMAF adaptation sets. Such suitability is left to the implementer to determine. Please refer to the DASH-IF Audio Addendum [[!DASHIF-IOP4_3_AUDIO]] on specific guidance regarding the DASH specific issues.
+[Table 4-2](#t-additional-audio-profiles) lists the additional audio formats defined in Version 4.3 of the DASH-IF Guidelines [[!DASHIF-IOP4_3]]. Depending on the use case, these profiles <span class=modal-keyword>may</span> still be viable for CMAF adaptation sets. Such suitability is left to the implementer to determine. Please refer to the DASH-IF Audio Addendum [[!DASHIF-IOP4_3_AUDIO]] on specific guidance regarding the DASH specific issues.
 
 <table id="t-additional-audio-profiles" class="data">
   <caption>Additional Audio Profiles</caption>
@@ -220,14 +220,14 @@ The CMAF Audio Profiles described in the present specification and their propert
 
 ## CMAF Audio Adaptation Sets ## {#audio-constraints}
 
-In addition to the general provisions defined in 23009-1 [[!MPEGDASH]] Adaptation Sets <span class=modal-keyword>shall</span> comply with the provisions of [Table “Audio MPD elements and attributes”](#t-audio-mpd). Additional information on the usage if the listed Elements and Attributes <span class=modal-keyword>may</span> be provided in the codec specific clauses.
+In addition to the general provisions defined in 23009-1 [[!MPEGDASH]] Adaptation Sets <span class=modal-keyword>shall</span> comply with the provisions of [Table 4-3](#t-audio-mpd). Additional information on the usage if the listed Elements and Attributes <span class=modal-keyword>may</span> be provided in the codec specific clauses.
 
 <table id="t-audio-mpd" class="data">
   <caption>Audio MPD elements and attributes</caption>
   <thead><tr><th>Element or Attribute<th>Use<th>Value
   <tbody>
     <tr><td>`@mimeType`<td>M<td>`audio/mp4`
-    <tr><td>`@codecs`<td>M<td>The value of the codecs attribute <span class=modal-keyword>shall</span> be created according to the syntax described in RFC 6381 [[!RFC6381]]. If `@mimeType` is set to `"audio/mp4"`, then this element <span class=modal-keyword>shall</span> be present and set to one of the `@codecs` values defined in [Table “CMAF Audio Profiles”](#t-cmaf-audio-profiles).
+    <tr><td>`@codecs`<td>M<td>The value of the codecs attribute <span class=modal-keyword>shall</span> be created according to the syntax described in RFC 6381 [[!RFC6381]]. If `@mimeType` is set to `"audio/mp4"`, then this element <span class=modal-keyword>shall</span> be present and set to one of the `@codecs` values defined in [Table 4-1](#t-cmaf-audio-profiles).
     <tr><td><code><b>Role</b></code><td>M<td><span class=modal-keyword>shall</span> use the schema `"urn:mpeg:dash:role:2011"` which is defined in 23009-1 [[!MPEGDASH]]
     <tr><td><code><b>AudioChannelConfiguration</b></code><td>0..N<td>the default schema for all audio codecs is `urn:mpeg:mpegB:cicp:ChannelConfiguration` as defined in ISO/IEC 23091-3 [[!MPEGCICP_3]]. Alternate namespaces are described in the codec specific clauses
     <tr><td>`@audioSamplingRate`<td>O<td>use as defined in 23009-1 [[!MPEGDASH]]
@@ -254,7 +254,7 @@ Two different methods are defined to signal Preselections in the MPD: The Presel
 
 The Preselection Element is defined in ISO/IEC 23009-1 [[!MPEGDASH]] clauses 5.3.11.3 and 5.3.11.4. The `@lang` attribute, the Role and Accessibility descriptors in the Preselection Element, as well as other parameters, such as a profile &amp; level indication on the `@codecs` attribute are related only to that Preselection and not to the stream(s) referenced by the Preselection element.
 
-Additional MPD Elements and Attributes are recommended for use when describing an NGA Preselection. These are listed in [Table “Elements and attributes for NGA Preselections”](#t-nga-preselections). Note that additional guidance in applying these parameters to specific NGA Audio codecs <span class=modal-keyword>may</span> be included in their respective clauses.
+Additional MPD Elements and Attributes are recommended for use when describing an NGA Preselection. These are listed in [Table 4-4](#t-nga-preselections). Note that additional guidance in applying these parameters to specific NGA Audio codecs <span class=modal-keyword>may</span> be included in their respective clauses.
 
 <table id="t-nga-preselections" class="data">
   <caption>Elements and attributes for NGA Preselections</caption>
@@ -272,7 +272,7 @@ Additional MPD Elements and Attributes are recommended for use when describing a
     <tr><td>`@tag`<td>O<td>as defined in 23009-1 [[!MPEGDASH]]
 </table>
 
-For NGA Preselections, the type of audio experience <span class=modal-keyword>should</span> be signalled by utilizing the descriptors as provided in [Table “NGA Preselection experience signalling”](#t-nga-experience). Note that additional guidance in applying these parameters to specific NGA Audio codecs <span class=modal-keyword>may</span> be included in their respective clauses.
+For NGA Preselections, the type of audio experience <span class=modal-keyword>should</span> be signalled by utilizing the descriptors as provided in [Table 4-5](#t-nga-experience). Note that additional guidance in applying these parameters to specific NGA Audio codecs <span class=modal-keyword>may</span> be included in their respective clauses.
 
 <table id="t-nga-experience" class="data">
   <caption>NGA Preselection experience signalling</caption>
@@ -305,7 +305,7 @@ In the context of DASH, the following applies for the High Efficiency AAC v2 Pro
 
 * The content <span class=modal-keyword>should</span> be prepared according to ISO/IEC TR 23009-3 [[!MPEGDASH_3]] to make sure each (Sub)Segment starts with a SAP of type 1.
 
-* The signalling of MPEG-4 High Efficiency AAC v2 for the codecs parameters is according to IETF RFC6381 [[!RFC6381]] and is documented in [Table “CMAF Audio Profiles”](#t-cmaf-audio-profiles). [Table “MPEG 4 AAC stereo profiles and ISO BMFF encapsulation”](#t-aac-stereo) provides information on the ISO BMFF encapsulation.
+* The signalling of MPEG-4 High Efficiency AAC v2 for the codecs parameters is according to IETF RFC6381 [[!RFC6381]] and is documented in [Table 4-1](#t-cmaf-audio-profiles). [Table 5-1](#t-aac-stereo) provides information on the ISO BMFF encapsulation.
 
 * For content with SBR, i.e. `@codecs = mp4a.40.5` or `@codecs=mp4a.40.29`, `@audioSamplingRate` signals the resulting sampling rate after SBR is applied, e.g. 48 kHz even if the AAC-LC core operates at 24 kHz. For content with PS, i.e. `@codecs=mp4a.40.29`, <code><b>AudioChannelConfiguration</b></code> signals the resulting channel configuration after PS is applied, e.g. stereo even if the AAC-LC core operates at mono.
 
@@ -354,7 +354,7 @@ In the context of DASH, the following applies for the High Efficiency AAC v2 Pro
 
 * Signalling of profile levels is not supported in RFC 6381 but the channel configuration <span class=modal-keyword>shall</span> be signalled by means of the <code><b>ChannelConfiguration</b></code> element in the MPD.
 
-* The signalling of MPEG-4 High Efficiency AAC v2 for the codecs parameters is according to RFC6381 [[!MPEGSURROUND]] and is documented in [Table “CMAF Audio Profiles”](#t-cmaf-audio-profiles). [Table “MPEG-4 AAC multichannel profiles and ISO BMFF encapsulation”](#t-aac-multichannel) provides information on the ISO BMFF encapsulation.
+* The signalling of MPEG-4 High Efficiency AAC v2 for the codecs parameters is according to RFC6381 [[!MPEGSURROUND]] and is documented in [Table 4-1](#t-cmaf-audio-profiles). [Table 5-2](#t-aac-multichannel) provides information on the ISO BMFF encapsulation.
 
 * For all HE-AAC bitstreams, explicit backward-compatible signalling of SBR <span class=modal-keyword>shall</span> be used.
 
@@ -383,7 +383,7 @@ The considered technologies from Dolby for advanced audio support are:
 
 * AC-4, ETSI TS 103 190-2 [[!ETSI_103_190-2]]
 
-The references to the codec definition and file encapsulation are listed in [Table “Dolby profiles and ISO BMFF encapsulation”](#t-dolby).
+The references to the codec definition and file encapsulation are listed in [Table 5-3](#t-dolby).
 
 <table id="t-dolby" class="data">
   <caption>Dolby profiles and ISO BMFF encapsulation</caption>
@@ -471,7 +471,7 @@ The requirements from ETSI TS 103 190-2 [[!ETSI_103_190-2]] Annex H.1.5 <span cl
 
 ### AC-4 MPD Element and Attribute Settings ### {#ac4-mpd}
 
-[Table “AC-4 element and attribute settings”](#t-ac4-mpd) summarizes the mapping of relevant MPD elements and attributes to AC-4 Audio.
+[Table 5-4](#t-ac4-mpd) summarizes the mapping of relevant MPD elements and attributes to AC-4 Audio.
 
 Most of the elements can be derived from the AC-4 `ac4_dsi_v1` structure as described in ETSI TS 103 190-2 [[!ETSI_103_190-2]] Annex E.
 
@@ -538,7 +538,7 @@ The considered technologies from Xperi (DTS) for advanced audio support are:
 
 ### DASH specific issues ### {#dts-dash}
 
-[Table “DTS profiles and ISO BMFF encapsulation”](#t-dts) provides a list of the relevant codecs and their reference for ISOBMFF encapsulation.
+[Table 5-5](#t-dts) provides a list of the relevant codecs and their reference for ISOBMFF encapsulation.
 
 <table id="t-dts" class="data">
   <caption>DTS profiles and ISO BMFF encapsulation</caption>
@@ -551,7 +551,7 @@ The considered technologies from Xperi (DTS) for advanced audio support are:
     <tr><td>DTS-UHD Profile 3
 </table>
 
-A summary of MPD elements and attributes specific to DTS-HD are found in [Table “DTS-HD element and attribute settings”](#t-dts-hd-mpd).
+A summary of MPD elements and attributes specific to DTS-HD are found in [Table 5-6](#t-dts-hd-mpd).
 
 <table id="t-dts-hd-mpd" class="data">
   <caption>DTS-HD element and attribute settings</caption>
@@ -568,7 +568,7 @@ A summary of MPD elements and attributes specific to DTS-HD are found in [Table 
 
 Additional requirements for delivering DTS-HD using DASH are discussed in TS 102 114 [[!ETSI_102_114]] Annex G.
 
-Additional information for MPD elements and attributes specific to DTS-UHD are found in [Table “DTS-UHD element and attribute settings”](#t-dts-uhd-mpd).
+Additional information for MPD elements and attributes specific to DTS-UHD are found in [Table 5-7](#t-dts-uhd-mpd).
 
 <table id="t-dts-uhd-mpd" class="data">
   <caption>DTS-UHD element and attribute settings</caption>
@@ -635,7 +635,7 @@ The carriage of MPEG-H 3D Audio in the ISO BMFF is specified in ISO/IEC 23008-3 
 
 ### Element and Attribute Settings ### {#mpegh-mpd}
 
-[Table “MPEG-H Audio elements and attributes settings”](#t-mpegh-mpd) summarizes the mapping of relevant MPD elements and attributes to MPEG-H Audio.
+[Table 5-8](#t-mpegh-mpd) summarizes the mapping of relevant MPD elements and attributes to MPEG-H Audio.
 
 <table id="t-mpegh-mpd" class="data">
   <caption>MPEG-H Audio elements and attributes settings</caption>
@@ -648,7 +648,7 @@ The carriage of MPEG-H 3D Audio in the ISO BMFF is specified in ISO/IEC 23008-3 
           <li>the sample entry 4CC code (`'mhm1','mhm2'`)
           <li>`'0x'` followed by the hex value of the profile-level-id, as defined in in ISO/IEC 23008-3 [[!MPEGH_3DA]]
         </ul>
-        <p>See [Table “MPEG-H profiles and ISO BMFF encapsulation”](#t-mpegh) for more details.</p>
+        <p>See [Table 5-9](#t-mpegh) for more details.</p>
     <tr>
       <td><code><b>AdaptationSet</b>@tag</code>
       <td>This field lists the `mae_groupIDs` as defined in ISO/IEC 23008-3 [[!MPEGH_3DA]] that are contained in the Adaptation Set separated by white spaces.
@@ -778,7 +778,7 @@ In the context of DASH-IF IOPs, the following applies to the xHE-AAC profile:
 
 * All representations of an adaptation set <span class=modal-keyword>shall</span> conform to the CMAF switching set constraints.
 
-* The codec signalling is according to RFC6381 [[!RFC6381]] and documented in [Table “CMAF Audio Profiles”](#t-cmaf-audio-profiles).
+* The codec signalling is according to RFC6381 [[!RFC6381]] and documented in [Table 4-1](#t-cmaf-audio-profiles).
 
 * The profiles mime sub- parameter of the `@mimetype` attribute <span class=modal-keyword>should</span> include `'cxha'`.
 

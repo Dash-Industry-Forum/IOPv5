@@ -6,8 +6,7 @@ There is no **agreed change**, no **new proposal** and nothing known as **lost b
 
 | Row | Clause | Result | Reason |
 |---|---|---|---|
-| R009, R012 | 3.1 | missing | The text is there. The tool skips the defined terms (see README, point 5), and it reads several definitions as one sentence |
-| R010, R011 | 3.1 | changed | Same reason |
+| R002 | IPR | changed | Address of the IPR policy, see the [guide](../README.md) |
 | R164 | 5.6.5, Table 4, `@profiles` | changed | The narrow PDF cell breaks the values ("da shif", "201 9"). The line break is repaired |
 | R185 | 5.6.5 | changed | Caption of Figure 6. The number is generated |
 | R233 | 5.7.3 | changed | The list mark "ii." is generated, so the tool ends the sentence earlier |
@@ -19,7 +18,7 @@ There is no **agreed change**, no **new proposal** and nothing known as **lost b
 | Title | Part 5: Ad Insertion in DASH | Part 5: Ad Insertion and Content Replacement | Title in `publication/parts.yaml`. Open point |
 | Cover, version line | V5.0.0 (2021-11) | Metadata of the Bikeshed edition | Template |
 | Contents, list of tables | Typed lists | Generated contents, no list of tables | Bikeshed does not make a list of tables |
-| Intellectual Property Rights | Text in the PDF | Shared text of all parts | `specs/_boilerplate/ipr.inc.md` is not part of this comparison. The shared text also has a subclause "Modal Verbs Terminology", so the subject appears twice |
+| Intellectual Property Rights | Text in the PDF | Shared text of all parts, same words except for the address of the IPR policy | `specs/_boilerplate/ipr.inc.md` |
 | 3.1 | "term – definition" | Definition list without the dash | Terms can be linked |
 | 3.1, second "DASH ad resolver" | Entry like the others | Bold text without an anchor | A term can be defined only once |
 | Citations | [1], [i.1] | [MPEGDASH], … | Named references. The order and numbers in 2.1 and 2.2 are kept |

@@ -6,34 +6,14 @@ Every word, number and table cell of the PDF from the foreword to Annex B was co
 
 | Line | Clause | Class | Reason |
 |---|---|---|---|
-| R014, R017, R031 | 4.2, 4.3.2 | editorial | The table number is replaced by a link with the table title; see below. |
+| R002 | IPR | intentional | Address of the IPR policy, see the [guide](../README.md). |
 | R076 | Table 5-6 | editorial | The identifier ending in "2012" is broken over two lines in the PDF ("20" and "12"). |
 
-No line is "missing". The lines in `additions.csv` are the same four sentences.
-
-`clauses.csv` shows 91% for 3.1 and 78% for 3.3. All terms are in the HTML. The comparison tool drops them: it removes every element whose class contains "dfn-panel", and Bikeshed gives defined terms the class "dfn-paneled".
+No line is "missing". The lines in `additions.csv` are the same two sentences.
 
 ## Table numbers
 
-The published numbers have the form 4-1. The template numbers tables from 1 without a break. The text therefore refers to a table by its title, with a link.
-
-| Published | Generated | Title | Anchor |
-|---|---|---|---|
-| Table 4-1 | Table 1 | CMAF Audio Profiles | `#t-cmaf-audio-profiles` |
-| Table 4-2 | Table 2 | Additional Audio Profiles | `#t-additional-audio-profiles` |
-| Table 4-3 | Table 3 | Audio MPD elements and attributes | `#t-audio-mpd` |
-| Table 4-4 | Table 4 | Elements and attributes for NGA Preselections | `#t-nga-preselections` |
-| Table 4-5 | Table 5 | NGA Preselection experience signalling | `#t-nga-experience` |
-| Table 5-1 | Table 6 | MPEG 4 AAC stereo profiles and ISO BMFF encapsulation | `#t-aac-stereo` |
-| Table 5-2 | Table 7 | MPEG-4 AAC multichannel profiles and ISO BMFF encapsulation | `#t-aac-multichannel` |
-| Table 5-3 | Table 8 | Dolby profiles and ISO BMFF encapsulation | `#t-dolby` |
-| Table 5-4 | Table 9 | AC-4 element and attribute settings | `#t-ac4-mpd` |
-| Table 5-5 | Table 10 | DTS profiles and ISO BMFF encapsulation | `#t-dts` |
-| Table 5-6 | Table 11 | DTS-HD element and attribute settings | `#t-dts-hd-mpd` |
-| Table 5-7 | Table 12 | DTS-UHD element and attribute settings | `#t-dts-uhd-mpd` |
-| Table 5-8 | Table 13 | MPEG-H Audio elements and attributes settings | `#t-mpegh-mpd` |
-| Table 5-9 | Table 14 | MPEG-H profiles and ISO BMFF encapsulation | `#t-mpegh` |
-| Table 5-10 | Table 15 | MPEG-D USAC profile and ISO BMFF encapsulation | `#t-usac` |
+The template numbers the tables by clause, 4-1 to 4-5 and 5-1 to 5-10. All 15 numbers and titles are the same as in the PDF; this was checked in the printed web edition. The text uses the published numbers as links.
 
 The tables in Annex A and Annex B have no caption in the PDF and none here.
 
@@ -48,12 +28,6 @@ The tables in Annex A and Annex B have no caption in the PDF and none here.
 * Annex B: the empty last row of the table is dropped.
 * 4.1 and 6: links to clauses show the clause title after the number.
 
-## Differences in the shared IPR text
+## Shared front clauses
 
-The clauses "Intellectual Property Rights" and "Modal verbs terminology" come from the shared file `specs/_boilerplate/ipr.inc.md`. They are not the exact words of the published Part 8:
-
-* **Lost by mistake, needs a decision:** this paragraph of the published disclaimer is not in the shared text: "Note that technologies included in this document and for which no test and conformance material is provided, are only published as candidate technologies, and may be removed if no test material is provided before releasing a new version of this guidelines document. For the availability of test material, please check https://www.dashif.org."
-* The shared text has a note on IPR declarations that the published version does not have.
-* The published text refers to "clause 3.2 of the ETSI Drafting Rules"; the shared text does not name the clause.
-* Small differences in punctuation. The typing error "pe mitted" is not in the shared text.
-* The foreword stands after the modal verbs, not before them, because the shared text is one block.
+IPR text, foreword and modal verbs come from `specs/_boilerplate/ipr.inc.md`. They have the published words, except for the address of the IPR policy and the corrected typing error "pe mitted".

@@ -1,6 +1,6 @@
 ﻿id,published clause,title,published text,result,similarity,draft clause,closest draft text
 R001,,Intellectual Property Rights,"The technology embodied in this document may involve the use of intellectual property rights, including patents and patent applications owned or controlled by any of the authors or developers of this document.",identical,1.00,,
-R002,,Intellectual Property Rights,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at http://dashif.org/.,identical,1.00,,
+R002,,Intellectual Property Rights,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at http://dashif.org/.,changed,0.91,,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at https://www.dashif.org/.
 R003,,Intellectual Property Rights,"In addition, this document may include references to documents and/or technologies controlled by third parties.",identical,1.00,,
 R004,,Intellectual Property Rights,Those third-party documents and technologies may be subject to third party rules and licensing terms.,identical,1.00,,
 R005,,Intellectual Property Rights,"Note that technologies included in this document and for which no test and conformance material is provided, are only published as candidate technologies, and may be removed if no test material is provided before releasing a new version of this guidelines document.",identical,1.00,,
@@ -12,10 +12,10 @@ R010,2.2,Informative references,"While any hyperlinks included in this clause we
 R011,4.1,Media Profiles,It should be noted that the present specification does not deprecate Version 4.3 of the DASH Industry Forum Guidelines for Implementation [17] nor the Audio Amendment [18] that accompanies it.,identical,1.00,4.1,
 R012,4.1,Media Profiles,"These codecs, along with any additional codecs added since this publication can be found in the online DASH-IF specification repository found here: https://dashif.org/codecs/audio/.",identical,1.00,4.1,
 R013,4.1,Media Profiles,"Depending on the use case, these profiles may still be viable for CMAF adaptation sets.",identical,1.00,4.1,
-R014,4.2,CMAF Audio Adaptation Sets,In addition to the general provisions defined in 23009-1 [1] Adaptation Sets shall comply with the provisions of Table 4-3.,changed,0.84,4.2,In addition to the general provisions defined in 23009-1 Adaptation Sets shall comply with the provisions of Table “Audio MPD elements and attributes”.
+R014,4.2,CMAF Audio Adaptation Sets,In addition to the general provisions defined in 23009-1 [1] Adaptation Sets shall comply with the provisions of Table 4-3.,identical,1.00,4.2,
 R015,4.2,CMAF Audio Adaptation Sets,Additional information on the usage if the listed Elements and Attributes may be provided in the codec specific clauses.,identical,1.00,4.2,
 R016,4.2,CMAF Audio Adaptation Sets,The value of the codecs attribute shall be created according to the syntax described in RFC 6381 [10].,identical,1.00,4.2,
-R017,4.2,CMAF Audio Adaptation Sets,"If @mimeType is set to ""audio/mp4"", then this element shall be present and set to one of the @codecs values defined in Table 4-1.",changed,0.91,4.2,"If @mimeType is set to ""audio/mp4"", then this element shall be present and set to one of the @codecs values defined in Table “CMAF Audio Profiles”."
+R017,4.2,CMAF Audio Adaptation Sets,"If @mimeType is set to ""audio/mp4"", then this element shall be present and set to one of the @codecs values defined in Table 4-1.",identical,1.00,4.2,
 R018,4.2,CMAF Audio Adaptation Sets,"shall use the schema ""urn:mpeg:dash:role:2011"" which is defined in 23009-1 [1]",identical,1.00,4.2,
 R019,4.2,CMAF Audio Adaptation Sets,"use as defined in 23009-1 [1], Optional for AdaptationSets referenced by Preselections",identical,1.00,4.2,
 R020,4.2,CMAF Audio Adaptation Sets,If this attribute is present it shall be set to 1,identical,1.00,4.2,
@@ -29,7 +29,7 @@ R027,4.3.2,Signalling of Preselections,An AdaptationSet referring to Auxiliary a
 R028,4.3.2,Signalling of Preselections,"If there are multiple Preselections, this label should be set by the content author.",identical,1.00,4.3.2,
 R029,4.3.2,Signalling of Preselections,"DASH role scheme, urn:mpeg:dash:role:2011, may be used to indicate a key attribute of the Preselection.",identical,1.00,4.3.2,
 R030,4.3.2,Signalling of Preselections,"If an AdaptationSet referring to the Main Audio stream is referenced by one or more Preselection elements, the AdaptationSet should include a Preselection SupplementalProperty descriptor as specified in MPEG- DASH",identical,1.00,4.3.2,
-R031,4.3.2,Signalling of Preselections,"For NGA Preselections, the type of audio experience should be signalled by utilizing the descriptors as provided in Table 4-5.",changed,0.86,4.3.2,"For NGA Preselections, the type of audio experience should be signalled by utilizing the descriptors as provided in Table “NGA Preselection experience signalling”."
+R031,4.3.2,Signalling of Preselections,"For NGA Preselections, the type of audio experience should be signalled by utilizing the descriptors as provided in Table 4-5.",identical,1.00,4.3.2,
 R032,4.3.2,Signalling of Preselections,Note that additional guidance in applying these parameters to specific NGA Audio codecs may be included in their respective clauses.,identical,1.00,4.3.2,
 R033,5.1.1,General,"To support interoperability, presentations conforming to the DASH-IF Interoperability Guidelines that contain audio shall contain at least one basic stereo audio adaptation set.",identical,1.00,5.1.1,
 R034,5.1.1,General,"The codec for basic stereo audio support shall conform to MPEG-4 High Efficiency AAC v2 Profile, level 2 [17].",identical,1.00,5.1.1,

@@ -153,7 +153,7 @@ If video media conforming to a particular media profile is provided in an CMAF s
 
 ## Content requirements ## {#content-requirements}
 
-In addition to the general provisions defined in draft IOP V5 part 2 [[DASHIF-IOP5_2]] additionally Adaptation Sets <span class=modal-keyword>shall</span> comply with the provisions of the [table below](#t_video_adaptationset_attr_elem).
+In addition to the general provisions defined in draft IOP V5 part 2 [[DASHIF-IOP5_2]] additionally Adaptation Sets <span class=modal-keyword>shall</span> comply with the provisions of [Table 1](#t_video_adaptationset_attr_elem).
 
 <table id="t_video_adaptationset_attr_elem" class="data">
   <caption>Video track Adaptation Set attributes and elements</caption>
@@ -183,13 +183,14 @@ In addition to the general provisions defined in draft IOP V5 part 2 [[DASHIF-IO
       <td>See ISO/IEC 23009-1 [[!MPEGDASH]], clause 5.3.4.2, Table 8.<br>
       In DASH-IF IOPs the following two schemes for accessibility are defined:
       <ul>
-        <li>the Role scheme as defined by MPEG-DASH (ISO/IEC 23009-1 [[!MPEGDASH]]), clause 5.8.5.5, i.e., <code>"urn:mpeg:dash:role:2011"</code>, <span class=modal-keyword>should</span> be used</li>
-      </ul>
-      The DASH role scheme with the following values is expected to be recognized by a DASH-IF client for media type <code>"video"</code> together with the <code><b>Accessibility</b></code> descriptor:
-      <ul>
-        <li><code>sign</code></li>
-        <li><code>captions</code></li>
-        <li>the scheme when CEA-608 is used as defined in clause 6.4.3.3, with <code>@schemeIdUri</code> set to <code>"urn:scte:dash:cc:cea-608:2015"</code>
+        <li>the Role scheme as defined by MPEG-DASH (ISO/IEC 23009-1 [[!MPEGDASH]]), clause 5.8.5.5, i.e., <code>"urn:mpeg:dash:role:2011"</code>, <span class=modal-keyword>should</span> be used<br>
+          The DASH role scheme with the following values is expected to be recognized by a DASH-IF client for media type <code>"video"</code> together with the <code><b>Accessibility</b></code> descriptor:
+          <ul>
+            <li><code>sign</code></li>
+            <li><code>captions</code></li>
+          </ul>
+        </li>
+        <li>the scheme when CEA-608 is used as defined in clause 6.4.3.3, with <code>@schemeIdUri</code> set to <code>"urn:scte:dash:cc:cea-608:2015"</code></li>
       </ul>
       If the video contains open or closed signing, the <code><b>Accessibility</b></code> element <span class=modal-keyword>shall</span> be present. In DASH IOPs only the Role scheme as defined in ISO/IEC 23009-1 [[!MPEGDASH]], clause 5.8.5.5, <span class=modal-keyword>should</span> be used, with `@schemeIdUri` set to <code>urn:mpeg:dash:role:2011</code>; and the <code>@value</code> <span class=modal-keyword>shall</span> be set to `"caption"`</td>
     </tr>
@@ -219,7 +220,7 @@ In addition to the general provisions defined in draft IOP V5 part 2 [[DASHIF-IO
 
 Video source data <span class=modal-keyword>may</span> be used to provide details of the video content source. In general, such characteristics of video are logically independent of the compression format. In the context of DASH they are typically used in order to select a proper Adaptation Set. This clause focuses on source format description using either an <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptor.
 
-The [table below](#t_video_src_metadata) lists a set of `@schemeIdUri` values (defined in this document or other documents) for identifying such video source characteristics.
+[Table 2](#t_video_src_metadata) lists a set of `@schemeIdUri` values (defined in this document or other documents) for identifying such video source characteristics.
 
 <table id="t_video_src_metadata" class="data">
   <caption>`@schemeIdUri` values of descriptors that signal video source metadata</caption>
@@ -292,7 +293,7 @@ In general, <code><b>EssentialProperty</b></code> descriptors <span class=modal-
 
 If the ColourInformationBox with a `colour_type` set to `nclx` is present in the VisualSampleEntry of the initialisation segment, this information <span class=modal-keyword>should</span> be used to write video source metadata <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptors. Otherwise, the video source metadata <span class=modal-keyword>should</span> match the respective fields of the VUI.
 
-The [table below](#t_hdr_config) lists parameter sets for typical Wide Color Gamut (WCG) and HDR configurations.
+[Table 3](#t_hdr_config) lists parameter sets for typical Wide Color Gamut (WCG) and HDR configurations.
 
 <table  id="t_hdr_config" class="data">
   <caption>Values for typical HDR configurations</caption>
@@ -425,12 +426,12 @@ This clause provides guidance on how HDR video source metadata parameters specif
 
 ### Video metadata parameter mapping ### {#video-metadata-parameter-mapping}
 
-The video metadata parameters including SDR and HDR  signaled through <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptors as defined in clause 5.5.2 <span class=modal-keyword>may</span> be mapped to the corresponding media capabilities API fields as specified in the tables below. Note that tables document additional code points beyond those identified in clause 5.
+The video metadata parameters including SDR and HDR  signaled through <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptors as defined in clause 5.5.2 <span class=modal-keyword>may</span> be mapped to the corresponding media capabilities API fields as specified in Tables [4](#t_mca_colorPrim) and [5](#t_mca_transfer). Note that Table [4](#t_mca_colorPrim) and [5](#t_mca_transfer) document additional code points beyond those identified in clause 5.
 
 Also note that CTA-5003-B [[!CTA_WAVE]] provides detailed mapping recommendations for a selected list of video media profiles.
 
 <table id="t_mca_colorPrim" class="data">
-  <caption>Mapping of DASH descriptors with `@schemeIdUri="urn:mpeg:mpegB:cicp:ColourPrimaries"` to W3C MediaCapabilities-API `colorGamut`</caption>
+  <caption>Mapping of DASH descriptors with `@schemeIdUri="urn:mpeg:mpegB:cicp:ColourPrimaries"` to W3C MediaCapabilities-API `colorGamut` field</caption>
   <thead><tr><th>DASH descriptor `@value`<th>Media Capabilities API value for `colorGamut`
   <tbody>
     <tr><td>1, 5, 6, 7<td>`srgb`
@@ -451,12 +452,12 @@ Note: Media Capabilities API does not provide a direct mapping for DASH descript
 
 ### HDR dynamic metadata capability mapping ### {#hdr-dynamic-metadata-capability-mapping}
 
-When HDR dynamic metadata is present as signaled by a descriptor with `@schemeIdUri="urn:dvb:dash:hdr-dmi"`, it is recommended that the capability discovery includes dynamic metadata support assessment as specified in the [table below](#t_mca_hdr-dmi).
+When HDR dynamic metadata is present as signaled by a descriptor with `@schemeIdUri="urn:dvb:dash:hdr-dmi"`, it is recommended that the capability discovery includes dynamic metadata support assessment as specified in [Table 6](#t_mca_hdr-dmi).
 
 
 <table id="t_mca_hdr-dmi" class="data">
   <caption>Mapping of DASH descriptors with `@schemeIdUri=”urn:dvb:dash:hdr-dmi”` to W3C MediaCapabilities-API `hdrMetadataType`</caption>
-  <thead><tr><th>DASH descriptor `@value`<th>Media Capabilities API value for `hdrMetadataType`<th>
+  <thead><tr><th>DASH descriptor `@value`<th>Media Capabilities API value for `hdrMetadataType`
   <tbody>
     <tr><td>ST2094-10<td>`smpte2094-10`
     <tr><td>ST2094-40<td>`smpte2094-40`
