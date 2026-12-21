@@ -5,7 +5,7 @@
   - dashif-iop-v4-3#30..#42 (timing/adaptation-set basics)
   - dashif-iop-v4-3#74..#90 (on-demand/live-profile and multi-period basics)
   - dashif-iop-v4-3#192..#206, #242..#247 (period/adaptation-set carry-over)
-  - iso-iec-23009-1-2026-merged-r5 and iso-iec-23000-19-2024 as normative baselines
+  - iso-iec-23009-1-2026 and iso-iec-23000-19-2024 as normative baselines
   This is intentionally a consolidated working draft with Issues marking topics
   that still need editorial or technical closure.
 -->

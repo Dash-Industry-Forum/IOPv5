@@ -3,7 +3,7 @@
   via the already-reconciled Part 4 draft clause 5, and aligned to the current
   MPEG-DASH baseline (ISO/IEC 23009-1).
   Provenance: dashif-iop-v4-3#91..#174 ; dashif-iop-v5-part4-draft-r1#30..#100 ;
-  iso-iec-23009-1-2026-merged-r5 (UTCTiming, MPD@type, segment availability).
+  iso-iec-23009-1-2026 (UTCTiming, MPD@type, segment availability).
   Editorial: the outdated v4.3 "first/second edition" and "simple vs main live
   interoperability point" framing is intentionally replaced by generic
   references to MPEG-DASH (ISO/IEC 23009-1); normative keywords preserved.
