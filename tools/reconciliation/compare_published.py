@@ -69,7 +69,7 @@ def read_html(path):
     doc = lx.fromstring(Path(path).read_text(encoding="utf-8"))
     body = doc.find(".//main")
     body = doc.body if body is None else body
-    for bad in body.xpath('.//script|.//style|.//a[@class="self-link"]|.//*[contains(@class,"dfn-panel")]'):
+    for bad in body.xpath('.//script|.//style|.//a[@class="self-link"]|.//*[contains(concat(" ",@class," ")," dfn-panel ")]'):
         bad.drop_tree()
     captions = [" ".join(c.text_content().split()) for c in body.iter("caption", "figcaption")]
     clauses = [["", "front", "", ""]]
@@ -170,7 +170,7 @@ def main():
     for c in pub:
         if c[1] == "front":
             continue
-        for m in re.finditer(r"(?:^|¶|\s)((?:Figure|Table)\s+[A-Z]?[\d.\-]+\w?)\s*[:–—-]?\s+([A-Z][^¶]{3,110})", c[2]):
+        for m in re.finditer(r"(?:^|¶|\s)((?:Figure|Table)\s+[A-Z]?\d+(?:[.\- ]{1,3}\d+)?\w?)\s*[:–—-]?\s+([A-Z][^¶]{3,110})", c[2]):
             cap = " ".join(m[2].split())
             if re.search(r"^(shows|provides|and|or|The following)\b", cap):
                 continue

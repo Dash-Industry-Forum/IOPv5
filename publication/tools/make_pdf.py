@@ -3,8 +3,8 @@
     python publication/tools/make_pdf.py dist/part01-overview.html
 
 Needs Chrome, Edge or Chromium (set CHROME to choose one) and network access for the
-Mermaid diagrams. The page is printed twice: the first PDF gives the page of each
-heading, the second one contains the finished contents list.
+Mermaid diagrams. The page is printed at least twice: the first PDF gives the page of
+each heading, the next one contains the contents list with these numbers.
 """
 from __future__ import annotations
 
@@ -38,12 +38,19 @@ def browser() -> str:
 
 def print_page(chrome: str, page: Path, pdf: Path) -> None:
     pdf.unlink(missing_ok=True)
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        subprocess.run(
-            [chrome, "--headless", "--disable-gpu", f"--user-data-dir={profile}", "--no-pdf-header-footer",
-             "--generate-pdf-document-outline", "--virtual-time-budget=20000",
-             f"--print-to-pdf={pdf}", page.as_uri()],
-            check=True, timeout=120, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for attempt in (1, 2):                                # Chrome sometimes does not exit; then try once more
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+            try:
+                subprocess.run(
+                    [chrome, "--headless", "--disable-gpu", f"--user-data-dir={profile}", "--no-pdf-header-footer",
+                     "--generate-pdf-document-outline", "--virtual-time-budget=20000",
+                     f"--print-to-pdf={pdf}", page.as_uri()],
+                    check=True, timeout=150, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                break
+            except subprocess.TimeoutExpired:
+                pdf.unlink(missing_ok=True)
+                if attempt == 2:
+                    raise
     if not pdf.is_file():
         sys.exit(f"{chrome} did not write {pdf}")
 
@@ -81,18 +88,31 @@ def main() -> int:
     # Next to the source, so that relative image paths work.
     numbered = source.with_name(f"_{source.stem}.print.html")
     try:
+        html = source.read_text(encoding="utf-8")
         print_page(chrome, source, target)
-        before = heading_pages(target)
-        text, missing = add_page_numbers(source.read_text(encoding="utf-8"), before)
-        numbered.write_text(text, encoding="utf-8")
-        print_page(chrome, numbered, target)
+        after = heading_pages(target)
+        for _ in range(3):                                # until the page numbers no longer change
+            before = after
+            text, missing = add_page_numbers(html, before)
+            numbered.write_text(text, encoding="utf-8")
+            print_page(chrome, numbered, target)
+            after = heading_pages(target)
+            moved = [k for k in before if after.get(k) != before[k]]
+            if not moved:
+                break
     finally:
         numbered.unlink(missing_ok=True)
-    after = heading_pages(target)
-    moved = [k for k in before if after.get(k) != before[k]]
+    diagrams = html.count("class=mermaid") + html.count('class="mermaid')
+    if diagrams and re.search(r"%%\{|flowchart (TD|LR|TB|RL)|sequenceDiagram|graph (TD|LR|TB)",
+                              "".join(p.extract_text() for p in PdfReader(target).pages)):
+        print("ERROR: a Mermaid diagram was not drawn. Check the network connection.", file=sys.stderr)
+        return 1
     if missing or moved:
         print(f"ERROR: wrong page numbers. No page found: {missing}; moved: {moved}", file=sys.stderr)
         return 1
+    if target.parent == source.parent:                    # now the page can offer the PDF
+        text = source.read_text(encoding="utf-8").replace("<!--pdf-->", f'<a href="{target.name}">PDF</a>')
+        source.write_text(text, encoding="utf-8")
     print(f"{target}: {len(PdfReader(target).pages)} pages")
     return 0
 

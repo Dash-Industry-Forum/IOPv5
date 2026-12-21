@@ -22,27 +22,9 @@ from pathlib import Path
 
 import template
 
-ROOT = Path(__file__).resolve().parents[2]        # 
+ROOT = Path(__file__).resolve().parents[2]
 SPECS = ROOT / "specs"
 SHARED = SPECS / "_boilerplate"
-
-# Per-part one-line summaries for the overview page (aligned with, and simplified
-# from, https://dashif.org/guidelines/iop-v5/).
-PART_SUMMARY = {
-    "part01-overview": "Overview, architecture and interfaces: reference architecture, interfaces and functional blocks.",
-    "part02-core-cmaf": "Core principles and CMAF mapping: DASH data and timing model and the mapping of CMAF to DASH.",
-    "part03-on-demand": "On-demand services: requirements and recommendations for DASH on-demand.",
-    "part04-live-low-latency": "Live and low-latency live services: live service offerings including low-latency.",
-    "part05-ad-insertion": "Ad insertion: SSAI and SGAI in a CMAF/DASH workflow.",
-    "part06-content-protection": "Content protection and security: CENC, key rotation, ECCP and the content-protection schema.",
-    "part07-video": "Video: CMAF media profiles and DASH signalling for video tracks.",
-    "part08-audio": "Audio: audio interoperability points, coding profiles, packaging and MPD parameters.",
-    "part09-text": "Text: subtitle and caption interoperability points and signalling.",
-    "part10-events": "Events: MPD and inband events and timed metadata tracks.",
-    "part11-additional-technologies": "Additional functionalities: thumbnails, query/token mechanisms, metadata tracks.",
-    "part12-conformance-reference-tools": "Conformance and reference tools: validator, dash.js, livesim2 and test assets.",
-    "part13-feature-inventory": "Feature inventory: DASH feature taxonomy and references to IOPv5 parts, DASH-IF-IOP extensions, tools and examples.",
-}
 
 
 def stage_shared(spec_dir: Path) -> list[Path]:
@@ -53,6 +35,15 @@ def stage_shared(spec_dir: Path) -> list[Path]:
             shutil.copyfile(inc, dest)
             staged.append(dest)
     return staged
+
+
+def copy_image(source: Path, target: Path) -> None:
+    """All parts share the output folder, so two different images must not have the same name."""
+    inside = source.relative_to(SPECS).parts[1:]
+    for other in SPECS.glob("*/" + "/".join(inside)):
+        if other != source and other.read_bytes() != source.read_bytes():
+            raise SystemExit(f"Two different images have the same name: {source} and {other}")
+    shutil.copy2(source, target)
 
 
 def copy_images(spec_dir: Path, out_dir: Path) -> None:
@@ -66,13 +57,13 @@ def copy_images(spec_dir: Path, out_dir: Path) -> None:
             dst = out_dir / img_dir_name
             dst.mkdir(parents=True, exist_ok=True)
             for img_file in src.iterdir():
-                if img_file.is_file():
-                    shutil.copy2(img_file, dst / img_file.name)
+                if img_file.is_file() and img_file.suffix != ".md":
+                    copy_image(img_file, dst / img_file.name)
     # Copy root-level image files (e.g. Part 4 MpdUpdate-*.png)
     for img_file in spec_dir.iterdir():
         if img_file.is_file() and img_file.suffix.lower() in (
                 ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"):
-            shutil.copy2(img_file, out_dir / img_file.name)
+            copy_image(img_file, out_dir / img_file.name)
 
 
 def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: bool = False) -> bool:
@@ -89,7 +80,8 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: b
         cmd += ["--die-on", die_on]
     cmd += ["spec", str(bs), str(out_html)]
     if templated:
-        cmd += ["--md-Local-Boilerplate=header yes", "--md-Boilerplate=copyright off, conformance off"]
+        cmd += ["--md-Local-Boilerplate=header yes", "--md-Boilerplate=copyright off, conformance off",
+                "--md-Dark-Mode=no"]
     try:
         if templated:
             staged += template.stage(spec_dir)
@@ -112,49 +104,6 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: b
             f.unlink(missing_ok=True)
 
 
-def write_index(out_dir: Path, built: list[str]) -> None:
-    rows = []
-    for name in sorted(PART_SUMMARY):
-        summary = PART_SUMMARY[name]
-        if name in built:
-            link = f'<a href="{name}.html">{name}</a>'
-        else:
-            link = f'{name} <em>(under development)</em>'
-        rows.append(f"    <tr><td>{link}</td><td>{summary}</td></tr>")
-    html = f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>DASH-IF IOP v5 — Overview</title>
-<style>
- body {{ font-family: system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }}
- table {{ border-collapse: collapse; width: 100%; }}
- td, th {{ border: 1px solid #ccc; padding: .5rem .75rem; text-align: left; vertical-align: top; }}
- th {{ background: #f2f2f2; }}
- em {{ color: #888; }}
-</style>
-</head>
-<body>
-<h1>DASH-IF Interoperability Guidelines, Version 5 (IOP V5)</h1>
-<p>IOP V5 is a multi-part set of documents. Version 5 is defined for use with
-MPEG-DASH (ISO/IEC 23009-1) and constrained to deliver media formatted according
-to MPEG CMAF (ISO/IEC 23000-19). This page is generated from the specification
-sources; parts marked <em>under development</em> are not yet built here.</p>
-<table>
-  <thead><tr><th>Part</th><th>Summary</th></tr></thead>
-  <tbody>
-{chr(10).join(rows)}
-  </tbody>
-</table>
-<p>Source repository:
-<a href="https://github.com/Dash-Industry-Forum/IOPv5">Dash-Industry-Forum/IOPv5</a>.</p>
-</body>
-</html>
-"""
-    (out_dir / "index.html").write_text(html, encoding="utf-8")
-    print(f"[index] wrote {out_dir / 'index.html'}")
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dist", help="output directory")
@@ -169,6 +118,7 @@ def main() -> int:
 
     out_dir = (ROOT / args.out).resolve() if not Path(args.out).is_absolute() else Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(template.TEMPLATE / template.LOGO, out_dir / template.LOGO)
 
     spec_dirs = [p for p in sorted(SPECS.iterdir())
                  if p.is_dir() and p.name != "_boilerplate" and any(p.glob("*.bs"))]
@@ -184,10 +134,7 @@ def main() -> int:
     failed = [d.name for d, ok in zip(spec_dirs, results) if not ok]
 
     if not args.part:
-        if args.template:
-            (out_dir / "index.html").write_text(template.landing(built), encoding="utf-8")
-        else:
-            write_index(out_dir, built)
+        (out_dir / "index.html").write_text(template.landing(built), encoding="utf-8")
 
     print(f"\nBuilt {len(built)} spec(s); {len(failed)} failed.")
     if failed:

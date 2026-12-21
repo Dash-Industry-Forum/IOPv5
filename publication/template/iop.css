@@ -1,48 +1,106 @@
 /* DASH-IF IOP v5 publication template. Loaded after Bikeshed's own styles. */
-:root { --iop-blue: #0b57d0; --iop-ink: #1b1f24; --iop-muted: #57606a; --iop-line: #d0d7de; --iop-wash: #f6f8fa; }
+:root {
+  --iop-blue: #0b57d0; --iop-deep: #0a2f6b; --iop-ink: #1b1f24; --iop-muted: #57606a; --iop-line: #d0d7de; --iop-wash: #f6f8fa;
+  --iop-draft: #b45309; --iop-review: #1d4ed8; --iop-published: #15803d;
+  --iop-toc: 17rem;
+  scroll-padding-top: 4rem;
+}
 body { color: var(--iop-ink); }
+.draft { --iop-state: var(--iop-draft); --iop-tint: #fff7e6; }
+.review { --iop-state: var(--iop-review); --iop-tint: #eaf1ff; }
+.published { --iop-state: var(--iop-published); --iop-tint: #e9f7ee; }
 .skip { position: absolute; left: -999em; }
 .skip:focus { left: 1em; top: 1em; background: #fff; padding: .5em 1em; z-index: 10; }
 
-/* Series navigation */
-.iop-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25em 1.25em; font-size: .9em; padding: .5em 0; border-bottom: 1px solid var(--iop-line); }
-.iop-nav a { border: 0; text-decoration: none; color: var(--iop-blue); }
+/* Bar with series navigation and document state; stays visible while reading */
+.iop-nav { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1em; font-size: .9rem; line-height: 1.4; padding: .45em 0; background: #fff; border-top: 4px solid var(--iop-state); border-bottom: 1px solid var(--iop-line); }
+.iop-nav a { border: 0; text-decoration: none; color: var(--iop-blue); padding: .2em 0; }
 .iop-nav a:hover { text-decoration: underline; background: none; }
-.iop-nav details { position: relative; margin-left: auto; }
-.iop-nav summary { cursor: pointer; padding: .3em 0; }
-.iop-nav ol { position: absolute; right: 0; z-index: 5; margin: 0; padding: .5em 1em .5em 2.75em; width: min(24em, 80vw); background: #fff; border: 1px solid var(--iop-line); box-shadow: 0 4px 16px rgb(0 0 0 / .15); }
+.iop-nav details { position: relative; }
+.iop-nav summary { cursor: pointer; padding: .2em 0; font-weight: normal; }
+.iop-nav ol { position: absolute; left: 0; z-index: 5; margin: 0; padding: .5em 1em .5em 2.75em; width: min(24em, 80vw); max-height: 75vh; overflow: auto; background: #fff; border: 1px solid var(--iop-line); box-shadow: 0 4px 16px rgb(0 0 0 / .15); }
 .iop-nav li { padding: .15em 0; }
-.iop-nav [aria-current] { font-weight: 600; color: inherit; }
-.iop-nav .off { color: var(--iop-muted); }
+.iop-nav li[aria-current] { font-weight: 600; }
+.iop-nav .end { margin-left: auto; display: flex; align-items: center; gap: 1.1em; }
+.iop-pill { padding: .15em .6em; font-weight: 600; font-size: .85em; white-space: nowrap; color: #fff; background: var(--iop-state); }
+@media (max-width: 40em) { .iop-nav .step { display: none; } }
 
 /* Cover */
-.iop-cover { margin: 1.5em 0 2em; }
-.iop-cover .logo { float: none; margin: 0; }
-.iop-cover .logo img { width: 200px; height: auto; }
+.iop-cover { margin: 1.25em 0 2em; }
+.iop-cover .logo { float: none; margin: 0 0 1em; }
+.iop-cover .logo img { width: 180px; height: auto; margin-left: -10px; }
 .iop-cover .logo a { border: 0; }
-.iop-id { margin: 1.5em 0 0; font-size: 1.05em; color: var(--iop-muted); }
-.iop-id b { color: var(--iop-ink); }
-.iop-series { margin: 0; font-size: 1.05em; }
-h1#title { margin: .15em 0 .5em; font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.2; color: var(--iop-ink); text-align: left; }
-.iop-status { margin: 1em 0; padding: .75em 1em; background: var(--iop-wash); border: 1px solid var(--iop-line); }
+.iop-panel { padding: 1.5em 1.75em 1.6em; color: #fff; background: var(--iop-deep); }
+.iop-panel p { margin: 0; }
+.iop-series { font-size: 1.02em; opacity: .9; }
+h1#title { margin: .3em 0 .45em; padding: 0; font-size: clamp(1.7rem, 4vw, 2.35rem); font-weight: 600; line-height: 1.2; color: #fff; text-align: left; }
+h1#title .no { display: block; font-size: .6em; font-weight: 400; margin-bottom: .15em; }
+h1#title .sep { position: absolute; left: -999em; }
+.iop-id b { font-weight: 600; }
+.iop-status { margin: 0 0 1.5em; padding: .8em 1.75em; background: var(--iop-tint); border-left: 6px solid var(--iop-state); }
 .iop-status p { margin: 0; }
-.iop-status.draft { background: #fff8e1; border-color: #d9a400; }
-.iop-status.review { background: #e8f1ff; border-color: #6b9bea; }
-.iop-status.published { background: #e9f7ee; border-color: #58a873; }
+.iop-status p + p { margin-top: .35em; }
 .iop-meta { display: grid; grid-template-columns: max-content 1fr; gap: .35em 1.5em; margin: 1em 0; }
-.iop-meta dt { font-weight: 600; margin: 0; }
-.iop-meta dd { margin: 0; overflow-wrap: anywhere; }
-@media (max-width: 34em) { .iop-meta { grid-template-columns: 1fr; gap: 0; } .iop-meta dd { margin-bottom: .6em; } }
+.iop-meta :is(dt, dd) { margin: 0; line-height: 1.5; }
+.iop-meta dt { font-weight: 600; }
+.iop-meta dd { overflow-wrap: anywhere; }
+@media (max-width: 34em) {
+  .iop-meta { grid-template-columns: 1fr; gap: 0; }
+  .iop-meta dd { margin-bottom: .6em; }
+  .iop-panel { padding: 1.1em 1.1em 1.2em; }
+  .iop-status { padding: .8em 1.1em; }
+}
+
+/* Contents panel */
+.iop-grip { display: none; }
+@media screen {
+  #toc.folds li { position: relative; }
+  #toc.folds li:not(.open) > ol { display: none; }
+  #toc.folds li > button { position: absolute; right: 0; top: 0; width: 1.75rem; height: 1.6rem; padding: 0; border: 0; background: none; color: var(--iop-muted); cursor: pointer; }
+  #toc.folds li > button::before { content: ""; display: inline-block; width: .4rem; height: .4rem; border: solid; border-width: 0 1.5px 1.5px 0; rotate: -45deg; }
+  #toc.folds li.open > button::before { rotate: 45deg; translate: 0 -.1rem; }
+  #toc.folds li > button:hover { color: var(--iop-blue); }
+  #toc.folds li:has(> ol) > a { margin-right: 1.75rem; }
+  #toc a[aria-current] { color: var(--iop-blue); font-weight: 600; background: #e3ecfb; }
+  #toc:focus { outline: 0; }
+  body.toc-sidebar #toc { box-shadow: none; border-right: 1px solid var(--iop-line); background: var(--iop-wash); }
+}
+@media screen and (min-width: 78em) {
+  body:not(.toc-inline) { margin: 0; padding-left: calc(var(--iop-toc) + 2.5rem); max-width: 58rem; box-sizing: content-box; padding-top: 0; }
+  body:not(.toc-inline) #toc { width: var(--iop-toc); box-sizing: border-box; padding: 0 .6rem 4rem .9rem; font-size: .875rem; line-height: 1.35; }
+  body:not(.toc-inline) #toc h2 { font-size: 1rem; margin: 1rem 0 .5rem; }
+  /* One simple column: number, then title. Bikeshed's fixed indents need a wide panel. */
+  body:not(.toc-inline) #toc :is(ol, li, .secno) { display: block; margin: 0 !important; padding: 0; }
+  body:not(.toc-inline) #toc.folds li:not(.open) > ol { display: none; }
+  body:not(.toc-inline) #toc .toc a { display: flex; gap: .5rem; padding: .22rem .3rem; border: 0; font-size: 1em; }
+  body:not(.toc-inline) #toc .toc .secno { float: none; width: auto; min-width: 1.1rem; flex: none; font-size: 1em; }
+  body:not(.toc-inline) #toc .toc :is(.secno, .content) { margin: 0; padding: 0; line-height: inherit; }
+  body:not(.toc-inline) #toc .toc .content { overflow-wrap: anywhere; }
+  body:not(.toc-inline) #toc > ol ol ol { margin-left: .8rem !important; }
+  body:not(.toc-inline) #toc > ol > li { margin-top: .15rem !important; }
+  body:not(.toc-inline) #toc > ol ol a { font-weight: normal; }
+  body:not(.toc-inline) .iop-grip { display: block; position: fixed; top: 0; bottom: 0; left: calc(var(--iop-toc) - 4px); width: 9px; z-index: 2; cursor: col-resize; touch-action: none; }
+  body:not(.toc-inline) .iop-grip:is(:hover, :focus-visible, :active) { background: linear-gradient(to right, transparent 3px, var(--iop-blue) 3px 6px, transparent 6px); outline: 0; }
+  body.toc-inline { margin: 0 auto; padding-top: 0; max-width: 58rem; }
+}
 
 /* Figures below, tables above; both numbered. Bikeshed numbers figures itself. */
-figcaption { font-style: normal !important; font-weight: 600; color: var(--iop-ink) !important; text-align: center; margin-top: .6em; }
+figure { margin: 1.75em 0; }
+figcaption { font-style: normal !important; font-weight: 600; font-size: .95em; color: var(--iop-ink) !important; text-align: center; margin: .75em auto 0; max-width: 44em; }
 dfn { font-weight: bold; }
 main { counter-reset: iop-table; }
 figcaption:not(.no-marker)::before { content: "Figure " counter(figure) ": " !important; }
+figure:not(.overlarge) img { max-width: 100%; height: auto; }
 .mermaid { text-align: center; }
-main table > caption { font-style: normal !important; font-size: 90%; caption-side: top; text-align: left; font-weight: 600; color: var(--iop-ink); margin-bottom: .4em; counter-increment: iop-table; }
+main table > caption { font-style: normal !important; font-size: .95em; caption-side: top; text-align: left; font-weight: 600; color: var(--iop-ink); margin-bottom: .5em; counter-increment: iop-table; }
 main table > caption::before { content: "Table " counter(iop-table) ": "; }
-main table.data { border-collapse: collapse; border: 1px solid var(--iop-line); }
+/* Parts with "numbering: clause" in parts.yaml: Table 6-1, Figure 6-1 */
+.by-clause main > h2:not(.no-num) { counter-increment: iop-clause; counter-reset: iop-table iop-figure; }
+.by-clause main table > caption::before { content: "Table " counter(iop-clause) "-" counter(iop-table) ": "; }
+.by-clause main figcaption:not(.no-marker) { counter-increment: iop-figure; }
+.by-clause main figcaption:not(.no-marker)::before { content: "Figure " counter(iop-clause) "-" counter(iop-figure) ": " !important; }
+main .overlarge { margin-right: 0 !important; overflow-x: auto; }
+main table.data { border-collapse: collapse; border: 1px solid var(--iop-line); margin: 1em 0; }
 main table.data :is(th, td) { border: 1px solid var(--iop-line); padding: .45em .7em; text-align: left; vertical-align: top; }
 main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid #8c959f; }
 
@@ -51,34 +109,55 @@ main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid
    others are not requirements. */
 .modal-keyword { font: inherit !important; }
 
-@media screen and (max-width: 48em) { main table.data { display: block; overflow-x: auto; } }
-
 @media print {
-  @page { size: A4; margin: 22mm 18mm 20mm; @bottom-center { content: counter(page); font: 9pt sans-serif; } }
-  @page :first { @top-right { content: ""; } @bottom-center { content: ""; } }
-  html { font-size: 10pt; }
-  body { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; }
-  .iop-nav, .skip, #toc-nav, .self-link, #back-to-top, .dfn-panel { display: none !important; }
-  .iop-cover { min-height: 235mm; break-after: page; margin: 0; }
-  .iop-cover .logo { text-align: right; margin-bottom: 45mm; }
-  h1#title { font-size: 26pt; }
+  @page { size: A4; margin: 24mm 20mm 20mm; @bottom-center { content: counter(page); font: 9pt Arial, sans-serif; } }
+  @page :first { margin: 0; }
+  html { font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; font-family: Arial, Helvetica, sans-serif; line-height: 1.42; }
+  .iop-nav, .skip, #toc-nav, .self-link, #back-to-top, .dfn-panel, #toc button { display: none !important; }
+
+  /* Cover page: logo, title panel, state, document data at the foot */
+  .iop-cover { box-sizing: border-box; height: 296mm; display: flex; flex-direction: column; margin: 0; break-after: page; }
+  .iop-cover .logo { margin: 22mm 20mm 26mm; }
+  .iop-cover .logo img { width: 62mm; margin-left: -3mm; }
+  .iop-panel { padding: 16mm 20mm 14mm; }
+  .iop-series { font-size: 13pt; }
+  h1#title { font-size: 30pt; margin: 4mm 0 8mm; }
+  .iop-id { font-size: 12pt; }
+  .iop-status { margin: 0; padding: 6mm 20mm 6mm calc(20mm - 6px); font-size: 10.5pt; }
+  .iop-meta { margin: auto 20mm 22mm; padding-top: 5mm; border-top: 1px solid var(--iop-line); gap: 1.6mm 8mm; font-size: 9.5pt; }
+
   .iop-front { break-after: page; }
-  body { font-family: Arial, Helvetica, sans-serif; }
+  .iop-front:empty { display: none; }
   #toc { display: block !important; outline: 0 !important; box-shadow: none !important; position: static !important; width: auto !important; max-width: none !important; border: 0 !important; background: none !important; padding: 0 !important; break-after: page; }
+  #toc h2 { margin-top: 0; }
   #toc .toc, #toc .toc ol, #toc .toc li { display: block !important; margin: 0 !important; padding: 0 !important; float: none !important; }
-  #toc .toc > li { margin-top: 1.5mm !important; }
-  #toc .toc a { display: flex; gap: .6em; color: inherit; border: 0; text-decoration: none; padding: .4mm 0; align-items: baseline; }
+  #toc > ol > li { margin-top: 1.6mm !important; }
+  #toc .toc a { display: flex; gap: .6em; color: inherit; border: 0; text-decoration: none; padding: .25mm 0; align-items: baseline; font-size: 9.5pt; font-weight: normal; background: none; break-inside: avoid; }
+  #toc > .toc > li > a { font-weight: bold; }
   #toc .toc .content { margin: 0 !important; padding: 0 !important; }
-  #toc .toc ol a { padding-left: 5mm; }
-  #toc .toc ol ol a { padding-left: 10mm; }
-  #toc .toc ol ol ol a { padding-left: 15mm; }
-  #toc .toc .secno { margin: 0 !important; width: auto !important; min-width: 2em; float: none !important; font-size: inherit !important; }
-  #toc a .pg { margin-left: auto; padding-left: 1em; font-weight: normal; }
-  h2, h3, h4, h5, h6 { break-after: avoid; }
-  figure, pre, tr, .note, .issue, .example { break-inside: avoid; }
+  #toc > .toc .toc a { padding-left: 5mm; }
+  #toc > .toc .toc .toc a { padding-left: 11mm; }
+  #toc > .toc .toc .toc .toc a { padding-left: 18mm; }
+  #toc .toc .secno { margin: 0 !important; width: auto !important; min-width: 2em; flex: none; float: none !important; font-size: inherit !important; }
+  #toc > .toc .toc .secno { min-width: 2.4em; }
+  #toc > .toc .toc .toc .secno { min-width: 3.2em; }
+  #toc a .pg { margin-left: auto; padding-left: 1em; font-weight: normal; font-variant-numeric: tabular-nums; }
+
+  /* Page breaks: headings stay with their text, figures with their caption */
+  h2, h3, h4, h5, h6 { break-after: avoid; break-inside: avoid; }
+  main > h2 { margin-top: 9mm; }
+  p:has(+ :is(ul, ol, dl, pre, table, .overlarge)) { break-after: avoid; }
+  figure, .note, .issue, .example, main table.data tr, dt { break-inside: avoid; }
+  figure:has(> pre:not(.mermaid)), .example:has(pre) { break-inside: auto; }
+  dt { break-after: avoid; }
+  p, li, dd, td { orphans: 3; widows: 3; }
+  caption { break-after: avoid; }
   thead { display: table-header-group; }
-  p, li { orphans: 3; widows: 3; }
-  main table.data { font-size: 9pt; }
-  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8pt; }
-  main img, main svg { max-width: 100% !important; max-height: 200mm; height: auto; }
+  main .overlarge { overflow: visible; }
+  main table.data { font-size: 8.5pt; line-height: 1.32; width: 100% !important; }
+  main table.data :is(th, td) { padding: 1.1mm 1.7mm; overflow-wrap: break-word; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8pt; line-height: 1.35; }
+  main img, main svg { max-width: 100% !important; max-height: 165mm; height: auto; }
+  .index { font-size: 8.5pt; }
 }

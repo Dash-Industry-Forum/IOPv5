@@ -80,6 +80,7 @@ def rewrite(text: str, up: str, docs: list[dict]) -> str:
     """Point links between the built files to the new addresses."""
     for doc in docs:
         text = text.replace(f'href="{doc["folder"]}.html', f'href="{up}{address(doc)}/draft/')
+        text = text.replace(f'href="index.html#{template.anchor(doc)}"', f'href="{up}{address(doc)}/versions/"')
         for item in versions(doc):
             text = text.replace(f'href="{html.escape(item["url"])}"', f'href="{up}{address(doc)}/{item["version"]}/"')
             text = text.replace(f">V{item['version']} (PDF)<", f">V{item['version']}<")
@@ -95,6 +96,7 @@ def assemble(dist: Path, site: Path, pdfs: Path | None) -> None:
     data = template.catalogue()
     docs = data["parts"] + data["companions"]
     write(site / "index.html", rewrite((dist / "index.html").read_text(encoding="utf-8"), "./", docs))
+    shutil.copy2(dist / template.LOGO, site / template.LOGO)
     write(site / "404.html", page("Page not found", '<h1>Page not found</h1><p>See the <a href="/IOPv5/">list of all parts</a>.</p>'))
     for doc in docs:
         folder, here = doc["folder"], site / address(doc)
