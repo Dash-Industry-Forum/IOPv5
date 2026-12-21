@@ -105,6 +105,7 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: b
 
 
 def main() -> int:
+    sys.stdout.reconfigure(errors="replace")              # Bikeshed messages have signs that a Windows console lacks
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dist", help="output directory")
     ap.add_argument("--die-on", choices=["nothing", "fatal", "link-error", "warning"],
