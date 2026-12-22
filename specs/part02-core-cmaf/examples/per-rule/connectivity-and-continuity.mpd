@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Part 2 example: dynamic multi-Period presentation with explicit addressing,
-     UTCTiming and period connectivity (Period p1 continues Adaptation Sets of p0). -->
+<!-- Part 2 per-rule negative example 'connectivity-and-continuity': expected finding P2_PERIOD_CONNECTIVITY_CONFLICT. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
      availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
      timeShiftBufferDepth="PT60S" suggestedPresentationDelay="PT6S" minBufferTime="PT2S">
@@ -36,5 +35,5 @@
     </AdaptationSet>
   </Period>
   <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="https://time.example.com/xsdate"/>
-  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-ntp:2014" value="time.example.com"/>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-head:2014" value="https://time.example.com/head"/>
 </MPD>

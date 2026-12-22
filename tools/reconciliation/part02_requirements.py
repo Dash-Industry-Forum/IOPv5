@@ -49,6 +49,7 @@ SKIP_PARA = re.compile(r"^(Note|Issue|Advisement|NOTE):", re.I)
 
 
 def plain(text: str) -> str:
+    text = re.sub(r"<sup>([^<]*)</sup>", r"^\1", text)
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"\[\[!?([^\]|]+?)(?: obsolete)?(?:\|[^\]]*)?\]\]", r"[\1]", text)
     text = text.replace("`", "").replace("**", "")

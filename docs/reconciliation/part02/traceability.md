@@ -6,7 +6,7 @@ document. Source *dash* means the sentence restates ISO/IEC 23009-1, whose 2026
 text was not available: it was not checked against the standard. Agreement says
 what the source is, not that the Working Group has agreed the sentence for IOP v5.
 
-106 active requirements; 52 retired.
+106 active requirements; 54 retired.
 
 | ID | Clause | Keywords | Requirement (start) | Source | Class | Topic | Testability | Tests | Disposition | Decision |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -36,13 +36,13 @@ what the source is, not that the Working Group has agreed the sentence for IOP v
 | P2-R026 | 9.3.7 | shall | The MPD of a dynamic presentation shall include at least one UTCTiming element that … | tm `clock-sync` | restriction | T2 | mpd | UTCTIMING_MISSING_DYNAMIC | wg | D-P2-02 |
 | P2-R027 | 9.3.7 | shall/shall | A client presenting a dynamic presentation shall synchronize its local clock according to the … | tm `clock-sync` | migrated | T2 | client |  | wg | D-P2-02 |
 | P2-R028 | 9.3.7 | shall not | A DASH client shall not use a synchronization method that is not listed in … | tm `clock-sync` | restriction | T2 | client |  | wg | D-P2-02 |
-| P2-R029 | 9.4.1 | shall | Adaptation Sets and Representations shall carry sufficient codec, profile, resolution, language, role, accessibility, content-protection, … | none | unsupported | general | mpd | AS_TYPE_MISSING, CODECS_MISSING | informative |  |
+| P2-R029 | 9.4.1 | shall | Adaptation Sets and Representations shall carry sufficient codec, profile, resolution, language, role, accessibility, content-protection, … | none | unsupported | general | mpd |  | informative |  |
 | P2-R030 | 9.4.1 | should/should | Representations in an Adaptation Set should be switchable at defined switching points and should … | v43 | migrated | general | media |  | keep |  |
 | P2-R031 | 9.4.2.1 | shall | All Representations in the same Adaptation Set shall use the same addressing mode. | tm `addressing` | migrated | T7 | mpd | ADDRESSING_MODE_MIXED | keep |  |
 | P2-R032 | 9.4.2.1 | may | Representations in different Adaptation Sets may use different addressing modes. | tm `addressing` | migrated | T7 | mpd |  | keep |  |
 | P2-R033 | 9.4.2.1 | should | Addressing mode selection should be based on the nature of the content: | tm `addressing` | migrated | T7 | not-testable |  | informative |  |
 | P2-R034 | 9.4.2.1 | may | May use simple addressing, though this comes at a cost of reduced applicability to … | tm `addressing` | migrated | T7 | not-testable |  | keep |  |
-| P2-R035 | 9.4.2.1 | shall | A SegmentTemplate-based Representation shall include all attributes and elements required by ISO/IEC 23009-1 for … | dash | restates-dash | T7 | mpd | SEGMENT_ADDRESSING_MISSING, SEGMENT_DURATION_INVALID, SEGMENT_START_NUMBER_INVALID | keep |  |
+| P2-R035 | 9.4.2.1 | shall | A SegmentTemplate-based Representation shall include all attributes and elements required by ISO/IEC 23009-1 for … | dash | restates-dash | T7 | mpd | SEGMENT_ADDRESSING_MISSING, SEGMENT_DURATION_INVALID | keep |  |
 | P2-R036 | 9.4.2.2 | shall not | Multiple Representations shall not be stored in the same CMAF track file (i.e., no … | tm `addressing-indexed` | restriction | T7 | media |  | keep |  |
 | P2-R037 | 9.4.2.2 | shall | At least one Representation/BaseURL element shall be present in the MPD, containing a URL … | tm `addressing-indexed` | migrated | T7 | mpd | INDEXED_BASEURL_MISSING | keep |  |
 | P2-R038 | 9.4.2.2 | shall | The SegmentBase@indexRange attribute shall be present in the MPD. | tm `addressing-indexed` | restriction | T7 | mpd | INDEXED_INDEXRANGE_MISSING | keep |  |
@@ -63,7 +63,6 @@ what the source is, not that the Working Group has agreed the sentence for IOP v
 | P2-R067 | 10.2.3 | shall not | Continuity shall not be signalled if the first/last sample in the Media Segment on … | tm `timing-continuity` | restriction | T4 | media |  | keep |  |
 | P2-R068 | 10.2.3 | may/shall not | Period continuity may be signalled in the MPD when the above condition is met, … | tm `timing-continuity` | migrated | T4 | mpd | PERIOD_CONNECTIVITY_CONFLICT | keep |  |
 | P2-R069 | 10.2.3 | may/shall | Clients may take advantage of any platform-specific optimizations for seamless playback that knowledge of … | tm `timing-continuity` | migrated | T4 | client |  | keep |  |
-| P2-R104 | 10.6 | shall not | For continuous CMAF multi-Period content, the Period boundary shall not require decoder reset or … | none | new-proposal | T5 | media |  | wg | D-P2-10 |
 | P2-R105 | 10.6 | should | A service offering continuous multi-Period CMAF content should ensure: | none | new-proposal | T5 | media |  | wg |  |
 | P2-R106 | 10.7 | shall | Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints, the … | v43 | new-proposal | general | mpd |  | wg | D-P2-10 |
 | P2-R107 | 10.7 | shall | Clients that claim support for the profile shall support the associated multi-Period processing rules. | none | new-proposal | general | client |  | wg |  |
@@ -89,12 +88,12 @@ what the source is, not that the Working Group has agreed the sentence for IOP v
 | P2-R129 | 14 | shall | Timecodes in stand-alone text files shall be relative to the Period start point. | tm `standalone-text-timing` | migrated | general | media |  | wg | D-P2-09 |
 | P2-R130 | 14 | shall not/shall | @presentationTimeOffset shall not be present in the Representation and shall be ignored by clients … | tm `standalone-text-timing` | migrated | general | mpd | STANDALONE_TEXT_PTO_PRESENT | wg |  |
 | P2-R131 | 15 | shall not | The @presentationDuration attribute shall not be used. | tm `timing-nonos` | restriction | T7 | mpd | FORBIDDEN_PRESENTATION_DURATION | keep |  |
-| P2-R132 | 15 | shall not | The @availabilityTimeComplete attribute shall not be used, except as specified for Low-Latency Chunked Adaptation … | tm `timing-nonos` | restriction | T1 | mpd | FORBIDDEN_AVAILABILITY_TIME_COMPLETE | wg | D-P2-01 |
+| P2-R132 | 15 | shall not | The @availabilityTimeComplete attribute shall not be used, except with the value false on a … | r8 `9.X.4.5-item5` | restriction | T1 | mpd | FORBIDDEN_AVAILABILITY_TIME_COMPLETE | wg | D-P2-01 |
 | P2-R133 | 15 | shall not | There shall not be "missing content segments" ([MPEGDASH] clause 6.2.6) in the content. | tm `timing-nonos` | restriction | T3 | mpd |  | keep |  |
 | P2-R134 | 16.1 | shall | All timescales and start times used in a DASH presentation shall be sufficiently small … | tm `timescale-constraints` | restriction | T7 | mpd-dynamic | TIMESCALE_EXCEEDS_JS_MAX, TIME_VALUE_EXCEEDS_JS_MAX | editorial |  |
 | P2-R135 | 16.2 | shall | All units expressed in MPD fields of datatype xs:duration shall be treated as fixed … | tm `xml-duration-constraints` | migrated | T7 | mpd |  | keep |  |
 | P2-R136 | 16.2 | shall not/should | MPD fields having datatype xs:duration shall not use the year and month units and … | tm `xml-duration-constraints` | restriction | T7 | mpd | XSDURATION_YEAR_MONTH | keep |  |
-| P2-R137 | 9.3.7 | shall | The @schemeIdUri of each UTCTiming element shall be one of the following: | none | new-proposal | T2 | mpd | UTCTIMING_SCHEME_INVALID | wg | D-P2-02 |
+| P2-R137 | 9.3.7 | shall | The @schemeIdUri of each UTCTiming element of the MPD shall be one of the … | tm `clock-sync` | migrated | T2 | mpd | UTCTIMING_SCHEME_INVALID | wg | D-P2-02 |
 | P2-R138 | 9.4.2.1 | shall not | Addressing modes not defined in this part shall not be used. | tm `addressing` | restriction | T7 | mpd | ADDRESSING_MODE_UNDEFINED | wg | D-P2-07 |
 | P2-R139 | 9.4.2.1 | should | Clients should support all addressing modes defined in this part. | tm `addressing` | migrated | T7 | client |  | wg | D-P2-07 |
 | P2-R140 | 9.4.2.1 | shall | Period-connected Representations shall use the same addressing mode in every Period. | tm `addressing` | restriction | T7 | mpd | CONNECTIVITY_ADDRESSING_DIFFERS | wg | D-P2-07 |
@@ -103,8 +102,7 @@ what the source is, not that the Working Group has agreed the sentence for IOP v
 | P2-R143 | 9.4.2.3 | shall not | The SegmentTemplate@eptDelta attribute shall not be present with explicit addressing. | tm `addressing-explicit` | restriction | T7 | mpd | EPTDELTA_WITH_TIMELINE | wg | D-P2-07 |
 | P2-R144 | 9.4.2.3 | may/shall not | Updates to the MPD of a dynamic presentation may add S elements, remove expired … | tm `addressing-explicit` | restriction | T7 | mpd-dynamic |  | wg | D-P2-07 |
 | P2-R145 | 9.4.2.4 | shall/shall | When simple addressing is used, the Media Segment that starts at or overlaps the … | tm `addressing-simple-inaccuracy` | restriction | T7 | media |  | wg | D-P2-07 |
-| P2-R146 | 9.4.5 | shall | Consecutive Media Segments in the same Representation shall contain consecutive media samples [MPEGCMAF], without … | tm `timing-mediasegment` | migrated | T3 | media |  | wg | D-P2-03 |
-| P2-R147 | 10.2.1 | shall not | Adaptation Sets shall not be signalled as period-connected if the set of Representations in … | tm `timing-connectivity` | restriction | T4 | mpd | CONNECTIVITY_REPRESENTATIONS_DIFFER | wg | D-P2-04 |
+| P2-R147 | 10.2.1 | shall not | Adaptation Sets shall not be signalled as period-connected if the set of Representations in … | tm `timing-connectivity` | restriction | T4 | mpd | CONNECTIVITY_AS_ID_MISSING, CONNECTIVITY_REPRESENTATIONS_DIFFER | wg | D-P2-04 |
 | P2-R148 | 10.2.1 | may | An MPD may contain unrelated Periods between Periods that contain period-connected Adaptation Sets. | tm `timing-connectivity` | migrated | T4 | mpd |  | wg | D-P2-04 |
 | P2-R149 | 10.2.1 | may | Period connectivity may be chained across any number of Periods. | tm `timing-connectivity` | migrated | T4 | mpd |  | wg | D-P2-04 |
 | P2-R150 | 10.2.1 | should | Period-connected Adaptation Sets should be signalled in the MPD as period-connected. | tm `timing-connectivity` | migrated | T4 | media |  | wg | D-P2-04 |
@@ -116,6 +114,8 @@ what the source is, not that the Working Group has agreed the sentence for IOP v
 | P2-R156 | 10.3 | should not/should | If a Media Segment overlaps a Period boundary, clients should not present the samples … | tm `timing-period-representation-alignment` | migrated | T5 | client |  | wg | D-P2-05 |
 | P2-R157 | 10.3 | may | As perfect alignment between sample and Period boundaries cannot be expected, clients may incur … | tm `timing-period-representation-alignment` | migrated | T5 | client |  | wg | D-P2-05 |
 | P2-R158 | 10.3 | shall | Every sample that a Period presents shall be decodable from the Initialization Segment and … | none | new-proposal | T5 | media |  | wg | D-P2-05 |
+| P2-R159 | 9.3.7 | may | In a low-latency service, urn:mpeg:dash:utc:http-ntp:2014 may also be used. | r8 `9.X.4.2` | new-proposal | T2 | mpd | UTCTIMING_SCHEME_INVALID | wg | D-P2-02 |
+| P2-R160 | 11.6 | shall not | The sequence of segment references provided for a Representation shall not leave gaps between … | tm `timing-segment-references` | migrated | T3 | mpd | TIMELINE_GAP, TIMELINE_OVERLAP | keep | D-P2-03 |
 
 ## Retired identifiers
 
@@ -171,5 +171,7 @@ what the source is, not that the Working Group has agreed the sentence for IOP v
 | P2-R101 | 10.5.4 | Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative, following the Timing Model examples. |
 | P2-R102 | 10.5.4 | Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative, following the Timing Model examples. |
 | P2-R103 | 10.5.5 | Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative, following the Timing Model examples. |
+| P2-R104 | 10.6 | Review S-03: removed with PC-P2-04 to PC-P2-06; the Timing Model splits Periods at any point and has no signalling for intended discontinuities |
 | P2-R122 | 11.6 | Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments contain consecutive samples; signalled gaps not permitted. |
 | P2-R123 | 11.6 | Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments contain consecutive samples; signalled gaps not permitted. |
+| P2-R146 | 9.4.5 | Review S-04: the CMAF statement is a fact, not a requirement; replaced by the Timing Model rule on segment references |

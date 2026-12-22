@@ -344,10 +344,10 @@ define new Part 2 requirements.
     <tr>
       <td>Segment addressing modes (indexed, explicit, simple)
       <td>Only the addressing modes of Part 2 are used, all Representations in an Adaptation Set use the same mode, and `@timescale` is present. Indexed addressing has a BaseURL and `SegmentBase@indexRange` and no `Initialization@sourceURL`. Explicit addressing has no `S@n`, no `SegmentTemplate@eptDelta` and a negative `S@r` only on the last `S` element. In a static presentation the SegmentTimeline covers the whole Period.
-      <td>Test assets should cover all three addressing modes with correct and incorrect `@timescale` values, mixed-mode Adaptation Sets (negative), and SegmentTimeline gaps.
+      <td>Test assets should cover all three addressing modes with correct and incorrect `@timescale` values, mixed-mode Adaptation Sets (negative), and negative cases with gaps or overlaps in the SegmentTimeline.
     <tr>
       <td>Clock synchronization (<b>UTCTiming</b>)
-      <td>Dynamic presentations include at least one <b>UTCTiming</b> element using a scheme permitted by Part 2 (`http-xsdate`, `http-iso`, `http-ntp`, `http-head`, `direct`).
+      <td>Dynamic presentations include at least one <b>UTCTiming</b> element using a scheme permitted by Part 2 (`http-xsdate`, `http-iso`, `http-head`, `direct`; also `http-ntp` in low-latency services).
       <td>Test assets should include dynamic presentations with each permitted <b>UTCTiming</b> scheme and a negative case with no <b>UTCTiming</b> element.
     <tr>
       <td>Availability window and time shift buffer
@@ -367,11 +367,11 @@ define new Part 2 requirements.
       <td>Test assets should include presentations with 90 kHz and other common timescales, plus negative cases with oversized timescale values and year/month duration units.
     <tr>
       <td>Forbidden techniques (`@presentationDuration`, `@availabilityTimeComplete`)
-      <td>`@presentationDuration` is absent, and `@availabilityTimeComplete` is absent except with the value `false` in Low-Latency Chunked Adaptation Sets of Part 4.
+      <td>`@presentationDuration` is absent, and `@availabilityTimeComplete` is absent except with the value `false` on a SegmentTemplate or BaseURL that applies to a Low-Latency Chunked Adaptation Set of Part 4.
       <td>Test assets should include negative cases with these attributes present.
     <tr>
       <td>Segment loss handling (no missing content segments)
-      <td>No Period signals "missing content segments" per [[!MPEGDASH]] clause 6.2.6, and consecutive Media Segments of a Representation have no gaps or overlaps. The second condition needs the Media Segments.
+      <td>No Period signals "missing content segments" per [[!MPEGDASH]] clause 6.2.6; the segment references of a Representation leave no gaps and do not overlap (checkable from the MPD); and consecutive Media Segments contain consecutive media samples (needs the Media Segments).
       <td>Test assets should include multi-Period presentations that correctly handle representation gaps via Period splitting, and negative cases with missing segment signalling.
     <tr>
       <td>Stand-alone text track timing (`@presentationTimeOffset` absent)
@@ -384,8 +384,9 @@ checks it lists are candidates: most are not implemented in the
 [=DASH-IF Conformance Validator=] (reviewed at commit 59d220b of its
 `development` branch, December 2026). The local validator-start tool
 `tools/validation/validate_part2_core_cmaf_mpd.py` implements the checks that can
-be decided from a single MPD, and maps each of its findings to a Part 2
-requirement identifier of `docs/reconciliation/part02/requirements.yaml`. Its
+be decided from a single MPD, and maps its findings to the Part 2 requirement
+identifiers of `docs/reconciliation/part02/requirements.yaml` where Part 2 states the
+rule; findings that check ISO/IEC 23009-1 rules directly have no identifier. Its
 positive and per-rule negative examples are in
 `specs/part02-core-cmaf/examples/`. The mapping should be reconciled with dash.js
 sample coverage and the DASH-IF Test Assets Database before being treated as a

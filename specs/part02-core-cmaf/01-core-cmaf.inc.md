@@ -189,7 +189,9 @@ profiles require CMAF, and whether the requirement covers the CMAF container onl
 also CMAF media profiles. The DASH-IF Timing Model requires CMAF-compatible
 containers and no conformance to CMAF media profiles. The clause of ISO/IEC 23009-1
 that defines the DASH profile for CMAF content has not been checked against the 2026
-edition.
+edition. The two sentences on what the mapping preserves (in this clause and in
+[[#segment-time-mapping]]) are informative descriptions; the draft stated them with
+"shall".
 
 ## CMAF to DASH Mapping Considerations ## {#mapping-considerations}
 
@@ -445,15 +447,16 @@ Clock synchronization mechanisms are described by <b>UTCTiming</b> elements in t
 
 The MPD of a dynamic presentation <span class=modal-keyword>shall</span> include at least one <b>UTCTiming</b> element that defines a clock synchronization mechanism. If several <b>UTCTiming</b> elements are listed, their order is the order of preference [[!MPEGDASH]].
 
-The `@schemeIdUri` of each <b>UTCTiming</b> element <span class=modal-keyword>shall</span> be one of the following:
+The `@schemeIdUri` of each <b>UTCTiming</b> element of the MPD <span class=modal-keyword>shall</span> be one of the following:
 
 - `urn:mpeg:dash:utc:http-xsdate:2014`
 - `urn:mpeg:dash:utc:http-iso:2014`
-- `urn:mpeg:dash:utc:http-ntp:2014`
 - `urn:mpeg:dash:utc:http-head:2014`
 - `urn:mpeg:dash:utc:direct:2014`
 
-Part 4 restricts low-latency services to schemes with millisecond accuracy.
+In a low-latency service, `urn:mpeg:dash:utc:http-ntp:2014` <span class=modal-keyword>may</span> also be used. Part 4
+restricts low-latency services to `http-xsdate`, `http-iso` and `http-ntp`, which
+provide millisecond accuracy.
 
 A client presenting a dynamic presentation <span class=modal-keyword>shall</span> synchronize its local clock according to the <b>UTCTiming</b> elements in the MPD and <span class=modal-keyword>shall</span> emit a warning or error to application developers when clock synchronization fails, no <b>UTCTiming</b> elements are defined, or none of the referenced clock synchronization mechanisms is supported by the client.
 
@@ -461,7 +464,7 @@ A DASH client <span class=modal-keyword>shall not</span> use a synchronization m
 
 Advisement: The use of a "default time source" by DASH clients is not allowed, because it often hides interoperability problems and introduces inconsistent behaviour due to device clock differences.
 
-Issue: Proposed change PC-P2-02, Working Group decision D-P2-02. The rules follow the DASH-IF Timing Model. The list of schemes is the union of the Timing Model list and the low-latency change request r8, without `urn:mpeg:dash:utc:ntp:2014`, which web clients cannot use. Part 4 differs: it makes <b>UTCTiming</b> a "should", lists six schemes, and tells clients to use the system clock when the MPD has no <b>UTCTiming</b>. Part 4 needs to follow the decision.
+Issue: Proposed change PC-P2-02, Working Group decision D-P2-02. The rules follow the DASH-IF Timing Model, including its list of four schemes. `http-ntp` is added for low-latency services only, as in the low-latency change request r8. IOP v4.3 also listed `urn:mpeg:dash:utc:ntp:2014` and `http-ntp`, noting that an NTP client "may be non-trivial, especially in browser-based clients". Part 4 differs: it makes <b>UTCTiming</b> a "should", lists six schemes, and tells clients to use the system clock when the MPD has no <b>UTCTiming</b>. Part 4 needs to follow the decision. The rule covers <b>UTCTiming</b> elements that are children of the MPD element; whether it also applies to <b>UTCTiming</b> in <b>ProducerReferenceTime</b> is open.
 
 See Part 4 for detailed requirements on clock synchronization in live services. See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for comprehensive discussion of clock synchronization.
 
@@ -616,6 +619,8 @@ The value of `S@r` is nonnegative, except for the last `S` element, which <span 
 negative value, indicating that the repeated segment references continue up to a
 Media Segment that ends at or overlaps the Period end point [[!MPEGDASH]].
 
+The <code><b>SegmentTemplate</b>@duration</code> attribute is not present [[DASHIF-TIMING]].
+
 The `S@n` attribute <span class=modal-keyword>shall not</span> be used: segment numbers form a continuous sequence
 starting with <code><b>SegmentTemplate</b>@startNumber</code>.
 
@@ -631,7 +636,12 @@ existing `S` elements.
 Issue: Proposed change PC-P2-07, Working Group decision D-P2-07. These rules, and the
 rules on addressing modes in [[#segment-information-general]] and on Period start
 and end in [[#simple-addressing]], come from the DASH-IF Timing Model and were not
-carried over into the draft.
+carried over into the draft. Not carried over yet: the Timing Model rules on
+unnecessary segment references and on the structure of the index segment. Open:
+whether the SegmentTimeline and SegmentTemplate features added by later editions of
+ISO/IEC 23009-1 (for example `S@k`, `S@p`, <b>Pattern</b> and
+<code><b>SegmentTemplate</b>@endNumber</code>) fall under "addressing modes not
+defined in this part".
 
 Explicit addressing is particularly suitable for:
 
@@ -715,8 +725,9 @@ information <span class=modal-keyword>shall</span> be consistent with the media 
 For each Segment, the media presentation time is derived from media timestamps,
 `@timescale`, `@presentationTimeOffset`, and the Period start.
 
-Consecutive Media Segments in the same Representation <span class=modal-keyword>shall</span> contain consecutive
-media samples [[!MPEGCMAF]], without gaps or overlaps on the sample timeline.
+Media Segments contain one or more consecutive media samples, and consecutive
+Media Segments in the same Representation contain consecutive media samples
+[[!MPEGCMAF]].
 
 # CMAF to DASH Mappings # {#cmaf-to-dash}
 
@@ -813,7 +824,7 @@ Period transition in a period-connected Adaptation Set.
 Clients <span class=modal-keyword>should</span> ensure seamless playback of period-connected Adaptation Sets in
 consecutive Periods. Clients unable to ensure seamless playback <span class=modal-keyword>may</span> incur some
 amount of time shift at the Period transition point, provided that the resulting
-time shift is permitted by the timing model.
+time shift is permitted by this part.
 
 Note: The exact mechanism that ensures seamless playback depends on client
 capabilities and is implementation-specific. A shared Media Segment that overlaps
@@ -875,7 +886,8 @@ present Media Segments only partially, depending on the client platform, the typ
 media samples and the dependencies between samples.
 
 As perfect alignment between sample and Period boundaries cannot be expected,
-clients <span class=modal-keyword>may</span> incur a small time shift in either direction when playing a dynamic
+clients <span class=modal-keyword>may</span> incur a small time shift in either direction (within the extents
+permitted by this part) when playing a dynamic
 presentation and moving into or out of a Period whose boundary is not aligned with
 sample boundaries.
 
@@ -887,7 +899,10 @@ samples that only another Period references.
 
 Issue: Proposed change PC-P2-05, Working Group decision D-P2-05. The client rules
 follow the DASH-IF Timing Model. The decodability rule is new: it states what
-"Periods are self-contained" ([[#period-timing-general]]) means for decoding. The
+"Periods are self-contained" ([[#period-timing-general]]) means for decoding. It is a
+proposal of the editors, not text from a source, and the Working Group needs to
+check it against content with open GOP structures, where the leading samples of a
+Media Segment depend on the previous Media Segment. The
 draft text it replaces had no source, allowed samples to depend on samples of the
 previous Period, which contradicts [[#period-timing-general]], and required
 continuous presentation times and random access points at Period boundaries, which
@@ -1024,19 +1039,18 @@ become informative and follow the examples of the DASH-IF Timing Model
 source: Period boundaries at random access points, decoder reset, and no sample
 dependencies across a boundary for "period-disconnected" Periods, together with
 requirements that cannot be tested (for example "decision criteria shall be
-clearly defined"). The Timing Model splits Periods at any point; random access is
-provided by the start of the Media Segment that overlaps the Period start.
+clearly defined"). The Timing Model splits Periods at any point.
 
 ## Good Multi-Period CMAF Content ## {#good-multi-period}
 
 Multi-Period content is common for ad insertion, program boundaries, blackout
-replacement, and service operations. For continuous CMAF multi-Period content,
-the Period boundary <span class=modal-keyword>shall not</span> require decoder reset or visible/audible disruption
-unless such discontinuity is intentionally signalled and expected by the service.
+replacement, and service operations. Periods can start and end at any point
+([[#period-splitting]]); continuity of an Adaptation Set across Periods is signalled
+with period connectivity or period continuity ([[#period-connectivity]],
+[[#period-continuity]]).
 
 A service offering continuous multi-Period CMAF content <span class=modal-keyword>should</span> ensure:
 
-- Period boundaries align with random access points for the affected media;
 - decoder configurations are compatible across Periods where continuity is
     expected;
 - the same media component semantics are preserved across adjacent Periods; and
@@ -1048,6 +1062,11 @@ Multi-Period CMAF Content, including continuous CMAF multi-Period content,
 service-offering requirements, client-processing requirements, and profile
 signalling. This draft captures the core intent only; the detailed profile text
 must be completed with Part 5 ad-insertion alignment. [GROUNDED_BY=dashif-iop-v5-part2-draft#73..#93]
+Following proposals PC-P2-04 to PC-P2-06, the draft's requirements that Period
+boundaries align with random access points and that a Period boundary does not
+require a decoder reset "unless such discontinuity is intentionally signalled" are
+removed: the Timing Model splits Periods at any point and has no signalling for
+intended discontinuities.
 
 ## Multi-Period Content Profile Signalling ## {#multi-period-profile-signalling}
 
@@ -1140,16 +1159,17 @@ ISO/IEC 23009-1 and any applicable DASH-IF part.
 ## Gaps and Discontinuities ## {#gap-handling}
 
 An MPD can express gaps, for example with a SegmentTimeline whose `S@t` value lies
-after the end of the previous Media Segment. This part does not permit gaps within a
-Representation: every Representation covers its Period with Media Segments
-([[#necessary-references-static]], [[#necessary-references-dynamic]]), and
-consecutive Media Segments contain consecutive media samples
-([[#segment-time-mapping]]). Periods are consecutive, so there are no gaps between
-Periods either.
+after the end of the previous Media Segment. The sequence of segment references
+provided for a Representation <span class=modal-keyword>shall not</span> leave gaps between Media Segments or define
+overlapping Media Segments [[DASHIF-TIMING]]. Every Representation also covers its
+Period with Media Segments ([[#necessary-references-static]],
+[[#necessary-references-dynamic]]), and consecutive Media Segments contain
+consecutive media samples ([[#segment-time-mapping]]). Periods are consecutive, so
+there are no gaps between Periods either.
 
 If media is lost, the service applies one of the techniques in
-[[#segment-loss-handling]]. A sample timeline can be discontinuous only at a Period
-boundary ([[#period-connectivity]]).
+[[#segment-loss-handling]]. For discontinuities of the sample timeline between
+Periods, see [[#period-connectivity]].
 
 A client <span class=modal-keyword>shall not</span> infer media availability in an interval that is not signalled by
 the MPD or media data.
@@ -1158,7 +1178,7 @@ Issue: Proposed change PC-P2-03, Working Group decision D-P2-03. The draft allow
 signalled gaps here, but forbade them in [[#necessary-references-static]],
 [[#necessary-references-dynamic]], [[#segment-loss-handling]] and
 [[#forbidden-techniques]], following the DASH-IF Timing Model. This text keeps the
-prohibition. Parts 3 and 4 still name gap signalling as a use of SegmentTimeline and
+prohibition and states the Timing Model rule on segment references. Parts 3 and 4 still name gap signalling as a use of SegmentTimeline and
 need to follow the decision. Client behaviour when a service violates the rule is not
 specified yet.
 
@@ -1256,9 +1276,10 @@ listed here:
 
 - The `@presentationDuration` attribute <span class=modal-keyword>shall not</span> be used. This information
     serves no purpose under the interoperable timing model.
-- The `@availabilityTimeComplete` attribute <span class=modal-keyword>shall not</span> be used, except as specified
-    for Low-Latency Chunked Adaptation Sets in Part 4. Outside those Adaptation Sets,
-    the concept of "incomplete but available" Media Segments that this attribute
+- The `@availabilityTimeComplete` attribute <span class=modal-keyword>shall not</span> be used, except with the value
+    `false` on a <b>SegmentTemplate</b> or <b>BaseURL</b> element that applies to a
+    Low-Latency Chunked Adaptation Set as defined in Part 4. Outside those Adaptation
+    Sets, the concept of "incomplete but available" Media Segments that this attribute
     enables is not part of the interoperable timing model.
 - There <span class=modal-keyword>shall not</span> be "missing content segments" ([[!MPEGDASH]] clause 6.2.6) in
     the content. If content is lost during processing, the expectation is that the
@@ -1269,9 +1290,13 @@ listed here:
 
 Issue: Proposed change PC-P2-01, Working Group decision D-P2-01. The draft forbade
 `@availabilityTimeComplete` for all services, following the DASH-IF Timing Model.
-The agreed change request r8 requires it, set to `false`, for chunked low-latency
-Adaptation Sets. Part 4 still has to settle where the attribute is placed (Adaptation
-Set or Representation, see the availability window rule in Part 4) and its value.
+The low-latency change request r8 (clause 9.X.4.5, item 5) requires the attribute,
+set to `false`, for Low-Latency Chunked Adaptation Sets, and names it as an
+attribute of the Adaptation Set or the Representation. In the MPD schema the
+attribute exists only on <b>SegmentBase</b>, <b>SegmentTemplate</b>,
+<b>SegmentList</b> and <b>BaseURL</b>, so the exception names those elements. Part 4
+defines Low-Latency Chunked Adaptation Sets but does not include the r8 rules for
+this attribute yet; Part 4 and this exception need to be agreed together.
 
 # Timing Constraints # {#timing-constraints}
 
@@ -1314,7 +1339,8 @@ The following work items remain before Part 2 can be considered complete:
   <tbody>
     <tr><td>Overview clause<td>Drafted<td>`dashif-iop-v5-part2-draft#10`<td>Replace the draft's "To be done" with reviewed overview text.
     <tr><td>CMAF structural model figure<td>Open<td>`dashif-iop-v5-part2-draft#13..#17`<td>Redraw the CMAF content model as a clean diagram or table.
-    <tr><td>SegmentTemplate parameter table<td>Open<td>`dashif-iop-v5-part2-draft#45..#51`<td>Recreate Table 5 (M/O/defaults for Number+Duration, Number+SegmentTimeline, Time+SegmentTimeline).
+    <tr><td>SegmentTemplate parameter table<td>Open<td>`dashif-iop-v5-part2-draft#45..#51`<td>Recreate Table 5 (M/O/defaults for Number+Duration, Time+Duration, Number+SegmentTimeline, Time+SegmentTimeline).
+    <tr><td>ISO/IEC 23009-1 clause numbers<td>Open<td>[[!MPEGDASH]]<td>The references now name the 2026 edition; the cited clause numbers come from earlier editions (several through the Timing Model, which is based on the 4th edition) and need to be checked against the 2026 text.
     <tr><td>Segment-list computation formulae<td>Partial<td>`dashif-iop-v5-part2-draft#46..#51`; `dashif-iop-v4-3#75..#80`<td>Carry over only formulae that add interoperability value beyond current MPEG-DASH.
     <tr><td>Subsegment information<td>Partial<td>`dashif-iop-v5-part2-draft#52..#56`<td>Complete relationship to CMAF chunks and Part 4 low-latency.
     <tr><td>Good Multi-Period CMAF Content<td>Proposed<td>`dashif-iop-v5-part2-draft#73..#93`; `dashif-iop-v4-3#90`; [[DASHIF-TIMING]]<td>Period connectivity, samples on Period boundaries and Period splitting follow the Timing Model (proposals PC-P2-04 to PC-P2-06, decisions D-P2-04 to D-P2-06). Profile signalling remains open (D-P2-10); align with Part 5.
@@ -1335,6 +1361,6 @@ The following work items remain before Part 2 can be considered complete:
   <caption>Part 2 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
-    <tr><td>0.2<td>2026-12-23<td>Reconciled the requirements with the DASH-IF Timing Model, IOP v4.3 and the low-latency change request r8, with an inventory of stable requirement identifiers (`docs/reconciliation/part02/requirements.yaml`). Editorial corrections: Media Header Box, RFC 9110 byte ranges, 2<sup>53</sup> − 1, image text alternatives and keyword markup. Proposed changes PC-P2-01 to PC-P2-08 for Working Group decision, each marked by an Issue.
+    <tr><td>0.2<td>2026-12-23<td>Reconciled the requirements with the DASH-IF Timing Model, IOP v4.3 and the low-latency change request r8, with an inventory of stable requirement identifiers (`docs/reconciliation/part02/requirements.yaml`). Editorial corrections: RFC 9110 byte ranges, image text alternatives and keyword markup. Corrections that change the text's meaning: Media Header Box instead of Track Header Box, 2<sup>53</sup> − 1 instead of 2<sup>53</sup>, and dated references to the 2026 editions of ISO/IEC 23009-1 and ISO/IEC 14496-12 (clause numbers not yet re-checked). Proposed changes PC-P2-01 to PC-P2-08 for Working Group decision, each marked by an Issue.
     <tr><td>0.1<td>Initial<td>Consolidated initial Bikeshed draft from the Part 2 working draft and carried-over v4.3 timing/on-demand/multi-period basics; added explicit open issues.
 </table>

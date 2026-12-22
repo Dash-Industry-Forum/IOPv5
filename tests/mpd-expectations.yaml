@@ -19,79 +19,117 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/valid-dynamic-multiperiod.mpd: {}
   specs/part02-core-cmaf/examples/valid-low-latency-chunked.mpd: {}
   specs/part02-core-cmaf/examples/valid-indexed.mpd: {}
-  specs/part02-core-cmaf/examples/per-rule/utctiming-missing.mpd:
+  specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd:
     errors:
-    - P2_UTCTIMING_MISSING_DYNAMIC
-  specs/part02-core-cmaf/examples/per-rule/utctiming-scheme-ntp.mpd:
+    - P2_ADDRESSING_MODE_MIXED
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-period-level.mpd:
     errors:
-    - P2_UTCTIMING_SCHEME_INVALID
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-true.mpd:
     errors:
     - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-offset.mpd:
     errors:
     - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
-  specs/part02-core-cmaf/examples/per-rule/presentation-duration.mpd:
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-producer-reference-time.mpd:
     errors:
-    - P2_FORBIDDEN_PRESENTATION_DURATION
-  specs/part02-core-cmaf/examples/per-rule/static-minimum-update-period.mpd:
-    errors:
-    - P2_STATIC_MUP_PRESENT
-  specs/part02-core-cmaf/examples/per-rule/segment-list.mpd:
-    errors:
-    - P2_ADDRESSING_MODE_MIXED
-    - P2_ADDRESSING_MODE_UNDEFINED
-  specs/part02-core-cmaf/examples/per-rule/indexed-indexrange-missing.mpd:
-    errors:
-    - P2_INDEXED_INDEXRANGE_MISSING
-  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-missing.mpd:
-    errors:
-    - P2_INDEXED_BASEURL_MISSING
-  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-sourceurl.mpd:
-    errors:
-    - P2_INDEXED_INIT_SOURCEURL
-  specs/part02-core-cmaf/examples/per-rule/indexed-timescale-missing.mpd:
-    errors:
-    - P2_TIMESCALE_MISSING
-  specs/part02-core-cmaf/examples/per-rule/template-variable-missing.mpd:
-    errors:
-    - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
-  specs/part02-core-cmaf/examples/per-rule/timeline-s-n.mpd:
-    errors:
-    - P2_S_N_PRESENT
-  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-not-last.mpd:
-    errors:
-    - P2_S_R_NEGATIVE_NOT_LAST
-  specs/part02-core-cmaf/examples/per-rule/timeline-eptdelta.mpd:
-    errors:
-    - P2_EPTDELTA_WITH_TIMELINE
-  specs/part02-core-cmaf/examples/per-rule/timeline-time-exceeds-safe-integer.mpd:
-    errors:
-    - P2_TIME_VALUE_EXCEEDS_JS_MAX
-  specs/part02-core-cmaf/examples/per-rule/connectivity-period-unknown.mpd:
-    errors:
-    - P2_CONNECTIVITY_PERIOD_UNKNOWN
-  specs/part02-core-cmaf/examples/per-rule/connectivity-representations-differ.mpd:
-    errors:
-    - P2_CONNECTIVITY_REPRESENTATIONS_DIFFER
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
   specs/part02-core-cmaf/examples/per-rule/connectivity-addressing-differs.mpd:
     errors:
     - P2_CONNECTIVITY_ADDRESSING_DIFFERS
   specs/part02-core-cmaf/examples/per-rule/connectivity-and-continuity.mpd:
     errors:
     - P2_PERIOD_CONNECTIVITY_CONFLICT
+  specs/part02-core-cmaf/examples/per-rule/connectivity-period-unknown.mpd:
+    errors:
+    - P2_CONNECTIVITY_PERIOD_UNKNOWN
+  specs/part02-core-cmaf/examples/per-rule/connectivity-representations-differ.mpd:
+    errors:
+    - P2_CONNECTIVITY_REPRESENTATIONS_DIFFER
+  specs/part02-core-cmaf/examples/per-rule/dynamic-first-period-negative-start.mpd:
+    errors:
+    - P2_DYNAMIC_FIRST_PERIOD_START
+  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-adaptation-set-level.mpd:
+    errors:
+    - P2_INDEXED_BASEURL_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-missing.mpd:
+    errors:
+    - P2_INDEXED_BASEURL_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-indexrange-missing.mpd:
+    errors:
+    - P2_INDEXED_INDEXRANGE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-sourceurl.mpd:
+    errors:
+    - P2_INDEXED_INIT_SOURCEURL
+  specs/part02-core-cmaf/examples/per-rule/indexed-timescale-missing.mpd:
+    errors:
+    - P2_TIMESCALE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/mpd-duration-mismatch.mpd:
+    errors:
+    - P2_MPD_DURATION_MISMATCH
+  specs/part02-core-cmaf/examples/per-rule/period-overlap.mpd:
+    errors:
+    - P2_PERIOD_OVERLAP
+  specs/part02-core-cmaf/examples/per-rule/period-zero-duration.mpd:
+    errors:
+    - P2_PERIOD_ZERO_DURATION
+  specs/part02-core-cmaf/examples/per-rule/presentation-duration.mpd:
+    errors:
+    - P2_FORBIDDEN_PRESENTATION_DURATION
+  specs/part02-core-cmaf/examples/per-rule/segment-list.mpd:
+    errors:
+    - P2_ADDRESSING_MODE_UNDEFINED
+  specs/part02-core-cmaf/examples/per-rule/standalone-text-presentation-time-offset.mpd:
+    errors:
+    - P2_STANDALONE_TEXT_PTO_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/static-dynamic-only-attribute.mpd:
+    warnings:
+    - P2_STATIC_DYNAMIC_ATTRIBUTE
+  specs/part02-core-cmaf/examples/per-rule/static-first-period-start.mpd:
+    errors:
+    - P2_STATIC_FIRST_PERIOD_START
+  specs/part02-core-cmaf/examples/per-rule/static-minimum-update-period.mpd:
+    errors:
+    - P2_STATIC_MUP_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/template-variable-missing.mpd:
+    errors:
+    - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/timeline-eptdelta.mpd:
+    errors:
+    - P2_EPTDELTA_WITH_TIMELINE
+  specs/part02-core-cmaf/examples/per-rule/timeline-gap.mpd:
+    errors:
+    - P2_TIMELINE_GAP
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-not-last.mpd:
+    errors:
+    - P2_S_R_NEGATIVE_NOT_LAST
+  specs/part02-core-cmaf/examples/per-rule/timeline-overlap.mpd:
+    errors:
+    - P2_TIMELINE_OVERLAP
   specs/part02-core-cmaf/examples/per-rule/timeline-period-not-covered.mpd:
     errors:
     - P2_TIMELINE_PERIOD_NOT_COVERED
   specs/part02-core-cmaf/examples/per-rule/timeline-period-start-not-covered.mpd:
     errors:
     - P2_TIMELINE_PERIOD_NOT_COVERED
-  specs/part02-core-cmaf/examples/per-rule/mpd-duration-mismatch.mpd:
+  specs/part02-core-cmaf/examples/per-rule/timeline-s-n.mpd:
     errors:
-    - P2_MPD_DURATION_MISMATCH
-  specs/part02-core-cmaf/examples/per-rule/dynamic-first-period-negative-start.mpd:
+    - P2_S_N_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/timeline-time-exceeds-safe-integer.mpd:
     errors:
-    - P2_DYNAMIC_FIRST_PERIOD_START
+    - P2_TIME_VALUE_EXCEEDS_JS_MAX
+  specs/part02-core-cmaf/examples/per-rule/timeline-with-duration.mpd:
+    warnings:
+    - P2_TIMELINE_WITH_DURATION
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
+  specs/part02-core-cmaf/examples/per-rule/utctiming-missing.mpd:
+    errors:
+    - P2_UTCTIMING_MISSING_DYNAMIC
+  specs/part02-core-cmaf/examples/per-rule/utctiming-scheme-ntp.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
   specs/part02-core-cmaf/examples/per-rule/xsduration-month.mpd:
     errors:
     - P2_XSDURATION_YEAR_MONTH
