@@ -76,7 +76,7 @@ For the purposes of this document, the terms and definitions in ISO/IEC 23009-1
 : <dfn export>CMAF Segment</dfn>
 :: A CMAF addressable media object, analogous in DASH to a Media Segment.
 : <dfn export>CMAF Chunk</dfn>
-:: A CMAF sub-segment object that <span class=modal-keyword>may</span> be made available progressively; relevant
+:: A CMAF sub-segment object that can be made available progressively; relevant
     for low-latency services in Part 4.
 : <dfn export>Good Multi-Period CMAF Content</dfn>
 :: Multi-Period DASH content whose Period boundaries and CMAF Track structure
@@ -130,14 +130,6 @@ cross-reference of terms commonly found causing confusion:
       <td>
       <td>segment index box (`sidx`)
 </table>
-
-Note: ISO/IEC 23009-1 [[!MPEGDASH]] has the concept of "segment" (URL-addressable
-media object) and "subsegment" (byte range of URL-addressable media object),
-whereas ISO/IEC 23000-19 [[!MPEGCMAF]] does not make such a distinction. This
-document uses CMAF terminology, with the term "segment" in this document being
-equivalent to "CMAF segment". The term "segment" in this document may be
-equivalent to either "segment" or "subsegment" in ISO/IEC 23009-1, depending on
-the addressing mode used.
 
 ## Symbols and Abbreviations ## {#symbols-abbreviations}
 
@@ -276,7 +268,7 @@ samples:
    associate related Representations and decorate them with metadata.
 
 <figure>
-  <img src="images/BasicMpdElements.png">
+  <img src="images/BasicMpdElements.png" alt="The primary contents of a Media Presentation, described by an MPD.">
   <figcaption>The primary contents of a Media Presentation, described by an MPD.</figcaption>
 </figure>
 
@@ -291,7 +283,7 @@ the zero point of the MPD timeline, though often indirectly (being relative to t
 previous Period).
 
 <figure>
-  <img src="images/PeriodsMakeTheMpd.png">
+  <img src="images/PeriodsMakeTheMpd.png" alt="An MPD defines a collection of consecutive non-overlapping Periods.">
   <figcaption>An MPD defines a collection of consecutive non-overlapping Periods.</figcaption>
 </figure>
 
@@ -357,7 +349,7 @@ The MPD describes each representation using a <b>Representation</b> element. For
 The samples within a representation exist on a linear <dfn export>sample timeline</dfn> defined by the encoder that creates the samples. Sample timelines are mapped onto the MPD timeline by metadata stored in or referenced by the MPD (see ISO/IEC 23009-1 [[!MPEGDASH]] clause 7.3.2).
 
 <figure>
-	<img src="images/TimelineAlignment.png">
+	<img src="images/TimelineAlignment.png" alt="A sample timeline is mapped onto the MPD timeline based on parameters defined in the MPD, relating the media samples provided by a representation to the portion of the MPD timeline covered by the period that references the representation.">
 	<figcaption>A sample timeline is mapped onto the MPD timeline based on parameters defined in the MPD, relating the media samples provided by a representation to the portion of the MPD timeline covered by the period that references the representation.</figcaption>
 </figure>
 
@@ -368,7 +360,7 @@ The same sample timeline <span class=modal-keyword>shall</span> be shared by all
 A sample timeline is measured in <dfn export>timescale units</dfn> defined as a number of units per second. This value (the <dfn export>timescale</dfn>) <span class=modal-keyword>shall</span> be present in the MPD as <code><b>SegmentTemplate</b>@timescale</code> or <code><b>SegmentBase</b>@timescale</code> (depending on the addressing mode).
 
 <figure>
-	<img src="images/PresentationTimeOffset.png">
+	<img src="images/PresentationTimeOffset.png" alt="@presentationTimeOffset is the key component in establishing the relationship between the MPD timeline and a sample timeline.">
 	<figcaption>`@presentationTimeOffset` is the key component in establishing the relationship between the MPD timeline and a sample timeline.</figcaption>
 </figure>
 
@@ -389,7 +381,7 @@ Each segment reference addresses a media segment that corresponds to a specific 
 In a static presentation, a representation <span class=modal-keyword>shall</span> provide enough media segments to cover the entire time span of the period.
 
 <figure>
-	<img src="images/StaticMpdMustBeCovered.png">
+	<img src="images/StaticMpdMustBeCovered.png" alt="In a static presentation, the entire period must be covered with media segments.">
 	<figcaption>In a static presentation, the entire period must be covered with media segments.</figcaption>
 </figure>
 
@@ -398,7 +390,7 @@ In a static presentation, a representation <span class=modal-keyword>shall</span
 In a dynamic presentation, a representation <span class=modal-keyword>shall</span> provide enough media segments to cover the time span of the period that intersects with the time shift buffer at any point during the MPD validity duration.
 
 <figure>
-	<img src="images/MandatorySegmentReferencesInDynamicMpd.png">
+	<img src="images/MandatorySegmentReferencesInDynamicMpd.png" alt="In a dynamic presentation, the time shift buffer and MPD validity duration determine the set of required segment references for each representation.">
 	<figcaption>In a dynamic presentation, the time shift buffer and MPD validity duration determine the set of required segment references for each representation.</figcaption>
 </figure>
 
@@ -413,7 +405,7 @@ See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for detailed d
 Some encoders experience clock drift - they do not produce exactly 1 second worth of output per 1 second of input, either stretching or compressing the sample timeline with respect to the MPD timeline.
 
 <figure>
-	<img src="images/ClockDrift.png">
+	<img src="images/ClockDrift.png" alt="Comparison of an encoder correctly tracking wall clock time (blue) and an encoder with a clock that runs too slowly (yellow), leading it to produce fewer seconds of content than expected.">
 	<figcaption>Comparison of an encoder correctly tracking wall clock time (blue) and an encoder with a clock that runs too slowly (yellow), leading it to produce fewer seconds of content than expected.</figcaption>
 </figure>
 
@@ -498,6 +490,7 @@ Addressing mode selection <span class=modal-keyword>should</span> be based on th
   <thead><tr><th>Mode<th>Addressing<th>Timeline information<th>Typical use
   <tbody>
     <tr><td>Number + Duration<td>`$Number$`<td>`@duration`<td>Regular Segment duration.
+    <tr><td>Time + Duration<td>`$Time$`<td>`@duration`<td>Regular Segment duration with media-time addressing; see [[#simple-addressing]] for the value and `@eptDelta`.
     <tr><td>Number + SegmentTimeline<td>`$Number$`<td><b>SegmentTimeline</b><td>Variable durations or gaps with sequence-number addressing.
     <tr><td>Time + SegmentTimeline<td>`$Time$`<td><b>SegmentTimeline</b><td>Media-time addressing; accurate timeline signalling.
 </table>
@@ -524,7 +517,7 @@ Segments.
 Note: This addressing mode is sometimes called "SegmentBase" in other documents.
 
 <figure>
-  <img src="images/IndexedAddressing.png">
+  <img src="images/IndexedAddressing.png" alt="Indexed addressing is based on an index segment that references all Media Segments.">
   <figcaption>Indexed addressing is based on an index segment that references all Media Segments.</figcaption>
 </figure>
 
@@ -540,18 +533,17 @@ containing a URL pointing to the CMAF track file.
 
 The <code><b>SegmentBase</b>@indexRange</code> attribute <span class=modal-keyword>shall</span> be present in the MPD. The value of
 this attribute identifies the byte range of the index segment in the CMAF track
-file [[!MPEGDASH]]. The value is a `byte-range-spec` as defined in [[!RFC7233 obsolete]],
-referencing a single range of bytes.
+file [[!MPEGDASH]]. The value is an `int-range` as defined in [[!RFC9110]] (formerly
+`byte-range-spec` in RFC 7233), referencing a single range of bytes.
 
 The <code><b>SegmentBase</b>@timescale</code> attribute <span class=modal-keyword>shall</span> be present and its value <span class=modal-keyword>shall</span> match
 the value of the `timescale` field in the index segment (in the [[!ISOBMFF]]
 `sidx` box) and the value of the `timescale` field in the Initialization Segment
-(in the `tkhd` box [[!ISOBMFF]]).
+(in the Media Header Box `mdhd` [[!ISOBMFF]]).
 
 The `SegmentBase/Initialization@range` attribute <span class=modal-keyword>shall</span> identify the byte range of
-the Initialization Segment in the CMAF track file. The value is a
-`byte-range-spec` as defined in [[!RFC7233 obsolete]], referencing a single range of
-bytes. The <code><b>Initialization</b>@sourceURL</code> attribute <span class=modal-keyword>shall not</span> be used.
+the Initialization Segment in the CMAF track file. The value is an
+`int-range` as defined in [[!RFC9110]], referencing a single range of bytes. The <code><b>Initialization</b>@sourceURL</code> attribute <span class=modal-keyword>shall not</span> be used.
 
 Indexed addressing enables all data associated with a single Representation to be
 stored in a single CMAF track file from which byte ranges are served to clients
@@ -630,8 +622,8 @@ Either the `$Time$` or `$Number$` template variable <span class=modal-keyword>sh
 - If using `$Time$` addressing, the template value for each segment reference is
   the segment start point on the sample timeline minus `@eptDelta` [[!MPEGDASH]]
 
-The `@eptDelta` attribute <span class=modal-keyword>may</span> be used to adjust the Period start point relative
-to the first Media Segment. The `@eptDelta` attribute <span class=modal-keyword>shall</span> be present if its
+The `@eptDelta` attribute indicates the offset of the first Media Segment relative to
+the Period start point. The `@eptDelta` attribute <span class=modal-keyword>shall</span> be present if its
 value is not zero.
 
 Note: `@eptDelta` is expressed as an offset from the Period start point to the
@@ -650,8 +642,9 @@ A DASH client derives the Segment list for a Representation from the MPD. For
 <b>SegmentTimeline</b>-based addressing, the sequence is derived from the ordered `S`
 elements and their `@t`, `@d`, and `@r` values.
 
-For `$Time$` addressing, the value substituted into the URL is the media time of
-the Segment as signalled by the SegmentTimeline. For `$Number$` addressing, the
+For `$Time$` addressing, the value substituted into the URL is the segment start point
+on the sample timeline: as signalled by the SegmentTimeline for explicit addressing,
+and as defined in [[#simple-addressing]] for simple addressing. For `$Number$` addressing, the
 value substituted into the URL is the segment number starting at `@startNumber`.
 
 Issue: Reconstruct the full Part 2 draft Table 5 (mandatory/optional/default
@@ -715,7 +708,7 @@ For period-connected presentations:
 - Clients <span class=modal-keyword>may</span> perform seamless switching at the Period boundary.
 
 <figure>
-  <img src="images/PeriodConnectivity.png">
+  <img src="images/PeriodConnectivity.png" alt="Period connectivity allows continuous playback across Period boundaries when media characteristics and timing are compatible.">
   <figcaption>Period connectivity allows continuous playback across Period
   boundaries when media characteristics and timing are compatible.</figcaption>
 </figure>
@@ -738,7 +731,7 @@ such cases:
   constraints.
 
 <figure>
-  <img src="images/SegmentOverlapOnPeriodConnectivity.png">
+  <img src="images/SegmentOverlapOnPeriodConnectivity.png" alt="Segments may span Period boundaries in period-connected presentations, requiring careful timing coordination.">
   <figcaption>Segments may span Period boundaries in period-connected
   presentations, requiring careful timing coordination.</figcaption>
 </figure>
@@ -758,13 +751,13 @@ client is expected to be able to continue seamless playback by merely appending
 Media Segments from the new Period, without any reconfiguration at the Period
 boundary.
 
-Continuity <span class=modal-keyword>shall</span> not be signalled if the first/last sample in the Media Segment
+Continuity <span class=modal-keyword>shall not</span> be signalled if the first/last sample in the Media Segment
 on the Period boundary does not exactly start/end on the Period boundary. This
 cannot be expected to be generally true, as Period boundaries are often an
 editorial decision independent of the Media Segment and sample layout.
 
 Period continuity <span class=modal-keyword>may</span> be signalled in the MPD when the above condition is met,
-in which case period connectivity <span class=modal-keyword>shall</span> not be simultaneously signalled on the
+in which case period connectivity <span class=modal-keyword>shall not</span> be simultaneously signalled on the
 same Representation. Continuity implies connectivity [[!MPEGDASH]].
 
 The signalling of period continuity is the same as for period connectivity, except
@@ -795,7 +788,7 @@ Key considerations for samples at Period boundaries:
   <span class=modal-keyword>may</span> depend on samples in Period N if the decoder state is preserved.
 
 <figure>
-  <img src="images/SamplesOnPeriodBoundary.png">
+  <img src="images/SamplesOnPeriodBoundary.png" alt="Sample timing and dependencies at Period boundaries must be carefully managed to ensure seamless playback.">
   <figcaption>Sample timing and dependencies at Period boundaries must be
   carefully managed to ensure seamless playback.</figcaption>
 </figure>
@@ -821,7 +814,7 @@ This creates a challenge: how should the Period structure accommodate tracks of
 varying lengths while maintaining proper synchronization and playback continuity?
 
 <figure>
-  <img src="images/NonequalLengthTracks-Initial.png">
+  <img src="images/NonequalLengthTracks-Initial.png" alt="Initial situation: tracks of different lengths need to be organized into Periods.">
   <figcaption>Initial situation: tracks of different lengths need to be
   organized into Periods.</figcaption>
 </figure>
@@ -836,7 +829,7 @@ track by adding padding content (silence for audio, blank frames for video, empt
 subtitles for text).
 
 <figure>
-  <img src="images/NonequalLengthTracks-PadEverything.png">
+  <img src="images/NonequalLengthTracks-PadEverything.png" alt="Padding strategy: extend all tracks to match the longest track.">
   <figcaption>Padding strategy: extend all tracks to match the longest
   track.</figcaption>
 </figure>
@@ -863,7 +856,7 @@ The cutting strategy truncates longer tracks to match the duration of the shorte
 track, discarding content that extends beyond the common duration.
 
 <figure>
-  <img src="images/NonequalLengthTracks-CutEverything.png">
+  <img src="images/NonequalLengthTracks-CutEverything.png" alt="Cutting strategy: truncate all tracks to match the shortest track.">
   <figcaption>Cutting strategy: truncate all tracks to match the shortest
   track.</figcaption>
 </figure>
@@ -890,7 +883,7 @@ only the tracks that have content for that time span. This preserves all origina
 content without adding padding.
 
 <figure>
-  <img src="images/NonequalLengthTracks-MakePeriods.png">
+  <img src="images/NonequalLengthTracks-MakePeriods.png" alt="Period splitting strategy: create multiple Periods to accommodate different track lengths.">
   <figcaption>Period splitting strategy: create multiple Periods to accommodate
   different track lengths.</figcaption>
 </figure>
@@ -921,7 +914,7 @@ optimize for specific use cases. For example, minor duration differences might b
 handled with padding while major differences trigger Period splitting.
 
 <figure>
-  <img src="images/NonequalLengthTracks-Mix.png">
+  <img src="images/NonequalLengthTracks-Mix.png" alt="Mixed strategy: combine padding, cutting, and Period splitting as appropriate.">
   <figcaption>Mixed strategy: combine padding, cutting, and Period splitting as
   appropriate.</figcaption>
 </figure>
@@ -985,12 +978,12 @@ complexity for both content authoring and client playback.
 ### How to Split Periods ### {#how-to-split}
 
 <figure>
-  <img src="images/SplitInTwoPeriods-Before.png">
+  <img src="images/SplitInTwoPeriods-Before.png" alt="Before splitting: single Period with all tracks.">
   <figcaption>Before splitting: single Period with all tracks.</figcaption>
 </figure>
 
 <figure>
-  <img src="images/SplitInTwoPeriods-After.png">
+  <img src="images/SplitInTwoPeriods-After.png" alt="After splitting: multiple Periods with appropriate track distribution.">
   <figcaption>After splitting: multiple Periods with appropriate track
   distribution.</figcaption>
 </figure>
@@ -1207,18 +1200,18 @@ timing model forbids gaps in general, missing segments would likely lead to an
 unsatisfactory playback experience for end-users.
 
 <figure>
-  <img src="images/MissingSegment.png">
+  <img src="images/MissingSegment.png" alt="A DASH packager might not have every Media Segment available when it needs to publish them. Corrective actions must be taken to ensure an uninterrupted timeline is presented to DASH clients.">
   <figcaption>A DASH packager might not have every Media Segment available when
   it needs to publish them. Corrective actions must be taken to ensure an
   uninterrupted timeline is presented to DASH clients.</figcaption>
 </figure>
 
-DASH services <span class=modal-keyword>shall</span> not publish Periods that have missing segments, whether the
+DASH services <span class=modal-keyword>shall not</span> publish Periods that have missing segments, whether the
 segment loss is described by "missing content segments" ([[!MPEGDASH]] clause
 6.2.6) or by any other means (including not describing it).
 
 <figure>
-  <img src="images/MissingSegment-FixWithPeriodSplitting.png">
+  <img src="images/MissingSegment-FixWithPeriodSplitting.png" alt="The simplest correction is to start a new Period that does not include the affected Representation for the duration of the loss. Other Representations remain present and a client can often continue seamless playback without the missing Representation.">
   <figcaption>The simplest correction is to start a new Period that does not
   include the affected Representation for the duration of the loss. Other
   Representations remain present and a client can often continue seamless
@@ -1231,7 +1224,7 @@ with a new Period transition. Period-connected Adaptation Sets can enable DASH
 clients to perform such transitions seamlessly in some scenarios.
 
 <figure>
-  <img src="images/MissingSegment-FixWithPlaceholder.png">
+  <img src="images/MissingSegment-FixWithPlaceholder.png" alt="Other solutions might involve replacing the missing Media Segment with a placeholder, either from a different Representation or an entirely artificial one.">
   <figcaption>Other solutions might involve replacing the missing Media Segment
   with a placeholder, either from a different Representation or an entirely
   artificial one.</figcaption>
@@ -1251,12 +1244,12 @@ Some services store text Adaptation Sets in stand-alone IMSC1 or WebVTT files,
 without segmentation or [[!ISOBMFF]] encapsulation.
 
 Note: Storing text tracks in stand-alone files is not permitted by [[!MPEGCMAF]].
-If a DASH service is intended to conform to [[!MPEGCMAF]], text tracks <span class=modal-keyword>shall</span> be
-stored as segmented CMAF tracks.
+A DASH service that is intended to conform to [[!MPEGCMAF]] stores text tracks as
+segmented CMAF tracks.
 
 Timecodes in stand-alone text files <span class=modal-keyword>shall</span> be relative to the Period start point.
 
-`@presentationTimeOffset` <span class=modal-keyword>shall</span> not be present in the Representation and <span class=modal-keyword>shall</span>
+`@presentationTimeOffset` <span class=modal-keyword>shall not</span> be present in the Representation and <span class=modal-keyword>shall</span>
 be ignored by clients if present.
 
 # Forbidden Techniques # {#forbidden-techniques}
@@ -1265,12 +1258,12 @@ Some aspects of [[!MPEGDASH]] are not compatible with the interoperable timing
 model defined in this document. In the interest of clarity, they are explicitly
 listed here:
 
-- The `@presentationDuration` attribute <span class=modal-keyword>shall</span> not be used. This information
+- The `@presentationDuration` attribute <span class=modal-keyword>shall not</span> be used. This information
     serves no purpose under the interoperable timing model.
-- The `@availabilityTimeComplete` attribute <span class=modal-keyword>shall</span> not be used. The concept of
+- The `@availabilityTimeComplete` attribute <span class=modal-keyword>shall not</span> be used. The concept of
     "incomplete but available" Media Segments that this attribute enables is not
     part of the interoperable timing model.
-- There <span class=modal-keyword>shall</span> not be "missing content segments" ([[!MPEGDASH]] clause 6.2.6) in
+- There <span class=modal-keyword>shall not</span> be "missing content segments" ([[!MPEGDASH]] clause 6.2.6) in
     the content. If content is lost during processing, the expectation is that the
     encoder/packager will either replace it with valid content (e.g. content from
     a lower Representation or blank picture or silent audio) or start a new Period
@@ -1281,11 +1274,11 @@ listed here:
 
 ## Large Timescales and Time Values ## {#timescale-constraints}
 
-[[!ECMASCRIPT]] is unable to accurately represent numeric values greater than 2<sup>53</sup> (`9007199254740991`) using built-in types. Therefore, interoperable services cannot use such values.
+[[!ECMASCRIPT]] is unable to accurately represent all integer values greater than 2<sup>53</sup> − 1 (`9007199254740991`, `Number.MAX_SAFE_INTEGER`) using built-in types. Therefore, interoperable services cannot use such values.
 
-All timescales and start times used in a DASH presentation <span class=modal-keyword>shall</span> be sufficiently small that no timecode value exceeding 2<sup>53</sup> will be encountered, even during the publishing of long-lasting live services.
+All timescales and start times used in a DASH presentation <span class=modal-keyword>shall</span> be sufficiently small that no timecode value exceeding 2<sup>53</sup> − 1 will be encountered, even during the publishing of long-lasting live services.
 
-Note: This may require the use of 64-bit fields, although the values must still be limited to under 2<sup>53</sup>.
+Note: This may require the use of 64-bit fields, although the values must still not exceed 2<sup>53</sup> − 1.
 
 <div class="example">
 

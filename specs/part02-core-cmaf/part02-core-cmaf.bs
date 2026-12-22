@@ -20,16 +20,16 @@ Abstract: Working draft of DASH-IF IOP v5 Part 2, covering core DASH principles 
 <pre class=biblio>
 {
   "MPEGDASH": {
-    "href": "https://www.iso.org/standard/83314.html",
+    "href": "https://www.iso.org/standard/89027.html",
     "title": "Information technology - Dynamic adaptive streaming over HTTP (DASH) - Part 1: Media presentation description and segment formats",
     "publisher": "ISO/IEC",
-    "date": "2022"
+    "date": "2026"
   },
   "ISOBMFF": {
-    "href": "https://www.iso.org/standard/83102.html",
+    "href": "https://www.iso.org/standard/85596.html",
     "title": "Information technology - Coding of audio-visual objects - Part 12: ISO base media file format",
     "publisher": "ISO/IEC",
-    "date": "2024"
+    "date": "2026"
   },
   "MPEGCMAF": {
     "href": "https://www.iso.org/standard/85623.html",
