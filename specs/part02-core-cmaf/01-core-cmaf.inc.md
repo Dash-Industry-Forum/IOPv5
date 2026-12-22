@@ -179,17 +179,17 @@ for DASH delivery are:
 A DASH-IF Media Presentation <span class=modal-keyword>shall</span> use CMAF-compliant media tracks when the part
 or profile requires CMAF content. The use of CMAF with DASH is defined by the DASH
 profile for CMAF content in ISO/IEC 23009-1 [[!MPEGDASH]]; this part adds
-interoperability constraints.
+interoperability constraints. A DASH client consumes CMAF media through the
+DASH MPD, not directly through the CMAF content model; therefore the CMAF model
+is mapped into Periods, Adaptation Sets, Representations, Initialization
+Segments, Media Segments, and Subsegments.
 
 Issue: Proposed change PC-P2-08, Working Group decision D-P2-08: which parts and
 profiles require CMAF, and whether the requirement covers the CMAF container only or
 also CMAF media profiles. The DASH-IF Timing Model requires CMAF-compatible
 containers and no conformance to CMAF media profiles. The clause of ISO/IEC 23009-1
 that defines the DASH profile for CMAF content has not been checked against the 2026
-edition. A DASH client consumes CMAF media through the
-DASH MPD, not directly through the CMAF content model; therefore the CMAF model
-is mapped into Periods, Adaptation Sets, Representations, Initialization
-Segments, Media Segments, and Subsegments.
+edition.
 
 ## CMAF to DASH Mapping Considerations ## {#mapping-considerations}
 
