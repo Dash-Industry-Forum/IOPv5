@@ -177,7 +177,16 @@ for DASH delivery are:
     self-initializing Media Segments or single-file Representations.
 
 A DASH-IF Media Presentation <span class=modal-keyword>shall</span> use CMAF-compliant media tracks when the part
-or profile requires CMAF content. A DASH client consumes CMAF media through the
+or profile requires CMAF content. The use of CMAF with DASH is defined by the DASH
+profile for CMAF content in ISO/IEC 23009-1 [[!MPEGDASH]]; this part adds
+interoperability constraints.
+
+Issue: Proposed change PC-P2-08, Working Group decision D-P2-08: which parts and
+profiles require CMAF, and whether the requirement covers the CMAF container only or
+also CMAF media profiles. The DASH-IF Timing Model requires CMAF-compatible
+containers and no conformance to CMAF media profiles. The clause of ISO/IEC 23009-1
+that defines the DASH profile for CMAF content has not been checked against the 2026
+edition. A DASH client consumes CMAF media through the
 DASH MPD, not directly through the CMAF content model; therefore the CMAF model
 is mapped into Periods, Adaptation Sets, Representations, Initialization
 Segments, Media Segments, and Subsegments.
@@ -190,7 +199,7 @@ component. A CMAF Switching Set is typically represented by one DASH Adaptation
 Set containing Representations that are switchable under ISO/IEC 23009-1 and the
 media-specific IOP part. A CMAF Track maps to a DASH Representation.
 
-The mapping <span class=modal-keyword>shall</span> preserve:
+The mapping preserves:
 
 - synchronization between media components;
 - random access and switching points required by the relevant media profiles;
@@ -434,11 +443,25 @@ It is critical to synchronize the clocks of the DASH client and service when usi
 
 Clock synchronization mechanisms are described by <b>UTCTiming</b> elements in the MPD (see ISO/IEC 23009-1 [[!MPEGDASH]] clause 5.8.4.11).
 
-The MPD of a dynamic presentation <span class=modal-keyword>shall</span> include at least one <b>UTCTiming</b> element that defines a clock synchronization mechanism.
+The MPD of a dynamic presentation <span class=modal-keyword>shall</span> include at least one <b>UTCTiming</b> element that defines a clock synchronization mechanism. If several <b>UTCTiming</b> elements are listed, their order is the order of preference [[!MPEGDASH]].
 
-A client presenting a dynamic presentation <span class=modal-keyword>shall</span> synchronize its local clock according to the <b>UTCTiming</b> elements in the MPD and <span class=modal-keyword>shall</span> emit a warning or error to application developers when clock synchronization fails.
+The `@schemeIdUri` of each <b>UTCTiming</b> element <span class=modal-keyword>shall</span> be one of the following:
+
+- `urn:mpeg:dash:utc:http-xsdate:2014`
+- `urn:mpeg:dash:utc:http-iso:2014`
+- `urn:mpeg:dash:utc:http-ntp:2014`
+- `urn:mpeg:dash:utc:http-head:2014`
+- `urn:mpeg:dash:utc:direct:2014`
+
+Part 4 restricts low-latency services to schemes with millisecond accuracy.
+
+A client presenting a dynamic presentation <span class=modal-keyword>shall</span> synchronize its local clock according to the <b>UTCTiming</b> elements in the MPD and <span class=modal-keyword>shall</span> emit a warning or error to application developers when clock synchronization fails, no <b>UTCTiming</b> elements are defined, or none of the referenced clock synchronization mechanisms is supported by the client.
 
 A DASH client <span class=modal-keyword>shall not</span> use a synchronization method that is not listed in the MPD unless explicitly instructed to do so by the application developer.
+
+Advisement: The use of a "default time source" by DASH clients is not allowed, because it often hides interoperability problems and introduces inconsistent behaviour due to device clock differences.
+
+Issue: Proposed change PC-P2-02, Working Group decision D-P2-02. The rules follow the DASH-IF Timing Model. The list of schemes is the union of the Timing Model list and the low-latency change request r8, without `urn:mpeg:dash:utc:ntp:2014`, which web clients cannot use. Part 4 differs: it makes <b>UTCTiming</b> a "should", lists six schemes, and tells clients to use the system clock when the MPD has no <b>UTCTiming</b>. Part 4 needs to follow the decision.
 
 See Part 4 for detailed requirements on clock synchronization in live services. See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for comprehensive discussion of clock synchronization.
 
@@ -472,9 +495,13 @@ Initialization Segments, and Index Segments in interoperable DASH presentations:
 3. <b>Simple addressing</b> (SegmentTemplate with duration) - Uses a nominal
    duration to derive Media Segment timing
 
+Addressing modes not defined in this part <span class=modal-keyword>shall not</span> be used. Clients <span class=modal-keyword>should</span>
+support all addressing modes defined in this part.
+
 All Representations in the same Adaptation Set <span class=modal-keyword>shall</span> use the same addressing
 mode. Representations in different Adaptation Sets <span class=modal-keyword>may</span> use different addressing
-modes.
+modes. Period-connected Representations <span class=modal-keyword>shall</span> use the same addressing mode in every
+Period.
 
 Addressing mode selection <span class=modal-keyword>should</span> be based on the nature of the content:
 
@@ -491,7 +518,7 @@ Addressing mode selection <span class=modal-keyword>should</span> be based on th
   <tbody>
     <tr><td>Number + Duration<td>`$Number$`<td>`@duration`<td>Regular Segment duration.
     <tr><td>Time + Duration<td>`$Time$`<td>`@duration`<td>Regular Segment duration with media-time addressing; see [[#simple-addressing]] for the value and `@eptDelta`.
-    <tr><td>Number + SegmentTimeline<td>`$Number$`<td><b>SegmentTimeline</b><td>Variable durations or gaps with sequence-number addressing.
+    <tr><td>Number + SegmentTimeline<td>`$Number$`<td><b>SegmentTimeline</b><td>Variable Segment durations with sequence-number addressing.
     <tr><td>Time + SegmentTimeline<td>`$Time$`<td><b>SegmentTimeline</b><td>Media-time addressing; accurate timeline signalling.
 </table>
 
@@ -585,11 +612,31 @@ elements that define the sequence of Media Segments. Each `S` element defines:
 - `@r` - Number of times to repeat this Media Segment duration (optional, default
   0)
 
+The value of `S@r` is nonnegative, except for the last `S` element, which <span class=modal-keyword>may</span> have a
+negative value, indicating that the repeated segment references continue up to a
+Media Segment that ends at or overlaps the Period end point [[!MPEGDASH]].
+
+The `S@n` attribute <span class=modal-keyword>shall not</span> be used: segment numbers form a continuous sequence
+starting with <code><b>SegmentTemplate</b>@startNumber</code>.
+
+The <code><b>SegmentTemplate</b>@eptDelta</code> attribute <span class=modal-keyword>shall not</span> be present with
+explicit addressing. The information it represents can be calculated from the
+SegmentTimeline, and its presence only creates a possibility of conflicting data.
+
+Updates to the MPD of a dynamic presentation <span class=modal-keyword>may</span> add `S` elements, remove expired `S`
+elements, increment <code><b>SegmentTemplate</b>@startNumber</code>, add `S@t` to the first `S`
+element or increase `S@r` of the last `S` element, but <span class=modal-keyword>shall not</span> otherwise modify
+existing `S` elements.
+
+Issue: Proposed change PC-P2-07, Working Group decision D-P2-07. These rules, and the
+rules on addressing modes in [[#segment-information-general]] and on Period start
+and end in [[#simple-addressing]], come from the DASH-IF Timing Model and were not
+carried over into the draft.
+
 Explicit addressing is particularly suitable for:
 
 - Content generated on the fly (e.g., live encoding)
 - Variable Media Segment durations
-- Signaling gaps in the timeline
 - Accurate timeline signaling for multi-period content
 
 #### Simple Addressing (SegmentTemplate with duration) #### {#simple-addressing}
@@ -630,6 +677,11 @@ Note: `@eptDelta` is expressed as an offset from the Period start point to the
 segment start point of the first Media Segment [[!MPEGDASH]]. The value will be
 negative if the first Media Segment starts before the Period start point.
 
+When simple addressing is used, the Media Segment that starts at or overlaps the
+Period start point <span class=modal-keyword>shall</span> contain a sample that starts at or overlaps the Period start
+point, and the Media Segment that ends at or overlaps the Period end point <span class=modal-keyword>shall</span>
+contain a sample that ends at or overlaps the Period end point.
+
 Simple addressing enables packager logic to be very simple. This simplicity comes
 at a cost of reduced applicability to multi-period scenarios and reduced client
 compatibility.
@@ -661,16 +713,17 @@ information <span class=modal-keyword>shall</span> be consistent with the media 
 ### Segment and Representation to Media Presentation Time Mapping ### {#segment-time-mapping}
 
 For each Segment, the media presentation time is derived from media timestamps,
-`@timescale`, `@presentationTimeOffset`, and the Period start. The authoring <span class=modal-keyword>shall</span>
-ensure that the mapping is unambiguous and continuous unless a gap or discontinuity
-is intentionally signalled.
+`@timescale`, `@presentationTimeOffset`, and the Period start.
+
+Consecutive Media Segments in the same Representation <span class=modal-keyword>shall</span> contain consecutive
+media samples [[!MPEGCMAF]], without gaps or overlaps on the sample timeline.
 
 # CMAF to DASH Mappings # {#cmaf-to-dash}
 
 ## Introduction ## {#cmaf-to-dash-intro}
 
-The CMAF-to-DASH mapping <span class=modal-keyword>shall</span> preserve CMAF constraints while exposing DASH
-client operations through the MPD. In particular:
+The CMAF-to-DASH mapping preserves CMAF constraints while exposing DASH client
+operations through the MPD. In particular:
 
 - a CMAF Header maps to an Initialization Segment;
 - a CMAF Segment maps to a DASH Media Segment;
@@ -685,61 +738,87 @@ supported by the underlying CMAF media.
 
 ### General ### {#period-connectivity-general}
 
-Period connectivity determines whether playback can continue seamlessly across a
-Period boundary or whether a discontinuity occurs. A presentation is
-*period-connected* when adjacent Periods allow continuous playback without decoder
-reinitialization. A presentation is *period-disconnected* when Period boundaries
-require decoder reset or introduce playback discontinuities.
+Content can be offered so that the contents of an Adaptation Set are technically
+compatible with the contents of an Adaptation Set in a previous Period
+[[!MPEGDASH]]. Such Adaptation Sets are <dfn export>period-connected</dfn>.
 
-According to [[!MPEGDASH]] clause 5.3.2.1, Periods are period-connected when:
+The main characteristic of connectivity is that the Initialization Segments of
+Representations with matching `@id` in period-connected Adaptation Sets are
+functionally equivalent [[!MPEGDASH]]: the Initialization Segment of a
+Representation in one period-connected Adaptation Set can be used to initialize
+playback of the Representation with the same `@id` in the other. Connectivity is
+typically achieved by encoding the content of several Periods with the same encoder
+and the same settings.
 
-- Adjacent Periods have no gap in their presentation times on the MPD timeline;
-- Representations in adjacent Periods belong to the same Adaptation Set or to
-  Adaptation Sets with matching `@id` values; and
-- The media characteristics (codec, resolution, sample rate, etc.) allow seamless
-  continuation without decoder reinitialization.
+Advisement: In encrypted content, the content key identifier `default_KID` is part
+of the Initialization Segment. Using a different content key breaks period
+connectivity that would otherwise exist due to matching codec configuration.
 
-For period-connected presentations:
+Adaptation Sets <span class=modal-keyword>shall not</span> be signalled as period-connected if the set of
+Representations in them is different, even if all shared Representations remain
+compatible.
 
-- CMAF Switching Sets <span class=modal-keyword>should</span> maintain continuity across Period boundaries;
-- Segment timing <span class=modal-keyword>shall</span> ensure that the last sample of a Period and the first
-  sample of the next Period form a continuous timeline;
-- Decoder state <span class=modal-keyword>may</span> be preserved across the Period boundary; and
-- Clients <span class=modal-keyword>may</span> perform seamless switching at the Period boundary.
+An MPD <span class=modal-keyword>may</span> contain unrelated Periods between Periods that contain
+period-connected Adaptation Sets. Period connectivity <span class=modal-keyword>may</span> be chained across any
+number of Periods.
+
+Period-connected Adaptation Sets <span class=modal-keyword>should</span> be signalled in the MPD as period-connected.
+This signalling helps clients to ensure seamless playback across Period transitions.
 
 <figure>
-  <img src="images/PeriodConnectivity.png" alt="Period connectivity allows continuous playback across Period boundaries when media characteristics and timing are compatible.">
-  <figcaption>Period connectivity allows continuous playback across Period
-  boundaries when media characteristics and timing are compatible.</figcaption>
+  <img src="images/PeriodConnectivity.png" alt="Adaptation Sets in later Periods that refer to period-connected Adaptation Sets in earlier Periods.">
+  <figcaption>Adaptation Sets can be signalled as period-connected. Arrows point from
+  the later to the earlier Period: the client can use the decoder configuration it
+  used where the arrow points to.</figcaption>
 </figure>
 
-For period-disconnected presentations, the Period boundary introduces a
-discontinuity that <span class=modal-keyword>may</span> require decoder reset, buffer flushing, or other client
-operations. Content authors <span class=modal-keyword>should</span> signal period-disconnected boundaries clearly
-through MPD structure and <span class=modal-keyword>should</span> ensure that clients can detect and handle such
-boundaries appropriately.
+The sample timelines of Representations in period-connected Adaptation Sets
+<span class=modal-keyword>may</span> be discontinuous between two Periods (for example due to encoder clock
+wrap-around, or content skipped for editorial reasons). See also
+[[#period-continuity]].
+
+The following signalling in the MPD indicates that two Adaptation Sets are
+period-connected across two Periods [[!MPEGDASH]]:
+
+- The Adaptation Set in the later Period has a <b>SupplementalProperty</b> descriptor
+    with `@schemeIdUri` set to `urn:mpeg:dash:period-connectivity:2015` and `@value`
+    set to the `Period@id` of the earlier Period.
+- The two Adaptation Sets have the same `@id` and the same set of
+    `Representation@id` values.
+
+Issue: Proposed change PC-P2-04, Working Group decision D-P2-04. This text follows
+the DASH-IF Timing Model [[DASHIF-TIMING]]. It replaces draft text that had no
+source, attributed conditions to a clause of ISO/IEC 23009-1 that could not be
+verified, and contradicted the Timing Model: it required adjacent Periods and a
+continuous timeline, and asked for "period-disconnected" signalling, which does not
+exist.
 
 ### Segment Overlap on Period Connectivity ### {#segment-overlap-period-connectivity}
 
-When Periods are period-connected, Media Segments <span class=modal-keyword>may</span> span the Period boundary. In
-such cases:
-
-- The Segment <span class=modal-keyword>shall</span> be referenced by both Periods using appropriate
-  `@presentationTimeOffset` values;
-- The media timeline <span class=modal-keyword>shall</span> remain continuous across the boundary; and
-- Clients <span class=modal-keyword>shall</span> process the overlapping Segment according to the Period timing
-  constraints.
+As a Period can start or end in the middle of a Media Segment, the same Media
+Segment can be referenced by two period-connected Adaptation Sets, with one part of
+it scheduled for playback during the earlier Period and the other part during the
+later Period. This is likely when no sample timeline discontinuity is introduced by
+the transition.
 
 <figure>
-  <img src="images/SegmentOverlapOnPeriodConnectivity.png" alt="Segments may span Period boundaries in period-connected presentations, requiring careful timing coordination.">
-  <figcaption>Segments may span Period boundaries in period-connected
-  presentations, requiring careful timing coordination.</figcaption>
+  <img src="images/SegmentOverlapOnPeriodConnectivity.png" alt="Segment 4 referenced by both Periods at a period-connected transition.">
+  <figcaption>The same Media Segment often exists in two Periods at a
+  period-connected transition. On the diagram, this is segment 4.</figcaption>
 </figure>
 
-Segment overlap at Period boundaries is common in live services with dynamic Period
-insertion (e.g., ad insertion) and in multi-Period static content. Content authors
-<span class=modal-keyword>shall</span> ensure that overlapping Segments are correctly referenced and that timing
-remains unambiguous.
+Clients <span class=modal-keyword>should not</span> present a Media Segment twice when it occurs on both sides of a
+Period transition in a period-connected Adaptation Set.
+
+Clients <span class=modal-keyword>should</span> ensure seamless playback of period-connected Adaptation Sets in
+consecutive Periods. Clients unable to ensure seamless playback <span class=modal-keyword>may</span> incur some
+amount of time shift at the Period transition point, provided that the resulting
+time shift is permitted by the timing model.
+
+Note: The exact mechanism that ensures seamless playback depends on client
+capabilities and is implementation-specific. A shared Media Segment that overlaps
+the Period boundary may need to be detected and deduplicated to avoid presenting it
+twice.
 
 ### Period Continuity ### {#period-continuity}
 
@@ -770,279 +849,183 @@ treat continuity the same as connectivity.
 
 ## Samples on Period Boundaries ## {#samples-on-period-boundaries}
 
-Sample alignment at Period boundaries affects seamless playback and switching
-behavior. For period-connected presentations, samples at the Period boundary <span class=modal-keyword>shall</span>
-maintain presentation time continuity and <span class=modal-keyword>shall</span> allow decoder state preservation.
-
-Key considerations for samples at Period boundaries:
-
-- <b>Presentation Time Continuity</b>: The presentation time of the first sample in
-  Period N+1 <span class=modal-keyword>shall</span> immediately follow the presentation time of the last sample in
-  Period N, accounting for sample duration.
-- <b>Decode Time Handling</b>: Decode timestamps <span class=modal-keyword>shall</span> maintain proper ordering across
-  the boundary, particularly for media with B-frames or other reordering.
-- <b>Random Access Points</b>: If a Period boundary requires a random access point
-  (e.g., for period-disconnected presentations), the first sample in the new Period
-  <span class=modal-keyword>shall</span> be a random access point (IDR frame for video, sync sample for audio).
-- <b>Sample Dependencies</b>: For period-connected presentations, samples in Period N+1
-  <span class=modal-keyword>may</span> depend on samples in Period N if the decoder state is preserved.
+Segment start points and segment end points do not need to be aligned with Period
+start and end points [[!MPEGDASH]]. The general expectation is that only the content
+within the Period time span is presented. Allowing overflow outside this time span
+means that Periods can be started and ended at arbitrary positions on the MPD
+timeline without leaving gaps. Starting and ending Periods is an editorial decision,
+typically independent of the technical structure of the media.
 
 <figure>
-  <img src="images/SamplesOnPeriodBoundary.png" alt="Sample timing and dependencies at Period boundaries must be carefully managed to ensure seamless playback.">
-  <figcaption>Sample timing and dependencies at Period boundaries must be
-  carefully managed to ensure seamless playback.</figcaption>
+  <img src="images/SamplesOnPeriodBoundary.png" alt="Media Segments and samples that lie partly or entirely outside a Period.">
+  <figcaption>Media Segments and samples need not align with Period boundaries. Some
+  samples may be entirely outside a Period (grey) and some may overlap the Period
+  boundary (yellow).</figcaption>
 </figure>
 
-Content authors <span class=modal-keyword>shall</span> ensure that:
+Clients <span class=modal-keyword>shall not</span> present any samples from Media Segments that are entirely outside
+the Period, even if such Media Segments are referenced.
 
-- Sample timing is unambiguous at Period boundaries;
-- Decoder requirements are clearly signalled through MPD and media metadata;
-- Period boundaries align with appropriate media structure (e.g., GOP boundaries for
-  period-disconnected presentations); and
-- Switching Sets maintain consistent sample alignment across Periods.
+If a Media Segment overlaps a Period boundary, clients <span class=modal-keyword>should not</span> present the samples
+that lie outside the Period and <span class=modal-keyword>should</span> present the samples that lie partially or
+entirely within the Period.
 
-For period-disconnected presentations, the first sample of each Period <span class=modal-keyword>shall</span> be a
-random access point, and clients <span class=modal-keyword>shall</span> reinitialize decoders as needed.
+Note: Which samples are presented is up to the client. It may be impractical to
+present Media Segments only partially, depending on the client platform, the type of
+media samples and the dependencies between samples.
 
-## Non-Equal Length Tracks ## {#non-equal-length-tracks}
+As perfect alignment between sample and Period boundaries cannot be expected,
+clients <span class=modal-keyword>may</span> incur a small time shift in either direction when playing a dynamic
+presentation and moving into or out of a Period whose boundary is not aligned with
+sample boundaries.
+
+Every sample that a Period presents <span class=modal-keyword>shall</span> be decodable from the Initialization
+Segment and the Media Segments that the Period references. A Media Segment that
+overlaps the Period start point is referenced by the Period, so samples presented in
+the Period can depend on earlier samples in the same Media Segment, but not on
+samples that only another Period references.
+
+Issue: Proposed change PC-P2-05, Working Group decision D-P2-05. The client rules
+follow the DASH-IF Timing Model. The decodability rule is new: it states what
+"Periods are self-contained" ([[#period-timing-general]]) means for decoding. The
+draft text it replaces had no source, allowed samples to depend on samples of the
+previous Period, which contradicts [[#period-timing-general]], and required
+continuous presentation times and random access points at Period boundaries, which
+contradicts the Timing Model.
+
+## Tracks of Unequal Length ## {#non-equal-length-tracks}
+
+This subclause is informative.
 
 ### General ### {#non-equal-length-tracks-general}
 
-When creating multi-Period presentations, content authors often encounter situations
-where different media components (video, audio, subtitles) have different durations.
-This creates a challenge: how should the Period structure accommodate tracks of
-varying lengths while maintaining proper synchronization and playback continuity?
+For content processing reasons, some tracks can have a different duration from
+others. For example, the audio track might start a fraction of a second before the
+video track and end some time before the video track ends.
 
 <figure>
-  <img src="images/NonequalLengthTracks-Initial.png" alt="Initial situation: tracks of different lengths need to be organized into Periods.">
-  <figcaption>Initial situation: tracks of different lengths need to be
-  organized into Periods.</figcaption>
+  <img src="images/NonequalLengthTracks-Initial.png" alt="Audio and video tracks with different start and end times.">
+  <figcaption>Content with different track lengths, before packaging as DASH.</figcaption>
 </figure>
 
-Several strategies exist for handling non-equal length tracks, each with different
-trade-offs:
+Every Representation covers its Period with Media Segments (see
+[[#necessary-references-static]] and [[#necessary-references-dynamic]]). The
+following options exist; they can be combined.
 
-### Padding Strategy ### {#padding-strategy}
-
-The padding strategy extends shorter tracks to match the duration of the longest
-track by adding padding content (silence for audio, blank frames for video, empty
-subtitles for text).
+### Cutting ### {#cutting-strategy}
 
 <figure>
-  <img src="images/NonequalLengthTracks-PadEverything.png" alt="Padding strategy: extend all tracks to match the longest track.">
-  <figcaption>Padding strategy: extend all tracks to match the longest
-  track.</figcaption>
+  <img src="images/NonequalLengthTracks-CutEverything.png" alt="Tracks cut to the shortest common time span.">
+  <figcaption>Content may be cut (black) to equalize track lengths.</figcaption>
 </figure>
 
-<b>Advantages:</b>
-- Simple Period structure (single Period for entire presentation)
-- All tracks remain synchronized throughout
-- No Period boundaries to manage
+The simplest option is a single Period with Representations cut to the shortest
+common time span. Depending on the content that is removed, this may or may not be
+acceptable.
 
-<b>Disadvantages:</b>
-- Increases bandwidth consumption for padded content
-- May require generating artificial padding content
-- Padding content must be properly signalled to avoid playback artifacts
-
-When using padding:
-- Padding content <span class=modal-keyword>shall</span> be valid media that decoders can process without errors
-- Audio padding <span class=modal-keyword>should</span> be silence at appropriate sample rate
-- Video padding <span class=modal-keyword>should</span> use minimal bitrate (e.g., static frame)
-- Subtitle padding <span class=modal-keyword>may</span> use empty cues or no active subtitles
-
-### Cutting Strategy ### {#cutting-strategy}
-
-The cutting strategy truncates longer tracks to match the duration of the shortest
-track, discarding content that extends beyond the common duration.
+### Padding ### {#padding-strategy}
 
 <figure>
-  <img src="images/NonequalLengthTracks-CutEverything.png" alt="Cutting strategy: truncate all tracks to match the shortest track.">
-  <figcaption>Cutting strategy: truncate all tracks to match the shortest
-  track.</figcaption>
+  <img src="images/NonequalLengthTracks-PadEverything.png" alt="Tracks padded to the same length.">
+  <figcaption>Content may be padded (green) to equalize track lengths.</figcaption>
 </figure>
 
-<b>Advantages:</b>
-- Simple Period structure (single Period)
-- No artificial content generation required
-- Minimal bandwidth usage
+To preserve all track contents, the most interoperable option is to add padding
+samples (for example silence or black frames) to all tracks, so that every
+Representation covers the entire Period. The padding needs to match the codec
+configuration of the real content, which can require changes to the encoding
+process.
 
-<b>Disadvantages:</b>
-- Loses content from longer tracks
-- May not be acceptable if all content must be preserved
-- Requires careful selection of cut point (should align with random access points)
-
-When using cutting:
-- Cut points <span class=modal-keyword>shall</span> align with random access points for affected tracks
-- The final sample of each track <span class=modal-keyword>shall</span> have proper duration signalling
-- Content authors <span class=modal-keyword>should</span> ensure the cut point represents a natural end for all tracks
-
-### Period Splitting Strategy ### {#period-splitting-strategy}
-
-The Period splitting strategy creates multiple Periods, with each Period containing
-only the tracks that have content for that time span. This preserves all original
-content without adding padding.
+### Period Splitting ### {#period-splitting-strategy}
 
 <figure>
-  <img src="images/NonequalLengthTracks-MakePeriods.png" alt="Period splitting strategy: create multiple Periods to accommodate different track lengths.">
-  <figcaption>Period splitting strategy: create multiple Periods to accommodate
-  different track lengths.</figcaption>
+  <img src="images/NonequalLengthTracks-MakePeriods.png" alt="A new Period starts whenever a track starts or ends.">
+  <figcaption>New Periods may be started at any change in the set of available
+  tracks.</figcaption>
 </figure>
 
-<b>Advantages:</b>
-- Preserves all original content
-- No artificial padding required
-- Efficient bandwidth usage
-- Natural representation of content structure
+Another option that preserves track contents is to split the content into several
+Periods with different sets of Representations, starting a new Period whenever a
+track starts or ends (see [[#period-splitting]]).
 
-<b>Disadvantages:</b>
-- More complex Period structure
-- Requires careful Period boundary management
-- May require Period-connected or period-disconnected signalling
-- Client must handle Period transitions
+Some clients are known to fail when moving from a Period with audio and video to a
+Period with only one of these components. Such transitions are best avoided unless
+the capabilities of the clients are known.
 
-When using Period splitting:
-- Period boundaries <span class=modal-keyword>shall</span> align with random access points
-- Adaptation Set continuity <span class=modal-keyword>shall</span> be properly signalled across Periods
-- Period timing <span class=modal-keyword>shall</span> ensure no gaps or overlaps on the MPD timeline
-- Content authors <span class=modal-keyword>should</span> consider whether Periods are period-connected or
-  period-disconnected
-
-### Mixed Strategy ### {#mixed-strategy}
-
-The mixed strategy combines elements of padding, cutting, and Period splitting to
-optimize for specific use cases. For example, minor duration differences might be
-handled with padding while major differences trigger Period splitting.
+### Combination ### {#mixed-strategy}
 
 <figure>
-  <img src="images/NonequalLengthTracks-Mix.png" alt="Mixed strategy: combine padding, cutting, and Period splitting as appropriate.">
-  <figcaption>Mixed strategy: combine padding, cutting, and Period splitting as
-  appropriate.</figcaption>
+  <img src="images/NonequalLengthTracks-Mix.png" alt="Cutting, padding and Period splitting combined.">
+  <figcaption>The approaches can be combined: cutting in some places (black), padding
+  in others (green), and several Periods where needed.</figcaption>
 </figure>
 
-<b>Advantages:</b>
-- Flexible approach tailored to specific content
-- Can optimize for bandwidth, complexity, or content preservation
-- Allows different strategies for different track types
+### Choosing an Option ### {#strategy-selection}
 
-<b>Disadvantages:</b>
-- Most complex to implement
-- Requires careful decision logic
-- May be harder to validate and test
+Considerations include:
 
-When using mixed strategies:
-- Decision criteria <span class=modal-keyword>shall</span> be clearly defined and consistently applied
-- Each strategy component <span class=modal-keyword>shall</span> follow the requirements for that strategy
-- The overall Period structure <span class=modal-keyword>shall</span> remain coherent and unambiguous
-
-### Strategy Selection Guidance ### {#strategy-selection}
-
-Content authors <span class=modal-keyword>should</span> select a strategy based on:
-
-- <b>Content preservation requirements</b>: If all content must be preserved, avoid
-  cutting strategy
-- <b>Bandwidth constraints</b>: Padding increases bandwidth; Period splitting or cutting
-  minimizes it
-- <b>Client compatibility</b>: Some clients may handle Period transitions better than
-  others
-- <b>Duration differences</b>: Small differences favor padding; large differences favor
-  Period splitting
-- <b>Content type</b>: Audio padding is simpler than video padding; subtitles may
-  naturally end early
+- whether all content needs to be preserved (cutting removes content);
+- bandwidth (padding adds data);
+- client capabilities (Period transitions, and Periods with fewer components);
+- the size of the differences (small differences are easily padded); and
+- the content type (audio padding is simpler than video padding; subtitles may end
+    early without padding).
 
 ## Period Splitting ## {#period-splitting}
 
+This subclause is informative.
+
 ### General ### {#period-splitting-general}
 
-Period splitting is the process of dividing a single Period into multiple consecutive
-Periods. This is commonly needed when:
+Common reasons to split a Period in two are:
 
-- Handling non-equal length tracks (as described above)
-- Inserting ads or other content into an existing presentation
-- Updating metadata or codec parameters mid-presentation
-- Accommodating content protection changes
-- Managing live service boundaries
+- to insert an ad Period in the middle of an existing Period;
+- a change of parameters of an Adaptation Set (for example the `default_KID` or the
+    display aspect ratio) that requires a new Period to update the signalling; and
+- Adaptation Sets that become available or unavailable (for example different
+    languages).
 
-### When to Split Periods ### {#when-to-split}
-
-Periods <span class=modal-keyword>should</span> be split when:
-
-- Different media components have significantly different durations
-- Content characteristics change (codec, resolution, DRM, etc.)
-- Ad insertion or content replacement is required
-- Metadata updates cannot be signalled within a single Period
-- Service operations require distinct content segments
-
-Periods <span class=modal-keyword>should not</span> be split unnecessarily, as each Period boundary introduces
-complexity for both content authoring and client playback.
-
-### How to Split Periods ### {#how-to-split}
+### How to Split a Period ### {#how-to-split}
 
 <figure>
-  <img src="images/SplitInTwoPeriods-Before.png" alt="Before splitting: single Period with all tracks.">
-  <figcaption>Before splitting: single Period with all tracks.</figcaption>
+  <img src="images/SplitInTwoPeriods-Before.png" alt="One Period with audio and video segments and samples, before the split.">
+  <figcaption>Presentation with one Period, before splitting.</figcaption>
 </figure>
+
+A Period can be split at any point in time, as long as both resulting Periods conform
+to this part (for example, each contains at least one Media Segment). Splitting
+requires changes to the MPD only, not to the Media Segments. The split can fall in
+the middle of a Media Segment and in the middle of a sample:
+
+- a Media Segment that overlaps the Period boundary exists in both Periods
+    ([[#segment-overlap-period-connectivity]]);
+- Representations that continue across the split are signalled as period-connected
+    ([[#period-connectivity]]);
+- clients deduplicate boundary-overlapping Media Segments where needed for seamless
+    playback, and present only the samples within the current Period
+    ([[#samples-on-period-boundaries]]).
 
 <figure>
-  <img src="images/SplitInTwoPeriods-After.png" alt="After splitting: multiple Periods with appropriate track distribution.">
-  <figcaption>After splitting: multiple Periods with appropriate track
-  distribution.</figcaption>
+  <img src="images/SplitInTwoPeriods-After.png" alt="Two Periods that share the Media Segment at the split point.">
+  <figcaption>Presentation with two Periods, after splitting. The Media Segments at
+  the split point are referenced by both Periods.</figcaption>
 </figure>
 
-When splitting Periods, content authors <span class=modal-keyword>shall</span>:
+With indexed addressing, both Periods reference all Media Segments, as they use the
+same index segment; clients ignore Media Segments outside the Period. Simple
+addressing has significant limitations on alignment at the Period start, which
+makes it unsuitable for some multi-Period cases (see [[#simple-addressing]]). Other
+Periods, for example ads, can be inserted between the two Periods; this does not
+change the addressing and timing of the two Periods.
 
-1. <b>Identify the split point</b>: Choose a point on the MPD timeline where the split
-   should occur. This <span class=modal-keyword>shall</span> align with random access points in all affected tracks.
-
-2. <b>Determine Period connectivity</b>: Decide whether the Periods should be
-   period-connected (seamless playback) or period-disconnected (discontinuity
-   allowed).
-
-3. <b>Set Period timing</b>: Assign <code><b>Period</b>@start</code> and <code><b>Period</b>@duration</code> values such
-   that:
-   - The first Period ends at the split point
-   - The second Period starts at the split point
-   - No gap or overlap exists on the MPD timeline
-
-4. <b>Distribute Representations</b>: Assign Representations to the appropriate Period
-   based on their content availability:
-   - Representations that span the split point <span class=modal-keyword>may</span> appear in both Periods (if
-     period-connected)
-   - Representations that end before the split point appear only in the first Period
-   - Representations that start after the split point appear only in the second
-     Period
-
-5. <b>Maintain Adaptation Set consistency</b>: If Adaptation Sets span multiple Periods,
-   use matching `@id` values to signal continuity.
-
-6. **Update `@presentationTimeOffset`**: Ensure each Representation's
-   `@presentationTimeOffset` correctly maps its sample timeline to the Period's
-   position on the MPD timeline.
-
-7. <b>Verify Segment references</b>: Ensure all Segment references remain valid and
-   correctly address the media data.
-
-### Period Splitting and Decoder State ### {#period-splitting-decoder-state}
-
-For period-connected Periods:
-- Decoder state <span class=modal-keyword>may</span> be preserved across the boundary
-- Samples in the second Period <span class=modal-keyword>may</span> depend on samples in the first Period
-- The split point <span class=modal-keyword>should</span> align with GOP boundaries but need not be an IDR frame
-
-For period-disconnected Periods:
-- Decoder state <span class=modal-keyword>shall</span> be reset at the boundary
-- The first sample in the second Period <span class=modal-keyword>shall</span> be a random access point
-- No sample dependencies <span class=modal-keyword>shall</span> cross the Period boundary
-
-### Period Splitting Best Practices ### {#period-splitting-best-practices}
-
-Content authors <span class=modal-keyword>should</span>:
-
-- Minimize the number of Period splits to reduce complexity
-- Align split points with natural content boundaries (scene changes, chapter marks)
-- Use period-connected Periods when seamless playback is required
-- Use period-disconnected Periods when content characteristics change significantly
-- Test Period transitions with representative client implementations
-- Document the rationale for Period splits in content metadata
+Issue: Proposed change PC-P2-06, Working Group decision D-P2-06. The two subclauses
+become informative and follow the examples of the DASH-IF Timing Model
+[[DASHIF-TIMING]]. The draft had turned these examples into requirements without a
+source: Period boundaries at random access points, decoder reset, and no sample
+dependencies across a boundary for "period-disconnected" Periods, together with
+requirements that cannot be tested (for example "decision criteria shall be
+clearly defined"). The Timing Model splits Periods at any point; random access is
+provided by the start of the Media Segment that overlaps the Period start.
 
 ## Good Multi-Period CMAF Content ## {#good-multi-period}
 
@@ -1154,17 +1137,30 @@ A service <span class=modal-keyword>may</span> use multiple <b>BaseURL</b> eleme
 or CDN selection. Client behaviour for multiple Base URLs is governed by
 ISO/IEC 23009-1 and any applicable DASH-IF part.
 
-## Gap Handling ## {#gap-handling}
+## Gaps and Discontinuities ## {#gap-handling}
 
-Gaps <span class=modal-keyword>may</span> occur when a Representation has missing media for a portion of the MPD
-timeline. Gaps <span class=modal-keyword>shall</span> be signalled using the mechanisms of ISO/IEC 23009-1 and the
-selected Segment information mode. A client <span class=modal-keyword>shall not</span> infer media availability in
-an interval that is not signalled by the MPD or media data.
+An MPD can express gaps, for example with a SegmentTimeline whose `S@t` value lies
+after the end of the previous Media Segment. This part does not permit gaps within a
+Representation: every Representation covers its Period with Media Segments
+([[#necessary-references-static]], [[#necessary-references-dynamic]]), and
+consecutive Media Segments contain consecutive media samples
+([[#segment-time-mapping]]). Periods are consecutive, so there are no gaps between
+Periods either.
 
-Issue: The Part 2 draft has a placeholder for gap handling. Complete normative
-service-offering and client-processing rules, including alignment with
-SegmentTimeline gaps, Period boundaries, and low-latency resynchronization.
-[GROUNDED_BY=dashif-iop-v5-part2-draft#111..#115]
+If media is lost, the service applies one of the techniques in
+[[#segment-loss-handling]]. A sample timeline can be discontinuous only at a Period
+boundary ([[#period-connectivity]]).
+
+A client <span class=modal-keyword>shall not</span> infer media availability in an interval that is not signalled by
+the MPD or media data.
+
+Issue: Proposed change PC-P2-03, Working Group decision D-P2-03. The draft allowed
+signalled gaps here, but forbade them in [[#necessary-references-static]],
+[[#necessary-references-dynamic]], [[#segment-loss-handling]] and
+[[#forbidden-techniques]], following the DASH-IF Timing Model. This text keeps the
+prohibition. Parts 3 and 4 still name gap signalling as a use of SegmentTimeline and
+need to follow the decision. Client behaviour when a service violates the rule is not
+specified yet.
 
 ## MPD Size and Structural Limits ## {#mpd-size-limits}
 
@@ -1260,15 +1256,22 @@ listed here:
 
 - The `@presentationDuration` attribute <span class=modal-keyword>shall not</span> be used. This information
     serves no purpose under the interoperable timing model.
-- The `@availabilityTimeComplete` attribute <span class=modal-keyword>shall not</span> be used. The concept of
-    "incomplete but available" Media Segments that this attribute enables is not
-    part of the interoperable timing model.
+- The `@availabilityTimeComplete` attribute <span class=modal-keyword>shall not</span> be used, except as specified
+    for Low-Latency Chunked Adaptation Sets in Part 4. Outside those Adaptation Sets,
+    the concept of "incomplete but available" Media Segments that this attribute
+    enables is not part of the interoperable timing model.
 - There <span class=modal-keyword>shall not</span> be "missing content segments" ([[!MPEGDASH]] clause 6.2.6) in
     the content. If content is lost during processing, the expectation is that the
     encoder/packager will either replace it with valid content (e.g. content from
     a lower Representation or blank picture or silent audio) or start a new Period
     that does not contain the Representation that incurs data loss (see
     [[#segment-loss-handling]]).
+
+Issue: Proposed change PC-P2-01, Working Group decision D-P2-01. The draft forbade
+`@availabilityTimeComplete` for all services, following the DASH-IF Timing Model.
+The agreed change request r8 requires it, set to `false`, for chunked low-latency
+Adaptation Sets. Part 4 still has to settle where the attribute is placed (Adaptation
+Set or Representation, see the availability window rule in Part 4) and its value.
 
 # Timing Constraints # {#timing-constraints}
 
@@ -1314,12 +1317,15 @@ The following work items remain before Part 2 can be considered complete:
     <tr><td>SegmentTemplate parameter table<td>Open<td>`dashif-iop-v5-part2-draft#45..#51`<td>Recreate Table 5 (M/O/defaults for Number+Duration, Number+SegmentTimeline, Time+SegmentTimeline).
     <tr><td>Segment-list computation formulae<td>Partial<td>`dashif-iop-v5-part2-draft#46..#51`; `dashif-iop-v4-3#75..#80`<td>Carry over only formulae that add interoperability value beyond current MPEG-DASH.
     <tr><td>Subsegment information<td>Partial<td>`dashif-iop-v5-part2-draft#52..#56`<td>Complete relationship to CMAF chunks and Part 4 low-latency.
-    <tr><td>Good Multi-Period CMAF Content<td>Partial<td>`dashif-iop-v5-part2-draft#73..#93`; `dashif-iop-v4-3#90`<td>Complete continuous-boundary requirements and profile signalling; align with Part 5.
+    <tr><td>Good Multi-Period CMAF Content<td>Proposed<td>`dashif-iop-v5-part2-draft#73..#93`; `dashif-iop-v4-3#90`; [[DASHIF-TIMING]]<td>Period connectivity, samples on Period boundaries and Period splitting follow the Timing Model (proposals PC-P2-04 to PC-P2-06, decisions D-P2-04 to D-P2-06). Profile signalling remains open (D-P2-10); align with Part 5.
     <tr><td>Bandwidth signalling<td>Partial<td>`dashif-iop-v5-part2-draft#94..#97`<td>Define exact `@bandwidth` interpretation and validator expectations.
     <tr><td>Static/dynamic split<td>Partial<td>`dashif-iop-v5-part2-draft#98..#104`; `dashif-iop-v4-3#74..#80`<td>Deduplicate with Part 3 and Part 4.
     <tr><td>MPD updates<td>Partial<td>`dashif-iop-v5-part2-draft#105..#108`<td>Consolidate with live-service update rules in Part 4.
     <tr><td>Locations/BaseURL<td>Partial<td>`dashif-iop-v5-part2-draft#109..#110`<td>Add normative client and content-author guidance.
-    <tr><td>Gap handling<td>Open<td>`dashif-iop-v5-part2-draft#111..#115`<td>Complete service-offering and client-processing rules.
+    <tr><td>Gap handling<td>Proposed<td>`dashif-iop-v5-part2-draft#111..#115`; [[DASHIF-TIMING]]<td>No gaps or overlaps within a Representation; discontinuities only at Period boundaries (proposal PC-P2-03, decision D-P2-03).
+    <tr><td>Clock synchronization and availability time<td>Proposed<td>[[DASHIF-TIMING]]; Low-latency modes change request r8<td>UTCTiming schemes and preference order (PC-P2-02, D-P2-02); `@availabilityTimeComplete` in Low-Latency Chunked Adaptation Sets (PC-P2-01, D-P2-01); align Part 4.
+    <tr><td>Segment addressing restrictions<td>Proposed<td>[[DASHIF-TIMING]]<td>Undefined modes, `S@n`, `S@r`, `@eptDelta` and MPD updates of SegmentTimeline (PC-P2-07, D-P2-07).
+    <tr><td>CMAF mapping and Timing Model status<td>Open<td>[[DASHIF-TIMING]]; [[!MPEGCMAF]]<td>Decide whether Part 2 replaces the Timing Model as the normative DASH-IF timing text (PC-P2-08, D-P2-08).
     <tr><td>Content annotation framework<td>Open<td>`dashif-iop-v5-part2-draft#116..#129`<td>Reconcile with media parts and event/metadata parts.
 </table>
 
@@ -1329,5 +1335,6 @@ The following work items remain before Part 2 can be considered complete:
   <caption>Part 2 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.2<td>2026-12-23<td>Reconciled the requirements with the DASH-IF Timing Model, IOP v4.3 and the low-latency change request r8, with an inventory of stable requirement identifiers (`docs/reconciliation/part02/requirements.yaml`). Editorial corrections: Media Header Box, RFC 9110 byte ranges, 2<sup>53</sup> − 1, image text alternatives and keyword markup. Proposed changes PC-P2-01 to PC-P2-08 for Working Group decision, each marked by an Issue.
     <tr><td>0.1<td>Initial<td>Consolidated initial Bikeshed draft from the Part 2 working draft and carried-over v4.3 timing/on-demand/multi-period basics; added explicit open issues.
 </table>

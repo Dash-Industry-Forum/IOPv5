@@ -51,7 +51,7 @@ requirements:
   tests: []
   disposition: wg
   rationale: Plausible IOP principle, but "when the part or profile requires" is circular; which parts
-    require CMAF is a WG decision (Part 1 architecture).
+    require CMAF is a WG decision (Part 1 architecture; D-P2-08).
 - id: P2-R003
   line: 193
   anchor: mapping-considerations
@@ -75,8 +75,10 @@ requirements:
   tests: []
   disposition: informative
   rationale: List of mapping goals; no testable criterion.
+  status: retired
+  retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
 - id: P2-R004
-  line: 206
+  line: 215
   anchor: dashif-media-presentation
   clause: '9.1'
   heading: DASH-IF Media Presentation
@@ -96,11 +98,15 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_ADAPTATION_SET_MISSING
+  - P2_PERIOD_MISSING
+  - P2_PROFILES_MISSING
+  - P2_REPRESENTATION_MISSING
   disposition: keep
   rationale: Conformance to ISO/IEC 23009-1 is the IOP baseline; schema validation covers part of it.
 - id: P2-R005
-  line: 206
+  line: 215
   anchor: dashif-media-presentation
   clause: '9.1'
   heading: DASH-IF Media Presentation
@@ -125,7 +131,7 @@ requirements:
   disposition: informative
   rationale: Goal statement; each item is covered by specific rules elsewhere.
 - id: P2-R006
-  line: 215
+  line: 224
   anchor: mpd
   clause: '9.2'
   heading: Media Presentation Description
@@ -149,7 +155,7 @@ requirements:
   disposition: keep
   rationale: Restates DASH reference resolution; testable by URL resolution.
 - id: P2-R007
-  line: 233
+  line: 242
   anchor: timing-model-general
   clause: 9.3.1
   heading: General
@@ -173,7 +179,7 @@ requirements:
   disposition: informative
   rationale: Restates the purpose of the timing model; not a separate requirement.
 - id: P2-R008
-  line: 296
+  line: 305
   anchor: period-timing-general
   clause: 9.3.3.1
   heading: General
@@ -199,7 +205,7 @@ requirements:
   disposition: keep
   rationale: Timing Model principle "periods are self-contained"; basis for decodability of each Period.
 - id: P2-R009
-  line: 296
+  line: 305
   anchor: period-timing-general
   clause: 9.3.3.1
   heading: General
@@ -225,7 +231,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; permission for clients.
 - id: P2-R010
-  line: 311
+  line: 320
   anchor: period-timing-general
   clause: 9.3.3.1
   heading: General
@@ -244,11 +250,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_PERIOD_ZERO_DURATION
   disposition: keep
   rationale: Timing Model; MPD check P2_PERIOD_ZERO_DURATION.
 - id: P2-R011
-  line: 311
+  line: 320
   anchor: period-timing-general
   clause: 9.3.3.1
   heading: General
@@ -271,7 +278,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; client test needed (Part 12).
 - id: P2-R012
-  line: 317
+  line: 326
   anchor: first-last-period-timing
   clause: 9.3.3.2
   heading: First and Last Period Timing
@@ -293,12 +300,14 @@ requirements:
   - part03
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_STATIC_FIRST_PERIOD_START
+  - P2_STATIC_LAST_PERIOD_DURATION
   disposition: keep
   rationale: 'Timing Model restriction: last Period needs @duration even when @mediaPresentationDuration
     is present (stricter than DASH; check against ISO).'
 - id: P2-R013
-  line: 322
+  line: 331
   anchor: first-last-period-timing
   clause: 9.3.3.2
   heading: First and Last Period Timing
@@ -319,11 +328,12 @@ requirements:
   - part04
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_DYNAMIC_FIRST_PERIOD_START
   disposition: keep
   rationale: Timing Model.
 - id: P2-R014
-  line: 322
+  line: 331
   anchor: first-last-period-timing
   clause: 9.3.3.2
   heading: First and Last Period Timing
@@ -347,7 +357,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R015
-  line: 329
+  line: 338
   anchor: first-last-period-timing
   clause: 9.3.3.2
   heading: First and Last Period Timing
@@ -370,7 +380,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R016
-  line: 329
+  line: 338
   anchor: first-last-period-timing
   clause: 9.3.3.2
   heading: First and Last Period Timing
@@ -390,11 +400,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_MPD_DURATION_MISMATCH
   disposition: keep
   rationale: Timing Model; checkable when all Period durations are known.
 - id: P2-R017
-  line: 329
+  line: 338
   anchor: first-last-period-timing
   clause: 9.3.3.2
   heading: First and Last Period Timing
@@ -419,7 +430,7 @@ requirements:
   disposition: keep
   rationale: Timing Model client rule.
 - id: P2-R018
-  line: 358
+  line: 367
   anchor: timing-sampletimeline
   clause: 9.3.4.2
   heading: Sample Timeline
@@ -442,7 +453,7 @@ requirements:
   disposition: keep
   rationale: Timing Model (CMAF switching set alignment); checkable on segments.
 - id: P2-R019
-  line: 358
+  line: 367
   anchor: timing-sampletimeline
   clause: 9.3.4.2
   heading: Sample Timeline
@@ -465,7 +476,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R020
-  line: 360
+  line: 369
   anchor: timing-sampletimeline
   clause: 9.3.4.2
   heading: Sample Timeline
@@ -485,11 +496,13 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_SEGMENT_TIMESCALE_INVALID
+  - P2_TIMESCALE_MISSING
   disposition: keep
   rationale: 'Timing Model restriction: @timescale mandatory (DASH default is 1). Validator P2_TIMESCALE_MISSING.'
 - id: P2-R021
-  line: 367
+  line: 376
   anchor: timing-sampletimeline
   clause: 9.3.4.2
   heading: Sample Timeline
@@ -512,7 +525,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R022
-  line: 381
+  line: 390
   anchor: necessary-references-static
   clause: 9.3.5.2
   heading: Necessary Segment References in Static Presentations
@@ -534,11 +547,12 @@ requirements:
   contradicts:
   - T3
   testability: mpd
-  tests: []
+  tests:
+  - P2_TIMELINE_PERIOD_NOT_COVERED
   disposition: keep
   rationale: 'Timing Model: no gaps in static presentations. Contradicted by P2-R122/R123.'
 - id: P2-R023
-  line: 390
+  line: 399
   anchor: necessary-references-dynamic
   clause: 9.3.5.3
   heading: Necessary Segment References in Dynamic Presentations
@@ -565,7 +579,7 @@ requirements:
   disposition: keep
   rationale: 'Timing Model: no gaps in the time shift buffer. Contradicted by P2-R122/R123.'
 - id: P2-R024
-  line: 414
+  line: 423
   anchor: clock-drift-general
   clause: 9.3.6.1
   heading: General
@@ -589,7 +603,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; testable over a long live run.
 - id: P2-R025
-  line: 420
+  line: 429
   anchor: clock-drift-workarounds
   clause: 9.3.6.2
   heading: Workarounds for Clock Drift
@@ -614,7 +628,7 @@ requirements:
   disposition: keep
   rationale: Timing Model (wording adapted).
 - id: P2-R026
-  line: 437
+  line: 446
   anchor: clock-sync
   clause: 9.3.7
   heading: Clock Synchronization
@@ -636,12 +650,13 @@ requirements:
   contradicts:
   - T2
   testability: mpd
-  tests: []
+  tests:
+  - P2_UTCTIMING_MISSING_DYNAMIC
   disposition: wg
   rationale: Timing Model and r8 require UTCTiming; Part 4 (from v4.3) says "should" and has rules for
     MPDs without it. WG decision D-P2-02.
 - id: P2-R027
-  line: 439
+  line: 458
   anchor: clock-sync
   clause: 9.3.7
   heading: Clock Synchronization
@@ -650,8 +665,9 @@ requirements:
   - shall
   text: A client presenting a dynamic presentation shall synchronize its local clock according to the
     UTCTiming elements in the MPD and shall emit a warning or error to application developers when clock
-    synchronization fails.
-  fingerprint: efe6edc7b4a1
+    synchronization fails, no UTCTiming elements are defined, or none of the referenced clock synchronization
+    mechanisms is supported by the client.
+  fingerprint: 0db9f4b36d2d
   source:
     id: tm
     document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
@@ -667,10 +683,16 @@ requirements:
   testability: client
   tests: []
   disposition: wg
-  rationale: Timing Model; Part 2 dropped "no UTCTiming elements defined or none supported" from the warning
-    condition. Part 4 client text conflicts.
+  rationale: Timing Model; Timing Model; PC-P2-02 restores the full warning condition of the Timing Model.
+    Part 4 client text conflicts (D-P2-02).
+  history:
+  - change: 'Proposal PC-P2-02/PC-P2-01 (2026-12-23): sentence extended'
+    previous_text: A client presenting a dynamic presentation shall synchronize its local clock according
+      to the UTCTiming elements in the MPD and shall emit a warning or error to application developers
+      when clock synchronization fails.
+    previous_fingerprint: efe6edc7b4a1
 - id: P2-R028
-  line: 441
+  line: 460
   anchor: clock-sync
   clause: 9.3.7
   heading: Clock Synchronization
@@ -697,7 +719,7 @@ requirements:
   rationale: Timing Model forbids default time sources; Part 4 tells clients to use the system clock if
     no UTCTiming. WG decision D-P2-02.
 - id: P2-R029
-  line: 449
+  line: 472
   anchor: representation-general
   clause: 9.4.1
   heading: General
@@ -721,11 +743,13 @@ requirements:
   - part09
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_AS_TYPE_MISSING
+  - P2_CODECS_MISSING
   disposition: informative
   rationale: Unbounded "sufficient" list; media parts define the actual signalling.
 - id: P2-R030
-  line: 455
+  line: 478
   anchor: representation-general
   clause: 9.4.1
   heading: General
@@ -752,7 +776,7 @@ requirements:
   disposition: keep
   rationale: v4.3 Adaptation Set principle (wording not matched); media parts define switching.
 - id: P2-R031
-  line: 475
+  line: 501
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -771,11 +795,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_ADDRESSING_MODE_MIXED
   disposition: keep
   rationale: Timing Model; needs a validator check.
 - id: P2-R032
-  line: 475
+  line: 501
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -798,7 +823,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R033
-  line: 479
+  line: 506
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -821,7 +846,7 @@ requirements:
   disposition: informative
   rationale: Timing Model guidance ("you should choose").
 - id: P2-R034
-  line: 484
+  line: 511
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -845,7 +870,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R035
-  line: 498
+  line: 525
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -865,11 +890,14 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_SEGMENT_ADDRESSING_MISSING
+  - P2_SEGMENT_DURATION_INVALID
+  - P2_SEGMENT_START_NUMBER_INVALID
   disposition: keep
   rationale: Restates DASH; schema validation.
 - id: P2-R036
-  line: 528
+  line: 555
   anchor: indexed-addressing
   clause: 9.4.2.2
   heading: Indexed Addressing (SegmentBase)
@@ -894,7 +922,7 @@ requirements:
   disposition: keep
   rationale: 'Timing Model: no multiplexed Representations.'
 - id: P2-R037
-  line: 531
+  line: 558
   anchor: indexed-addressing
   clause: 9.4.2.2
   heading: Indexed Addressing (SegmentBase)
@@ -915,11 +943,12 @@ requirements:
   - part03
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_INDEXED_BASEURL_MISSING
   disposition: keep
   rationale: Timing Model; needs a validator check.
 - id: P2-R038
-  line: 534
+  line: 561
   anchor: indexed-addressing
   clause: 9.4.2.2
   heading: Indexed Addressing (SegmentBase)
@@ -939,11 +968,12 @@ requirements:
   - part03
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_INDEXED_INDEXRANGE_MISSING
   disposition: keep
   rationale: Timing Model; needs a validator check.
 - id: P2-R039
-  line: 539
+  line: 566
   anchor: indexed-addressing
   clause: 9.4.2.2
   heading: Indexed Addressing (SegmentBase)
@@ -966,7 +996,8 @@ requirements:
   - part03
   contradicts: []
   testability: media
-  tests: []
+  tests:
+  - P2_TIMESCALE_MISSING
   disposition: editorial
   rationale: Timing Model text names the `tkhd` box, which has no timescale field; IOP v4.3 names the
     Media Header Box (`mdhd`). Editorial correction.
@@ -977,7 +1008,7 @@ requirements:
       timescale field in the Initialization Segment (in the tkhd box [ISOBMFF]).
     previous_fingerprint: b578ae098b6c
 - id: P2-R040
-  line: 544
+  line: 571
   anchor: indexed-addressing
   clause: 9.4.2.2
   heading: Indexed Addressing (SegmentBase)
@@ -1002,7 +1033,7 @@ requirements:
   disposition: editorial
   rationale: Timing Model; RFC 7233 is obsoleted by RFC 9110 (editorial).
 - id: P2-R041
-  line: 544
+  line: 571
   anchor: indexed-addressing
   clause: 9.4.2.2
   heading: Indexed Addressing (SegmentBase)
@@ -1022,11 +1053,12 @@ requirements:
   - part03
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_INDEXED_INIT_SOURCEURL
   disposition: keep
   rationale: Timing Model restriction; needs a validator check.
 - id: P2-R042
-  line: 567
+  line: 594
   anchor: explicit-addressing
   clause: 9.4.2.3
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -1045,11 +1077,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_SEGMENT_MEDIA_MISSING
   disposition: keep
   rationale: Timing Model; validator only warns for @media and does not check @initialization.
 - id: P2-R043
-  line: 567
+  line: 594
   anchor: explicit-addressing
   clause: 9.4.2.3
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -1069,11 +1102,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_SEGMENT_INIT_MISSING
   disposition: keep
   rationale: Timing Model; needs a validator check.
 - id: P2-R044
-  line: 571
+  line: 598
   anchor: explicit-addressing
   clause: 9.4.2.3
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -1093,11 +1127,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
   disposition: keep
   rationale: Timing Model; needs a validator check.
 - id: P2-R045
-  line: 579
+  line: 606
   anchor: explicit-addressing
   clause: 9.4.2.3
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -1118,11 +1153,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_TIMELINE_EMPTY
   disposition: keep
   rationale: Timing Model (paraphrased).
 - id: P2-R046
-  line: 613
+  line: 660
   anchor: simple-addressing
   clause: 9.4.2.4
   heading: Simple Addressing (SegmentTemplate with duration)
@@ -1141,11 +1177,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_SEGMENT_MEDIA_MISSING
   disposition: keep
   rationale: Timing Model.
 - id: P2-R047
-  line: 613
+  line: 660
   anchor: simple-addressing
   clause: 9.4.2.4
   heading: Simple Addressing (SegmentTemplate with duration)
@@ -1165,11 +1202,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_SEGMENT_INIT_MISSING
   disposition: keep
   rationale: Timing Model.
 - id: P2-R048
-  line: 617
+  line: 664
   anchor: simple-addressing
   clause: 9.4.2.4
   heading: Simple Addressing (SegmentTemplate with duration)
@@ -1189,7 +1227,8 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
   disposition: keep
   rationale: Timing Model.
 - id: P2-R049
@@ -1221,7 +1260,7 @@ requirements:
   retired_because: 'Editorial (2026-12-23): the sentence is a definition or description; the modal keyword
     was removed.'
 - id: P2-R050
-  line: 625
+  line: 672
   anchor: simple-addressing
   clause: 9.4.2.4
   heading: Simple Addressing (SegmentTemplate with duration)
@@ -1244,7 +1283,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R051
-  line: 656
+  line: 708
   anchor: subsegment-information
   clause: 9.4.4
   heading: Subsegment Information
@@ -1269,7 +1308,7 @@ requirements:
   disposition: informative
   rationale: Permission without content.
 - id: P2-R052
-  line: 656
+  line: 708
   anchor: subsegment-information
   clause: 9.4.4
   heading: Subsegment Information
@@ -1316,6 +1355,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Vague; superseded by the rules on necessary segment references and gaps (proposal PC-P2-03).
+  status: retired
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments
+    contain consecutive samples; signalled gaps not permitted.'
 - id: P2-R054
   line: 672
   anchor: cmaf-to-dash-intro
@@ -1340,8 +1382,10 @@ requirements:
   tests: []
   disposition: informative
   rationale: Goal statement.
+  status: retired
+  retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
 - id: P2-R055
-  line: 681
+  line: 734
   anchor: cmaf-to-dash-intro
   clause: '10.1'
   heading: Introduction
@@ -1389,6 +1433,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Not in the Timing Model; replaced by the Timing Model connectivity rules (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R057
   line: 705
   anchor: period-connectivity-general
@@ -1416,6 +1463,9 @@ requirements:
   disposition: replace
   rationale: 'Contradicts the Timing Model: sample timelines of period-connected Adaptation Sets may be
     discontinuous (PC-P2-04).'
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R058
   line: 707
   anchor: period-connectivity-general
@@ -1441,6 +1491,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Imprecise; connectivity means functionally equivalent Initialization Segments (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R059
   line: 708
   anchor: period-connectivity-general
@@ -1466,6 +1519,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Imprecise (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R060
   line: 716
   anchor: period-connectivity-general
@@ -1492,6 +1548,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Imprecise (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R061
   line: 716
   anchor: period-connectivity-general
@@ -1520,6 +1579,9 @@ requirements:
   disposition: delete
   rationale: There is no signalling for "disconnected"; absence of the connectivity descriptor means not
     connected (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R062
   line: 724
   anchor: segment-overlap-period-connectivity
@@ -1545,6 +1607,9 @@ requirements:
   disposition: replace
   rationale: Timing Model allows segment duplication at connected transitions (PC-P2-04 keeps it with
     Timing Model wording).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R063
   line: 727
   anchor: segment-overlap-period-connectivity
@@ -1570,6 +1635,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: '"appropriate @presentationTimeOffset" is not a rule; Timing Model text replaces it (PC-P2-04).'
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R064
   line: 729
   anchor: segment-overlap-period-connectivity
@@ -1595,6 +1663,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts the Timing Model (discontinuity allowed) (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R065
   line: 730
   anchor: segment-overlap-period-connectivity
@@ -1620,6 +1691,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: 'Timing Model: clients should not present a duplicated segment twice (PC-P2-04).'
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R066
   line: 739
   anchor: segment-overlap-period-connectivity
@@ -1645,8 +1719,11 @@ requirements:
   tests: []
   disposition: delete
   rationale: Not testable.
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
 - id: P2-R067
-  line: 754
+  line: 833
   anchor: period-continuity
   clause: 10.2.3
   heading: Period Continuity
@@ -1671,7 +1748,7 @@ requirements:
   disposition: keep
   rationale: Timing Model restriction on continuity signalling.
 - id: P2-R068
-  line: 759
+  line: 838
   anchor: period-continuity
   clause: 10.2.3
   heading: Period Continuity
@@ -1693,11 +1770,12 @@ requirements:
   - part05
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_PERIOD_CONNECTIVITY_CONFLICT
   disposition: keep
   rationale: Timing Model; validator P2_PERIOD_CONNECTIVITY_CONFLICT.
 - id: P2-R069
-  line: 767
+  line: 846
   anchor: period-continuity
   clause: 10.2.3
   heading: Period Continuity
@@ -1749,6 +1827,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts the Timing Model (PC-P2-05).
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
 - id: P2-R071
   line: 779
   anchor: samples-on-period-boundaries
@@ -1776,6 +1857,9 @@ requirements:
   disposition: replace
   rationale: 'Contradicts the Timing Model: sample timelines may be discontinuous at connected boundaries;
     samples may overlap the boundary (PC-P2-05).'
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
 - id: P2-R072
   line: 782
   anchor: samples-on-period-boundaries
@@ -1800,6 +1884,9 @@ requirements:
   tests: []
   disposition: delete
   rationale: Decode order is a property of the codec and ISOBMFF, not of Periods.
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
 - id: P2-R073
   line: 784
   anchor: samples-on-period-boundaries
@@ -1827,6 +1914,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Timing Model splits Periods at any point; random access comes from the Segment start (PC-P2-06).
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
 - id: P2-R074
   line: 787
   anchor: samples-on-period-boundaries
@@ -1853,6 +1943,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts P2-R008 ("self-contained") (PC-P2-05).
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
 - id: P2-R075
   line: 796
   anchor: samples-on-period-boundaries
@@ -1876,6 +1969,9 @@ requirements:
   tests: []
   disposition: delete
   rationale: Lead-in to four untestable items.
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
 - id: P2-R076
   line: 804
   anchor: samples-on-period-boundaries
@@ -1903,6 +1999,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts the Timing Model splitting example (PC-P2-06).
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
 - id: P2-R077
   line: 848
   anchor: padding-strategy
@@ -1926,6 +2025,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Expands an informative Timing Model example into a requirement.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R078
   line: 849
   anchor: padding-strategy
@@ -1949,6 +2051,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: As P2-R077.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R079
   line: 850
   anchor: padding-strategy
@@ -1972,6 +2077,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: As P2-R077.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R080
   line: 851
   anchor: padding-strategy
@@ -1995,6 +2103,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: As P2-R077.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R081
   line: 875
   anchor: cutting-strategy
@@ -2019,6 +2130,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Not in the Timing Model; cut points need not be random access points.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R082
   line: 876
   anchor: cutting-strategy
@@ -2042,6 +2156,9 @@ requirements:
   tests: []
   disposition: delete
   rationale: '"Proper duration signalling" undefined.'
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R083
   line: 877
   anchor: cutting-strategy
@@ -2065,6 +2182,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Editorial advice.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R084
   line: 904
   anchor: period-splitting-strategy
@@ -2090,6 +2210,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts the Timing Model splitting example (PC-P2-06).
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R085
   line: 905
   anchor: period-splitting-strategy
@@ -2116,6 +2239,9 @@ requirements:
   disposition: replace
   rationale: '"Adaptation Set continuity" is not a defined concept; connectivity signalling replaces it
     (PC-P2-04).'
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R086
   line: 906
   anchor: period-splitting-strategy
@@ -2139,6 +2265,9 @@ requirements:
   tests: []
   disposition: keep
   rationale: Consecutive non-overlapping Periods (Timing Model, DASH).
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R087
   line: 907
   anchor: period-splitting-strategy
@@ -2162,6 +2291,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Advice.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R088
   line: 933
   anchor: mixed-strategy
@@ -2185,6 +2317,9 @@ requirements:
   tests: []
   disposition: delete
   rationale: Not testable.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R089
   line: 934
   anchor: mixed-strategy
@@ -2208,6 +2343,9 @@ requirements:
   tests: []
   disposition: delete
   rationale: Circular.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R090
   line: 935
   anchor: mixed-strategy
@@ -2231,6 +2369,9 @@ requirements:
   tests: []
   disposition: delete
   rationale: Not testable.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R091
   line: 939
   anchor: strategy-selection
@@ -2254,6 +2395,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Advice.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R092
   line: 967
   anchor: when-to-split
@@ -2278,6 +2422,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Timing Model lists reasons informatively.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R093
   line: 975
   anchor: when-to-split
@@ -2302,6 +2449,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Advice.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R094
   line: 991
   anchor: how-to-split
@@ -2326,6 +2476,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Procedure; informative.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R095
   line: 993
   anchor: how-to-split
@@ -2351,6 +2504,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts the Timing Model splitting example (PC-P2-06).
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R096
   line: 1008
   anchor: how-to-split
@@ -2375,6 +2531,9 @@ requirements:
   tests: []
   disposition: informative
   rationale: Timing Model example.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R097
   line: 1027
   anchor: period-splitting-decoder-state
@@ -2400,6 +2559,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: PC-P2-05.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R098
   line: 1028
   anchor: period-splitting-decoder-state
@@ -2425,6 +2587,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts P2-R008 (PC-P2-05).
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R099
   line: 1029
   anchor: period-splitting-decoder-state
@@ -2450,6 +2615,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: PC-P2-06.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R100
   line: 1032
   anchor: period-splitting-decoder-state
@@ -2475,6 +2643,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: '"Disconnected" is not signalled; PC-P2-05.'
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R101
   line: 1033
   anchor: period-splitting-decoder-state
@@ -2500,6 +2671,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: PC-P2-06.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R102
   line: 1034
   anchor: period-splitting-decoder-state
@@ -2525,6 +2699,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: PC-P2-05.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R103
   line: 1038
   anchor: period-splitting-best-practices
@@ -2548,8 +2725,11 @@ requirements:
   tests: []
   disposition: informative
   rationale: Advice list.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
 - id: P2-R104
-  line: 1049
+  line: 1032
   anchor: good-multi-period
   clause: '10.6'
   heading: Good Multi-Period CMAF Content
@@ -2574,9 +2754,9 @@ requirements:
   tests: []
   disposition: wg
   rationale: Plausible principle for continuous multi-Period content; depends on Part 5 and the multi-Period
-    profile (D-P2-08).
+    profile (D-P2-10).
 - id: P2-R105
-  line: 1054
+  line: 1037
   anchor: good-multi-period
   clause: '10.6'
   heading: Good Multi-Period CMAF Content
@@ -2600,7 +2780,7 @@ requirements:
   disposition: wg
   rationale: As P2-R104.
 - id: P2-R106
-  line: 1071
+  line: 1054
   anchor: multi-period-profile-signalling
   clause: '10.7'
   heading: Multi-Period Content Profile Signalling
@@ -2624,9 +2804,9 @@ requirements:
   testability: mpd
   tests: []
   disposition: wg
-  rationale: v4.3 had profile identifiers; whether IOP v5 keeps them is open (D-P2-08).
+  rationale: v4.3 had profile identifiers; whether IOP v5 keeps them is open (D-P2-10).
 - id: P2-R107
-  line: 1071
+  line: 1054
   anchor: multi-period-profile-signalling
   clause: '10.7'
   heading: Multi-Period Content Profile Signalling
@@ -2652,7 +2832,7 @@ requirements:
   disposition: wg
   rationale: As P2-R106.
 - id: P2-R108
-  line: 1084
+  line: 1067
   anchor: bandwidth-signalling
   clause: '11.1'
   heading: Bandwidth Signalling
@@ -2673,11 +2853,12 @@ requirements:
   depends_on: []
   contradicts: []
   testability: media
-  tests: []
+  tests:
+  - P2_BANDWIDTH_INVALID
   disposition: keep
   rationale: Restates DASH @bandwidth; validator checks only the format.
 - id: P2-R109
-  line: 1084
+  line: 1067
   anchor: bandwidth-signalling
   clause: '11.1'
   heading: Bandwidth Signalling
@@ -2701,7 +2882,7 @@ requirements:
   disposition: informative
   rationale: Advice.
 - id: P2-R110
-  line: 1096
+  line: 1079
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -2726,7 +2907,7 @@ requirements:
   disposition: keep
   rationale: Permission.
 - id: P2-R111
-  line: 1103
+  line: 1086
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -2750,7 +2931,7 @@ requirements:
   disposition: keep
   rationale: Definition of a static service.
 - id: P2-R112
-  line: 1104
+  line: 1087
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -2774,7 +2955,7 @@ requirements:
   disposition: keep
   rationale: Covered by P2-R012.
 - id: P2-R113
-  line: 1105
+  line: 1088
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -2794,11 +2975,12 @@ requirements:
   - part03
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_STATIC_MUP_PRESENT
   disposition: keep
   rationale: v4.3 static rule; needs a validator check.
 - id: P2-R114
-  line: 1106
+  line: 1089
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -2819,11 +3001,12 @@ requirements:
   - part03
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_STATIC_DYNAMIC_ATTRIBUTE
   disposition: wg
   rationale: 'Part 3 question #81 ("should not" or "shall not").'
 - id: P2-R115
-  line: 1109
+  line: 1092
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -2848,7 +3031,7 @@ requirements:
   disposition: keep
   rationale: Plausible client robustness rule.
 - id: P2-R116
-  line: 1115
+  line: 1098
   anchor: dynamic-services
   clause: '11.3'
   heading: Dynamic Services
@@ -2875,7 +3058,7 @@ requirements:
   rationale: '"segment-based signalling for MPD validity" refers to Part 4 in-band events; not a requirement
     here.'
 - id: P2-R117
-  line: 1125
+  line: 1108
   anchor: mpd-updates
   clause: '11.4'
   heading: MPD Updates
@@ -2901,7 +3084,7 @@ requirements:
   disposition: keep
   rationale: Consistent with the Timing Model update rules (wording not matched); testable over updates.
 - id: P2-R118
-  line: 1147
+  line: 1130
   anchor: locations
   clause: '11.5'
   heading: MPD and Segment Locations
@@ -2925,7 +3108,7 @@ requirements:
   disposition: keep
   rationale: Permission.
 - id: P2-R119
-  line: 1147
+  line: 1130
   anchor: locations
   clause: '11.5'
   heading: MPD and Segment Locations
@@ -2949,7 +3132,7 @@ requirements:
   disposition: keep
   rationale: Permission.
 - id: P2-R120
-  line: 1147
+  line: 1130
   anchor: locations
   clause: '11.5'
   heading: MPD and Segment Locations
@@ -2972,7 +3155,7 @@ requirements:
   disposition: keep
   rationale: 'Restates DASH; issue #43 asks for clarification.'
 - id: P2-R121
-  line: 1153
+  line: 1136
   anchor: locations
   clause: '11.5'
   heading: MPD and Segment Locations
@@ -3018,6 +3201,9 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts P2-R022/R023/R126/R133 (PC-P2-03).
+  status: retired
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments
+    contain consecutive samples; signalled gaps not permitted.'
 - id: P2-R123
   line: 1159
   anchor: gap-handling
@@ -3043,11 +3229,14 @@ requirements:
   tests: []
   disposition: replace
   rationale: Contradicts P2-R022/R023 (PC-P2-03).
+  status: retired
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments
+    contain consecutive samples; signalled gaps not permitted.'
 - id: P2-R124
-  line: 1159
+  line: 1154
   anchor: gap-handling
   clause: '11.6'
-  heading: Gap Handling
+  heading: Gaps and Discontinuities
   keywords:
   - shall not
   text: A client shall not infer media availability in an interval that is not signalled by the MPD or
@@ -3068,7 +3257,7 @@ requirements:
   disposition: keep
   rationale: Plausible client rule; consistent with the Timing Model availability rules.
 - id: P2-R125
-  line: 1182
+  line: 1178
   anchor: content-annotation
   clause: '12'
   heading: Content Annotation and Media Mapping
@@ -3099,7 +3288,7 @@ requirements:
   disposition: informative
   rationale: Principles; media parts define descriptors.
 - id: P2-R126
-  line: 1209
+  line: 1205
   anchor: segment-loss-handling
   clause: '13'
   heading: Segment Loss Handling
@@ -3125,7 +3314,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R127
-  line: 1221
+  line: 1217
   anchor: segment-loss-handling
   clause: '13'
   heading: Segment Loss Handling
@@ -3150,7 +3339,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R128
-  line: 1237
+  line: 1233
   anchor: segment-loss-handling
   clause: '13'
   heading: Segment Loss Handling
@@ -3176,7 +3365,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R129
-  line: 1250
+  line: 1246
   anchor: standalone-text-timing
   clause: '14'
   heading: Stand-alone Text Track Timing
@@ -3201,9 +3390,9 @@ requirements:
   tests: []
   disposition: wg
   rationale: Timing Model; published Part 1 (5.4.9) says Part 9 does not cover stand-alone text files
-    (D-P2-07).
+    (D-P2-09).
 - id: P2-R130
-  line: 1252
+  line: 1248
   anchor: standalone-text-timing
   clause: '14'
   heading: Stand-alone Text Track Timing
@@ -3226,11 +3415,12 @@ requirements:
   contradicts:
   - G
   testability: mpd
-  tests: []
+  tests:
+  - P2_STANDALONE_TEXT_PTO_PRESENT
   disposition: wg
   rationale: As P2-R129.
 - id: P2-R131
-  line: 1261
+  line: 1257
   anchor: forbidden-techniques
   clause: '15'
   heading: Forbidden Techniques
@@ -3249,18 +3439,20 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_FORBIDDEN_PRESENTATION_DURATION
   disposition: keep
   rationale: Timing Model; validator checks the wrong element (MPD instead of SegmentBase/SegmentTemplate).
 - id: P2-R132
-  line: 1263
+  line: 1259
   anchor: forbidden-techniques
   clause: '15'
   heading: Forbidden Techniques
   keywords:
   - shall not
-  text: The @availabilityTimeComplete attribute shall not be used.
-  fingerprint: b103cc6f1750
+  text: The @availabilityTimeComplete attribute shall not be used, except as specified for Low-Latency
+    Chunked Adaptation Sets in Part 4.
+  fingerprint: e6c301b70c1c
   source:
     id: tm
     document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
@@ -3274,11 +3466,17 @@ requirements:
   contradicts:
   - T1
   testability: mpd
-  tests: []
+  tests:
+  - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
   disposition: wg
-  rationale: Timing Model forbids it; agreed r8 requires it (FALSE) for chunked low latency (D-P2-01).
+  rationale: Timing Model forbids it; agreed r8 requires it (FALSE) for chunked low latency. PC-P2-01
+    adds an exception for Part 4 Low-Latency Chunked Adaptation Sets (D-P2-01).
+  history:
+  - change: 'Proposal PC-P2-02/PC-P2-01 (2026-12-23): sentence extended'
+    previous_text: The @availabilityTimeComplete attribute shall not be used.
+    previous_fingerprint: b103cc6f1750
 - id: P2-R133
-  line: 1266
+  line: 1263
   anchor: forbidden-techniques
   clause: '15'
   heading: Forbidden Techniques
@@ -3302,7 +3500,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R134
-  line: 1279
+  line: 1282
   anchor: timescale-constraints
   clause: '16.1'
   heading: Large Timescales and Time Values
@@ -3323,7 +3521,9 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd-dynamic
-  tests: []
+  tests:
+  - P2_TIMESCALE_EXCEEDS_JS_MAX
+  - P2_TIME_VALUE_EXCEEDS_JS_MAX
   disposition: editorial
   rationale: Timing Model; the value written for 2^53 is 2^53-1 (editorial).
   history:
@@ -3333,7 +3533,7 @@ requirements:
       live services.
     previous_fingerprint: 16d63990b942
 - id: P2-R135
-  line: 1293
+  line: 1296
   anchor: xml-duration-constraints
   clause: '16.2'
   heading: Representing Durations in XML
@@ -3356,7 +3556,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R136
-  line: 1301
+  line: 1304
   anchor: xml-duration-constraints
   clause: '16.2'
   heading: Representing Durations in XML
@@ -3377,6 +3577,565 @@ requirements:
   depends_on: []
   contradicts: []
   testability: mpd
-  tests: []
+  tests:
+  - P2_XSDURATION_YEAR_MONTH
   disposition: keep
   rationale: Timing Model; validator checks only some attributes.
+- id: P2-R137
+  line: 448
+  anchor: clock-sync
+  clause: 9.3.7
+  heading: Clock Synchronization
+  keywords:
+  - shall
+  text: 'The @schemeIdUri of each UTCTiming element shall be one of the following:'
+  fingerprint: 61d9e2f67bfd
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T2
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part04
+  contradicts:
+  - T2
+  testability: mpd
+  tests:
+  - P2_UTCTIMING_SCHEME_INVALID
+  disposition: wg
+  rationale: 'PC-P2-02: union of the Timing Model and r8 scheme lists, without ntp:2014 (not usable by
+    web clients). Part 4 lists six schemes (D-P2-02).'
+- id: P2-R138
+  line: 498
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - shall not
+  text: Addressing modes not defined in this part shall not be used.
+  fingerprint: 3f47b0598b96
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_ADDRESSING_MODE_UNDEFINED
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model rule not carried over into the draft (D-P2-07).'
+- id: P2-R139
+  line: 498
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - should
+  text: Clients should support all addressing modes defined in this part.
+  fingerprint: 3199abea2692
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model (D-P2-07).'
+- id: P2-R140
+  line: 501
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - shall
+  text: Period-connected Representations shall use the same addressing mode in every Period.
+  fingerprint: 75816eea2124
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_CONNECTIVITY_ADDRESSING_DIFFERS
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model (D-P2-07); checkable across Periods with the connectivity descriptor.'
+- id: P2-R141
+  line: 615
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - may
+  text: The value of S@r is nonnegative, except for the last S element, which may have a negative value,
+    indicating that the repeated segment references continue up to a Media Segment that ends at or overlaps
+    the Period end point [MPEGDASH].
+  fingerprint: 06ae13057b4e
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_S_R_NEGATIVE_NOT_LAST
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model, restating DASH (D-P2-07).'
+- id: P2-R142
+  line: 619
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - shall not
+  text: 'The S@n attribute shall not be used: segment numbers form a continuous sequence starting with
+    SegmentTemplate@startNumber.'
+  fingerprint: 23ac0e1edc25
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_S_N_PRESENT
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model forbids S@n (3rd edition via 2nd Amd 1 in the schema) (D-P2-07).'
+- id: P2-R143
+  line: 622
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - shall not
+  text: The SegmentTemplate@eptDelta attribute shall not be present with explicit addressing.
+  fingerprint: c67da6418006
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_EPTDELTA_WITH_TIMELINE
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model; @eptDelta first in the 4th-edition schema (D-P2-07).'
+- id: P2-R144
+  line: 626
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - may
+  - shall not
+  text: Updates to the MPD of a dynamic presentation may add S elements, remove expired S elements, increment
+    SegmentTemplate@startNumber, add S@t to the first S element or increase S@r of the last S element,
+    but shall not otherwise modify existing S elements.
+  fingerprint: 6caba36cc438
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model MPD update rule for S elements; testable by comparing MPD updates
+    (D-P2-07).'
+- id: P2-R145
+  line: 680
+  anchor: simple-addressing
+  clause: 9.4.2.4
+  heading: Simple Addressing (SegmentTemplate with duration)
+  keywords:
+  - shall
+  - shall
+  text: When simple addressing is used, the Media Segment that starts at or overlaps the Period start
+    point shall contain a sample that starts at or overlaps the Period start point, and the Media Segment
+    that ends at or overlaps the Period end point shall contain a sample that ends at or overlaps the
+    Period end point.
+  fingerprint: 61095e71e455
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-simple-inaccuracy
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model (simple addressing inaccuracy) (D-P2-07).'
+- id: P2-R146
+  line: 718
+  anchor: segment-time-mapping
+  clause: 9.4.5
+  heading: Segment and Representation to Media Presentation Time Mapping
+  keywords:
+  - shall
+  text: Consecutive Media Segments in the same Representation shall contain consecutive media samples
+    [MPEGCMAF], without gaps or overlaps on the sample timeline.
+  fingerprint: de2d2344037e
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-mediasegment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts:
+  - T3
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-03: Timing Model ("consecutive media segments contain consecutive media samples"),
+    replaces P2-R053 (D-P2-03).'
+- id: P2-R147
+  line: 757
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - shall not
+  text: Adaptation Sets shall not be signalled as period-connected if the set of Representations in them
+    is different, even if all shared Representations remain compatible.
+  fingerprint: bcaf73ba3491
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_CONNECTIVITY_REPRESENTATIONS_DIFFER
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R148
+  line: 761
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: An MPD may contain unrelated Periods between Periods that contain period-connected Adaptation
+    Sets.
+  fingerprint: 41adc45f12cd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R149
+  line: 761
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: Period connectivity may be chained across any number of Periods.
+  fingerprint: d2636d93dfc1
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R150
+  line: 765
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - should
+  text: Period-connected Adaptation Sets should be signalled in the MPD as period-connected.
+  fingerprint: cd6d478d4bbc
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model; testable by comparing Initialization Segments (D-P2-04).'
+- id: P2-R151
+  line: 775
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: The sample timelines of Representations in period-connected Adaptation Sets may be discontinuous
+    between two Periods (for example due to encoder clock wrap-around, or content skipped for editorial
+    reasons).
+  fingerprint: 38a141901798
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model; replaces P2-R057/R064 (D-P2-04).'
+- id: P2-R152
+  line: 810
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - should not
+  text: Clients should not present a Media Segment twice when it occurs on both sides of a Period transition
+    in a period-connected Adaptation Set.
+  fingerprint: ad334389befd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: connectivity-duplicates
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R153
+  line: 813
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - should
+  text: Clients should ensure seamless playback of period-connected Adaptation Sets in consecutive Periods.
+  fingerprint: 2b0b5b0aba9b
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: connectivity-duplicates
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R154
+  line: 813
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - may
+  text: Clients unable to ensure seamless playback may incur some amount of time shift at the Period transition
+    point, provided that the resulting time shift is permitted by the timing model.
+  fingerprint: 8fcac95cf553
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: connectivity-duplicates
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R155
+  line: 866
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall not
+  text: Clients shall not present any samples from Media Segments that are entirely outside the Period,
+    even if such Media Segments are referenced.
+  fingerprint: f2fd3c785e53
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-representation-alignment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T5
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+- id: P2-R156
+  line: 869
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - should not
+  - should
+  text: If a Media Segment overlaps a Period boundary, clients should not present the samples that lie
+    outside the Period and should present the samples that lie partially or entirely within the Period.
+  fingerprint: f55174fa3cd9
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-representation-alignment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T5
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+- id: P2-R157
+  line: 877
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - may
+  text: As perfect alignment between sample and Period boundaries cannot be expected, clients may incur
+    a small time shift in either direction when playing a dynamic presentation and moving into or out
+    of a Period whose boundary is not aligned with sample boundaries.
+  fingerprint: 36dfb8bb23ff
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-representation-alignment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T5
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+- id: P2-R158
+  line: 882
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall
+  text: Every sample that a Period presents shall be decodable from the Initialization Segment and the
+    Media Segments that the Period references.
+  fingerprint: a19745eb9d4c
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102
+    (D-P2-05).'

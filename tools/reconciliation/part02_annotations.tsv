@@ -6,7 +6,7 @@
 # disposition: keep | editorial | informative | replace | delete | wg
 # Applied by `part02_requirements.py annotate`; values here win over the YAML.
 P2-R001	none	unsupported	general	not-testable	editorial	-	-	Modal keyword inside a definition; a definition states what something is, not a requirement.
-P2-R002	none	new-proposal	T8	mpd	wg	part01	-	Plausible IOP principle, but "when the part or profile requires" is circular; which parts require CMAF is a WG decision (Part 1 architecture).
+P2-R002	none	new-proposal	T8	mpd	wg	part01	-	Plausible IOP principle, but "when the part or profile requires" is circular; which parts require CMAF is a WG decision (Part 1 architecture; D-P2-08).
 P2-R003	none	unsupported	T8	not-testable	informative	-	-	List of mapping goals; no testable criterion.
 P2-R004	dash	restates-dash	general	mpd	keep	-	-	Conformance to ISO/IEC 23009-1 is the IOP baseline; schema validation covers part of it.
 P2-R005	none	unsupported	general	not-testable	informative	-	-	Goal statement; each item is covered by specific rules elsewhere.
@@ -31,7 +31,7 @@ P2-R023	tm#necessary-references-dynamic	restriction	T3	mpd-dynamic	keep	part04	T
 P2-R024	tm#no-clock-drift	migrated	T2	media	keep	part04	-	Timing Model; testable over a long live run.
 P2-R025	tm#clock-drift-ugly-hacks	migrated	T2	not-testable	keep	part04	-	Timing Model (wording adapted).
 P2-R026	tm#clock-sync	restriction	T2	mpd	wg	part04	T2	Timing Model and r8 require UTCTiming; Part 4 (from v4.3) says "should" and has rules for MPDs without it. WG decision D-P2-02.
-P2-R027	tm#clock-sync	migrated	T2	client	wg	part04	T2	Timing Model; Part 2 dropped "no UTCTiming elements defined or none supported" from the warning condition. Part 4 client text conflicts.
+P2-R027	tm#clock-sync	migrated	T2	client	wg	part04	T2	Timing Model; Timing Model; PC-P2-02 restores the full warning condition of the Timing Model. Part 4 client text conflicts (D-P2-02).
 P2-R028	tm#clock-sync	restriction	T2	client	wg	part04	T2	Timing Model forbids default time sources; Part 4 tells clients to use the system clock if no UTCTiming. WG decision D-P2-02.
 P2-R029	none	unsupported	general	mpd	informative	part07;part08;part09	-	Unbounded "sufficient" list; media parts define the actual signalling.
 P2-R030	v43	migrated	general	media	keep	part07;part08	-	v4.3 Adaptation Set principle (wording not matched); media parts define switching.
@@ -108,9 +108,9 @@ P2-R100	none	unsupported	T5	client	replace	part05	T5	"Disconnected" is not signa
 P2-R101	none	unsupported	T6	media	replace	part05	T6	PC-P2-06.
 P2-R102	none	unsupported	T5	media	replace	part05	T5	PC-P2-05.
 P2-R103	none	unsupported	T6	not-testable	informative	-	-	Advice list.
-P2-R104	none	new-proposal	T5	media	wg	part05	-	Plausible principle for continuous multi-Period content; depends on Part 5 and the multi-Period profile (D-P2-08).
+P2-R104	none	new-proposal	T5	media	wg	part05	-	Plausible principle for continuous multi-Period content; depends on Part 5 and the multi-Period profile (D-P2-10).
 P2-R105	none	new-proposal	T5	media	wg	part05	-	As P2-R104.
-P2-R106	v43	new-proposal	general	mpd	wg	part01;part05	-	v4.3 had profile identifiers; whether IOP v5 keeps them is open (D-P2-08).
+P2-R106	v43	new-proposal	general	mpd	wg	part01;part05	-	v4.3 had profile identifiers; whether IOP v5 keeps them is open (D-P2-10).
 P2-R107	none	new-proposal	general	client	wg	part01;part05	-	As P2-R106.
 P2-R108	dash	restates-dash	general	media	keep	-	-	Restates DASH @bandwidth; validator checks only the format.
 P2-R109	none	new-proposal	general	not-testable	informative	-	-	Advice.
@@ -133,11 +133,33 @@ P2-R125	none	unsupported	general	not-testable	informative	part07;part08;part09;p
 P2-R126	tm#missing-segments	restriction	T3	mpd-dynamic	keep	part04	-	Timing Model.
 P2-R127	tm#missing-segments	migrated	T3	not-testable	keep	part04	-	Timing Model.
 P2-R128	tm#missing-segments	migrated	T3	media	keep	part04	-	Timing Model.
-P2-R129	tm#standalone-text-timing	migrated	general	media	wg	part09;part01	G	Timing Model; published Part 1 (5.4.9) says Part 9 does not cover stand-alone text files (D-P2-07).
+P2-R129	tm#standalone-text-timing	migrated	general	media	wg	part09;part01	G	Timing Model; published Part 1 (5.4.9) says Part 9 does not cover stand-alone text files (D-P2-09).
 P2-R130	tm#standalone-text-timing	migrated	general	mpd	wg	part09	G	As P2-R129.
 P2-R131	tm#timing-nonos	restriction	T7	mpd	keep	-	-	Timing Model; validator checks the wrong element (MPD instead of SegmentBase/SegmentTemplate).
-P2-R132	tm#timing-nonos	restriction	T1	mpd	wg	part04	T1	Timing Model forbids it; agreed r8 requires it (FALSE) for chunked low latency (D-P2-01).
+P2-R132	tm#timing-nonos	restriction	T1	mpd	wg	part04	T1	Timing Model forbids it; agreed r8 requires it (FALSE) for chunked low latency. PC-P2-01 adds an exception for Part 4 Low-Latency Chunked Adaptation Sets (D-P2-01).
 P2-R133	tm#timing-nonos	restriction	T3	mpd	keep	part04	-	Timing Model.
 P2-R134	tm#timescale-constraints	restriction	T7	mpd-dynamic	editorial	-	-	Timing Model; the value written for 2^53 is 2^53-1 (editorial).
 P2-R135	tm#xml-duration-constraints	migrated	T7	mpd	keep	-	-	Timing Model.
 P2-R136	tm#xml-duration-constraints	restriction	T7	mpd	keep	-	-	Timing Model; validator checks only some attributes.
+P2-R137	none	new-proposal	T2	mpd	wg	part04	T2	PC-P2-02: union of the Timing Model and r8 scheme lists, without ntp:2014 (not usable by web clients). Part 4 lists six schemes (D-P2-02).
+P2-R138	tm#addressing	restriction	T7	mpd	wg	-	-	PC-P2-07: Timing Model rule not carried over into the draft (D-P2-07).
+P2-R139	tm#addressing	migrated	T7	client	wg	-	-	PC-P2-07: Timing Model (D-P2-07).
+P2-R140	tm#addressing	restriction	T7	mpd	wg	part05	-	PC-P2-07: Timing Model (D-P2-07); checkable across Periods with the connectivity descriptor.
+P2-R141	tm#addressing-explicit	restates-dash	T7	mpd	wg	-	-	PC-P2-07: Timing Model, restating DASH (D-P2-07).
+P2-R142	tm#addressing-explicit	restriction	T7	mpd	wg	-	-	PC-P2-07: Timing Model forbids S@n (3rd edition via 2nd Amd 1 in the schema) (D-P2-07).
+P2-R143	tm#addressing-explicit	restriction	T7	mpd	wg	-	-	PC-P2-07: Timing Model; @eptDelta first in the 4th-edition schema (D-P2-07).
+P2-R144	tm#addressing-explicit	restriction	T7	mpd-dynamic	wg	part04	-	PC-P2-07: Timing Model MPD update rule for S elements; testable by comparing MPD updates (D-P2-07).
+P2-R145	tm#addressing-simple-inaccuracy	restriction	T7	media	wg	-	-	PC-P2-07: Timing Model (simple addressing inaccuracy) (D-P2-07).
+P2-R146	tm#timing-mediasegment	migrated	T3	media	wg	-	T3	PC-P2-03: Timing Model ("consecutive media segments contain consecutive media samples"), replaces P2-R053 (D-P2-03).
+P2-R147	tm#timing-connectivity	restriction	T4	mpd	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
+P2-R148	tm#timing-connectivity	migrated	T4	mpd	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
+P2-R149	tm#timing-connectivity	migrated	T4	mpd	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
+P2-R150	tm#timing-connectivity	migrated	T4	media	wg	part05	-	PC-P2-04: Timing Model; testable by comparing Initialization Segments (D-P2-04).
+P2-R151	tm#timing-connectivity	migrated	T4	media	wg	part05	-	PC-P2-04: Timing Model; replaces P2-R057/R064 (D-P2-04).
+P2-R152	tm#connectivity-duplicates	migrated	T4	client	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
+P2-R153	tm#connectivity-duplicates	migrated	T4	client	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
+P2-R154	tm#connectivity-duplicates	migrated	T4	client	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
+P2-R155	tm#timing-period-representation-alignment	migrated	T5	client	wg	part05	-	PC-P2-05: Timing Model (D-P2-05).
+P2-R156	tm#timing-period-representation-alignment	migrated	T5	client	wg	part05	-	PC-P2-05: Timing Model (D-P2-05).
+P2-R157	tm#timing-period-representation-alignment	migrated	T5	client	wg	part04	-	PC-P2-05: Timing Model (D-P2-05).
+P2-R158	none	new-proposal	T5	media	wg	part05	T5	PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102 (D-P2-05).

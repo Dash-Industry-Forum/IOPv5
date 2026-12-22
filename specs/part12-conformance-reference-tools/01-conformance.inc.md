@@ -335,55 +335,61 @@ define new Part 2 requirements.
 <table class="data">
   <caption>Initial Part 2 core CMAF and timing model conformance mapping.</caption>
   <thead>
-    <tr><th>Part 2 feature<th>Primary validation target<th>Reference/test asset expectation
+    <tr><th>Part 2 feature<th>Candidate check<th>Reference/test asset expectation
   <tbody>
     <tr>
       <td>Period timing (zero-duration, first/last period rules)
-      <td>The [=DASH-IF Conformance Validator=] checks that no Period has zero duration, that the first Period in a static presentation starts at 0, and that the last Period in a static presentation has <code><b>Period</b>@duration</code>.
+      <td>No Period has zero duration; in a static presentation the first Period starts at 0, the last Period has <code><b>Period</b>@duration</code> and <code><b>MPD</b>@mediaPresentationDuration</code>, if present, matches the end of the last Period; in a dynamic presentation the first Period does not start before the zero point.
       <td>Test assets should include static and dynamic presentations with correct Period timing, plus negative cases for zero-duration Periods and missing <code><b>Period</b>@duration</code> on the last static Period.
     <tr>
-      <td>Segment addressing modes (SegmentBase, SegmentTemplate, SegmentTimeline)
-      <td>The validator checks that `@timescale` is present, that all Representations in an Adaptation Set use the same addressing mode, and that SegmentTimeline `S` elements are consistent with `@t`, `@d`, and `@r`.
-      <td>Test assets should cover all three addressing modes (indexed, explicit, simple) with correct and incorrect `@timescale` values, mixed-mode Adaptation Sets (negative), and SegmentTimeline gaps.
+      <td>Segment addressing modes (indexed, explicit, simple)
+      <td>Only the addressing modes of Part 2 are used, all Representations in an Adaptation Set use the same mode, and `@timescale` is present. Indexed addressing has a BaseURL and `SegmentBase@indexRange` and no `Initialization@sourceURL`. Explicit addressing has no `S@n`, no `SegmentTemplate@eptDelta` and a negative `S@r` only on the last `S` element. In a static presentation the SegmentTimeline covers the whole Period.
+      <td>Test assets should cover all three addressing modes with correct and incorrect `@timescale` values, mixed-mode Adaptation Sets (negative), and SegmentTimeline gaps.
     <tr>
       <td>Clock synchronization (<b>UTCTiming</b>)
-      <td>The validator checks that dynamic presentations include at least one <b>UTCTiming</b> element using a permitted scheme (`http-xsdate`, `http-iso`, `http-head`, `direct`).
+      <td>Dynamic presentations include at least one <b>UTCTiming</b> element using a scheme permitted by Part 2 (`http-xsdate`, `http-iso`, `http-ntp`, `http-head`, `direct`).
       <td>Test assets should include dynamic presentations with each permitted <b>UTCTiming</b> scheme and a negative case with no <b>UTCTiming</b> element.
     <tr>
       <td>Availability window and time shift buffer
-      <td>The validator checks <code><b>MPD</b>@timeShiftBufferDepth</code> presence and consistency with `@availabilityTimeOffset` values; checks that <code><b>MPD</b>@suggestedPresentationDelay</code> does not result in a zero or negative effective time shift buffer.
+      <td><code><b>MPD</b>@suggestedPresentationDelay</code> is smaller than <code><b>MPD</b>@timeShiftBufferDepth</code>, and `@availabilityTimeOffset` values are consistent with the time shift buffer.
       <td>Test assets should include dynamic presentations with various `timeShiftBufferDepth` and `suggestedPresentationDelay` combinations, including boundary cases.
     <tr>
       <td>MPD updates (`minimumUpdatePeriod`, `publishTime`)
-      <td>The validator checks that <code><b>MPD</b>@publishTime</code> is present in dynamic presentations and that <code><b>MPD</b>@minimumUpdatePeriod</code> is consistent with the announced segment timeline.
+      <td><code><b>MPD</b>@publishTime</code> is present in dynamic presentations, <code><b>MPD</b>@minimumUpdatePeriod</code> is absent in static presentations, and successive MPD updates change SegmentTimeline and Period information only in the ways Part 2 permits. Checking updates needs a sequence of MPDs.
       <td>Test assets (via [=livesim2=]) should include MPD-controlled live services with regular MPD updates, end-of-live signalling (removal of `minimumUpdatePeriod`), and live-to-VoD conversion.
     <tr>
       <td>Period connectivity and continuity signalling
-      <td>The validator checks that period-connectivity and period-continuity descriptors (`urn:mpeg:dash:period-connectivity:2015`, `urn:mpeg:dash:period-continuity:2015`) are not simultaneously present on the same Representation, and that <code><b>AdaptationSet</b>@id</code> values match across connected Periods.
+      <td>Period connectivity and period continuity (`urn:mpeg:dash:period-connectivity:2015`, `urn:mpeg:dash:period-continuity:2015`) are not both signalled for one Adaptation Set; the descriptor `@value` is the `Period@id` of an earlier Period, which contains an Adaptation Set with the same `@id` and the same set of `Representation@id` values; and the Representations use the same addressing mode in both Periods.
       <td>Test assets should include multi-Period presentations with period-connected and period-continuous Adaptation Sets, including negative cases for conflicting signalling.
     <tr>
       <td>Timing constraints (timescale, xs:duration)
-      <td>The validator checks that no timescale or timestamp value exceeds 2<sup>53</sup>, and that `xs:duration` fields do not use year or month units.
-      <td>Test assets should include presentations with 90 KHz and other common timescales, plus negative cases with oversized timescale values and year/month duration units.
+      <td>No timescale or time value in the MPD exceeds 2<sup>53</sup> − 1, and no `xs:duration` value uses year or month units.
+      <td>Test assets should include presentations with 90 kHz and other common timescales, plus negative cases with oversized timescale values and year/month duration units.
     <tr>
       <td>Forbidden techniques (`@presentationDuration`, `@availabilityTimeComplete`)
-      <td>The validator checks that `@presentationDuration` and `@availabilityTimeComplete` are absent from all MPD elements.
-      <td>Test assets should include negative cases with these forbidden attributes present.
+      <td>`@presentationDuration` is absent, and `@availabilityTimeComplete` is absent except with the value `false` in Low-Latency Chunked Adaptation Sets of Part 4.
+      <td>Test assets should include negative cases with these attributes present.
     <tr>
       <td>Segment loss handling (no missing content segments)
-      <td>The validator checks that no Period signals "missing content segments" per [[!MPEGDASH]] clause 6.2.6.
+      <td>No Period signals "missing content segments" per [[!MPEGDASH]] clause 6.2.6, and consecutive Media Segments of a Representation have no gaps or overlaps. The second condition needs the Media Segments.
       <td>Test assets should include multi-Period presentations that correctly handle representation gaps via Period splitting, and negative cases with missing segment signalling.
     <tr>
       <td>Stand-alone text track timing (`@presentationTimeOffset` absent)
-      <td>The validator checks that stand-alone IMSC1/WebVTT Representations do not carry `@presentationTimeOffset`.
+      <td>Stand-alone IMSC1/WebVTT Representations do not carry `@presentationTimeOffset`.
       <td>Test assets should include stand-alone text track Representations with and without `@presentationTimeOffset` (negative case).
 </table>
 
-Issue: This Part 2 mapping is an initial source-level conformance inventory. It
-should be reconciled with actual DASH-IF Conformance Validator coverage, dash.js
-sample coverage, and the DASH-IF Test Assets Database before being treated as a
-complete conformance plan. The corresponding local validator-start tool is
-`tools/validation/validate_part2_core_cmaf_mpd.py`.
+Issue: This Part 2 mapping is an initial source-level conformance inventory. The
+checks it lists are candidates: most are not implemented in the
+[=DASH-IF Conformance Validator=] (reviewed at commit 59d220b of its
+`development` branch, December 2026). The local validator-start tool
+`tools/validation/validate_part2_core_cmaf_mpd.py` implements the checks that can
+be decided from a single MPD, and maps each of its findings to a Part 2
+requirement identifier of `docs/reconciliation/part02/requirements.yaml`. Its
+positive and per-rule negative examples are in
+`specs/part02-core-cmaf/examples/`. The mapping should be reconciled with dash.js
+sample coverage and the DASH-IF Test Assets Database before being treated as a
+complete conformance plan.
 
 ## Initial Part 3 on-demand service conformance mapping ## {#tools-part3-ondemand-conformance}
 

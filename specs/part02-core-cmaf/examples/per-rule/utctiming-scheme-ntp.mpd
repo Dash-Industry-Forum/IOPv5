@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 example: dynamic multi-Period presentation with explicit addressing,
+     UTCTiming and period connectivity (Period p1 continues Adaptation Sets of p0). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
+     timeShiftBufferDepth="PT60S" suggestedPresentationDelay="PT6S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" media="video/$Time$.m4s" initialization="video/init.mp4">
+        <SegmentTimeline><S t="0" d="180000" r="149"/></SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en">
+      <SegmentTemplate timescale="48000" media="audio/$Time$.m4s" initialization="audio/init.mp4">
+        <SegmentTimeline><S t="0" d="96000" r="149"/></SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="a1" bandwidth="96000" codecs="mp4a.40.2" audioSamplingRate="48000"/>
+    </AdaptationSet>
+  </Period>
+  <Period id="p1" start="PT300S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SupplementalProperty schemeIdUri="urn:mpeg:dash:period-connectivity:2015" value="p0"/>
+      <SegmentTemplate timescale="90000" presentationTimeOffset="27000000" media="video/$Time$.m4s" initialization="video/init.mp4">
+        <SegmentTimeline><S t="27000000" d="180000" r="-1"/></SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en">
+      <SupplementalProperty schemeIdUri="urn:mpeg:dash:period-connectivity:2015" value="p0"/>
+      <SegmentTemplate timescale="48000" presentationTimeOffset="14400000" media="audio/$Time$.m4s" initialization="audio/init.mp4">
+        <SegmentTimeline><S t="14400000" d="96000" r="-1"/></SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="a1" bandwidth="96000" codecs="mp4a.40.2" audioSamplingRate="48000"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="https://time.example.com/xsdate"/>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:ntp:2014" value="time.example.com"/>
+</MPD>
