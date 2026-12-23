@@ -55,6 +55,9 @@ jobs:
       - name: Test the MPD examples
         run: python tests/run_mpd_tests.py
 
+      - name: Test the Part 12 conformance proof of concept (synthetic on-demand segment vectors)
+        run: python tests/test_conformance_poc.py
+
       - name: Check the MPD examples against the pinned DASH schemas, 5th and 6th edition (schema validity, not IOP conformance)
         run: python tests/test_mpd_schema.py
 
