@@ -37,4 +37,10 @@ Coverage summary:
 The mapping was made by reading the Conformance Software source. Three defects were confirmed by
 running it (issues 786, 787, 788). A "covered" judgement from source reading can still fail in
 practice. For example, the IOP on-demand Segment checks (P3-R016, P3-R018) found no Segments for a
-SegmentBase Representation in a local run, for a reason not yet established.
+SegmentBase Representation in a single command-line run: the command-line tool analyses Segments only
+after a queue worker has downloaded them, so a Segment check needs a second run.
+
+Coverage by agreement status, and executed checks as opposed to candidate mappings, are tabulated in
+the Part 12 text (PC-P12-03). A check counts as executed only when it ran on a test vector (validator
+result other than SKIP, a repository validator finding produced by a negative example, or the proof of
+concept); executed does not imply that the validator's result was correct.

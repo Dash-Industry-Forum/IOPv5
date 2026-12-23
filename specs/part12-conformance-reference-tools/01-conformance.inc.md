@@ -396,7 +396,7 @@ involve one or more community-review rounds.
     <tr>
       <td>0.7
       <td>Proposal (not agreed)
-      <td>Editors' proposals PC-P12-01 to PC-P12-04: check classes and agreement status; check catalogue and statement identifiers; coverage of the Part 2, 3 and 4 candidate checks by the Conformance Validator (59d220bc); description of the validator as reviewed. Proof of concept in `tools/conformance/`.
+      <td>Editors' proposals PC-P12-01 to PC-P12-04: check classes and agreement status; check catalogue and statement identifiers; coverage of the Part 2, 3 and 4 candidate checks by the Conformance Validator (59d220bc), by agreement status, with candidate mappings separated from executed checks; description of the validator as reviewed. Proof of concept in `tools/conformance/`.
 </table>
 
 # Conformance Mapping # {#conformance-mapping}
@@ -425,6 +425,44 @@ needs a client or a person.
 Of the 92 missing checks, 32 are permissions ("may"). They need a vector that shows no false
 failure, not a positive check. The full mapping, with agreement status and the matching
 validator test cases, is in `docs/reconciliation/part12/check-catalogue.csv`.
+
+The same checks by agreement status of the requirement. Checks derived from the change request r8
+stay separate from published ones until its status is confirmed. Part 3 identifiers are provisional
+until registered; their basis is shown in brackets.
+
+<table class="data">
+  <caption>Coverage by agreement status (candidate mappings, from reading the validator source at 59d220bc).</caption>
+  <thead>
+    <tr><th>Agreement status<th>Checks<th>Covered<th>Partial<th>Missing<th>Outside automated validation
+  <tbody>
+    <tr><td>Published (IOP v4.3, Timing Model)<td>94<td>2<td>19<td>41<td>32
+    <tr><td>Change request r8 (status pending)<td>74<td>16<td>9<td>8<td>41
+    <tr><td>Proposed (editors' draft text)<td>107<td>10<td>28<td>35<td>34
+    <tr><td>Provisional (Part 3; basis published)<td>11<td>1<td>3<td>4<td>3
+    <tr><td>Provisional (Part 3; basis proposed)<td>18<td>2<td>9<td>4<td>3
+</table>
+
+A candidate mapping is not an executed check. The next table counts the checks for which a check
+actually ran on a test vector: a validator test case that produced PASS, FAIL or WARN (not SKIP), a
+finding code of the IOP v5 repository validators produced by a negative example in the test suite, or
+the proof of concept in `tools/conformance/`. Executed does not mean the result was correct: some
+executed validator test cases are affected by defects found in local runs.
+
+<table class="data">
+  <caption>Checks executed on test vectors (validator 59d220bc, IOP v5 repository validators, proof of concept), 2026-12-23.</caption>
+  <thead>
+    <tr><th>Agreement status<th>Checks<th>Mapped covered or partial<th>Validator executed<th>Repository validator executed<th>Proof of concept executed<th>Any executed
+  <tbody>
+    <tr><td>Published<td>94<td>21<td>16<td>24<td>0<td>31
+    <tr><td>Change request r8<td>74<td>25<td>25<td>8<td>0<td>26
+    <tr><td>Proposed<td>107<td>38<td>30<td>27<td>1<td>40
+    <tr><td>Provisional<td>29<td>15<td>5<td>13<td>6<td>18
+</table>
+
+Schematron assertions of the validator report a result only when they fail, so a passing assertion
+is not visible in a report; such rows count as executed only where a vector made them fail. The
+repository validator counts for Parts 3 and 4 use the negative examples of the Part 3 and Part 4
+drafts (pull requests 128 and 127).
 
 ## Initial Part 2 core CMAF and timing model conformance mapping ## {#tools-part2-timing-conformance}
 
