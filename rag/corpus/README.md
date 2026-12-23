@@ -12,6 +12,7 @@ Drop source documents here, organised by provenance. Paths must match
 | `mpeg/` | External standards (ISO/IEC DASH, CMAF) |
 | `external-examples/` | Third-party example content |
 | `website/` | Website-sourced text |
+| `findings/` | Verified technical findings of the IOP v5 work (authored Markdown, public): source versions, implementation evidence, issue references, decision status. Evidence, not agreed text |
 
 ## Access policy
 

@@ -33,13 +33,15 @@ OVERLAP_CHARS = 150
 
 # Matches "1", "1.2", "A.3.1", optionally followed by a title.
 NUMBERED_HEADING = re.compile(r"^(?:[A-Z]?\d+(?:\.\d+)*)\s+\S")
+# Markdown ATX headings ("## VF-001 ..."), used by authored Markdown sources such as the findings.
+MARKDOWN_HEADING = re.compile(r"^#{1,6}\s+\S")
 
 
 def is_heading(line: str) -> bool:
     stripped = line.strip()
     if not stripped:
         return False
-    if NUMBERED_HEADING.match(stripped):
+    if NUMBERED_HEADING.match(stripped) or MARKDOWN_HEADING.match(stripped):
         return True
     # Short, non-sentence lines that look like titles.
     if len(stripped) <= 80 and not stripped.endswith((".", ",", ";", ":")):
