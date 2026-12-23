@@ -1895,8 +1895,8 @@ requirements:
   testability: mpd
   tests: []
   disposition: keep
-  rationale: r8 9.X.4.1. A Part 4 definition; a v5 identifier registry, if D-P2-10 (b) creates one, should
-    list it.
+  rationale: r8 9.X.4.1. A Part 4 definition; a v5 identifier registry, if one is created, should list
+    it.
 - id: P4-R073
   file: specs/part04-live-low-latency/02-low-latency.inc.md
   line: 101
