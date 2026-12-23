@@ -1,10 +1,5 @@
 # Reconciliation: Low-Latency CR r8 vs r9 (Part 4 Issue placeholders)
 
-> **Not reliable (2026-12-23).** This report says that r8 numbers the low-latency clauses 6.4.x. The public r8
-> (https://dashif.org/docs/CR-Low-Latency-Live-r8.pdf) uses 9.X throughout, so the report probably compared another
-> file. Do not use its conclusion that r8 and r9 have the same core requirements. See
-> `docs/reconciliation/part04/README.md`, "Status of r8 and r9".
-
 Grounded against `cr-low-latency-live-r8` (PDF) and `cr-low-latency-live-r9`
 (DOCX) via the local RAG index. Complements the heuristic structural diff in
 `delta-cr-low-latency-live-r8-vs-cr-low-latency-live-r9.md` (which under-reports
