@@ -10,6 +10,9 @@ docs/reconciliation/part02/requirements.yaml, then runs the inventory tool on it
 * a new requirement is inserted: it gets the next free identifier, the others keep theirs;
 * a sentence is reworded: `check` fails, `rebind` keeps the identifier and its history;
 * the same text in two clauses: the identifiers follow the clause, not the order;
+* a sentence is copied into another clause, or a clause anchor is renamed: the existing
+  identifiers stay, only the copy gets a new one;
+* a retired sentence reappears: it gets a new identifier (identifiers are never reused);
 * the same text twice in one clause: an error.
 
 It also checks the accounting from the baseline (commit 3cbcab9) to the active requirements:
@@ -175,6 +178,57 @@ class InventoryStability(unittest.TestCase):
         self.assertEqual(after[rid]["history"][-1]["previous_text"], self.before[rid]["text"])
         self.assertEqual(len(after), len(self.before))
 
+    def test_copy_into_another_clause_keeps_the_original_identifier(self):
+        start, end, rid = self.requirement_paragraph("timescale-constraints")
+        lines = self.lines()
+        paragraph = lines[start:end]
+        target = section(lines, "segment-time-mapping")[0] + 1
+        self.write(lines[:target] + [""] + paragraph + [""] + lines[target:])
+        code, out = quiet(inventory.check)
+        self.assertEqual(code, 1)
+        self.assertIn(f"{rid}: same text, fingerprint changed", out)
+        self.assertNotIn(f"{rid}: sentence no longer in the specification", out)
+        _, out = quiet(inventory.register)
+        self.assertIn("1 added", out)
+        after = self.active()
+        self.assertEqual(after[rid]["anchor"], "timescale-constraints")
+        copies = [k for k, v in after.items() if v["text"] == self.before[rid]["text"] and k != rid]
+        self.assertEqual(len(copies), 1)
+        self.assertEqual(after[copies[0]]["anchor"], "segment-time-mapping")
+        quiet(inventory.matrix)
+        code, out = quiet(inventory.check)
+        problems = [line for line in out.splitlines() if not line.endswith("problem(s)")]
+        self.assertEqual(problems, [f"{copies[0]}: no annotation"], "only the new record still needs its annotation")
+
+    def test_renamed_anchor_keeps_identifiers(self):
+        ids = {rid for rid, r in self.before.items() if r["anchor"] == "explicit-addressing"}
+        lines = [line.replace("{#explicit-addressing}", "{#explicit-addressing-renamed}") for line in self.lines()]
+        self.write(lines)
+        _, out = quiet(inventory.register)
+        self.assertIn("0 added", out)
+        after = self.active()
+        self.assertEqual(set(after), set(self.before))
+        for rid in ids:
+            self.assertEqual(after[rid]["anchor"], "explicit-addressing-renamed", rid)
+            self.assertEqual(after[rid]["text"], self.before[rid]["text"], rid)
+
+    def test_retired_text_gets_a_new_identifier(self):
+        retired = next(r for r in inventory.load()["requirements"]
+                       if r.get("status") == "retired" and len(r["keywords"]) == 1 and "shall" in r["keywords"]
+                       and "<" not in r["text"] and "[" not in r["text"])
+        keyword = retired["keywords"][0]
+        sentence = retired["text"].replace(f" {keyword} ", f" <span class=modal-keyword>{keyword}</span> ", 1)
+        self.assertIn("modal-keyword", sentence)
+        lines = self.lines()
+        at = section(lines, "timescale-constraints")[0] + 1
+        self.write(lines[:at] + ["", sentence, ""] + lines[at:])
+        _, out = quiet(inventory.register)
+        self.assertIn("1 added", out)
+        self.assertIn(f"has the text of retired {retired['id']}", out)
+        record = inventory.load()["requirements"][-1]
+        self.assertNotEqual(record["id"], retired["id"])
+        self.assertNotIn(record["id"], self.before)
+
     def test_same_text_twice_in_one_clause_is_an_error(self):
         start, end, _ = self.requirement_paragraph("timescale-constraints")
         lines = self.lines()
@@ -185,14 +239,19 @@ class InventoryStability(unittest.TestCase):
 
 class BaselineAccounting(unittest.TestCase):
     def test_every_baseline_sentence_has_one_identifier(self):
-        then, mapping = inventory.baseline_map()
+        then, mapping, fallback = inventory.baseline_map()
         self.assertEqual(len(mapping), len(then), "a baseline sentence has no record")
         self.assertEqual(len(set(mapping.values())), len(then), "two baseline sentences share an identifier")
         reqs = inventory.load()["requirements"]
-        active = [r for r in reqs if r.get("status") != "retired"]
-        kept = [i for i in set(mapping.values()) if any(r["id"] == i for r in active)]
-        new_active = [r for r in active if r["id"] not in set(mapping.values())]
-        self.assertEqual(len(kept) + len(new_active), len(active))
+        baseline_ids = set(mapping.values())
+        numbers = sorted(int(r["id"][4:]) for r in reqs)
+        self.assertEqual(numbers, list(range(1, len(reqs) + 1)), "identifiers are consecutive and never reused")
+        self.assertEqual({f"P2-R{n:03d}" for n in range(1, len(then) + 1)}, baseline_ids,
+                         "the baseline sentences hold the first identifiers; later records are new")
+        self.assertLessEqual(set(fallback), baseline_ids)
+        for r in reqs:
+            if r.get("status") == "retired":
+                inventory.cause(r)  # every retirement names a proposal or is editorial
 
     def test_report_is_up_to_date(self):
         self.assertEqual(inventory.BASELINE_REPORT.read_text(encoding="utf-8"), inventory.baseline_text(),

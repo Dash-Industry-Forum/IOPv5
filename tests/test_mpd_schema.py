@@ -4,8 +4,11 @@
 Schema validity and IOP conformance are different questions, and this test keeps them
 apart:
 
-* schema validity: is the MPD valid against the MPD schema of ISO/IEC 23009-1, at the
-  pinned commit of https://github.com/MPEGGroup/DASHSchema? (this test)
+* schema validity: is the MPD valid against the MPD schema of ISO/IEC 23009-1, 6th
+  edition (2026), at the pinned commit of https://github.com/MPEGGroup/DASHSchema? (this
+  test). The IOP v5 parts mostly cite the 5th edition (2022); moving them is decision
+  D-P2-12. When this test was introduced, every example was valid or invalid alike
+  against the 5th-edition schema (branch 5th-Ed, commit 169fbd3).
 * IOP conformance: does the MPD meet the IOP v5 requirements? (tests/run_mpd_tests.py,
   with the expectations in tests/mpd-expectations.yaml)
 
@@ -14,8 +17,9 @@ schema-valid, so that it tests the IOP rule and nothing else.
 
 tests/mpd-schema-expectations.yaml records the expected schema result for every .mpd
 file under specs/: `valid`, or `invalid` with a class (`intentional`: the example breaks
-the schema on purpose; `defect`: the example should be fixed) and a reason. The run
-fails if a result differs, if a file has no entry (or an entry has no file), or if an
+the schema on purpose; `defect`: the example should be fixed), a reason, and the exact
+set of schema errors (error type, element, attribute). The run fails if a result or the
+set of errors differs, if a file has no entry (or an entry has no file), or if an
 example that the IOP tests accept is schema-invalid without being recorded as a defect.
 
 The schema files are not part of this repository. Their licence (use "subject to the
@@ -34,6 +38,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -81,16 +86,38 @@ def fetch_schema(source: Path | None) -> Path:
 
 
 def load_schema(directory: Path) -> etree.XMLSchema:
-    class LocalXLink(etree.Resolver):
+    class LocalOnly(etree.Resolver):
+        """Resolve schema imports from the schema directory only; refuse anything else."""
+
         def resolve(self, url, public_id, context):
-            # DASH-MPD-UP.xsd imports XLink from www.w3.org; never go to the network.
-            if url and url.endswith("xlink.xsd"):
+            name = (url or "").replace("\\", "/").rsplit("/", 1)[-1]
+            if name == "xlink.xsd":  # DASH-MPD-UP.xsd imports it from www.w3.org
                 return self.resolve_filename(str(directory / "xlink.xsd"), context)
-            return None
+            local = directory / name
+            if name and local.is_file() and not re.match(r"^[a-z][a-z0-9+.-]*://", url or "", re.I):
+                return self.resolve_filename(str(local), context)
+            if name and local.is_file() and (url or "").lower().startswith("file:"):
+                return self.resolve_filename(str(local), context)
+            raise OSError(f"schema import outside the pinned schema directory refused: {url}")
 
     parser = etree.XMLParser(no_network=True)
-    parser.resolvers.add(LocalXLink())
+    parser.resolvers.add(LocalOnly())
     return etree.XMLSchema(etree.parse(str(directory / "DASH-MPD.xsd"), parser))
+
+
+ERROR_SUBJECT = re.compile(r"^Element '(?:\{[^}]*\})?([\w.-]+)'(?:, attribute '(?:\{[^}]*\})?([\w.:-]+)')?")
+
+
+def signatures(log) -> list[str]:
+    """Schema errors as stable signatures: error type, element and attribute (no values or lines)."""
+    found = set()
+    for error in log:
+        m = ERROR_SUBJECT.match(error.message)
+        missing = re.search(r"The attribute '(?:\{[^}]*\})?([\w.:-]+)' is required", error.message)
+        attribute = m.group(2) if m and m.group(2) else (missing.group(1) if missing else None)
+        subject = (m.group(1) + (f"@{attribute}" if attribute else "")) if m else "?"
+        found.add(f"{error.type_name} {subject}")
+    return sorted(found)
 
 
 def iop_rejected() -> dict[str, bool]:
@@ -120,15 +147,22 @@ def main() -> int:
     for mpd in sorted(on_disk & expected.keys()):
         entry = expected[mpd]
         entry = {"schema": entry} if isinstance(entry, str) else entry
-        document = etree.parse(str(ROOT / mpd), etree.XMLParser(no_network=True, resolve_entities=False))
+        try:
+            document = etree.parse(str(ROOT / mpd), etree.XMLParser(no_network=True, resolve_entities=False))
+        except etree.XMLSyntaxError as error:
+            failures.append(f"{mpd}: not well-formed XML ({error})")
+            continue
         valid = schema.validate(document)
         first = "" if valid else str(schema.error_log.last_error).split(":ERROR:", 1)[-1][:200]
+        got = signatures(schema.error_log) if not valid else []
         problems = []
         if entry.get("schema") not in ("valid", "invalid"):
             problems.append(f"entry needs schema: valid or invalid, got {entry!r}")
         elif valid != (entry["schema"] == "valid"):
             problems.append(f"schema-{'valid' if valid else 'invalid'}, expected {entry['schema']}"
                             + ("" if valid else f" ({first})"))
+        elif not valid and got != sorted(entry.get("errors", [])):
+            problems.append(f"schema errors {got}, expected {sorted(entry.get('errors', []))}")
         if entry.get("schema") == "invalid" and entry.get("class") not in ("intentional", "defect"):
             problems.append("an invalid entry needs class: intentional or defect, and a reason")
         if entry.get("schema") == "invalid" and not entry.get("reason"):

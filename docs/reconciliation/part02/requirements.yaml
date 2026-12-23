@@ -2278,7 +2278,7 @@ requirements:
   contradicts: []
   testability: mpd
   tests: []
-  disposition: keep
+  disposition: informative
   rationale: Consecutive non-overlapping Periods (Timing Model, DASH).
   status: retired
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,

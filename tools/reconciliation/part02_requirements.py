@@ -253,6 +253,30 @@ def annotate() -> int:
     return matrix()
 
 
+def bind(found: list[dict], records: list[dict]) -> dict[int, dict]:
+    """Index of a sentence in `found` -> its record among the active `records`.
+
+    First by fingerprint. Then by text, for a sentence whose fingerprint changed form only:
+    its text was added to or removed from a second clause, or its clause anchor was renamed.
+    A text match is used when it is unique, or unique within the same clause anchor."""
+    by_fp = {r["fingerprint"]: r for r in records}
+    result: dict[int, dict] = {}
+    used: set[str] = set()
+    for i, f in enumerate(found):
+        r = by_fp.get(f["fingerprint"])
+        if r:
+            result[i], _ = r, used.add(r["id"])
+    for same_clause in (True, False):  # a record in the same clause first, then any unique one
+        for i, f in enumerate(found):
+            if i in result:
+                continue
+            same = [r for r in records if r["id"] not in used and fingerprint(r["text"]) == fingerprint(f["text"])
+                    and (not same_clause or r.get("anchor") == f["anchor"])]
+            if len(same) == 1:
+                result[i], _ = same[0], used.add(same[0]["id"])
+    return result
+
+
 def check() -> int:
     inv = load()
     rows, codes = annotations(), validator_codes()
@@ -270,21 +294,23 @@ def check() -> int:
             print(f"{r['id']}: inventory out of date; run annotate"); problems += 1
     if not MATRIX.is_file() or MATRIX.read_text(encoding="utf-8") != matrix_text(inv):
         print(f"{shown(MATRIX)} out of date; run annotate"); problems += 1
-    known = {r["fingerprint"]: r["id"] for r in inv.get("requirements", []) if r.get("status") != "retired"}
+    active = [r for r in inv.get("requirements", []) if r.get("status") != "retired"]
     found = extract()
-    present = {r["fingerprint"] for r in found}
-    for r in found:
-        if r["fingerprint"] not in known:
-            print(f"not registered: line {r['line']} ({r['anchor']}): {r['text'][:100]}")
+    matched = bind(found, active)
+    for i, f in enumerate(found):
+        r = matched.get(i)
+        if r is None:
+            print(f"not registered: line {f['line']} ({f['anchor']}): {f['text'][:100]}")
             problems += 1
-    for fp, rid in known.items():
-        if fp not in present:
-            print(f"{rid}: sentence no longer in the specification")
+        elif r["fingerprint"] != f["fingerprint"]:
+            print(f"{r['id']}: same text, fingerprint changed (text now in another clause too, or clause renamed); run register")
             problems += 1
-    where = {r["fingerprint"]: r["anchor"] for r in found}
-    for r in inv.get("requirements", []):
-        if r.get("status") != "retired" and r["fingerprint"] in where and r.get("anchor") != where[r["fingerprint"]]:
-            print(f"{r['id']}: moved from {r.get('anchor')} to {where[r['fingerprint']]}; run register")
+        elif r.get("anchor") != f["anchor"]:
+            print(f"{r['id']}: moved from {r.get('anchor')} to {f['anchor']}; run register")
+            problems += 1
+    for r in active:
+        if r["id"] not in {m["id"] for m in matched.values()}:
+            print(f"{r['id']}: sentence no longer in the specification")
             problems += 1
     print(f"{len(found)} requirement sentence(s), {problems} problem(s)")
     return 1 if problems else 0
@@ -303,15 +329,25 @@ def register(html_file: Path | None = None) -> int:
     inv = load()
     numbers = built_numbers(html_file)
     reqs = inv.setdefault("requirements", [])
-    known = {r["fingerprint"]: r for r in reqs}
+    active = [r for r in reqs if r.get("status") != "retired"]
+    retired_text = {fingerprint(r["text"]): r["id"] for r in reqs if r.get("status") == "retired"}
     next_no = max([int(r["id"][4:]) for r in reqs] or [0]) + 1
+    found = extract()
+    matched = bind(found, active)
     added = 0
-    for r in extract():
+    for i, r in enumerate(found):
         r["clause"] = numbers.get(r["anchor"], r["clause"])
-        entry = known.get(r["fingerprint"])
+        entry = matched.get(i)
         if entry:
-            entry.update({k: r[k] for k in ("line", "anchor", "clause", "heading", "keywords", "text")})
+            if entry["fingerprint"] != r["fingerprint"]:
+                entry.setdefault("history", []).append({
+                    "change": "fingerprint form changed (same text in another clause, or clause renamed)",
+                    "previous_text": entry["text"], "previous_fingerprint": entry["fingerprint"]})
+            entry.update({k: r[k] for k in ("line", "anchor", "clause", "heading", "keywords", "text", "fingerprint")})
             continue
+        if fingerprint(r["text"]) in retired_text:
+            print(f"note: line {r['line']} has the text of retired {retired_text[fingerprint(r['text'])]}; "
+                  f"it gets a new identifier (identifiers are never reused)")
         reqs.append({"id": f"P2-R{next_no:03d}", **r})
         next_no += 1
         added += 1
@@ -326,10 +362,9 @@ def rebind(change: str, html_file: Path | None = None) -> int:
     inv = load()
     reqs = [r for r in inv.get("requirements", []) if r.get("status") != "retired"]
     found = extract()
-    present = {r["fingerprint"] for r in found}
-    orphans = [r for r in reqs if r["fingerprint"] not in present]
-    known = {r["fingerprint"] for r in reqs}
-    for new in [r for r in found if r["fingerprint"] not in known]:
+    matched = bind(found, reqs)
+    orphans = [r for r in reqs if r["id"] not in {m["id"] for m in matched.values()}]
+    for new in [f for i, f in enumerate(found) if i not in matched]:
         cands = [(len(shingles(new["text"], 3) & shingles(o["text"], 3)) / max(1, len(shingles(o["text"], 3))), o)
                  for o in orphans if o["anchor"] == new["anchor"]]
         score, old = max(cands, key=lambda c: c[0], default=(0, None))
@@ -413,7 +448,7 @@ def loose(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
-def baseline_map(rev: str = BASELINE) -> tuple[list[dict], dict[str, str]]:
+def baseline_map(rev: str = BASELINE) -> tuple[list[dict], dict[str, str], list[str]]:
     """Requirement sentences of Part 2 at rev, and for each fingerprint the identifier it has now.
 
     A sentence is found by its fingerprint, by a fingerprint recorded in a history, or (for
@@ -435,17 +470,32 @@ def baseline_map(rev: str = BASELINE) -> tuple[list[dict], dict[str, str]]:
     for r in load().get("requirements", []):
         for h in [r] + r.get("history", []):
             by_fp.setdefault(h.get("fingerprint") or h.get("previous_fingerprint"), r["id"])
-            by_text.setdefault(loose(h.get("text") or h.get("previous_text") or ""), r["id"])
-    mapping = {}
+            by_text.setdefault(loose(h.get("text") or h.get("previous_text") or ""), set()).add(r["id"])
+    mapping, fallback = {}, []
     for b in sentences_then:
-        rid = by_fp.get(b["fingerprint"]) or by_text.get(loose(b["text"]))
+        rid = by_fp.get(b["fingerprint"])
+        if not rid and len(by_text.get(loose(b["text"]), ())) == 1:  # earlier text, only if unambiguous
+            rid = next(iter(by_text[loose(b["text"])]))
+            fallback.append(rid)
         if rid:
             mapping[b["fingerprint"]] = rid
-    return sentences_then, mapping
+    return sentences_then, mapping, fallback
+
+
+def cause(r: dict) -> str:
+    """What retired a record: a proposal (contingent on its decision) or an editorial correction."""
+    reason = r.get("retired_because") or ""
+    if reason.startswith("Editorial"):
+        return "editorial correction"
+    pcs = sorted(set(PROPOSAL.findall(reason))) or sorted(
+        {"PC-P2-" + n for n in re.findall(r"\bD-P2-(0\d)\b", reason + " " + (r.get("rationale") or ""))})
+    if not pcs:
+        raise SystemExit(f"{r['id']}: retirement reason names no proposal and is not editorial")
+    return "proposal " + ", ".join(pcs) + " (contingent on " + ", ".join(p.replace("PC-", "D-") for p in pcs) + ")"
 
 
 def baseline_text(rev: str = BASELINE) -> str:
-    then, mapping = baseline_map(rev)
+    then, mapping, fallback = baseline_map(rev)
     reqs = load().get("requirements", [])
     by_id = {r["id"]: r for r in reqs}
     from_baseline = set(mapping.values())
@@ -459,38 +509,49 @@ def baseline_text(rev: str = BASELINE) -> str:
     new = [r for r in reqs if r["id"] not in from_baseline]
     changed = lambda r: any(loose(h.get("previous_text", "")) != loose(r["text"]) for h in r.get("history", []))
     reworded = [r for r in kept if changed(r)]
-
-    def why(r):
-        d = r.get("disposition")
-        if (r.get("retired_because") or "").startswith("Editorial"):
-            return "editorial: definition, keyword removed"
-        return {"informative": "made informative", "keep": "made informative",
-                "replace": "replaced by proposal text", "delete": "deleted"}.get(d, d)
-
-    groups: dict[str, list[str]] = {}
+    proposal_of = lambda r: sorted(set(PROPOSAL.findall(r.get("rationale") or "")))
+    contingent_new = [r for r in new if active(r) and proposal_of(r)]
+    if len(contingent_new) != sum(map(active, new)):
+        raise SystemExit("an active new record names no proposal: " + ", ".join(r["id"] for r in new if active(r) and not proposal_of(r)))
+    by_cause: dict[str, list[str]] = {}
     for r in gone:
-        groups.setdefault(why(r), []).append(r["id"])
+        by_cause.setdefault(cause(r), []).append(r["id"])
+    contingent_gone = sum(len(v) for k, v in by_cause.items() if k.startswith("proposal"))
     kw = sum(len(b["keywords"]) for b in then)
     cell = lambda s: str(s).replace("|", "\\|").replace("\n", " ")
+    n_active = sum(map(active, reqs))
     out = ["# Part 2: from the baseline sentences to the active requirements", "",
            "Generated by `python tools/reconciliation/part02_requirements.py baseline`; do not edit by hand.",
            f"Baseline: `{SPEC.relative_to(ROOT).as_posix()}` at commit {rev}. Every requirement sentence of the",
-           "baseline has exactly one identifier; an identifier is never reused or renumbered.", "",
+           "baseline, as the inventory's sentence splitter counts them, has exactly one identifier. An identifier",
+           "is never reused or renumbered.", "",
+           "**Status.** Almost every retirement and every new record below comes from proposals PC-P2-01 to",
+           "PC-P2-08, which the Working Group has not decided (D-P2-01 to D-P2-08). They are contingent. If a",
+           "proposal is rejected, its retired sentences return under their old identifiers and its new records are",
+           "retired. Only the editorial corrections are independent of a decision.", "",
            "| | Count |", "|---|---|",
            f"| Requirement sentences at the baseline ({kw} marked keywords) | {len(then)} |",
            f"| still active, same text | {len(kept) - len(reworded)} |",
            f"| still active, reworded (identifier kept, old text in `history`) | {len(reworded)} |",
            f"| retired | {len(gone)} |"]
-    out += [f"| — {k} | {len(v)} |" for k, v in sorted(groups.items())]
+    out += [f"| — by {k} | {len(v)} |" for k, v in sorted(by_cause.items())]
     out += [f"| New records since the baseline | {len(new)} |",
-            f"| — active | {sum(map(active, new))} |",
+            f"| — active, each from a proposal (contingent) | {len(contingent_new)} |",
             f"| — retired again | {len(new) - sum(map(active, new))} |",
-            f"| **Active requirements now** ({len(kept)} + {sum(map(active, new))}) | **{sum(map(active, reqs))}** |",
-            f"| Retired identifiers now | {len(reqs) - sum(map(active, reqs))} |", "",
+            f"| **Active requirements with all proposals applied** ({len(kept)} + {len(contingent_new)}) | **{n_active}** |",
+            f"| Baseline sentences that stay active if every proposal is rejected ({len(then)} − {len(gone) - contingent_gone} editorial) | {len(kept) + contingent_gone} |",
+            f"| Retired identifiers now | {len(reqs) - n_active} |", "",
             "The maturity report (`docs/reconciliation/maturity-parts-2-3-11-12-13.md`) counted 139 sentences in",
             f"the same text, with the same {kw} keywords. Its sentence splitter is not in the repository, so the",
-            "difference of three is in how keywords are grouped into sentences, not in a missing requirement.", "",
-            "## Consolidations: what replaced retired sentences", "",
+            "difference of three is in how keywords are grouped into sentences, not in a missing requirement.",
+            "Both counts depend on their splitter.", "",
+            "The retirement reason applies to a whole clause. The editors' proposal for each sentence (`disposition`)",
+            "is more specific. Of the retired sentences: " + ", ".join(
+                f"{n} {d}" for d, n in sorted(__import__("collections").Counter(r.get("disposition") for r in gone).items())) + ".", ""]
+    if fallback:
+        out += ["Found through an earlier text recorded in `history` (fingerprint taken before a change of the",
+                "extractor): " + ", ".join(sorted(fallback)) + ".", ""]
+    out += ["## Consolidations: what replaced retired sentences", "",
             "| Proposal | Retired | New |", "|---|---|---|"]
     for pc in sorted({m for r in gone + new for m in PROPOSAL.findall((r.get("retired_because") or "") + (r.get("rationale") or ""))}):
         g = [r["id"] for r in gone if PROPOSAL.findall(r.get("retired_because") or "")[:1] == [pc]]
@@ -504,12 +565,14 @@ def baseline_text(rev: str = BASELINE) -> str:
         ids = [by_id[i] for i in from_baseline if by_id[i].get("classification") == c]
         out.append(f"| {c} | {len(ids)} | {sum(map(active, ids))} | {len(ids) - sum(map(active, ids))} |")
     out += ["", "## Every baseline sentence", "",
-            f"| Line at {rev} | ID | Now | Start of the sentence at the baseline |", "|---|---|---|---|"]
+            f"| Line at {rev} | ID | Now | Proposal for the sentence | Start of the sentence at the baseline |",
+            "|---|---|---|---|---|"]
     for b in then:
         r = by_id[mapping[b["fingerprint"]]]
-        now = ("reworded" if changed(r) else "active") if active(r) else "retired: " + why(r)
+        now = ("reworded" if changed(r) else "active") if active(r) else "retired: " + cause(r)
         words = b["text"].split()
-        out.append(f"| {b['line']} | {r['id']} | {now} | {cell(' '.join(words[:12]))}{' …' if len(words) > 12 else ''} |")
+        out.append(f"| {b['line']} | {r['id']} | {now} | {r.get('disposition', '')} | "
+                   f"{cell(' '.join(words[:12]))}{' …' if len(words) > 12 else ''} |")
     out += ["", "## New records", "", "| ID | Status | Source | Why |", "|---|---|---|---|"]
     out += [f"| {r['id']} | {'active' if active(r) else 'retired'} | {(r.get('source') or {}).get('id', '')} | "
             f"{cell((r.get('rationale') or '')[:120])} |" for r in new]

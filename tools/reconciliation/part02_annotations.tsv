@@ -90,7 +90,7 @@ P2-R082	none	unsupported	T6	not-testable	delete	-	-	"Proper duration signalling"
 P2-R083	none	unsupported	T6	not-testable	informative	-	-	Editorial advice.
 P2-R084	none	unsupported	T6	media	replace	part05	T6	Contradicts the Timing Model splitting example (PC-P2-06).
 P2-R085	none	unsupported	T4	mpd	replace	part05	T4	"Adaptation Set continuity" is not a defined concept; connectivity signalling replaces it (PC-P2-04).
-P2-R086	tm#period-timing	migrated	T6	mpd	keep	-	-	Consecutive non-overlapping Periods (Timing Model, DASH).
+P2-R086	tm#period-timing	migrated	T6	mpd	informative	-	-	Consecutive non-overlapping Periods (Timing Model, DASH).
 P2-R087	none	unsupported	T6	not-testable	informative	-	-	Advice.
 P2-R088	none	unsupported	T6	not-testable	delete	-	-	Not testable.
 P2-R089	none	unsupported	T6	not-testable	delete	-	-	Circular.

@@ -9,6 +9,10 @@ files:
     schema: invalid
     class: intentional
     reason: "MPD@profiles missing; SegmentTemplate@duration='bad' is not xs:unsignedInt; SegmentTemplate@startNumber='-1' is not xs:unsignedLong"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@duration
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@startNumber
   specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-period-level.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-true.mpd: valid
@@ -56,165 +60,287 @@ files:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; MPD@minBufferTime missing; AdaptationSet@id='v1' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@minBufferTime
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part03-on-demand/examples/valid-on-demand.mpd:
     schema: invalid
     class: defect
     reason: "AdaptationSet@id='v1' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; ServiceDescription@id='ll' is not xs:unsignedInt; Latency@target='bad' is not xs:unsignedInt; AdaptationSet@id='v1' is not xs:unsignedInt; SegmentTemplate@availabilityTimeOffset='bad' is not xs:double"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Latency@target
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@availabilityTimeOffset
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 ServiceDescription@id
   specs/part04-live-low-latency/examples/valid-live.mpd:
     schema: invalid
     class: defect
     reason: "UTCTiming is out of the order the schema requires"
+    errors:
+    - SCHEMAV_ELEMENT_CONTENT UTCTiming
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; Period@start='0' is not xs:duration; Period@duration='60' is not xs:duration; Event@duration='-1' is not xs:unsignedLong; Event@id='dup' is not xs:unsignedLong; Event@id='missing-binary' is not xs:unsignedLong"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Event@duration
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Event@id
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Period@duration
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Period@start
   specs/part05-ad-insertion/examples/scte35/valid-scte35-eventstream.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; Period@start='0' is not xs:duration; Period@duration='120' is not xs:duration; Event@id='splice-1' is not xs:unsignedLong"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Event@id
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Period@duration
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Period@start
   specs/part05-ad-insertion/examples/table4/invalid-ad-content.mpd: valid
   specs/part05-ad-insertion/examples/table4/per-rule/adaptation-set-contenttype-missing.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/adaptation-set-xlink-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/dynamic-mpd.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/empty-adaptation-set-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list; EmptyAdaptationSet@id='empty' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 EmptyAdaptationSet@id
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/forbidden-minimum-update-period.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/leap-second-information-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/missing-cmaf-profile.mpd: valid
   specs/part05-ad-insertion/examples/table4/per-rule/mpd-baseurl-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/multiple-periods.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/period-baseurl-missing.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/period-duration-missing.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/period-start-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/representation-missing.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-eptdelta-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-pddelta-negative.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-pto-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/segmentlist-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/per-rule/utc-timing-present.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table4/valid-ad-content.mpd:
     schema: invalid
     class: defect
     reason: "@profiles separated by spaces; the schema requires a comma-separated list"
+    errors:
+    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
   specs/part05-ad-insertion/examples/table5/invalid-if5-spliced.mpd:
     schema: invalid
     class: defect
     reason: "MPD@minimumUpdatePeriod='not-a-duration' is not xs:duration; InitializationSet@id='init1' is not xs:unsignedInt; Period@data-if5-role is not defined by the schema"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 InitializationSet@id
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 MPD@minimumUpdatePeriod
   specs/part05-ad-insertion/examples/table5/scenario-continuity-transition.mpd:
     schema: invalid
     class: defect
     reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-before-video' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-continuity-video' is not xs:unsignedInt; AdaptationSet@id='main-after-continuity-video' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part05-ad-insertion/examples/table5/scenario-eventstream-split.mpd:
     schema: invalid
     class: defect
     reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-before-video' is not xs:unsignedInt; EventStream is out of the order the schema requires; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-with-copied-event-video' is not xs:unsignedInt; AdaptationSet@id='main-after-video' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+    - SCHEMAV_ELEMENT_CONTENT EventStream
   specs/part05-ad-insertion/examples/table5/scenario-exact-duration.mpd:
     schema: invalid
     class: defect
     reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-video-before' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-video' is not xs:unsignedInt; AdaptationSet@id='main-video-after' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part05-ad-insertion/examples/table5/scenario-multi-ad-pod.mpd:
     schema: invalid
     class: defect
     reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-before-video' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-pod-1-video' is not xs:unsignedInt; AdaptationSet@id='ad-pod-2-video' is not xs:unsignedInt; AdaptationSet@id='main-after-video' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part05-ad-insertion/examples/table5/scenario-overrun-truncation.mpd:
     schema: invalid
     class: defect
     reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-before-video' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-overrun-truncated-video' is not xs:unsignedInt; AdaptationSet@id='main-after-video' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part05-ad-insertion/examples/table5/scenario-underrun-slate.mpd:
     schema: invalid
     class: defect
     reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-video-before' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-video' is not xs:unsignedInt; AdaptationSet@id='slate-video' is not xs:unsignedInt; AdaptationSet@id='main-video-after' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part05-ad-insertion/examples/table5/valid-if5-spliced.mpd:
     schema: invalid
     class: defect
     reason: "Period@data-if5-role is not defined by the schema; Period@availabilityTimeOffset is not defined by the schema"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
   specs/part09-text/examples/cea-captions/invalid-cea608-channel.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part09-text/examples/cea-captions/invalid-cea608-duplicate-channel.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part09-text/examples/cea-captions/invalid-cea708-duplicate-service.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part09-text/examples/cea-captions/invalid-cea708-service.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part09-text/examples/cea-captions/valid-cea608-multichannel.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part09-text/examples/cea-captions/valid-cea608-shorthand.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part09-text/examples/cea-captions/valid-cea708-service.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part09-text/examples/text/invalid-text-tracks.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; AdaptationSet@selectionPriority='bad' is not xs:unsignedInt; Accessibility is out of the order the schema requires"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@selectionPriority
+    - SCHEMAV_ELEMENT_CONTENT Accessibility
   specs/part09-text/examples/text/valid-text-tracks.mpd:
     schema: invalid
     class: defect
     reason: "MPD@profiles missing; Accessibility is out of the order the schema requires"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
+    - SCHEMAV_ELEMENT_CONTENT Accessibility
