@@ -142,12 +142,22 @@ Issues #50, #83, #84 and #85 ask for changes to this text; their "suggested appr
 lists are proposals. Leap seconds (P4-R084 to P4-R086): a Part 4 rule from r8 under both
 options.
 
-## R7 Low-latency profile identifier (D-P2-10)
+## R7 Profile identifiers (related to D-P2-10)
 
-**Part 4 today.** `http://www.dashif.org/guidelines/low-latency-live-v5` (P4-R072, P4-R073).
-Under any outcome of D-P2-10 (a DASH-IF identifier registry in Part 1, or not), the
-identifier stays as it is; a registry would list it. The validator keys its low-latency
-checks on it.
+**Part 4 today.** The low-latency identifier `http://www.dashif.org/guidelines/low-latency-live-v5`
+(P4-R072, P4-R073). The validator keys its low-latency checks on it.
+
+D-P2-10 is about signalling multi-Period CMAF content (P2-R106, P2-R107), not about the
+low-latency identifier. It touches Part 4 only through the general question it raises: whether
+IOP v5 defines identifiers, and where they are listed.
+
+| Decision | Part 4 |
+|---|---|
+| D-P2-10 (a) delete P2-R106/R107 | No change. The low-latency identifier stays a Part 4 definition |
+| D-P2-10 (b) a v5 identifier registry in Part 1 | The registry should list the low-latency identifier too, with a reference to Part 4 |
+| D-P2-10 (c) reuse the v4.3 mixed on-demand identifier | No change for Part 4 |
+
+Under every option the identifier itself stays as it is.
 
 ## Topics that do not depend on a Part 2 decision
 
