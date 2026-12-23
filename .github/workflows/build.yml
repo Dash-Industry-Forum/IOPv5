@@ -41,6 +41,9 @@ jobs:
       - name: Check links and images
         run: python publication/tools/check_links.py
 
+      - name: Check that the specification build does not depend on the RAG knowledge base
+        run: python tests/test_build_independence.py
+
       - name: Check the requirement inventories
         run: |
           python tools/reconciliation/requirements_inventory.py all check

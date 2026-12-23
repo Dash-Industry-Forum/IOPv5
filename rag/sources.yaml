@@ -196,3 +196,12 @@ sources:
     corpus_path: rag/corpus/external/DVB-DASH-A168r9a-ETSI-TS-103-285.docx
     canonical_url: "https://www.etsi.org/standards-search"
     tags: [dvb, dash, etsi, external, profile, live, on-demand, low-latency, content-protection, audio, video, subtitles, nga, hdr, hfr, 2024]
+
+  - id: iopv5-verified-findings
+    title: "IOP v5 verified technical findings (evidence records, not agreed text)"
+    type: findings
+    status: verified-evidence
+    target_part: multiple
+    corpus_path: rag/corpus/findings/verified-findings.md
+    canonical_url: ""
+    tags: [dash-if, iop, v5, findings, evidence, part02, part03, part04, part12, conformance, schema, ffmpeg, gpac, livesim2, dash-js]
