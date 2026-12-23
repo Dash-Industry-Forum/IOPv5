@@ -1890,14 +1890,13 @@ requirements:
   classification: migrated
   topic: general
   agreement: Agreed change request r8; not yet agreed as Part 4 text
-  depends_on:
-  - D-P2-10
+  depends_on: []
   contradicts: []
   testability: mpd
   tests: []
   disposition: keep
-  rationale: r8 9.X.4.1. The profile identifier needs a DASH-IF identifier registry (D-P2-10, dependency
-    table row 23).
+  rationale: r8 9.X.4.1. A Part 4 definition; a v5 identifier registry, if D-P2-10 (b) creates one, should
+    list it.
 - id: P4-R073
   file: specs/part04-live-low-latency/02-low-latency.inc.md
   line: 101
@@ -1917,8 +1916,7 @@ requirements:
   classification: migrated
   topic: general
   agreement: Agreed change request r8; not yet agreed as Part 4 text
-  depends_on:
-  - D-P2-10
+  depends_on: []
   contradicts: []
   testability: mpd
   tests: []

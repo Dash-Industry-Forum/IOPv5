@@ -81,7 +81,7 @@ Source r8 is the agreed change request "Low-latency Modes for DASH" (r8); its lo
 | P4-R070 | 9.8 | may | A completed live service may be offered subsequently as an on-demand service. | v43 `4.6.1` | unsupported | live-to-vod | not-testable |  | editorial |  |
 | P4-R071 | 10.3 | may | Target latency may be [=End-to-End Latency=] or [=Encoder-Display Latency=] as defined in [#ll-introduction]. : | r8 `LL026` | unsupported | latency | not-testable |  | editorial |  |
 | P4-R072 | 10.4.1 | should | A Media Presentation that follows a DASH-IF [=Low-Latency Service Offering=] according to this specification … | r8 `LL029` | migrated | general | mpd |  | keep | D-P2-10 |
-| P4-R073 | 10.4.1 | shall | If an MPD signals conformance to this profile, it shall follow the requirements and … | r8 `LL030` | migrated | general | mpd |  | keep | D-P2-10 |
+| P4-R073 | 10.4.1 | shall | If an MPD signals conformance to this profile, it shall follow the requirements and … | r8 `LL030` | migrated | general | mpd |  | keep |  |
 | P4-R074 | 10.4.1 | may | This legacy offering does not conform to the DASH-IF [=Low-Latency Service Offering=] profile but … | r8 `LL031` | unsupported | legacy | not-testable |  | editorial |  |
 | P4-R075 | 10.4.2 | shall | At least one ServiceDescription element shall be present. | r8 `LL032` | restriction | service-description | mpd | P4_LL_SERVICE_DESCRIPTION_MISSING | keep |  |
 | P4-R076 | 10.4.2 | may | One or several Scope elements may be present. | r8 `LL033` | restates-dash | service-description | not-testable |  | keep |  |

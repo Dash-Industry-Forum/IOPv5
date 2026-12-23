@@ -77,8 +77,8 @@ P4-R068	v43#4.7.3	migrated	clock-sync	client	wg	D-P2-02	tm#21-Timing#clock-sync;
 P4-R069	v43#4.3.4.4	migrated	client	client	keep	-	-	Reworded from v4.3 4.3.4.4 with the modals strengthened from "may" to "should"; the strengthening has to be confirmed.
 P4-R070	v43#4.6.1	unsupported	live-to-vod	not-testable	editorial	-	-	Permission describing a service option (v4.3 4.6.1). The live-to-VoD rules of v4.3 4.6.2 and 4.6.3 are missing (Issue in the clause).
 P4-R071	r8#LL026	unsupported	latency	not-testable	editorial	-	-	Part of the definition of Low-Latency Service Offering (r8 9.X.3); the "may" is descriptive and repeated in P4-R078.
-P4-R072	r8#LL029	migrated	general	mpd	keep	D-P2-10	-	r8 9.X.4.1. The profile identifier needs a DASH-IF identifier registry (D-P2-10, dependency table row 23).
-P4-R073	r8#LL030	migrated	general	mpd	keep	D-P2-10	-	r8 9.X.4.1, reworded; conformance claim for the low-latency profile identifier.
+P4-R072	r8#LL029	migrated	general	mpd	keep	-	-	r8 9.X.4.1. A Part 4 definition; a v5 identifier registry, if D-P2-10 (b) creates one, should list it.
+P4-R073	r8#LL030	migrated	general	mpd	keep	-	-	r8 9.X.4.1, reworded; conformance claim for the low-latency profile identifier.
 P4-R074	r8#LL031	unsupported	legacy	not-testable	editorial	-	-	Identical to r8 9.X.4.1; the "may" describes practice, not a requirement.
 P4-R075	r8#LL032	restriction	service-description	mpd	keep	-	-	r8 9.X.4.2 item 1; ISO/IEC 23009-1 makes ServiceDescription optional.
 P4-R076	r8#LL033	restates-dash	service-description	not-testable	keep	-	-	Identical to r8 9.X.4.2; permission that restates ISO/IEC 23009-1 Annex K.
