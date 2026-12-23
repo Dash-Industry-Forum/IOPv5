@@ -124,7 +124,7 @@ what the source is, not that the Working Group has agreed the sentence for IOP v
 | P2-R001 | 3.1 | Editorial (2026-12-23): the sentence is a definition or description; the modal keyword was removed. |
 | P2-R003 | 8.2 | Proposal PC-P2-08 (D-P2-08): goal statement made informative. |
 | P2-R049 | 6.4.2.4 | Editorial (2026-12-23): the sentence is a definition or description; the modal keyword was removed. |
-| P2-R053 | 9.4.5 | Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments contain consecutive samples; signalled gaps not permitted. |
+| P2-R053 | 9.4.5 | Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted. |
 | P2-R054 | 10.1 | Proposal PC-P2-08 (D-P2-08): goal statement made informative. |
 | P2-R056 | 10.2.1 | Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF Timing Model. |
 | P2-R057 | 10.2.1 | Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF Timing Model. |
@@ -172,6 +172,6 @@ what the source is, not that the Working Group has agreed the sentence for IOP v
 | P2-R102 | 10.5.4 | Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative, following the Timing Model examples. |
 | P2-R103 | 10.5.5 | Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative, following the Timing Model examples. |
 | P2-R104 | 10.6 | Review S-03: removed with PC-P2-04 to PC-P2-06; the Timing Model splits Periods at any point and has no signalling for intended discontinuities |
-| P2-R122 | 11.6 | Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments contain consecutive samples; signalled gaps not permitted. |
-| P2-R123 | 11.6 | Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments contain consecutive samples; signalled gaps not permitted. |
+| P2-R122 | 11.6 | Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted. |
+| P2-R123 | 11.6 | Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted. |
 | P2-R146 | 9.4.5 | Review S-04: the CMAF statement is a fact, not a requirement; replaced by the Timing Model rule on segment references |

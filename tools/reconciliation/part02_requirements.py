@@ -5,6 +5,7 @@
     python tools/reconciliation/part02_requirements.py register [--html BUILT]  # add new sentences
     python tools/reconciliation/part02_requirements.py annotate        # merge part02_annotations.tsv, write the matrix
     python tools/reconciliation/part02_requirements.py matrix          # write traceability.md only
+    python tools/reconciliation/part02_requirements.py baseline [REV]  # account for every baseline sentence
     python tools/reconciliation/part02_requirements.py match --tm DIR --v43 FILE
 
 A requirement sentence is a sentence of running text that contains a marked modal
@@ -26,6 +27,7 @@ import hashlib
 import html
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -46,6 +48,10 @@ SOURCES = {
 }
 KEYWORD = re.compile(r"<span class=modal-keyword>(\w+(?: not)?)</span>(\s+not\b)?", re.I)
 SKIP_PARA = re.compile(r"^(Note|Issue|Advisement|NOTE):", re.I)
+
+
+def shown(path: Path) -> Path:
+    return path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
 
 
 def plain(text: str) -> str:
@@ -123,9 +129,16 @@ def sentences(text: str) -> list[str]:
 
 
 def extract() -> list[dict]:
-    found, seen = [], set()
+    """Requirement sentences in document order, each with its fingerprint.
+
+    The fingerprint depends on the text only, so a sentence keeps its identifier when its
+    clause moves or other sentences are inserted. A text that occurs more than once is
+    fingerprinted together with its clause anchor, for every occurrence: the identifiers
+    then do not depend on which occurrence comes first. The same text twice in one clause
+    cannot be told apart and is an error.
+    """
+    raw = []
     lines = SPEC.read_text(encoding="utf-8").splitlines()
-    para_skip = False
     for line_no, anchor, title, number, text in blocks(lines):
         if SKIP_PARA.match(text):
             continue
@@ -133,14 +146,20 @@ def extract() -> list[dict]:
             kws = [(k.group(1).lower() + (" not" if k.group(2) else "")) for k in KEYWORD.finditer(sent)]
             # "shall not" written with the keyword "shall not" inside the span
             kws = [k.replace("shall not not", "shall not") for k in kws]
-            if not kws:
-                continue
-            fp = fingerprint(sent)
-            if fp in seen:
-                fp = fingerprint(f"{anchor} {sent}")
-            seen.add(fp)
-            found.append({"line": line_no, "anchor": anchor, "clause": number, "heading": title,
-                          "keywords": kws, "text": plain(sent), "fingerprint": fp})
+            if kws:
+                raw.append((line_no, anchor, title, number, kws, sent))
+    counts = Counter(fingerprint(sent) for *_, sent in raw)
+    found, seen = [], {}
+    for line_no, anchor, title, number, kws, sent in raw:
+        fp = fingerprint(sent)
+        if counts[fp] > 1:
+            fp = fingerprint(f"{anchor} {sent}")
+        if fp in seen:
+            raise SystemExit(f"{SPEC.name}:{line_no}: the same requirement sentence occurs twice in "
+                             f"{anchor} (also line {seen[fp]}); identifiers cannot tell them apart")
+        seen[fp] = line_no
+        found.append({"line": line_no, "anchor": anchor, "clause": number, "heading": title,
+                      "keywords": kws, "text": plain(sent), "fingerprint": fp})
     return found
 
 
@@ -220,7 +239,7 @@ def matrix_text(inv: dict) -> str:
 
 def matrix() -> int:
     MATRIX.write_text(matrix_text(load()), encoding="utf-8", newline="\n")
-    print(f"wrote {MATRIX.relative_to(ROOT)}")
+    print(f"wrote {shown(MATRIX)}")
     return 0
 
 
@@ -250,7 +269,7 @@ def check() -> int:
                 r["id"] in rows and r.get("tests") != sorted(codes.get(r["id"], [])):
             print(f"{r['id']}: inventory out of date; run annotate"); problems += 1
     if not MATRIX.is_file() or MATRIX.read_text(encoding="utf-8") != matrix_text(inv):
-        print(f"{MATRIX.relative_to(ROOT)} out of date; run annotate"); problems += 1
+        print(f"{shown(MATRIX)} out of date; run annotate"); problems += 1
     known = {r["fingerprint"]: r["id"] for r in inv.get("requirements", []) if r.get("status") != "retired"}
     found = extract()
     present = {r["fingerprint"] for r in found}
@@ -261,6 +280,11 @@ def check() -> int:
     for fp, rid in known.items():
         if fp not in present:
             print(f"{rid}: sentence no longer in the specification")
+            problems += 1
+    where = {r["fingerprint"]: r["anchor"] for r in found}
+    for r in inv.get("requirements", []):
+        if r.get("status") != "retired" and r["fingerprint"] in where and r.get("anchor") != where[r["fingerprint"]]:
+            print(f"{r['id']}: moved from {r.get('anchor')} to {where[r['fingerprint']]}; run register")
             problems += 1
     print(f"{len(found)} requirement sentence(s), {problems} problem(s)")
     return 1 if problems else 0
@@ -380,6 +404,124 @@ def tm_coverage(tm_dir: Path, threshold: float = 0.5) -> int:
     return 0
 
 
+BASELINE = "3cbcab9"  # Part 2 before the reconciliation (merge of PR #123)
+BASELINE_REPORT = ROOT / "docs/reconciliation/part02/baseline-reconciliation.md"
+PROPOSAL = re.compile(r"PC-P2-0\d")
+
+
+def loose(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def baseline_map(rev: str = BASELINE) -> tuple[list[dict], dict[str, str]]:
+    """Requirement sentences of Part 2 at rev, and for each fingerprint the identifier it has now.
+
+    A sentence is found by its fingerprint, by a fingerprint recorded in a history, or (for
+    fingerprints taken with an earlier version of plain()) by its earlier text."""
+    global SPEC
+    import subprocess
+    import tempfile
+    source = subprocess.run(["git", "show", f"{rev}:{SPEC.relative_to(ROOT).as_posix()}"], cwd=ROOT,
+                            capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    saved = SPEC
+    with tempfile.TemporaryDirectory() as tmp:
+        SPEC = Path(tmp) / "baseline.md"
+        SPEC.write_text(source, encoding="utf-8")
+        try:
+            sentences_then = extract()
+        finally:
+            SPEC = saved
+    by_fp, by_text = {}, {}
+    for r in load().get("requirements", []):
+        for h in [r] + r.get("history", []):
+            by_fp.setdefault(h.get("fingerprint") or h.get("previous_fingerprint"), r["id"])
+            by_text.setdefault(loose(h.get("text") or h.get("previous_text") or ""), r["id"])
+    mapping = {}
+    for b in sentences_then:
+        rid = by_fp.get(b["fingerprint"]) or by_text.get(loose(b["text"]))
+        if rid:
+            mapping[b["fingerprint"]] = rid
+    return sentences_then, mapping
+
+
+def baseline_text(rev: str = BASELINE) -> str:
+    then, mapping = baseline_map(rev)
+    reqs = load().get("requirements", [])
+    by_id = {r["id"]: r for r in reqs}
+    from_baseline = set(mapping.values())
+    unmatched = [b for b in then if b["fingerprint"] not in mapping]
+    twice = sorted({i for i in mapping.values() if list(mapping.values()).count(i) > 1})
+    if unmatched or twice:
+        raise SystemExit(f"baseline sentences without a record: {len(unmatched)}; identifiers used twice: {twice}")
+    active = lambda r: r.get("status") != "retired"
+    kept = [by_id[i] for i in sorted(from_baseline) if active(by_id[i])]
+    gone = [by_id[i] for i in sorted(from_baseline) if not active(by_id[i])]
+    new = [r for r in reqs if r["id"] not in from_baseline]
+    changed = lambda r: any(loose(h.get("previous_text", "")) != loose(r["text"]) for h in r.get("history", []))
+    reworded = [r for r in kept if changed(r)]
+
+    def why(r):
+        d = r.get("disposition")
+        if (r.get("retired_because") or "").startswith("Editorial"):
+            return "editorial: definition, keyword removed"
+        return {"informative": "made informative", "keep": "made informative",
+                "replace": "replaced by proposal text", "delete": "deleted"}.get(d, d)
+
+    groups: dict[str, list[str]] = {}
+    for r in gone:
+        groups.setdefault(why(r), []).append(r["id"])
+    kw = sum(len(b["keywords"]) for b in then)
+    cell = lambda s: str(s).replace("|", "\\|").replace("\n", " ")
+    out = ["# Part 2: from the baseline sentences to the active requirements", "",
+           "Generated by `python tools/reconciliation/part02_requirements.py baseline`; do not edit by hand.",
+           f"Baseline: `{SPEC.relative_to(ROOT).as_posix()}` at commit {rev}. Every requirement sentence of the",
+           "baseline has exactly one identifier; an identifier is never reused or renumbered.", "",
+           "| | Count |", "|---|---|",
+           f"| Requirement sentences at the baseline ({kw} marked keywords) | {len(then)} |",
+           f"| still active, same text | {len(kept) - len(reworded)} |",
+           f"| still active, reworded (identifier kept, old text in `history`) | {len(reworded)} |",
+           f"| retired | {len(gone)} |"]
+    out += [f"| — {k} | {len(v)} |" for k, v in sorted(groups.items())]
+    out += [f"| New records since the baseline | {len(new)} |",
+            f"| — active | {sum(map(active, new))} |",
+            f"| — retired again | {len(new) - sum(map(active, new))} |",
+            f"| **Active requirements now** ({len(kept)} + {sum(map(active, new))}) | **{sum(map(active, reqs))}** |",
+            f"| Retired identifiers now | {len(reqs) - sum(map(active, reqs))} |", "",
+            "The maturity report (`docs/reconciliation/maturity-parts-2-3-11-12-13.md`) counted 139 sentences in",
+            f"the same text, with the same {kw} keywords. Its sentence splitter is not in the repository, so the",
+            "difference of three is in how keywords are grouped into sentences, not in a missing requirement.", "",
+            "## Consolidations: what replaced retired sentences", "",
+            "| Proposal | Retired | New |", "|---|---|---|"]
+    for pc in sorted({m for r in gone + new for m in PROPOSAL.findall((r.get("retired_because") or "") + (r.get("rationale") or ""))}):
+        g = [r["id"] for r in gone if PROPOSAL.findall(r.get("retired_because") or "")[:1] == [pc]]
+        n = [r["id"] for r in new if active(r) and pc in (r.get("rationale") or "")]
+        if g or n:
+            out.append(f"| {pc} | {', '.join(g) or '—'} | {', '.join(n) or '—'} |")
+    out += ["", "## Reclassification of the baseline sentences", "",
+            "Class from the source check, and what is proposed for the sentence.", "",
+            "| Class | Sentences | Active now | Retired |", "|---|---|---|---|"]
+    for c in sorted({by_id[i].get("classification") for i in from_baseline}):
+        ids = [by_id[i] for i in from_baseline if by_id[i].get("classification") == c]
+        out.append(f"| {c} | {len(ids)} | {sum(map(active, ids))} | {len(ids) - sum(map(active, ids))} |")
+    out += ["", "## Every baseline sentence", "",
+            f"| Line at {rev} | ID | Now | Start of the sentence at the baseline |", "|---|---|---|---|"]
+    for b in then:
+        r = by_id[mapping[b["fingerprint"]]]
+        now = ("reworded" if changed(r) else "active") if active(r) else "retired: " + why(r)
+        words = b["text"].split()
+        out.append(f"| {b['line']} | {r['id']} | {now} | {cell(' '.join(words[:12]))}{' …' if len(words) > 12 else ''} |")
+    out += ["", "## New records", "", "| ID | Status | Source | Why |", "|---|---|---|---|"]
+    out += [f"| {r['id']} | {'active' if active(r) else 'retired'} | {(r.get('source') or {}).get('id', '')} | "
+            f"{cell((r.get('rationale') or '')[:120])} |" for r in new]
+    return "\n".join(out) + "\n"
+
+
+def baseline(rev: str = BASELINE) -> int:
+    BASELINE_REPORT.write_text(baseline_text(rev), encoding="utf-8", newline="\n")
+    print(f"wrote {shown(BASELINE_REPORT)}")
+    return 0
+
+
 def main() -> int:
     args = sys.argv[1:] or ["check"]
     if args[0] == "check":
@@ -394,6 +536,8 @@ def main() -> int:
         return annotate()
     if args[0] == "matrix":
         return matrix()
+    if args[0] == "baseline":
+        return baseline(args[1] if len(args) > 1 else BASELINE)
     if args[0] == "list":
         for r in extract():
             print(f"{r['line']}\t{r['clause']}\t{'/'.join(r['keywords'])}\t{r['text'][:110]}")

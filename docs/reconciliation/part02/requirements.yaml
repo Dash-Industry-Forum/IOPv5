@@ -1062,7 +1062,7 @@ requirements:
   keywords:
   - shall
   text: The SegmentTemplate@media attribute shall contain the URL template for referencing Media Segments.
-  fingerprint: b4c80684091c
+  fingerprint: 1f17ad55e36e
   source:
     id: tm
     document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
@@ -1078,6 +1078,12 @@ requirements:
   - P2_SEGMENT_MEDIA_MISSING
   disposition: keep
   rationale: Timing Model; validator only warns for @media and does not check @initialization.
+  history:
+  - change: '2026-12-23: fingerprint qualified by the clause anchor, because the same text also occurs
+      in simple-addressing (text unchanged)'
+    previous_text: The SegmentTemplate@media attribute shall contain the URL template for referencing
+      Media Segments.
+    previous_fingerprint: b4c80684091c
 - id: P2-R043
   line: 597
   anchor: explicit-addressing
@@ -1087,7 +1093,7 @@ requirements:
   - shall
   text: The SegmentTemplate@initialization attribute shall contain the URL template for referencing Initialization
     Segments.
-  fingerprint: 9ea8d8d32d32
+  fingerprint: 554c54b2c18d
   source:
     id: tm
     document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
@@ -1103,6 +1109,12 @@ requirements:
   - P2_SEGMENT_INIT_MISSING
   disposition: keep
   rationale: Timing Model; needs a validator check.
+  history:
+  - change: '2026-12-23: fingerprint qualified by the clause anchor, because the same text also occurs
+      in simple-addressing (text unchanged)'
+    previous_text: The SegmentTemplate@initialization attribute shall contain the URL template for referencing
+      Initialization Segments.
+    previous_fingerprint: 9ea8d8d32d32
 - id: P2-R044
   line: 601
   anchor: explicit-addressing
@@ -1112,7 +1124,7 @@ requirements:
   - shall
   text: 'Either the $Time$ or $Number$ template variable shall be present in SegmentTemplate@media to
     uniquely identify Media Segments:'
-  fingerprint: c4b8962c53b8
+  fingerprint: 75030a16c9dd
   source:
     id: tm
     document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
@@ -1128,6 +1140,12 @@ requirements:
   - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
   disposition: keep
   rationale: Timing Model; needs a validator check.
+  history:
+  - change: '2026-12-23: fingerprint qualified by the clause anchor, because the same text also occurs
+      in simple-addressing (text unchanged)'
+    previous_text: 'Either the $Time$ or $Number$ template variable shall be present in SegmentTemplate@media
+      to uniquely identify Media Segments:'
+    previous_fingerprint: c4b8962c53b8
 - id: P2-R045
   line: 609
   anchor: explicit-addressing
@@ -1353,8 +1371,8 @@ requirements:
   disposition: replace
   rationale: Vague; superseded by the rules on necessary segment references and gaps (proposal PC-P2-03).
   status: retired
-  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments
-    contain consecutive samples; signalled gaps not permitted.'
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
+    leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R054
   line: 672
   anchor: cmaf-to-dash-intro
@@ -3201,8 +3219,8 @@ requirements:
   disposition: replace
   rationale: Contradicts P2-R022/R023/R126/R133 (PC-P2-03).
   status: retired
-  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments
-    contain consecutive samples; signalled gaps not permitted.'
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
+    leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R123
   line: 1159
   anchor: gap-handling
@@ -3229,8 +3247,8 @@ requirements:
   disposition: replace
   rationale: Contradicts P2-R022/R023 (PC-P2-03).
   status: retired
-  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the rule that consecutive Media Segments
-    contain consecutive samples; signalled gaps not permitted.'
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
+    leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R124
   line: 1174
   anchor: gap-handling
