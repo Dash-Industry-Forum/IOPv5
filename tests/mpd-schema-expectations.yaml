@@ -224,67 +224,17 @@ files:
     errors:
     - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
     - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-  specs/part09-text/examples/cea-captions/invalid-cea608-channel.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/invalid-cea608-duplicate-channel.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/invalid-cea708-duplicate-service.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/invalid-cea708-service.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/valid-cea608-multichannel.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/valid-cea608-shorthand.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/valid-cea708-service.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+  specs/part09-text/examples/cea-captions/invalid-cea608-channel.mpd: valid
+  specs/part09-text/examples/cea-captions/invalid-cea608-duplicate-channel.mpd: valid
+  specs/part09-text/examples/cea-captions/invalid-cea708-duplicate-service.mpd: valid
+  specs/part09-text/examples/cea-captions/invalid-cea708-service.mpd: valid
+  specs/part09-text/examples/cea-captions/valid-cea608-multichannel.mpd: valid
+  specs/part09-text/examples/cea-captions/valid-cea608-shorthand.mpd: valid
+  specs/part09-text/examples/cea-captions/valid-cea708-service.mpd: valid
   specs/part09-text/examples/text/invalid-text-tracks.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@selectionPriority='bad' is not xs:unsignedInt; Accessibility is out of the order the schema requires"
+    class: intentional
+    reason: "AdaptationSet@selectionPriority='bad' is not xs:unsignedInt (on purpose: the IOP test rejects it as TEXT_SELECTION_PRIORITY_INVALID)"
     errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@selectionPriority
-    - SCHEMAV_ELEMENT_CONTENT Accessibility
-  specs/part09-text/examples/text/valid-text-tracks.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; Accessibility is out of the order the schema requires"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_ELEMENT_CONTENT Accessibility
+  specs/part09-text/examples/text/valid-text-tracks.mpd: valid
