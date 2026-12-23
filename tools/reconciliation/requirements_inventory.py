@@ -203,13 +203,20 @@ class Part:
                     kws = [(k.group(1).lower() + (" not" if k.group(2) else "")) for k in KEYWORD.finditer(sent)]
                     kws = [k.replace("shall not not", "shall not") for k in kws]
                     if kws:
-                        raw.append((self.shown(spec), line_no, anchor, title, number, kws, sent))
+                        lead = " ".join(plain(text).split()[:8])
+                        raw.append((self.shown(spec), line_no, anchor, title, number, kws, lead, sent))
+        # Text that occurs more than once is qualified by its clause anchor, for every
+        # occurrence; text that occurs more than once in one clause also by the start of the
+        # paragraph or list item that holds it. Only a repeated item is an error.
         counts = Counter(fingerprint(sent) for *_, sent in raw)
+        in_clause = Counter(fingerprint(f"{anchor} {sent}") for _, _, anchor, *_, sent in raw)
         found, seen = [], {}
-        for file, line_no, anchor, title, number, kws, sent in raw:
+        for file, line_no, anchor, title, number, kws, lead, sent in raw:
             fp = fingerprint(sent)
             if counts[fp] > 1:
                 fp = fingerprint(f"{anchor} {sent}")
+                if in_clause[fp] > 1:
+                    fp = fingerprint(f"{anchor} {lead} {sent}")
             if fp in seen:
                 raise SystemExit(f"{file}:{line_no}: the same requirement sentence occurs twice in {anchor} "
                                  f"(also {seen[fp]}); identifiers cannot tell them apart")
