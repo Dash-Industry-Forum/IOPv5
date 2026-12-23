@@ -26,7 +26,7 @@ Questions:
 2. Do the four value rules of item 5a apply as they are?
 3. Is `@availabilityTimeComplete` set to `false`, as item 5b says?
 4. Does Part 2 get an exception for low-latency services? Without it, no chunked offering can follow both parts.
-5. Issues #41 and #60 ask whether several offsets are added or the lowest level wins. The answer affects item 5a.
+5. Issue #41 (#60 was closed as its duplicate) asks whether several offsets are added or the lowest level wins. The answer affects item 5a.
 
 ## P2. Computation of the presentation latency in the client
 

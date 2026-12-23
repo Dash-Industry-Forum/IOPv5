@@ -156,7 +156,7 @@ Packages 1 to 3 lead to a working draft. If nobody takes them on, publishing IOP
 | Query and token mechanisms | See above | #30 |
 | CMAF playback platform | Both the published and the draft Part 1 say that Part 2 gives details; it does not | - |
 | Media capabilities | The published Part 7 has a mapping for video; nothing general | #105 |
-| URL fragments (`#t=`), xlink, `@startWithSAP`, contents of an Adaptation Set | Part 2 lacks rules | #77, #80, #70, #79 |
+| URL fragments (`#t=`), xlink, `@startWithSAP`, contents of an Adaptation Set | Part 2 lacks rules | #77, #80, #51, #79 |
 
 ## Part 12: Conformance and reference tools
 
@@ -246,7 +246,7 @@ Packages 1 to 4 make a small but dependable companion for review.
 
 Each of these pairs has the same title and text; one of each can be closed. In the Part 7 pair #54/#73, the higher number was closed.
 
-- Part 2: #42/#61, #43/#62, #51/#70, #57/#76. Part 11: #52/#71, #53/#72. Parts 3 and 12: none. Other parts: 12 more pairs between #39 and #75.
+- Part 2: #42/#61, #43/#62, #51/#70, #57/#76. Part 11: #52/#71, #53/#72. Parts 3 and 12: none. Other parts: 12 more pairs between #39 and #75. The six pairs in Parts 2 and 4 were closed as duplicates on 2026-12-23 (#61, #62, #70, #76, #60, #75).
 - #31 and #106 belong to Part 11, but have no part in the title.
 - #61 is largely answered by P2:584 and P2:653; an example is missing.
 - The clause numbers in the issues are out of date. "Part 2 clause 10 (Forbidden Techniques)" in #76, for example, is now 13.

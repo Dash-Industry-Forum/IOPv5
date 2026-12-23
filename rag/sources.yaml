@@ -45,7 +45,11 @@ sources:
   - id: cr-low-latency-live-r8
     title: "CR Low-Latency Live r8"
     type: change-request
-    status: draft
+    status: agreed
+    status_note: >-
+      The cover page (2020-03-27) marks an agreed status and calls the document technically
+      frozen; in the extracted text the mark sits between "Agreed in TF" and "Agreed", so the
+      level is to be confirmed. An agreed change request, not text of a published IOP version.
     target_part: part04-live-low-latency
     corpus_path: "rag/corpus/change-requests/CR-Low-Latency-Live-r8 (1).pdf"
     canonical_url: ""
@@ -55,6 +59,8 @@ sources:
     title: "CR Low-Latency Live r9: Fast Tune-in and Switching"
     type: change-request
     status: draft
+    status_note: >-
+      Unpublished draft change request. Its content is a proposal, not agreed text.
     target_part: part04-live-low-latency
     corpus_path: rag/corpus/change-requests/CR-Low-Latency-Live-r9.docx
     canonical_url: ""
