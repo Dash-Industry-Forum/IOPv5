@@ -29,6 +29,7 @@ $py = ".venv\Scripts\python"
 & $py publication/tools/check_links.py
 & $py publication/tools/build_all.py --out dist --die-on warning
 & $py tests/run_mpd_tests.py
+& $py tests/test_mpd_schema.py
 & $py tests/test_mcp_server.py
 ```
 
@@ -39,6 +40,7 @@ py=.venv/bin/python
 $py publication/tools/check_links.py
 $py publication/tools/build_all.py --out dist --die-on warning
 $py tests/run_mpd_tests.py
+$py tests/test_mpd_schema.py
 $py tests/test_mcp_server.py
 ```
 
@@ -50,6 +52,7 @@ read the result.
 | `check_links.py` | Local links, images (exact case), duplicate headings |
 | `build_all.py --die-on warning` | All parts build without a Bikeshed warning; pull requests must pass this |
 | `run_mpd_tests.py` | Each example MPD is accepted, or rejected with exactly the expected findings (`tests/mpd-expectations.yaml`) |
+| `test_mpd_schema.py` | Each example MPD is valid, or invalid as recorded, against the MPD schema of ISO/IEC 23009-1 at pinned commits of MPEGGroup/DASHSchema: the 5th edition (2022) as the primary baseline and the 6th edition (2026) as an additional check. An invalid one must give the exact recorded set of schema errors (`tests/mpd-schema-expectations.yaml`). Schema validity is not IOP conformance: an example that breaks an IOP rule on purpose should still be schema-valid. The schema is downloaded at test time and checked against its SHA-256; it is not stored in this repository |
 | `test_mcp_server.py` | Every MCP tool answers over the stdio protocol |
 
 To build one part, add `--part part04-live-low-latency`. On Windows,

@@ -50,6 +50,9 @@ jobs:
       - name: Test the MPD examples
         run: python tests/run_mpd_tests.py
 
+      - name: Check the MPD examples against the pinned DASH schemas, 5th and 6th edition (schema validity, not IOP conformance)
+        run: python tests/test_mpd_schema.py
+
       - name: Test the MCP server tools
         run: python tests/test_mcp_server.py
 
