@@ -32,12 +32,37 @@ The [reconciliation matrix](../../publication/reconciliation-matrix.md) says tha
 
 ## Sources
 
-- r8: `CR-Low-Latency-Live-r8.pdf`, 36 pages, 2020-03-27, status "Agreed".
+- r8: `CR-Low-Latency-Live-r8.pdf`, 36 pages, 2020-03-27, status "Agreed". See [Status of r8 and r9](#status-of-r8-and-r9).
 - Draft at 637da81. The requirement clauses have the same words as in the first import (dc02b53). Only markup changed. So the losses are as old as the import.
 - GitHub issues with "[Part 4]" in the title. None of them asks for a removal of r8 rules.
 - `rag/reports/`. `iop-v5-authoring-status.md` lists "Reconcile Low-Latency CR r8/r9 normative text" as open. `reconcile-low-latency-r8-r9.md` says that the core requirements are the same in r8 and r9.
 
 Not available: Part 4 draft r1 (the source of the draft) and change request r9. A difference may still come from one of them.
+
+## Status of r8 and r9
+
+Checked on 2026-12-23 against public sources only.
+
+- **r8 is public.** The CR "Low-latency Modes for DASH" (source Live TF, 2020-03-27) is at
+  <https://dashif.org/docs/CR-Low-Latency-Live-r8.pdf>. Its SHA-256 is
+  `0f2c2421ec2e231dff5cb96cc7ad0db13ebf8b36bdac93fc9d578f47b3781ad2`. The Web Archive has the same file from
+  2020-09-28 on. The cover leaves the "rev" field blank; the name r8 comes from the file name.
+- **Status "Agreed".** The X on the cover is in the box directly before "Agreed", not in the box before
+  "Agreed in TF". The cover also calls the document technically frozen. DASH-IF lists the document under
+  "Agreed Additions for Next Version" on its page of earlier versions. The IOP v5 page links it for Part 4 as
+  "Prepublished v5 on Low-Latency Modes for DASH".
+- **Not a published guideline.** DASH-IF says that published guidelines have gone through a community and an
+  IPR review. No public record says that r8 went through the IPR review. No public record names the body that
+  agreed it beyond the task force. The repository cites it as "Agreed change request r8". Its text can still
+  change when it is integrated into Part 4. Comments on it are still open in Dash-Industry-Forum/Live
+  (#67, #69, #71 to #73).
+- **r9 is draft material.** No public copy of a change request r9 was found on dashif.org, on GitHub or in
+  the Web Archive. The repository's records give it two different titles, and the file is not in this
+  repository. Its agreement status is unknown. It is not the public L3D living document "Lower Latency,
+  Startup and Switching for DASH" (2025). r9 is used for proposals only, never as a source of requirements.
+- **Derived report.** `rag/reports/reconcile-low-latency-r8-r9.md` says that r8 numbers the low-latency clauses
+  6.4.x. The public r8 uses 9.X throughout. The report probably compared another file. Its conclusion that the
+  core requirements of r8 and r9 are the same is not used.
 
 ## When a rule was restored
 
