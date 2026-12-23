@@ -29,7 +29,26 @@ files:
     errors:
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Latency@target
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@availabilityTimeOffset
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-addressing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-resync-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-target-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-leap-second-information-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-mpd-validity-event-value.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-mpd-validity-events-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-playback-rate-empty.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-type-application.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-utc-timing-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-duration-above-recommended.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-duration-too-long.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/minimum-update-period-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/publish-time-missing.mpd: valid
   specs/part04-live-low-latency/examples/valid-live.mpd: valid
+  specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: valid
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     schema: invalid
     class: intentional

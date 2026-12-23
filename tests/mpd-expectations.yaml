@@ -29,14 +29,70 @@ validate_part4_live_mpd.py:
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     errors:
     - P4_AS_TYPE_MISSING
+    - P4_AVAILABILITY_START_TIME_MISSING
     - P4_AVAILABILITY_TIME_OFFSET_INVALID
     - P4_LATENCY_TARGET_INVALID
-    - P4_LIVE_ATTRIBUTE_MISSING
+    - P4_PUBLISH_TIME_MISSING
     - P4_SEGMENT_TIMING_MISSING
     - P4_TYPE_NOT_DYNAMIC
     warnings:
     - P4_UTC_TIMING_MISSING
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd:
+    errors:
+    - P4_FIRST_PERIOD_START_NEGATIVE
+  specs/part04-live-low-latency/examples/per-rule/ll-addressing.mpd:
+    errors:
+    - P4_LL_ADDRESSING
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-resync-missing.mpd:
+    warnings:
+    - P4_LL_CHUNKED_RESYNC_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration.mpd:
+    errors:
+    - P4_LL_CHUNKED_SEGMENT_DURATION
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-target-missing.mpd:
+    errors:
+    - P4_LL_LATENCY_TARGET_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-leap-second-information-missing.mpd:
+    warnings:
+    - P4_LL_LEAP_SECOND_INFORMATION_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-mpd-validity-event-value.mpd:
+    errors:
+    - P4_LL_MPD_VALIDITY_EVENT_VALUE
+  specs/part04-live-low-latency/examples/per-rule/ll-mpd-validity-events-missing.mpd:
+    warnings:
+    - P4_LL_MPD_VALIDITY_EVENTS_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-playback-rate-empty.mpd:
+    errors:
+    - P4_LL_PLAYBACK_RATE_EMPTY
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-missing.mpd:
+    errors:
+    - P4_LL_ADAPTATION_SET_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time.mpd:
+    errors:
+    - P4_LL_PRFT_PRESENTATION_TIME
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-type-application.mpd:
+    errors:
+    - P4_LL_PRFT_TYPE_INVALID
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-utc-timing-missing.mpd:
+    errors:
+    - P4_LL_PRFT_UTC_TIMING_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-duration-above-recommended.mpd:
+    warnings:
+    - P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-duration-too-long.mpd:
+    errors:
+    - P4_LL_SEGMENT_DURATION_TOO_LONG
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-missing.mpd:
+    errors:
+    - P4_LL_SERVICE_DESCRIPTION_MISSING
+  specs/part04-live-low-latency/examples/per-rule/minimum-update-period-missing.mpd:
+    errors:
+    - P4_MINIMUM_UPDATE_PERIOD_MISSING
+  specs/part04-live-low-latency/examples/per-rule/publish-time-missing.mpd:
+    errors:
+    - P4_PUBLISH_TIME_MISSING
   specs/part04-live-low-latency/examples/valid-live.mpd: {}
+  specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: {}
 validate_part5_scte35_events.py:
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     errors:
