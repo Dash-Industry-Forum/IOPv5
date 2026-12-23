@@ -14,10 +14,10 @@
       </ProducerReferenceTime>
       <SegmentTemplate timescale="90000" duration="360000" startNumber="1" availabilityTimeOffset="3.5" media="video/$Number$.m4s" initialization="video/init.mp4"/>
       <Representation id="v1" bandwidth="2000000" codecs="avc1.4d401f" width="1280" height="720">
-        <Resync type="0" dT="45000"/>
+        <Resync type="1" dT="45000"/>
       </Representation>
       <Representation id="v2" bandwidth="800000" codecs="avc1.4d401f" width="640" height="360">
-        <Resync type="0" dT="45000"/>
+        <Resync type="1" dT="45000"/>
       </Representation>
     </AdaptationSet>
   </Period>
