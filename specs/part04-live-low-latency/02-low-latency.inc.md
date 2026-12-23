@@ -703,7 +703,7 @@ ffmpeg -hide_banner -y \
   -b:v 2000k -maxrate 2200k -bufsize 4000k -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 2 \
   -use_template 1 -use_timeline 0 \
-  -utc_timing_url "https://time.akamai.com/?iso" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=v id=1,streams=a" \
   -seg_duration 1.5 \
@@ -729,7 +729,7 @@ ffmpeg -hide_banner -y \
   -b:v 1500k -pix_fmt yuv420p \
   -c:a aac -b:a 96k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=v id=1,streams=a" \
   -seg_duration 2.0 \
@@ -758,10 +758,10 @@ ffmpeg -hide_banner -y \
   -tune:v zerolatency -g:v 25 -keyint_min:v 25 -sc_threshold:v 0 -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=0,1,2 id=1,streams=3" \
-  -seg_duration 2.0 \
+  -seg_duration 1.5 \
   -frag_duration 0.5 \
   -frag_type duration \
   -streaming 1 \
@@ -785,7 +785,7 @@ ffmpeg -hide_banner -y \
   -b:v 2000k -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=v id=1,streams=a" \
   -seg_duration 1.0 \
@@ -793,7 +793,7 @@ ffmpeg -hide_banner -y \
   -streaming 0 \
   -ldash 1 \
   -write_prft 1 \
-  -target_latency 3.0 \
+  -target_latency 3.5 \
   -f dash output_segments.mpd
 </pre>
 
@@ -810,7 +810,7 @@ ffmpeg -hide_banner -y \
   -b:v 800k -pix_fmt yuv420p \
   -c:a aac -b:a 64k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=v id=1,streams=a" \
   -seg_duration 1.0 \
@@ -839,9 +839,9 @@ ffmpeg -hide_banner -y \
   -b:v 2000k -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
   -format_options "movflags=cmaf" \
-  -adaptation_sets "id=0,seg_duration=1.5,frag_duration=0.5,streams=v id=1,seg_duration=2.0,frag_type=none,streams=a" \
+  -adaptation_sets "id=0,seg_duration=1.5,frag_duration=0.5,streams=v id=1,seg_duration=1.0,frag_type=none,streams=a" \
   -streaming 1 \
   -ldash 1 \
   -write_prft 1 \
@@ -862,8 +862,13 @@ specified within the `-adaptation_sets` parameter, overriding the global values.
   seconds for audio.
 - <b>Fragment Type (`-frag_type`)</b>: `duration` provides predictable timing,
   `every_frame` minimizes latency but maximizes overhead, `none` disables chunking.
-- <b>Target Latency (`-target_latency`)</b>: Should be 2–3× the segment duration to
-  allow for network jitter and buffering.
+- <b>Target Latency (`-target_latency`)</b>: For a [=Low-Latency Segment Adaptation Set=]
+  the Segment duration is at most 50 % of the target latency, and 30 % is recommended
+  ([[#ll-segment-as]]), so the target latency is at least about 3.3× the Segment
+  duration. For a [=Low-Latency Chunked Adaptation Set=] with more than one
+  Representation, the Segment duration is smaller than the target latency, and less
+  than half is recommended ([[#ll-chunked-as]]), unless a Resync Representation is
+  offered.
 - <b>Streaming Mode (`-streaming`)</b>: Set to `1` for chunked transfer encoding
   (required for [=Low-Latency Chunked Adaptation Set=]s), `0` for complete segments.
 
@@ -885,7 +890,7 @@ https://livesim2.dashif.org/livesim2/chunkdur_&lt;CD&gt;/ato_&lt;ATO&gt;/ltgt_&l
 
 Where:
 - `chunkdur_<CD>`: CMAF chunk duration in seconds (e.g., `chunkdur_0.5` for 500ms chunks).
-- `ato_<ATO>`: Availability Time Offset in seconds (e.g., `ato_7` for 7 seconds).
+- `ato_<ATO>`: Availability Time Offset in seconds (e.g., `ato_1.5` for 1.5 seconds).
 - `ltgt_<TL>`: Low-latency target latency in milliseconds as an integer (e.g.,
   `ltgt_3500` for a 3.5s target). Decimal values such as `ltgt_3.5` are invalid.
 - `<content>`: The base content path (e.g., `testpic_2s` for 2-second segments).
@@ -896,31 +901,32 @@ deployment and returned `HTTP 200 OK` with `Content-Type: application/dash+xml`.
 **Example 1: Basic Low-Latency Stream (3.5s target latency)**
 
 <pre>
-<a href="https://livesim2.dashif.org/livesim2/chunkdur_0.5/ato_7/ltgt_3500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/chunkdur_0.5/ato_7/ltgt_3500/testpic_2s/Manifest.mpd</a>
+<a href="https://livesim2.dashif.org/livesim2/chunkdur_0.5/ato_1.5/ltgt_3500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/chunkdur_0.5/ato_1.5/ltgt_3500/testpic_2s/Manifest.mpd</a>
 </pre>
 
 This configuration provides:
 - 2-second segments (`testpic_2s`)
 - 0.5-second CMAF chunks (`chunkdur_0.5`)
-- 7-second availability time offset (`ato_7`)
+- 1.5-second availability time offset (`ato_1.5`): the Segment duration minus the chunk duration
 - 3.5-second target latency signalled in ServiceDescription (`ltgt_3500`)
 
-**Example 2: Ultra-Low-Latency Stream (2s target latency)**
+**Example 2: Ultra-Low-Latency Stream (2.5s target latency)**
 
 <pre>
-<a href="https://livesim2.dashif.org/livesim2/chunkdur_0.2/ato_4/ltgt_2000/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/chunkdur_0.2/ato_4/ltgt_2000/testpic_2s/Manifest.mpd</a>
+<a href="https://livesim2.dashif.org/livesim2/chunkdur_0.2/ato_1.8/ltgt_2500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/chunkdur_0.2/ato_1.8/ltgt_2500/testpic_2s/Manifest.mpd</a>
 </pre>
 
 This configuration provides:
 - 2-second segments
 - 0.2-second (200ms) CMAF chunks for ultra-low latency
-- 4-second availability time offset
-- 2.0-second target latency
+- 1.8-second availability time offset (the Segment duration minus the chunk duration)
+- 2.5-second target latency, larger than the 2-second Segment duration as
+  [[#ll-chunked-as]] requires when more than one Representation is offered
 
 **Example 3: Low-Latency with SegmentTimeline**
 
 <pre>
-<a href="https://livesim2.dashif.org/livesim2/segtimeline_1/chunkdur_0.5/ato_7/ltgt_4000/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/segtimeline_1/chunkdur_0.5/ato_7/ltgt_4000/testpic_2s/Manifest.mpd</a>
+<a href="https://livesim2.dashif.org/livesim2/segtimeline_1/chunkdur_0.5/ato_1.5/ltgt_4000/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/segtimeline_1/chunkdur_0.5/ato_1.5/ltgt_4000/testpic_2s/Manifest.mpd</a>
 </pre>
 
 This configuration adds:
@@ -930,7 +936,7 @@ This configuration adds:
 **Example 4: Low-Latency with Multiple Periods**
 
 <pre>
-<a href="https://livesim2.dashif.org/livesim2/periods_60/chunkdur_0.5/ato_7/ltgt_3500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/periods_60/chunkdur_0.5/ato_7/ltgt_3500/testpic_2s/Manifest.mpd</a>
+<a href="https://livesim2.dashif.org/livesim2/periods_60/chunkdur_0.5/ato_1.5/ltgt_3500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/periods_60/chunkdur_0.5/ato_1.5/ltgt_3500/testpic_2s/Manifest.mpd</a>
 </pre>
 
 This configuration adds:
@@ -940,17 +946,18 @@ This configuration adds:
 **Example 5: Low-Latency with UTC Timing**
 
 <pre>
-<a href="https://livesim2.dashif.org/livesim2/utc_direct/chunkdur_0.5/ato_7/ltgt_3500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/utc_direct/chunkdur_0.5/ato_7/ltgt_3500/testpic_2s/Manifest.mpd</a>
+<a href="https://livesim2.dashif.org/livesim2/utc_httpisoms/chunkdur_0.5/ato_1.5/ltgt_3500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/utc_httpisoms/chunkdur_0.5/ato_1.5/ltgt_3500/testpic_2s/Manifest.mpd</a>
 </pre>
 
 This configuration adds:
-- `utc_direct`: Includes UTCTiming element with direct time server
-- Required for proper low-latency synchronization
+- `utc_httpisoms`: Includes a UTCTiming element with the `http-iso` scheme and
+  millisecond accuracy (`?iso&amp;ms`), one of the schemes that
+  [[#ll-so-requirements]] permits for low-latency services
 
 **Example 6: Low-Latency Multi-Period with Continuous Timeline**
 
 <pre>
-<a href="https://livesim2.dashif.org/livesim2/continuous_1/periods_60/chunkdur_0.5/ato_7/ltgt_3500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/continuous_1/periods_60/chunkdur_0.5/ato_7/ltgt_3500/testpic_2s/Manifest.mpd</a>
+<a href="https://livesim2.dashif.org/livesim2/continuous_1/periods_60/chunkdur_0.5/ato_1.5/ltgt_3500/testpic_2s/Manifest.mpd">https://livesim2.dashif.org/livesim2/continuous_1/periods_60/chunkdur_0.5/ato_1.5/ltgt_3500/testpic_2s/Manifest.mpd</a>
 </pre>
 
 This configuration adds:
@@ -981,10 +988,10 @@ reference player. The dash.js reference player expects the MPD URL in the `strea
 query parameter. The `autoplay=true` and `muted=true` parameters are included to
 permit browser autoplay policies to start playback without user interaction.
 
-- <a href="https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Fchunkdur_0.5%2Fato_7%2Fltgt_3500%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true">Launch Basic Low-Latency (3.5s target) in dash.js</a>
-- <a href="https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Fchunkdur_0.2%2Fato_4%2Fltgt_2000%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true">Launch Ultra-Low-Latency (2s target) in dash.js</a>
-- <a href="https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Fsegtimeline_1%2Fchunkdur_0.5%2Fato_7%2Fltgt_4000%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true">Launch Low-Latency with SegmentTimeline in dash.js</a>
-- <a href="https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Futc_direct%2Fchunkdur_0.5%2Fato_7%2Fltgt_3500%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true">Launch Low-Latency with UTC Timing in dash.js</a>
+- <a href="https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Fchunkdur_0.5%2Fato_1.5%2Fltgt_3500%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true">Launch Basic Low-Latency (3.5s target) in dash.js</a>
+- <a href="https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Fchunkdur_0.2%2Fato_1.8%2Fltgt_2500%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true">Launch Ultra-Low-Latency (2.5s target) in dash.js</a>
+- <a href="https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Fsegtimeline_1%2Fchunkdur_0.5%2Fato_1.5%2Fltgt_4000%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true">Launch Low-Latency with SegmentTimeline in dash.js</a>
+- <a href="https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Futc_httpisoms%2Fchunkdur_0.5%2Fato_1.5%2Fltgt_3500%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true">Launch Low-Latency with UTC Timing in dash.js</a>
 
 **Key livesim2 Parameters for Low-Latency**
 
@@ -993,20 +1000,21 @@ permit browser autoplay policies to start playback without user interaction.
 - `ltgt_<latency>`: Target latency signalled in ServiceDescription, in milliseconds
   as an integer (for example `ltgt_3500` for 3.5 seconds)
 - `segtimeline_1`: Enable SegmentTimeline
-- `utc_direct`: Add UTCTiming element
+- `utc_httpisoms`, `utc_httpxsdatems`: Add a millisecond-accurate UTCTiming element
 - `continuous_1`: Continuous timeline across Periods
 - `periods_<dur>`: Period duration in seconds
 - `timeoffset_<offset>`: Start time offset for testing catch-up
 
 **Recommended Configurations by Use Case**
 
-- **Standard Low-Latency (3–5s)**: `chunkdur_0.5/ato_7/ltgt_3500`
-- **Ultra-Low-Latency (1–2s)**: `chunkdur_0.2/ato_4/ltgt_2000`
-- **Broadcast-Style (5–10s)**: `chunkdur_1.0/ato_10/ltgt_7000`
+- **Standard Low-Latency (3–5s)**: `chunkdur_0.5/ato_1.5/ltgt_3500`
+- **Ultra-Low-Latency (2–3s)**: `chunkdur_0.2/ato_1.8/ltgt_2500`
+- **Broadcast-Style (5–10s)**: `chunkdur_1.0/ato_1/ltgt_7000`
 
-Note: The availability time offset (`ato`) should be set to approximately 2× the
-target latency to provide sufficient buffer for network jitter and client-side
-buffering.
+Note: The availability time offset (`ato`) is smaller than the Segment duration.
+Change request r8 recommends the Segment duration minus the chunk duration: with the
+2-second Segments of `testpic_2s`, 1.5 s for 0.5-second chunks, 1.8 s for 0.2-second
+chunks and 1 s for 1-second chunks.
 
 ### MPD Generator and Packager Operation ### {#ll-packager}
 
