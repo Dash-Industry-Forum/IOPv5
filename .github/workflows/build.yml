@@ -41,6 +41,11 @@ jobs:
       - name: Check links and images
         run: python publication/tools/check_links.py
 
+      - name: Check the requirement inventories
+        run: |
+          python tools/reconciliation/requirements_inventory.py all check
+          python tests/test_requirements_inventory.py
+
       - name: Build all specs (fails on Bikeshed warnings)
         run: python publication/tools/build_all.py --out dist --die-on warning
 
