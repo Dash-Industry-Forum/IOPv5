@@ -10,6 +10,22 @@ requirements:
   text: Multi-Period on-demand content in which different Periods may use different on-demand-compatible
     representation structures, subject to explicit profile signalling.
   fingerprint: '362919594565'
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-02
+  contradicts:
+  - ''
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: A modal keyword inside a definition; the definition should describe, the rule is P3-R027/R028.
 - id: P3-R002
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 64
@@ -20,6 +36,24 @@ requirements:
   - shall
   text: MPD@type shall be static.
   fingerprint: 9a7513763150
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_TYPE_NOT_STATIC
+  disposition: keep
+  rationale: 'Same rule in Part 2 (baseline P2-R111 on #125); may become a reference to Part 2 (owner
+    C29).'
 - id: P3-R003
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 65
@@ -31,6 +65,24 @@ requirements:
   text: The Media Presentation duration shall be determinable from MPD@mediaPresentationDuration or from
     the duration of the last Period.
   fingerprint: b67a99731abe
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: period-timing
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_PRESENTATION_DURATION_UNDETERMINED
+  disposition: keep
+  rationale: Same rule in Part 2 (P2-R112). With P3-R009 it can fail only when P3-R009 fails; v4.3 Table
+    6 needs either attribute.
 - id: P3-R004
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 67
@@ -41,6 +93,23 @@ requirements:
   - shall not
   text: MPD@minimumUpdatePeriod shall not be present.
   fingerprint: 83e8b31ec029
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_MINIMUM_UPDATE_PERIOD_PRESENT
+  disposition: keep
+  rationale: Same rule in Part 2 (P2-R113).
 - id: P3-R005
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 68
@@ -51,6 +120,24 @@ requirements:
   - should not
   text: MPD@timeShiftBufferDepth should not be present; if present, a client is expected to ignore it.
   fingerprint: 6aecd08d8f23
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-03
+  contradicts:
+  - P3-R014
+  testability: mpd
+  tests:
+  - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
+  disposition: wg
+  rationale: should not here, shall not in P3-R014 with live-profile structures; Part 12 treats it as
+    forbidden.
 - id: P3-R006
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 70
@@ -62,6 +149,23 @@ requirements:
   text: MPD@suggestedPresentationDelay should not be present; if present, a client is expected to ignore
     it.
   fingerprint: 201e2d6c074c
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-03
+  contradicts:
+  - P3-R014
+  testability: mpd
+  tests:
+  - P3_SUGGESTED_PRESENTATION_DELAY_PRESENT
+  disposition: wg
+  rationale: As P3-R005.
 - id: P3-R007
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 72
@@ -72,6 +176,24 @@ requirements:
   - shall not
   text: Segment availability shall not depend on wall-clock publication over time.
   fingerprint: 4436acc5d47e
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: mpd
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - D-P3-03
+  contradicts:
+  - ''
+  testability: not-testable
+  tests: []
+  disposition: wg
+  rationale: 'No v4.3 source: v4.3 Table 6 allows MPD@availabilityStartTime in a static MPD (all Segments
+    available at AST). Close to the Timing Model statement on static presentations. Not checked by the
+    validator.'
 - id: P3-R008
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 78
@@ -83,6 +205,24 @@ requirements:
   text: The first Period shall start at the zero point of the MPD timeline (with a Period@start value
     of 0 seconds).
   fingerprint: 5ea6b6e501e7
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-period-static
+  check_basis: guideline text compared
+  classification: restriction
+  topic: period-timing
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - D-P3-06
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_FIRST_PERIOD_START_NOT_ZERO
+  disposition: wg
+  rationale: Stricter than v4.3 (Period@start default 0, optional). v4.3 4.6.2 keeps AST and offsets Period@start
+    when live content is offered on demand; a converted dynamic MPD may start after 0.
 - id: P3-R009
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 80
@@ -93,6 +233,24 @@ requirements:
   - shall
   text: The last Period shall have a Period@duration.
   fingerprint: 91681df07ddd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-period-static
+  check_basis: guideline text compared
+  classification: restriction
+  topic: period-timing
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_LAST_PERIOD_DURATION_MISSING
+  disposition: keep
+  rationale: Stricter than v4.3 Table 6 (Period duration or MPD@mediaPresentationDuration); published
+    in the Timing Model. Same rule in Part 2 (P2-R012).
 - id: P3-R010
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 86
@@ -104,6 +262,23 @@ requirements:
   text: In a static presentation, every Representation shall provide enough Media Segments to cover the
     entire time span of its Period (see Part 2, Section "Necessary Segment References in Static Presentations").
   fingerprint: 4cf1de8136e0
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#necessary-references-static
+  check_basis: guideline text compared
+  classification: migrated
+  topic: addressing
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_PERIOD_NOT_COVERED
+  disposition: keep
+  rationale: Same rule in Part 2 (P2-R022). The validator checks SegmentTimeline and SegmentList coverage.
 - id: P3-R011
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 108
@@ -115,6 +290,23 @@ requirements:
   text: Each Media Segment has an earliest presentation time and an accurate Segment duration, which may
     be estimated from the MPD or determined from the Segment itself.
   fingerprint: 545a63fdec1f
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.5
+  check_basis: guideline text compared
+  classification: migrated
+  topic: addressing
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: States a possibility, not a requirement. The sentence before it ("including any gaps") conflicts
+    with the Timing Model and proposal PC-P2-03 (D-P2-03).
 - id: P3-R012
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 113
@@ -126,6 +318,22 @@ requirements:
   text: Clients shall use presentation time, not download order, as the synchronization basis across Adaptation
     Sets and within switchable Representations.
   fingerprint: 6f1657cccb74
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.7
+  check_basis: guideline text compared
+  classification: restriction
+  topic: client
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: v4.3 describes synchronized playout; the draft makes it a client shall.
 - id: P3-R013
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 120
@@ -137,6 +345,22 @@ requirements:
   text: On-demand content may use Segment structures also used by live services, for example SegmentTemplate
     with $Number$ or $Time$.
   fingerprint: cb05511940bc
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-07
+  contradicts:
+  - ''
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: The v4.3 table of MPD information for live profiles used on demand (Table 5) is missing.
 - id: P3-R014
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 120
@@ -148,6 +372,23 @@ requirements:
   text: When such structures are used for an on-demand service, the MPD remains static and the dynamic-service
     attributes listed in [#common-mpd-requirements] shall not be used.
   fingerprint: cd7a4ec41810
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: mpd
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - D-P3-03
+  contradicts:
+  - P3-R005 P3-R006
+  testability: mpd
+  tests:
+  - P3_LIVE_STRUCTURE_DYNAMIC_ATTRIBUTE
+  disposition: wg
+  rationale: No source. Makes the should not of 4.2 a shall not for live-profile structures.
 - id: P3-R015
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 132
@@ -158,6 +399,22 @@ requirements:
   - may
   text: On-demand services may use on-demand DASH profiles defined by ISO/IEC 23009-1.
   fingerprint: 0e38e31dd010
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-01
+  contradicts:
+  - ''
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: ''
 - id: P3-R016
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 140
@@ -169,6 +426,24 @@ requirements:
   text: Each Representation shall contain one Segment that complies with the Indexed Self-Initializing
     Media Segment structure.
   fingerprint: 5b29f90fc05c
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-01
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_NOT_INDEXED
+  disposition: keep
+  rationale: v4.3 also requires conformance to the Extended ISO BMFF On-Demand profile; the draft says
+    "based on". The whole list is conditional on "unless superseded by an IOP v5 profile decision".
 - id: P3-R017
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 142
@@ -179,6 +454,24 @@ requirements:
   - shall
   text: '@indexRange shall be present in the MPD.'
   fingerprint: c445ea6a40e5
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-01
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_INDEX_RANGE_MISSING
+  disposition: keep
+  rationale: '@indexRange of SegmentBase. v4.3 Table 6 writes SegmentTemplate@indexRange, an error the
+    DASH-IF Conformance tool reproduces; do not carry it over.'
 - id: P3-R018
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 143
@@ -189,6 +482,22 @@ requirements:
   - shall
   text: Only a single sidx box shall be present for the Representation index.
   fingerprint: cd550b1db658
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: sidx
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-04
+  contradicts:
+  - ''
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: ''
 - id: P3-R019
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 144
@@ -199,6 +508,23 @@ requirements:
   - shall
   text: The sidx box shall describe the subsegments (movie fragments) needed for client request construction.
   fingerprint: f7251a80c1fb
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.4.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: sidx
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-04
+  contradicts:
+  - ''
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Paraphrase; v4.3 gives the sidx field values (reference_ID, timescale, reference_type, SAP
+    fields), which should be restated in own words.
 - id: P3-R020
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 166
@@ -210,6 +536,23 @@ requirements:
   text: An on-demand service offering shall provide all MPD information required by the selected Segment
     information mode or profile.
   fingerprint: 3168b7cc692e
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: ondemand-profile
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - D-P3-04 D-P3-07
+  contradicts:
+  - ''
+  testability: not-testable
+  tests: []
+  disposition: replace
+  rationale: Replaces "the parameters of Table 6 shall be present" (v4.3 3.10.3.4.1) without the table;
+    as written it is not testable.
 - id: P3-R021
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 166
@@ -220,6 +563,23 @@ requirements:
   - shall
   text: If the On-Demand profile is used, @indexRange shall allow the client to retrieve the Segment Index.
   fingerprint: c0972d0d564f
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: ondemand-profile
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: media
+  tests:
+  - P3_ONDEMAND_INDEX_RANGE_MISSING
+  disposition: editorial
+  rationale: Restates P3-R017.
 - id: P3-R022
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 166
@@ -230,6 +590,22 @@ requirements:
   - should
   text: The Segment Index should be sufficient to build the subsegment request timeline for the Representation.
   fingerprint: e2f2226c867e
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.6.1
+  check_basis: guideline text compared
+  classification: restriction
+  topic: sidx
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-04
+  contradicts:
+  - ''
+  testability: media
+  tests: []
+  disposition: informative
+  rationale: Descriptive in v4.3; with a single sidx (P3-R018) always met.
 - id: P3-R023
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 172
@@ -240,6 +616,25 @@ requirements:
   - shall
   text: For multi-Period on-demand content, Period timing shall be explicit and consistent.
   fingerprint: 54996becf092
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: multi-period
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: mpd
+  tests:
+  - P3_PERIOD_TIMING_INCONSISTENT
+  - P3_PERIOD_TIMING_NOT_EXPLICIT
+  disposition: wg
+  rationale: 'No source. "Explicit" conflicts with the implicit Period start of DASH and Part 2; the validator
+    reads it as: each start known, and explicit values agree.'
 - id: P3-R024
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 172
@@ -251,6 +646,22 @@ requirements:
   text: Adjacent Periods that are intended for continuous playout should follow the Good Multi-Period
     CMAF Content requirements of Part 2.
   fingerprint: 6136e7f3dd2b
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.5
+  check_basis: guideline text compared
+  classification: migrated
+  topic: multi-period
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Points to the Part 2 Good Multi-Period CMAF Content rules.
 - id: P3-R025
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 178
@@ -263,6 +674,22 @@ requirements:
     timing, derive the Segment or byte-range request list, and schedule playback according to presentation
     time.
   fingerprint: 2b396ae74dbf
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: client
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Generic client description.
 - id: P3-R026
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 182
@@ -275,6 +702,22 @@ requirements:
     provided it can continue retrieving index information as needed without violating the presentation
     timeline.
   fingerprint: 26df310b0811
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.6.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: client
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - ''
+  contradicts:
+  - ''
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: ''
 - id: P3-R027
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 191
@@ -285,6 +728,22 @@ requirements:
   - may
   text: On-demand content may be offered as multiple Periods.
   fingerprint: 2959f3e66202
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-02
+  contradicts:
+  - ''
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: ''
 - id: P3-R028
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 191
@@ -297,6 +756,23 @@ requirements:
   text: A mixed on-demand service may contain multiple Periods, and each Period shall explicitly signal
     the applicable profile or representation structure.
   fingerprint: d3aa88c73de7
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-02
+  contradicts:
+  - MPD schema
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: v4.3 requires @profiles in each Period; Period@profiles is not in the MPD schema (5th and
+    6th edition). Mechanism open.
 - id: P3-R029
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 196
@@ -308,3 +784,19 @@ requirements:
   text: A client claiming support for mixed on-demand content shall support multi-Period playback and
     the representation structures used by the Periods.
   fingerprint: 121d92c6560d
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P3-02
+  contradicts:
+  - ''
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'v4.3: a mixture of on-demand and live Periods; the draft: the structures used.'
