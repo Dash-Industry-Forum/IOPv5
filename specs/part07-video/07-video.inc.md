@@ -13,7 +13,7 @@ The present document defines the CMAF Media Profiles and the DASH signalling for
 
 <h2 class="no-num" id="intro">Introduction</h2>
 
-The present document is Part 7 of a multipart set of documents, collectively called “IOP V5.0.0”.  All the parts are:
+The present document is Part 7 of a multipart set of documents, collectively called “IOP v5”.  All the parts are:
 
 1. Overview, architecture and interfaces  
 2. Core principles and CMAF mapping  
@@ -80,7 +80,7 @@ The following referenced documents are necessary for the application of the pres
 
 References are either specific (identified by date of publication and/or edition number or version number) or non-specific. For specific references, only the cited version applies. For non-specific references, the latest version of the referenced document (including any amendments) applies.
 
-NOTE:	While any hyperlinks included in this clause were valid at the time of publication, ETSI cannot guarantee their long-term validity.
+NOTE:	While any hyperlinks included in this clause were valid at the time of publication, DASH-IF cannot guarantee their long-term validity.
 
 The following referenced documents are not necessary for the application of the present document, but they assist the user with regard to a particular subject area.
 
@@ -96,9 +96,13 @@ The following referenced documents are not necessary for the application of the 
 
 For the purposes of the present document, the following terms apply:
 
+Void.
+
 ## Symbols ## {#symbols}
 
 For the purposes of the present document, the following symbols apply:
+
+Void.
 
 ## Abbreviations ## {#abbreviations}
 
@@ -145,7 +149,7 @@ If video media conforming to a particular media profile is provided in an CMAF t
 
 If video media conforming to a particular media profile is provided in an CMAF switching set, then each CMAF track in the CMAF switching set <span class=modal-keyword>shall</span> conform with all of the following:
 
-* The requirements of CMAF track in specified in subclause 5.2,
+* The requirements of CMAF track in specified in clause [[#cmaf-track-definition]],
 
 * The general CMAF switching set constraints in ISO/IEC 23000-19 [[!MPEGCMAF]] clause 7, and
 
@@ -250,7 +254,7 @@ Video source data <span class=modal-keyword>may</span> be used to provide detail
       <td>`urn:dvb:dash:hdr-dmi`
       <td>ETSI TS 103 285 [[!DVBDASH]]
       <td>5.2.6<br>5.4.8
-      <td>Indicating the presence of HDR dynamic metadata information. See clause 5.5.2 for a list of defined values.
+      <td>Indicating the presence of HDR dynamic metadata information. See clause [[#signalling-for-presence-of-hdr-dynamic-mapping-information]] for a list of defined values.
     <tr>
       <td>`urn:mpeg:mpegB:cicp:VideoFramePackingType`
       <td>ISO/IEC 23091-2 [[!MPEGCICP_2]]
@@ -369,7 +373,7 @@ General Requirements:
 
 For a client supporting a media profile as outlined in clause 4, the following applies:
 
-* It <span class=modal-keyword>shall</span> support the following playback requirements as documented in clause 8 of CTA-WAVE 5003 [[!CTA_WAVE]] for any content conforming to a CMAF switching set as defined in subclause 5.3:
+* It <span class=modal-keyword>shall</span> support the following playback requirements as documented in clause 8 of CTA-WAVE 5003 [[!CTA_WAVE]] for any content conforming to a CMAF switching set as defined in clause [[#cmaf-switching-set-definition]]:
 
   * 8.2 Sequential Track Playback
 
@@ -383,7 +387,7 @@ For a client supporting a media profile as outlined in clause 4, the following a
 
   * 8.7 Regular Playback of Chunked Content, non-aligned append
 
-* It <span class=modal-keyword>should</span> support the following playback requirements as documented in clause 8 of CTA-WAVE 5003 [[!CTA_WAVE]] for any content conforming to a CMAF switching set as defined in subclause 5.3:
+* It <span class=modal-keyword>should</span> support the following playback requirements as documented in clause 8 of CTA-WAVE 5003 [[!CTA_WAVE]] for any content conforming to a CMAF switching set as defined in clause [[#cmaf-switching-set-definition]]:
 
   * 8.9 Out-Of-Order Loading
 
@@ -422,11 +426,11 @@ Based on the video Adaptation Sets the client selects one from the signalling as
 
 ### General ### {#hdr-capability-general}
 
-This clause provides guidance on how HDR video source metadata parameters specified in clause 5.5.2 <span class=modal-keyword>should</span> be mapped to media capabilities API fields for capability discovery. This mapping enables DASH clients to properly assess device capabilities before selecting HDR content streams.
+This clause provides guidance on how HDR video source metadata parameters specified in clause [[#source-metadata-signalling-for-hdr-video]] <span class=modal-keyword>should</span> be mapped to media capabilities API fields for capability discovery. This mapping enables DASH clients to properly assess device capabilities before selecting HDR content streams.
 
 ### Video metadata parameter mapping ### {#video-metadata-parameter-mapping}
 
-The video metadata parameters including SDR and HDR  signaled through <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptors as defined in clause 5.5.2 <span class=modal-keyword>may</span> be mapped to the corresponding media capabilities API fields as specified in Tables [4](#t_mca_colorPrim) and [5](#t_mca_transfer). Note that Table [4](#t_mca_colorPrim) and [5](#t_mca_transfer) document additional code points beyond those identified in clause 5.
+The video metadata parameters including SDR and HDR  signaled through <code><b>EssentialProperty</b></code> or <code><b>SupplementalProperty</b></code> descriptors as defined in clause [[#source-metadata-signalling-for-hdr-video]] <span class=modal-keyword>may</span> be mapped to the corresponding media capabilities API fields as specified in Tables [4](#t_mca_colorPrim) and [5](#t_mca_transfer). Note that Table [4](#t_mca_colorPrim) and [5](#t_mca_transfer) document additional code points beyond those identified in clause 5.
 
 Also note that CTA-5003-B [[!CTA_WAVE]] provides detailed mapping recommendations for a selected list of video media profiles.
 
@@ -567,4 +571,15 @@ See [https://github.com/orgs/Dash-Industry-Forum/projects/33](https://github.com
       <td>2026-11-24
       <td>v5.1.0
       <td>Publication of version 5.1.0
+    <tr>
+      <td>(candidate)
+      <td>5.1.1-draft.1
+      <td>Editorial corrections, no change to any requirement (candidate, not approved):
+        <ul>
+          <li>clause references that pointed one clause off after v5.1.0 removed a clause replaced by links (issue #111, four of seven cases),
+          <li>Terms and Symbols marked “Void.” (issue #113),
+          <li>series name “IOP v5” in the introduction (issue #114),
+          <li>“DASH-IF” instead of “ETSI” in the note on hyperlinks in clause 2,
+          <li>bibliography data: “Versatile” in the VVC title, H.274 edition date
+        </ul>
 </table>
