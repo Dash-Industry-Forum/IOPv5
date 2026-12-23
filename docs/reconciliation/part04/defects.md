@@ -23,7 +23,7 @@
 | 9.X.5, item 10 | Refers to 9.X.7 for failover; 9.X.7 says nothing about it | Restored as in r8, P5 |
 | References | [X6] is used twice, [X7] is missing | Citations removed |
 
-## B. Errors in the draft that were not corrected
+## B. Errors in the informative examples (corrected as an editor proposal, P8)
 
 The examples in the clauses "FFmpeg Command-Line Examples" and "livesim2 Low-Latency Configuration" were added later. They are informative.
 
@@ -39,7 +39,27 @@ The examples in the clauses "FFmpeg Command-Line Examples" and "livesim2 Low-Lat
 | FFmpeg, all examples | `https://time.akamai.com/?iso`; r8 uses `?iso&ms` for the millisecond precision that the restored rule requires |
 | Clause "Fast Switching Adaptation Sets" | The figure shows an "Addressable Resync Representation". r8 has no such term; the issue above the figure says so too |
 
-The example streams were not opened. The table compares only the text.
+The table lists the errors as found. Status 2026-12-23: the livesim2 and FFmpeg items are
+corrected as an editor proposal (question P8); the figure item is not.
+
+- **livesim2.** Offsets set to Segment duration minus chunk duration (`ato_1.5`, `ato_1.8`,
+  `ato_1`); Example 2 uses `ltgt_2500`; `utc_direct` replaced by `utc_httpisoms`. Every changed
+  URL returned an MPD (HTTP 200, `application/dash+xml`).
+- **FFmpeg.** Every command line in "FFmpeg Command-Line Examples" was run as written with
+  FFmpeg 9.0.1, once as shown and once in real time to inspect the dynamic MPD. Further errors
+  found by running them and corrected:
+  - FFmpeg writes the UTC timing URL without XML escaping: with `?iso&ms` the MPD is not well
+    formed, so the examples give `&amp;`.
+  - Segments of 1.5 s at 25 frames per second with a GOP of 25 frames come out as 2 s
+    Segments; Examples 1, 3 and 6 now use 30 frames per second and a GOP of 45 frames.
+  - Example 2 claimed `$Time$` addressing but produced `$Number$`; it now sets
+    `-media_seg_name`.
+  - Example 4 ("no chunking") still carries `@availabilityTimeComplete="false"`, which
+    FFmpeg writes with `-ldash 1`; the text now says so.
+  - FFmpeg puts ProducerReferenceTime in the Representation, not in the Adaptation Set; the text
+    says so, and this is an open question for the Working Group.
+  The skeleton in "Example: FFmpeg Configuration" is illustrative (placeholders) and was not run.
+  `tests/ll_dash_smoketest.bat` was corrected in the same way and run.
 
 ## C. Reports and tools
 

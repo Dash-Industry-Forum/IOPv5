@@ -656,9 +656,9 @@ settings as follows:
   streams into separate adaptation sets.
 - Format options for CMAF: `-format_options "movflags=cmaf"`.
 
-Note: The above guidance reflects FFmpeg 9.0 syntax validated against the DASH
-muxer. The historical command-line example above uses shell variable
-expansion and may require adjustment for the installed FFmpeg version. Key
+Note: The skeleton above is illustrative: it uses placeholders and shell variables
+and was not run. The option names were checked against the DASH muxer of FFmpeg 9.0.1.
+Tested command lines are in [[#ll-ffmpeg-examples]]. Key
 differences from earlier FFmpeg releases:
 
 - `-ldash`, `-streaming`, `-target_latency`, `-utc_timing_url`, `-write_prft`,
@@ -678,32 +678,48 @@ one possible encoder/packager realization and verify which parts of the complete
 [=Low-Latency Service Offering=] are realized in FFmpeg itself versus in
 surrounding workflow components.
 
-For a minimal validated low-latency DASH encoding example using FFmpeg 9.0 with
-synthetic test sources, see the smoke-test script in the IOPv5 repository at
+For a minimal low-latency DASH encoding example using FFmpeg with synthetic test
+sources, see the smoke-test script in the IOPv5 repository at
 `tests/ll_dash_smoketest.bat` (or equivalent shell script
 for non-Windows platforms).
 
 #### FFmpeg Command-Line Examples #### {#ll-ffmpeg-examples}
 
 The following examples demonstrate different FFmpeg configurations for low-latency
-DASH, validated against FFmpeg 9.0. All examples use synthetic test sources for
-reproducibility.
+DASH. All examples use synthetic test sources for reproducibility. Each command line
+below was run as written with FFmpeg 9.0.1 (December 2026), both as shown and in real
+time (`-re` before each input) to inspect the MPD while it is dynamic. The notes after
+each example say what the MPD then signals. Other FFmpeg versions can behave differently.
+
+FFmpeg writes the value of `-utc_timing_url` into the MPD without XML escaping, so an
+`&` in the URL has to be given as `&amp;`, as in the examples; otherwise the MPD is
+not well-formed XML. FFmpeg signals the URL with the `urn:mpeg:dash:utc:http-xsdate:2014`
+scheme.
+
+In all examples FFmpeg places the <b>ProducerReferenceTime</b> elements in the
+<b>Representation</b> elements, not in the <b>AdaptationSet</b>. Whether this meets the
+[=Low-Latency Adaptation Set=] requirement of [[#ll-adaptation-set]] is an open question.
+FFmpeg also does not write the low-latency profile identifier, a <b>PlaybackRate</b>
+element unless `-min_playback_rate`/`-max_playback_rate` are set, a
+<b>LeapSecondInformation</b> element or MPD validity expiration events; these have to be
+added by other workflow components.
 
 **Example 1: Basic Low-Latency Chunked DASH with $Number$ addressing**
 
 This example creates a low-latency DASH stream with 1.5-second segments, 0.5-second
-chunks, and simple `$Number$` addressing:
+chunks, and simple `$Number$` addressing. At 30 frames per second a GOP of 45 frames
+makes every Segment start with a key frame:
 
 <pre>
 ffmpeg -hide_banner -y \
-  -f lavfi -i "testsrc2=size=1280x720:rate=25" \
+  -f lavfi -i "testsrc2=size=1280x720:rate=30" \
   -f lavfi -i "sine=frequency=1000:sample_rate=48000" \
   -t 10 \
-  -c:v libx264 -tune zerolatency -g 25 -keyint_min 25 -sc_threshold 0 \
+  -c:v libx264 -tune zerolatency -g 45 -keyint_min 45 -sc_threshold 0 \
   -b:v 2000k -maxrate 2200k -bufsize 4000k -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 2 \
   -use_template 1 -use_timeline 0 \
-  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=v id=1,streams=a" \
   -seg_duration 1.5 \
@@ -715,6 +731,9 @@ ffmpeg -hide_banner -y \
   -target_latency 3.5 \
   -f dash output.mpd
 </pre>
+
+The MPD uses SegmentTemplate@duration (1.5 s), @availabilityTimeOffset 1 s,
+@availabilityTimeComplete `false`, <b>Resync</b> elements and a <b>Latency</b>@target of 3500.
 
 **Example 2: Low-Latency DASH with SegmentTimeline ($Time$ addressing)**
 
@@ -729,7 +748,8 @@ ffmpeg -hide_banner -y \
   -b:v 1500k -pix_fmt yuv420p \
   -c:a aac -b:a 96k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
+  -media_seg_name 'chunk-stream$RepresentationID$-$Time$.$ext$' \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=v id=1,streams=a" \
   -seg_duration 2.0 \
@@ -742,23 +762,26 @@ ffmpeg -hide_banner -y \
   -f dash output_timeline.mpd
 </pre>
 
+Without `-media_seg_name`, FFmpeg uses `$Number$` also with a SegmentTimeline. With a
+SegmentTimeline FFmpeg writes no @availabilityTimeOffset.
+
 **Example 3: Multi-Bitrate ABR Ladder with Low-Latency**
 
 This example creates multiple video representations for adaptive bitrate streaming:
 
 <pre>
 ffmpeg -hide_banner -y \
-  -f lavfi -i "testsrc2=size=1920x1080:rate=25" \
+  -f lavfi -i "testsrc2=size=1920x1080:rate=30" \
   -f lavfi -i "sine=frequency=1000:sample_rate=48000" \
   -t 10 \
   -map 0:v -map 0:v -map 0:v -map 1:a \
   -c:v:0 libx264 -b:v:0 3000k -s:v:0 1920x1080 \
   -c:v:1 libx264 -b:v:1 1500k -s:v:1 1280x720 \
   -c:v:2 libx264 -b:v:2 800k -s:v:2 854x480 \
-  -tune:v zerolatency -g:v 25 -keyint_min:v 25 -sc_threshold:v 0 -pix_fmt yuv420p \
+  -tune:v zerolatency -g:v 45 -keyint_min:v 45 -sc_threshold:v 0 -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=0,1,2 id=1,streams=3" \
   -seg_duration 1.5 \
@@ -770,6 +793,9 @@ ffmpeg -hide_banner -y \
   -target_latency 4.0 \
   -f dash output_abr.mpd
 </pre>
+
+On the test machine this example encoded at about 0.3 to 0.4 times real time, so it
+needs faster hardware or lower resolutions to run as a live encoder.
 
 **Example 4: Low-Latency Segment Adaptation Set (no chunking)**
 
@@ -785,7 +811,7 @@ ffmpeg -hide_banner -y \
   -b:v 2000k -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=v id=1,streams=a" \
   -seg_duration 1.0 \
@@ -796,6 +822,11 @@ ffmpeg -hide_banner -y \
   -target_latency 3.5 \
   -f dash output_segments.mpd
 </pre>
+
+`-ldash 1` is needed for the <b>Latency</b> element and the <b>ProducerReferenceTime</b>
+elements, but FFmpeg then also writes @availabilityTimeComplete `false`, which a
+[=Low-Latency Segment Adaptation Set=] does not carry ([[#ll-segment-as]]). The MPD has to
+be corrected after FFmpeg.
 
 **Example 5: Ultra-Low-Latency with Per-Frame Chunking**
 
@@ -810,7 +841,7 @@ ffmpeg -hide_banner -y \
   -b:v 800k -pix_fmt yuv420p \
   -c:a aac -b:a 64k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,streams=v id=1,streams=a" \
   -seg_duration 1.0 \
@@ -832,14 +863,14 @@ This example shows different timing configurations for video and audio:
 
 <pre>
 ffmpeg -hide_banner -y \
-  -f lavfi -i "testsrc2=size=1280x720:rate=25" \
+  -f lavfi -i "testsrc2=size=1280x720:rate=30" \
   -f lavfi -i "sine=frequency=1000:sample_rate=48000" \
   -t 10 \
-  -c:v libx264 -tune zerolatency -g 25 -keyint_min 25 -sc_threshold 0 \
+  -c:v libx264 -tune zerolatency -g 45 -keyint_min 45 -sc_threshold 0 \
   -b:v 2000k -pix_fmt yuv420p \
   -c:a aac -b:a 128k -ac 2 \
   -use_template 1 -use_timeline 1 \
-  -utc_timing_url "https://time.akamai.com/?iso&amp;ms" \
+  -utc_timing_url "https://time.akamai.com/?iso&amp;amp;ms" \
   -format_options "movflags=cmaf" \
   -adaptation_sets "id=0,seg_duration=1.5,frag_duration=0.5,streams=v id=1,seg_duration=1.0,frag_type=none,streams=a" \
   -streaming 1 \
@@ -951,7 +982,7 @@ This configuration adds:
 
 This configuration adds:
 - `utc_httpisoms`: Includes a UTCTiming element with the `http-iso` scheme and
-  millisecond accuracy (`?iso&amp;ms`), one of the schemes that
+  millisecond accuracy (`?iso&ms`), one of the schemes that
   [[#ll-so-requirements]] permits for low-latency services
 
 **Example 6: Low-Latency Multi-Period with Continuous Timeline**
