@@ -47,13 +47,15 @@ sources:
     type: change-request
     status: agreed
     status_note: >-
-      The cover page (2020-03-27) marks an agreed status and calls the document technically
-      frozen. In the extracted text the mark sits between "Agreed in TF" and "Agreed": agreed
-      at least in the task force; whether DASH-IF agreed it too is to be confirmed. An agreed
-      change request, not text of a published IOP version.
+      CR "Low-latency Modes for DASH", Live TF, 2020-03-27. The cover marks "Agreed" and calls the
+      document technically frozen; DASH-IF lists it under "Agreed Additions for Next Version" and as
+      "Prepublished v5" for Part 4. An agreed change request, not a published guideline: no public
+      record of an IPR review. Public file SHA-256
+      0f2c2421ec2e231dff5cb96cc7ad0db13ebf8b36bdac93fc9d578f47b3781ad2. See
+      docs/reconciliation/part04/README.md, "Status of r8 and r9".
     target_part: part04-live-low-latency
     corpus_path: "rag/corpus/change-requests/CR-Low-Latency-Live-r8 (1).pdf"
-    canonical_url: ""
+    canonical_url: "https://dashif.org/docs/CR-Low-Latency-Live-r8.pdf"
     tags: [dash-if, change-request, low-latency, live, r8]
 
   - id: cr-low-latency-live-r9
@@ -61,7 +63,9 @@ sources:
     type: change-request
     status: draft
     status_note: >-
-      Unpublished draft change request. Its content is a proposal, not agreed text.
+      Draft material. Not publicly available, and its agreement status is unknown; internal records
+      give two different titles. Proposals only, never a source of requirements. Not the public L3D
+      living document (2025).
     target_part: part04-live-low-latency
     corpus_path: rag/corpus/change-requests/CR-Low-Latency-Live-r9.docx
     canonical_url: ""

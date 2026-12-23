@@ -4,7 +4,7 @@
 # classification: migrated | restriction | restates-dash | new-proposal | unsupported
 # testability: mpd | mpd-dynamic | media | client | not-testable
 # disposition: keep | editorial | informative | replace | delete | wg
-# Applied by `part02_requirements.py annotate`; values here win over the YAML.
+# Applied by `requirements_inventory.py part02 annotate`; values here win over the YAML.
 P2-R001	none	unsupported	general	not-testable	editorial	-	-	Modal keyword inside a definition; a definition states what something is, not a requirement.
 P2-R002	none	new-proposal	T8	mpd	wg	part01	-	Plausible IOP principle, but "when the part or profile requires" is circular; which parts require CMAF is a WG decision (Part 1 architecture; D-P2-08).
 P2-R003	none	unsupported	T8	not-testable	informative	-	-	List of mapping goals; no testable criterion.

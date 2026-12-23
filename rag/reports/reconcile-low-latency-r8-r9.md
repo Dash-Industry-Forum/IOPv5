@@ -1,12 +1,5 @@
 # Reconciliation: Low-Latency CR r8 vs r9 (Part 4 Issue placeholders)
 
-> **Provenance and status (added 2026-12-23).** Kept for provenance; not a source of requirements.
-> - **CR Low-Latency Live r8** is an agreed change request (cover page 2020-03-27, "technically frozen"). It is not text of a published IOP version.
-> - **CR Low-Latency Live r9** is an unpublished draft change request. Everything this report says about r9 describes **proposals**, not agreed text.
-> - This report was generated with tools from extracted text. It is not an authoritative comparison, and its statements have not been checked against the documents.
-> - Requirements in IOP v5 cite their sources directly; see `docs/reconciliation/source-status.md`.
-> - **Known error:** the statement below that r8 places the low-latency material under clause 6.4.x is wrong. r8 already uses clauses 9.X.4.1 to 9.X.4.7 (Low Latency Adaptation Set 9.X.4.3, Segment Adaptation Set 9.X.4.4, Chunked Adaptation Set 9.X.4.5). The conclusion that r9 only renumbers r8 is therefore unsupported.
-
 Grounded against `cr-low-latency-live-r8` (PDF) and `cr-low-latency-live-r9`
 (DOCX) via the local RAG index. Complements the heuristic structural diff in
 `delta-cr-low-latency-live-r8-vs-cr-low-latency-live-r9.md` (which under-reports

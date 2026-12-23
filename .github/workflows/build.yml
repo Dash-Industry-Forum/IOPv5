@@ -41,15 +41,13 @@ jobs:
       - name: Check links and images
         run: python publication/tools/check_links.py
 
-      - name: Check the Part 2 requirement inventory
-        run: |
-          python tools/reconciliation/part02_requirements.py check
-          python tests/test_part02_inventory.py
-
       - name: Check the requirement inventories
         run: |
           python tools/reconciliation/requirements_inventory.py all check
           python tests/test_requirements_inventory.py
+
+      - name: Check the Part 2 inventory on its text and the baseline accounting
+        run: python tests/test_part02_inventory.py
 
       - name: Build all specs (fails on Bikeshed warnings)
         run: python publication/tools/build_all.py --out dist --die-on warning

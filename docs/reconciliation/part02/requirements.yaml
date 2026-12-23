@@ -1,5 +1,6 @@
 requirements:
 - id: P2-R001
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 59
   anchor: terms-definitions
   clause: '3.1'
@@ -27,6 +28,7 @@ requirements:
   retired_because: 'Editorial (2026-12-23): the sentence is a definition or description; the modal keyword
     was removed.'
 - id: P2-R002
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 179
   anchor: cmaf-structural-model
   clause: '8.1'
@@ -53,6 +55,7 @@ requirements:
   rationale: Plausible IOP principle, but "when the part or profile requires" is circular; which parts
     require CMAF is a WG decision (Part 1 architecture; D-P2-08).
 - id: P2-R003
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 193
   anchor: mapping-considerations
   clause: '8.2'
@@ -78,6 +81,7 @@ requirements:
   status: retired
   retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
 - id: P2-R004
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 217
   anchor: dashif-media-presentation
   clause: '9.1'
@@ -106,6 +110,7 @@ requirements:
   disposition: keep
   rationale: Conformance to ISO/IEC 23009-1 is the IOP baseline; schema validation covers part of it.
 - id: P2-R005
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 217
   anchor: dashif-media-presentation
   clause: '9.1'
@@ -131,6 +136,7 @@ requirements:
   disposition: informative
   rationale: Goal statement; each item is covered by specific rules elsewhere.
 - id: P2-R006
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 226
   anchor: mpd
   clause: '9.2'
@@ -155,6 +161,7 @@ requirements:
   disposition: keep
   rationale: Restates DASH reference resolution; testable by URL resolution.
 - id: P2-R007
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 244
   anchor: timing-model-general
   clause: 9.3.1
@@ -179,6 +186,7 @@ requirements:
   disposition: informative
   rationale: Restates the purpose of the timing model; not a separate requirement.
 - id: P2-R008
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 307
   anchor: period-timing-general
   clause: 9.3.3.1
@@ -205,6 +213,7 @@ requirements:
   disposition: keep
   rationale: Timing Model principle "periods are self-contained"; basis for decodability of each Period.
 - id: P2-R009
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 307
   anchor: period-timing-general
   clause: 9.3.3.1
@@ -231,6 +240,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; permission for clients.
 - id: P2-R010
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 322
   anchor: period-timing-general
   clause: 9.3.3.1
@@ -255,6 +265,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; MPD check P2_PERIOD_ZERO_DURATION.
 - id: P2-R011
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 322
   anchor: period-timing-general
   clause: 9.3.3.1
@@ -278,6 +289,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; client test needed (Part 12).
 - id: P2-R012
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 328
   anchor: first-last-period-timing
   clause: 9.3.3.2
@@ -307,6 +319,7 @@ requirements:
   rationale: 'Timing Model restriction: last Period needs @duration even when @mediaPresentationDuration
     is present (stricter than DASH; check against ISO).'
 - id: P2-R013
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 333
   anchor: first-last-period-timing
   clause: 9.3.3.2
@@ -333,6 +346,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R014
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 333
   anchor: first-last-period-timing
   clause: 9.3.3.2
@@ -357,6 +371,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R015
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 340
   anchor: first-last-period-timing
   clause: 9.3.3.2
@@ -380,6 +395,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R016
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 340
   anchor: first-last-period-timing
   clause: 9.3.3.2
@@ -405,6 +421,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; checkable when all Period durations are known.
 - id: P2-R017
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 340
   anchor: first-last-period-timing
   clause: 9.3.3.2
@@ -430,6 +447,7 @@ requirements:
   disposition: keep
   rationale: Timing Model client rule.
 - id: P2-R018
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 369
   anchor: timing-sampletimeline
   clause: 9.3.4.2
@@ -453,6 +471,7 @@ requirements:
   disposition: keep
   rationale: Timing Model (CMAF switching set alignment); checkable on segments.
 - id: P2-R019
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 369
   anchor: timing-sampletimeline
   clause: 9.3.4.2
@@ -476,6 +495,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R020
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 371
   anchor: timing-sampletimeline
   clause: 9.3.4.2
@@ -502,6 +522,7 @@ requirements:
   disposition: keep
   rationale: 'Timing Model restriction: @timescale mandatory (DASH default is 1). Validator P2_TIMESCALE_MISSING.'
 - id: P2-R021
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 378
   anchor: timing-sampletimeline
   clause: 9.3.4.2
@@ -525,6 +546,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R022
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 392
   anchor: necessary-references-static
   clause: 9.3.5.2
@@ -552,6 +574,7 @@ requirements:
   disposition: keep
   rationale: 'Timing Model: no gaps in static presentations. Contradicted by P2-R122/R123.'
 - id: P2-R023
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 401
   anchor: necessary-references-dynamic
   clause: 9.3.5.3
@@ -579,6 +602,7 @@ requirements:
   disposition: keep
   rationale: 'Timing Model: no gaps in the time shift buffer. Contradicted by P2-R122/R123.'
 - id: P2-R024
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 425
   anchor: clock-drift-general
   clause: 9.3.6.1
@@ -603,6 +627,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; testable over a long live run.
 - id: P2-R025
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 431
   anchor: clock-drift-workarounds
   clause: 9.3.6.2
@@ -628,6 +653,7 @@ requirements:
   disposition: keep
   rationale: Timing Model (wording adapted).
 - id: P2-R026
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 448
   anchor: clock-sync
   clause: 9.3.7
@@ -656,6 +682,7 @@ requirements:
   rationale: Timing Model and r8 require UTCTiming; Part 4 (from v4.3) says "should" and has rules for
     MPDs without it. WG decision D-P2-02.
 - id: P2-R027
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 461
   anchor: clock-sync
   clause: 9.3.7
@@ -692,6 +719,7 @@ requirements:
       when clock synchronization fails.
     previous_fingerprint: efe6edc7b4a1
 - id: P2-R028
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 463
   anchor: clock-sync
   clause: 9.3.7
@@ -719,6 +747,7 @@ requirements:
   rationale: Timing Model forbids default time sources; Part 4 tells clients to use the system clock if
     no UTCTiming. WG decision D-P2-02.
 - id: P2-R029
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 475
   anchor: representation-general
   clause: 9.4.1
@@ -747,6 +776,7 @@ requirements:
   disposition: informative
   rationale: Unbounded "sufficient" list; media parts define the actual signalling.
 - id: P2-R030
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 481
   anchor: representation-general
   clause: 9.4.1
@@ -774,6 +804,7 @@ requirements:
   disposition: keep
   rationale: v4.3 Adaptation Set principle (wording not matched); media parts define switching.
 - id: P2-R031
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 504
   anchor: segment-information-general
   clause: 9.4.2.1
@@ -798,6 +829,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; needs a validator check.
 - id: P2-R032
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 504
   anchor: segment-information-general
   clause: 9.4.2.1
@@ -821,6 +853,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R033
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 509
   anchor: segment-information-general
   clause: 9.4.2.1
@@ -844,6 +877,7 @@ requirements:
   disposition: informative
   rationale: Timing Model guidance ("you should choose").
 - id: P2-R034
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 514
   anchor: segment-information-general
   clause: 9.4.2.1
@@ -868,6 +902,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R035
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 528
   anchor: segment-information-general
   clause: 9.4.2.1
@@ -894,6 +929,7 @@ requirements:
   disposition: keep
   rationale: Restates DASH; schema validation.
 - id: P2-R036
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 558
   anchor: indexed-addressing
   clause: 9.4.2.2
@@ -919,6 +955,7 @@ requirements:
   disposition: keep
   rationale: 'Timing Model: no multiplexed Representations.'
 - id: P2-R037
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 561
   anchor: indexed-addressing
   clause: 9.4.2.2
@@ -945,6 +982,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; needs a validator check.
 - id: P2-R038
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 564
   anchor: indexed-addressing
   clause: 9.4.2.2
@@ -970,6 +1008,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; needs a validator check.
 - id: P2-R039
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 569
   anchor: indexed-addressing
   clause: 9.4.2.2
@@ -1005,6 +1044,7 @@ requirements:
       timescale field in the Initialization Segment (in the tkhd box [ISOBMFF]).
     previous_fingerprint: b578ae098b6c
 - id: P2-R040
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 574
   anchor: indexed-addressing
   clause: 9.4.2.2
@@ -1030,6 +1070,7 @@ requirements:
   disposition: editorial
   rationale: Timing Model; RFC 7233 is obsoleted by RFC 9110 (editorial).
 - id: P2-R041
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 574
   anchor: indexed-addressing
   clause: 9.4.2.2
@@ -1055,6 +1096,7 @@ requirements:
   disposition: keep
   rationale: Timing Model restriction; needs a validator check.
 - id: P2-R042
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 597
   anchor: explicit-addressing
   clause: 9.4.2.3
@@ -1085,6 +1127,7 @@ requirements:
       Media Segments.
     previous_fingerprint: b4c80684091c
 - id: P2-R043
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 597
   anchor: explicit-addressing
   clause: 9.4.2.3
@@ -1116,6 +1159,7 @@ requirements:
       Initialization Segments.
     previous_fingerprint: 9ea8d8d32d32
 - id: P2-R044
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 601
   anchor: explicit-addressing
   clause: 9.4.2.3
@@ -1147,6 +1191,7 @@ requirements:
       to uniquely identify Media Segments:'
     previous_fingerprint: c4b8962c53b8
 - id: P2-R045
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 609
   anchor: explicit-addressing
   clause: 9.4.2.3
@@ -1173,6 +1218,7 @@ requirements:
   disposition: keep
   rationale: Timing Model (paraphrased).
 - id: P2-R046
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 670
   anchor: simple-addressing
   clause: 9.4.2.4
@@ -1197,6 +1243,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R047
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 670
   anchor: simple-addressing
   clause: 9.4.2.4
@@ -1222,6 +1269,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R048
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 674
   anchor: simple-addressing
   clause: 9.4.2.4
@@ -1247,6 +1295,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R049
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 633
   anchor: simple-addressing
   clause: 6.4.2.4
@@ -1275,6 +1324,7 @@ requirements:
   retired_because: 'Editorial (2026-12-23): the sentence is a definition or description; the modal keyword
     was removed.'
 - id: P2-R050
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 682
   anchor: simple-addressing
   clause: 9.4.2.4
@@ -1298,6 +1348,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R051
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 718
   anchor: subsegment-information
   clause: 9.4.4
@@ -1323,6 +1374,7 @@ requirements:
   disposition: informative
   rationale: Permission without content.
 - id: P2-R052
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 718
   anchor: subsegment-information
   clause: 9.4.4
@@ -1346,6 +1398,7 @@ requirements:
   disposition: keep
   rationale: Plausible (sidx consistent with media); testable on segments.
 - id: P2-R053
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 663
   anchor: segment-time-mapping
   clause: 9.4.5
@@ -1374,6 +1427,7 @@ requirements:
   retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
     leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R054
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 672
   anchor: cmaf-to-dash-intro
   clause: '10.1'
@@ -1400,6 +1454,7 @@ requirements:
   status: retired
   retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
 - id: P2-R055
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 745
   anchor: cmaf-to-dash-intro
   clause: '10.1'
@@ -1424,6 +1479,7 @@ requirements:
   disposition: keep
   rationale: Plausible and testable in principle (switching sets vs. signalling).
 - id: P2-R056
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 704
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -1452,6 +1508,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R057
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 705
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -1482,6 +1539,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R058
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 707
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -1510,6 +1568,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R059
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 708
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -1538,6 +1597,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R060
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 716
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -1567,6 +1627,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R061
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 716
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -1598,6 +1659,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R062
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 724
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
@@ -1626,6 +1688,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R063
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 727
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
@@ -1654,6 +1717,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R064
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 729
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
@@ -1682,6 +1746,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R065
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 730
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
@@ -1710,6 +1775,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R066
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 739
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
@@ -1738,6 +1804,7 @@ requirements:
   retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
     Timing Model.'
 - id: P2-R067
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 844
   anchor: period-continuity
   clause: 10.2.3
@@ -1763,6 +1830,7 @@ requirements:
   disposition: keep
   rationale: Timing Model restriction on continuity signalling.
 - id: P2-R068
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 849
   anchor: period-continuity
   clause: 10.2.3
@@ -1790,6 +1858,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; validator P2_PERIOD_CONNECTIVITY_CONFLICT.
 - id: P2-R069
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 857
   anchor: period-continuity
   clause: 10.2.3
@@ -1816,6 +1885,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R070
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 773
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -1846,6 +1916,7 @@ requirements:
   retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
     boundaries and a decodability rule.'
 - id: P2-R071
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 779
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -1876,6 +1947,7 @@ requirements:
   retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
     boundaries and a decodability rule.'
 - id: P2-R072
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 782
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -1903,6 +1975,7 @@ requirements:
   retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
     boundaries and a decodability rule.'
 - id: P2-R073
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 784
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -1933,6 +2006,7 @@ requirements:
   retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
     boundaries and a decodability rule.'
 - id: P2-R074
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 787
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -1962,6 +2036,7 @@ requirements:
   retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
     boundaries and a decodability rule.'
 - id: P2-R075
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 796
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -1988,6 +2063,7 @@ requirements:
   retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
     boundaries and a decodability rule.'
 - id: P2-R076
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 804
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -2018,6 +2094,7 @@ requirements:
   retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
     boundaries and a decodability rule.'
 - id: P2-R077
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 848
   anchor: padding-strategy
   clause: 10.4.2
@@ -2044,6 +2121,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R078
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 849
   anchor: padding-strategy
   clause: 10.4.2
@@ -2070,6 +2148,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R079
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 850
   anchor: padding-strategy
   clause: 10.4.2
@@ -2096,6 +2175,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R080
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 851
   anchor: padding-strategy
   clause: 10.4.2
@@ -2122,6 +2202,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R081
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 875
   anchor: cutting-strategy
   clause: 10.4.3
@@ -2149,6 +2230,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R082
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 876
   anchor: cutting-strategy
   clause: 10.4.3
@@ -2175,6 +2257,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R083
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 877
   anchor: cutting-strategy
   clause: 10.4.3
@@ -2201,6 +2284,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R084
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 904
   anchor: period-splitting-strategy
   clause: 10.4.4
@@ -2229,6 +2313,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R085
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 905
   anchor: period-splitting-strategy
   clause: 10.4.4
@@ -2258,6 +2343,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R086
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 906
   anchor: period-splitting-strategy
   clause: 10.4.4
@@ -2284,6 +2370,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R087
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 907
   anchor: period-splitting-strategy
   clause: 10.4.4
@@ -2310,6 +2397,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R088
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 933
   anchor: mixed-strategy
   clause: 10.4.5
@@ -2336,6 +2424,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R089
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 934
   anchor: mixed-strategy
   clause: 10.4.5
@@ -2362,6 +2451,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R090
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 935
   anchor: mixed-strategy
   clause: 10.4.5
@@ -2388,6 +2478,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R091
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 939
   anchor: strategy-selection
   clause: 10.4.6
@@ -2414,6 +2505,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R092
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 967
   anchor: when-to-split
   clause: 10.5.2
@@ -2441,6 +2533,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R093
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 975
   anchor: when-to-split
   clause: 10.5.2
@@ -2468,6 +2561,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R094
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 991
   anchor: how-to-split
   clause: 10.5.3
@@ -2495,6 +2589,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R095
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 993
   anchor: how-to-split
   clause: 10.5.3
@@ -2523,6 +2618,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R096
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1008
   anchor: how-to-split
   clause: 10.5.3
@@ -2550,6 +2646,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R097
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1027
   anchor: period-splitting-decoder-state
   clause: 10.5.4
@@ -2578,6 +2675,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R098
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1028
   anchor: period-splitting-decoder-state
   clause: 10.5.4
@@ -2606,6 +2704,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R099
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1029
   anchor: period-splitting-decoder-state
   clause: 10.5.4
@@ -2634,6 +2733,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R100
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1032
   anchor: period-splitting-decoder-state
   clause: 10.5.4
@@ -2662,6 +2762,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R101
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1033
   anchor: period-splitting-decoder-state
   clause: 10.5.4
@@ -2690,6 +2791,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R102
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1034
   anchor: period-splitting-decoder-state
   clause: 10.5.4
@@ -2718,6 +2820,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R103
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1038
   anchor: period-splitting-best-practices
   clause: 10.5.5
@@ -2744,6 +2847,7 @@ requirements:
   retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
     following the Timing Model examples.'
 - id: P2-R104
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1032
   anchor: good-multi-period
   clause: '10.6'
@@ -2773,6 +2877,7 @@ requirements:
   retired_because: 'Review S-03: removed with PC-P2-04 to PC-P2-06; the Timing Model splits Periods at
     any point and has no signalling for intended discontinuities'
 - id: P2-R105
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1052
   anchor: good-multi-period
   clause: '10.6'
@@ -2797,6 +2902,7 @@ requirements:
   disposition: wg
   rationale: As P2-R104.
 - id: P2-R106
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1073
   anchor: multi-period-profile-signalling
   clause: '10.7'
@@ -2823,6 +2929,7 @@ requirements:
   disposition: wg
   rationale: v4.3 had profile identifiers; whether IOP v5 keeps them is open (D-P2-10).
 - id: P2-R107
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1073
   anchor: multi-period-profile-signalling
   clause: '10.7'
@@ -2849,6 +2956,7 @@ requirements:
   disposition: wg
   rationale: As P2-R106.
 - id: P2-R108
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1086
   anchor: bandwidth-signalling
   clause: '11.1'
@@ -2875,6 +2983,7 @@ requirements:
   disposition: keep
   rationale: Restates DASH @bandwidth; validator checks only the format.
 - id: P2-R109
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1086
   anchor: bandwidth-signalling
   clause: '11.1'
@@ -2899,6 +3008,7 @@ requirements:
   disposition: informative
   rationale: Advice.
 - id: P2-R110
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1098
   anchor: static-services
   clause: '11.2'
@@ -2924,6 +3034,7 @@ requirements:
   disposition: keep
   rationale: Permission.
 - id: P2-R111
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1105
   anchor: static-services
   clause: '11.2'
@@ -2948,6 +3059,7 @@ requirements:
   disposition: keep
   rationale: Definition of a static service.
 - id: P2-R112
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1106
   anchor: static-services
   clause: '11.2'
@@ -2972,6 +3084,7 @@ requirements:
   disposition: keep
   rationale: Covered by P2-R012.
 - id: P2-R113
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1107
   anchor: static-services
   clause: '11.2'
@@ -2997,6 +3110,7 @@ requirements:
   disposition: keep
   rationale: v4.3 static rule; needs a validator check.
 - id: P2-R114
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1108
   anchor: static-services
   clause: '11.2'
@@ -3023,6 +3137,7 @@ requirements:
   disposition: wg
   rationale: 'Part 3 question #81 ("should not" or "shall not").'
 - id: P2-R115
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1111
   anchor: static-services
   clause: '11.2'
@@ -3048,6 +3163,7 @@ requirements:
   disposition: keep
   rationale: Plausible client robustness rule.
 - id: P2-R116
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1117
   anchor: dynamic-services
   clause: '11.3'
@@ -3075,6 +3191,7 @@ requirements:
   rationale: '"segment-based signalling for MPD validity" refers to Part 4 in-band events; not a requirement
     here.'
 - id: P2-R117
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1127
   anchor: mpd-updates
   clause: '11.4'
@@ -3101,6 +3218,7 @@ requirements:
   disposition: keep
   rationale: Consistent with the Timing Model update rules (wording not matched); testable over updates.
 - id: P2-R118
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1149
   anchor: locations
   clause: '11.5'
@@ -3125,6 +3243,7 @@ requirements:
   disposition: keep
   rationale: Permission.
 - id: P2-R119
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1149
   anchor: locations
   clause: '11.5'
@@ -3149,6 +3268,7 @@ requirements:
   disposition: keep
   rationale: Permission.
 - id: P2-R120
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1149
   anchor: locations
   clause: '11.5'
@@ -3172,6 +3292,7 @@ requirements:
   disposition: keep
   rationale: 'Restates DASH; issue #43 asks for clarification.'
 - id: P2-R121
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1155
   anchor: locations
   clause: '11.5'
@@ -3195,6 +3316,7 @@ requirements:
   disposition: keep
   rationale: 'Permission; issue #43.'
 - id: P2-R122
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1159
   anchor: gap-handling
   clause: '11.6'
@@ -3222,6 +3344,7 @@ requirements:
   retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
     leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R123
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1159
   anchor: gap-handling
   clause: '11.6'
@@ -3250,6 +3373,7 @@ requirements:
   retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
     leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R124
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1174
   anchor: gap-handling
   clause: '11.6'
@@ -3274,6 +3398,7 @@ requirements:
   disposition: keep
   rationale: Plausible client rule; consistent with the Timing Model availability rules.
 - id: P2-R125
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1198
   anchor: content-annotation
   clause: '12'
@@ -3305,6 +3430,7 @@ requirements:
   disposition: informative
   rationale: Principles; media parts define descriptors.
 - id: P2-R126
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1225
   anchor: segment-loss-handling
   clause: '13'
@@ -3331,6 +3457,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R127
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1237
   anchor: segment-loss-handling
   clause: '13'
@@ -3356,6 +3483,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R128
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1253
   anchor: segment-loss-handling
   clause: '13'
@@ -3382,6 +3510,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R129
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1266
   anchor: standalone-text-timing
   clause: '14'
@@ -3409,6 +3538,7 @@ requirements:
   rationale: Timing Model; published Part 1 (5.4.9) says Part 9 does not cover stand-alone text files
     (D-P2-09).
 - id: P2-R130
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1268
   anchor: standalone-text-timing
   clause: '14'
@@ -3437,6 +3567,7 @@ requirements:
   disposition: wg
   rationale: As P2-R129.
 - id: P2-R131
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1277
   anchor: forbidden-techniques
   clause: '15'
@@ -3461,6 +3592,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; validator checks the wrong element (MPD instead of SegmentBase/SegmentTemplate).
 - id: P2-R132
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1279
   anchor: forbidden-techniques
   clause: '15'
@@ -3498,6 +3630,7 @@ requirements:
       Low-Latency Chunked Adaptation Sets in Part 4.
     previous_fingerprint: e6c301b70c1c
 - id: P2-R133
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1284
   anchor: forbidden-techniques
   clause: '15'
@@ -3522,6 +3655,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R134
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1307
   anchor: timescale-constraints
   clause: '16.1'
@@ -3560,6 +3694,7 @@ requirements:
       live services.
     previous_fingerprint: c04b349e9fb6
 - id: P2-R135
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1321
   anchor: xml-duration-constraints
   clause: '16.2'
@@ -3583,6 +3718,7 @@ requirements:
   disposition: keep
   rationale: Timing Model.
 - id: P2-R136
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1329
   anchor: xml-duration-constraints
   clause: '16.2'
@@ -3609,6 +3745,7 @@ requirements:
   disposition: keep
   rationale: Timing Model; validator checks only some attributes.
 - id: P2-R137
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 450
   anchor: clock-sync
   clause: 9.3.7
@@ -3640,6 +3777,7 @@ requirements:
     previous_text: 'The @schemeIdUri of each UTCTiming element shall be one of the following:'
     previous_fingerprint: 61d9e2f67bfd
 - id: P2-R138
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 501
   anchor: segment-information-general
   clause: 9.4.2.1
@@ -3664,6 +3802,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-07: Timing Model rule not carried over into the draft (D-P2-07).'
 - id: P2-R139
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 501
   anchor: segment-information-general
   clause: 9.4.2.1
@@ -3687,6 +3826,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-07: Timing Model (D-P2-07).'
 - id: P2-R140
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 504
   anchor: segment-information-general
   clause: 9.4.2.1
@@ -3712,6 +3852,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-07: Timing Model (D-P2-07); checkable across Periods with the connectivity descriptor.'
 - id: P2-R141
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 618
   anchor: explicit-addressing
   clause: 9.4.2.3
@@ -3738,6 +3879,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-07: Timing Model, restating DASH (D-P2-07).'
 - id: P2-R142
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 624
   anchor: explicit-addressing
   clause: 9.4.2.3
@@ -3763,6 +3905,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-07: Timing Model forbids S@n (3rd edition via 2nd Amd 1 in the schema) (D-P2-07).'
 - id: P2-R143
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 627
   anchor: explicit-addressing
   clause: 9.4.2.3
@@ -3787,6 +3930,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-07: Timing Model; @eptDelta first in the 4th-edition schema (D-P2-07).'
 - id: P2-R144
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 631
   anchor: explicit-addressing
   clause: 9.4.2.3
@@ -3815,6 +3959,7 @@ requirements:
   rationale: 'PC-P2-07: Timing Model MPD update rule for S elements; testable by comparing MPD updates
     (D-P2-07).'
 - id: P2-R145
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 690
   anchor: simple-addressing
   clause: 9.4.2.4
@@ -3842,6 +3987,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-07: Timing Model (simple addressing inaccuracy) (D-P2-07).'
 - id: P2-R146
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 718
   anchor: segment-time-mapping
   clause: 9.4.5
@@ -3870,6 +4016,7 @@ requirements:
   retired_because: 'Review S-04: the CMAF statement is a fact, not a requirement; replaced by the Timing
     Model rule on segment references'
 - id: P2-R147
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 768
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -3897,6 +4044,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-04: Timing Model (D-P2-04).'
 - id: P2-R148
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 772
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -3922,6 +4070,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-04: Timing Model (D-P2-04).'
 - id: P2-R149
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 772
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -3946,6 +4095,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-04: Timing Model (D-P2-04).'
 - id: P2-R150
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 776
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -3970,6 +4120,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-04: Timing Model; testable by comparing Initialization Segments (D-P2-04).'
 - id: P2-R151
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 786
   anchor: period-connectivity-general
   clause: 10.2.1
@@ -3996,6 +4147,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-04: Timing Model; replaces P2-R057/R064 (D-P2-04).'
 - id: P2-R152
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 821
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
@@ -4021,6 +4173,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-04: Timing Model (D-P2-04).'
 - id: P2-R153
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 824
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
@@ -4045,6 +4198,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-04: Timing Model (D-P2-04).'
 - id: P2-R154
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 824
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
@@ -4075,6 +4229,7 @@ requirements:
       Period transition point, provided that the resulting time shift is permitted by the timing model.
     previous_fingerprint: 8fcac95cf553
 - id: P2-R155
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 877
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -4100,6 +4255,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-05: Timing Model (D-P2-05).'
 - id: P2-R156
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 880
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -4126,6 +4282,7 @@ requirements:
   disposition: wg
   rationale: 'PC-P2-05: Timing Model (D-P2-05).'
 - id: P2-R157
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 888
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -4159,6 +4316,7 @@ requirements:
       into or out of a Period whose boundary is not aligned with sample boundaries.
     previous_fingerprint: 36dfb8bb23ff
 - id: P2-R158
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 894
   anchor: samples-on-period-boundaries
   clause: '10.3'
@@ -4186,6 +4344,7 @@ requirements:
   rationale: 'PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102
     (D-P2-05).'
 - id: P2-R159
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 457
   anchor: clock-sync
   clause: 9.3.7
@@ -4212,6 +4371,7 @@ requirements:
   rationale: 'PC-P2-02: http-ntp for low-latency services only, as in the r8 scheme list; IOP v4.3 notes
     NTP clients may be non-trivial in browsers; dash.js and shaka do not implement it (D-P2-02).'
 - id: P2-R160
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1161
   anchor: gap-handling
   clause: '11.6'

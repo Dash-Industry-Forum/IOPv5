@@ -2,7 +2,10 @@
 """Requirement identifiers of Part 2 stay stable when the text is reorganised.
 
 Each test edits a temporary copy of the Part 2 source and of
-docs/reconciliation/part02/requirements.yaml, then runs the inventory tool on it:
+docs/reconciliation/part02/requirements.yaml, then runs the generic inventory tool
+(tools/reconciliation/requirements_inventory.py, part `part02`) on it. The generic tool has
+its own tests on a small fixture (tests/test_requirements_inventory.py); these run the same
+cases on the real Part 2 text:
 
 * a clause moves: every identifier keeps its sentence; nothing is added;
 * a sentence moves to another clause: `check` reports the move, `register` records the
@@ -17,7 +20,8 @@ docs/reconciliation/part02/requirements.yaml, then runs the inventory tool on it
 
 It also checks the accounting from the baseline (commit 3cbcab9) to the active requirements:
 every baseline sentence has exactly one identifier, and
-docs/reconciliation/part02/baseline-reconciliation.md is up to date. That needs the git
+docs/reconciliation/part02/baseline-reconciliation.md (written by
+tools/reconciliation/part02_baseline.py) is up to date. That needs the git
 history (in CI: checkout with fetch-depth 0).
 
 Usage:
@@ -36,7 +40,41 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "reconciliation"))
-import part02_requirements as inventory  # noqa: E402
+import part02_baseline as baseline  # noqa: E402
+import requirements_inventory  # noqa: E402
+
+
+class Inventory:
+    """The generic tool on part02, with the specification and inventory files replaceable."""
+
+    def __init__(self):
+        self.part = requirements_inventory.load_parts(requirements_inventory.CONFIG)["part02"]
+        self.plain = requirements_inventory.plain
+
+    @property
+    def SPEC(self) -> Path:
+        return self.part.specs[0]
+
+    def check(self):
+        return self.part.cmd_check()
+
+    def register(self):
+        return self.part.cmd_register(None)
+
+    def rebind(self, change):
+        return self.part.cmd_rebind(change, None)
+
+    def matrix(self):
+        return self.part.cmd_matrix()
+
+    def load(self):
+        return self.part.load()
+
+    def extract(self):
+        return self.part.extract()
+
+
+inventory = Inventory()
 
 HEADING = re.compile(r"^(#+) .+? #+ \{#([^}]+)\}")
 DUPLICATED = "The SegmentTemplate@media attribute shall contain"
@@ -60,18 +98,23 @@ def section(lines: list[str], anchor: str) -> tuple[int, int]:
 class InventoryStability(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        self.saved = inventory.SPEC, inventory.INVENTORY, inventory.MATRIX
-        inventory.SPEC = self.tmp / "spec.md"
-        inventory.INVENTORY = self.tmp / "requirements.yaml"
-        inventory.MATRIX = self.tmp / "traceability.md"
-        shutil.copyfile(self.saved[0], inventory.SPEC)
-        shutil.copyfile(self.saved[1], inventory.INVENTORY)
-        shutil.copyfile(self.saved[2], inventory.MATRIX)
+        part = inventory.part
+        self.saved = part.root, part.specs, part.inventory, part.matrix_file
+        # the same relative paths under a temporary root, so that recorded file names match
+        moved = lambda path: self.tmp / path.relative_to(self.saved[0])
+        part.root = self.tmp
+        part.specs = [moved(self.saved[1][0])]
+        part.inventory, part.matrix_file = moved(self.saved[2]), moved(self.saved[3])
+        for source, copy in ((self.saved[1][0], part.specs[0]), (self.saved[2], part.inventory),
+                             (self.saved[3], part.matrix_file)):
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, copy)
         self.before = self.active()
         self.assertEqual(quiet(inventory.check)[0], 0, "the inventory must be consistent before the edit")
 
     def tearDown(self):
-        inventory.SPEC, inventory.INVENTORY, inventory.MATRIX = self.saved
+        part = inventory.part
+        part.root, part.specs, part.inventory, part.matrix_file = self.saved
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def active(self) -> dict[str, dict]:
@@ -198,7 +241,7 @@ class InventoryStability(unittest.TestCase):
         quiet(inventory.matrix)
         code, out = quiet(inventory.check)
         problems = [line for line in out.splitlines() if not line.endswith("problem(s)")]
-        self.assertEqual(problems, [f"{copies[0]}: no annotation"], "only the new record still needs its annotation")
+        self.assertEqual(problems, [f"[part02] {copies[0]}: no annotation"], "only the new record still needs its annotation")
 
     def test_renamed_anchor_keeps_identifiers(self):
         ids = {rid for rid, r in self.before.items() if r["anchor"] == "explicit-addressing"}
@@ -239,7 +282,7 @@ class InventoryStability(unittest.TestCase):
 
 class BaselineAccounting(unittest.TestCase):
     def test_every_baseline_sentence_has_one_identifier(self):
-        then, mapping, fallback = inventory.baseline_map()
+        then, mapping, fallback = baseline.baseline_map()
         self.assertEqual(len(mapping), len(then), "a baseline sentence has no record")
         self.assertEqual(len(set(mapping.values())), len(then), "two baseline sentences share an identifier")
         reqs = inventory.load()["requirements"]
@@ -251,11 +294,11 @@ class BaselineAccounting(unittest.TestCase):
         self.assertLessEqual(set(fallback), baseline_ids)
         for r in reqs:
             if r.get("status") == "retired":
-                inventory.cause(r)  # every retirement names a proposal or is editorial
+                baseline.cause(r)  # every retirement names a proposal or is editorial
 
     def test_report_is_up_to_date(self):
-        self.assertEqual(inventory.BASELINE_REPORT.read_text(encoding="utf-8"), inventory.baseline_text(),
-                         "run: python tools/reconciliation/part02_requirements.py baseline")
+        self.assertEqual(baseline.BASELINE_REPORT.read_text(encoding="utf-8"), baseline.baseline_text(),
+                         "run: " + baseline.GENERATOR)
 
 
 if __name__ == "__main__":

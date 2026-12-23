@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-# Finding code -> Part 2 requirement identifiers (read by tools/reconciliation/part02_requirements.py).
+# Finding code -> Part 2 requirement identifiers (read by tools/reconciliation/requirements_inventory.py).
 REQUIREMENTS = {
     "P2_PROFILES_MISSING": ("P2-R004",),
     "P2_PROFILES_UNRECOGNIZED": (),
