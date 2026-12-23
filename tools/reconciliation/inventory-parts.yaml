@@ -12,4 +12,14 @@
 #   decisions        regular expression of decision identifiers shown in the matrix
 #   sources          source class -> document; agreement and check_basis per source class
 #   matrix_note      text printed under the matrix heading
-parts: {}
+parts:
+  part03:
+    title: Part 3
+    prefix: P3-R
+    specs:
+    - specs/part03-on-demand/01-on-demand.inc.md
+    inventory: docs/reconciliation/part03/requirements.yaml
+    matrix: docs/reconciliation/part03/traceability.md
+    validator: tools/validation/validate_part3_on_demand_mpd.py
+    validator_codes: P3_[A-Z0-9_]+
+    decisions: D-P[234]-\d+
