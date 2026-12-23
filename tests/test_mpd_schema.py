@@ -4,11 +4,12 @@
 Schema validity and IOP conformance are different questions, and this test keeps them
 apart:
 
-* schema validity: is the MPD valid against the MPD schema of ISO/IEC 23009-1, 6th
-  edition (2026), at the pinned commit of https://github.com/MPEGGroup/DASHSchema? (this
-  test). The IOP v5 parts mostly cite the 5th edition (2022); moving them is decision
-  D-P2-12. When this test was introduced, every example was valid or invalid alike
-  against the 5th-edition schema (branch 5th-Ed, commit 169fbd3).
+* schema validity: is the MPD valid against the MPD schema of ISO/IEC 23009-1, at the
+  pinned commits of https://github.com/MPEGGroup/DASHSchema? (this test). The primary
+  baseline is the 5th edition (2022, tag 5th-Ed), which the IOP v5 parts cite; the 6th
+  edition (2026, tag 6th_Edition) is run as an additional compatibility check while the
+  choice of normative reference (decision D-P2-12) is open. Both must give the expected
+  result.
 * IOP conformance: does the MPD meet the IOP v5 requirements? (tests/run_mpd_tests.py,
   with the expectations in tests/mpd-expectations.yaml)
 
@@ -18,9 +19,12 @@ schema-valid, so that it tests the IOP rule and nothing else.
 tests/mpd-schema-expectations.yaml records the expected schema result for every .mpd
 file under specs/: `valid`, or `invalid` with a class (`intentional`: the example breaks
 the schema on purpose; `defect`: the example should be fixed), a reason, and the exact
-set of schema errors (error type, element, attribute). The run fails if a result or the
-set of errors differs, if a file has no entry (or an entry has no file), or if an
-example that the IOP tests accept is schema-invalid without being recorded as a defect.
+set of schema errors (error type, element, attribute) under the primary edition. Where an
+edition gives a different result, the entry records it under `editions: {<edition>: ...}`
+(same form: `valid`, or `schema`/`errors`); otherwise the primary result applies to every
+edition. The run fails if a result or the set of errors differs under any edition run,
+if a file has no entry (or an entry has no file), or if an example that the IOP tests
+accept is schema-invalid without being recorded as a defect.
 
 The schema files are not part of this repository. Their licence (use "subject to the
 ISO/IEC Directives") grants no redistribution, so the test downloads them unmodified
@@ -28,10 +32,11 @@ from the pinned commit and checks their SHA-256 before use. xlink.xsd is not par
 that schema repository; tests/schema/xlink-minimal.xsd is a stand-in written here.
 
 Usage:
-    python tests/test_mpd_schema.py [-v] [--schema-dir DIR]
+    python tests/test_mpd_schema.py [-v] [--edition 5th|6th|all] [--schema-dir EDITION=DIR]
 
-With --schema-dir, the two schema files are read from DIR instead of being downloaded
-(their SHA-256 is still checked).
+With --schema-dir, the schema files of that edition are read from DIR instead of being
+downloaded (their SHA-256 is still checked). --edition selects the editions to run
+(default: all).
 """
 from __future__ import annotations
 
@@ -54,10 +59,22 @@ IOP_EXPECTATIONS = ROOT / "tests" / "mpd-expectations.yaml"
 XLINK = ROOT / "tests" / "schema" / "xlink-minimal.xsd"
 
 SCHEMA_REPOSITORY = "MPEGGroup/DASHSchema"
-SCHEMA_COMMIT = "cc941bd4e2e4fb3ea6c7b1c37d3d5edf2ef3fbfe"  # tag 6th_Edition, branch 6th-Ed
-SCHEMA_FILES = {
-    "DASH-MPD.xsd": "d2cb1b300c6f45e902d129bdaf13496dca21aca879ae2b996d4886e9a2513466",
-    "DASH-MPD-UP.xsd": "7a3c7820b6ead75abfe338d5cdf151a1e4cc1fa8ee4a6d43ad7d71e6605477ea",
+PRIMARY = "5th"
+EDITIONS = {
+    "5th": {  # ISO/IEC 23009-1:2022, primary compatibility baseline
+        "commit": "169fbd39c703b647bb107f4dc9e7c4b16aeb3531",  # tag 5th-Ed, branch 5th-Ed
+        "files": {
+            "DASH-MPD.xsd": "36c6ef7970507f2e46bc8a5d8ba095d102bca40ed4bd159b06b809b2ba072585",
+            "DASH-MPD-UP.xsd": "fd3757c68cf29b44270fab0071e8ad267e45b534a6a943637411aaf4da013cb3",
+        },
+    },
+    "6th": {  # ISO/IEC 23009-1:2026, additional compatibility check
+        "commit": "cc941bd4e2e4fb3ea6c7b1c37d3d5edf2ef3fbfe",  # tag 6th_Edition, branch 6th-Ed
+        "files": {
+            "DASH-MPD.xsd": "d2cb1b300c6f45e902d129bdaf13496dca21aca879ae2b996d4886e9a2513466",
+            "DASH-MPD-UP.xsd": "7a3c7820b6ead75abfe338d5cdf151a1e4cc1fa8ee4a6d43ad7d71e6605477ea",
+        },
+    },
 }
 
 
@@ -65,22 +82,23 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def fetch_schema(source: Path | None) -> Path:
-    """Put the pinned schema files and the XLink stand-in into one directory and return it."""
+def fetch_schema(edition: str, source: Path | None = None) -> Path:
+    """Put the pinned schema files of an edition and the XLink stand-in into one directory."""
+    commit = EDITIONS[edition]["commit"]
     base = Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
-    target = base / f"dash-schema-{SCHEMA_COMMIT[:12]}"
+    target = base / f"dash-schema-{commit[:12]}"
     target.mkdir(parents=True, exist_ok=True)
-    for name, digest in SCHEMA_FILES.items():
+    for name, digest in EDITIONS[edition]["files"].items():
         path = target / name
         if source is not None:
             if (source / name).resolve() != path.resolve():
                 shutil.copyfile(source / name, path)
         elif not path.exists() or sha256(path) != digest:
-            url = f"https://raw.githubusercontent.com/{SCHEMA_REPOSITORY}/{SCHEMA_COMMIT}/{name}"
+            url = f"https://raw.githubusercontent.com/{SCHEMA_REPOSITORY}/{commit}/{name}"
             with urllib.request.urlopen(url, timeout=60) as response:  # noqa: S310 (fixed https URL)
                 path.write_bytes(response.read())
         if sha256(path) != digest:
-            raise SystemExit(f"FAIL {name}: SHA-256 {sha256(path)} differs from the pinned {digest}")
+            raise SystemExit(f"FAIL {edition} edition {name}: SHA-256 {sha256(path)} differs from the pinned {digest}")
     shutil.copyfile(XLINK, target / "xlink.xsd")
     return target
 
@@ -129,24 +147,28 @@ def iop_rejected() -> dict[str, bool]:
     return result
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("-v", "--verbose", action="store_true", help="list every file and the first schema error")
-    parser.add_argument("--schema-dir", type=Path, help="read the pinned schema files from this directory")
-    args = parser.parse_args()
+def expected_for(entry, edition: str) -> dict:
+    """The expected result of one file under an edition: the primary entry or its override."""
+    entry = {"schema": entry} if isinstance(entry, str) else dict(entry)
+    override = (entry.pop("editions", None) or {}).get(edition) if edition != PRIMARY else None
+    if override is None:
+        return entry
+    override = {"schema": override} if isinstance(override, str) else override
+    merged = {k: v for k, v in entry.items() if k not in ("schema", "errors")}
+    merged.update(override)
+    return merged
 
-    schema = load_schema(fetch_schema(args.schema_dir))
-    expected = yaml.safe_load(EXPECTATIONS.read_text(encoding="utf-8"))["files"]
-    rejected = iop_rejected()
-    on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "specs").rglob("*.mpd")}
 
-    failures = [f"no schema expectation recorded: {m}" for m in sorted(on_disk - expected.keys())]
-    failures += [f"file missing: {m}" for m in sorted(expected.keys() - on_disk)]
+def check_edition(edition: str, schema, expected, rejected, on_disk, verbose: bool):
+    failures = []
     counts = {"valid, IOP accepted": 0, "valid, IOP rejected (intentional IOP violation)": 0,
               "invalid on purpose, IOP rejected": 0, "invalid (defect to fix)": 0}
     for mpd in sorted(on_disk & expected.keys()):
-        entry = expected[mpd]
-        entry = {"schema": entry} if isinstance(entry, str) else entry
+        raw = expected[mpd]
+        if isinstance(raw, dict) and set((raw.get("editions") or {})) - EDITIONS.keys():
+            failures.append(f"{mpd}: unknown edition in {sorted(raw['editions'])}")
+            continue
+        entry = expected_for(raw, edition)
         try:
             document = etree.parse(str(ROOT / mpd), etree.XMLParser(no_network=True, resolve_entities=False))
         except etree.XMLSyntaxError as error:
@@ -176,16 +198,46 @@ def main() -> int:
             counts["valid, IOP rejected (intentional IOP violation)" if rejected.get(mpd) else "valid, IOP accepted"] += 1
         else:
             counts["invalid (defect to fix)" if entry["class"] == "defect" else "invalid on purpose, IOP rejected"] += 1
-        if args.verbose:
-            print(f"ok  {'valid  ' if valid else 'invalid'}  {mpd}  {first}")
+        if verbose:
+            print(f"ok  {edition}  {'valid  ' if valid else 'invalid'}  {mpd}  {first}")
+    return failures, counts
 
-    for failure in failures:
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("-v", "--verbose", action="store_true", help="list every file and the first schema error")
+    parser.add_argument("--edition", choices=[*EDITIONS, "all"], default="all", help="schema edition(s) to run")
+    parser.add_argument("--schema-dir", action="append", default=[], metavar="EDITION=DIR",
+                        help="read the pinned schema files of EDITION from DIR")
+    args = parser.parse_args()
+    sources = {}
+    for item in args.schema_dir:
+        edition, sep, directory = item.partition("=")
+        if not sep or edition not in EDITIONS:
+            parser.error(f"--schema-dir needs EDITION=DIR with EDITION one of {sorted(EDITIONS)}")
+        sources[edition] = Path(directory)
+
+    expected = yaml.safe_load(EXPECTATIONS.read_text(encoding="utf-8"))["files"]
+    rejected = iop_rejected()
+    on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "specs").rglob("*.mpd")}
+    common = [f"no schema expectation recorded: {m}" for m in sorted(on_disk - expected.keys())]
+    common += [f"file missing: {m}" for m in sorted(expected.keys() - on_disk)]
+    for failure in common:
         print("FAIL", failure)
-    print(f"Schema tests ({SCHEMA_REPOSITORY}@{SCHEMA_COMMIT[:7]}): {sum(counts.values())} of {len(on_disk)} "
-          f"as expected, {len(failures)} failure(s)")
-    for label, number in counts.items():
-        print(f"  {number:3d}  {label}")
-    return 1 if failures else 0
+
+    total = len(common)
+    for edition in (EDITIONS if args.edition == "all" else [args.edition]):
+        schema = load_schema(fetch_schema(edition, sources.get(edition)))
+        failures, counts = check_edition(edition, schema, expected, rejected, on_disk, args.verbose)
+        for failure in failures:
+            print(f"FAIL [{edition}]", failure)
+        role = "primary" if edition == PRIMARY else "additional check"
+        print(f"Schema tests, {edition} edition ({role}; {SCHEMA_REPOSITORY}@{EDITIONS[edition]['commit'][:7]}): "
+              f"{sum(counts.values())} of {len(on_disk)} as expected, {len(failures)} failure(s)")
+        for label, number in counts.items():
+            print(f"  {number:3d}  {label}")
+        total += len(failures)
+    return 1 if total else 0
 
 
 if __name__ == "__main__":

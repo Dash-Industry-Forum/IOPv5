@@ -1,5 +1,6 @@
 # Expected schema result of every MPD example under specs/ (tests/test_mpd_schema.py).
-# Schema: MPEGGroup/DASHSchema at cc941bd (tag 6th_Edition, ISO/IEC 23009-1 6th edition).
+# Primary: MPEGGroup/DASHSchema at 169fbd3 (tag 5th-Ed, ISO/IEC 23009-1:2022). Additional check:
+# cc941bd (tag 6th_Edition, 2026); per-edition differences go under editions:.
 # valid: schema-valid. invalid: schema-invalid, with class (intentional: breaks the schema on
 # purpose; defect: should be fixed) and a reason. Schema validity is not IOP conformance:
 # IOP results are in tests/mpd-expectations.yaml.
@@ -89,7 +90,7 @@ files:
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     schema: invalid
     class: defect
-    reason: "MPD@profiles missing; Period@start='0' is not xs:duration; Period@duration='60' is not xs:duration; Event@duration='-1' is not xs:unsignedLong; Event@id='dup' is not xs:unsignedLong; Event@id='missing-binary' is not xs:unsignedLong"
+    reason: "MPD@profiles missing; Period@start='0' is not xs:duration; Period@duration='60' is not xs:duration; Event@duration='-1' is not xs:unsignedLong; Event@id='dup' is not xs:unsignedInt; Event@id='missing-binary' is not xs:unsignedInt"
     errors:
     - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Event@duration
@@ -99,7 +100,7 @@ files:
   specs/part05-ad-insertion/examples/scte35/valid-scte35-eventstream.mpd:
     schema: invalid
     class: defect
-    reason: "MPD@profiles missing; Period@start='0' is not xs:duration; Period@duration='120' is not xs:duration; Event@id='splice-1' is not xs:unsignedLong"
+    reason: "MPD@profiles missing; Period@start='0' is not xs:duration; Period@duration='120' is not xs:duration; Event@id='splice-1' is not xs:unsignedInt"
     errors:
     - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Event@id

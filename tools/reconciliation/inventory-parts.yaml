@@ -1,0 +1,15 @@
+# Parts with a requirement inventory (tools/reconciliation/requirements_inventory.py).
+# Paths are relative to the repository root. Per part:
+#   title            name used in the generated matrix
+#   prefix           identifier prefix, e.g. P4-R (identifiers are prefix + three digits)
+#   specs            the specification files, in the order the .bs file includes them
+#   inventory        YAML file with the records (generated; edit only through the tool)
+#   matrix           generated traceability matrix (Markdown)
+#   annotations      optional tab-separated annotations (id, source, classification, topic,
+#                    testability, disposition, depends_on, contradicts, rationale)
+#   validator        optional validator whose REQUIREMENTS table maps finding codes to ids
+#   validator_codes  regular expression of the validator's finding codes
+#   decisions        regular expression of decision identifiers shown in the matrix
+#   sources          source class -> document; agreement and check_basis per source class
+#   matrix_note      text printed under the matrix heading
+parts: {}
