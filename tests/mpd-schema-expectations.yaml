@@ -36,20 +36,12 @@ files:
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; ServiceDescription@id='ll' is not xs:unsignedInt; Latency@target='bad' is not xs:unsignedInt; AdaptationSet@id='v1' is not xs:unsignedInt; SegmentTemplate@availabilityTimeOffset='bad' is not xs:double"
+    class: intentional
+    reason: "Latency@target='bad' is not xs:unsignedInt; SegmentTemplate@availabilityTimeOffset='bad' is not xs:double (both on purpose: the IOP test rejects them as P4_LATENCY_TARGET_INVALID and P4_AVAILABILITY_TIME_OFFSET_INVALID)"
     errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Latency@target
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@availabilityTimeOffset
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 ServiceDescription@id
-  specs/part04-live-low-latency/examples/valid-live.mpd:
-    schema: invalid
-    class: defect
-    reason: "UTCTiming is out of the order the schema requires"
-    errors:
-    - SCHEMAV_ELEMENT_CONTENT UTCTiming
+  specs/part04-live-low-latency/examples/valid-live.mpd: valid
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     schema: invalid
     class: defect
