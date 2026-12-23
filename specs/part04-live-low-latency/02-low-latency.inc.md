@@ -189,8 +189,8 @@ A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
     - `@id`: provide a unique id for this reference.
     - `@type`: <span class=modal-keyword>shall</span> be set either to `encoder` or `captured`.
     - A <b>UTCTiming</b> element that is identical to one present in the MPD <span class=modal-keyword>shall</span> be
-        present and is used for deriving the value of `@wallclockTime`.
-    - `@wallclockTime`: <span class=modal-keyword>shall</span> be present and provide the value at the
+        present and is used for deriving the value of `@wallClockTime`.
+    - `@wallClockTime`: <span class=modal-keyword>shall</span> be present and provide the value at the
         `@presentationTime`.
     - `@presentationTime`: <span class=modal-keyword>shall</span> be the value of `@presentationTimeOffset`, if
         present, or 0 otherwise.
@@ -305,18 +305,18 @@ As low-latency DASH services have developed over time, this clause documents
 legacy aspects compared to the DASH-IF [=Low-Latency Service Offering=] profile.
 In such a legacy setup one or more of the following applies:
 
-- The <b>ServiceDescription</b> element <span class=modal-keyword>may</span> not be present. In particular, the target
+- The <b>ServiceDescription</b> element might not be present. In particular, the target
     latency <span class=modal-keyword>may</span> be absent, but <span class=modal-keyword>may</span> be provided by external means (for example by
     the application setting the value through an API).
-- The <b>ProducerReferenceTime</b> element <span class=modal-keyword>may</span> not be present. In this case, the
+- The <b>ProducerReferenceTime</b> element might not be present. In this case, the
     Period Start time is assumed to be used as the wall-clock time and the value
     of `@presentationTimeOffset` is assumed as the corresponding presentation
     time.
 - The Segment durations for [=Low-Latency Segment Adaptation Set=]s <span class=modal-keyword>may</span> exceed
     the 50% target value.
-- The [=Low-Latency Chunked Adaptation Set=]s <span class=modal-keyword>may</span> not conform to an Adaptation
+- The [=Low-Latency Chunked Adaptation Set=]s might not conform to an Adaptation
     Set according to the DASH profile for CMAF content as defined in MPEG DASH.
-- The <b>Resync</b> element <span class=modal-keyword>may</span> not be present.
+- The <b>Resync</b> element might not be present.
 
 ### DVB Low-Latency DASH ### {#ll-dvb}
 
@@ -495,7 +495,7 @@ service offerings, providing information in the MPD is strongly recommended, whe
 providing inband information is left to the deployment.
 
 Regardless, whether the inband information is present or not, it is recommended to
-provide information in the MPD for the `@wallclockTime` and the `@presentationTime`.
+provide information in the MPD for the `@wallClockTime` and the `@presentationTime`.
 
 Note that multiple producer reference time elements <span class=modal-keyword>may</span> be added, for example one to
 support measuring End-to-End Latency (EEL) (`@type="captured"`) and one to measure

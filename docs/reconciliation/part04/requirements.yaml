@@ -3277,6 +3277,9 @@ requirements:
   tests: []
   disposition: editorial
   rationale: Identical to r8 9.X.4.6; "may not" means "might not" and is not a prohibition or permission.
+  status: retired
+  retired_because: 'Editorial: ''may not'' meant ''might not'' (the element can be absent in the legacy
+    setup); no requirement, keyword markup removed.'
 - id: P4-R126
   file: specs/part04-live-low-latency/02-low-latency.inc.md
   line: 308
@@ -3329,6 +3332,9 @@ requirements:
   disposition: editorial
   rationale: r8 9.X.4.6; "may not" means "might not". The fallback anchor in the next sentence is part
     of the P2 question.
+  status: retired
+  retired_because: 'Editorial: ''may not'' meant ''might not'' (the element can be absent in the legacy
+    setup); no requirement, keyword markup removed.'
 - id: P4-R128
   file: specs/part04-live-low-latency/02-low-latency.inc.md
   line: 315
@@ -3378,6 +3384,9 @@ requirements:
   tests: []
   disposition: editorial
   rationale: Identical to r8 9.X.4.6; "may not" means "might not".
+  status: retired
+  retired_because: 'Editorial: ''may not'' meant ''might not'' (the element can be absent in the legacy
+    setup); no requirement, keyword markup removed.'
 - id: P4-R130
   file: specs/part04-live-low-latency/02-low-latency.inc.md
   line: 319
@@ -3402,6 +3411,9 @@ requirements:
   tests: []
   disposition: editorial
   rationale: Identical to r8 9.X.4.6; "may not" means "might not".
+  status: retired
+  retired_because: 'Editorial: ''may not'' meant ''might not'' (the element can be absent in the legacy
+    setup); no requirement, keyword markup removed.'
 - id: P4-R131
   file: specs/part04-live-low-latency/02-low-latency.inc.md
   line: 342

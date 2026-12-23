@@ -372,7 +372,7 @@ presentation:
 - Additional Segment references <span class=modal-keyword>may</span> be added to the last Period.
 - Additional Periods <span class=modal-keyword>may</span> be added to the end of the MPD.
 
-Segment references <span class=modal-keyword>shall</span> not be added to any Period other than the last Period.
+Segment references <span class=modal-keyword>shall not</span> be added to any Period other than the last Period.
 
 <figure>
   <img src="Images/MpdUpdate-AddContent.png">
@@ -408,7 +408,7 @@ follows for each Adaptation Set:
 2. Let `AvailabilityWindowEnd` be the end point of the availability window.
 3. Let `EarliestRemovalPoint` be `AvailabilityWindowEnd + MPD@minimumUpdatePeriod + PublishingDelay`.
 
-An MPD update removing content <span class=modal-keyword>shall</span> not remove any Segment references to Media
+An MPD update removing content <span class=modal-keyword>shall not</span> remove any Segment references to Media
 Segments with a segment start point before or at `EarliestRemovalPoint`.
 
 <figure>
@@ -442,7 +442,7 @@ the final Media Segment is presented to the user.
 
 If the ending live service is to be converted to a static presentation for
 on-demand viewing, the service <span class=modal-keyword>may</span> change <code><b>MPD</b>@type</code> to `static` when
-<code><b>MPD</b>@minimumUpdatePeriod</code> is removed or do so at a later time. Clients <span class=modal-keyword>shall</span> not
+<code><b>MPD</b>@minimumUpdatePeriod</code> is removed or do so at a later time. Clients <span class=modal-keyword>shall not</span>
 lose track of the playback position if a dynamic presentation becomes a static
 presentation.
 
