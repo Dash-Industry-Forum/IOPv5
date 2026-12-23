@@ -248,6 +248,8 @@ Run before committing:
 .venv\Scripts\python publication/tools/check_links.py
 .venv\Scripts\python publication/tools/build_all.py --out dist --die-on warning
 .venv\Scripts\python tests/run_mpd_tests.py
+.venv\Scripts\python tests/test_mpd_schema.py
+.venv\Scripts\python tests/test_requirements_inventory.py
 .venv\Scripts\python tests/test_mcp_server.py
 ```
 

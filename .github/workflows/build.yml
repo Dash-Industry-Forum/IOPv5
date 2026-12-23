@@ -41,6 +41,11 @@ jobs:
       - name: Check links and images
         run: python publication/tools/check_links.py
 
+      - name: Check the requirement inventories
+        run: |
+          python tools/reconciliation/requirements_inventory.py all check
+          python tests/test_requirements_inventory.py
+
       - name: Build all specs (fails on Bikeshed warnings)
         run: python publication/tools/build_all.py --out dist --die-on warning
 
@@ -49,6 +54,9 @@ jobs:
 
       - name: Test the MPD examples
         run: python tests/run_mpd_tests.py
+
+      - name: Check the MPD examples against the pinned DASH schemas, 5th and 6th edition (schema validity, not IOP conformance)
+        run: python tests/test_mpd_schema.py
 
       - name: Test the MCP server tools
         run: python tests/test_mcp_server.py
