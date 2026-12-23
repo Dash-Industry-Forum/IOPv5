@@ -12,4 +12,41 @@
 #   decisions        regular expression of decision identifiers shown in the matrix
 #   sources          source class -> document; agreement and check_basis per source class
 #   matrix_note      text printed under the matrix heading
-parts: {}
+parts:
+  part04:
+    title: Part 4
+    prefix: P4-R
+    specs:
+    - specs/part04-live-low-latency/01-part04.inc.md
+    - specs/part04-live-low-latency/00-live-services.inc.md
+    - specs/part04-live-low-latency/02-low-latency.inc.md
+    inventory: docs/reconciliation/part04/requirements.yaml
+    matrix: docs/reconciliation/part04/traceability.md
+    annotations: tools/reconciliation/part04_annotations.tsv
+    validator: tools/validation/validate_part4_live_mpd.py
+    validator_codes: P4_[A-Z0-9_]+
+    decisions: (?:D-P[24]-\d+|(?<![\w-])P(?:1[01]|[1-9])(?![\w-]))
+    sources:
+      r8: "DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)"
+      v43: "DASH-IF IOP v4.3 (2018-11-15)"
+      tm: "DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)"
+      dash: "Restates ISO/IEC 23009-1; the standard text was not checked"
+      draft: "Part 4 draft text with no earlier source found"
+      none: "No source found"
+    agreement:
+      r8: "Agreed change request r8; not yet agreed as Part 4 text"
+      v43: "Published in IOP v4.3; not agreed for IOP v5"
+      tm: "Published DASH-IF guideline (Timing Model); not agreed for IOP v5"
+      dash: "Restates the standard; not agreed for IOP v5"
+    check_basis:
+      r8: "change request text compared"
+      v43: "guideline text compared"
+      tm: "guideline text compared"
+      dash: "standard text not available; not checked"
+      draft: "no source"
+    matrix_note: >-
+      Source r8 is the agreed change request "Low-latency Modes for DASH" (r8); its
+      locator is the sentence identifier of requirements-r8.csv. Agreement says what the
+      source is, not that the Working Group has agreed the sentence for Part 4. Decision
+      shows the decisions a sentence depends on: D-P2-nn are the open Part 2 decisions,
+      Pn the open questions of proposals.md, D-P4-nn the Part 4 decisions.
