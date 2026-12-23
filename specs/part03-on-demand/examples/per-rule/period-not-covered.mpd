@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- P3-R010: the SegmentTimeline covers 16 s of a 20 s Period. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011" mediaPresentationDuration="PT20S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT20S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="90000" media="video/$Time$.m4s" initialization="video/init.mp4">
+        <SegmentTimeline><S t="0" d="180000" r="7"/></SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+</MPD>
