@@ -79,6 +79,10 @@ VALIDATOR = '''REQUIREMENTS = {
 '''
 
 
+def plain_text(text: str) -> str:
+    return inventory.plain(text)
+
+
 def quiet(function, *args):
     with contextlib.redirect_stdout(io.StringIO()) as out:
         result = function(*args)
@@ -249,6 +253,17 @@ class InventoryStability(Fixture):
         after = self.active()
         self.assertNotIn(rid, after)
         self.assertIn("T-R008", after)
+
+    def test_same_fragment_in_two_list_items_of_one_clause(self):
+        fragment = f"If unknown, it {KW.format('may')} be omitted."
+        self.edit("a.inc.md", "- A list item", f"- First item. {fragment}\n- Second item. {fragment}\n- A list item")
+        _, out = quiet(self.part.cmd_register)
+        self.assertIn("2 added", out)
+        copies = [r for r in self.active().values() if r["text"] == plain_text(fragment)]
+        self.assertEqual(len({r["fingerprint"] for r in copies}), 2)
+        self.edit("a.inc.md", "- First item.", "- First item, now longer.")
+        code, out = self.check()
+        self.assertEqual(code, 1, "a changed item start changes the fingerprint of its fragment")
 
     def test_same_text_twice_in_one_clause_is_an_error(self):
         self.edit("a.inc.md", f"{SHARED}\n", f"{SHARED}\n\n{SHARED}\n")
