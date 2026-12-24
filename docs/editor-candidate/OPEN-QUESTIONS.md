@@ -9,6 +9,11 @@ question, so each one appears here once.
 The register items these questions come from are closed or marked open in
 [`REGISTER-RECONCILIATION.md`](REGISTER-RECONCILIATION.md).
 
+Campaign 10 (branch `campaign10/open-questions`) adds a recommendation to each of OQ-01 to OQ-14 and
+OQ-18, with evidence in [`c10/questions/`](c10/questions/SUMMARY.md) and a draft MPEG package in
+[`c10/mpeg-clarification-package.md`](c10/mpeg-clarification-package.md). The interim rules below stay in
+force until the editor decides. OQ-15 to OQ-17 are handled by the Part 11 stream.
+
 Scope rules:
 
 - A question is listed only if the applicable specifications, the DASH-IF documents and the
@@ -68,6 +73,7 @@ corresponding parts.
 - **Who can answer.** MPEG (ISOBMFF and DASH).
 - **Affected.** P2 `#producer-reference-time` (Issue), P2-R183. P4 `#ll-adaptation-set` (Issue
   that refers to Part 2; P4-R257 retired). Campaign 8 D-T-05 and ambiguity S-3.
+- **Campaign 10 recommendation.** Keep P2-R183 (open); MPEG package question M-1, with replacement text for both answers. Class (a). Details: [`c10/questions/OQ-01.md`](c10/questions/OQ-01.md).
 
 ### OQ-02 `$Time$` and `$Number$` in one template
 
@@ -87,6 +93,7 @@ corresponding parts.
 - **Who can answer.** MPEG.
 - **Affected.** P2 `#template-variables` (Issue), P2-R211 (P2-R188 retired). P4
   `#ll-adaptation-set`, P4-R101. Register P3/C8, review R23-13.
+- **Campaign 10 recommendation.** Verification task V-08 first: "shall not" (agreed) if ISO/IEC 23009-1 forbids the combination, otherwise "should not" as editor-resolved; MPEG question M-3 only if the text is unclear. dashcheck rejects the combination, the Conformance Software does not, dash.js and Shaka substitute both. Details: [`c10/questions/OQ-02.md`](c10/questions/OQ-02.md).
 
 ### OQ-03 Segment duration together with a SegmentTimeline
 
@@ -100,6 +107,7 @@ corresponding parts.
 - **Who can answer.** MPEG.
 - **Affected.** P2 `#explicit-addressing` (Issue), P2-R212. Review R23-16 and its question Q6
   (first part).
+- **Campaign 10 recommendation.** Raise P2-R212 to "shall not", class agreed, on the DASH-IF Timing Model; the Conformance Software Schematron (l. 188) and dashcheck reject the combination. Class (b); editor decision; V-08 adds the ISO clause. Details: [`c10/questions/OQ-03.md`](c10/questions/OQ-03.md).
 
 ### OQ-04 Subset rule for `@profiles`
 
@@ -117,6 +125,7 @@ corresponding parts.
 - **Who can answer.** MPEG.
 - **Affected.** P2 `#multi-period-profile-signalling`; P3 `#mixed-on-demand`, `#ondemand-profile`.
   Review R23-04; comparison R-5.
+- **Campaign 10 recommendation.** Verification task V-09 (ISO `@profiles` semantics): "shall" (agreed) if confirmed, otherwise editor-resolved "should". Not an MPEG question. New tool-defect candidate T-21. Details: [`c10/questions/OQ-04.md`](c10/questions/OQ-04.md).
 
 ### OQ-05 Mixed on-demand identifier on each Adaptation Set
 
@@ -134,6 +143,7 @@ corresponding parts.
   Adaptation Sets. P3-R028 and P3-R036 ("shall", in `MPD@profiles`) apply.
 - **Who can answer.** DASH-IF IOP TF.
 - **Affected.** P3 `#mixed-on-demand`, `#open-issues`; P3-R028, P3-R036.
+- **Campaign 10 recommendation.** Require `dash-if-mixed` in the same `@profiles` as the structure identifier (extend P3-R028), because IOP v4.3 2.4.2 otherwise prunes every Adaptation Set from the mixed check. Class (b); editor decision. Details: [`c10/questions/OQ-05.md`](c10/questions/OQ-05.md).
 
 ### OQ-06 What the reused on-demand identifier implies
 
@@ -152,6 +162,7 @@ corresponding parts.
   adjust their checks.
 - **Affected.** P3 `#ondemand-profile`; Part 12 statements of P3-R016 to P3-R040; comparison
   question Q3.
+- **Campaign 10 recommendation.** State that the identifier also implies the IOP v4.3 3.2.4 presence rules unless Parts 7 to 9 say otherwise (option B), which matches both tools. Class (b); editor decision. Details: [`c10/questions/OQ-06.md`](c10/questions/OQ-06.md).
 
 ### OQ-07 `prft` flag values
 
@@ -168,6 +179,7 @@ corresponding parts.
 - **Who can answer.** MPEG.
 - **Affected.** P4 `#ll-prft-linkage` (Issue), P4-R258; P2 `#producer-reference-time` P2-R177;
   review R4-15; campaign 8 ambiguity S-6.
+- **Campaign 10 recommendation.** Use the agreed r8 correspondence (0 `encoder`, 24 `captured`) and stop counting 1 as `encoder`; narrowed Issue on `application` (MPEG M-2, low priority). The statement above that GPAC writes 24 is wrong: GPAC writes 0 and 4 (corrected editorially in Part 4, commit a1c5e20). Details: [`c10/questions/OQ-07.md`](c10/questions/OQ-07.md).
 
 ### OQ-08 Which ServiceDescription applies
 
@@ -187,6 +199,7 @@ corresponding parts.
 - **Who can answer.** MPEG; DASH-IF IOP TF.
 - **Affected.** P4 `#ll-client`, `#ll-so-requirements`; P4-R249 to P4-R252; P2-R178. Reviews R4-25
   and REVIEW-P2-P3 Q4.
+- **Campaign 10 recommendation.** Cite DVB-DASH TS 103 285 V1.4.1 10.20.3 (MPD level for the presentation, Period level for that Period, precedence per ISO/IEC 23009-1, verification task V-11); recommend at most one unscoped ServiceDescription per level and no MPD-level `Latency@referenceId` in multi-Period MPDs. dash.js and Shaka read only the MPD level. Details: [`c10/questions/OQ-08.md`](c10/questions/OQ-08.md).
 
 ### OQ-09 Suggested presentation delay against target latency
 
@@ -197,6 +210,7 @@ corresponding parts.
 - **Interim rule.** No rule (Issue).
 - **Who can answer.** MPEG; DASH-IF IOP TF, together with DVB.
 - **Affected.** P4 `#presentation-delay` (Issue), `#ll-client`; review R4-26.
+- **Campaign 10 recommendation.** In low-latency mode at the live edge follow `Latency@target`, otherwise SPD (r8 to DVB 10.20.4; DVB 10.9.2, 10.20.1); matches dash.js. Class (b); editor decision. Details: [`c10/questions/OQ-09.md`](c10/questions/OQ-09.md).
 
 ### OQ-10 Live MPD becoming static at the same URL
 
@@ -212,6 +226,7 @@ corresponding parts.
 - **Who can answer.** MPEG; DASH-IF IOP TF (owners of live2vod).
 - **Affected.** P4 `#live-to-vod-transition` (Issue), P4-R240; P2 `#timing-model-differences`;
   review R4-06.
+- **Campaign 10 recommendation.** Keep P4-R240; add IOP v4.3 4.6.4 as a source of step 3; narrow the Issue to the ISO update constraints (MPEG M-4, low priority). The Issue wording was corrected editorially (commit a1c5e20). Details: [`c10/questions/OQ-10.md`](c10/questions/OQ-10.md).
 
 ### OQ-11 Availability time offset longer than a Segment
 
@@ -225,6 +240,7 @@ corresponding parts.
   defines the permitted effective offset.
 - **Who can answer.** MPEG; DASH-IF IOP TF.
 - **Affected.** P4 `#ll-chunked-as`, P4-R260; review R4-10.
+- **Campaign 10 recommendation.** Settled for the Low-Latency Service Offering by P4-R260 (r8); for Segments shorter than the ATO add a client "should not" that limits the ATO to the Segment duration (GPAC behaviour, DVB 4.2.9). Class (b) for the residual case. Details: [`c10/questions/OQ-11.md`](c10/questions/OQ-11.md).
 
 ### OQ-12 First Period without a start time; live MPDs that are never updated
 
@@ -241,6 +257,7 @@ corresponding parts.
 - **Who can answer.** MPEG; DASH-IF IOP TF.
 - **Affected.** P4 `#live-so-requirements`, `#live-segment-derivation`; P4-R012, P4-R017; reviews
   R4-02 (c), R4-29.
+- **Campaign 10 recommendation.** Add "the first Period shall have `Period@start`" (agreed: IOP v4.3 4.3.2.1 Table 8 and 4.4.2.1 Table 13); keep P4-R017 and its Note. dash.js skips a dynamic first Period without `@start`. Details: [`c10/questions/OQ-12.md`](c10/questions/OQ-12.md).
 
 ### OQ-13 Low-latency client at Period boundaries
 
@@ -252,6 +269,7 @@ corresponding parts.
   Period. The Period-boundary rules of Part 2 apply. There is no specific low-latency rule.
 - **Who can answer.** DASH-IF IOP TF (live and low-latency experts).
 - **Affected.** P4 `#ll-client`; register E-1.
+- **Campaign 10 recommendation.** Continue latency control across Period boundaries, no obligation to react to latency changes within a Period, and the same ServiceDescription parameters across seamless boundaries (DVB 10.20.4, 11.18.3). Class (b); editor decision. Details: [`c10/questions/OQ-13.md`](c10/questions/OQ-13.md).
 
 ### OQ-14 Low-latency profile identifier
 
@@ -265,6 +283,7 @@ corresponding parts.
 - **Who can answer.** The Part 1 editor (identifier list); DASH-IF IOP TF.
 - **Affected.** P4 `#ll-so-general`; Part 1 Annex A (E-P1-3); Part 13 record
   `profile-dashif-low-latency`; register E-2.
+- **Campaign 10 recommendation.** Keep the r8 identifier exactly (with `www.`), because livesim2, the GPAC dasher and the Conformance Software use it; it is not in the DASH-IF registry. Prepare, do not submit, a registry entry; Part 1 erratum E-P1-3. Class (b). Details: [`c10/questions/OQ-14.md`](c10/questions/OQ-14.md).
 
 ## 2. Scope questions
 
@@ -313,6 +332,7 @@ Part 12 revision 0.9; OQ-19 and OQ-20 are settled there (section 4).
 - **Who can answer.** DASH-IF IOP TF (policy).
 - **Affected.** Inventories of Parts 2 to 4 (`agreement: agreed: restates ISO/IEC 23009-1`);
   Part 12 `#conformance-check-classes`; REVIEW-P12 Q4.
+- **Campaign 10 recommendation.** Keep "agreed"; make a check against the cited ISO edition a publication gate for the five specific restatements (P2-R111, R112, R189, R191, R197), extending V-01. Delegations need no check. Class (b), policy. Details: [`c10/questions/OQ-18.md`](c10/questions/OQ-18.md).
 
 ## 4. Questions dropped because the text now settles them
 
@@ -355,6 +375,10 @@ Part 12 revision 0.9; OQ-19 and OQ-20 are settled there (section 4).
 | V-05 | Check the DVB-DASH edition (biblio `DVBDASH`, 2024; r8 cites February 2020) and the DVB clause numbers cited by Part 4, including 10.20.4 | IOPv5 editor | Part 4 biblio; `#ll-dvb`, `#ll-client` |
 | V-06 | Read IOP v4.3 3.10.3.4.2 word by word: did it make every `sidx` field value mandatory, as P3-R031 now does? This is public text (REVIEW-P12 Q7) | IOPv5 editor | P3 `#ondemand-profile`, P3-R031 |
 | V-07 | Resolve the campaign 8 evidence rows that disagree with each other (P12-4-MPD-04, -09, -32, -35; P12-2-MPD-43, -54) before the crosswalk switches to campaign 9 (REVIEW-P12 Q8) | owner of the campaign data | `docs/reconciliation/part12/campaign8/` |
+| V-08 | (Campaign 10) Read the URL-template identifier clause (cited by dashcheck as 5.3.9.4) and the segment-information clause (cited by the Timing Model as 5.3.9.2) of ISO/IEC 23009-1: are `$Time$` with `$Number$` in one `@media`, and `@duration` with a SegmentTimeline, forbidden? (OQ-02, OQ-03) | IOPv5 editor with the licensed text | P2 `#template-variables`, `#explicit-addressing` |
+| V-09 | (Campaign 10) Read the semantics of the common attribute `@profiles` (cited by dashcheck as 5.3.7): is the subset relation a "shall"? (OQ-04) | IOPv5 editor with the licensed text | P2 `#multi-period-profile-signalling` |
+| V-10 | (Campaign 10) Read the ProducerReferenceTimeBox clause of ISO/IEC 14496-12 (cited by r8 as 8.16.5): `flags` values and their meaning (OQ-07) | IOPv5 editor with the licensed text | P4 `#ll-prft-linkage` |
+| V-11 | (Campaign 10) Read the table that DVB-DASH TS 103 285 V1.4.1 10.20.3 cites as "Table 4 of ISO/IEC 23009-1": does it give the precedence of MPD- and Period-level ServiceDescription? (OQ-08) | IOPv5 editor with the licensed text | P4 `#ll-client` |
 
 ## 6. Errata candidates for published documents (not questions)
 
@@ -408,6 +432,7 @@ collaboration proposal (DASH-IF-Conformance#794, dashcheck#26) is pending.
 | T-18 | Conformance Software | The CMAF 7.3.2.2 decode-time continuity check ignores sample durations signalled in `trun` | DASH-IF-Conformance#772 (other reporter) |
 | T-19 | FFmpeg (movenc) | A negative `prft` version 1 `media_time` is written as an unsigned value (2^64 − 1024) (campaign 8 O-11) | not filed |
 | T-20 | GPAC | A 64-bit ProducerReferenceTime `@presentationTime` is truncated when the MPD is rewritten (campaign 8 O-15) | not filed |
+| T-21 | Conformance Software | (Campaign 10) The Schematron `@profiles` subset rules (l. 404, 434, 444) use `contains()` on the whole string, so they accept non-subsets that are substrings and reject valid subsets listed in another order | not filed |
 
 Not defects: the dash.js "union" and Shaka "override" readings of Adaptation Set and
 Representation PRFT (settled for content by P2-R176). Also not defects: livesim2 reusing PRFT
