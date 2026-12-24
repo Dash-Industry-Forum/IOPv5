@@ -281,9 +281,9 @@ the element applies, the `reference_track_ID` of the box is the track of that
 Representation, and the `flags` of the box correspond to `@type`. The
 correspondence used in this edition is taken from implementations, not from the
 text of [[ISOBMFF]] or [[MPEGDASH]], which was not checked: `flags` equal to 0
-or 1 for `encoder` (FFmpeg and GPAC write 0 for the encoder input time; 1 is
-used for the encoder output time) and `flags` equal to 24 for `captured` (the
-value FFmpeg and GPAC write for the capture time).
+or 1 for `encoder` (FFmpeg and GPAC write 0 for the encoder input time; the
+mp4ff library defines 1 as the encoder output time) and `flags` equal to 24 for
+`captured` (the value FFmpeg writes by default for the capture time).
 
 Issue: The ISO/IEC 14496-12 meaning of the `prft` `flags` values, and therefore
 which values correspond to `@type` `encoder` and `captured`, is not confirmed.

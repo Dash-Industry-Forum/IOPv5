@@ -1098,8 +1098,8 @@ are made after clients are expected to have stopped processing MPD updates
 Whether ISO/IEC 23009-1 subjects this last update to its MPD update constraints
 could not be checked (see the Issue below).
 
-Issue: The DASH-IF Timing Model applies the MPD update constraints to every
-change of <code><b>MPD</b>@type</code> to `static` at the same URL; the live2vod feature
+Issue: The DASH-IF Timing Model applies the MPD update constraints to the content
+changes made together with a change of <code><b>MPD</b>@type</code> to `static`; the live2vod feature
 permits all on-demand modifications after the grace period. Whether the update
 constraints of ISO/IEC 23009-1 apply to the update that makes the MPD static is
 open.
