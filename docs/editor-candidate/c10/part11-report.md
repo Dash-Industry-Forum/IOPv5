@@ -4,7 +4,7 @@ Branch `campaign10/part11` (from 04e76b2). Local commits only; nothing pushed.
 
 ## What changed
 
-Commit COMMIT1 (Part 11 revision 0.2 with inventory, validator, examples and handoffs):
+Commit 6882844 (Part 11 revision 0.2 with inventory, validator, examples and handoffs):
 
 - `specs/part11-additional-technologies/`: Part 11 revision 0.2, editor's candidate (was a
   97-line shell with 4 Issue boxes). Trick modes (IOP v4.3 3.2.9, 4.10), thumbnail tiles
@@ -46,7 +46,7 @@ Commit COMMIT1 (Part 11 revision 0.2 with inventory, validator, examples and han
   dash-if-iop-extensions-f5b3b22/` (DASH-IF-IOP specs/cmcd, content-steering, mpd-patch,
   varsub), `public-sources/etsi-ts-103998-v1.1.1/` (PDF and text).
 
-Commit COMMIT2: this report.
+Commit 6882844 also contains a first version of this report; the following commit completes it.
 
 ## Key numbers
 
@@ -71,17 +71,22 @@ Commit COMMIT2: this report.
   - Restart: Part 4 (MPD@availabilityStartTime shall not change in an update); no Part 11 rule;
     Part 4 Note added.
 - Validator codes 17; examples 21; MPD tests 287 of 287; schema tests all as expected.
-- Handoffs: Part 12 27 proposed checks (16 with local codes); Part 13 10 feature rows (2 owned
-  by Part 11, 7 by external specs with Part 11 pointer, 2 Part 10 rows annotated, minus overlap:
-  see the file); Part 10 1 erratum candidate; Part 2 3 items; Part 1/publication 2 items;
+- Handoffs: Part 12 27 proposed checks (16 with local codes); Part 13 11 feature rows (2 owned
+  by Part 11, 7 by external specifications with a Part 11 pointer including a proposed new row
+  mpd-anchors, 2 Part 10 rows annotated); Part 10 1 erratum candidate; Part 2 3 items; Part 1/publication 2 items;
   open questions 3 status updates.
 
 ## Gate results
 
-GATES
+All 15 CI-equivalent gates rc=0 on the tree of 6882844 (run `gates2`): workflows,
+release_gate, restore, links, inventory_check, inventory_tests, part02_inventory, build
+(strict), build_template, mpd (287 of 287), poc, schema (2022 and 2026 editions), mcp,
+part12_catalogue, part13_inventory. A first run (`gates1`) failed poc and part12_catalogue
+(Part 11 codes not in code-links.csv; stale vectors and checks) and part13_inventory (stale
+review); fixed by the code-links rows and the regeneration described above.
 
 Part 11 strict build and template build: warning-free (in the gates). PDF:
-`c10/p11/part11-additional-technologies.pdf` in the scratchpad (PDFPAGES pages).
+`c10/p11/part11-additional-technologies.pdf` in the scratchpad (17 pages, built from the template HTML).
 
 ## Handoffs to other streams
 
