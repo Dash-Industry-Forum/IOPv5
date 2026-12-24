@@ -9,6 +9,12 @@
   references to MPEG-DASH (ISO/IEC 23009-1); normative keywords preserved.
   Fixed 2026-07-28: removed <img /> self-closing slashes, fixed duplicate dfn
   IDs, updated obsolete RFC7232 reference.
+  Editor's candidate 0.5 (2026-12-24, editor directions C, D, E, G): restored
+  the live-specific provisions of the DASH-IF Timing Model and of IOP v4.3
+  clauses 4.3.6, 4.4.3.4-4.4.3.6, 4.7.2-4.7.3 and 4.8.2-4.8.6; general timing
+  rules referenced in Part 2; live-to-VoD conversion from the DASH-IF feature
+  "Conversion of Live Services to VoD" (live2vod). Resolution record:
+  docs/editor-candidate/part04-resolution-log.md.
 -->
 
 # Live Services # {#live-services-clause}
@@ -18,6 +24,11 @@
 Note: This clause is migrated from DASH-IF IOP v4.3 (Live Services) and aligned
 to the current edition of MPEG-DASH [[!MPEGDASH]]. References to specific past
 editions of ISO/IEC 23009-1 have been removed in favour of the current edition.
+The general timing rules (MPD timeline, Period timing, addressing modes, clock
+synchronization, gaps and Segment loss) are specified in
+[Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html) [[DASHIF-IOP5-PART2]]; this clause contains the provisions that
+are specific to dynamic Media Presentations. The sources of the provisions are
+listed in [[#live-sources]].
 
 MPEG-DASH [[!MPEGDASH]] provides several tools to support live services. This
 clause provides requirements and recommendations for both content authoring and
@@ -39,6 +50,36 @@ Representations), a minimum Segment duration of 960 ms (except the final
 Segment of a Period), and a bounded MPD size and structure (see Part 2, "MPD
 Size and Structural Limits"). Alignment notes relevant to specific live
 mechanisms are provided in the clauses below.
+
+## Sources and Status of the Provisions ## {#live-sources}
+
+*This subclause is informative.*
+
+The provisions of this Part are taken from the following sources. Each
+requirement of this Part is recorded with its source in the Part 4 requirement
+inventory (`docs/reconciliation/part04/requirements.yaml`).
+
+- DASH-IF IOP v4.3 [[DASHIF-IOP43]], clause 4 (Live Services), in particular
+    clauses 4.3.6 (live edge), 4.4.3 (MPD updates and last Segment signalling),
+    4.7 (time synchronization) and 4.8 (robust operation). These are agreed
+    DASH-IF provisions; superseded framing (edition-specific interoperability
+    points) is not carried forward.
+- The live-specific provisions of the DASH-IF Timing Model [[DASHIF-TIMING]]
+    (time shift buffer, presentation delay, MPD update constraints, adding and
+    removing content, end of live content, MPD refreshes). The general
+    provisions of the Timing Model are carried by Part 2. The Timing Model
+    publication remains available unchanged; its deprecation is prepared but
+    not performed by this Part.
+- The DASH-IF feature "Conversion of Live Services to VoD" [[DASHIF-LIVE2VOD]]
+    for the live-side procedure in [[#live-to-vod]]. The static MPD that results
+    from the conversion is constrained by Part 2 and
+    [Part 3](https://dashif.org/Guidelines/iop-v5/part03-on-demand.html) [[DASHIF-IOP5-PART3]].
+- For [[#low-latency]], the DASH-IF Change Request "Low-latency Modes for DASH",
+    revision r8 [[DASHIF-LL-R8]]. r8 is publicly available and marked "Agreed" on
+    its cover page; the approving body (beyond the DASH-IF Live Task Force) and
+    an IPR review are not recorded. Contradictions within r8 and between r8 and
+    other sources are resolved in [[#ll-r8-reconciliation]]. Later draft
+    revisions of that Change Request are not used as a source of requirements.
 
 ## Overview: Dynamic and Live Media Presentations ## {#live-overview}
 
@@ -82,14 +123,11 @@ of Segment availability, which forms the basis for live services.
 
 ### Period Timing ### {#live-period-timing}
 
-For a live service (dynamic presentation):
-
-- The first Period <span class=modal-keyword>shall</span> start at or after the zero point of the MPD timeline
-  (with a <code><b>Period</b>@start</code> value of 0 seconds or greater).
-- The last Period <span class=modal-keyword>may</span> have a <code><b>Period</b>@duration</code>, in which case it has a fixed
-  duration. If without <code><b>Period</b>@duration</code>, the last Period in a dynamic
-  presentation has an unlimited duration that may later be shortened by an MPD
-  update.
+For a live service (dynamic presentation), the timing of the first and the last
+Period follows [Part 2, First and last Period timing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#first-last-period-timing):
+the first Period starts at or after the zero point of the MPD timeline, and a
+last Period without <code><b>Period</b>@duration</code> has an unlimited duration that can
+later be shortened by an MPD update.
 
 Note: A Period with an unlimited duration can be converted to fixed duration by
 an MPD update, so even a nominally unlimited duration is effectively constrained
@@ -98,9 +136,35 @@ by the MPD validity duration of the current MPD snapshot.
 These constraints enable live services to start at any point on the MPD timeline
 and support both fixed-duration and open-ended Periods for ongoing live content.
 
-See Part 2 for general period timing rules that apply to all DASH-IF Media
-Presentations. See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]]
-for detailed discussion of the DASH timing model.
+Periods
+added by MPD updates follow the Period connectivity, Period continuity and
+Period splitting rules of
+[Part 2, Period connectivity](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#period-connectivity),
+[Part 2, Period continuity](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#period-continuity) and
+[Part 2, Period splitting](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#period-splitting); no additional signalling is
+defined for live services.
+
+### Live Edge ### {#live-edge}
+
+Detecting the live edge and checking the consistency of an MPD with the Segments
+offered by the service is supported by the following rules [[DASHIF-IOP43]]:
+
+- If the MPD contains <code><b>MPD</b>@publishTime</code> with the value PUBT, all Segments that
+    are available according to [[#live-segment-derivation]] with `NOW` set to
+    PUBT <span class=modal-keyword>shall</span> be available when the MPD is published.
+- If a Representation uses a <b>SegmentTimeline</b> whose last `S` element has a
+    non-negative `@r`, the last Segment described by that <b>SegmentTimeline</b> <span class=modal-keyword>shall</span>
+    have a Segment availability start time earlier than PUBT, and the sum of
+    that Segment availability start time and the Segment duration <span class=modal-keyword>shall</span> be later
+    than PUBT.
+
+A client <span class=modal-keyword>should</span> avoid requesting Segments exactly at their computed Segment
+availability start time, in particular if its synchronization with the server
+clock is uncertain. If the client receives 404 responses for Segments it
+computed as available, it <span class=modal-keyword>should</span> delay its requests slightly and apply
+[[#live-robust-segment-unavailability]]. A service <span class=modal-keyword>may</span> announce Segment
+availability start times with a small safety margin after the time at which the
+Segments are actually published.
 
 ### Segment Availability Timing Model ### {#live-timing-model}
 
@@ -139,8 +203,8 @@ definitions, aligned with ISO/IEC 23009-1, apply:
 <b>MPD information.</b> For a dynamic service without MPD updates: <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span>
 be `dynamic`; <code><b>MPD</b>@mediaPresentationDuration</code> <span class=modal-keyword>shall</span> be present, or the
 <code><b>Period</b>@duration</code> of the last Period <span class=modal-keyword>shall</span> be present; <code><b>MPD</b>@minimumUpdatePeriod</code>
-<span class=modal-keyword>shall not</span> be present. It is recommended to provide <code><b>MPD</b>@timeShiftBufferDepth</code> and
-<code><b>MPD</b>@suggestedPresentationDelay</code>.
+<span class=modal-keyword>shall not</span> be present. <code><b>MPD</b>@timeShiftBufferDepth</code> and
+<code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword>should</span> be provided.
 
 <b>Period information.</b> Each Period *i* is assigned a Period start time in
 wall-clock time (PSwc[i]) and a Period end time in wall-clock time (PEwc[i]),
@@ -158,9 +222,15 @@ determined per ISO/IEC 23009-1:
 is present (and <code><b>SegmentTemplate</b>@duration</code> is not), the <b>SegmentTimeline</b> contains
 `S` elements with `@t` (start time), `@d` (duration), and `@r` (repeat count),
 from which the number and timing of Segments — and hence SAST/SAET and URLs — are
-derived using `@timescale` and any applicable `@availabilityTimeOffset`. A
-negative `@r` repeats until the next `@t` or the Period end. Gaps are possible and
-indicate that no media is present for the gap.
+derived using `@timescale` and the effective `@availabilityTimeOffset`. The use
+of a negative `@r` is constrained by
+[Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing). A gap in the
+<b>SegmentTimeline</b> signals that no media is present for the gap; signalled
+gaps are permitted in live services as specified in
+[Part 2, Gap handling](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-handling), and services that claim the gap-free
+constraint set of
+[Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-free-constraints)<!-- PLACEHOLDER anchor: see docs/editor-candidate/handoff-p4-to-p2.md H-3 -->
+do not use them.
 
 <b>Media time information.</b> Each Media Segment *k* has an earliest presentation
 time (EPT[k,r,i]) and an accurate duration, measured in media presentation time.
@@ -179,14 +249,20 @@ Media Presentation:
 - <code><b>MPD</b>@publishTime</code> <span class=modal-keyword>shall</span> be present and <span class=modal-keyword>shall</span> be updated whenever the MPD content
     changes, so that clients can detect a changed MPD.
 - Where the presentation end time is not known in advance,
-    <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>shall</span> be present; the Period end time of the last
-    Period is then obtained as the sum of `NOW` and <code><b>MPD</b>@minimumUpdatePeriod</code>.
+    <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>shall</span> be present; the content described by
+    the MPD is then valid for the MPD validity duration
+    ([[#live-mpd-snapshot-validity]]).
 
 Content <span class=modal-keyword>may</span> be offered as a single Period or as multiple Periods (for example for
 ad insertion opportunities, program changes, or operational purposes). Segment
 information <span class=modal-keyword>may</span> be provided using <b>SegmentTemplate</b> with `@duration`, or using
 <b>SegmentTemplate</b> with `SegmentTimeline`.
 
+Note: A dynamic Media Presentation that is never updated and has no known end
+(no <code><b>MPD</b>@minimumUpdatePeriod</code>, no <code><b>MPD</b>@mediaPresentationDuration</code> and no
+`@duration` of the last Period) is permitted by the Timing Model
+[[DASHIF-TIMING]] but is not supported by this Part. A service that does not
+intend to update the MPD can signal a large <code><b>MPD</b>@minimumUpdatePeriod</code>.
 
 ### Availability Window ### {#availability-window}
 
@@ -197,8 +273,11 @@ continuously become available and stop being available with the passage of time.
 
 An <dfn export id="dfn-availability-window">availability window</dfn> is a time span on the MPD timeline that
 determines which Media Segments clients can expect to be available. Each Adaptation
-Set has its own availability window. Services <span class=modal-keyword>shall not</span> define MPD attributes
-that affect the availability window on the Representation level.
+Set has its own availability window. The MPD attributes that affect the
+availability window (<code><b>MPD</b>@timeShiftBufferDepth</code> and the effective
+`@availabilityTimeOffset` and `@availabilityTimeComplete`) <span class=modal-keyword>shall</span> have the same
+effective value for every Representation of an Adaptation Set, and <span class=modal-keyword>should</span> be
+signalled on the Adaptation Set level or above.
 
 <figure>
   <img src="Images/AvailabilityWindow.png">
@@ -217,14 +296,24 @@ The availability window is calculated as follows:
 2. Let `AvailabilityWindowStart` be `now - MPD@timeShiftBufferDepth`.
    - If <code><b>MPD</b>@timeShiftBufferDepth</code> is not defined, let `AvailabilityWindowStart`
      be the effective availability start time.
-3. Let `TotalAvailabilityTimeOffset` be the sum of all `@availabilityTimeOffset`
-   values that apply to the Adaptation Set, either via <b>SegmentBase</b>,
-   <b>SegmentTemplate</b>, or <b>BaseURL</b> elements [[!MPEGDASH]].
+3. Let `TotalAvailabilityTimeOffset` be the effective `@availabilityTimeOffset`
+   of the Representations of the Adaptation Set, determined from the
+   <b>SegmentBase</b>, <b>SegmentTemplate</b>, <b>SegmentList</b> and <b>BaseURL</b>
+   elements as specified in
+   [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)<!-- PLACEHOLDER anchor: see docs/editor-candidate/handoff-p4-to-p2.md H-1 -->
+   [[!MPEGDASH]].
 4. The availability window is the time span from `AvailabilityWindowStart` to
    `now + TotalAvailabilityTimeOffset`.
 
 Media Segments that have their segment end point inside or at the end of the
 availability window are available [[!MPEGDASH]].
+
+Note: If <code><b>MPD</b>@availabilityEndTime</code> is present, no Segment is available after
+that time [[!MPEGDASH]]. `@timeShiftBufferDepth` can also be signalled on the
+Period, Adaptation Set and Representation level in recent editions of
+[[!MPEGDASH]]; this Part uses only <code><b>MPD</b>@timeShiftBufferDepth</code>, and the rule above
+that the availability window is the same for all Representations of an
+Adaptation Set also applies to it.
 
 Clients <span class=modal-keyword>may</span> at any point attempt to acquire any Media Segments that the MPD signals
 as available. Clients <span class=modal-keyword>shall not</span> attempt to acquire Media Segments that the MPD
@@ -268,11 +357,19 @@ Clients <span class=modal-keyword>may</span> present samples from Media Segments
 assuming no other constraints forbid it. Clients <span class=modal-keyword>shall not</span> present samples from Media
 Segments that are entirely outside the time shift buffer.
 
+The start of the time shift buffer <span class=modal-keyword>may</span> be before the start of the first Period,
+for example when the presentation has just started, or when the service uses an
+effectively unlimited time shift buffer.
+
 A dynamic presentation <span class=modal-keyword>shall</span> contain a Period that ends at or overlaps the end
 point of the time shift buffer, except when reaching the end of live content.
+At the end of live content ([[#live-mpd-end]]), the last Period <span class=modal-keyword>may</span> end before
+the end of the time shift buffer.
 
 Clients <span class=modal-keyword>shall not</span> allow seeking into regions of the time shift buffer that are not
 covered by Periods.
+
+Note: This applies both before and after the Periods described by the MPD.
 
 Note: DVB-DASH [[DVBDASH]] requires DVB-DASH Live players to support a minimum
 time shift buffer depth of 4 hours where offered by the service, and defines
@@ -303,6 +400,19 @@ The information required to calculate an optimal presentation delay might not al
 be available to DASH clients. Services <span class=modal-keyword>may</span> define the
 <code><b>MPD</b>@suggestedPresentationDelay</code> attribute to provide a suggested presentation
 delay. Clients <span class=modal-keyword>should</span> use <code><b>MPD</b>@suggestedPresentationDelay</code> when provided by the MPD.
+When <code><b>MPD</b>@suggestedPresentationDelay</code> is used, the client ignores any presentation
+delay that it calculated itself.
+
+The effective time shift buffer is the time span from the start of the time
+shift buffer to `now - PresentationDelay`. Services <span class=modal-keyword>shall not</span> define a value for
+<code><b>MPD</b>@suggestedPresentationDelay</code> that results in an effective time shift buffer of
+negative or zero duration. Clients <span class=modal-keyword>shall</span> constrain seeking to the effective time
+shift buffer. Clients <span class=modal-keyword>shall not</span> attempt to present Media Segments that are entirely
+outside the effective time shift buffer.
+
+Advisement: <code><b>MPD</b>@minBufferTime</code> does not control the presentation delay. It
+describes the permitted jitter of the content encoding [[!MPEGDASH]] and is not
+a substitute for <code><b>MPD</b>@suggestedPresentationDelay</code>.
 
 <figure>
   <img src="Images/WindowInteractions.png">
@@ -310,7 +420,13 @@ delay. Clients <span class=modal-keyword>should</span> use <code><b>MPD</b>@sugg
   presentation delay determines which Media Segments can be presented at any given
   time.</figcaption>
 </figure>
+
 ## Live Service Offering including MPD Updates ## {#live-mpd-updates}
+
+Note: MPD updates by MPD Patch documents [[MPEGDASH]] are not covered by this
+edition. None of the sources of this Part ([[#live-sources]]) specifies their use,
+and no interoperability evidence was available; services that use MPD Patch also
+provide the complete MPD as specified in this clause.
 
 ### Preliminaries ### {#live-updates-preliminaries}
 
@@ -329,11 +445,15 @@ For a live service offering that relies on MPD updates:
 - <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>shall</span> be set to a value consistent with the rate at
     which the timeline is extended and with any change lead time the service
     guarantees.
-- On each change, the service <span class=modal-keyword>shall</span> write a new MPD with an updated
-    <code><b>MPD</b>@publishTime</code>; clients detect the change by comparing publish times.
-- <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>may</span> be set to `0` to indicate that the client <span class=modal-keyword>should</span>
-    revalidate the MPD before requesting each Segment when the timeline is not
-    predictable.
+- On each change, the service writes a new MPD with an updated
+    <code><b>MPD</b>@publishTime</code>, as required by
+    [Part 2, MPD updates](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#mpd-updates); clients detect the change by comparing
+    publish times.
+- <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>may</span> be set to `0` when the timeline is not
+    predictable; the MPD then has no validity after it is retrieved
+    ([[#live-mpd-snapshot-validity]]).
+- The service <span class=modal-keyword>should</span> perform changes well in advance of the time at which clients
+    process the changed information.
 
 Note: MPD updates are the baseline mechanism for live. Additional, lower-latency
 signalling of MPD changes is provided by the segment-based mechanism in
@@ -364,6 +484,40 @@ to signal whether and when the MPD might be updated:
 - Absence of the <code><b>MPD</b>@minimumUpdatePeriod</code> attribute indicates an infinite
     validity (the MPD will never be updated).
 
+In addition to <code><b>MPD</b>@minimumUpdatePeriod</code>, a service <span class=modal-keyword>may</span> signal the MPD validity
+by inband MPD validity expiration events ([[#live-segment-based]]). A client that
+processes these events for the MPD validity ignores
+<code><b>MPD</b>@minimumUpdatePeriod</code> for this purpose. Services <span class=modal-keyword>shall not</span> require clients to
+support inband events; they are an optimization that reduces MPD requests.
+
+### Constraints on MPD Updates ### {#live-mpd-update-constraints}
+
+An MPD update replaces the MPD snapshot that clients have processed. To prevent
+changes of information already processed by clients, the following constraints
+apply to every MPD update of a dynamic Media Presentation [[DASHIF-TIMING]]
+[[DASHIF-IOP43]]:
+
+- <code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>shall not</span> change. Leap-second adjustments are made
+    through the <b>LeapSecondInformation</b> element ([[#live-sync-service]]).
+- <code><b>Period</b>@id</code> and <code><b>Period</b>@start</code> of an existing Period <span class=modal-keyword>shall not</span> change.
+- <code><b>Period</b>@duration</code> of an existing Period <span class=modal-keyword>shall not</span> change, except as permitted
+    by [[#live-mpd-remove-content]] and [[#live-mpd-end]].
+- <code><b>AdaptationSet</b>@id</code> <span class=modal-keyword>shall</span> be present on every <b>AdaptationSet</b> element.
+- The set of `@id` values of the Adaptation Sets of an existing Period, and the
+    set of `@id` values of the Representations of an existing Adaptation Set,
+    <span class=modal-keyword>shall not</span> change; the relative order of these elements <span class=modal-keyword>shall not</span> change.
+- Changes of the Segment references of an existing Period, including changes of
+    the <b>SegmentTimeline</b>, <span class=modal-keyword>shall</span> follow
+    [Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing) and
+    [[#live-mpd-add-content]] and [[#live-mpd-remove-content]].
+
+Clients <span class=modal-keyword>shall</span> use `@id` to track the identity of Periods, Adaptation Sets and
+Representations across MPD updates, instead of relying on the order of XML
+elements.
+
+Note: DVB-DASH [[DVBDASH]] lists the MPD changes permitted for DVB-DASH
+services; the constraints above are within that list.
+
 ### Adding Content to the MPD ### {#live-mpd-add-content}
 
 [[!MPEGDASH]] allows the following mechanisms for adding content to a dynamic
@@ -381,8 +535,16 @@ Segment references <span class=modal-keyword>shall not</span> be added to any Pe
 </figure>
 
 A live service will typically use a Period with an unlimited duration to
-continuously add new Segment references. An MPD update that adds content <span class=modal-keyword>may</span> be
+continuously add new Segment references. Adding Segment references does not
+change the duration of the last Period. An MPD update <span class=modal-keyword>may</span> add Segment references
+to the last Period and add Periods at the same time. An MPD update that adds content <span class=modal-keyword>may</span> be
 combined with an MPD update that removes content.
+
+With simple addressing (<code><b>SegmentTemplate</b>@duration</code>) or explicit addressing with
+a negative `@r`, a Period can describe a sequence of Segment references that
+extends to the end of the Period. Such a self-extending sequence is equivalent
+to an explicitly defined sequence that extends to the end of the Period; clients
+<span class=modal-keyword>may</span> derive new Segment references from it between MPD updates.
 
 ### Removing Content from the MPD ### {#live-mpd-remove-content}
 
@@ -394,6 +556,8 @@ presentation:
 - One or more Periods <span class=modal-keyword>may</span> be removed entirely from the end of the MPD timeline.
 - Expired Periods and Segment references that no longer overlap the time shift
     buffer <span class=modal-keyword>may</span> be removed from the start of the MPD timeline.
+
+Several of these mechanisms <span class=modal-keyword>may</span> be combined in one MPD update.
 
 Removal of content is only allowed if the content to be removed is expired or not
 yet available to clients and guaranteed not to become available within the MPD
@@ -417,8 +581,15 @@ Segments with a segment start point before or at `EarliestRemovalPoint`.
   highlighted in red).</figcaption>
 </figure>
 
+Services cannot be assumed to determine `EarliestRemovalPoint` perfectly. Clients
+<span class=modal-keyword>shall not</span> fail catastrophically if an MPD update removes media that the client has already buffered; the
+client <span class=modal-keyword>may</span> show an unexpected time shift or a visible transition at the point of
+removal or when it processes the MPD update.
+
 Explicitly defined Segment references (`S` elements) <span class=modal-keyword>shall</span> be removed when they
 have expired (i.e. the segment end point has fallen out of the time shift buffer).
+An `S` element with a non-zero `@r` <span class=modal-keyword>shall not</span> be removed before all Segments it
+describes have expired.
 Periods with their end points before the time shift buffer <span class=modal-keyword>shall</span> be removed.
 
 ### End of Live Content ### {#live-mpd-end}
@@ -427,9 +598,11 @@ Live services can reach a point where no more content will be produced. When an
 MPD is updated to a state that describes the final content of a live service, the
 service <span class=modal-keyword>shall</span>:
 
-- Define a fixed duration for the last Period.
+- Define the end of the Media Presentation, by a <code><b>Period</b>@duration</code> of the last
+    Period or by <code><b>MPD</b>@mediaPresentationDuration</code>.
 - Remove the <code><b>MPD</b>@minimumUpdatePeriod</code> attribute.
-- Cease performing MPD updates.
+- Cease performing MPD updates, except for a change to `static` as specified in
+    [[#live-to-vod]].
 
 This signals to clients that no more content will be added to the MPD.
 
@@ -444,7 +617,39 @@ If the ending live service is to be converted to a static presentation for
 on-demand viewing, the service <span class=modal-keyword>may</span> change <code><b>MPD</b>@type</code> to `static` when
 <code><b>MPD</b>@minimumUpdatePeriod</code> is removed or do so at a later time. Clients <span class=modal-keyword>shall not</span>
 lose track of the playback position if a dynamic presentation becomes a static
-presentation.
+presentation. This applies even if the static presentation extends beyond the
+time shift buffer of the dynamic presentation. The conditions for the change and
+the resulting static MPD are specified in [[#live-to-vod]].
+
+The MPD of a dynamic presentation in which all content has expired, and which is
+not converted to a static presentation, <span class=modal-keyword>should</span> be removed, so that requests for the
+MPD result in a 404 (Not Found) response.
+
+### Signalling the Last Segment ### {#live-mpd-last-segment}
+
+The service <span class=modal-keyword>should</span> signal the end of a Representation, and in particular the last
+Segment that is actually offered, by an MPD update according to
+[[#live-mpd-end]]. When the last Segment offered is earlier than the last Segment
+described by the MPD, for example because the encoder stopped, the service
+<span class=modal-keyword>should</span> signal this by one of the following means [[DASHIF-IOP43]]:
+
+- An MPD update that sets the end of the Media Presentation, or that uses a
+    <b>SegmentTimeline</b> in which the `@r` of the last `S` element is zero or
+    positive.
+- The `lmsg` brand in the last Segment. If `lmsg` is used for a Representation,
+    the `@segmentProfiles` attribute of that Representation <span class=modal-keyword>should</span> include the
+    `lmsg` brand. If `@segmentProfiles` of a Representation includes the `lmsg`
+    brand, the last Segment of the Representation in a Period <span class=modal-keyword>shall</span> carry the
+    `lmsg` brand.
+- A <b>SupplementalProperty</b> descriptor with `@schemeIdUri` set to
+    `http://dashif.org/guidelines/last-segment-number` and `@value` set to the
+    number of the last Segment, in the Adaptation Set or Representation.
+
+A client that receives a 404 response for a Segment after the signalled or
+expected end of a Representation <span class=modal-keyword>shall</span> refresh the MPD before it treats the
+response as an error. A client <span class=modal-keyword>should</span> check Segments for the `lmsg` brand when
+`@segmentProfiles` includes it, and does not request Segments later than one
+that carries the brand.
 
 ### MPD Refreshes ### {#live-mpd-refreshes}
 
@@ -466,7 +671,7 @@ Note: There is no requirement that clients poll for updates at
 wish — this attribute simply defines the MPD validity duration.
 
 Clients using HTTP to perform MPD refreshes <span class=modal-keyword>should</span> use conditional GET requests
-as specified in [[!RFC7232 obsolete]] to avoid unnecessary data transfers when the
+as specified in [[!RFC9110]] to avoid unnecessary data transfers when the
 contents of the MPD do not change between refreshes.
 
 ## MPD- and Segment-based Live Service Offering ## {#live-segment-based}
@@ -516,35 +721,56 @@ present, the service <span class=modal-keyword>shall</span> provide a Media Pres
 - The Segment availability times announced in the MPD <span class=modal-keyword>should</span> be generated from a
     device synchronized to a globally accurate timing source, preferably using
     NTP.
-- The MPD <span class=modal-keyword>should</span> contain at least one <b>UTCTiming</b> element with `@schemeIdUri` set
-    to one of the schemes defined by ISO/IEC 23009-1, namely:
-    - `urn:mpeg:dash:utc:http-xsdate:2014`
-    - `urn:mpeg:dash:utc:http-iso:2014`
-    - `urn:mpeg:dash:utc:http-ntp:2014`
-    - `urn:mpeg:dash:utc:ntp:2014`
-    - `urn:mpeg:dash:utc:http-head:2014`
-    - `urn:mpeg:dash:utc:direct:2014`
-- If the MPD does not contain any <b>UTCTiming</b> element, then the Segments <span class=modal-keyword>shall</span> be
-    available no later than the announced Segment availability time using a
-    globally accurate timing source.
+- The MPD <span class=modal-keyword>shall</span> contain at least one <b>UTCTiming</b> element with `@schemeIdUri` set
+    to one of the schemes permitted by
+    [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync), which also specifies the
+    client behaviour when none of the signalled methods can be used.
+- The time servers referenced by the <b>UTCTiming</b> elements <span class=modal-keyword>shall</span> be accessible to
+    the clients and <span class=modal-keyword>shall</span> provide the time of the source used to generate the
+    Segment availability times [[DASHIF-IOP43]].
 
-Note: The MPD time does not track leap seconds; if a leap second occurs during a
-live service it <span class=modal-keyword>may</span> advance or retard the media against real time. DVB-DASH
-requires support for `http-xsdate` and `http-head`.
+Note: The `urn:mpeg:dash:utc:http-head:2014` scheme depends on the `Date` header
+of the response, which caches can change, and `urn:mpeg:dash:utc:direct:2014`
+carries the time in the MPD itself and is therefore only accurate if the MPD is
+not cached. Schemes for low-latency services are constrained in
+[[#ll-so-requirements]].
+
+The timing of the MPD (<code><b>MPD</b>@availabilityStartTime</code> and the times derived from
+it) is expressed in UTC and does not include leap seconds; the media timeline
+continues without interruption when a leap second occurs. A service that can be
+active across a leap second <span class=modal-keyword>should</span> provide a <b>LeapSecondInformation</b> element, and
+clients <span class=modal-keyword>shall</span> apply the offset it signals when they compute Segment availability
+times. <b>LeapSecondInformation</b> is further constrained for low-latency services in
+[[#ll-so-requirements]].
+
+Note: DVB-DASH requires support for `http-xsdate` and `http-head`.
 
 ### Client Requirements and Guidelines ### {#live-sync-client}
 
 If the Media Presentation is dynamic, or if <code><b>MPD</b>@availabilityStartTime</code> is
 present, the client <span class=modal-keyword>should</span> do the following:
 
-- If the MPD does not contain any <b>UTCTiming</b> element, the client <span class=modal-keyword>should</span> acquire
-    an accurate wall-clock time from its system. The anticipated inaccuracy of the
+- If none of the <b>UTCTiming</b> methods of the MPD can be used, the client <span class=modal-keyword>should</span> report
+    this to the application and use another time source, such as its system
+    clock, only when the application instructs it to do so, as specified in
+    [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync). The anticipated inaccuracy of the
     timing source <span class=modal-keyword>should</span> be taken into account when requesting Segments close to
     their availability-time boundaries.
 - If the MPD contains one or more <b>UTCTiming</b> elements, the client <span class=modal-keyword>should</span> use at
     least one of the announced timing methods to synchronize its clock. The client
-    must not request Segments prior to their Segment Availability Start Time with
+    <span class=modal-keyword>shall not</span> request Segments prior to their Segment Availability Start Time with
     reference to the chosen <b>UTCTiming</b> method.
+- The client <span class=modal-keyword>shall</span> take time zones into account; all times of the MPD and of the
+    time servers are expressed in UTC.
+- The client <span class=modal-keyword>should not</span> query the time servers more often than needed to keep its
+    clock within the accuracy it requires, and <span class=modal-keyword>may</span> choose the accuracy depending
+    on the latency it targets.
+- If the client observes Segment request failures that indicate a clock
+    error, it <span class=modal-keyword>should</span> re-synchronize its clock as specified in
+    [[#live-robust-segment-unavailability]].
+
+Note: DASH-IF IOP v4.3 [[DASHIF-IOP43]], clause 4.7.3, is the source of the
+client rules above.
 
 ## Client Operation, Requirements and Guidelines ## {#live-client}
 
@@ -575,6 +801,88 @@ When joining a live service, the client <span class=modal-keyword>should</span>:
 Note: Detailed low-latency joining, buffer management, and resynchronisation are
 specified in [[#low-latency]].
 
+## Robust Operation ## {#live-robustness}
+
+### General ### {#live-robust-general}
+
+Live services are exposed to failures of the encoder, the packager, the origin
+and the network. This clause collects the means to operate a live service
+robustly [[DASHIF-IOP43]]. The general handling of HTTP responses, redirections
+and Segment loss that applies to all services is specified in
+[Part 2, Segment loss handling](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-loss-handling); the provisions
+below are specific to dynamic Media Presentations.
+
+Services <span class=modal-keyword>shall</span> follow [[#live-robust-segment-unavailability]] to
+[[#live-robust-redundancy]], and clients <span class=modal-keyword>shall</span> implement means to handle
+service offerings that use them.
+
+### HTTP Errors in Live Services ### {#live-robust-http}
+
+The client of a live service reacts to HTTP errors as follows:
+
+- If the client receives a 4xx response for an Initialization Segment or a
+    Media Segment, the resource can be not yet available or no longer
+    available. The client <span class=modal-keyword>should</span> first check that its clock is synchronized
+    ([[#live-sync-client]]); if the clock is believed accurate, or if the error
+    recurs after a correction, the client <span class=modal-keyword>should</span> refresh the MPD.
+- If the client receives a 5xx response, the client <span class=modal-keyword>should</span> refresh the MPD.
+- In both cases, if several <b>BaseURL</b> elements are available, the client <span class=modal-keyword>may</span>
+    request the same content from an alternative location.
+- If the client receives repeated errors for requests of the MPD, it <span class=modal-keyword>may</span>
+    terminate the service.
+
+### Segment Unavailability ### {#live-robust-segment-unavailability}
+
+A service <span class=modal-keyword>should</span> signal that a Segment is unavailable by a 404 (Not Found)
+response. Unless a <b>UTCTiming</b> element is provided in the MPD, the `Date`
+header of the response <span class=modal-keyword>should</span> carry the time of the server, so that a client
+whose clock agrees with that header can conclude that the Segment is lost
+rather than requested too early.
+
+### Encoder and Segmenter Failure ### {#live-robust-encoder-failure}
+
+When the input or the encoder of one or more Representations fails, the service
+<span class=modal-keyword>should</span> apply one of the following means, in the order of preference given
+[[DASHIF-IOP43]]:
+
+1. Offer replacement content (for example a slate) that conforms to the
+    Adaptation Set, if needed in a new Period.
+2. Extend the <b>SegmentTimeline</b> with the Segments that the encoder still
+    produces, and add a new Period when the encoder recovers, following
+    [Part 2, Period connectivity](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#period-connectivity).
+3. Signal a gap in the <b>SegmentTimeline</b> or an early terminated Period
+    (a Period with `@start` and `@duration` for which the media ends before the
+    next Period starts), while the MPD timeline continues. This is permitted by
+    [Part 2, Gap handling](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-handling) but not by the gap-free
+    constraint set of
+    [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-free-constraints)<!-- PLACEHOLDER anchor: see docs/editor-candidate/handoff-p4-to-p2.md H-3 -->.
+
+A client that encounters missing media in a live service advances its
+presentation according to the MPD timeline as specified in
+[Part 2, Gap handling](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-handling).
+
+To avoid the effects of encoder clock drift, the segmenter <span class=modal-keyword>should not</span> be
+synchronized to the encoder clock; Periods added because of drift <span class=modal-keyword>should</span> be
+Period-continuous where possible, and the Segments <span class=modal-keyword>should</span> carry
+ProducerReferenceTime information ([[#ll-prft]]) so that clients can observe
+the drift.
+
+### Redundant Encoders and Origins ### {#live-robust-redundancy}
+
+To support switching between redundant encoders or origins, the service <span class=modal-keyword>should</span>
+use the following means, in the order of preference given:
+
+1. Offer the redundant instances to the client, for example by several
+    <b>BaseURL</b> elements, so that the client can select an available one.
+2. Insert a new Period at the time of the switch, Period-connected or
+    Period-continuous ([[#live-period-timing]]) where the redundant instances
+    produce aligned media.
+3. Publish a new MPD that keeps only the timing continuity of the previous one.
+    This is the least preferred means because clients can lose their position.
+
+Note: IOP v4.3 clauses 4.8.7 and 4.8.8 only required the means of its clauses
+4.8.2 to 4.8.6; they are replaced by the requirement in [[#live-robust-general]].
+
 ## Provisioning of Live Content in On-Demand Mode ## {#live-to-vod}
 
 A completed live service <span class=modal-keyword>may</span> be offered subsequently as an on-demand service. In
@@ -583,6 +891,156 @@ timeline is finalised, and <code><b>MPD</b>@minimumUpdatePeriod</code> and live-
 (such as <b>UTCTiming</b> for availability) are removed or adjusted per ISO/IEC
 23009-1.
 
-Issue: Reconcile detailed live-to-VoD conversion guidance with the DASH-IF
-Live-to-VoD guideline and the Part 4 draft; migrate remaining v4.3 detail (trick
-mode for live, reliable/consistent-delay live) in a subsequent pass.
+This clause specifies the live-side procedure of the conversion. It is based on
+the DASH-IF feature "Conversion of Live Services to VoD" [[DASHIF-LIVE2VOD]].
+The resulting static MPD <span class=modal-keyword>shall</span> conform to
+[Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html) and to the on-demand constraints of
+[Part 3](https://dashif.org/Guidelines/iop-v5/part03-on-demand.html).
+
+### Scenarios ### {#live-to-vod-scenarios}
+
+*This subclause is informative.*
+
+The conversion reuses the Segments of the live service, and in most cases its
+MPD with modifications, so that cached Segments remain usable. Problems of the
+live distribution can be corrected (for example by accurate Segment durations
+or by signalling unavailable Segments), and the content can be augmented, for
+example with ads. The on-demand content is a time window of the live
+presentation: it starts at the media presentation time <em>T<sub>0</sub></em>
+in the live Period <em>P<sub>0</sub></em>, and ends at the media presentation
+time <em>T<sub>1</sub></em> in the live Period <em>P<sub>1</sub></em>, which is
+<em>P<sub>0</sub></em> or a later Period. Three scenarios are distinguished:
+
+- A scheduled and bounded live service, such as a sports event, is offered on
+    demand after it ends ([[#live-to-vod-scheduled]]).
+- A time window is extracted from a continuous (for example 24/7) live service.
+- A live service is transitioned to on demand at the same MPD URL
+    ([[#live-to-vod-transition]]).
+
+### Content Offering ### {#live-to-vod-offering}
+
+When a live service is offered on demand, the following applies:
+
+- The Segments of the live service <span class=modal-keyword>should</span> be reused, at the same URLs, for
+    the on-demand service.
+- The on-demand MPD is derived from the live MPD: <code><b>MPD</b>@type</code> is `static`;
+    <code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>may</span> be removed, kept, or set to a later
+    time (for example the latest Segment availability time of the live
+    service); <code><b>MPD</b>@timeShiftBufferDepth</code> and <code><b>MPD</b>@minimumUpdatePeriod</code>
+    <span class=modal-keyword>should not</span> be present.
+- The Period structure <span class=modal-keyword>may</span> be kept or changed. Periods that were only added
+    for ad insertion opportunities and are signalled as Period-continuous are
+    preferably merged; Periods added for ad insertion are preferably placed at
+    Segment boundaries of the video Adaptation Sets.
+- The presentation duration is given by <code><b>MPD</b>@mediaPresentationDuration</code> or,
+    if absent, by the start and <code><b>Period</b>@duration</code> of the last Period; when both
+    are present, <code><b>MPD</b>@mediaPresentationDuration</code> takes precedence [[!MPEGDASH]].
+- The static MPD <span class=modal-keyword>should</span> use a <b>SegmentTimeline</b> with the accurate timing of
+    the Segments, including any gaps of the live service, even if the live
+    service used <code><b>SegmentTemplate</b>@duration</code>. The accurate timing can require
+    parsing the Segments (at least up to the `tfdt` box).
+- The same template variables (`$Number$` or `$Time$`) as in the live service
+    <span class=modal-keyword>shall</span> be used, so that the Segment URLs remain the same.
+- <b>InbandEventStream</b> elements for MPD validity expiration events <span class=modal-keyword>should not</span>
+    be present in the static MPD. The `emsg` boxes are not removed from the
+    Segments, since this would change the cached Segments; clients ignore them
+    in the absence of the <b>InbandEventStream</b> element.
+
+The Period timing of the on-demand MPD is derived from the live MPD as follows,
+where *PeriodStart* is the Period start in the live MPD [[!MPEGDASH]]:
+
+- For the first Period <em>P<sub>0</sub></em>: <code><b>Period</b>@start</code> <span class=modal-keyword>shall</span> be
+    removed or set to zero; the `@presentationTimeOffset` of each Adaptation
+    Set <span class=modal-keyword>shall</span> be set to the media presentation time of the first included
+    Segment at <em>T<sub>0</sub></em>, in the `@timescale` of the Adaptation
+    Set; if <em>P<sub>0</sub></em> is also the last Period
+    <em>P<sub>1</sub></em>, its duration <span class=modal-keyword>shall</span> be <em>T<sub>1</sub></em> −
+    <em>T<sub>0</sub></em>, otherwise it <span class=modal-keyword>shall</span> be the *PeriodStart* of the
+    second Period minus <em>T<sub>0</sub></em>.
+- For every further Period except the last, the duration <span class=modal-keyword>shall</span> be the
+    *PeriodStart* of the next Period minus its own *PeriodStart*.
+- For the last Period <em>P<sub>1</sub></em>, if it is not
+    <em>P<sub>0</sub></em>, the duration <span class=modal-keyword>shall</span> be <em>T<sub>1</sub></em>
+    minus its *PeriodStart*.
+- The durations are preferably signalled by <code><b>Period</b>@duration</code> without
+    <code><b>Period</b>@start</code>; <code><b>Period</b>@start</code> <span class=modal-keyword>may</span> be used instead, and the duration of
+    the last Period <span class=modal-keyword>may</span> be signalled by <code><b>MPD</b>@mediaPresentationDuration</code>.
+
+Note: The source text of [[DASHIF-LIVE2VOD]] describes the last Period by
+repeating the rule for the first Period, and describes <em>P<sub>1</sub></em>
+as "not earlier than Period <em>P<sub>1</sub></em>"; the rules above apply the
+evident intent (<em>P<sub>1</sub></em> not earlier than <em>P<sub>0</sub></em>).
+
+### Scheduled and Bounded Live Service ### {#live-to-vod-scheduled}
+
+For a scheduled live service whose live and on-demand offerings start and end
+at the same times, the live MPD <span class=modal-keyword>should</span> set <code><b>MPD</b>@availabilityStartTime</code> to
+the availability time of the first Period and the <code><b>Period</b>@start</code> of the first
+Period to zero. The conversion then requires no change of the Period timing,
+only:
+
+- adding <code><b>MPD</b>@mediaPresentationDuration</code>;
+- removing <code><b>MPD</b>@minimumUpdatePeriod</code>;
+- changing <code><b>MPD</b>@type</code> from `dynamic` to `static`.
+
+These changes <span class=modal-keyword>may</span> be made in one MPD update, or the first two in one update
+and the change of <code><b>MPD</b>@type</code> in a later update.
+
+### Transition at the Same MPD URL ### {#live-to-vod-transition}
+
+In general, and in particular for 24/7 services or when the on-demand service
+starts before the live service ends, the on-demand MPD <span class=modal-keyword>should</span> be published at
+a new MPD URL; the Segments and their URLs are shared. Publishing the static MPD
+at a new URL is also the only way to offer content that has already expired from
+the live service, since the MPD update constraints do not permit expired content
+to become available again ([[#live-mpd-update-constraints]]).
+
+If the MPD URL of the live service is reused:
+
+1. Once the last Segment and the duration of the service are known, the live
+    MPD <span class=modal-keyword>should</span> be updated as specified in [[#live-mpd-end]] by adding
+    <code><b>MPD</b>@mediaPresentationDuration</code> and removing <code><b>MPD</b>@minimumUpdatePeriod</code>.
+    Clients that are playing can then complete playback without further MPD
+    updates.
+2. The service <span class=modal-keyword>may</span> change <code><b>MPD</b>@type</code> to `static` while keeping the Period
+    structure and timing only if the first Period has a <code><b>Period</b>@start</code> of zero
+    and <code><b>MPD</b>@availabilityStartTime</code> is the start of the live presentation
+    ([[#live-to-vod-scheduled]]); this change <span class=modal-keyword>may</span> be made at the same time as
+    step 1.
+3. Otherwise the service <span class=modal-keyword>should not</span> change <code><b>MPD</b>@type</code> or the Period structure
+    before a grace period of <code><b>MPD</b>@minimumUpdatePeriod</code> (of the last MPD that had it)
+    plus <code><b>MPD</b>@maxSegmentDuration</code> has passed after step 1. After the grace
+    period, the service <span class=modal-keyword>may</span> apply all modifications of
+    [[#live-to-vod-offering]].
+
+Content changes made together with the change of <code><b>MPD</b>@type</code> follow the same rules
+as other MPD updates of a dynamic presentation.
+
+### Client Behaviour ### {#live-to-vod-client}
+
+A client that plays an on-demand presentation derived from a live service:
+
+- <span class=modal-keyword>should</span> handle gaps in the <b>SegmentTimeline</b> as specified in
+    [Part 2, Gap handling](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-handling), for example by switching to a
+    Representation without the gap;
+- <span class=modal-keyword>shall</span> ignore `emsg` boxes for which no <b>InbandEventStream</b> element is
+    present in the MPD;
+- <span class=modal-keyword>should</span> start playback at the beginning of a static presentation, unless a
+    start time is selected, for example by an MPD anchor.
+
+A client that accesses a dynamic MPD for the first time <span class=modal-keyword>should</span> start at the
+live edge, unless a start time is selected. If the live edge is close to or
+after the end of the presentation, the client <span class=modal-keyword>should</span> present the last seconds
+of the presentation and refresh the MPD, expecting a change of
+<code><b>MPD</b>@type</code> to `static`. Clients <span class=modal-keyword>should</span> support the change of
+<code><b>MPD</b>@type</code> from `dynamic` to `static` after <code><b>MPD</b>@minimumUpdatePeriod</code> has
+been removed, as long as the Period structure does not change.
+
+Example MPDs for the conversion are provided in
+`examples/live2vod-scheduled-dynamic.mpd` (live MPD during the event),
+`examples/live2vod-scheduled-ended.mpd` (after step 1 of
+[[#live-to-vod-transition]]) and `examples/live2vod-scheduled-static.mpd` (the
+static MPD).
+
+Note: Trick modes for live services and consistent-delay live services of IOP
+v4.3 are not part of this edition.

@@ -1,5 +1,8 @@
 # Part 4: questions for the Working Group
 
+> **Status 2026-12-24 (editor's candidate 0.5):** the questions and contradictions on this page are resolved by the editor directions of 2026-12-24; see `docs/editor-candidate/part04-resolution-log.md` for each item, its resolution and the remaining open questions. This page is kept as the record of the analysis.
+
+
 Nothing on this page is decided. The specification text contains none of the open r8 wording, except where a question says "restored". The numbers `LL...` are the lines in `requirements-r8.csv`.
 
 Order of importance: P1, P2, P3, then the others.

@@ -9,6 +9,11 @@
   Reconciled 2026-12-21 with the DASH-IF change request "Low-Latency Modes for
   DASH", r8 (2020-03-27): lost requirements of r8 clauses 9.X.3 to 9.X.6 are
   restored with r8's words. Every difference is in docs/reconciliation/part04/.
+  Editor's candidate 0.5 (2026-12-24, editor directions D, E and G): r8
+  contradictions resolved (see #ll-r8-reconciliation), availability rules for
+  chunked delivery, presentation latency computation, ProducerReferenceTime
+  placement and linkage, service description placement, latency control and
+  failover restored. Record: docs/editor-candidate/part04-resolution-log.md.
 -->
 
 # Low-Latency Live Services # {#low-latency}
@@ -45,6 +50,37 @@ consistency:
 
 Start-up delay requirements are typically in the range of 1–2 seconds.
 
+## Sources and Reconciliation of r8 ## {#ll-r8-reconciliation}
+
+*This subclause is informative.*
+
+This clause is based on the DASH-IF Change Request "Low-latency Modes for DASH",
+revision r8 [[DASHIF-LL-R8]], published by DASH-IF and marked "Agreed" on its
+cover page. Its approving body (beyond the DASH-IF Live Task Force) and an IPR
+review are not recorded; the provisions taken from r8 are recorded as such in the
+Part 4 requirement inventory. Later draft revisions of the Change Request are not
+used as a source of requirements.
+
+The following contradictions in r8, and between r8 and the other sources of this
+Part, are resolved as shown:
+
+<table class="data">
+<thead><tr><th>Topic</th><th>r8 text</th><th>Resolution in this Part</th></tr></thead>
+<tbody>
+<tr><td>Presentation time anchor (9.X.5 item 4)</td><td>PTA is "@presentationTime minus @presentationTimeOffset", but the worked example uses PTA = @presentationTimeOffset</td><td>PTA is @presentationTime; the example then gives 3.5 s ([[#ll-client]])</td></tr>
+<tr><td>Wall-clock anchor formula (9.X.6.2.3)</td><td>WCA = WC + (PT − PTO), without timescale</td><td>WCA = WC − (PT − PTO)/TS ([[#ll-prft]])</td></tr>
+<tr><td>`prft` flags (9.X.6.2.3)</td><td>flags 8 and 16 stated both for encoding time and for capture time</td><td>flags 0: encoder time (`@type` `encoder`); flags 24: capture time (`@type` `captured`) ([[#ll-prft-linkage]])</td></tr>
+<tr><td>Addressing (9.X.4.3 item 3)</td><td>SegmentTimeline with "`$Number$` and `$Time$`"</td><td>`$Number$` or `$Time$` ([[#ll-adaptation-set]])</td></tr>
+<tr><td>Representation-level availability attributes (9.X.4.5 item 5)</td><td>@availabilityTimeOffset and @availabilityTimeComplete permitted per Representation; the live clause forbade attributes affecting the availability window on Representation level</td><td>The effective values shall be equal for all Representations and should be signalled on Adaptation Set level ([[#availability-window]], [[#ll-chunked-as]])</td></tr>
+<tr><td>@availabilityTimeComplete value (9.X.4.5 item 5, Table 3)</td><td>`FALSE` in the text, `TRUE` in Table 3</td><td>`false` ([[#ll-chunked-as]]); xs:boolean values are written in lower case</td></tr>
+<tr><td>Segment Adaptation Set (9.X.4.4 item 3)</td><td>names @availabilityTimeComplete twice</td><td>@availabilityTimeComplete and @availabilityTimeOffset are absent ([[#ll-segment-as]])</td></tr>
+<tr><td>UTCTiming presence and schemes (9.X.4.2 item 2)</td><td>"shall", three schemes; the earlier live clause "should", six schemes</td><td>"shall" in both clauses; the general list is in Part 2, the low-latency subset in [[#ll-so-requirements]]</td></tr>
+<tr><td>Segment duration variation (9.X.4.3)</td><td>"shall not vary more than indicated in the MPD"</td><td>refers to the simple addressing tolerance of Part 2 ([[#ll-adaptation-set]])</td></tr>
+<tr><td>ProducerReferenceTime level (9.X.4.3 item 1)</td><td>on the Adaptation Set; encoders write it per Representation</td><td>Adaptation Set, or every Representation with the same mapping ([[#ll-adaptation-set]])</td></tr>
+<tr><td>Robustness (9.X.5 items 10 and 11)</td><td>refers to IOP v4.3 clause 4.8 that the draft did not carry</td><td>restored in [[#live-robustness]]</td></tr>
+</tbody>
+</table>
+
 ## Scenario and Architecture ## {#ll-architecture}
 
 A typical workflow is presented in the reference figure. This figure does not
@@ -65,8 +101,8 @@ Presentations:
     the origin server can load the chunks as they are produced (CMAF chunked
     delivery).
 
-Issue: Redraw the source architecture figure as Mermaid/draw.io. Original at
-`Images/dashif-iop-v5-part4-draft-r1-img01.png` (pending triage).
+<!-- Editorial to-do: redraw the source architecture figure as Mermaid/draw.io. Original at
+`Images/dashif-iop-v5-part4-draft-r1-img01.png` (pending triage). -->
 
 ## Definitions ## {#ll-definitions}
 
@@ -111,7 +147,10 @@ compatibility aspects are documented in [[#ll-dvb]].
 A [=Low-Latency Service Offering=] follows these requirements and
 recommendations:
 
-- At least one <b>ServiceDescription</b> element <span class=modal-keyword>shall</span> be present.
+- At least one <b>ServiceDescription</b> element <span class=modal-keyword>shall</span> be present. If the MPD has no
+    <b>ServiceDescription</b> element as a child of the <b>MPD</b> element, every Period
+    <span class=modal-keyword>shall</span> contain one. The <b>ServiceDescription</b> <span class=modal-keyword>should</span> be a child of the <b>MPD</b>
+    element, and `ServiceDescription@id` <span class=modal-keyword>should</span> be present.
 - One or several <b>Scope</b> elements <span class=modal-keyword>may</span> be present. The <b>Scope</b> element specifies
     the scope of the service description element. If present, the service
     description only targets DASH clients within the scope of this descriptor.
@@ -122,13 +161,18 @@ recommendations:
     computed relative to the producer reference time. Target latency <span class=modal-keyword>may</span> be
     [=End-to-End Latency=] or [=Encoder-Display Latency=] as defined in
     [[#ll-introduction]], depending on the type of the producer reference time.
-    The <b>Latency</b> element <span class=modal-keyword>may</span> also contain one of the following parameters:
+    The <b>Latency</b> element <span class=modal-keyword>may</span> also contain one or both of the following parameters:
     - `@max`: The service provider's indication about the maximum presentation
         latency in milliseconds. Indicates a content provider's desire for the
         content not to be presented if the latency exceeds the maximum latency.
     - `@min`: The service provider's indication about minimum presentation
         latency in milliseconds for example to avoid inconsistencies with second
         screen applications, overlays, etc.
+
+    If present, `Latency@referenceId` <span class=modal-keyword>shall</span> be the `@id` of a
+    <b>ProducerReferenceTime</b> element of the MPD. If <b>ProducerReferenceTime</b>
+    elements with different `@type` values are present, `Latency@referenceId`
+    <span class=modal-keyword>should</span> be present.
 - A <b>PlaybackRate</b> element <span class=modal-keyword>may</span> be present to provide a permission on the
     boundaries for this service. If present, it <span class=modal-keyword>shall</span> contain at least one of the
     following:
@@ -148,6 +192,10 @@ recommendations:
     - `urn:mpeg:dash:utc:http-xsdate:2014`
     - `urn:mpeg:dash:utc:http-iso:2014`
     - `urn:mpeg:dash:utc:http-ntp:2014`
+
+    This is a subset of the schemes permitted by
+    [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync), with `http-ntp` added
+    for low-latency services.
 - Low latency content <span class=modal-keyword>should</span> provide a <b>LeapSecondInformation</b> element providing
     correction for leap seconds. When the timing of a future leap second becomes
     known, the <b>LeapSecondInformation</b> element <span class=modal-keyword>should</span> be updated to include
@@ -184,27 +232,68 @@ apply. Service implementation guidelines are provided in
 
 A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
 
-- It <span class=modal-keyword>shall</span> include at least one <b>ProducerReferenceTime</b> element with the
+- It <span class=modal-keyword>shall</span> include at least one <b>ProducerReferenceTime</b> element, either as a
+    child of the <b>AdaptationSet</b> element, or as a child of every
+    <b>Representation</b> element of the Adaptation Set with the same `@type` and the
+    same mapping of presentation time to wall-clock time, with the
     following constraints:
-    - `@id`: provide a unique id for this reference.
+    - `@id`: <span class=modal-keyword>shall</span> be unique within the MPD.
     - `@type`: <span class=modal-keyword>shall</span> be set either to `encoder` or `captured`.
     - A <b>UTCTiming</b> element that is identical to one present in the MPD <span class=modal-keyword>shall</span> be
         present and is used for deriving the value of `@wallClockTime`.
     - `@wallClockTime`: <span class=modal-keyword>shall</span> be present and provide the value at the
-        `@presentationTime`.
-    - `@presentationTime`: <span class=modal-keyword>shall</span> be the value of `@presentationTimeOffset`, if
-        present, or 0 otherwise.
-    - `@inband` <span class=modal-keyword>may</span> be set to `FALSE` or `TRUE`.
+        `@presentationTime`. It <span class=modal-keyword>shall</span> be an `xs:dateTime` value with a time
+        zone, and <span class=modal-keyword>should</span> be expressed in UTC (`Z`), whatever the scheme of the
+        <b>UTCTiming</b> element.
+    - `@presentationTime`: <span class=modal-keyword>should</span> be the value of `@presentationTimeOffset`, if
+        present, or 0 otherwise. The mapping given by `@presentationTime` and
+        `@wallClockTime` <span class=modal-keyword>shall</span> be consistent with the Segments of the
+        Representations, as specified in [[#ll-prft-linkage]].
+    - `@inband` <span class=modal-keyword>may</span> be set to `false` or `true`.
     - For more details refer to [[#ll-prft]].
+- If <b>ProducerReferenceTime</b> elements with the same `@type` are present both on
+    the Adaptation Set and on a Representation of it, they <span class=modal-keyword>shall</span> describe the
+    same mapping of presentation time to wall-clock time.
+- An edit list that shifts the presentation timeline <span class=modal-keyword>should not</span> be used in the
+    Representations of an Adaptation Set that carries <b>ProducerReferenceTime</b>;
+    a shift of the composition times can instead be expressed by the `tfdt` box
+    or by negative composition offsets.
 - A [=Low-Latency Adaptation Set=] <span class=modal-keyword>shall</span> be either a [=Low-Latency Segment
     Adaptation Set=] or a [=Low-Latency Chunked Adaptation Set=].
 - One of the two <span class=modal-keyword>shall</span> be present:
     - the <code><b>SegmentTemplate</b>@duration</code> attribute and the
         <code><b>SegmentTemplate</b>@media</code> with `$Number$`, or
     - the <b>SegmentTimeline</b> element and the <code><b>SegmentTemplate</b>@media</code>
-        with `$Number$` and `$Time$`.
+        with `$Number$` or `$Time$`.
 
-The segment duration <span class=modal-keyword>shall not</span> vary more than indicated in the MPD.
+The segment duration <span class=modal-keyword>shall not</span> vary more than permitted for the addressing mode by [Part 2, Simple addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing) and [Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing).
+
+Issue: It is not established whether the media time of a `prft` box refers to the
+media timeline before or after the edit list of the track, and the applicable
+specifications can be read either way. Until this is clarified, the recommendation
+above avoids edit lists that shift the timeline; conformance checks report both
+readings.
+
+#### Linkage of ProducerReferenceTime and `prft` Boxes #### {#ll-prft-linkage}
+
+A <b>ProducerReferenceTime</b> element and a `prft` box describe the same time
+mapping when the `prft` box is carried in a Segment of a Representation to which
+the element applies, the `reference_track_ID` of the box is the track of that
+Representation, and the `flags` of the box correspond to `@type` as follows:
+`flags` equal to 0 for `encoder` and `flags` equal to 24 for `captured`
+[[MPEGDASH]] [[ISOBMFF]] (clause numbers not checked in this edition).
+
+The consistency of the mapping is evaluated in seconds. With `W` the
+`@wallClockTime`, `P` the `@presentationTime` and `TS` the `@timescale` of the
+Representation, the offset of the element is `W − P/TS`. With `U` the NTP
+timestamp and `m` the media time of a `prft` box, and `TS_m` the timescale of the
+media track, the offset of the box is `U − m/TS_m`. Offsets that describe the same
+mapping differ only by the rounding of the timestamps and by encoder drift.
+
+If `@inband` is `true`, the Representations <span class=modal-keyword>shall</span> carry `prft` boxes with the
+corresponding `flags`, and the boxes <span class=modal-keyword>should</span> describe the same mapping as the
+element. The media time of a `prft` box <span class=modal-keyword>shall not</span> be negative, and version 1
+of the box <span class=modal-keyword>shall</span> be used when the media time can reach 2<sup>32</sup>.
 
 Note: The producer reference time is provided at the start of the Period.
 
@@ -262,7 +351,7 @@ recommendations:
         - The `@dT` is set such that the value normalized by the `@timescale` of the
             Representation is at most the signaled target latency and <span class=modal-keyword>should</span> be
             smaller than half of the signaled target latency.
-        - `@marker` is set to `TRUE`.
+        - `@marker` is set to `true`.
 
         The `@qualityRanking` <span class=modal-keyword>should</span> be used for this Representation with an
         indication that quality is worse than the one of all other Representations.
@@ -282,10 +371,19 @@ recommendations:
         faster random access. In the latter case the `@type` value <span class=modal-keyword>may</span> be set also
         `3`. The `@qualityRanking` <span class=modal-keyword>should</span> be used.
 
-Issue: The rules of the change request r8 (clause 9.X.4.5, item 5) for
-`@availabilityTimeOffset` and `@availabilityTimeComplete` are not included yet. They
-allow both attributes on Representation level, which [[#availability-window]] does not
-permit. The Working Group needs to decide.
+- Every Representation is offered as a low-latency chunked Representation
+    [[DASHIF-LL-R8]]. For this, the effective `@availabilityTimeOffset`
+    ([[#availability-window]]) <span class=modal-keyword>shall</span> be greater than zero, <span class=modal-keyword>shall</span> be smaller
+    than the maximum Segment duration of the Representation, and <span class=modal-keyword>shall</span> be such
+    that the maximum Segment duration minus the effective
+    `@availabilityTimeOffset` is smaller than the target latency; it is the
+    same for every Representation ([[#availability-window]]).
+- The effective `@availabilityTimeComplete` <span class=modal-keyword>shall</span> be `false` for every
+    Representation.
+- `@availabilityTimeOffset` and `@availabilityTimeComplete` <span class=modal-keyword>should</span> be signalled
+    on the <b>SegmentTemplate</b> element of the Adaptation Set, and each of them
+    <span class=modal-keyword>should</span> be signalled on one element only. The effective values follow the
+    rules of [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)<!-- PLACEHOLDER anchor: see docs/editor-candidate/handoff-p4-to-p2.md H-1 -->.
 
 Note: The second option permits downswitching within Segments and Resynchronization
 within Segments. For details on content generation, refer to [[#ll-resync]].
@@ -366,15 +464,38 @@ In the following, more detailed requirements and recommendations are provided,
 assuming a DASH-IF [=Low-Latency Service Offering=] profile. Indications when
 consuming legacy low-latency content are also provided.
 
-Issue: The rules of the change request r8 for the computation of the presentation
-latency (clause 9.X.5, item 4) and for the tolerance to the target latency (item 5a) are
-not included yet. The text of r8 gives two different values for the presentation time
-anchor. The Working Group needs to decide.
+- The client <span class=modal-keyword>shall</span> compute the presentation latency within each Period based on
+    a wall-clock anchor WCA and a presentation time anchor PTA, determined as
+    follows:
+    - If a <b>ProducerReferenceTime</b> element ([[#ll-adaptation-set]]) applies to
+        the Representation: the client <span class=modal-keyword>shall</span> use a <b>UTCTiming</b> element
+        contained in it for clock synchronization; WCA is its `@wallClockTime`; PTA
+        is its `@presentationTime`; and TS is the `@timescale` of the
+        Representation. If `@inband` is `true`, the client <span class=modal-keyword>should</span> use the `prft`
+        boxes of the Segments to re-verify the mapping ([[#ll-prft-linkage]]).
+    - Otherwise (legacy content, [[#ll-legacy]]): WCA is the Period start, i.e.
+        the sum of <code><b>MPD</b>@availabilityStartTime</code> and the start of the Period, and PTA
+        is the `@presentationTimeOffset` of the Representation.
+    - The presentation latency PL, in seconds, of a presentation time PT that is
+        presented at the wall-clock time WC is `PL = (WC − WCA) − (PT − PTA)/TS`.
 
+    Example: With a `@timescale` of 20, `@presentationTimeOffset` and
+    `@presentationTime` of 1000, a `@wallClockTime` of 20:15:00 and a sample
+    with presentation time 4740 presented at 20:18:10.5, PL = 190.5 s −
+    (4740 − 1000)/20 s = 190.5 s − 187 s = 3.5 s.
 - The client <span class=modal-keyword>shall</span> implement means to support the service description functionality
     (either in the DASH client signaled through MPD or by the means of an API,
     precedence is implementation specific). The parameter interpretation is as
     follows:
+    - When consuming in live mode, the client <span class=modal-keyword>should</span> play the content within a
+        tolerance of 500 ms of the target latency, computed as above, taking into
+        account its own capabilities, the network conditions and the past
+        streaming performance. DASH-IF low-latency clients <span class=modal-keyword>should</span> implement the
+        presentation time target and constraints of clause 10.20.4 of the DVB-DASH
+        specification [[DVBDASH]].
+    - The client <span class=modal-keyword>should</span> use the <b>ServiceDescription</b> of the MPD level, or, if
+        there is none, the one of the current Period; a <b>ServiceDescription</b>
+        whose <b>Scope</b> the client does not recognize is ignored.
     - If the max latency is set, the service provider indicates the maximum
         presentation latency in milliseconds. This value indicates a content
         provider's desire for the content not to be presented if the latency exceeds
@@ -431,7 +552,7 @@ anchor. The Working Group needs to decide.
     such an algorithm when requesting Segments of [=Low-Latency Chunked Adaptation
     Set=]s. For more details, refer to [[#ll-client-guidelines]].
 - Clients <span class=modal-keyword>should</span> implement appropriate failover mechanisms to resume to the target
-    latency. For more details, refer to [[#ll-client-guidelines]].
+    latency. For more details, refer to [[#ll-failover]] and [[#live-robustness]].
 - Clients <span class=modal-keyword>should</span> implement the Buffer management and drift avoidance functions as
     defined in clause 10.20.8 of the DVB DASH specification.
 - Clients <span class=modal-keyword>should</span> follow the Content Protection relevant recommendations and
@@ -450,6 +571,12 @@ operate a headend for low-latency distribution.
 
 Note: This clause is a starting point; more information is expected to be added
 over time.
+
+The following recommendations of r8 [[DASHIF-LL-R8]] (clauses 9.X.1, 9.X.6 and
+9.X.7) are kept as guidance: HTTPS is used for all requests; one Representation
+with more frequent random access points can be offered to support fast joining;
+and with `$Time$` addressing, a client relies on the <b>SegmentTimeline</b> rather
+than on nominal Segment durations.
 
 ### Encoding and CMAF Chunk Duration ### {#ll-chunk-duration}
 
@@ -498,8 +625,25 @@ Regardless, whether the inband information is present or not, it is recommended 
 provide information in the MPD for the `@wallClockTime` and the `@presentationTime`.
 
 Note that multiple producer reference time elements <span class=modal-keyword>may</span> be added, for example one to
-support measuring End-to-End Latency (EEL) (`@type="captured"`) and one to measure
-Encoding+Distribution Latency (EDL) (`@type="encoder"`).
+support measuring [=End-to-End Latency=] (EEL) (`@type="captured"`) and one to measure
+[=Encoder-Display Latency=] (EDL) (`@type="encoder"`).
+
+If the Representations carry `prft` boxes, a packager can derive the
+<b>ProducerReferenceTime</b> element from them. A `prft` box with `flags` equal
+to 0 expresses the time at which the sample entered the encoder (`@type`
+`encoder`); a `prft` box with `flags` equal to 24 (8 and 16 set) expresses the
+capture time (`@type` `captured`). To signal the element at the
+`@presentationTimeOffset` (PTO) of the Representation, the packager:
+
+- takes the wall-clock time WC and the presentation time PT of one `prft` box;
+- derives the wall-clock time that corresponds to the PTO as
+    `WCA = WC − (PT − PTO)/TS`, with TS the `@timescale` of the Representation;
+- writes WCA as `@wallClockTime` in `xs:dateTime` format and PTO as
+    `@presentationTime`.
+
+Note: This corrects the formula of r8 (clause 9.X.6.2.3), which adds the
+difference and omits the timescale, and the statement of the `flags` values
+([[#ll-r8-reconciliation]]).
 
 ### Service Description ### {#ll-service-description}
 
@@ -547,8 +691,8 @@ The following is recommended:
 
 ### Fast Switching Adaptation Sets ### {#ll-fast-switching}
 
-Issue: Fast Switching Adaptation Set generation and signalling is for further
-study. Reconciliation against Low-Latency CR r8/r9 (see
+Note: Fast Switching Adaptation Set generation and signalling is not specified in
+this edition. Reconciliation against Low-Latency CR r8/r9 (see
 `rag/reports/reconcile-low-latency-r8-r9.md`) found no new normative construct:
 both CRs specify resynchronization via the existing <b>Resync</b> element (see
 [[#ll-resync]]) rather than a distinct "Addressable Resync Representation". The
@@ -583,13 +727,14 @@ is used.
 
 ### Service Configuration Parameters ### {#ll-config-params}
 
-Issue: Migrate configuration-parameter tables (Table 1–4 in the source) once
-tables are triaged. For [=Low-Latency Segment Adaptation Set=]s, the chunk
-duration is identical to the Segment Duration; the Segment Duration is at most 30%
-of the target latency. For [=Low-Latency Chunked Adaptation Set=]s with multiple
-Representations, if the Segment Duration is larger than 50% of the target
-latency, a Representation is added whose bitrate is identical to the lowest
-bitrate Representation and whose chunks create Resync Marker Points.
+<!-- Editorial to-do: migrate the configuration-parameter tables (Tables 1-4 of r8) once
+tables are triaged; r8 Table 3 "availabilityTimeComplete TRUE" is not carried (see #ll-r8-reconciliation). -->
+For [=Low-Latency Segment Adaptation Set=]s, the chunk duration is identical to
+the Segment Duration, which is at most 50% and preferably at most 30% of the
+target latency ([[#ll-segment-as]]). For [=Low-Latency Chunked Adaptation Set=]s
+with multiple Representations whose Segment Duration is not smaller than the
+target latency, a Representation is added whose bitrate is the lowest of the
+Adaptation Set and whose chunks create Resync Marker Points ([[#ll-chunked-as]]).
 
 #### Example: FFmpeg Configuration #### {#ll-ffmpeg-config}
 
@@ -622,8 +767,7 @@ ffmpeg \
   -frag_type $DURATION \
   -adaptation_sets "id=0,seg_duration=SD[v],frag_duration=CD[v],streams=0,1 id=1,seg_duration=SD[a],frag_type=none,streams=NoSS" \
   -g:v 20 -keyint_min:v 20 -sc_threshold:v 0 -streaming $ASType -ldash $LLDASH -tune zerolatency \
-  -export_side_data $PRFT \
-  -write_prft $PRFT \
+  -write_prft 1 \
   -target_latency ${TargetLatency} \
   -color_primaries ${COLOR} -color_trc ${COLOR} -colorspace ${COLOR} \
   -f dash \
@@ -665,8 +809,8 @@ differences from earlier FFmpeg releases:
   `-use_template`, `-use_timeline`, `-seg_duration`, `-frag_duration`,
   `-frag_type`, and `-adaptation_sets` are all confirmed present in FFmpeg 9.0.
 - `-export_side_data` is a global codec option, not a DASH muxer
-  option, and may not be required for producer reference time signalling when
-  `-write_prft` is used.
+  option; it is not needed for producer reference time signalling when
+  `-write_prft 1` is used and is therefore not in the skeleton.
 - The `-frag_type` parameter accepts enumerated values (`none`, `every_frame`,
   `duration`, `pframes`), not arbitrary strings.
 
@@ -697,8 +841,12 @@ not well-formed XML. FFmpeg signals the URL with the `urn:mpeg:dash:utc:http-xsd
 scheme.
 
 In all examples FFmpeg places the <b>ProducerReferenceTime</b> elements in the
-<b>Representation</b> elements, not in the <b>AdaptationSet</b>. Whether this meets the
-[=Low-Latency Adaptation Set=] requirement of [[#ll-adaptation-set]] is an open question.
+<b>Representation</b> elements, not in the <b>AdaptationSet</b>, with the same mapping in
+every Representation; this meets the [=Low-Latency Adaptation Set=] requirement of
+[[#ll-adaptation-set]]. FFmpeg also places the <b>SegmentTemplate</b>, with
+`@availabilityTimeOffset` and `@availabilityTimeComplete`, in each Representation;
+the values are the same for every Representation, as [[#availability-window]]
+requires, but the recommendation to signal them on the Adaptation Set is not met.
 FFmpeg also does not write the low-latency profile identifier, a <b>PlaybackRate</b>
 element unless `-min_playback_rate`/`-max_playback_rate` are set, a
 <b>LeapSecondInformation</b> element or MPD validity expiration events; these have to be
@@ -708,12 +856,15 @@ added by other workflow components.
 
 This example creates a low-latency DASH stream with 1.5-second segments, 0.5-second
 chunks, and simple `$Number$` addressing. At 30 frames per second a GOP of 45 frames
-makes every Segment start with a key frame:
+makes every Segment start with a key frame. The inputs are read in real time (`-re`):
+without it, FFmpeg produces the media faster than real time, and the
+<b>ProducerReferenceTime</b> and the Segment availability times in the MPD do not
+match the wall-clock time at which the Segments are produced:
 
 <pre>
 ffmpeg -hide_banner -y \
-  -f lavfi -i "testsrc2=size=1280x720:rate=30" \
-  -f lavfi -i "sine=frequency=1000:sample_rate=48000" \
+  -re -f lavfi -i "testsrc2=size=1280x720:rate=30" \
+  -re -f lavfi -i "sine=frequency=1000:sample_rate=48000" \
   -t 10 \
   -c:v libx264 -tune zerolatency -g 45 -keyint_min 45 -sc_threshold 0 \
   -b:v 2000k -maxrate 2200k -bufsize 4000k -pix_fmt yuv420p \
@@ -1067,7 +1218,7 @@ Two backward-compatible reference profiles are described in the source:
 (using `$Time$` and <b>SegmentTimeline</b>). In both, each CMAF fragment generates one
 DASH segment and each CMAF chunk is offered as an HTTP chunk.
 
-Issue: A <b>Broadcast TV Profile</b> extension is explicitly deferred to a future
+Note: A <b>Broadcast TV Profile</b> extension (issue #88) is explicitly deferred to a future
 version in both Low-Latency CR r8 (clause 9.X.6.4.4) and r9; no
 normative text exists to migrate yet. Tracked as future work (see
 `rag/reports/reconcile-low-latency-r8-r9.md`).
@@ -1091,6 +1242,39 @@ If requested to act as a low-latency client, the client is preferably configured
 with the Low-Latency Service Parameters, using parameters from different sources
 of information in priority order (MPD Service Description first, then other MPD
 information such as the legacy service offering, then the client's own logic).
+
+### Latency Control ### {#ll-latency-control}
+
+A low-latency client keeps the presentation latency ([[#ll-client]]) close to
+the target latency of the service description:
+
+- If the latency exceeds the target by more than the tolerance, the client
+    increases the playback rate, within the `PlaybackRate@max` of the service
+    description, or seeks forward to a Resynchronization Point when the
+    difference is too large to be recovered by the playback rate (catch-up).
+- If the latency falls below the target (for example after a buffer refill), or
+    below `Latency@min`, the client decreases the playback rate, within
+    `PlaybackRate@min`.
+- If the latency exceeds `Latency@max`, the client resynchronizes at the live
+    edge, for example by joining at the next Resynchronization Point or the next
+    Segment, and informs the application.
+- Playback rate changes are applied gradually so that they are not perceived,
+    as described for DVB-DASH clients in clause 10.20.6 of [[DVBDASH]].
+
+### Failover ### {#ll-failover}
+
+After a loss of connectivity, a buffer underrun or HTTP errors
+([[#live-robust-http]]), a low-latency client:
+
+- re-synchronizes its clock if the errors indicate a clock error
+    ([[#live-sync-client]]);
+- requests the Segment that contains the live edge and uses the
+    Resynchronization Points ([[#ll-resync]]) to resume close to the target
+    latency instead of presenting stale media;
+- switches to a Representation with lower bandwidth or more frequent
+    Resynchronization Points, if available;
+- refreshes the MPD if the failure persists, since the service can have
+    signalled a new Period or the end of the service ([[#live-mpd-last-segment]]).
 
 ### Connection Bandwidth Estimation ### {#ll-bandwidth}
 

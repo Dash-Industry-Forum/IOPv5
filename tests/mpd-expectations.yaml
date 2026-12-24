@@ -2,6 +2,7 @@
 # {} = accepted without findings. "errors" = must be rejected with exactly these codes.
 # Change an entry only together with a reviewed change to the example or validator.
 validate_part2_core_cmaf_mpd.py:
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
   specs/part02-core-cmaf/examples/invalid-core-cmaf.mpd:
     errors:
     - P2_AS_TYPE_MISSING
@@ -194,10 +195,10 @@ validate_part4_live_mpd.py:
     - P4_LATENCY_TARGET_INVALID
     - P4_PUBLISH_TIME_MISSING
     - P4_TYPE_NOT_DYNAMIC
+    - P4_UTC_TIMING_MISSING
     warnings:
     - P4_AS_TYPE_MISSING
     - P4_SEGMENT_TIMING_MISSING
-    - P4_UTC_TIMING_MISSING
   specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd:
     errors:
     - P4_FIRST_PERIOD_START_NEGATIVE
@@ -229,10 +230,10 @@ validate_part4_live_mpd.py:
     errors:
     - P4_LL_PLAYBACK_RATE_EMPTY
   specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time-representation.mpd:
-    errors:
+    warnings:
     - P4_LL_PRFT_PRESENTATION_TIME
   specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time.mpd:
-    errors:
+    warnings:
     - P4_LL_PRFT_PRESENTATION_TIME
   specs/part04-live-low-latency/examples/per-rule/ll-prft-type-application.mpd:
     errors:
@@ -258,6 +259,54 @@ validate_part4_live_mpd.py:
   specs/part04-live-low-latency/examples/valid-live.mpd: {}
   specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: {}
   specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: {}
+  specs/part04-live-low-latency/examples/live2vod-scheduled-dynamic.mpd: {}
+  specs/part04-live-low-latency/examples/live2vod-scheduled-ended.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/adaptation-set-id-missing.mpd:
+    errors:
+    - P4_ADAPTATION_SET_ID_MISSING
+  specs/part04-live-low-latency/examples/per-rule/availability-on-representation.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+  specs/part04-live-low-latency/examples/per-rule/availability-window-differs.mpd:
+    errors:
+    - P4_AVAILABILITY_WINDOW_DIFFERS
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-not-on-adaptation-set.mpd:
+    warnings:
+    - P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-atc-not-false.mpd:
+    errors:
+    - P4_LL_CHUNKED_ATC_NOT_FALSE
+    warnings:
+    - P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-ato-invalid.mpd:
+    errors:
+    - P4_LL_CHUNKED_ATO_INVALID
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-unknown.mpd:
+    errors:
+    - P4_LL_LATENCY_REFERENCE_UNKNOWN
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-id-not-unique.mpd:
+    errors:
+    - P4_LL_PRFT_ID_NOT_UNIQUE
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-conflict.mpd:
+    errors:
+    - P4_LL_PRFT_MAPPING_CONFLICT
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-differs.mpd:
+    errors:
+    - P4_LL_PRFT_MAPPING_DIFFERS
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-not-on-every-representation.mpd:
+    errors:
+    - P4_LL_ADAPTATION_SET_MISSING
+    - P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-level.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-wall-clock-time-format.mpd:
+    errors:
+    - P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-period.mpd:
+    warnings:
+    - P4_LL_SERVICE_DESCRIPTION_ON_PERIOD
+  specs/part04-live-low-latency/examples/per-rule/suggested-presentation-delay-too-large.mpd:
+    errors:
+    - P4_SUGGESTED_PRESENTATION_DELAY_TOO_LARGE
 validate_part5_scte35_events.py:
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     errors:

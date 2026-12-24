@@ -1,5 +1,8 @@
 # Part 4: gap and contradiction assessment
 
+> **Status 2026-12-24 (editor's candidate 0.5):** the questions and contradictions on this page are resolved by the editor directions of 2026-12-24; see `docs/editor-candidate/part04-resolution-log.md` for each item, its resolution and the remaining open questions. This page is kept as the record of the analysis.
+
+
 Status 2026-12-23. This page brings together the results of the Part 4 reconciliation: the
 requirement inventory ([requirements.yaml](requirements.yaml), [traceability.md](traceability.md)),
 the comparison with change request r8 ([README](README.md), [proposals.md](proposals.md)), the

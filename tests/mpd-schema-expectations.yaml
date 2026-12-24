@@ -86,6 +86,24 @@ files:
     errors:
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Latency@target
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@availabilityTimeOffset
+  specs/part04-live-low-latency/examples/per-rule/adaptation-set-id-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/availability-on-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/availability-window-differs.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-not-on-adaptation-set.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-atc-not-false.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-ato-invalid.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-unknown.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-id-not-unique.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-conflict.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-differs.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-not-on-every-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-level.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-wall-clock-time-format.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-period.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/suggested-presentation-delay-too-large.mpd: valid
+  specs/part04-live-low-latency/examples/live2vod-scheduled-dynamic.mpd: valid
+  specs/part04-live-low-latency/examples/live2vod-scheduled-ended.mpd: valid
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-adaptation-set-missing.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-addressing.mpd: valid
