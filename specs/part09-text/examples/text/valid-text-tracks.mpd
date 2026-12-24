@@ -3,15 +3,18 @@
   <Period id="p0" duration="PT30S">
     <AdaptationSet id="1" contentType="text" mimeType="application/mp4" lang="en" selectionPriority="2">
       <Role schemeIdUri="urn:mpeg:dash:role:2011" value="subtitle"/>
+      <SegmentTemplate timescale="1000" duration="2000" startNumber="1" media="text/$RepresentationID$/$Number$.m4s" initialization="text/$RepresentationID$/init.mp4"/>
       <Representation id="sub-en" bandwidth="12000" codecs="stpp.ttml.im1t"/>
     </AdaptationSet>
     <AdaptationSet id="2" contentType="text" mimeType="application/mp4" lang="de" selectionPriority="1">
       <Accessibility schemeIdUri="urn:mpeg:dash:role:2011" value="caption"/>
       <Role schemeIdUri="urn:mpeg:dash:role:2011" value="caption"/>
+      <SegmentTemplate timescale="1000" duration="2000" startNumber="1" media="text/$RepresentationID$/$Number$.m4s" initialization="text/$RepresentationID$/init.mp4"/>
       <Representation id="cap-de" bandwidth="12000" codecs="wvtt"/>
     </AdaptationSet>
     <AdaptationSet id="3" contentType="video" mimeType="video/mp4">
       <Accessibility schemeIdUri="urn:scte:dash:cc:cea-608:2015" value="CC1=eng;CC3=spa"/>
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
       <Representation id="v1" bandwidth="1000000" codecs="avc1.4d401f"/>
     </AdaptationSet>
   </Period>

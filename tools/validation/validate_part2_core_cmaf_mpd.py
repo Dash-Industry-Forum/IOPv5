@@ -40,7 +40,7 @@ REQUIREMENTS = {
     "P2_STATIC_MUP_PRESENT": ("P2-R113",),
     "P2_STATIC_DYNAMIC_ATTRIBUTE": ("P2-R114",),
     "P2_ADAPTATION_SET_MISSING": ("P2-R004",),
-    "P2_AS_TYPE_MISSING": (),  # ISO/IEC 23009-1: @mimeType on the Adaptation Set or every Representation
+    "P2_AS_TYPE_MISSING": (),  # ISO/IEC 23009-1: @mimeType on the Adaptation Set or every Representation (not @contentType)
     "P2_REPRESENTATION_MISSING": ("P2-R004",),
     "P2_CODECS_MISSING": (),  # ISO/IEC 23009-1 and CMAF codec signalling; P2-R029 is informative
     "P2_BANDWIDTH_INVALID": ("P2-R108",),
@@ -625,9 +625,10 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
     for as_index, adaptation_set in enumerate(descendants(root, "AdaptationSet"), 1):
         label = f"AdaptationSet[{as_index}]"
         reps = children(adaptation_set, "Representation")
-        if not adaptation_set.get("mimeType") and not adaptation_set.get("contentType") and not (
-                reps and all(r.get("mimeType") for r in reps)):
-            add("ERROR", "P2_AS_TYPE_MISSING", f"{label} shall provide @mimeType or @contentType.")
+        if not adaptation_set.get("mimeType") and not (reps and all(r.get("mimeType") for r in reps)):
+            add("ERROR", "P2_AS_TYPE_MISSING",
+                f"{label}: @mimeType shall be present on the Adaptation Set or on every Representation "
+                "(ISO/IEC 23009-1; @contentType does not replace it).")
         if not reps:
             add("ERROR", "P2_REPRESENTATION_MISSING", f"{label} shall contain at least one Representation.")
         period = next(p for p in children(root, "Period") if adaptation_set in list(p))

@@ -43,7 +43,7 @@ A tool covers a statement here when its campaign 8 mapping is <i>covered</i> or 
   <thead>
     <tr><th>Set<th>Vectors<th>Source
   <tbody>
-    <tr><td>repo<td>242<td>example MPDs of Parts 2 to 5 and 9 with expected validator codes
+    <tr><td>repo<td>258<td>example MPDs of Parts 2 to 5 and 9 with expected validator codes
     <tr><td>poc<td>9<td>synthetic on-demand vectors of the proof of concept
     <tr><td>c8<td>118<td>campaign 8 validator comparison vectors (Conformance Software and dashcheck)
 </table>

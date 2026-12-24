@@ -5,7 +5,7 @@
      timeShiftBufferDepth="PT60S" suggestedPresentationDelay="PT6S" minBufferTime="PT2S">
   <Period id="p0" start="PT0S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
-      <SegmentTemplate timescale="90000" media="video/$Time$.m4s" initialization="video/init.mp4">
+      <SegmentTemplate timescale="90000" media="video/$RepresentationID$/$Time$.m4s" initialization="video/$RepresentationID$/init.mp4">
         <SegmentTimeline><S t="0" d="180000" r="149"/></SegmentTimeline>
       </SegmentTemplate>
       <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
@@ -20,7 +20,7 @@
   <Period id="p1" start="PT300S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
       <SupplementalProperty schemeIdUri="urn:mpeg:dash:period-connectivity:2015" value="p0"/>
-      <SegmentTemplate timescale="90000" presentationTimeOffset="27000000" media="video/$Time$.m4s" initialization="video/init.mp4">
+      <SegmentTemplate timescale="90000" presentationTimeOffset="27000000" media="video/$RepresentationID$/$Time$.m4s" initialization="video/$RepresentationID$/init.mp4">
         <SegmentTimeline><S t="27000000" d="180000" r="-1"/></SegmentTimeline>
       </SegmentTemplate>
       <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>

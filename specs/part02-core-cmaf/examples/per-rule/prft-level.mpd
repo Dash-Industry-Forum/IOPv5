@@ -5,7 +5,7 @@
      timeShiftBufferDepth="PT30S" minBufferTime="PT1S">
   <Period id="p0" start="PT0S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
-      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number%05d$.m4s" initialization="video/init.mp4"/>
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number%05d$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
       <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720">
         <ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-01-01T00:00:00Z" presentationTime="0"/>
       </Representation>
