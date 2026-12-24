@@ -26,10 +26,10 @@ the campaign 9 validator comparison. Implementation records in this folder:
 
 | Status | Rows |
 |---|---:|
-| closed-implemented | 74 |
+| closed-implemented | 76 |
 | closed-superseded | 7 |
 | closed-no-change | 7 |
-| open | 7 |
+| open | 5 |
 | **all** | **95** |
 
 Status values:
@@ -210,5 +210,5 @@ One row per review. Each fix is in the review-fix logs, with its anchor, ID, cod
 |---|---|---|---|---|---|---|---|
 | REV-P2P3 (R23-01..R23-20, Q1–Q8) | Review of Part 2 and Part 3 at c8ea0a8 | 20 findings, 8 questions | B, C, D, E, F | closed-implemented | `review-fixes-p2-p3.md` (Part 2 0.5, Part 3 0.4). New: P2-R209 to P2-R215, P3-R039, P3-R040. Rebound: P2-R106, R144, R169, R182, P3-R019, R028, R034, R036 ("should" → "shall") | 16 confirmed, 4 partly. New codes include `P2_EPTDELTA_OUT_OF_RANGE`, `P2_INDEXED_INIT_RANGE_MISSING`, `P2_PERIOD_GAP`; `tests/run_mpd_tests.py` | R23-04, R23-13 and R23-16 were limited to "should" with experimental checks (OQ-02, OQ-03, OQ-04). OQ-05 was found while fixing. Q2, Q7 and Q8 are settled by IOP v4.3 or the exclusion list |
 | REV-P4 (R4-01..R4-32, Q1–Q9) | Review of Part 4 at c8ea0a8 | 32 findings, 9 questions | C, D, E, G | closed-implemented | `review-fixes-p4.md` (Part 4 0.7). New: P4-R270 to P4-R275. Retired: P4-R011, R033, R268. Rebound: P4-R012, R020, R047, R063, R175, R232, R234 | 23 confirmed, 9 partly. New codes include `P4_LIVE_EDGE_TIMELINE`, `P4_TIME_SHIFT_BUFFER_DIFFERS`, `P4_LL_SEGMENT_AVAILABILITY_PRESENT` | Findings that rest only on recalled ISO text got the smallest safe change and one question each (OQ-07 to OQ-12; edit lists stay OQ-01). Q4 (SAET) is settled in P2 `#segment-availability-general` |
-| REV-P12 (R12-01..R12-25, Q1–Q9) | Review of Part 12 at 758338b | 25 findings, 9 questions | H | open | Not implemented at 38b1ca2 (Part 12 is at revision 0.8). No requirement of Parts 2 to 4 depends on it | campaign 9 review files | The findings are framework and data defects: ID stability, the class of revised statements, severity per check, the result vocabulary, vector relations and editions. Questions: OQ-18 to OQ-20 and V-04, V-06, V-07. Q3 and Q5 are settled |
-| CMP-9 (R-1..R-5, Q1–Q3) | Cross-validator comparison at c8ea0a8 (Conformance Software 59d220b, dashcheck 3904445) | 5 suspected repository defects, 3 questions | H | open | R-1/Q1: settled by the P4 `#ll-so-general` Note (R4-31). R-5/Q2: settled by R23-04 (P3-R036 "shall"). R-4: `part12_catalogue.py import-campaign --campaign N --commit SHA` exists | R-2 (incomplete Part 5/9 example MPDs) and R-3 (identical Segment URLs in 9 examples) are not fixed at 38b1ca2 | Q3 is OQ-06. The tool defects are in `OPEN-QUESTIONS.md` section 6 |
+| REV-P12 (R12-01..R12-25, Q1–Q9) | Review of Part 12 at 758338b | 25 findings, 9 questions | H | closed-implemented | Part 12 revision 0.9 (merge 70f1d07): ID ledger, classes, severity per check, finding-to-outcome mapping, result vocabulary with `incomplete`, per-campaign import | `review-fixes-p12.md`; `part12_catalogue.py check` (CI) | All 25 findings confirmed and fixed. Q3 (`Period@profiles`) settled by the schema; Q5 (`sidx` values) settled by IOP v4.3 3.10.3.4.2; Q6 and Q9 settled under direction H (see OPEN-QUESTIONS section 4). Q4 is OQ-18; Q1, Q2, Q8 are verification tasks |
+| CMP-9 (R-1..R-5, Q1–Q3) | Cross-validator comparison at c8ea0a8 (Conformance Software 59d220b, dashcheck 3904445) | 5 suspected repository defects, 3 questions | H | closed-implemented | R-1/Q1: settled by the P4 `#ll-so-general` Note (R4-31). R-2, R-3: example MPDs completed and given distinct Segment URLs (merge 7c94043, `c9-example-fixes.md`). R-4: per-campaign importer; campaign 9 imported (`docs/reconciliation/part12/campaign9/`). R-5/Q2: settled by R23-04 (P3-R036 "shall") | campaign 9 `COMPARISON.md`; P12 crosswalk | Q3 is OQ-06. The tool defects are in `OPEN-QUESTIONS.md` section 7 |

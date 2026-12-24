@@ -45,8 +45,6 @@ corresponding parts.
 | OQ-16 | Where do `#t=` media fragments and restart belong (#77, #82)? | no text | DASH-IF IOP TF |
 | OQ-17 | Does Part 11 cover query and token mechanisms, and how are metadata tracks split with Part 10? | no text | Part 1 editor, DASH-IF IOP TF |
 | OQ-18 | May a requirement that restates ISO/IEC 23009-1 be classed `agreed` without checking the ISO text? | classed agreed, check basis recorded | DASH-IF IOP TF |
-| OQ-19 | Are the changes that editor directions made to "agreed" requirements substantive or editorial? | agreed, revision bumped | DASH-IF IOP TF |
-| OQ-20 | Should the repository validators report class-aware outcomes? | Part 12 proof of concept maps; validators are class-blind | tool maintainers, DASH-IF IOP TF |
 
 ## 1. Technical questions about DASH semantics
 
@@ -303,8 +301,8 @@ corresponding parts.
 
 ## 3. Conformance framework questions (Part 12)
 
-These come from the independent Part 12 review, whose findings R12-01 to R12-25 are not yet
-implemented at 38b1ca2.
+These come from the independent Part 12 review. Its findings R12-01 to R12-25 are implemented in
+Part 12 revision 0.9; OQ-19 and OQ-20 are settled there (section 4).
 
 ### OQ-18 "Agreed" without checking the source
 
@@ -316,33 +314,14 @@ implemented at 38b1ca2.
 - **Affected.** Inventories of Parts 2 to 4 (`agreement: agreed: restates ISO/IEC 23009-1`);
   Part 12 `#conformance-check-classes`; REVIEW-P12 Q4.
 
-### OQ-19 Class of requirements changed by editor directions
-
-- **Question.** About 30 requirements are classed `agreed`, but an editor direction changed their
-  text, so their Part 12 statements went to revision 2. Examples: P3-R017 (`@indexRange` named
-  on `SegmentBase`) and P4-R101 ("and" changed to "or"). Is each change substantive, so that the
-  requirement is editor-resolved? Or is it editorial, so that the revision should not have
-  changed?
-- **Interim rule.** The inventories keep `agreed`, and the catalogue bumps the revision.
-- **Who can answer.** DASH-IF IOP TF (the IOPv5 editor).
-- **Affected.** Part 12 catalogue and the inventories of Parts 2 to 4; findings R12-03 and R12-19;
-  REVIEW-P12 Q6.
-
-### OQ-20 Class-aware validators
-
-- **Question.** Should the repository validators report class-aware outcomes (for example
-  "observation" for an experimental check)? Or should they stay class-blind and leave the
-  mapping to Part 12?
-- **Interim rule.** The Part 12 proof of concept maps outcomes. The Part 5 and Part 9 validators
-  report ERROR for checks that Part 12 classes as experimental.
-- **Who can answer.** Tool maintainers (repository validators); DASH-IF IOP TF.
-- **Affected.** Part 12 `#conformance-check-classes`, `#result-vocabulary`; finding R12-06;
-  REVIEW-P12 Q9.
-
 ## 4. Questions dropped because the text now settles them
 
 | Earlier question (where raised) | Settled by |
 |---|---|
+| OQ-19: class of requirements changed by editor directions (REVIEW-P12 Q6) | Direction H, applied in Part 12 0.9: a substantive change made by an editor direction makes the requirement editor-resolved; editorial rewording keeps it agreed. 22 requirements were reclassified through the annotation files; every agreed statement above revision 1 records its basis, and `part12_catalogue.py check` enforces it |
+| OQ-20: class-aware validators (REVIEW-P12 Q9) | Direction H (validator-independent framework): the repository validators stay class-blind; Part 12 maps findings to outcomes (`tools/conformance/map_findings.py`), so experimental checks give observation, never fail |
+| `Period@profiles` in the schemas (REVIEW-P12 Q3) | The 2022/2026 schema has no `profiles` attribute on `PeriodType`; `per-rule/period-profiles.mpd` is invalid against both pinned editions in `tests/test_mpd_schema.py` |
+| Mandatory `sidx` values (REVIEW-P12 Q5) | IOP v4.3 3.10.3.4.2 fixes `reference_ID`, timescale, `reference_type` = 0, `starts_with_SAP` = 1, `SAP_type` 1 or 2 and `SAP_delta_time` = 0, and leaves the earliest presentation time open; P3-R031 has a public source |
 | UTCTiming scheme rule inside ProducerReferenceTime (D-P2-02 open 1) | P2 `#clock-sync` P2-R165 |
 | UTCTiming in a static MPD with `@availabilityStartTime` (D-P2-02 open 2; Part 13 question 4; `handoff-fix4.md` §2) | P2-R214 and P4-R274, both "should" (IOP v4.3 4.7.2); P3 `#live-to-ondemand` keeps UTCTiming with the start time |
 | Leap seconds for every dynamic presentation (package 3.B) | P4-R208, P4-R269 (Timing Model) |
