@@ -12,16 +12,23 @@ requirement name their basis instead (OTHER_BASIS): a constraint of the MPD sche
 SegmentTemplate and SegmentBase attributes are inherited from Period to Adaptation Set
 to Representation, the lower level winning, as in ISO/IEC 23009-1.
 
-Editor's candidate 0.5 (2026-12-24): UTCTiming is mandatory (P4-R063, D-P2-02); the
-availability attributes have the same effective value for every Representation (P4-R020);
-ProducerReferenceTime may be on the Adaptation Set or on every Representation with the same
-mapping (P4-R094, D-T-01); ServiceDescription may be on MPD or Period level (P4-R249).
+Editor's candidate 0.5 (2026-12-24): UTCTiming is mandatory (P4-R063, D-P2-02); ProducerReferenceTime
+may be on the Adaptation Set or on every Representation with the same mapping (P4-R094, D-T-01);
+ServiceDescription may be on MPD or Period level (P4-R249).
+
+Revision 0.6 (Part 2/4 reconciliation, docs/editor-candidate/p2-p4-consistency.md): rules that
+Part 4 now references in Part 2 keep their finding codes, and the codes name the Part 2 identifier
+as their basis (OTHER_BASIS), with the severity of the Part 2 validator: availability attributes
+(Part 2 P2-R169, P2-R206), ProducerReferenceTime @id, @wallClockTime format, @presentationTime and
+same-mapping rules (P2-R176, P2-R178, P2-R179, P2-R181). ProducerReferenceTime mapping differences
+are warnings in both validators: Part 2 compares within the duration of one sample, which the MPD
+alone does not give, and PRFT_TOLERANCE is the working value of D-T-03. UTCTiming schemes are
+checked against the Part 2 list (P4-R063) and the low-latency subset (P4-R083).
 
 The effective @availabilityTimeOffset of a Representation is computed here as the value of the
 segment information in effect (lowest level wins) plus the values of the BaseURL elements of the
-MPD, Period, Adaptation Set and Representation levels (the reading of the DASH-IF Timing Model).
-Part 2 is to state the rule (docs/editor-candidate/handoff-p4-to-p2.md, H-1); the comparison of
-P4-R020 does not depend on it, because it compares the signalled values level by level.
+MPD, Period, Adaptation Set and Representation levels. Part 2 #availability-time-offset permits
+at most one of them, so that the sum and the lowest-level value agree.
 
 The low-latency checks apply when MPD@profiles contains the low-latency profile
 identifier.
@@ -48,8 +55,7 @@ REQUIREMENTS = {
     "P4_PUBLISH_TIME_MISSING": ("P4-R016",),
     "P4_MINIMUM_UPDATE_PERIOD_MISSING": ("P4-R017",),
     "P4_UTC_TIMING_MISSING": ("P4-R063",),
-    "P4_AVAILABILITY_WINDOW_DIFFERS": ("P4-R020",),
-    "P4_AVAILABILITY_ON_REPRESENTATION": ("P4-R020",),
+    "P4_UTC_TIMING_SCHEME_NOT_PERMITTED": ("P4-R063",),
     "P4_SUGGESTED_PRESENTATION_DELAY_TOO_LARGE": ("P4-R182",),
     "P4_ADAPTATION_SET_ID_MISSING": ("P4-R191",),
     "P4_LL_SERVICE_DESCRIPTION_MISSING": ("P4-R075", "P4-R249"),
@@ -58,15 +64,13 @@ REQUIREMENTS = {
     "P4_LL_LATENCY_REFERENCE_UNKNOWN": ("P4-R251",),
     "P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION": ("P4-R094",),
     "P4_LL_PRFT_MAPPING_DIFFERS": ("P4-R094",),
-    "P4_LL_PRFT_MAPPING_CONFLICT": ("P4-R256",),
-    "P4_LL_PRFT_ID_NOT_UNIQUE": ("P4-R253",),
-    "P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT": ("P4-R254",),
     "P4_LL_CHUNKED_ATO_INVALID": ("P4-R260",),
     "P4_LL_CHUNKED_ATC_NOT_FALSE": ("P4-R261",),
     "P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET": ("P4-R262",),
     "P4_LL_LATENCY_TARGET_MISSING": ("P4-R077",),
     "P4_LL_PLAYBACK_RATE_EMPTY": ("P4-R081",),
-    "P4_LL_LEAP_SECOND_INFORMATION_MISSING": ("P4-R084",),
+    "P4_LL_LEAP_SECOND_INFORMATION_MISSING": ("P4-R208",),
+    "P4_LL_UTC_TIMING_SCHEME": ("P4-R083",),
     "P4_LL_MPD_VALIDITY_EVENTS_MISSING": ("P4-R087",),
     "P4_LL_MPD_VALIDITY_EVENT_VALUE": ("P4-R088",),
     "P4_LL_ADAPTATION_SET_MISSING": ("P4-R089",),
@@ -74,7 +78,6 @@ REQUIREMENTS = {
     "P4_LL_PRFT_TYPE_INVALID": ("P4-R095",),
     "P4_LL_PRFT_UTC_TIMING_MISSING": ("P4-R096",),
     "P4_LL_PRFT_WALL_CLOCK_TIME_MISSING": ("P4-R097",),
-    "P4_LL_PRFT_PRESENTATION_TIME": ("P4-R098",),
     "P4_LL_ADDRESSING": ("P4-R101",),
     "P4_LL_SEGMENT_DURATION_TOO_LONG": ("P4-R107",),
     "P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED": ("P4-R107",),
@@ -88,6 +91,12 @@ PLAUSIBILITY = "validator check, not a Part 4 requirement"
 OTHER_BASIS = {
     "P4_PERIOD_MISSING": SCHEMA,
     "P4_FIRST_PERIOD_START_NEGATIVE": "Part 2 #first-last-period-timing (Part 4 refers to it)",
+    "P4_AVAILABILITY_WINDOW_DIFFERS": "Part 2 P2-R169 #segment-availability-general (Part 4 refers to it)",
+    "P4_AVAILABILITY_ON_REPRESENTATION": "Part 2 P2-R206 #segment-availability-general (Part 4 refers to it)",
+    "P4_LL_PRFT_MAPPING_CONFLICT": "Part 2 P2-R176 #producer-reference-time (Part 4 refers to it)",
+    "P4_LL_PRFT_ID_NOT_UNIQUE": "Part 2 P2-R178 #producer-reference-time (Part 4 refers to it)",
+    "P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT": "Part 2 P2-R179 #producer-reference-time (Part 4 refers to it)",
+    "P4_LL_PRFT_PRESENTATION_TIME": "Part 2 P2-R181 #producer-reference-time (Part 4 refers to it)",
     "P4_AVAILABILITY_TIME_OFFSET_INVALID": SCHEMA,
     "P4_LATENCY_TARGET_INVALID": SCHEMA,
     "P4_ADAPTATION_SET_MISSING": PLAUSIBILITY,
@@ -98,7 +107,19 @@ OTHER_BASIS = {
 DATE_TIME_TZ = re.compile(r"^-?\d{4,}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
 DURATION = re.compile(r"^P(?:(\d+(?:\.\d+)?)Y)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)D)?"
                       r"(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$")
-PRFT_TOLERANCE = 0.002  # seconds; working value of decision D-T-03, not a Part 4 requirement
+PRFT_TOLERANCE = 0.002  # seconds; working value of decision D-T-03, shared with the Part 2 validator
+# UTCTiming schemes: Part 2 #clock-sync (P4-R063) and the low-latency subset (P4-R083)
+PERMITTED_UTC_SCHEMES = {
+    "urn:mpeg:dash:utc:http-xsdate:2014",
+    "urn:mpeg:dash:utc:http-iso:2014",
+    "urn:mpeg:dash:utc:http-head:2014",
+    "urn:mpeg:dash:utc:direct:2014",
+}
+LL_UTC_SCHEMES = {
+    "urn:mpeg:dash:utc:http-xsdate:2014",
+    "urn:mpeg:dash:utc:http-iso:2014",
+    "urn:mpeg:dash:utc:http-ntp:2014",
+}
 NUMBER_ID = re.compile(r"\$Number(%0\d+d)?\$")
 TIME_ID = re.compile(r"\$Time(%0\d+d)?\$")
 
@@ -328,8 +349,16 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
                                         "PlaybackRate shall contain at least one of @max and @min."))
 
     if not children(root, "LeapSecondInformation"):
+        # P4-R208 is a "shall" unless the presentation does not remain accessible across a possible
+        # leap second; the MPD does not tell, so the finding is a warning.
         findings.append(finding("WARNING", "P4_LL_LEAP_SECOND_INFORMATION_MISSING",
-                                "Low-latency content should provide a LeapSecondInformation element."))
+                                "The MPD has no LeapSecondInformation element; it shall be present unless the "
+                                "presentation does not remain accessible across a possible leap second."))
+    for utc in children(root, "UTCTiming"):
+        if utc.get("schemeIdUri", "") not in LL_UTC_SCHEMES:
+            findings.append(finding("ERROR", "P4_LL_UTC_TIMING_SCHEME",
+                                    f"UTCTiming@schemeIdUri {utc.get('schemeIdUri', '')!r} is not one of the "
+                                    f"low-latency schemes {sorted(LL_UTC_SCHEMES)}."))
 
     validity = [e for e in descendants(root, "InbandEventStream") if e.get("schemeIdUri") == MPD_VALIDITY_SCHEME]
     if not validity:
@@ -385,13 +414,15 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
                 rep_offsets = [o for o in rep_offsets if o is not None]
                 as_offsets = [o for o in as_offsets if o is not None]
                 if rep_offsets and max(rep_offsets) - min(rep_offsets) > PRFT_TOLERANCE and not as_prfts:
-                    findings.append(finding("ERROR", "P4_LL_PRFT_MAPPING_DIFFERS",
+                    findings.append(finding("WARNING", "P4_LL_PRFT_MAPPING_DIFFERS",
                                             f"{label}: the Representation-level ProducerReferenceTime elements of @type "
-                                            f"{prft_type} shall describe the same mapping."))
+                                            f"{prft_type} differ by more than the working tolerance "
+                                            f"({PRFT_TOLERANCE * 1000:g} ms); they shall describe the same mapping."))
                 if as_offsets and rep_offsets and max(abs(a - b) for a in as_offsets for b in rep_offsets) > PRFT_TOLERANCE:
-                    findings.append(finding("ERROR", "P4_LL_PRFT_MAPPING_CONFLICT",
+                    findings.append(finding("WARNING", "P4_LL_PRFT_MAPPING_CONFLICT",
                                             f"{label}: Adaptation Set and Representation ProducerReferenceTime of @type "
-                                            f"{prft_type} shall describe the same mapping."))
+                                            f"{prft_type} differ by more than the working tolerance "
+                                            f"({PRFT_TOLERANCE * 1000:g} ms); they shall describe the same mapping."))
             prfts = as_prfts or sum(rep_prfts.values(), [])
             for prft in prfts:
                 prft_label = f"{label}/ProducerReferenceTime@id={prft.get('id')}"
@@ -520,6 +551,18 @@ def validate_mpd(path: Path) -> list[Finding]:
 
     if not children(root, "UTCTiming"):
         findings.append(finding("ERROR", "P4_UTC_TIMING_MISSING", "A live MPD shall contain at least one UTCTiming element."))
+    # http-ntp is permitted in low-latency services (Part 2 #clock-sync). A service is taken as
+    # low-latency if it signals the low-latency profile or a ServiceDescription with a Latency
+    # element on MPD or Period level, the same test as the Part 2 validator.
+    low_latency = LL_PROFILE in split_profiles(root.get("profiles")) or any(
+        children(description, "Latency") for level in [root, *children(root, "Period")]
+        for description in children(level, "ServiceDescription"))
+    for utc in children(root, "UTCTiming"):
+        scheme = utc.get("schemeIdUri", "")
+        if scheme not in PERMITTED_UTC_SCHEMES and not (low_latency and scheme in LL_UTC_SCHEMES):
+            findings.append(finding("ERROR", "P4_UTC_TIMING_SCHEME_NOT_PERMITTED",
+                                    f"UTCTiming@schemeIdUri {scheme!r} is not permitted by Part 2 #clock-sync"
+                                    + ("" if low_latency else " (http-ntp only in low-latency services)") + "."))
 
     spd, tsbd = seconds(root.get("suggestedPresentationDelay")), seconds(root.get("timeShiftBufferDepth"))
     if spd is not None and tsbd is not None and spd >= tsbd:

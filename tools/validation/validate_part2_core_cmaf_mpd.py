@@ -75,7 +75,7 @@ REQUIREMENTS = {
     "P2_UTCTIMING_MISSING_DYNAMIC": ("P2-R026",),
     "P2_UTCTIMING_SCHEME_INVALID": ("P2-R137", "P2-R159", "P2-R165"),
     "P2_DYNAMIC_PUBLISHTIME_MISSING": (),
-    "P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT": (),
+    "P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT": (),  # rule stated in Part 4 (P4-R182, Timing Model statement 53)
     "P2_PERIOD_CONNECTIVITY_CONFLICT": ("P2-R068",),
     "P2_CONNECTIVITY_PERIOD_UNKNOWN": (),  # signalling defined by ISO/IEC 23009-1, described in Part 2
     "P2_CONNECTIVITY_AS_ID_MISSING": ("P2-R147",),
@@ -84,7 +84,8 @@ REQUIREMENTS = {
     "P2_FORBIDDEN_PRESENTATION_DURATION": ("P2-R131",),
     "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE": ("P2-R172", "P2-R173"),  # code kept; rule changed (editor direction D)
     "P2_AVAILABILITY_TIME_COMPLETE_TRUE": ("P2-R174",),
-    "P2_AVAILABILITY_REPRESENTATION_LEVEL": ("P2-R169",),
+    "P2_AVAILABILITY_WINDOW_DIFFERS": ("P2-R169",),
+    "P2_AVAILABILITY_REPRESENTATION_LEVEL": ("P2-R206",),
     "P2_AVAILABILITY_TIME_OFFSET_MULTIPLE": ("P2-R171",),
     "P2_PRFT_LEVEL": ("P2-R175",),
     "P2_PRFT_MAPPING_DIFFERS": ("P2-R175", "P2-R176"),
@@ -123,6 +124,10 @@ GAP_FREE_IDENTIFIER = "http://dashif.org/guidelines/gap-free-v5"
 # xs:dateTime with a time zone indicator (Z or +hh:mm / -hh:mm)
 DATETIME_WITH_ZONE = re.compile(r"^-?\d{4,}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
 AVAILABILITY_ATTRIBUTES = ("availabilityTimeOffset", "availabilityTimeComplete")
+# Working tolerance for comparing ProducerReferenceTime mappings (seconds). Part 2 compares within the
+# duration of one sample, which the MPD alone does not give; 2 ms is the working value of D-T-03, shared
+# with the Part 4 validator. Differences above it are warnings until the tolerance is agreed (D-T-01).
+PRFT_TOLERANCE = 0.002
 DYNAMIC_ONLY = ("timeShiftBufferDepth", "suggestedPresentationDelay")
 
 
@@ -265,8 +270,9 @@ def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
                 add("WARNING", "P2_STATIC_AVAILABILITY_ATTRIBUTE",
                     f"{label}: {local_name(elem.tag)}@{present[0]} should not be present in a static MPD.")
             if any(elem is r for r in rep_level) and once(elem, "rep"):
-                add("ERROR", "P2_AVAILABILITY_REPRESENTATION_LEVEL",
-                    f"{label}: {local_name(elem.tag)}@{present[0]} shall not be given on a Representation-level element.")
+                add("WARNING", "P2_AVAILABILITY_REPRESENTATION_LEVEL",
+                    f"{label}: {local_name(elem.tag)}@{present[0]} should be given on the Adaptation Set level or above, "
+                    "not on a Representation-level element.")
         # at most one @availabilityTimeOffset on the segment information and BaseURL elements of one path
         info = [e for e in elements if local_name(e.tag) != "BaseURL" and e.get("availabilityTimeOffset") is not None]
         bases = [e for e in elements if local_name(e.tag) == "BaseURL" and e.get("availabilityTimeOffset") is not None]
@@ -298,6 +304,41 @@ def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
                 add("WARNING", "P2_AVAILABILITY_TIME_COMPLETE_TRUE",
                     f"{label}: {local_name(elem.tag)}@availabilityTimeComplete='true' is the default and should not be "
                     "signalled.")
+
+
+def effective_availability(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
+                           rep: ET.Element) -> tuple[float, str]:
+    """Effective (@availabilityTimeOffset, @availabilityTimeComplete) of a Representation.
+
+    The offset is the value of the lowest segment information element that gives it plus the values
+    of the BaseURL elements that apply (the same reading as the Part 4 validator; under P2-R171 at
+    most one of them is present). The completeness is the value of the lowest element that gives
+    it, 'true' by default."""
+    elements = applying_elements(root, period, adaptation_set, rep)
+    info = [e for e in elements if local_name(e.tag) != "BaseURL" and e.get("availabilityTimeOffset") is not None]
+    ato = (ato_value(info[-1].get("availabilityTimeOffset")) or 0.0) if info else 0.0
+    for level in (root, period, adaptation_set, rep):
+        for base in children(level, "BaseURL")[:1]:
+            ato += ato_value(base.get("availabilityTimeOffset")) or 0.0
+    atc = "true"
+    for elem in elements:
+        if elem.get("availabilityTimeComplete") is not None:
+            value = elem.get("availabilityTimeComplete").strip()
+            atc = "false" if value in ("false", "0") else "true"
+    return ato, atc
+
+
+def check_availability_window(root: ET.Element, add) -> None:
+    """P2-R169: the same effective availability values for every Representation of an Adaptation Set."""
+    for p_idx, period in enumerate(children(root, "Period"), 1):
+        for as_idx, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
+            values = {effective_availability(root, period, adaptation_set, r)
+                      for r in children(adaptation_set, "Representation")}
+            if len(values) > 1:
+                shown = ", ".join(f"{ato:g} s/{atc}" for ato, atc in sorted(values))
+                add("ERROR", "P2_AVAILABILITY_WINDOW_DIFFERS",
+                    f"Period[{p_idx}]/AdaptationSet[{as_idx}]: @availabilityTimeOffset and @availabilityTimeComplete "
+                    f"shall have the same effective values for every Representation (found {shown}).")
 
 
 def prft_offset(prft: ET.Element, timescale: int | None) -> float | None:
@@ -367,10 +408,11 @@ def check_prft(root: ET.Element, add) -> None:
                             add("WARNING", "P2_PRFT_PRESENTATION_TIME_NOT_PTO",
                                 f"{label}/Representation[@id='{r.get('id')}']: ProducerReferenceTime@presentationTime="
                                 f"{p.get('presentationTime')} differs from @presentationTimeOffset ({pto}).")
-                if offsets and max(offsets) - min(offsets) > 0.001:
+                if offsets and max(offsets) - min(offsets) > PRFT_TOLERANCE:
                     add("WARNING", "P2_PRFT_MAPPING_DIFFERS",
                         f"{label}: ProducerReferenceTime @type='{t}' mappings differ by "
-                        f"{(max(offsets) - min(offsets)) * 1000:.1f} ms between Representations or levels.")
+                        f"{(max(offsets) - min(offsets)) * 1000:.1f} ms between Representations or levels "
+                        f"(working tolerance {PRFT_TOLERANCE * 1000:g} ms; they shall describe the same mapping).")
 
 
 def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
@@ -395,6 +437,7 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                 f"{local_name(elem.tag)}@presentationDuration shall not be used.")
             break
     check_availability(root, is_dynamic, add)
+    check_availability_window(root, add)
     check_prft(root, add)
     gap_free = GAP_FREE_IDENTIFIER in re.split(r"[,\s]+", root.get("profiles") or "")
     for _elem in descendants(root, "ContentComponent"):
@@ -451,8 +494,9 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         spd = parse_duration_seconds(root.get("suggestedPresentationDelay"))
         tsb = parse_duration_seconds(root.get("timeShiftBufferDepth"))
         if spd is not None and tsb is not None and spd >= tsb:
-            add("WARNING", "P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT",
-                f"MPD@suggestedPresentationDelay ({spd}s) >= MPD@timeShiftBufferDepth ({tsb}s).")
+            add("ERROR", "P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT",
+                f"MPD@suggestedPresentationDelay ({spd}s) >= MPD@timeShiftBufferDepth ({tsb}s): the effective time shift "
+                "buffer would be empty (Part 4 #presentation-delay).")
     else:
         if root.get("minimumUpdatePeriod") is not None:
             add("ERROR", "P2_STATIC_MUP_PRESENT", "MPD@minimumUpdatePeriod shall not be present in a static MPD.")
