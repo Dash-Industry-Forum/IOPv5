@@ -1,7 +1,7 @@
 <pre class=metadata>
 
-Revision: 0.6
-Date: 2026-07-30
+Revision: 0.8
+Date: 2026-12-24
 Title: DASH-IF IOP v5 Part 12: Conformance and Reference Tools
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5
@@ -10,13 +10,13 @@ URL: https://dashif.org/Guidelines/iop-v5/part12-conformance-reference-tools.htm
 Group: dashif
 Editor: Daniel Silhavy, Fraunhofer FOKUS, https://www.linkedin.com/in/daniel-silhavy-21650a129/
 Editor: Thomas Stockhammer, Qualcomm, https://www.linkedin.com/in/stockhammer/
-Abstract: Overview of the DASH-IF conformance and reference tools: the DASH-IF Conformance Validator, the dash.js reference player, the livesim2 live source simulator, and the DASH-IF test assets, together with the contextual interpretation of conformance keywords. Working draft authored in the IOPv5 workspace.
+Abstract: The validator-independent DASH-IF IOP v5 conformance framework (stable statement identifiers, conformance classes, specification editions, shared test vectors, executable checks, result vocabulary, reporting and a crosswalk to the DASH-IF Conformance Software and dashcheck), the contextual interpretation of conformance keywords, and an overview of the DASH-IF conformance and reference tools: the DASH-IF Conformance Validator, dashcheck, the dash.js reference player, the livesim2 live source simulator and the DASH-IF test assets. Editor's candidate authored in the IOPv5 workspace.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F38" target="_blank">Currently open Part 12 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+12%5D%3A+" target="_blank">File a new Part 12 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/38" target="_blank">Part 12 project</a>)
-!Document Status: <strong>Working Draft 0.6</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Editor's candidate 0.8</strong> (editor direction H; not a Working Group agreement).<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
 !Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
-!Key Words: Conformance, Reference Tools, Validator, dash.js, livesim2, Test Assets
+!Key Words: Conformance, Conformance Statements, Test Vectors, Reference Tools, Validator, dashcheck, dash.js, livesim2, Test Assets
 </pre>
 
 <pre class=biblio>
@@ -40,4 +40,8 @@ path: _shared-diagram-style.inc.md
 
 <pre class=include>
 path: 01-conformance.inc.md
+</pre>
+
+<pre class=include>
+path: 02-catalogue-crosswalk.inc.md
 </pre>

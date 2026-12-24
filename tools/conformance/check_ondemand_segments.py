@@ -2,20 +2,25 @@
 """Part 12 proof of concept: on-demand media segment and MPD-against-segment checks.
 
 Usage:
-  python tools/conformance/check_ondemand_segments.py MPD [--json REPORT] [--fail-on draft]
+  python tools/conformance/check_ondemand_segments.py MPD [--json REPORT] [--fail-on fail|warning|all]
 
 For every Representation addressed by SegmentBase (directly or inherited from the Adaptation Set or
 Period), the single Segment named by BaseURL is read from the local file system (relative to the
-MPD; no network access) and checked against the statements in statements.yaml.
+MPD; no network access) and checked against the statements of statements.yaml.
 
-Every result carries the statement ID, the IOPv5 requirement IDs, the agreement status and the open
-decision. Results of statements that are not agreed are reported with outcome "draft-fail", never as
-conformance errors. Exit status: 1 if an agreed statement fails (or any statement, with
---fail-on draft), 2 for unusable input, else 0.
+Every result carries the statement ID and revision, the IOP v5 requirement IDs, the conformance
+class (agreed, editor-resolved with its direction, or experimental) and the part revision the
+statement refers to; class, severity and state come from the Part 12 statement catalogue
+(docs/reconciliation/part12/check-catalogue.csv). Outcomes (Part 12, result vocabulary):
+pass, fail (normative statement of severity error not met), warn (normative, severity warning),
+observation (experimental statement, or a permission, not met: never a conformance failure),
+not-applicable. Exit status: 1 if a result is at or above the --fail-on level (default: fail),
+2 for unusable input, else 0.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 import xml.etree.ElementTree as ET
@@ -29,17 +34,34 @@ import isobmff  # noqa: E402
 
 NS = {"d": "urn:mpeg:dash:schema:mpd:2011"}
 HERE = Path(__file__).resolve().parent
-TOOL_VERSION = "0.1-poc"
+CATALOGUE = HERE.parents[1] / "docs" / "reconciliation" / "part12" / "check-catalogue.csv"
+TOOL_VERSION = "0.2-poc"
+OUTCOMES = ("pass", "fail", "warn", "observation", "not-applicable")
+FAIL_LEVELS = {"fail": {"fail"}, "warning": {"fail", "warn"}, "all": {"fail", "warn", "observation"},
+               "agreed": {"fail"}, "draft": {"fail", "warn", "observation"}}  # agreed, draft: 0.1 names
 
 
 def load_statements() -> dict[str, dict]:
-    return yaml.safe_load((HERE / "statements.yaml").read_text(encoding="utf-8"))["statements"]
+    """statements.yaml (title, basis) merged with the catalogue (class, severity, state, revision)."""
+    stm = yaml.safe_load((HERE / "statements.yaml").read_text(encoding="utf-8"))["statements"]
+    with open(CATALOGUE, encoding="utf-8", newline="") as fh:
+        cat = {r["proposed_statement_id"]: r for r in csv.DictReader(fh)}
+    for sid, st in stm.items():
+        row = cat[sid]
+        st.update({"class": row["agreement_status"], "direction": row["direction"] or None,
+                   "severity": row["severity"], "state": row["statement_state"], "rev": int(row["statement_rev"]),
+                   "refers_to": row["part_revision"]})
+    return stm
 
 
-def is_agreed(agreement: str) -> bool:
-    # agreed-cr (r8) is reported as agreed-cr, kept apart from agreed-published, and counts as
-    # agreed only when the caller asks for it (W0 unresolved).
-    return agreement == "agreed-published"
+def outcome_of(st: dict, ok: bool | None) -> str:
+    if ok is None:
+        return "not-applicable"
+    if ok:
+        return "pass"
+    if st["class"] == "experimental" or st["severity"] not in ("error", "warning"):
+        return "observation"
+    return "fail" if st["severity"] == "error" else "warn"
 
 
 class Report:
@@ -48,21 +70,19 @@ class Report:
 
     def add(self, sid: str, ok: bool | None, where: str, message: str) -> None:
         st = self.statements[sid]
-        if ok is None:
-            outcome = "not-applicable"
-        elif ok:
-            outcome = "pass"
-        else:
-            outcome = "fail" if is_agreed(st["agreement"]) else "draft-fail"
+        if st["state"] != "active":
+            return  # retired statements are listed, not run
         self.results.append({
             "statement": sid,
+            "rev": st["rev"],
             "title": st["title"],
             "requirements": st["requirements"],
-            "agreement": st["agreement"],
-            "decision": st.get("decision"),
+            "class": st["class"],
+            "direction": st["direction"],
+            "refers_to": st["refers_to"],
             "basis": st["basis"],
-            "severity": st["severity"] if outcome == "fail" else ("info" if outcome == "draft-fail" else None),
-            "outcome": outcome,
+            "severity": st["severity"],
+            "outcome": outcome_of(st, ok),
             "location": where,
             "message": message,
         })
@@ -75,6 +95,7 @@ class Report:
 
     def as_dict(self) -> dict:
         return {"tool": "iopv5-part12-poc", "version": TOOL_VERSION, "mpd": self.mpd.name,
+                "catalogue": "docs/reconciliation/part12/check-catalogue.csv",
                 "summary": self.summary(), "results": self.results}
 
 
@@ -119,14 +140,16 @@ def check_representation(rep_report: Report, where: str, data: bytes, segbase: E
     try:
         boxes = isobmff.parse_boxes(data)
     except isobmff.BoxError as e:
-        rep_report.add("P12-3-SEG-01", False, where, f"Segment is not a well-formed box sequence: {e}")
+        for sid in ("P12-2-SEG-05", "P12-3-SEG-01"):
+            rep_report.add(sid, False, where, f"Segment is not a well-formed box sequence: {e}")
         return
     sidx_boxes = [b for b in boxes if b.type == "sidx"]
-    rep_report.add("P12-3-SEG-01", len(sidx_boxes) == 1, where,
-                   f"{len(sidx_boxes)} top-level sidx box(es); expected exactly 1")
+    for sid in ("P12-2-SEG-05", "P12-3-SEG-01"):
+        rep_report.add(sid, len(sidx_boxes) == 1, where,
+                       f"{len(sidx_boxes)} top-level sidx box(es); expected exactly 1")
     if not sidx_boxes:
-        for sid in ("P12-3-SEG-02", "P12-3-SEG-03", "P12-3-SEG-04", "P12-3-SEG-05", "P12-3-SEG-06",
-                    "P12-3-XV-01", "P12-2-XV-01"):
+        for sid in ("P12-2-SEG-06", "P12-3-SEG-02", "P12-3-SEG-03", "P12-3-SEG-04", "P12-3-SEG-05",
+                    "P12-3-SEG-06", "P12-3-XV-01", "P12-2-XV-01"):
             rep_report.add(sid, None, where, "no sidx box")
         return
     try:
@@ -136,18 +159,28 @@ def check_representation(rep_report: Report, where: str, data: bytes, segbase: E
         return
     refs = sidx.references
     hier = [i for i, r in enumerate(refs) if r.reference_type != 0]
-    rep_report.add("P12-3-SEG-02", not hier, where,
-                   "all references point to media" if not hier else f"references {hier} point to another sidx")
+    # P12-2-SEG-06 (P2-R193, should) and P12-3-SEG-02..05 (P3-R031, shall for the on-demand profile)
+    # check the field values of the Part 2 index segment structure.
+    ok_type = not hier
+    rep_report.add("P12-3-SEG-02", ok_type, where,
+                   "reference_type: all references point to media" if not hier
+                   else f"reference_type: references {hier} point to another sidx")
+    rep_report.add("P12-2-SEG-06", not hier, where,
+                   "reference_type: all references point to media" if not hier
+                   else f"reference_type: references {hier} point to another sidx")
     tids, tss = isobmff.track_ids(data, boxes), isobmff.media_timescales(data, boxes)
-    rep_report.add("P12-3-SEG-03", len(tids) == 1 and sidx.reference_id == tids[0], where,
-                   f"sidx reference_ID {sidx.reference_id}; track_ID(s) {tids}")
-    rep_report.add("P12-3-SEG-04", len(tss) == 1 and sidx.timescale == tss[0], where,
-                   f"sidx timescale {sidx.timescale}; mdhd timescale(s) {tss}")
+    for sid in ("P12-3-SEG-03", "P12-2-SEG-06"):
+        rep_report.add(sid, len(tids) == 1 and sidx.reference_id == tids[0], where,
+                       f"reference_ID: sidx {sidx.reference_id}; track_ID(s) {tids}")
+    for sid in ("P12-3-SEG-04", "P12-2-SEG-06"):
+        rep_report.add(sid, len(tss) == 1 and sidx.timescale == tss[0], where,
+                       f"timescale: sidx {sidx.timescale}; mdhd timescale(s) {tss}")
     bad_sap = [i for i, r in enumerate(refs)
                if not (r.starts_with_sap == 1 and r.sap_type in (1, 2) and r.sap_delta_time == 0)]
-    rep_report.add("P12-3-SEG-05", bool(refs) and not bad_sap, where,
-                   f"{len(refs)} subsegment(s); not starting with SAP 1/2 at delta 0: {bad_sap}" if refs
-                   else "sidx has no references")
+    for sid in ("P12-3-SEG-05", "P12-2-SEG-06"):
+        rep_report.add(sid, bool(refs) and not bad_sap, where,
+                       f"SAP: {len(refs)} subsegment(s); not starting with SAP 1/2 at delta 0: {bad_sap}" if refs
+                       else "SAP: sidx has no references")
     # Subsegments: first one starts first_offset bytes after the end of the sidx; together they
     # must reach the end of the file, and each must start with a moof (after optional styp/emsg/prft).
     pos, problems = sidx.end + sidx.first_offset, []
@@ -203,11 +236,13 @@ def run(mpd_path: Path) -> Report:
                     continue  # not indexed addressing; the MPD validator reports P3_ONDEMAND_NOT_INDEXED
                 url = base_url(root, period, aset, rep)
                 if url is None or urlparse(url).scheme not in ("", "file"):
-                    report.add("P12-3-SEG-01", None, where, f"Segment not available locally: {url!r}")
+                    for sid in ("P12-2-SEG-05", "P12-3-SEG-01"):
+                        report.add(sid, None, where, f"Segment not available locally: {url!r}")
                     continue
                 seg = (mpd_path.parent / unquote(urlparse(url).path)).resolve()
                 if not seg.is_file():
-                    report.add("P12-3-SEG-01", None, where, f"Segment file not found: {url}")
+                    for sid in ("P12-2-SEG-05", "P12-3-SEG-01"):
+                        report.add(sid, None, where, f"Segment file not found: {url}")
                     continue
                 check_representation(report, where, seg.read_bytes(), segbase)
     return report
@@ -217,7 +252,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("mpd", type=Path)
     ap.add_argument("--json", type=Path, help="write the report as JSON")
-    ap.add_argument("--fail-on", choices=["agreed", "draft"], default="agreed")
+    ap.add_argument("--fail-on", choices=sorted(FAIL_LEVELS), default="fail",
+                    help="lowest outcome that gives exit status 1 (agreed and draft are the 0.1 names)")
     args = ap.parse_args(argv)
     try:
         report = run(args.mpd)
@@ -225,12 +261,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {e}", file=sys.stderr)
         return 2
     for r in report.results:
-        tag = r["agreement"] + (f", {r['decision']}" if r["decision"] else "")
-        print(f"{r['outcome']:>14}  {r['statement']}  [{tag}]  {r['location']}: {r['message']}")
+        tag = r["class"] + (f" {r['direction']}" if r["direction"] else "") + f", {r['severity']}"
+        print(f"{r['outcome']:>14}  {r['statement']}@{r['rev']}  [{tag}]  {r['location']}: {r['message']}")
     print("summary:", json.dumps(report.summary(), sort_keys=True))
     if args.json:
         args.json.write_text(json.dumps(report.as_dict(), indent=2) + "\n", encoding="utf-8")
-    failing = {"fail"} if args.fail_on == "agreed" else {"fail", "draft-fail"}
+    failing = FAIL_LEVELS[args.fail_on]
     return 1 if any(r["outcome"] in failing for r in report.results) else 0
 
 
