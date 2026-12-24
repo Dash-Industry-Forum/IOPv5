@@ -140,8 +140,8 @@ Judgement: Part 3 can become a short part quickly if it states only what differs
 | Order | Work | Size | Decision |
 |---|---|---|---|
 | 1 | Decide the scope, including the features without a home below | Small | Working Group |
-| 2 | Move thumbnails from v4.3; correct the definition of "tile" (#71), multi-Period use (#106) | Medium | Editor; Working Group for changes |
-| 3 | Move trick modes from v4.3; `@maxPlayoutRate` (#72), variable segment durations (#31) | Medium | Editor; Working Group for changes |
+| 2 | Move thumbnails from v4.3; correct the definition of "tile" (#52), multi-Period use (#106) | Medium | Editor; Working Group for changes |
+| 3 | Move trick modes from v4.3; `@maxPlayoutRate` (#53), variable segment durations (#31) | Medium | Editor; Working Group for changes |
 | 4 | Query and token mechanisms (#30) | Medium to large | Working Group |
 | 5 | Divide metadata tracks between Parts 10 and 11 after Part 10 is restored; replace the registration process by a reference to Part 1 | Small | Editors of both parts |
 
@@ -156,7 +156,7 @@ Packages 1 to 3 lead to a working draft. If nobody takes them on, publishing IOP
 | Query and token mechanisms | See above | #30 |
 | CMAF playback platform | Both the published and the draft Part 1 say that Part 2 gives details; it does not | - |
 | Media capabilities | The published Part 7 has a mapping for video; nothing general | #105 |
-| URL fragments (`#t=`), xlink, `@startWithSAP`, contents of an Adaptation Set | Part 2 lacks rules | #77, #80, #70, #79 |
+| URL fragments (`#t=`), xlink, `@startWithSAP`, contents of an Adaptation Set | Part 2 lacks rules | #77, #80, #51, #79 |
 
 ## Part 12: Conformance and reference tools
 
@@ -246,9 +246,9 @@ Packages 1 to 4 make a small but dependable companion for review.
 
 Each of these pairs has the same title and text; one of each can be closed. In the Part 7 pair #54/#73, the higher number was closed.
 
-- Part 2: #42/#61, #43/#62, #51/#70, #57/#76. Part 11: #52/#71, #53/#72. Parts 3 and 12: none. Other parts: 12 more pairs between #39 and #75.
+- Part 2: #42/#61, #43/#62, #51/#70, #57/#76. Part 11: #52/#71, #53/#72. Parts 3 and 12: none. Other parts: 12 more pairs between #39 and #75. The six pairs in Parts 2 and 4 were closed as duplicates on 2026-12-23 (#61, #62, #70, #76, #60, #75), the other twelve also on 2026-12-23 (#58, #59, #63 to #69, #71, #72, #74; each in favour of the issue 19 numbers lower).
 - #31 and #106 belong to Part 11, but have no part in the title.
-- #61 is largely answered by P2:584 and P2:653; an example is missing.
+- #42 (formerly also #61) is largely answered by P2:584 and P2:653; an example is missing.
 - The clause numbers in the issues are out of date. "Part 2 clause 10 (Forbidden Techniques)" in #76, for example, is now 13.
 - The text names other parts without linking to clauses.
 - Every link to a part at `https://dashif.org/Guidelines/iop-v5/...` returns 404, including "Document Status" and "Contributing" on each cover. The publication proposal already plans new addresses. The links to the GitHub project boards return 404 without a login.

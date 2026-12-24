@@ -17,6 +17,8 @@ Rule: the latest published version of a part is the basis. A draft may differ fr
 | `defects.md` | Errors in the published text. They are recorded, not corrected |
 | `proposals.md` | Text that was in the earlier draft but not in the published version, for the Working Group |
 
+Which sources are agreed text and which are proposals: [`source-status.md`](source-status.md).
+
 The four CSV files come from `tools/reconciliation/compare_published.py`; do not edit them by hand. The published PDFs are not in Git. `publication/parts.yaml` lists their addresses.
 
 Classes in `differences.md`: **agreed change** (with the decision), **editorial**, **new proposal**, **lost by mistake**. A new proposal belongs in `proposals.md` and not in the specification text.

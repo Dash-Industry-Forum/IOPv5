@@ -1,0 +1,4399 @@
+requirements:
+- id: P2-R001
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 59
+  anchor: terms-definitions
+  clause: '3.1'
+  heading: Terms and Definitions
+  keywords:
+  - may
+  text: 'A CMAF sub-segment object that may be made available progressively; relevant for low-latency
+    services in Part 4. :'
+  fingerprint: c39bea858b4e
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Modal keyword inside a definition; a definition states what something is, not a requirement.
+  status: retired
+  retired_because: 'Editorial (2026-12-23): the sentence is a definition or description; the modal keyword
+    was removed.'
+- id: P2-R002
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 179
+  anchor: cmaf-structural-model
+  clause: '8.1'
+  heading: CMAF Structural Data Model
+  keywords:
+  - shall
+  text: A DASH-IF Media Presentation shall use CMAF-compliant media tracks when the part or profile requires
+    CMAF content.
+  fingerprint: d1c5bef60ea1
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T8
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part01
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: Plausible IOP principle, but "when the part or profile requires" is circular; which parts
+    require CMAF is a WG decision (Part 1 architecture; D-P2-08).
+- id: P2-R003
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 193
+  anchor: mapping-considerations
+  clause: '8.2'
+  heading: CMAF to DASH Mapping Considerations
+  keywords:
+  - shall
+  text: 'The mapping shall preserve:'
+  fingerprint: 829a889cfccd
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T8
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: List of mapping goals; no testable criterion.
+  status: retired
+  retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
+- id: P2-R004
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 217
+  anchor: dashif-media-presentation
+  clause: '9.1'
+  heading: DASH-IF Media Presentation
+  keywords:
+  - shall
+  text: A DASH-IF Media Presentation shall conform to ISO/IEC 23009-1 [MPEGDASH] and the applicable DASH-IF
+    IOP v5 parts.
+  fingerprint: 872abeb91b4e
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_ADAPTATION_SET_MISSING
+  - P2_PERIOD_MISSING
+  - P2_PROFILES_MISSING
+  - P2_REPRESENTATION_MISSING
+  disposition: keep
+  rationale: Conformance to ISO/IEC 23009-1 is the IOP baseline; schema validation covers part of it.
+- id: P2-R005
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 217
+  anchor: dashif-media-presentation
+  clause: '9.1'
+  heading: DASH-IF Media Presentation
+  keywords:
+  - shall
+  text: The MPD shall provide sufficient information for a DASH client to select Adaptation Sets, choose
+    Representations, derive Segment URLs, map Segment media times to presentation times, and schedule
+    Segment requests.
+  fingerprint: ac41be633d73
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Goal statement; each item is covered by specific rules elsewhere.
+- id: P2-R006
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 226
+  anchor: mpd
+  clause: '9.2'
+  heading: Media Presentation Description
+  keywords:
+  - shall
+  text: The MPD shall be authored so that each referenced Segment can be resolved using the reference-resolution
+    rules of ISO/IEC 23009-1.
+  fingerprint: 42c0869c82c6
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Restates DASH reference resolution; testable by URL resolution.
+- id: P2-R007
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 244
+  anchor: timing-model-general
+  clause: 9.3.1
+  heading: General
+  keywords:
+  - shall
+  text: The client shall use the MPD timing information and media timing information to present samples
+    at the intended Media Presentation time.
+  fingerprint: 793e848d125c
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: informative
+  rationale: Restates the purpose of the timing model; not a separate requirement.
+- id: P2-R008
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 307
+  anchor: period-timing-general
+  clause: 9.3.3.1
+  heading: General
+  keywords:
+  - shall not
+  text: 'Periods are self-contained: a service shall not require a client to know the contents of another
+    Period in order to correctly present a Period.'
+  fingerprint: 42a60774db5d
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: period-timing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T5
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Timing Model principle "periods are self-contained"; basis for decodability of each Period.
+- id: P2-R009
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 307
+  anchor: period-timing-general
+  clause: 9.3.3.1
+  heading: General
+  keywords:
+  - may
+  text: Knowledge of the contents of different Periods may be used by a client to achieve seamless Period
+    transitions, especially when working with period-connected Representations (see Part 5 for multi-Period
+    content requirements).
+  fingerprint: 166d0736c787
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: period-timing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model; permission for clients.
+- id: P2-R010
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 322
+  anchor: period-timing-general
+  clause: 9.3.3.1
+  heading: General
+  keywords:
+  - shall not
+  text: A Period shall not have a duration of zero.
+  fingerprint: 23f0ba092426
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: period-timing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PERIOD_ZERO_DURATION
+  disposition: keep
+  rationale: Timing Model; MPD check P2_PERIOD_ZERO_DURATION.
+- id: P2-R011
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 322
+  anchor: period-timing-general
+  clause: 9.3.3.1
+  heading: General
+  keywords:
+  - shall
+  text: Clients shall ignore Periods with a duration of zero.
+  fingerprint: 814d83001ad2
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: period-timing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model; client test needed (Part 12).
+- id: P2-R012
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 328
+  anchor: first-last-period-timing
+  clause: 9.3.3.2
+  heading: First and Last Period Timing
+  keywords:
+  - shall
+  - shall
+  text: For static presentations (MPD@type="static"), the first Period shall start at the zero point of
+    the MPD timeline (with a Period@start value of 0 seconds), and the last Period shall have a Period@duration.
+  fingerprint: 0483f409dece
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-static
+  check_basis: guideline text compared
+  classification: restriction
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_STATIC_FIRST_PERIOD_START
+  - P2_STATIC_LAST_PERIOD_DURATION
+  disposition: keep
+  rationale: 'Timing Model restriction: last Period needs @duration even when @mediaPresentationDuration
+    is present (stricter than DASH; check against ISO).'
+- id: P2-R013
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 333
+  anchor: first-last-period-timing
+  clause: 9.3.3.2
+  heading: First and Last Period Timing
+  keywords:
+  - shall
+  text: For dynamic presentations (MPD@type="dynamic"), the first Period shall start at or after the zero
+    point of the MPD timeline (with a Period@start value of 0 seconds or greater).
+  fingerprint: a67afd4b3e13
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-dynamic
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_DYNAMIC_FIRST_PERIOD_START
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R014
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 333
+  anchor: first-last-period-timing
+  clause: 9.3.3.2
+  heading: First and Last Period Timing
+  keywords:
+  - may
+  text: The last Period may have a Period@duration, in which case it has a fixed duration.
+  fingerprint: 9bd12339b2d8
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-dynamic
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R015
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 340
+  anchor: first-last-period-timing
+  clause: 9.3.3.2
+  heading: First and Last Period Timing
+  keywords:
+  - may
+  text: MPD@mediaPresentationDuration may be present in an MPD.
+  fingerprint: 631ddbb286ae
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-and-presentation-types
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R016
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 340
+  anchor: first-last-period-timing
+  clause: 9.3.3.2
+  heading: First and Last Period Timing
+  keywords:
+  - shall
+  text: If present, it shall accurately match the duration between the zero point on the MPD timeline
+    and the end of the last Period.
+  fingerprint: 213d6754a331
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-and-presentation-types
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_MPD_DURATION_MISMATCH
+  disposition: keep
+  rationale: Timing Model; checkable when all Period durations are known.
+- id: P2-R017
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 340
+  anchor: first-last-period-timing
+  clause: 9.3.3.2
+  heading: First and Last Period Timing
+  keywords:
+  - shall
+  - shall not
+  text: Clients shall calculate the total duration of a static presentation by adding up the durations
+    of each Period and shall not rely on the presence of MPD@mediaPresentationDuration.
+  fingerprint: 3ae682eda8d5
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-and-presentation-types
+  check_basis: guideline text compared
+  classification: restriction
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model client rule.
+- id: P2-R018
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 369
+  anchor: timing-sampletimeline
+  clause: 9.3.4.2
+  heading: Sample Timeline
+  keywords:
+  - shall
+  text: The same sample timeline shall be shared by all representations in the same adaptation set [MPEGCMAF].
+  fingerprint: 7868c04eb084
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-sampletimeline
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Timing Model (CMAF switching set alignment); checkable on segments.
+- id: P2-R019
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 369
+  anchor: timing-sampletimeline
+  clause: 9.3.4.2
+  heading: Sample Timeline
+  keywords:
+  - may
+  text: Representations in different adaptation sets may use different sample timelines.
+  fingerprint: c56c79ad3565
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-sampletimeline
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R020
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 371
+  anchor: timing-sampletimeline
+  clause: 9.3.4.2
+  heading: Sample Timeline
+  keywords:
+  - shall
+  text: This value (the timescale) shall be present in the MPD as SegmentTemplate@timescale or SegmentBase@timescale
+    (depending on the addressing mode).
+  fingerprint: bb5ea7150bc9
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-sampletimeline
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_TIMESCALE_INVALID
+  - P2_TIMESCALE_MISSING
+  disposition: keep
+  rationale: 'Timing Model restriction: @timescale mandatory (DASH default is 1). Validator P2_TIMESCALE_MISSING.'
+- id: P2-R021
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 378
+  anchor: timing-sampletimeline
+  clause: 9.3.4.2
+  heading: Sample Timeline
+  keywords:
+  - may
+  text: The zero point of a sample timeline may be at the start of the period or at any earlier point.
+  fingerprint: 67354d6e853f
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-sampletimeline
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R022
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 392
+  anchor: necessary-references-static
+  clause: 9.3.5.2
+  heading: Necessary Segment References in Static Presentations
+  keywords:
+  - shall
+  text: In a static presentation, a representation shall provide enough media segments to cover the entire
+    time span of the period.
+  fingerprint: 93526993d93b
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: necessary-references-static
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts:
+  - T3
+  testability: mpd
+  tests:
+  - P2_TIMELINE_PERIOD_NOT_COVERED
+  disposition: keep
+  rationale: 'Timing Model: no gaps in static presentations. Contradicted by P2-R122/R123.'
+- id: P2-R023
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 401
+  anchor: necessary-references-dynamic
+  clause: 9.3.5.3
+  heading: Necessary Segment References in Dynamic Presentations
+  keywords:
+  - shall
+  text: In a dynamic presentation, a representation shall provide enough media segments to cover the time
+    span of the period that intersects with the time shift buffer at any point during the MPD validity
+    duration.
+  fingerprint: d0a8b1facd7b
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: necessary-references-dynamic
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts:
+  - T3
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: 'Timing Model: no gaps in the time shift buffer. Contradicted by P2-R122/R123.'
+- id: P2-R024
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 425
+  anchor: clock-drift-general
+  clause: 9.3.6.1
+  heading: General
+  keywords:
+  - shall not
+  text: A DASH service shall not publish content that suffers from clock drift.
+  fingerprint: 146c714b7698
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: no-clock-drift
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T2
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Timing Model; testable over a long live run.
+- id: P2-R025
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 431
+  anchor: clock-drift-workarounds
+  clause: 9.3.6.2
+  heading: Workarounds for Clock Drift
+  keywords:
+  - should
+  text: If the encoder cannot be adjusted to not suffer from clock drift, DASH packagers should implement
+    workarounds to ensure the presentation conforms to targeted standards.
+  fingerprint: 08eca0d18d26
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: clock-drift-ugly-hacks
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T2
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Timing Model (wording adapted).
+- id: P2-R026
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 448
+  anchor: clock-sync
+  clause: 9.3.7
+  heading: Clock Synchronization
+  keywords:
+  - shall
+  text: The MPD of a dynamic presentation shall include at least one UTCTiming element that defines a
+    clock synchronization mechanism.
+  fingerprint: eda45091667b
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: clock-sync
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T2
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts:
+  - T2
+  testability: mpd
+  tests:
+  - P2_UTCTIMING_MISSING_DYNAMIC
+  disposition: wg
+  rationale: Timing Model and r8 require UTCTiming; Part 4 (from v4.3) says "should" and has rules for
+    MPDs without it. WG decision D-P2-02.
+- id: P2-R027
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 461
+  anchor: clock-sync
+  clause: 9.3.7
+  heading: Clock Synchronization
+  keywords:
+  - shall
+  - shall
+  text: A client presenting a dynamic presentation shall synchronize its local clock according to the
+    UTCTiming elements in the MPD and shall emit a warning or error to application developers when clock
+    synchronization fails, no UTCTiming elements are defined, or none of the referenced clock synchronization
+    mechanisms is supported by the client.
+  fingerprint: 0db9f4b36d2d
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: clock-sync
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T2
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts:
+  - T2
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: Timing Model; Timing Model; PC-P2-02 restores the full warning condition of the Timing Model.
+    Part 4 client text conflicts (D-P2-02).
+  history:
+  - change: 'Proposal PC-P2-02/PC-P2-01 (2026-12-23): sentence extended'
+    previous_text: A client presenting a dynamic presentation shall synchronize its local clock according
+      to the UTCTiming elements in the MPD and shall emit a warning or error to application developers
+      when clock synchronization fails.
+    previous_fingerprint: efe6edc7b4a1
+- id: P2-R028
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 463
+  anchor: clock-sync
+  clause: 9.3.7
+  heading: Clock Synchronization
+  keywords:
+  - shall not
+  text: A DASH client shall not use a synchronization method that is not listed in the MPD unless explicitly
+    instructed to do so by the application developer.
+  fingerprint: b561d8230334
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: clock-sync
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T2
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts:
+  - T2
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: Timing Model forbids default time sources; Part 4 tells clients to use the system clock if
+    no UTCTiming. WG decision D-P2-02.
+- id: P2-R029
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 475
+  anchor: representation-general
+  clause: 9.4.1
+  heading: General
+  keywords:
+  - shall
+  text: Adaptation Sets and Representations shall carry sufficient codec, profile, resolution, language,
+    role, accessibility, content-protection, and essential/supplemental property signalling for a client
+    to select and play the content.
+  fingerprint: 324016d0d79a
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part07
+  - part08
+  - part09
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: informative
+  rationale: Unbounded "sufficient" list; media parts define the actual signalling.
+- id: P2-R030
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 481
+  anchor: representation-general
+  clause: 9.4.1
+  heading: General
+  keywords:
+  - should
+  - should
+  text: Representations in an Adaptation Set should be switchable at defined switching points and should
+    use compatible decoder configurations where switching is expected.
+  fingerprint: b727ae84ca8c
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: null
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - part07
+  - part08
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: v4.3 Adaptation Set principle (wording not matched); media parts define switching.
+- id: P2-R031
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 504
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - shall
+  text: All Representations in the same Adaptation Set shall use the same addressing mode.
+  fingerprint: 80dbcb12279a
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_ADDRESSING_MODE_MIXED
+  disposition: keep
+  rationale: Timing Model; needs a validator check.
+- id: P2-R032
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 504
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - may
+  text: Representations in different Adaptation Sets may use different addressing modes.
+  fingerprint: 5dfea8daad49
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R033
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 509
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - should
+  text: 'Addressing mode selection should be based on the nature of the content:'
+  fingerprint: d5e561c34d18
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Timing Model guidance ("you should choose").
+- id: P2-R034
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 514
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - may
+  text: May use simple addressing, though this comes at a cost of reduced applicability to multi-period
+    scenarios and reduced client compatibility
+  fingerprint: fa9191c38063
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R035
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 528
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - shall
+  text: A SegmentTemplate-based Representation shall include all attributes and elements required by ISO/IEC
+    23009-1 for the selected mode.
+  fingerprint: d7cf0d1cb308
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: T7
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_ADDRESSING_MISSING
+  - P2_SEGMENT_DURATION_INVALID
+  disposition: keep
+  rationale: Restates DASH; schema validation.
+- id: P2-R036
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 558
+  anchor: indexed-addressing
+  clause: 9.4.2.2
+  heading: Indexed Addressing (SegmentBase)
+  keywords:
+  - shall not
+  text: Multiple Representations shall not be stored in the same CMAF track file (i.e., no multiplexed
+    Representations are to be used).
+  fingerprint: 6ef9a649df0e
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-indexed
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Timing Model: no multiplexed Representations.'
+- id: P2-R037
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 561
+  anchor: indexed-addressing
+  clause: 9.4.2.2
+  heading: Indexed Addressing (SegmentBase)
+  keywords:
+  - shall
+  text: At least one Representation/BaseURL element shall be present in the MPD, containing a URL pointing
+    to the CMAF track file.
+  fingerprint: 3693cde7aaff
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-indexed
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_INDEXED_BASEURL_MISSING
+  disposition: keep
+  rationale: Timing Model; needs a validator check.
+- id: P2-R038
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 564
+  anchor: indexed-addressing
+  clause: 9.4.2.2
+  heading: Indexed Addressing (SegmentBase)
+  keywords:
+  - shall
+  text: The SegmentBase@indexRange attribute shall be present in the MPD.
+  fingerprint: eddaa462a920
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-indexed
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_INDEXED_INDEXRANGE_MISSING
+  disposition: keep
+  rationale: Timing Model; needs a validator check.
+- id: P2-R039
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 569
+  anchor: indexed-addressing
+  clause: 9.4.2.2
+  heading: Indexed Addressing (SegmentBase)
+  keywords:
+  - shall
+  - shall
+  text: The SegmentBase@timescale attribute shall be present and its value shall match the value of the
+    timescale field in the index segment (in the [ISOBMFF] sidx box) and the value of the timescale field
+    in the Initialization Segment (in the Media Header Box mdhd [ISOBMFF]).
+  fingerprint: 307c9d402419
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-indexed
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts: []
+  testability: media
+  tests:
+  - P2_TIMESCALE_MISSING
+  disposition: editorial
+  rationale: Timing Model text names the `tkhd` box, which has no timescale field; IOP v4.3 names the
+    Media Header Box (`mdhd`). Editorial correction.
+  history:
+  - change: 'Editorial (2026-12-23): tkhd -> mdhd (P2-R039); 2^53 -> 2^53 - 1 (P2-R134)'
+    previous_text: The SegmentBase@timescale attribute shall be present and its value shall match the
+      value of the timescale field in the index segment (in the [ISOBMFF] sidx box) and the value of the
+      timescale field in the Initialization Segment (in the tkhd box [ISOBMFF]).
+    previous_fingerprint: b578ae098b6c
+- id: P2-R040
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 574
+  anchor: indexed-addressing
+  clause: 9.4.2.2
+  heading: Indexed Addressing (SegmentBase)
+  keywords:
+  - shall
+  text: The SegmentBase/Initialization@range attribute shall identify the byte range of the Initialization
+    Segment in the CMAF track file.
+  fingerprint: 88a180c51d0d
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-indexed
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: editorial
+  rationale: Timing Model; RFC 7233 is obsoleted by RFC 9110 (editorial).
+- id: P2-R041
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 574
+  anchor: indexed-addressing
+  clause: 9.4.2.2
+  heading: Indexed Addressing (SegmentBase)
+  keywords:
+  - shall not
+  text: The Initialization@sourceURL attribute shall not be used.
+  fingerprint: 4d0b487e671e
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-indexed
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_INDEXED_INIT_SOURCEURL
+  disposition: keep
+  rationale: Timing Model restriction; needs a validator check.
+- id: P2-R042
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 597
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - shall
+  text: The SegmentTemplate@media attribute shall contain the URL template for referencing Media Segments.
+  fingerprint: 1f17ad55e36e
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_MEDIA_MISSING
+  disposition: keep
+  rationale: Timing Model; validator only warns for @media and does not check @initialization.
+  history:
+  - change: '2026-12-23: fingerprint qualified by the clause anchor, because the same text also occurs
+      in simple-addressing (text unchanged)'
+    previous_text: The SegmentTemplate@media attribute shall contain the URL template for referencing
+      Media Segments.
+    previous_fingerprint: b4c80684091c
+- id: P2-R043
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 597
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - shall
+  text: The SegmentTemplate@initialization attribute shall contain the URL template for referencing Initialization
+    Segments.
+  fingerprint: 554c54b2c18d
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_INIT_MISSING
+  disposition: keep
+  rationale: Timing Model; needs a validator check.
+  history:
+  - change: '2026-12-23: fingerprint qualified by the clause anchor, because the same text also occurs
+      in simple-addressing (text unchanged)'
+    previous_text: The SegmentTemplate@initialization attribute shall contain the URL template for referencing
+      Initialization Segments.
+    previous_fingerprint: 9ea8d8d32d32
+- id: P2-R044
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 601
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - shall
+  text: 'Either the $Time$ or $Number$ template variable shall be present in SegmentTemplate@media to
+    uniquely identify Media Segments:'
+  fingerprint: 75030a16c9dd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
+  disposition: keep
+  rationale: Timing Model; needs a validator check.
+  history:
+  - change: '2026-12-23: fingerprint qualified by the clause anchor, because the same text also occurs
+      in simple-addressing (text unchanged)'
+    previous_text: 'Either the $Time$ or $Number$ template variable shall be present in SegmentTemplate@media
+      to uniquely identify Media Segments:'
+    previous_fingerprint: c4b8962c53b8
+- id: P2-R045
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 609
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - shall
+  - shall
+  text: The SegmentTimeline element shall be present and shall contain one or more S elements that define
+    the sequence of Media Segments.
+  fingerprint: 34391242cdff
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_TIMELINE_EMPTY
+  disposition: keep
+  rationale: Timing Model (paraphrased).
+- id: P2-R046
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 670
+  anchor: simple-addressing
+  clause: 9.4.2.4
+  heading: Simple Addressing (SegmentTemplate with duration)
+  keywords:
+  - shall
+  text: The SegmentTemplate@media attribute shall contain the URL template for referencing Media Segments.
+  fingerprint: 018ce51654df
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-simple
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_MEDIA_MISSING
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R047
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 670
+  anchor: simple-addressing
+  clause: 9.4.2.4
+  heading: Simple Addressing (SegmentTemplate with duration)
+  keywords:
+  - shall
+  text: The SegmentTemplate@initialization attribute shall contain the URL template for referencing Initialization
+    Segments.
+  fingerprint: 9e711f0e08d5
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-simple
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_INIT_MISSING
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R048
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 674
+  anchor: simple-addressing
+  clause: 9.4.2.4
+  heading: Simple Addressing (SegmentTemplate with duration)
+  keywords:
+  - shall
+  text: 'Either the $Time$ or $Number$ template variable shall be present in SegmentTemplate@media to
+    uniquely identify Media Segments:'
+  fingerprint: 32e59821f5a7
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-simple
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R049
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 633
+  anchor: simple-addressing
+  clause: 6.4.2.4
+  heading: Simple Addressing (SegmentTemplate with duration)
+  keywords:
+  - may
+  text: The @eptDelta attribute may be used to adjust the Period start point relative to the first Media
+    Segment.
+  fingerprint: 844454d9525f
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T7
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: editorial
+  rationale: Not in the Timing Model; restates the meaning of @eptDelta, which is not a requirement. @eptDelta
+    first appears in the 4th-edition schema.
+  status: retired
+  retired_because: 'Editorial (2026-12-23): the sentence is a definition or description; the modal keyword
+    was removed.'
+- id: P2-R050
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 682
+  anchor: simple-addressing
+  clause: 9.4.2.4
+  heading: Simple Addressing (SegmentTemplate with duration)
+  keywords:
+  - shall
+  text: The @eptDelta attribute shall be present if its value is not zero.
+  fingerprint: 23b3cf59497e
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-simple
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R051
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 718
+  anchor: subsegment-information
+  clause: 9.4.4
+  heading: Subsegment Information
+  keywords:
+  - may
+  text: Subsegment information may be used by clients for byte-range access, random access, trick modes,
+    low-latency operation, and other optimizations.
+  fingerprint: 98612124263f
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T7
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part04
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Permission without content.
+- id: P2-R052
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 718
+  anchor: subsegment-information
+  clause: 9.4.4
+  heading: Subsegment Information
+  keywords:
+  - shall
+  text: Subsegment information shall be consistent with the media data and Segment addressing.
+  fingerprint: 054a41e30790
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T7
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Plausible (sidx consistent with media); testable on segments.
+- id: P2-R053
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 663
+  anchor: segment-time-mapping
+  clause: 9.4.5
+  heading: Segment and Representation to Media Presentation Time Mapping
+  keywords:
+  - shall
+  text: The authoring shall ensure that the mapping is unambiguous and continuous unless a gap or discontinuity
+    is intentionally signalled.
+  fingerprint: fca99edefb06
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T3
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts:
+  - T3
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Vague; superseded by the rules on necessary segment references and gaps (proposal PC-P2-03).
+  status: retired
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
+    leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
+- id: P2-R054
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 672
+  anchor: cmaf-to-dash-intro
+  clause: '10.1'
+  heading: Introduction
+  keywords:
+  - shall
+  text: The CMAF-to-DASH mapping shall preserve CMAF constraints while exposing DASH client operations
+    through the MPD.
+  fingerprint: f2e61411238b
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T8
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Goal statement.
+  status: retired
+  retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
+- id: P2-R055
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 745
+  anchor: cmaf-to-dash-intro
+  clause: '10.1'
+  heading: Introduction
+  keywords:
+  - shall not
+  text: The MPD shall not signal switching or selection capabilities that are not supported by the underlying
+    CMAF media.
+  fingerprint: 816b1170b96a
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T8
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Plausible and testable in principle (switching sets vs. signalling).
+- id: P2-R056
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 704
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - should
+  text: CMAF Switching Sets should maintain continuity across Period boundaries;
+  fingerprint: cf618a225231
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: not-testable
+  tests: []
+  disposition: replace
+  rationale: Not in the Timing Model; replaced by the Timing Model connectivity rules (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R057
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 705
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - shall
+  text: Segment timing shall ensure that the last sample of a Period and the first sample of the next
+    Period form a continuous timeline;
+  fingerprint: 38d36887174b
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: 'Contradicts the Timing Model: sample timelines of period-connected Adaptation Sets may be
+    discontinuous (PC-P2-04).'
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R058
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 707
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: Decoder state may be preserved across the Period boundary; and
+  fingerprint: 2e2787cde088
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: not-testable
+  tests: []
+  disposition: replace
+  rationale: Imprecise; connectivity means functionally equivalent Initialization Segments (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R059
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 708
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: Clients may perform seamless switching at the Period boundary.
+  fingerprint: e32e09e56e5f
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: client
+  tests: []
+  disposition: replace
+  rationale: Imprecise (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R060
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 716
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: For period-disconnected presentations, the Period boundary introduces a discontinuity that may
+    require decoder reset, buffer flushing, or other client operations.
+  fingerprint: 46ddb9b5257f
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: not-testable
+  tests: []
+  disposition: replace
+  rationale: Imprecise (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R061
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 716
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - should
+  - should
+  text: Content authors should signal period-disconnected boundaries clearly through MPD structure and
+    should ensure that clients can detect and handle such boundaries appropriately.
+  fingerprint: 7bb0e8083a62
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: not-testable
+  tests: []
+  disposition: delete
+  rationale: There is no signalling for "disconnected"; absence of the connectivity descriptor means not
+    connected (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R062
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 724
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - may
+  text: When Periods are period-connected, Media Segments may span the Period boundary.
+  fingerprint: ecc0967f4be9
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: connectivity-duplicates
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: replace
+  rationale: Timing Model allows segment duplication at connected transitions (PC-P2-04 keeps it with
+    Timing Model wording).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R063
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 727
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - shall
+  text: The Segment shall be referenced by both Periods using appropriate @presentationTimeOffset values;
+  fingerprint: eaf178c4bff5
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: mpd
+  tests: []
+  disposition: replace
+  rationale: '"appropriate @presentationTimeOffset" is not a rule; Timing Model text replaces it (PC-P2-04).'
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R064
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 729
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - shall
+  text: The media timeline shall remain continuous across the boundary; and
+  fingerprint: b787842c281e
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Contradicts the Timing Model (discontinuity allowed) (PC-P2-04).
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R065
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 730
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - shall
+  text: Clients shall process the overlapping Segment according to the Period timing constraints.
+  fingerprint: 3b6e359af9cb
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: client
+  tests: []
+  disposition: replace
+  rationale: 'Timing Model: clients should not present a duplicated segment twice (PC-P2-04).'
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R066
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 739
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - shall
+  text: Content authors shall ensure that overlapping Segments are correctly referenced and that timing
+    remains unambiguous.
+  fingerprint: 9163ae3b1fd9
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: delete
+  rationale: Not testable.
+  status: retired
+  retired_because: 'Proposal PC-P2-04 (D-P2-04): replaced by the period connectivity text of the DASH-IF
+    Timing Model.'
+- id: P2-R067
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 844
+  anchor: period-continuity
+  clause: 10.2.3
+  heading: Period Continuity
+  keywords:
+  - shall not
+  text: Continuity shall not be signalled if the first/last sample in the Media Segment on the Period
+    boundary does not exactly start/end on the Period boundary.
+  fingerprint: cbcb391dd7b7
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-continuity
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Timing Model restriction on continuity signalling.
+- id: P2-R068
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 849
+  anchor: period-continuity
+  clause: 10.2.3
+  heading: Period Continuity
+  keywords:
+  - may
+  - shall not
+  text: Period continuity may be signalled in the MPD when the above condition is met, in which case period
+    connectivity shall not be simultaneously signalled on the same Representation.
+  fingerprint: a89b54ecaa3c
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-continuity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PERIOD_CONNECTIVITY_CONFLICT
+  disposition: keep
+  rationale: Timing Model; validator P2_PERIOD_CONNECTIVITY_CONFLICT.
+- id: P2-R069
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 857
+  anchor: period-continuity
+  clause: 10.2.3
+  heading: Period Continuity
+  keywords:
+  - may
+  - shall
+  text: Clients may take advantage of any platform-specific optimizations for seamless playback that knowledge
+    of period continuity enables; beyond that, clients shall treat continuity the same as connectivity.
+  fingerprint: 08f7945be9e2
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-continuity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R070
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 773
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall
+  - shall
+  text: For period-connected presentations, samples at the Period boundary shall maintain presentation
+    time continuity and shall allow decoder state preservation.
+  fingerprint: 2d6d326606ec
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Contradicts the Timing Model (PC-P2-05).
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
+- id: P2-R071
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 779
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall
+  text: The presentation time of the first sample in Period N+1 shall immediately follow the presentation
+    time of the last sample in Period N, accounting for sample duration.
+  fingerprint: 1605d6af10da
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: 'Contradicts the Timing Model: sample timelines may be discontinuous at connected boundaries;
+    samples may overlap the boundary (PC-P2-05).'
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
+- id: P2-R072
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 782
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall
+  text: Decode timestamps shall maintain proper ordering across the boundary, particularly for media with
+    B-frames or other reordering.
+  fingerprint: ebe10cb4dc0f
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: delete
+  rationale: Decode order is a property of the codec and ISOBMFF, not of Periods.
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
+- id: P2-R073
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 784
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall
+  text: If a Period boundary requires a random access point (e.g., for period-disconnected presentations),
+    the first sample in the new Period shall be a random access point (IDR frame for video, sync sample
+    for audio).
+  fingerprint: 2640372a3137
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T6
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Timing Model splits Periods at any point; random access comes from the Segment start (PC-P2-06).
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
+- id: P2-R074
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 787
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - may
+  text: For period-connected presentations, samples in Period N+1 may depend on samples in Period N if
+    the decoder state is preserved.
+  fingerprint: 81654ca7b3cb
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Contradicts P2-R008 ("self-contained") (PC-P2-05).
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
+- id: P2-R075
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 796
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall
+  text: 'Content authors shall ensure that:'
+  fingerprint: 2b73cf08744f
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: delete
+  rationale: Lead-in to four untestable items.
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
+- id: P2-R076
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 804
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall
+  - shall
+  text: For period-disconnected presentations, the first sample of each Period shall be a random access
+    point, and clients shall reinitialize decoders as needed.
+  fingerprint: 6239ae8e8a80
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T6
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Contradicts the Timing Model splitting example (PC-P2-06).
+  status: retired
+  retired_because: 'Proposal PC-P2-05 (D-P2-05): replaced by the Timing Model rules on samples at Period
+    boundaries and a decodability rule.'
+- id: P2-R077
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 848
+  anchor: padding-strategy
+  clause: 10.4.2
+  heading: Padding Strategy
+  keywords:
+  - shall
+  text: Padding content shall be valid media that decoders can process without errors
+  fingerprint: d346611313c8
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-examples-not-same-length
+  check_basis: guideline text compared
+  classification: new-proposal
+  topic: T6
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: informative
+  rationale: Expands an informative Timing Model example into a requirement.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R078
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 849
+  anchor: padding-strategy
+  clause: 10.4.2
+  heading: Padding Strategy
+  keywords:
+  - should
+  text: Audio padding should be silence at appropriate sample rate
+  fingerprint: 5e793c87a1bb
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-examples-not-same-length
+  check_basis: guideline text compared
+  classification: new-proposal
+  topic: T6
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: informative
+  rationale: As P2-R077.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R079
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 850
+  anchor: padding-strategy
+  clause: 10.4.2
+  heading: Padding Strategy
+  keywords:
+  - should
+  text: Video padding should use minimal bitrate (e.g., static frame)
+  fingerprint: d51e38773e13
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-examples-not-same-length
+  check_basis: guideline text compared
+  classification: new-proposal
+  topic: T6
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: informative
+  rationale: As P2-R077.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R080
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 851
+  anchor: padding-strategy
+  clause: 10.4.2
+  heading: Padding Strategy
+  keywords:
+  - may
+  text: Subtitle padding may use empty cues or no active subtitles
+  fingerprint: 32ebbe696e60
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-examples-not-same-length
+  check_basis: guideline text compared
+  classification: new-proposal
+  topic: T6
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: informative
+  rationale: As P2-R077.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R081
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 875
+  anchor: cutting-strategy
+  clause: 10.4.3
+  heading: Cutting Strategy
+  keywords:
+  - shall
+  text: Cut points shall align with random access points for affected tracks
+  fingerprint: fb3fd7b9026d
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts:
+  - T6
+  testability: media
+  tests: []
+  disposition: informative
+  rationale: Not in the Timing Model; cut points need not be random access points.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R082
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 876
+  anchor: cutting-strategy
+  clause: 10.4.3
+  heading: Cutting Strategy
+  keywords:
+  - shall
+  text: The final sample of each track shall have proper duration signalling
+  fingerprint: 772e5ed22749
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: delete
+  rationale: '"Proper duration signalling" undefined.'
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R083
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 877
+  anchor: cutting-strategy
+  clause: 10.4.3
+  heading: Cutting Strategy
+  keywords:
+  - should
+  text: Content authors should ensure the cut point represents a natural end for all tracks
+  fingerprint: ad3dc5782530
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Editorial advice.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R084
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 904
+  anchor: period-splitting-strategy
+  clause: 10.4.4
+  heading: Period Splitting Strategy
+  keywords:
+  - shall
+  text: Period boundaries shall align with random access points
+  fingerprint: 92dce2da4c0c
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T6
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Contradicts the Timing Model splitting example (PC-P2-06).
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R085
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 905
+  anchor: period-splitting-strategy
+  clause: 10.4.4
+  heading: Period Splitting Strategy
+  keywords:
+  - shall
+  text: Adaptation Set continuity shall be properly signalled across Periods
+  fingerprint: 176d7cc96345
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T4
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T4
+  testability: mpd
+  tests: []
+  disposition: replace
+  rationale: '"Adaptation Set continuity" is not a defined concept; connectivity signalling replaces it
+    (PC-P2-04).'
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R086
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 906
+  anchor: period-splitting-strategy
+  clause: 10.4.4
+  heading: Period Splitting Strategy
+  keywords:
+  - shall
+  text: Period timing shall ensure no gaps or overlaps on the MPD timeline
+  fingerprint: 4f6ec4444a7a
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: period-timing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T6
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: informative
+  rationale: Consecutive non-overlapping Periods (Timing Model, DASH).
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R087
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 907
+  anchor: period-splitting-strategy
+  clause: 10.4.4
+  heading: Period Splitting Strategy
+  keywords:
+  - should
+  text: Content authors should consider whether Periods are period-connected or period-disconnected
+  fingerprint: 2028bb7ce519
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Advice.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R088
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 933
+  anchor: mixed-strategy
+  clause: 10.4.5
+  heading: Mixed Strategy
+  keywords:
+  - shall
+  text: Decision criteria shall be clearly defined and consistently applied
+  fingerprint: 1dc025b2e073
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: delete
+  rationale: Not testable.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R089
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 934
+  anchor: mixed-strategy
+  clause: 10.4.5
+  heading: Mixed Strategy
+  keywords:
+  - shall
+  text: Each strategy component shall follow the requirements for that strategy
+  fingerprint: 655cb1ae6394
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: delete
+  rationale: Circular.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R090
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 935
+  anchor: mixed-strategy
+  clause: 10.4.5
+  heading: Mixed Strategy
+  keywords:
+  - shall
+  text: The overall Period structure shall remain coherent and unambiguous
+  fingerprint: 5029f7d88107
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: delete
+  rationale: Not testable.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R091
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 939
+  anchor: strategy-selection
+  clause: 10.4.6
+  heading: Strategy Selection Guidance
+  keywords:
+  - should
+  text: 'Content authors should select a strategy based on:'
+  fingerprint: abaefd7eaecb
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Advice.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R092
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 967
+  anchor: when-to-split
+  clause: 10.5.2
+  heading: When to Split Periods
+  keywords:
+  - should
+  text: 'Periods should be split when:'
+  fingerprint: 031e3648a63c
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-examples-splitperiod
+  check_basis: guideline text compared
+  classification: new-proposal
+  topic: T6
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Timing Model lists reasons informatively.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R093
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 975
+  anchor: when-to-split
+  clause: 10.5.2
+  heading: When to Split Periods
+  keywords:
+  - should not
+  text: Periods should not be split unnecessarily, as each Period boundary introduces complexity for both
+    content authoring and client playback.
+  fingerprint: b69ee9f2da63
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Advice.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R094
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 991
+  anchor: how-to-split
+  clause: 10.5.3
+  heading: How to Split Periods
+  keywords:
+  - shall
+  text: 'When splitting Periods, content authors shall:'
+  fingerprint: c977174cbcf7
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Procedure; informative.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R095
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 993
+  anchor: how-to-split
+  clause: 10.5.3
+  heading: How to Split Periods
+  keywords:
+  - shall
+  text: This shall align with random access points in all affected tracks.
+  fingerprint: 3b30fbf0ca3b
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T6
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Contradicts the Timing Model splitting example (PC-P2-06).
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R096
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1008
+  anchor: how-to-split
+  clause: 10.5.3
+  heading: How to Split Periods
+  keywords:
+  - may
+  text: Representations that span the split point may appear in both Periods (if period-connected)
+  fingerprint: 9be00a5e51c7
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-examples-splitperiod
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T6
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: informative
+  rationale: Timing Model example.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R097
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1027
+  anchor: period-splitting-decoder-state
+  clause: 10.5.4
+  heading: Period Splitting and Decoder State
+  keywords:
+  - may
+  text: Decoder state may be preserved across the boundary
+  fingerprint: 7e67ad784168
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: not-testable
+  tests: []
+  disposition: replace
+  rationale: PC-P2-05.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R098
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1028
+  anchor: period-splitting-decoder-state
+  clause: 10.5.4
+  heading: Period Splitting and Decoder State
+  keywords:
+  - may
+  text: Samples in the second Period may depend on samples in the first Period
+  fingerprint: 70bcca2f6f18
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: Contradicts P2-R008 (PC-P2-05).
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R099
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1029
+  anchor: period-splitting-decoder-state
+  clause: 10.5.4
+  heading: Period Splitting and Decoder State
+  keywords:
+  - should
+  text: The split point should align with GOP boundaries but need not be an IDR frame
+  fingerprint: 7778cf0f6e29
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T6
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: PC-P2-06.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R100
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1032
+  anchor: period-splitting-decoder-state
+  clause: 10.5.4
+  heading: Period Splitting and Decoder State
+  keywords:
+  - shall
+  text: Decoder state shall be reset at the boundary
+  fingerprint: 2a7b06c32eee
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: client
+  tests: []
+  disposition: replace
+  rationale: '"Disconnected" is not signalled; PC-P2-05.'
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R101
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1033
+  anchor: period-splitting-decoder-state
+  clause: 10.5.4
+  heading: Period Splitting and Decoder State
+  keywords:
+  - shall
+  text: The first sample in the second Period shall be a random access point
+  fingerprint: e0c4e75aa5f6
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T6
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: PC-P2-06.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R102
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1034
+  anchor: period-splitting-decoder-state
+  clause: 10.5.4
+  heading: Period Splitting and Decoder State
+  keywords:
+  - shall
+  text: No sample dependencies shall cross the Period boundary
+  fingerprint: 3c5dfcc97d4a
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: media
+  tests: []
+  disposition: replace
+  rationale: PC-P2-05.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R103
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1038
+  anchor: period-splitting-best-practices
+  clause: 10.5.5
+  heading: Period Splitting Best Practices
+  keywords:
+  - should
+  text: 'Content authors should:'
+  fingerprint: dde37bee71be
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T6
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Advice list.
+  status: retired
+  retired_because: 'Proposal PC-P2-06 (D-P2-06): tracks of unequal length and Period splitting made informative,
+    following the Timing Model examples.'
+- id: P2-R104
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1032
+  anchor: good-multi-period
+  clause: '10.6'
+  heading: Good Multi-Period CMAF Content
+  keywords:
+  - shall not
+  text: For continuous CMAF multi-Period content, the Period boundary shall not require decoder reset
+    or visible/audible disruption unless such discontinuity is intentionally signalled and expected by
+    the service.
+  fingerprint: cb3d4ec78e1b
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: delete
+  rationale: 'Retired after review S-03: contradicted PC-P2-04 to PC-P2-06 (D-P2-06).'
+  status: retired
+  retired_because: 'Review S-03: removed with PC-P2-04 to PC-P2-06; the Timing Model splits Periods at
+    any point and has no signalling for intended discontinuities'
+- id: P2-R105
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1052
+  anchor: good-multi-period
+  clause: '10.6'
+  heading: Good Multi-Period CMAF Content
+  keywords:
+  - should
+  text: 'A service offering continuous multi-Period CMAF content should ensure:'
+  fingerprint: bdedcabb7672
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: As P2-R104.
+- id: P2-R106
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1073
+  anchor: multi-period-profile-signalling
+  clause: '10.7'
+  heading: Multi-Period Content Profile Signalling
+  keywords:
+  - shall
+  text: Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints, the signalling
+    shall be present at the MPD or Period level as specified by that profile.
+  fingerprint: 25ca1ee49a1a
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: null
+  check_basis: guideline text compared
+  classification: new-proposal
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - part01
+  - part05
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: v4.3 had profile identifiers; whether IOP v5 keeps them is open (D-P2-10).
+- id: P2-R107
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1073
+  anchor: multi-period-profile-signalling
+  clause: '10.7'
+  heading: Multi-Period Content Profile Signalling
+  keywords:
+  - shall
+  text: Clients that claim support for the profile shall support the associated multi-Period processing
+    rules.
+  fingerprint: dc35c435183e
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part01
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: As P2-R106.
+- id: P2-R108
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1086
+  anchor: bandwidth-signalling
+  clause: '11.1'
+  heading: Bandwidth Signalling
+  keywords:
+  - shall
+  - shall
+  text: Representation@bandwidth shall be authored according to ISO/IEC 23009-1 and shall reflect the
+    bandwidth needed for stable retrieval and playback of the Representation.
+  fingerprint: 66a54f8f4ce4
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests:
+  - P2_BANDWIDTH_INVALID
+  disposition: keep
+  rationale: Restates DASH @bandwidth; validator checks only the format.
+- id: P2-R109
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1086
+  anchor: bandwidth-signalling
+  clause: '11.1'
+  heading: Bandwidth Signalling
+  keywords:
+  - should
+  text: Content authors should ensure that bandwidth values are sufficiently accurate for adaptation logic
+    and are consistent across equivalent Representations.
+  fingerprint: f0baa5ca4670
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Advice.
+- id: P2-R110
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1098
+  anchor: static-services
+  clause: '11.2'
+  heading: Static Services
+  keywords:
+  - may
+  text: Static services may use any Segment or Subsegment information mode permitted by this part and
+    the applicable profile.
+  fingerprint: 96a04291dc88
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Permission.
+- id: P2-R111
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1105
+  anchor: static-services
+  clause: '11.2'
+  heading: Static Services
+  keywords:
+  - shall
+  text: MPD@type shall be static;
+  fingerprint: 9a7513763150
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Definition of a static service.
+- id: P2-R112
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1106
+  anchor: static-services
+  clause: '11.2'
+  heading: Static Services
+  keywords:
+  - shall
+  text: the Media Presentation duration shall be determinable from the MPD;
+  fingerprint: 57396d7ef759
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Covered by P2-R012.
+- id: P2-R113
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1107
+  anchor: static-services
+  clause: '11.2'
+  heading: Static Services
+  keywords:
+  - shall not
+  text: MPD@minimumUpdatePeriod shall not be present; and
+  fingerprint: 2b56a9f1f696
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: null
+  check_basis: guideline text compared
+  classification: restriction
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_STATIC_MUP_PRESENT
+  disposition: keep
+  rationale: v4.3 static rule; needs a validator check.
+- id: P2-R114
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1108
+  anchor: static-services
+  clause: '11.2'
+  heading: Static Services
+  keywords:
+  - should not
+  text: dynamic-service-only attributes such as MPD@timeShiftBufferDepth and MPD@suggestedPresentationDelay
+    should not be present.
+  fingerprint: 8323abcf1faa
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_STATIC_DYNAMIC_ATTRIBUTE
+  disposition: wg
+  rationale: 'Part 3 question #81 ("should not" or "shall not").'
+- id: P2-R115
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1111
+  anchor: static-services
+  clause: '11.2'
+  heading: Static Services
+  keywords:
+  - shall
+  text: Client implementations shall ignore dynamic-only timing information if it is erroneously present
+    in a static service unless a referenced profile specifies otherwise.
+  fingerprint: beff0e0c5a8e
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part03
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Plausible client robustness rule.
+- id: P2-R116
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1117
+  anchor: dynamic-services
+  clause: '11.3'
+  heading: Dynamic Services
+  keywords:
+  - may
+  - may
+  text: Dynamic services may be MPD-controlled or may use segment-based signalling for MPD validity and
+    updates.
+  fingerprint: 6dec02ba60eb
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part04
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: '"segment-based signalling for MPD validity" refers to Part 4 in-band events; not a requirement
+    here.'
+- id: P2-R117
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1127
+  anchor: mpd-updates
+  clause: '11.4'
+  heading: MPD Updates
+  keywords:
+  - shall
+  - shall
+  text: The updated MPD shall maintain a consistent MPD timeline and shall update MPD@publishTime whenever
+    the MPD content changes.
+  fingerprint: 47ecb6d07f7f
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-mpd-updates
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Consistent with the Timing Model update rules (wording not matched); testable over updates.
+- id: P2-R118
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1149
+  anchor: locations
+  clause: '11.5'
+  heading: MPD and Segment Locations
+  keywords:
+  - may
+  text: The MPD.Location element may be used to redirect clients to another MPD update location.
+  fingerprint: 223d8c80ad6c
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Permission.
+- id: P2-R119
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1149
+  anchor: locations
+  clause: '11.5'
+  heading: MPD and Segment Locations
+  keywords:
+  - may
+  text: BaseURL elements at MPD, Period, Adaptation Set, Representation, or Segment levels may be used
+    to resolve Segment URLs, support replication, and offer content through multiple CDNs.
+  fingerprint: ab91e70f215a
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Permission.
+- id: P2-R120
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1149
+  anchor: locations
+  clause: '11.5'
+  heading: MPD and Segment Locations
+  keywords:
+  - shall
+  text: Content authors shall ensure that reference resolution is deterministic and follows ISO/IEC 23009-1.
+  fingerprint: 2ee9f0ebf3c6
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Restates DASH; issue #43 asks for clarification.'
+- id: P2-R121
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1155
+  anchor: locations
+  clause: '11.5'
+  heading: MPD and Segment Locations
+  keywords:
+  - may
+  text: A service may use multiple BaseURL elements for redundancy, load distribution, or CDN selection.
+  fingerprint: d1a213f6a588
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Permission; issue #43.'
+- id: P2-R122
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1159
+  anchor: gap-handling
+  clause: '11.6'
+  heading: Gap Handling
+  keywords:
+  - may
+  text: Gaps may occur when a Representation has missing media for a portion of the MPD timeline.
+  fingerprint: 6a099d3eada4
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T3
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts:
+  - T3
+  testability: not-testable
+  tests: []
+  disposition: replace
+  rationale: Contradicts P2-R022/R023/R126/R133 (PC-P2-03).
+  status: retired
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
+    leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
+- id: P2-R123
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1159
+  anchor: gap-handling
+  clause: '11.6'
+  heading: Gap Handling
+  keywords:
+  - shall
+  text: Gaps shall be signalled using the mechanisms of ISO/IEC 23009-1 and the selected Segment information
+    mode.
+  fingerprint: 00972bbcd9c8
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: T3
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts:
+  - T3
+  testability: mpd
+  tests: []
+  disposition: replace
+  rationale: Contradicts P2-R022/R023 (PC-P2-03).
+  status: retired
+  retired_because: 'Proposal PC-P2-03 (D-P2-03): replaced by the Timing Model rule that segment references
+    leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
+- id: P2-R124
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1174
+  anchor: gap-handling
+  clause: '11.6'
+  heading: Gaps and Discontinuities
+  keywords:
+  - shall not
+  text: A client shall not infer media availability in an interval that is not signalled by the MPD or
+    media data.
+  fingerprint: 99e3e2a13c00
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T3
+  agreement: Not agreed (Part 2 draft)
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Plausible client rule; consistent with the Timing Model availability rules.
+- id: P2-R125
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1198
+  anchor: content-annotation
+  clause: '12'
+  heading: Content Annotation and Media Mapping
+  keywords:
+  - shall
+  - shall not
+  - shall
+  text: 'This part defines only common principles: descriptors shall be used consistently, shall not contradict
+    the media data, and shall provide enough information for a DASH client and the application to perform
+    selection, switching, accessibility handling, and protection processing.'
+  fingerprint: 3fc3749723ea
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: unsupported
+  topic: general
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part07
+  - part08
+  - part09
+  - part10
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Principles; media parts define descriptors.
+- id: P2-R126
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1225
+  anchor: segment-loss-handling
+  clause: '13'
+  heading: Segment Loss Handling
+  keywords:
+  - shall not
+  text: DASH services shall not publish Periods that have missing segments, whether the segment loss is
+    described by "missing content segments" ([MPEGDASH] clause 6.2.6) or by any other means (including
+    not describing it).
+  fingerprint: ac3ce373f6d5
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: missing-segments
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R127
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1237
+  anchor: segment-loss-handling
+  clause: '13'
+  heading: Segment Loss Handling
+  keywords:
+  - should
+  text: Instead, DASH services should start a new Period that does not include the Representation that
+    would experience a gap, later restoring the Representation with a new Period transition.
+  fingerprint: 40bbc7e42034
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: missing-segments
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R128
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1253
+  anchor: segment-loss-handling
+  clause: '13'
+  heading: Segment Loss Handling
+  keywords:
+  - may
+  text: Alternatively, given a sufficiently capable DASH packager and provided that technical constraints
+    of Representations are satisfied, the missing Media Segment may be replaced with an aligned Media
+    Segment from a lower bitrate.
+  fingerprint: f326002867ae
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: missing-segments
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R129
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1266
+  anchor: standalone-text-timing
+  clause: '14'
+  heading: Stand-alone Text Track Timing
+  keywords:
+  - shall
+  text: Timecodes in stand-alone text files shall be relative to the Period start point.
+  fingerprint: 025a78934492
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: standalone-text-timing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part09
+  - part01
+  contradicts:
+  - G
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: Timing Model; published Part 1 (5.4.9) says Part 9 does not cover stand-alone text files
+    (D-P2-09).
+- id: P2-R130
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1268
+  anchor: standalone-text-timing
+  clause: '14'
+  heading: Stand-alone Text Track Timing
+  keywords:
+  - shall not
+  - shall
+  text: '@presentationTimeOffset shall not be present in the Representation and shall be ignored by clients
+    if present.'
+  fingerprint: 25cb5ca5016a
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: standalone-text-timing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part09
+  contradicts:
+  - G
+  testability: mpd
+  tests:
+  - P2_STANDALONE_TEXT_PTO_PRESENT
+  disposition: wg
+  rationale: As P2-R129.
+- id: P2-R131
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1277
+  anchor: forbidden-techniques
+  clause: '15'
+  heading: Forbidden Techniques
+  keywords:
+  - shall not
+  text: The @presentationDuration attribute shall not be used.
+  fingerprint: 71a7839a7075
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-nonos
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_FORBIDDEN_PRESENTATION_DURATION
+  disposition: keep
+  rationale: Timing Model; validator checks the wrong element (MPD instead of SegmentBase/SegmentTemplate).
+- id: P2-R132
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1279
+  anchor: forbidden-techniques
+  clause: '15'
+  heading: Forbidden Techniques
+  keywords:
+  - shall not
+  text: The @availabilityTimeComplete attribute shall not be used, except with the value false on a SegmentTemplate
+    or BaseURL element that applies to a Low-Latency Chunked Adaptation Set as defined in Part 4.
+  fingerprint: bb3907def0e0
+  source:
+    id: r8
+    document: DASH-IF CR Low-latency Modes for DASH, r8
+    locator: 9.X.4.5-item5
+  check_basis: change request text compared
+  classification: restriction
+  topic: T1
+  agreement: Agreed change request r8
+  depends_on:
+  - part04
+  contradicts:
+  - T1
+  testability: mpd
+  tests:
+  - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+  disposition: wg
+  rationale: Timing Model forbids it (21-Timing timing-nonos); r8 9.X.4.5 item 5 requires it (false) for
+    Low-Latency Chunked Adaptation Sets. PC-P2-01 makes the exception self-contained and names the schema
+    elements (SegmentTemplate, BaseURL); Part 4 lacks the r8 rules (D-P2-01).
+  history:
+  - change: 'Proposal PC-P2-02/PC-P2-01 (2026-12-23): sentence extended'
+    previous_text: The @availabilityTimeComplete attribute shall not be used.
+    previous_fingerprint: b103cc6f1750
+  - change: 'Independent review S-01/S-02/S-05: wording aligned with the sources'
+    previous_text: The @availabilityTimeComplete attribute shall not be used, except as specified for
+      Low-Latency Chunked Adaptation Sets in Part 4.
+    previous_fingerprint: e6c301b70c1c
+- id: P2-R133
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1284
+  anchor: forbidden-techniques
+  clause: '15'
+  heading: Forbidden Techniques
+  keywords:
+  - shall not
+  text: There shall not be "missing content segments" ([MPEGDASH] clause 6.2.6) in the content.
+  fingerprint: 5365b8dd7e51
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-nonos
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R134
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1307
+  anchor: timescale-constraints
+  clause: '16.1'
+  heading: Large Timescales and Time Values
+  keywords:
+  - shall
+  text: All timescales and start times used in a DASH presentation shall be sufficiently small that no
+    timecode value exceeding 2^53 − 1 will be encountered, even during the publishing of long-lasting
+    live services.
+  fingerprint: 9b7c360f89e6
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timescale-constraints
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd-dynamic
+  tests:
+  - P2_TIMESCALE_EXCEEDS_JS_MAX
+  - P2_TIME_VALUE_EXCEEDS_JS_MAX
+  disposition: editorial
+  rationale: Timing Model; the value written for 2^53 is 2^53-1 (editorial).
+  history:
+  - change: 'Editorial (2026-12-23): tkhd -> mdhd (P2-R039); 2^53 -> 2^53 - 1 (P2-R134)'
+    previous_text: All timescales and start times used in a DASH presentation shall be sufficiently small
+      that no timecode value exceeding 253 will be encountered, even during the publishing of long-lasting
+      live services.
+    previous_fingerprint: 16d63990b942
+  - change: Plain text keeps superscripts as ^ (2^53 - 1)
+    previous_text: All timescales and start times used in a DASH presentation shall be sufficiently small
+      that no timecode value exceeding 253 − 1 will be encountered, even during the publishing of long-lasting
+      live services.
+    previous_fingerprint: c04b349e9fb6
+- id: P2-R135
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1321
+  anchor: xml-duration-constraints
+  clause: '16.2'
+  heading: Representing Durations in XML
+  keywords:
+  - shall
+  text: 'All units expressed in MPD fields of datatype xs:duration shall be treated as fixed size:'
+  fingerprint: 738915e5dbd3
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: xml-duration-constraints
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Timing Model.
+- id: P2-R136
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1329
+  anchor: xml-duration-constraints
+  clause: '16.2'
+  heading: Representing Durations in XML
+  keywords:
+  - shall not
+  - should
+  text: MPD fields having datatype xs:duration shall not use the year and month units and should be expressed
+    as a count of seconds, without using any of the larger units.
+  fingerprint: 54737b78ac10
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: xml-duration-constraints
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_XSDURATION_YEAR_MONTH
+  disposition: keep
+  rationale: Timing Model; validator checks only some attributes.
+- id: P2-R137
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 450
+  anchor: clock-sync
+  clause: 9.3.7
+  heading: Clock Synchronization
+  keywords:
+  - shall
+  text: 'The @schemeIdUri of each UTCTiming element of the MPD shall be one of the following:'
+  fingerprint: e4d967063ca5
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: clock-sync
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T2
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts:
+  - T2
+  testability: mpd
+  tests:
+  - P2_UTCTIMING_SCHEME_INVALID
+  disposition: wg
+  rationale: 'PC-P2-02: the Timing Model list of four schemes. Part 4 lists six schemes and makes UTCTiming
+    a should (D-P2-02).'
+  history:
+  - change: 'Independent review S-01/S-02/S-05: wording aligned with the sources'
+    previous_text: 'The @schemeIdUri of each UTCTiming element shall be one of the following:'
+    previous_fingerprint: 61d9e2f67bfd
+- id: P2-R138
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 501
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - shall not
+  text: Addressing modes not defined in this part shall not be used.
+  fingerprint: 3f47b0598b96
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_ADDRESSING_MODE_UNDEFINED
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model rule not carried over into the draft (D-P2-07).'
+- id: P2-R139
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 501
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - should
+  text: Clients should support all addressing modes defined in this part.
+  fingerprint: 3199abea2692
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model (D-P2-07).'
+- id: P2-R140
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 504
+  anchor: segment-information-general
+  clause: 9.4.2.1
+  heading: General
+  keywords:
+  - shall
+  text: Period-connected Representations shall use the same addressing mode in every Period.
+  fingerprint: 75816eea2124
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_CONNECTIVITY_ADDRESSING_DIFFERS
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model (D-P2-07); checkable across Periods with the connectivity descriptor.'
+- id: P2-R141
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 618
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - may
+  text: The value of S@r is nonnegative, except for the last S element, which may have a negative value,
+    indicating that the repeated segment references continue up to a Media Segment that ends at or overlaps
+    the Period end point [MPEGDASH].
+  fingerprint: 06ae13057b4e
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_S_R_NEGATIVE_NOT_LAST
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model, restating DASH (D-P2-07).'
+- id: P2-R142
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 624
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - shall not
+  text: 'The S@n attribute shall not be used: segment numbers form a continuous sequence starting with
+    SegmentTemplate@startNumber.'
+  fingerprint: 23ac0e1edc25
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_S_N_PRESENT
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model forbids S@n (3rd edition via 2nd Amd 1 in the schema) (D-P2-07).'
+- id: P2-R143
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 627
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - shall not
+  text: The SegmentTemplate@eptDelta attribute shall not be present with explicit addressing.
+  fingerprint: c67da6418006
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_EPTDELTA_WITH_TIMELINE
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model; @eptDelta first in the 4th-edition schema (D-P2-07).'
+- id: P2-R144
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 631
+  anchor: explicit-addressing
+  clause: 9.4.2.3
+  heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
+  keywords:
+  - may
+  - shall not
+  text: Updates to the MPD of a dynamic presentation may add S elements, remove expired S elements, increment
+    SegmentTemplate@startNumber, add S@t to the first S element or increase S@r of the last S element,
+    but shall not otherwise modify existing S elements.
+  fingerprint: 6caba36cc438
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model MPD update rule for S elements; testable by comparing MPD updates
+    (D-P2-07).'
+- id: P2-R145
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 690
+  anchor: simple-addressing
+  clause: 9.4.2.4
+  heading: Simple Addressing (SegmentTemplate with duration)
+  keywords:
+  - shall
+  - shall
+  text: When simple addressing is used, the Media Segment that starts at or overlaps the Period start
+    point shall contain a sample that starts at or overlaps the Period start point, and the Media Segment
+    that ends at or overlaps the Period end point shall contain a sample that ends at or overlaps the
+    Period end point.
+  fingerprint: 61095e71e455
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-simple-inaccuracy
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-07: Timing Model (simple addressing inaccuracy) (D-P2-07).'
+- id: P2-R146
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 718
+  anchor: segment-time-mapping
+  clause: 9.4.5
+  heading: Segment and Representation to Media Presentation Time Mapping
+  keywords:
+  - shall
+  text: Consecutive Media Segments in the same Representation shall contain consecutive media samples
+    [MPEGCMAF], without gaps or overlaps on the sample timeline.
+  fingerprint: de2d2344037e
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-mediasegment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: delete
+  rationale: 'Retired after review S-04: a statement of fact about CMAF was turned into a requirement;
+    replaced by P2-R160 (D-P2-03).'
+  status: retired
+  retired_because: 'Review S-04: the CMAF statement is a fact, not a requirement; replaced by the Timing
+    Model rule on segment references'
+- id: P2-R147
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 768
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - shall not
+  text: Adaptation Sets shall not be signalled as period-connected if the set of Representations in them
+    is different, even if all shared Representations remain compatible.
+  fingerprint: bcaf73ba3491
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_CONNECTIVITY_AS_ID_MISSING
+  - P2_CONNECTIVITY_REPRESENTATIONS_DIFFER
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R148
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 772
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: An MPD may contain unrelated Periods between Periods that contain period-connected Adaptation
+    Sets.
+  fingerprint: 41adc45f12cd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R149
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 772
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: Period connectivity may be chained across any number of Periods.
+  fingerprint: d2636d93dfc1
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R150
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 776
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - should
+  text: Period-connected Adaptation Sets should be signalled in the MPD as period-connected.
+  fingerprint: cd6d478d4bbc
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model; testable by comparing Initialization Segments (D-P2-04).'
+- id: P2-R151
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 786
+  anchor: period-connectivity-general
+  clause: 10.2.1
+  heading: General
+  keywords:
+  - may
+  text: The sample timelines of Representations in period-connected Adaptation Sets may be discontinuous
+    between two Periods (for example due to encoder clock wrap-around, or content skipped for editorial
+    reasons).
+  fingerprint: 38a141901798
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-connectivity
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model; replaces P2-R057/R064 (D-P2-04).'
+- id: P2-R152
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 821
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - should not
+  text: Clients should not present a Media Segment twice when it occurs on both sides of a Period transition
+    in a period-connected Adaptation Set.
+  fingerprint: ad334389befd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: connectivity-duplicates
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R153
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 824
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - should
+  text: Clients should ensure seamless playback of period-connected Adaptation Sets in consecutive Periods.
+  fingerprint: 2b0b5b0aba9b
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: connectivity-duplicates
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+- id: P2-R154
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 824
+  anchor: segment-overlap-period-connectivity
+  clause: 10.2.2
+  heading: Segment Overlap on Period Connectivity
+  keywords:
+  - may
+  text: Clients unable to ensure seamless playback may incur some amount of time shift at the Period transition
+    point, provided that the resulting time shift is permitted by this part.
+  fingerprint: 3478aaa9004b
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: connectivity-duplicates
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T4
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+  history:
+  - change: 'Independent review S-01/S-02/S-05: wording aligned with the sources'
+    previous_text: Clients unable to ensure seamless playback may incur some amount of time shift at the
+      Period transition point, provided that the resulting time shift is permitted by the timing model.
+    previous_fingerprint: 8fcac95cf553
+- id: P2-R155
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 877
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall not
+  text: Clients shall not present any samples from Media Segments that are entirely outside the Period,
+    even if such Media Segments are referenced.
+  fingerprint: f2fd3c785e53
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-representation-alignment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T5
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+- id: P2-R156
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 880
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - should not
+  - should
+  text: If a Media Segment overlaps a Period boundary, clients should not present the samples that lie
+    outside the Period and should present the samples that lie partially or entirely within the Period.
+  fingerprint: f55174fa3cd9
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-representation-alignment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T5
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part05
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+- id: P2-R157
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 888
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - may
+  text: As perfect alignment between sample and Period boundaries cannot be expected, clients may incur
+    a small time shift in either direction (within the extents permitted by this part) when playing a
+    dynamic presentation and moving into or out of a Period whose boundary is not aligned with sample
+    boundaries.
+  fingerprint: 232604efeae7
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-period-representation-alignment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T5
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+  history:
+  - change: 'Independent review S-01/S-02/S-05: wording aligned with the sources'
+    previous_text: As perfect alignment between sample and Period boundaries cannot be expected, clients
+      may incur a small time shift in either direction when playing a dynamic presentation and moving
+      into or out of a Period whose boundary is not aligned with sample boundaries.
+    previous_fingerprint: 36dfb8bb23ff
+- id: P2-R158
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 894
+  anchor: samples-on-period-boundaries
+  clause: '10.3'
+  heading: Samples on Period Boundaries
+  keywords:
+  - shall
+  text: Every sample that a Period presents shall be decodable from the Initialization Segment and the
+    Media Segments that the Period references.
+  fingerprint: a19745eb9d4c
+  source:
+    id: none
+    document: No source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: T5
+  agreement: Not agreed (Part 2 draft)
+  depends_on:
+  - part05
+  contradicts:
+  - T5
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: 'PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102
+    (D-P2-05).'
+- id: P2-R159
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 457
+  anchor: clock-sync
+  clause: 9.3.7
+  heading: Clock Synchronization
+  keywords:
+  - may
+  text: In a low-latency service, urn:mpeg:dash:utc:http-ntp:2014 may also be used.
+  fingerprint: a92d49a8c888
+  source:
+    id: r8
+    document: DASH-IF CR Low-latency Modes for DASH, r8
+    locator: 9.X.4.2
+  check_basis: change request text compared
+  classification: new-proposal
+  topic: T2
+  agreement: Agreed change request r8
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_UTCTIMING_SCHEME_INVALID
+  disposition: wg
+  rationale: 'PC-P2-02: http-ntp for low-latency services only, as in the r8 scheme list; IOP v4.3 notes
+    NTP clients may be non-trivial in browsers; dash.js and shaka do not implement it (D-P2-02).'
+- id: P2-R160
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1161
+  anchor: gap-handling
+  clause: '11.6'
+  heading: Gaps and Discontinuities
+  keywords:
+  - shall not
+  text: The sequence of segment references provided for a Representation shall not leave gaps between
+    Media Segments or define overlapping Media Segments [DASHIF-TIMING].
+  fingerprint: 6eceb7d8d34f
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-segment-references
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_TIMELINE_GAP
+  - P2_TIMELINE_OVERLAP
+  disposition: keep
+  rationale: 'PC-P2-03 after review S-04: Timing Model rule on segment references, verbatim (D-P2-03).'

@@ -8,18 +8,55 @@
 files:
   specs/part02-core-cmaf/examples/invalid-core-cmaf.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v1' is not xs:unsignedInt; SegmentTemplate@duration='bad' is not xs:unsignedInt"
+    class: intentional
+    reason: "MPD@profiles missing; SegmentTemplate@duration='bad' is not xs:unsignedInt; SegmentTemplate@startNumber='-1' is not xs:unsignedLong"
     errors:
     - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@duration
-  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd:
-    schema: invalid
-    class: defect
-    reason: "AdaptationSet@id='v1' is not xs:unsignedInt; AdaptationSet@id='a1' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@startNumber
+  specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-period-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-true.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-producer-reference-time.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/connectivity-addressing-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/connectivity-and-continuity.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/connectivity-period-unknown.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/connectivity-representations-differ.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/dynamic-first-period-negative-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-adaptation-set-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-indexrange-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-sourceurl.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-timescale-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/mpd-duration-mismatch.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/period-overlap.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/period-zero-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/presentation-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/segment-list.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/standalone-text-presentation-time-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-dynamic-only-attribute.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-first-period-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-minimum-update-period.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/template-variable-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-eptdelta.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-gap.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-not-last.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-overlap.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-period-not-covered.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-period-start-not-covered.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-s-n.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-time-exceeds-safe-integer.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-with-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-scheme-ntp.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/xsduration-month.mpd: valid
+  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
+  specs/part02-core-cmaf/examples/valid-dynamic-multiperiod.mpd: valid
+  specs/part02-core-cmaf/examples/valid-indexed.mpd: valid
+  specs/part02-core-cmaf/examples/valid-low-latency-chunked.mpd: valid
+  specs/part02-core-cmaf/examples/valid-static-explicit.mpd: valid
   specs/part03-on-demand/examples/invalid-on-demand.mpd:
     schema: invalid
     class: defect

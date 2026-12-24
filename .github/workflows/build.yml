@@ -46,6 +46,9 @@ jobs:
           python tools/reconciliation/requirements_inventory.py all check
           python tests/test_requirements_inventory.py
 
+      - name: Check the Part 2 inventory on its text and the baseline accounting
+        run: python tests/test_part02_inventory.py
+
       - name: Build all specs (fails on Bikeshed warnings)
         run: python publication/tools/build_all.py --out dist --die-on warning
 

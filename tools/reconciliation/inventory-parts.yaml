@@ -12,4 +12,34 @@
 #   decisions        regular expression of decision identifiers shown in the matrix
 #   sources          source class -> document; agreement and check_basis per source class
 #   matrix_note      text printed under the matrix heading
-parts: {}
+parts:
+  part02:
+    title: Part 2
+    prefix: P2-R
+    specs:
+    - specs/part02-core-cmaf/01-core-cmaf.inc.md
+    inventory: docs/reconciliation/part02/requirements.yaml
+    matrix: docs/reconciliation/part02/traceability.md
+    annotations: tools/reconciliation/part02_annotations.tsv
+    validator: tools/validation/validate_part2_core_cmaf_mpd.py
+    validator_codes: P2_[A-Z0-9_]+
+    decisions: D-P2-\d+
+    sources:
+      tm: "DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)"
+      v43: "DASH-IF IOP v4.3 (2018-11-15)"
+      r8: "DASH-IF CR Low-latency Modes for DASH, r8"
+      dash: "Restates ISO/IEC 23009-1; edition 2026 text not checked"
+      none: "No source found"
+    agreement:
+      tm: "Published DASH-IF guideline (Timing Model); not agreed for IOP v5"
+      v43: "Published in IOP v4.3; not agreed for IOP v5"
+      r8: "Agreed change request r8"
+    check_basis:
+      tm: "guideline text compared"
+      v43: "guideline text compared"
+      r8: "change request text compared"
+      dash: "standard text not available; not checked"
+    matrix_note: >-
+      Source *dash* means the sentence restates ISO/IEC 23009-1, whose 2026 text was not
+      available: it was not checked against the standard. Agreement says what the source
+      is, not that the Working Group has agreed the sentence for IOP v5.
