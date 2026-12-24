@@ -446,6 +446,11 @@ presentation by adding up the durations of each Period, where the duration of a 
 Period without <code><b>Period</b>@duration</code> is derived from
 <code><b>MPD</b>@mediaPresentationDuration</code> [[!MPEGDASH]].
 
+Note: The durations that are added up include those of XLink Periods, which are
+known only after the XLink is resolved; for this reason only the client can always
+compute the total duration, and <code><b>MPD</b>@mediaPresentationDuration</code>, if present,
+covers them as well.
+
 Note: The DASH-IF Timing Model requires <code><b>Period</b>@duration</code> on the last
 Period of a static MPD. The DASH-IF guideline for the conversion of live services to
 on-demand services [[DASHIF-LIVE2VOD]] permits either attribute, because a converted
