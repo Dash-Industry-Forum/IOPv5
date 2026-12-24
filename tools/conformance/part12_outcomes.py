@@ -72,6 +72,12 @@ def editor_resolved_failures(results: list[dict]) -> list[dict]:
             for r in results if r.get("class") == "editor-resolved" and r["outcome"] in ("fail", "warn")]
 
 
+def unresolved_normative(results: list[dict]) -> list[dict]:
+    """R12-10: the applicable normative statements that a verdict does not cover (not-run, inconclusive)."""
+    return [{"statement": r["statement"], "outcome": r["outcome"], "location": r.get("location"), "message": r.get("message")}
+            for r in results if r.get("class") in NORMATIVE and r["outcome"] in ("not-run", "inconclusive")]
+
+
 def sha256_text(path: Path) -> str:
     """SHA-256 of a text file with LF line endings (the hash basis of the vector registry)."""
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()

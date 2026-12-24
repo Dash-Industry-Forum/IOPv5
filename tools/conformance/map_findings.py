@@ -123,6 +123,7 @@ def run(mpd: Path, validators: list[str] | None = None) -> dict:
             "summary": {o: sum(1 for r in results if r["outcome"] == o) for o in po.OUTCOMES if any(r["outcome"] == o for r in results)},
             "summary_by_class": po.summary_by_class(results),
             "editor_resolved_failures": po.editor_resolved_failures(results),
+            "not_covered_by_verdict": po.unresolved_normative(results),
             "tool_errors": tool_errors, "unmapped_findings": unmapped, "results": results}
 
 

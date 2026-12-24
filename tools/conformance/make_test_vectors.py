@@ -76,10 +76,11 @@ def build(variant: str) -> tuple[bytes, str]:
     return data, segbase
 
 
+ONDEMAND = "urn:mpeg:dash:profile:isoff-on-demand:2011,http://dashif.org/guidelines/dash-if-ondemand"
 MPD = """<?xml version="1.0" encoding="UTF-8"?>
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" minBufferTime="PT2S"
      mediaPresentationDuration="PT8S"
-     profiles="urn:mpeg:dash:profile:isoff-on-demand:2011,http://dashif.org/guidelines/dash-if-ondemand">
+     profiles="{profiles}">
   <Period id="1" start="PT0S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true"
                    subsegmentAlignment="true" subsegmentStartsWithSAP="1">
@@ -92,29 +93,47 @@ MPD = """<?xml version="1.0" encoding="UTF-8"?>
 </MPD>
 """
 
-# vector -> statements that must not pass (all others that apply must pass)
-EXPECTED = {
-    "valid": set(),
-    "two-sidx": {"P12-2-SEG-05", "P12-3-SEG-01", "P12-3-SEG-06"},
-    "hierarchical-reference": {"P12-2-SEG-06", "P12-3-SEG-10"},
-    "reference-id-differs": {"P12-2-SEG-06", "P12-3-SEG-11"},
-    "mdhd-timescale-differs": {"P12-2-SEG-06", "P12-2-XV-01", "P12-3-SEG-12"},
-    "sap-missing": {"P12-2-SEG-06", "P12-3-SEG-13"},
-    "references-short": {"P12-3-SEG-06"},
-    "index-range-short": {"P12-3-XV-01"},
-    "segmentbase-timescale-missing": {"P12-2-XV-01"},
+# vector -> outcome of every statement that does not pass (all other applicable statements pass).
+# Statements of Part 3 (P12-3-*) apply only to on-demand-profile content (R12-07).
+_P3 = ("P12-3-SEG-01", "P12-3-SEG-06", "P12-3-SEG-10", "P12-3-SEG-11", "P12-3-SEG-12", "P12-3-SEG-13",
+       "P12-3-XV-01", "P12-3-XV-02")
+_ALL = ("P12-2-SEG-05", "P12-2-SEG-06", "P12-2-XV-01") + _P3
+EXPECTED: dict[str, dict[str, str]] = {
+    "valid": {},
+    "two-sidx": {"P12-2-SEG-05": "fail", "P12-3-SEG-01": "fail", "P12-3-SEG-06": "fail"},
+    "hierarchical-reference": {"P12-2-SEG-06": "warn", "P12-3-SEG-10": "fail"},
+    "reference-id-differs": {"P12-2-SEG-06": "warn", "P12-3-SEG-11": "fail"},
+    "mdhd-timescale-differs": {"P12-2-SEG-06": "warn", "P12-2-XV-01": "fail", "P12-3-SEG-12": "fail"},
+    "sap-missing": {"P12-2-SEG-06": "warn", "P12-3-SEG-13": "fail"},
+    "references-short": {"P12-3-SEG-06": "fail"},
+    "index-range-short": {"P12-3-XV-01": "fail"},
+    "segmentbase-timescale-missing": {"P12-2-XV-01": "fail"},
+    # R12-07: the same Segment under a live-profile identifier: Part 2 recommendation only.
+    "cmaf-profile-reference-id-differs": {"P12-2-SEG-06": "warn", **{s: "not-applicable" for s in _P3}},
+    # R12-08: input not available -> not-run; index that cannot be read -> inconclusive.
+    "segment-missing": {s: "not-run" for s in _ALL},
+    "sidx-truncated": {"P12-3-SEG-06": "fail", **{s: "inconclusive" for s in _ALL
+                                                   if s not in ("P12-2-SEG-05", "P12-3-SEG-01", "P12-3-SEG-06")}},
 }
+PROFILES = {"cmaf-profile-reference-id-differs": "urn:mpeg:dash:profile:cmaf:2019"}
+BUILD_AS = {"cmaf-profile-reference-id-differs": "reference-id-differs"}
 
 
 def write_all(out: Path) -> dict[str, Path]:
     out.mkdir(parents=True, exist_ok=True)
     paths = {}
     for variant in EXPECTED:
-        data, segbase = build(variant)
+        data, segbase = build(BUILD_AS.get(variant, variant))
+        if variant == "sidx-truncated":  # cut the last reference off the sidx box (size field unchanged)
+            i = data.index(b"sidx") - 4
+            size = int.from_bytes(data[i:i + 4], "big")
+            data = data[:i] + (size - 12).to_bytes(4, "big") + data[i + 4:i + size - 12] + data[i + size:]
         seg = f"{variant}.mp4"
-        (out / seg).write_bytes(data)
+        if variant != "segment-missing":
+            (out / seg).write_bytes(data)
         mpd = out / f"{variant}.mpd"
-        mpd.write_text(MPD.format(segment=seg, segbase=segbase), encoding="utf-8", newline="\n")  # LF on every platform (R12-20)
+        mpd.write_text(MPD.format(segment=seg, segbase=segbase, profiles=PROFILES.get(variant, ONDEMAND)),
+                       encoding="utf-8", newline="\n")  # LF on every platform (R12-20)
         paths[variant] = mpd
     return paths
 

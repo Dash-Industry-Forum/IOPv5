@@ -39,7 +39,7 @@ class Registry(unittest.TestCase):
                     self.assertEqual("experimental", st["class"], "no requirement: experimental only")
 
     def test_every_active_statement_has_a_negative_vector(self):
-        covered = set().union(*mk.EXPECTED.values())
+        covered = {s for e in mk.EXPECTED.values() for s, o in e.items() if o in ("fail", "warn", "observation")}
         active = {s for s, st in chk.load_statements().items() if st["state"] == "active"}
         missing = active - covered - {"P12-3-XV-02"}  # plausibility only
         self.assertFalse(missing, f"statements without a negative vector: {sorted(missing)}")
@@ -59,16 +59,18 @@ class Vectors(unittest.TestCase):
         for name, mpd in self.paths.items():
             with self.subTest(name):
                 report = chk.run(mpd)
-                not_passing = {r["statement"] for r in report.results if r["outcome"] not in ("pass", "not-applicable")}
+                not_passing = {r["statement"]: r["outcome"] for r in report.results if r["outcome"] != "pass"}
                 self.assertEqual(mk.EXPECTED[name], not_passing)
 
     def test_outcome_follows_class_and_severity(self):
         for mpd in self.paths.values():
             for r in chk.run(mpd).results:
                 self.assertIn(r["outcome"], chk.OUTCOMES)
+                if r["outcome"] in ("not-applicable", "not-run", "inconclusive"):
+                    continue
                 if r["class"] == "experimental":
-                    self.assertIn(r["outcome"], ("pass", "observation", "not-applicable"), r)
-                elif r["outcome"] not in ("pass", "not-applicable"):
+                    self.assertIn(r["outcome"], ("pass", "observation"), r)
+                elif r["outcome"] != "pass":
                     self.assertEqual({"error": "fail", "warning": "warn"}.get(r["severity"], "observation"),
                                      r["outcome"], r)
 
@@ -99,7 +101,25 @@ class Vectors(unittest.TestCase):
             self.assertEqual(0, chk.main([str(self.paths["valid"]), "--fail-on", "all"]))
         data = json.loads(out.read_text(encoding="utf-8"))
         self.assertEqual("iopv5-part12-poc", data["tool"])
+        # R12-09: catalogue revision, input hash, editions, per-class summary, editor-resolved failures, verdict
+        self.assertTrue({"part12_revision", "catalogue_sha256", "input", "editions", "summary_by_class",
+                         "editor_resolved_failures", "verdict", "not_covered_by_verdict"} <= set(data))
+        self.assertRegex(data["input"]["sha256"], "^[0-9a-f]{64}$")
+        self.assertEqual("does not conform", data["verdict"])
         self.assertTrue(all({"class", "rev", "requirements", "refers_to", "outcome"} <= set(r) for r in data["results"]))
+
+    def test_profile_gating_and_incomplete_verdict(self):
+        """R12-07: Part 3 statements only for on-demand-profile content; R12-08/R12-10: not-run gives 'incomplete'."""
+        rep = chk.run(self.paths["cmaf-profile-reference-id-differs"]).as_dict()
+        self.assertEqual("conforms", rep["verdict"])
+        self.assertTrue(all(r["outcome"] == "not-applicable" for r in rep["results"] if r["statement"].startswith("P12-3-")))
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(0, chk.main([str(self.paths["cmaf-profile-reference-id-differs"])]))
+        rep = chk.run(self.paths["segment-missing"]).as_dict()
+        self.assertEqual("incomplete", rep["verdict"])
+        self.assertTrue(rep["not_covered_by_verdict"])
+        rep = chk.run(self.paths["sidx-truncated"]).as_dict()
+        self.assertEqual(set(chk.SEGMENT_STATEMENTS), {r["statement"] for r in rep["results"]})
 
 
 class Catalogue(unittest.TestCase):
