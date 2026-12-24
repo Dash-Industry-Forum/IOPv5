@@ -3,7 +3,9 @@
   Bikeshed edition of DASH-IF IOP-1 v5.0.0, published 2022-06-23:
   https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part1-v5.0.0.pdf
   The words, the clause order and the clause numbers are those of the published document.
-  Known errors in the published text are kept; see docs/reconciliation/part01/defects.md.
+  Candidate 5.0.1-draft.1 corrects the editorial errata listed in
+  docs/editor-candidate/c10/errata-part01-changes.md; the other known errors of the
+  published text are kept, see docs/reconciliation/part01/defects.md.
   Clause numbers are generated. They match the published numbers in the build with the
   template, where the shared IPR clause has no number.
 -->
@@ -14,7 +16,7 @@ This part of DASH-IF Guidelines provides an overview of DASH services, the archi
 
 <h2 class="no-num" id="intro">Introduction</h2>
 
-The present document is Part 1 of a multipart set of documents, collectively called “DASH-IF Interoperability Points, V5.0” (IOP V5). Version 5 of the DASH-IF IOP is defined for usage with the MPEG DASH specification (ISO/IEC 23009-1 [[!MPEGDASH]]) and further constrained to deliver media formatted according to the MPEG CMAF Specification (ISO/IEC 2300-19 [[!MPEGCMAF]].
+The present document is Part 1 of a multipart set of documents, collectively called “DASH-IF Interoperability Points, V5.0” (IOP V5). Version 5 of the DASH-IF IOP is defined for usage with the MPEG DASH specification (ISO/IEC 23009-1 [[!MPEGDASH]]) and further constrained to deliver media formatted according to the MPEG CMAF Specification (ISO/IEC 23000-19 [[!MPEGCMAF]]).
 
 The goal of the DASH-IF IOP specifications is facilitating a common interoperability of media and media services at key points of the delivery chain from the server to the client.
 
@@ -62,12 +64,13 @@ The following referenced documents are necessary for the application of the pres
 11. IETF RFC 7234 “Hypertext Transfer Protocol (HTTP/1.1): Caching” [[!RFC7234]]
 12. DASH-IF IOP v5, Part 2 “DASH-IF IOP: Core Functionalities” [[!DASHIF-IOP5-PART2]]
 13. DASH-IF IOP v5, Part 6 “DASH-IF IOP: Content Protection and Security” [[!DASHIF-IOP5-PART6]]
+14. DASH-IF IOP v5, Part 10 “DASH-IF IOP: Events and Timed Metadata” [[!DASHIF-IOP5-PART10]]
 
 ## Informative references ## {#informative-references}
 
 References are either specific (identified by date of publication and/or edition number or version number) or non-specific. For specific references, only the cited version applies. For non-specific references, the latest version of the referenced document (including any amendments) applies.
 
-NOTE: While any hyperlinks included in this clause were valid at the time of publication, ETSI cannot guarantee their long-term validity.
+NOTE: While any hyperlinks included in this clause were valid at the time of publication, DASH-IF cannot guarantee their long-term validity.
 
 The following referenced documents are not necessary for the application of the present document, but they assist the user with regard to a particular subject area.
 
@@ -103,19 +106,19 @@ For the purposes of the present document, the following abbreviations apply:
 : <dfn export>DRM</dfn>
 :: Digital Rights Management
 : <dfn export>HTTP</dfn>
-:: HyperText Transport Protocol
+:: HyperText Transfer Protocol
 : <dfn export>IOP</dfn>
 :: InterOperability Point
 : <dfn export>ISO</dfn>
-:: International Standards Organization
+:: International Organization for Standardization
 : <dfn export>MPEG</dfn>
-:: Moving Pictures Experts Group
+:: Moving Picture Experts Group
 : <dfn export>RFC</dfn>
 :: Request for Comments
 : <dfn export>URL</dfn>
 :: Uniform Resource Locator
 : <dfn export>XML</dfn>
-:: eXtended Markup Language
+:: Extensible Markup Language
 
 # Conformance and style # {#conformance-style}
 

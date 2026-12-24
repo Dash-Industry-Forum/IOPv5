@@ -7,7 +7,7 @@
 
 ## DASH-IF baseline architecture ## {#baseline-architecture}
 
-A baseline architecture for DASH content distribution is provided in <a href="#fig-architecture">Figure 1</a>. Content is provided in any format and then assumed to be encoded and prepared following the DASH Segment Formats as defined in ISO/IEC 23009-1 [[!MPEGDASH]], in particular based on ISO BMFF as defined in ISO/IEC 14496-12 [[!ISOBMFF]] and CMAF as defined ISO/IEC 23000-19 [[!MPEGCMAF]].
+A baseline architecture for DASH content distribution is provided in <a href="#fig-architecture">Figure 1</a>. Content is provided in any format and then assumed to be encoded and prepared following the DASH Segment Formats as defined in ISO/IEC 23009-1 [[!MPEGDASH]], in particular based on ISO BMFF as defined in ISO/IEC 14496-12 [[!ISOBMFF]] and CMAF as defined in ISO/IEC 23000-19 [[!MPEGCMAF]].
 
 <figure id="fig-architecture">
 <img src="figures/part01-distribution-architecture.svg" width="900" alt="Block diagram. A Content Provider sends content over a Contribution Link to the ABR encoder and ISO BMFF/CMAF Packager (Encryption). This sends Metadata and Media over Ingest 1-IF to the MPD Generator and DASH Packager (Encryption), which sends the MPD and DASH Segments over Ingest2-IF to the MPD Server and the Segment Server in the CDN. These deliver the MPD and DASH Segments over DASH-IOP-IF to the DASH Access Client in the DASH Player. The DASH Access Client is connected with the Reference Playback Platform in the DASH Player for Content Decryption and Media Playback over the Playback-API. An Application Server and an Application Client are connected by the Application Interface (Application-IF). The Application Client is connected with the DASH Access Client by an API (Client-API). The Application Server sends the Service Configuration to both packagers over the Service-Config-API. A DRM System sends CPIX to both packagers over the CPIX-IF.">
@@ -17,7 +17,7 @@ A baseline architecture for DASH content distribution is provided in <a href="#f
 The following major components are identified:
 
 - <i><dfn export>ABR Encoder</dfn></i>: Adaptive Bitrate Encoder providing multiple equivalent versions of the same content in different qualities.
-- <i><dfn export>ISO BMFF/CMAF Packager</dfn></i>: An encapsulation and packaging that creates segmented media content that can be distributed through DASH and can be played back on a reference platform through well-defined APIs. In the content of the specification, and ISO BMFF/CMAF Packager is assumed. For details, refer to clause [[#interfaces]].
+- <i><dfn export>ISO BMFF/CMAF Packager</dfn></i>: An encapsulation and packaging that creates segmented media content that can be distributed through DASH and can be played back on a reference platform through well-defined APIs. In the context of the specification, an ISO BMFF/CMAF Packager is assumed. For details, refer to clause [[#interfaces]].
 - <dfn export><i>DASH Packager</i> and <i>MPD Generator</i></dfn>: An operation to add DASH formats and MPD signaling to create a DASH Media Presentation.
 - <i><dfn export>CDN</dfn></i>: A scalable distribution network supporting the delivery and caching DASH Resources.
 - <i><dfn export>DASH Access Client</dfn></i>: A client uses the MPD and the referenced resources to create a streaming experience to a user by using a reference playback platform
@@ -82,7 +82,7 @@ The following functions are part of a reference client along with the key functi
 
 - <i>Application</i>: makes use of the DASH/Media Player to playback a DASH Media Presentation provided by an MPD. The application typically provides the MPD or a URL of the MPD to the DASH client.
 - <i>DASH Player</i>: A complete player for the playback of a Media Presentation, including media playback platform and content decryption module.
-- <i>DASH Access Client</i>: A part of the DASH Player that access and downloads the media from the network and makes use of Media Playback Platform and content decryption module for decoding and playback of DASH content.
+- <i>DASH Access Client</i>: A part of the DASH Player that accesses and downloads the media from the network and makes use of Media Playback Platform and content decryption module for decoding and playback of DASH content.
 - <i>Management</i>: Controls all internal processes and the communication with the application.
 - <i>MPD Processing</i>: parses and processes the MPD and extracts the relevant information
 - <i>Adaptation Set Selection</i>: selects the Adaptation Set based on user, environment and capability information
@@ -102,7 +102,7 @@ Typically, DASH Players are not using specific media playback platforms, but rel
 
 Details on decryption functionalities are provided in DASH-IF IOP Part 6 [[!DASHIF-IOP5-PART6]].
 
-Events received in DASH media need to be processed for client consumptions. For details, refer to DASH-IF IOP Part 10 [[!DASHIF-IOP5-PART6]].
+Events received in DASH media need to be processed for client consumptions. For details, refer to DASH-IF IOP Part 10 [[!DASHIF-IOP5-PART10]].
 
 ## DASH-IF IOP Parts ## {#part-descriptions}
 
@@ -128,7 +128,7 @@ Part 5 of DASH-IF IOP v5 provides guidelines for advertisement insertion in a MP
 
 ### Part 6: Content protection and security ### {#part-6-content-protection}
 
-Part 6 provides guidelines for encrypted content delivered in MPEG CMAF format protected by MPEG CENC. As MPEG DASH is used as the delivery protocol, this part makes the links between signaling that is within content and within the MPD. In addition, to this, this part describes mechanisms for supporting key rotation. It defines the Enhanced Clear Key Content Protection (ECCP), a content protection mechanism for DASH content which provides greater protection than TLS delivery, token authentication or Clear Key used individually. It also defines the DASH-IF XML schema with elements related to content protection.
+Part 6 provides guidelines for encrypted content delivered in MPEG CMAF format protected by MPEG CENC. As MPEG DASH is used as the delivery protocol, this part makes the links between signaling that is within content and within the MPD. In addition to this, this part describes mechanisms for supporting key rotation. It defines the Enhanced Clear Key Content Protection (ECCP), a content protection mechanism for DASH content which provides greater protection than TLS delivery, token authentication or Clear Key used individually. It also defines the DASH-IF XML schema with elements related to content protection.
 
 ### Part 7: Video ### {#part-7-video}
 
@@ -136,11 +136,11 @@ Part 7 defines the CMAF Media Profiles and the DASH signalling for video tracks.
 
 ### Part 8: Audio ### {#part-8-audio}
 
-Part 8 of DASH-IOP v5 describes the audio interoperability points for the DASH-IF ecosystem. Audio coding profiles, ISOBMFF packaging and MPD parameters are defined for these points of interoperability. Also defined is the application of audio Preselections as applied to object-based audio. Preselections <span class=modal-keyword>may</span> include audio components from one or more streams.
+Part 8 of DASH-IF IOP v5 describes the audio interoperability points for the DASH-IF ecosystem. Audio coding profiles, ISOBMFF packaging and MPD parameters are defined for these points of interoperability. Also defined is the application of audio Preselections as applied to object-based audio. Preselections <span class=modal-keyword>may</span> include audio components from one or more streams.
 
 ### Part 9: Text ### {#part-9-text}
 
-The present document defines the CMAF Media Profiles and the DASH signalling for text tracks, including subtitles and captions as well as open captions and subtitles in video tracks. This work was derived from IOP v4.3 but does not contain non-CMAF profiles. The use of “sidecar” files is not covered in the present document.
+Part 9 defines the CMAF Media Profiles and the DASH signalling for text tracks, including subtitles and captions as well as open captions and subtitles in video tracks. This work was derived from IOP v4.3 but does not contain non-CMAF profiles. The use of “sidecar” files is not covered in Part 9.
 
 ### Part 10: Events ### {#part-10-events}
 
@@ -228,7 +228,7 @@ This logic leads to the definition of Interoperability Points, which presents a 
 
 # DASH-IF interoperability points # {#interoperability-points}
 
-MPEG DASH defines formats for MPDs and Segments. In addition, MPEG provides the ability to further restrict the applied formats by the definition of <i>Profiles</i> as defined on clause 8 of ISO/IEC 23009-1 [[!MPEGDASH]]. Profiles of DASH are defined to enable interoperability and the signaling of the use of features.
+MPEG DASH defines formats for MPDs and Segments. In addition, MPEG provides the ability to further restrict the applied formats by the definition of <i>Profiles</i> as defined in clause 8 of ISO/IEC 23009-1 [[!MPEGDASH]]. Profiles of DASH are defined to enable interoperability and the signaling of the use of features.
 
 Such a profile can also be understood as permission for DASH clients that implement the features required by the profile to process the Media Presentation (MPD document and Segments).
 
@@ -237,7 +237,7 @@ Furthermore, ISO/IEC 23009-1 permits external organizations or individuals to de
 Earlier DASH-IF Interoperability specifications made use of this functionality and provided a set of Interoperability Points. Based on the interoperability point definition, DASH-IF interoperability points <span class=modal-keyword>may</span> have been understood in two ways:
 
 - a collection of content conforming points, i.e. as long as the content conforms to the restrictions as specified by the IOP, clients implementing the features can consume the content.
-- a client capability points that enable content and service providers for flexible service provisioning to clients conforming to these client capabilities.
+- client capability points that enable content and service providers for flexible service provisioning to clients conforming to these client capabilities.
 
 DASH-IF Interoperability Points defined in earlier versions than v4.3 are maintained in <a href="#annex-interoperability-points">Annex A</a>.
 
@@ -261,7 +261,7 @@ DASH Identifiers for different categories can be found at [http://dashif.org/ide
 
 <h2 class="no-num" id="annex-interoperability-points">Annex A: DASH-IF Interoperability Points</h2>
 
-This Annex defines the IOPs in Table A.1 and Extensions in A.2 from previous versions if DASH-IF IOP. The Implementation Guideline’s version in which each IOP or Extension was added is also provided in the tables.
+This Annex defines the IOPs in Table A.1 and Extensions in A.2 from previous versions of DASH-IF IOP. The Implementation Guideline’s version in which each IOP or Extension was added is also provided in the tables.
 
 Note that all version 1 IOPs are also defined in version 2 and therefore referencing version 2 is sufficient.
 
@@ -276,7 +276,7 @@ Note that all version 1 IOPs are also defined in version 2 and therefore referen
     <tr><td><b>DASH-AVC/264 main</b><td><code>http://dashif.org/guidelines/dash264main</code><td>3.0
     <tr><td><b>DASH-AVC/264 high</b><td><code>http://dashif.org/guidelines/dash264high</code><td>3.0
     <tr><td><b>DASH-IF IOP simple</b><td><code>http://dashif.org/guidelines/dash-if-simple</code><td>3.0
-    <tr><td>Error! Reference source not found.<td><code>http://dashif.org/guidelines/dash-if-main</code><td>3.0
+    <tr><td><b>DASH-IF IOP main</b><td><code>http://dashif.org/guidelines/dash-if-main</code><td>3.0
     <tr><td><b>DASH-IF IOP on-demand</b><td><code>http://dashif.org/guidelines/dash-if-ondemand</code><td>4.3
     <tr><td><b>DASH-IF IOP mixed on-demand</b><td><code>http://dashif.org/guidelines/dash-if-mixed</code><td>4.3
 </table>
@@ -289,4 +289,13 @@ Note that all version 1 IOPs are also defined in version 2 and therefore referen
     <tr><th>Date<th>Version<th>Information about changes
   <tbody>
     <tr><td>2022-06-23<td>5.0.0<td>Initial version
+    <tr><td>(candidate)<td>5.0.1-draft.1<td>Editorial corrections, no change to any requirement (candidate, not approved):
+      <ul>
+        <li>name of the interoperability point DASH-IF IOP main in Annex A instead of a field error text,
+        <li>reference to Part 10 instead of Part 6 in 5.3, with the Part 10 reference added to 2.1,
+        <li>“DASH-IF” instead of “ETSI” in the note on hyperlinks in 2.2,
+        <li>ISO/IEC 23000-19 in the Introduction; names of HTTP, ISO, MPEG and XML in 3.3,
+        <li>description of Part 9 in 5.4.9 no longer says “the present document”,
+        <li>typing and grammar errors in 5.1, 5.3, 5.4.6, 5.4.8, 6 and Annex A
+      </ul>
 </table>
