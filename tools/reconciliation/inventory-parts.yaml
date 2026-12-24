@@ -43,3 +43,30 @@ parts:
       Source *dash* means the sentence restates ISO/IEC 23009-1, whose 2026 text was not
       available: it was not checked against the standard. Agreement says what the source
       is, not that the Working Group has agreed the sentence for IOP v5.
+  part03:
+    title: Part 3
+    prefix: P3-R
+    specs:
+    - specs/part03-on-demand/01-on-demand.inc.md
+    inventory: docs/reconciliation/part03/requirements.yaml
+    matrix: docs/reconciliation/part03/traceability.md
+    annotations: tools/reconciliation/part03_annotations.tsv
+    validator: tools/validation/validate_part3_on_demand_mpd.py
+    validator_codes: P3_[A-Z0-9_]+
+    decisions: D-P[234]-\d+
+    sources:
+      v43: "DASH-IF IOP v4.3 (2018-11-15)"
+      tm: "DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)"
+      draft: "Part 3 draft text with no earlier source found"
+      none: "No source found"
+    agreement:
+      v43: "Published in IOP v4.3; not agreed for IOP v5"
+      tm: "Published DASH-IF guideline (Timing Model); not agreed for IOP v5"
+    check_basis:
+      v43: "guideline text compared"
+      tm: "guideline text compared"
+      draft: "no source"
+    matrix_note: >-
+      Agreement says what the source is, not that the Working Group has agreed the sentence
+      for Part 3. Disposition is the editors' proposal. Decision shows the open Part 3
+      questions D-P3-01 to D-P3-07 (and D-P2-nn where a Part 2 decision is involved).

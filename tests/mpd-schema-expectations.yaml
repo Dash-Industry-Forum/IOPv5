@@ -71,6 +71,34 @@ files:
     reason: "AdaptationSet@id='v1' is not xs:unsignedInt"
     errors:
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd:
+    schema: invalid
+    class: defect
+    reason: "AdaptationSet@id='v1' is not xs:unsignedInt; AdaptationSet@id='a1' is not xs:unsignedInt"
+    errors:
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+  specs/part03-on-demand/examples/invalid-on-demand.mpd: valid
+  specs/part03-on-demand/examples/per-rule/first-period-start-not-zero.mpd: valid
+  specs/part03-on-demand/examples/per-rule/last-period-duration-missing.mpd: valid
+  specs/part03-on-demand/examples/per-rule/live-structure-dynamic-attribute.mpd: valid
+  specs/part03-on-demand/examples/per-rule/minimum-update-period-present.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-index-range-missing.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-not-indexed.mpd: valid
+  specs/part03-on-demand/examples/per-rule/period-not-covered.mpd: valid
+  specs/part03-on-demand/examples/per-rule/period-profiles.mpd:
+    schema: invalid
+    class: intentional
+    reason: "Period@profiles is not an attribute of Period (on purpose: the construct of IOP v4.3 clause 3.10.4; the Part 3 test reports P3_PERIOD_PROFILES_NOT_IN_SCHEMA; D-P3-02)"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@profiles
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent.mpd: valid
+  specs/part03-on-demand/examples/per-rule/period-timing-not-explicit.mpd: valid
+  specs/part03-on-demand/examples/per-rule/presentation-duration-undetermined.mpd: valid
+  specs/part03-on-demand/examples/per-rule/suggested-presentation-delay-present.mpd: valid
+  specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd: valid
+  specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: valid
+  specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: valid
+  specs/part03-on-demand/examples/valid-on-demand.mpd: valid
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid
     class: defect

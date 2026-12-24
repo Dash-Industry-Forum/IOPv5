@@ -136,12 +136,55 @@ validate_part2_core_cmaf_mpd.py:
 validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/invalid-on-demand.mpd:
     errors:
-    - P3_AS_TYPE_MISSING
-    - P3_DURATION_MISSING
-    - P3_DYNAMIC_ATTRIBUTE_PRESENT
-    - P3_PERIOD_DURATION_MISSING
-    - P3_SEGMENT_ADDRESSING_MISSING
+    - P3_LAST_PERIOD_DURATION_MISSING
+    - P3_MINIMUM_UPDATE_PERIOD_PRESENT
+    - P3_PRESENTATION_DURATION_UNDETERMINED
     - P3_TYPE_NOT_STATIC
+    warnings:
+    - P3_SEGMENT_ADDRESSING_MISSING
+    - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
+  specs/part03-on-demand/examples/per-rule/first-period-start-not-zero.mpd:
+    errors:
+    - P3_FIRST_PERIOD_START_NOT_ZERO
+  specs/part03-on-demand/examples/per-rule/last-period-duration-missing.mpd:
+    errors:
+    - P3_LAST_PERIOD_DURATION_MISSING
+  specs/part03-on-demand/examples/per-rule/live-structure-dynamic-attribute.mpd:
+    errors:
+    - P3_LIVE_STRUCTURE_DYNAMIC_ATTRIBUTE
+  specs/part03-on-demand/examples/per-rule/minimum-update-period-present.mpd:
+    errors:
+    - P3_MINIMUM_UPDATE_PERIOD_PRESENT
+  specs/part03-on-demand/examples/per-rule/ondemand-index-range-missing.mpd:
+    errors:
+    - P3_ONDEMAND_INDEX_RANGE_MISSING
+  specs/part03-on-demand/examples/per-rule/ondemand-not-indexed.mpd:
+    errors:
+    - P3_ONDEMAND_NOT_INDEXED
+  specs/part03-on-demand/examples/per-rule/period-not-covered.mpd:
+    errors:
+    - P3_PERIOD_NOT_COVERED
+  specs/part03-on-demand/examples/per-rule/period-profiles.mpd:
+    errors:
+    - P3_PERIOD_PROFILES_NOT_IN_SCHEMA
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent.mpd:
+    errors:
+    - P3_PERIOD_TIMING_INCONSISTENT
+  specs/part03-on-demand/examples/per-rule/period-timing-not-explicit.mpd:
+    errors:
+    - P3_PERIOD_TIMING_NOT_EXPLICIT
+  specs/part03-on-demand/examples/per-rule/presentation-duration-undetermined.mpd:
+    errors:
+    - P3_LAST_PERIOD_DURATION_MISSING
+    - P3_PRESENTATION_DURATION_UNDETERMINED
+  specs/part03-on-demand/examples/per-rule/suggested-presentation-delay-present.mpd:
+    warnings:
+    - P3_SUGGESTED_PRESENTATION_DELAY_PRESENT
+  specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd:
+    warnings:
+    - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
+  specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: {}
+  specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand.mpd: {}
 validate_part4_live_mpd.py:
   specs/part04-live-low-latency/examples/invalid-live.mpd:
