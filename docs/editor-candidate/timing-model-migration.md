@@ -9,23 +9,29 @@ separate Timing Model publication.
 Source: `Guidelines-TimingModel` commit `6202416` (62024169ceab4272667bd08a0e2bf5973cefc402),
 `_assets/iopv5/public-sources/timing-model-6202416/`. Statement numbering and extraction
 method: `docs/reconciliation/part04/timing-model-coverage.md` (131 statements). Part 2
-anchors refer to `specs/part02-core-cmaf/01-core-cmaf.inc.md` on branch
-`integration/work-p2` (revision 0.3).
+anchors refer to `specs/part02-core-cmaf/01-core-cmaf.inc.md` (revision 0.4) and Part 4
+anchors and identifiers to `specs/part04-live-low-latency/` (revision 0.6) and
+`docs/reconciliation/part04/requirements.yaml`, on branch `integration/work-p24` (Part 2/4
+reconciliation, `p2-p4-consistency.md`).
 
 ## Coverage summary
 
-| Home | Statements |
-|---|---:|
-| Part 4 (handoff) | 48 |
-| carried over | 76 |
-| carried over, changed | 7 |
-| **Total** | **131** |
+| Home | carried over | carried over, changed | Statements |
+|---|---:|---:|---:|
+| Part 2 | 75 | 8 | 83 |
+| Part 4 | 47 | 1 | 48 |
+| not carried over | | | 0 |
+| **Total** | **122** | **9** | **131** |
 
-No statement is dropped. The 7 changed statements are the deliberate differences
-listed in Part 2 `#timing-model-differences`. The 48 Part 4 statements are listed with their
-proposed Part 4 home in `handoff-p2-to-p4.md`; Part 2 provides the common model they
-refer to. Part 4 is edited on its own branch; this table does not claim that the Part 4
-text already contains them.
+No statement is dropped, and no statement is left as a handoff: each of the 48 statements
+handed to Part 4 (`handoff-p2-to-p4.md`) is in the Part 4 text, with the Part 4 anchor and
+requirement identifier given in the table below; Part 4 refers to Part 2 for the common
+model. The 9 changed statements are the deliberate differences listed in Part 2
+`#timing-model-differences`: 8 in Part 2 and statement 85 (static presentation at the live
+URL), which Part 4 `#live-to-vod-transition` specifies. Statement 41 changed in the Part 2/4
+reconciliation: Representation-level availability attributes are permitted when every
+Representation has the same effective values. Several Timing Model statements can share one
+Part 4 identifier (60 to 63: P4-R192; 73 and 76: P4-R042).
 
 ## Clause-level coverage
 
@@ -47,11 +53,11 @@ text already contains them.
 | `#timing-connectivity, #connectivity-duplicates, #timing-continuity` | Period connectivity and continuity | Part 2 `#period-connectivity` | carried over |
 | `#timing-dynamic` | Dynamic presentations (introduction) | Part 2 `#dynamic-services` | carried over (informative) |
 | `#clock-sync` | Clock synchronization | Part 2 `#clock-sync` | carried over; http-ntp added |
-| `#leap-seconds` | Leap seconds | Part 4 (definition of effective availability start time in Part 2 `#dynamic-services`) | handoff |
-| `#timing-availability` | Availability, availability window | Part 2 `#segment-availability` | carried over; ATO/ATC rules added |
-| `#timing-timeshift, #timing-delay` | Time shift buffer, presentation delay | Part 4 | handoff |
-| `#timing-mpd-updates and subclauses` | MPD updates, validity, in-band events, add/remove content, end of live | Part 4 (Part 2 `#mpd-updates`, `#explicit-addressing` for S updates) | handoff |
-| `#timing-mpd-refreshes, #conditional-mpd-downloads` | MPD refreshes | Part 4 | handoff |
+| `#leap-seconds` | Leap seconds | Part 4 `#live-sync-service` (definition of effective availability start time in Part 2 `#dynamic-services`) | carried over |
+| `#timing-availability` | Availability, availability window | Part 2 `#segment-availability`; Part 4 `#availability-window` for MPD@timeShiftBufferDepth | carried over; ATO/ATC rules added; Representation level changed |
+| `#timing-timeshift, #timing-delay` | Time shift buffer, presentation delay | Part 4 `#time-shift-buffer`, `#presentation-delay` | carried over |
+| `#timing-mpd-updates and subclauses` | MPD updates, validity, in-band events, add/remove content, end of live | Part 4 `#live-updates-requirements`, `#live-mpd-update-constraints`, `#live-mpd-snapshot-validity`, `#live-mpd-add-content`, `#live-mpd-remove-content`, `#live-mpd-end`, `#live-to-vod-transition` (Part 2 `#mpd-updates`, `#explicit-addressing` for S updates) | carried over; same-URL transition changed |
+| `#timing-mpd-refreshes, #conditional-mpd-downloads` | MPD refreshes | Part 4 `#live-mpd-refreshes` | carried over |
 | `#missing-segments` | Segment loss handling | Part 2 `#segment-loss-handling` | carried over; signalled gaps added |
 | `#standalone-text-timing` | Stand-alone text timing | Part 2 `#standalone-text-timing` | carried over; listed CMAF exception |
 | `#timing-nonos` | Forbidden techniques | Part 2 `#forbidden-techniques` | carried over; ATC changed |
@@ -105,58 +111,58 @@ text already contains them.
 | 36 | 21:396 `#clock-sync` | A client presenting a dynamic presentation SHALL synchronize its local clock according to the UTCTiming … | Part 2 `#clock-sync` | carried over |  |
 | 37 | 21:398 `#clock-sync` | A DASH client SHALL NOT use a synchronization method that is not listed in the … | Part 2 `#clock-sync` | carried over |  |
 | 38 | 21:402 `#clock-sync` | The set of time synchronization mechanisms SHALL be restricted to the following subset of schemes … | Part 2 `#clock-sync` | carried over, changed | four schemes, plus `http-ntp` in low-latency services (r8); listed in `#timing-model-differences` |
-| 39 | 21:415 `#leap-seconds` | The MPD of a dynamic presentations SHALL publish leap second offset information in the MPD, … | Part 4 (live-service leap-second rules) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#dynamic-services` for the common model |
-| 40 | 21:417 `#leap-seconds` | Clients SHALL process leap second offset information (and any updates received due to MPD refreshes) … | Part 4 (live-service leap-second rules) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#dynamic-services` for the common model |
-| 41 | 21:425 `#timing-availability` | Services SHALL NOT define MPD attributes that affect the availability window on the representation level. | Part 2 `#segment-availability-general` | carried over | Part 2 P2-R169; Part 4 uses it |
+| 39 | 21:415 `#leap-seconds` | The MPD of a dynamic presentations SHALL publish leap second offset information in the MPD, … | Part 4 `#live-sync-service` | carried over | Part 4 P4-R208 |
+| 40 | 21:417 `#leap-seconds` | Clients SHALL process leap second offset information (and any updates received due to MPD refreshes) … | Part 4 `#live-sync-service` | carried over | Part 4 P4-R269 |
+| 41 | 21:425 `#timing-availability` | Services SHALL NOT define MPD attributes that affect the availability window on the representation level. | Part 2 `#segment-availability-general` | carried over, changed | same effective values for every Representation required, Adaptation Set level recommended (P2-R169, P2-R206); listed in `#timing-model-differences`; Part 4 P4-R020 applies it to MPD@timeShiftBufferDepth |
 | 42 | 21:452 `#timing-availability` | Clients MAY at any point attempt to acquire any media segments that the MPD signals … | Part 2 `#segment-availability-general` | carried over |  |
 | 43 | 21:452 `#timing-availability` | Clients SHALL NOT attempt to acquire media segments that the MPD does not signal as … | Part 2 `#segment-availability-general` | carried over |  |
 | 44 | 21:454 `#timing-availability` | To ensure robust behavior even in the face of imperfect services, clients SHOULD NOT assume … | Part 2 `#segment-availability-general` | carried over |  |
-| 45 | 21:476 `#timing-timeshift` | Clients MAY present samples from media segments that overlap (either in full or in part) … | Part 4 (time shift buffer) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 46 | 21:476 `#timing-timeshift` | Clients SHALL NOT present samples from media segments that are entirely outside the time shift … | Part 4 (time shift buffer) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 47 | 21:478 `#timing-timeshift` | The start of the time shift buffer MAY be before the start of the first … | Part 4 (time shift buffer) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 48 | 21:483 `#timing-timeshift` | A dynamic presentation SHALL contain a period that ends at or overlaps the end point … | Part 4 (time shift buffer) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 49 | 21:485 `#timing-timeshift` | Clients SHALL NOT allow seeking into regions of the time shift buffer that are not … | Part 4 (time shift buffer) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 50 | 21:495 `#timing-delay` | Clients SHALL calculate a suitable presentation delay to ensure that the media segments it schedules … | Part 4 (presentation delay) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 51 | 21:499 `#timing-delay` | Services MAY define the MPD@suggestedPresentationDelay attribute to provide a suggested presentation delay. | Part 4 (presentation delay) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 52 | 21:499 `#timing-delay` | Clients SHOULD use MPD@suggestedPresentationDelay when provided by the MPD, ignoring any calculated value. | Part 4 (presentation delay) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 53 | 21:505 `#timing-delay` | Services SHALL NOT define a value for MPD@suggestedPresentationDelay that results in an effective time shift … | Part 4 (presentation delay) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 54 | 21:512 `#timing-delay` | Clients SHALL constrain seeking to the effective time shift buffer. | Part 4 (presentation delay) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 55 | 21:512 `#timing-delay` | Clients SHALL NOT attempt to present media segments that fall entirely outside the effective time … | Part 4 (presentation delay) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#segment-availability-general` for the common model |
-| 56 | 21:539 `#timing-mpd-updates` | MPD@availabilityStartTime SHALL NOT change. | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 57 | 21:541 `#timing-mpd-updates` | Period@start SHALL NOT change. | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 58 | 21:542 `#timing-mpd-updates` | Period@duration SHALL NOT change except when explicitly allowed by other statements in this document. | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 59 | 21:543 `#timing-mpd-updates` | AdaptationSet@id SHALL be present on every AdaptationSet element. | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 60 | 21:544 `#timing-mpd-updates` | The set of adaptation sets present in an existing period (i.e. the set of AdaptationSet@id … | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 61 | 21:545 `#timing-mpd-updates` | The relative order of AdaptationSet elements in a Period element SHALL NOT change. | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 62 | 21:546 `#timing-mpd-updates` | The representations present in an existing adaptation set (i.e. the set of Representation@id values) SHALL … | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 63 | 21:547 `#timing-mpd-updates` | The relative order of Representation elements in an AdaptationSet element SHALL NOT change. | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 64 | 21:551 `#timing-mpd-updates` | Clients SHALL use @id to track period, adaptation set and representation identity across MPD updates … | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 65 | 21:553 `#timing-mpd-updates` | Services SHOULD perform changes well in advance of the changed data being processed by clients. | Part 4 (MPD update invariants) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 66 | 21:561 `#timing-mpd-mup` | Clients SHALL process state changes that occur during the MPD validity duration. | Part 4 (MPD validity) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 67 | 21:565 `#timing-mpd-mup` | The presence or absence of MPD@minimumUpdatePeriod SHALL be used by DASH services to signal whether … | Part 4 (MPD validity) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 68 | 21:568 `#timing-mpd-mup` | In such a situation, the client SHALL acquire a new MPD whenever it wants to … | Part 4 (MPD validity) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 69 | 21:575 `#timing-mpd-inband` | In addition to the MPD@minimumUpdatePeriod mechanism for defining the MPD validity duration, a DASH service … | Part 4 (in-band MPD validity events) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 70 | 21:581 `#timing-mpd-inband` | Services SHALL NOT require clients to support in-band events - it is an optional optimization … | Part 4 (in-band MPD validity events) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 71 | 21:590 `#timing-mpd-updates-add-content` | Segment references SHALL NOT be added to any period other than the last period. | Part 4 (adding content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 72 | 21:592 `#timing-mpd-updates-add-content` | An MPD update MAY combine adding segment references to the last period with adding of … | Part 4 (adding content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 73 | 21:592 `#timing-mpd-updates-add-content` | An MPD update that adds content MAY be combined (ref). | Part 4 (adding content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 74 | 21:601 `#timing-mpd-updates-add-content` | Such self-extending reference sequences are equivalent to explicitly defined segment reference sequences that extend to … | Part 4 (adding content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 75 | 21:612 `#timing-mpd-updates-remove-content` | Multiple content removal mechanisms MAY be combined in a single MPD update. | Part 4 (removing content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#unnecessary-segment-references` for the common model |
-| 76 | 21:612 `#timing-mpd-updates-remove-content` | An MPD update that removes content MAY be combined (ref). | Part 4 (removing content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#unnecessary-segment-references` for the common model |
-| 77 | 21:628 `#timing-mpd-updates-remove-content` | Therefore, an MPD update removing content SHALL NOT remove any segment references to media segments … | Part 4 (removing content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#unnecessary-segment-references` for the common model |
-| 78 | 21:635 `#timing-mpd-updates-remove-content` | Clients SHALL NOT fail catastrophically if an MPD update removes already buffered data but MAY … | Part 4 (removing content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#unnecessary-segment-references` for the common model |
-| 79 | 21:639 `#timing-mpd-updates-remove-content` | Explicitly defined segment references (S elements) SHALL be removed when they have expired (i.e. the … | Part 4 (removing content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#unnecessary-segment-references` for the common model |
-| 80 | 21:640 `#timing-mpd-updates-remove-content` | A repeating explicit segment reference (S element with @r != 0) SHALL NOT be removed … | Part 4 (removing content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#unnecessary-segment-references` for the common model |
-| 81 | 21:641 `#timing-mpd-updates-remove-content` | Periods with their end points before the time shift buffer SHALL be removed. | Part 4 (removing content) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#unnecessary-segment-references` for the common model |
-| 82 | 21:649 `#timing-mpd-updates-theend` | When an MPD is updated to a state that describes the final content of a … | Part 4 (end of live) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#static-services` for the common model |
-| 83 | 21:651 `#timing-mpd-updates-theend` | Upon detecting the removal of MPD@minimumUpdatePeriod clients SHOULD present a user experience suitable for end … | Part 4 (end of live) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#static-services` for the common model |
-| 84 | 21:655 `#timing-mpd-updates-theend` | If the ending live service is to be converted to a static presentation for on-demand … | Part 4 (end of live) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#static-services` for the common model |
-| 85 | 21:655 `#timing-mpd-updates-theend` | The resulting static presentation MAY remain accessible on the same URL as the original dynamic … | Part 4 (end of live) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#static-services` for the common model |
-| 86 | 21:659 `#timing-mpd-updates-theend` | Clients SHALL NOT lose track of the playback position if a dynamic presentation becomes a … | Part 4 (end of live) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#static-services` for the common model |
-| 87 | 21:661 `#timing-mpd-updates-theend` | The MPD of a dynamic presentation in which all content has expired (and which is … | Part 4 (end of live) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#static-services` for the common model |
-| 88 | 21:667 `#timing-mpd-refreshes` | Clients presenting dynamic presentations SHALL execute the following MPD refresh logic: | Part 4 (MPD refreshes) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 89 | 21:671 `#timing-mpd-refreshes` | The clients MAY refresh the MPD at any point. | Part 4 (MPD refreshes) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
-| 90 | 21:681 `#conditional-mpd-downloads` | Clients using HTTP to perform MPD refreshes SHOULD use conditional GET requests as specified in … | Part 4 (conditional MPD downloads) | Part 4 (handoff) | live-specific; Part 4 refers to Part 2 `#mpd-updates` for the common model |
+| 45 | 21:476 `#timing-timeshift` | Clients MAY present samples from media segments that overlap (either in full or in part) … | Part 4 `#time-shift-buffer` | carried over | Part 4 P4-R025 |
+| 46 | 21:476 `#timing-timeshift` | Clients SHALL NOT present samples from media segments that are entirely outside the time shift … | Part 4 `#time-shift-buffer` | carried over | Part 4 P4-R026 |
+| 47 | 21:478 `#timing-timeshift` | The start of the time shift buffer MAY be before the start of the first … | Part 4 `#time-shift-buffer` | carried over | Part 4 P4-R180 |
+| 48 | 21:483 `#timing-timeshift` | A dynamic presentation SHALL contain a period that ends at or overlaps the end point … | Part 4 `#time-shift-buffer` | carried over | Part 4 P4-R027, P4-R181 |
+| 49 | 21:485 `#timing-timeshift` | Clients SHALL NOT allow seeking into regions of the time shift buffer that are not … | Part 4 `#time-shift-buffer` | carried over | Part 4 P4-R028 |
+| 50 | 21:495 `#timing-delay` | Clients SHALL calculate a suitable presentation delay to ensure that the media segments it schedules … | Part 4 `#presentation-delay` | carried over | Part 4 P4-R029 |
+| 51 | 21:499 `#timing-delay` | Services MAY define the MPD@suggestedPresentationDelay attribute to provide a suggested presentation delay. | Part 4 `#presentation-delay` | carried over | Part 4 P4-R030 |
+| 52 | 21:499 `#timing-delay` | Clients SHOULD use MPD@suggestedPresentationDelay when provided by the MPD, ignoring any calculated value. | Part 4 `#presentation-delay` | carried over | Part 4 P4-R031 |
+| 53 | 21:505 `#timing-delay` | Services SHALL NOT define a value for MPD@suggestedPresentationDelay that results in an effective time shift … | Part 4 `#presentation-delay` | carried over | Part 4 P4-R182 |
+| 54 | 21:512 `#timing-delay` | Clients SHALL constrain seeking to the effective time shift buffer. | Part 4 `#presentation-delay` | carried over | Part 4 P4-R183 |
+| 55 | 21:512 `#timing-delay` | Clients SHALL NOT attempt to present media segments that fall entirely outside the effective time … | Part 4 `#presentation-delay` | carried over | Part 4 P4-R184 |
+| 56 | 21:539 `#timing-mpd-updates` | MPD@availabilityStartTime SHALL NOT change. | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R188 |
+| 57 | 21:541 `#timing-mpd-updates` | Period@start SHALL NOT change. | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R189 |
+| 58 | 21:542 `#timing-mpd-updates` | Period@duration SHALL NOT change except when explicitly allowed by other statements in this document. | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R190 |
+| 59 | 21:543 `#timing-mpd-updates` | AdaptationSet@id SHALL be present on every AdaptationSet element. | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R191 |
+| 60 | 21:544 `#timing-mpd-updates` | The set of adaptation sets present in an existing period (i.e. the set of AdaptationSet@id … | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R192 |
+| 61 | 21:545 `#timing-mpd-updates` | The relative order of AdaptationSet elements in a Period element SHALL NOT change. | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R192 |
+| 62 | 21:546 `#timing-mpd-updates` | The representations present in an existing adaptation set (i.e. the set of Representation@id values) SHALL … | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R192 |
+| 63 | 21:547 `#timing-mpd-updates` | The relative order of Representation elements in an AdaptationSet element SHALL NOT change. | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R192 |
+| 64 | 21:551 `#timing-mpd-updates` | Clients SHALL use @id to track period, adaptation set and representation identity across MPD updates … | Part 4 `#live-mpd-update-constraints` | carried over | Part 4 P4-R194 |
+| 65 | 21:553 `#timing-mpd-updates` | Services SHOULD perform changes well in advance of the changed data being processed by clients. | Part 4 `#live-updates-requirements` | carried over | Part 4 P4-R185 |
+| 66 | 21:561 `#timing-mpd-mup` | Clients SHALL process state changes that occur during the MPD validity duration. | Part 4 `#live-mpd-snapshot-validity` | carried over | Part 4 P4-R036 |
+| 67 | 21:565 `#timing-mpd-mup` | The presence or absence of MPD@minimumUpdatePeriod SHALL be used by DASH services to signal whether … | Part 4 `#live-mpd-snapshot-validity` | carried over | Part 4 P4-R037 |
+| 68 | 21:568 `#timing-mpd-mup` | In such a situation, the client SHALL acquire a new MPD whenever it wants to … | Part 4 `#live-mpd-snapshot-validity` | carried over | Part 4 P4-R038 |
+| 69 | 21:575 `#timing-mpd-inband` | In addition to the MPD@minimumUpdatePeriod mechanism for defining the MPD validity duration, a DASH service … | Part 4 `#live-mpd-snapshot-validity` | carried over | Part 4 P4-R186 |
+| 70 | 21:581 `#timing-mpd-inband` | Services SHALL NOT require clients to support in-band events - it is an optional optimization … | Part 4 `#live-mpd-snapshot-validity` | carried over | Part 4 P4-R187 |
+| 71 | 21:590 `#timing-mpd-updates-add-content` | Segment references SHALL NOT be added to any period other than the last period. | Part 4 `#live-mpd-add-content` | carried over | Part 4 P4-R041 |
+| 72 | 21:592 `#timing-mpd-updates-add-content` | An MPD update MAY combine adding segment references to the last period with adding of … | Part 4 `#live-mpd-add-content` | carried over | Part 4 P4-R195 |
+| 73 | 21:592 `#timing-mpd-updates-add-content` | An MPD update that adds content MAY be combined (ref). | Part 4 `#live-mpd-add-content` | carried over | Part 4 P4-R042 |
+| 74 | 21:601 `#timing-mpd-updates-add-content` | Such self-extending reference sequences are equivalent to explicitly defined segment reference sequences that extend to … | Part 4 `#live-mpd-add-content` | carried over | Part 4 P4-R196 |
+| 75 | 21:612 `#timing-mpd-updates-remove-content` | Multiple content removal mechanisms MAY be combined in a single MPD update. | Part 4 `#live-mpd-remove-content` | carried over | Part 4 P4-R197 |
+| 76 | 21:612 `#timing-mpd-updates-remove-content` | An MPD update that removes content MAY be combined (ref). | Part 4 `#live-mpd-add-content` | carried over | Part 4 P4-R042 (one sentence for adding and removing content) |
+| 77 | 21:628 `#timing-mpd-updates-remove-content` | Therefore, an MPD update removing content SHALL NOT remove any segment references to media segments … | Part 4 `#live-mpd-remove-content` | carried over | Part 4 P4-R047 |
+| 78 | 21:635 `#timing-mpd-updates-remove-content` | Clients SHALL NOT fail catastrophically if an MPD update removes already buffered data but MAY … | Part 4 `#live-mpd-remove-content` | carried over | Part 4 P4-R198 |
+| 79 | 21:639 `#timing-mpd-updates-remove-content` | Explicitly defined segment references (S elements) SHALL be removed when they have expired (i.e. the … | Part 4 `#live-mpd-remove-content` | carried over | Part 4 P4-R048 |
+| 80 | 21:640 `#timing-mpd-updates-remove-content` | A repeating explicit segment reference (S element with @r != 0) SHALL NOT be removed … | Part 4 `#live-mpd-remove-content` | carried over | Part 4 P4-R199 |
+| 81 | 21:641 `#timing-mpd-updates-remove-content` | Periods with their end points before the time shift buffer SHALL be removed. | Part 4 `#live-mpd-remove-content` | carried over | Part 4 P4-R049 |
+| 82 | 21:649 `#timing-mpd-updates-theend` | When an MPD is updated to a state that describes the final content of a … | Part 4 `#live-mpd-end` | carried over | Part 4 P4-R050 |
+| 83 | 21:651 `#timing-mpd-updates-theend` | Upon detecting the removal of MPD@minimumUpdatePeriod clients SHOULD present a user experience suitable for end … | Part 4 `#live-mpd-end` | carried over | Part 4 P4-R051 |
+| 84 | 21:655 `#timing-mpd-updates-theend` | If the ending live service is to be converted to a static presentation for on-demand … | Part 4 `#live-mpd-end` | carried over | Part 4 P4-R052 |
+| 85 | 21:655 `#timing-mpd-updates-theend` | The resulting static presentation MAY remain accessible on the same URL as the original dynamic … | Part 4 `#live-to-vod-transition` | carried over, changed | same URL permitted only under the conditions of [[DASHIF-LIVE2VOD]], a new URL recommended; listed in Part 2 `#timing-model-differences`; Part 4 P4-R238, P4-R240 |
+| 86 | 21:659 `#timing-mpd-updates-theend` | Clients SHALL NOT lose track of the playback position if a dynamic presentation becomes a … | Part 4 `#live-mpd-end` | carried over | Part 4 P4-R053 |
+| 87 | 21:661 `#timing-mpd-updates-theend` | The MPD of a dynamic presentation in which all content has expired (and which is … | Part 4 `#live-mpd-end` | carried over | Part 4 P4-R200 |
+| 88 | 21:667 `#timing-mpd-refreshes` | Clients presenting dynamic presentations SHALL execute the following MPD refresh logic: | Part 4 `#live-mpd-refreshes` | carried over | Part 4 P4-R054 |
+| 89 | 21:671 `#timing-mpd-refreshes` | The clients MAY refresh the MPD at any point. | Part 4 `#live-mpd-refreshes` | carried over | Part 4 P4-R055 |
+| 90 | 21:681 `#conditional-mpd-downloads` | Clients using HTTP to perform MPD refreshes SHOULD use conditional GET requests as specified in … | Part 4 `#live-mpd-refreshes` | carried over | Part 4 P4-R056 |
 | 91 | 21:692 `#missing-segments` | Therefore, DASH services SHALL NOT publish periods that have missing segments, whether the segment loss … | Part 2 `#segment-loss-handling` | carried over |  |
 | 92 | 21:699 `#missing-segments` | Instead, DASH services SHOULD start a new period that does not include the representation that … | Part 2 `#segment-loss-handling` | carried over |  |
 | 93 | 21:706 `#missing-segments` | Advisement: Some DASH clients experience difficulties when transitioning to/from a very short period ... Implementations … | Part 2 `#segment-loss-handling` | carried over |  |
@@ -201,8 +207,8 @@ text already contains them.
 
 ## Prepared deprecation notice (not executed)
 
-Not to be published before the IOP v5 release that contains Part 2 revision 0.3 or later
-is approved. The existing publication at https://dashif.org/Guidelines-TimingModel/ stays
+Not to be published before the IOP v5 release that contains Part 2 revision 0.4 or later
+and Part 4 revision 0.6 or later is approved. The existing publication at https://dashif.org/Guidelines-TimingModel/ stays
 unchanged and is not redirected until then.
 
 > **Notice.** The DASH-IF implementation guidelines "The DASH Timing Model" are
@@ -211,7 +217,9 @@ unchanged and is not redirected until then.
 > Low-Latency Services), which incorporates the provisions specific to live services.
 > Part 2, clause "Differences from the DASH-IF Timing Model", lists the points in which
 > IOP v5 deliberately differs, among them signalled gaps in a SegmentTimeline, the use
-> of `@availabilityTimeComplete`, the duration of the last Period of a static MPD, the
+> of `@availabilityTimeComplete`, availability attributes signalled with the same values
+> in every Representation, a static presentation at the URL of the live presentation,
+> the duration of the last Period of a static MPD, the
 > Media Header Box as the source of the timescale and the largest time value
 > 2<sup>53</sup> − 1. This document is kept for reference and is no longer maintained.
 > New implementations should follow DASH-IF IOP v5.

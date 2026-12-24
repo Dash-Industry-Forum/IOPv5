@@ -1,8 +1,7 @@
 # Handoff: Part 2 to Part 4
 
 From the Part 2 editor's candidate (branch `integration/work-p2`, revision 0.3,
-2026-12-24). Part 4 is edited on its own branch (`IOPv5-int-p4`); nothing here has
-been applied to `specs/part04*`. Each item names the Timing Model (TM) statement or the
+2026-12-24). Applied in the Part 2/4 reconciliation; see section 4 for the status. Each item names the Timing Model (TM) statement or the
 Part 2 change, the proposed Part 4 home, and the Part 2 anchor that Part 4 refers to.
 TM statement numbers are those of `docs/editor-candidate/timing-model-migration.md`.
 
@@ -44,3 +43,35 @@ Part 2 defines only the mapping (`#producer-reference-time`) and the media to
 presentation time mapping (`#segment-time-mapping`). The latency formulas of r8 (PTA,
 WCA, presentation latency; questions P2 and P10 of the Part 4 package) belong to Part 4.
 With the Part 2 offset, the corrected r8 formula is `WCA = WC − (PT − PTO)/TS`.
+
+## 4. Status after the Part 2/4 reconciliation (2026-12-24)
+
+Applied on branch `integration/work-p24` (Part 2 revision 0.4, Part 4 revision 0.6). The
+Timing Model statements of section 1 are mapped to Part 4 anchors and requirement IDs,
+statement by statement, in `timing-model-migration.md`.
+
+| Item | Status | Part 4 anchor (requirement IDs) |
+|---|---|---|
+| 1: TM 39, 40 | done | `#live-sync-service` (P4-R208, P4-R269); the Timing Model "shall" is restored |
+| 1: TM 45 to 49 | done | `#time-shift-buffer` (P4-R025..R028, R180, R181) |
+| 1: TM 50 to 55 | done | `#presentation-delay` (P4-R029..R031, R182..R184) |
+| 1: TM 56 to 65 | done | `#live-mpd-update-constraints` (P4-R188..R192, R194), `#live-updates-requirements` (P4-R185) |
+| 1: TM 66 to 68 | done | `#live-mpd-snapshot-validity` (P4-R036..R038) |
+| 1: TM 69, 70 | done | `#live-mpd-snapshot-validity` (P4-R186, R187), not `#live-segment-based` |
+| 1: TM 71 to 74 | done | `#live-mpd-add-content` (P4-R041, R042, R195, R196) |
+| 1: TM 75 to 81 | done | `#live-mpd-remove-content` (P4-R047..R049, R197..R199), P4-R042 |
+| 1: TM 82 to 87 | done | `#live-mpd-end` (P4-R050..R053, R200), `#live-to-vod-transition` (P4-R238, R240; TM 85 changed) |
+| 1: TM 88 to 90 | done | `#live-mpd-refreshes` (P4-R054..R056) |
+| 2.1 UTCTiming | done | `#live-sync-service` (P4-R063), `#live-sync-client` (P4-R066, P4-R068), `#ll-so-requirements` (P4-R083); validator checks both scheme lists |
+| 2.2 `@availabilityTimeOffset` | done | `#availability-window`, `#ll-chunked-as` (P4-R260); r8 Issue closed; Part 2 rule changed to "same effective values" (P2-R169) |
+| 2.3 `@availabilityTimeComplete` | done | `#ll-chunked-as` (P4-R261, R262) |
+| 2.4 gaps | done | `#live-segment-derivation`, `#live-robust-encoder-failure`; a Segment not yet available at the live edge is handled by `#live-robust-http` and `#live-robust-segment-unavailability` (clock check, MPD refresh), not as a gap |
+| 2.5 negative `S@r` | done | `#live-segment-derivation` refers to Part 2 `#explicit-addressing` |
+| 2.6 simple addressing inaccuracy | done | `#ll-adaptation-set` (P4-R102) |
+| 2.7 `$Time$` and `$Number$` | not applicable | Part 4 uses "or" (P4-R101), so it does not require both; whether ISO/IEC 23009-1 permits both is an open question in Part 2 `#template-variables` |
+| 2.8 ProducerReferenceTime | done | `#ll-adaptation-set` (P4-R094), `#ll-prft-linkage` (P4-R258); P4-R098, R253, R255..R257, R259 retired; spelling `@wallClockTime` |
+| 2.9 edit lists | done | Issue in `#ll-adaptation-set` refers to Part 2 `#producer-reference-time` (P2-R183) |
+| 2.10 static last Period | done | `#live-to-vod-offering` refers to Part 2 `#first-last-period-timing` |
+| 2.11 duplicates | done | `#live-so-requirements` (P4-R016) refers to Part 2 `#mpd-updates` |
+| 2.12 missing media | done | `#live-robust-general`, `#live-robust-encoder-failure` refer to Part 2 `#segment-loss-handling`, `#gap-client-behaviour` |
+| 3 latency calculation | done | `#ll-prft` (corrected WCA formula), `#ll-client` |
