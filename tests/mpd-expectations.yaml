@@ -235,6 +235,10 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/unnecessary-segment-reference.mpd:
     errors:
     - P2_UNNECESSARY_SEGMENT_REFERENCE
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-latency-without-target.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-low-latency-profile.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd:
     errors:
     - P2_UTCTIMING_SCHEME_INVALID

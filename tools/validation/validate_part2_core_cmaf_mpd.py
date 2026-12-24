@@ -109,6 +109,7 @@ PERMITTED_UTC_SCHEMES = {
 }
 
 LOW_LATENCY_UTC_SCHEMES = {"urn:mpeg:dash:utc:http-ntp:2014"}  # low-latency services only (r8)
+LOW_LATENCY_PROFILE = "http://www.dashif.org/guidelines/low-latency-live-v5"  # Part 4 #ll-so-general
 
 PERIOD_CONNECTIVITY_SCHEME = "urn:mpeg:dash:period-connectivity:2015"
 PERIOD_CONTINUITY_SCHEME = "urn:mpeg:dash:period-continuity:2015"
@@ -234,9 +235,15 @@ def applying_elements(root: ET.Element, period: ET.Element, adaptation_set: ET.E
 
 
 def low_latency_service(root: ET.Element) -> bool:
-    """The MPD signals a Part 4 low-latency service (ServiceDescription with Latency at MPD or Period level)."""
-    return any(children(sd, "Latency") for level in [root, *children(root, "Period")]
-               for sd in children(level, "ServiceDescription"))
+    """A low-latency service as defined in Part 2 #low-latency-service (the same test as the Part 4 validator):
+    MPD@profiles has the Part 4 low-latency identifier, or a ServiceDescription of the MPD or of a Period has
+    a Latency element with @target."""
+    if LOW_LATENCY_PROFILE in re.split(r"[,\s]+", root.get("profiles") or ""):
+        return True
+    return any(latency.get("target") is not None
+               for level in [root, *children(root, "Period")]
+               for sd in children(level, "ServiceDescription")
+               for latency in children(sd, "Latency"))
 
 
 def ato_value(value: str | None) -> float | None:

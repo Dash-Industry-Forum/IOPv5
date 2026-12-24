@@ -106,6 +106,13 @@ For the purposes of this document, the terms and definitions in ISO/IEC 23009-1
 :: Multi-Period DASH content whose Period boundaries and CMAF Track structure
     permit continuous playback, switching, and decoder operation across Periods
     under the requirements of this part.
+: <dfn export id=low-latency-service>low-latency service</dfn>
+:: A Media Presentation whose MPD signals the Part 4 low-latency profile identifier
+    `http://www.dashif.org/guidelines/low-latency-live-v5` in <code><b>MPD</b>@profiles</code>, or
+    contains, as a child of the <b>MPD</b> element or of a <b>Period</b> element, a
+    <b>ServiceDescription</b> element with a <b>Latency</b> element that has a `@target`
+    attribute. Part 2 and Part 4 use this one definition, and their validators apply the same
+    test.
 
 ## Terminology Choices in This Document ## {#terminology-choices}
 
@@ -630,7 +637,7 @@ The `@schemeIdUri` of each <b>UTCTiming</b> element of the MPD <span class=modal
 - `urn:mpeg:dash:utc:http-head:2014`
 - `urn:mpeg:dash:utc:direct:2014`
 
-In a low-latency service, `urn:mpeg:dash:utc:http-ntp:2014` <span class=modal-keyword>may</span> also be used. Part 4
+In a [=low-latency service=], `urn:mpeg:dash:utc:http-ntp:2014` <span class=modal-keyword>may</span> also be used. Part 4
 restricts low-latency services to `http-xsdate`, `http-iso` and `http-ntp`, which
 provide millisecond accuracy.
 
