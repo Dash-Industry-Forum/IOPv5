@@ -1,31 +1,35 @@
 #!/usr/bin/env python3
 """Validate DASH-IF IOP v5 Part 3 (On-Demand Services) MPD signalling.
 
-Checks one MPD against the Part 3 text as it stands. Rules that need the Segments (the
-`sidx` rules P3-R018, P3-R019, P3-R021, P3-R022) or a client (P3-R012, P3-R025, P3-R026,
-P3-R029) are not checked here. The severity follows the keyword of the requirement: ERROR
-for shall / shall not, WARNING for should / should not. Each finding names the Part 3
+Checks one MPD against the Part 3 text (revision 0.3, editor direction F). Rules that
+need the Segments (the `sidx` rules P3-R018, P3-R019, P3-R021, P3-R030, P3-R031) or a
+client (P3-R026, P3-R029, P3-R038) are not checked here; the Part 12 segment checks
+cover the `sidx` rules. The severity follows the keyword of the requirement: ERROR for
+shall / shall not, WARNING for should / should not. Each finding names the Part 3
 requirement identifiers it checks (docs/reconciliation/part03/requirements.yaml);
-REQUIREMENTS below is the table the requirement inventory reads. Findings that do not come
-from a Part 3 requirement name their basis instead (OTHER_BASIS): a constraint of the MPD
-schema (ERROR) or a plausibility check of this validator (WARNING).
+REQUIREMENTS below is the table the requirement inventory reads. Findings that do not
+come from a Part 3 requirement name their basis instead (OTHER_BASIS): a Part 2 rule
+that Part 3 refers to, a constraint of the MPD schema (ERROR), or a plausibility check
+of this validator (WARNING).
+
+P3-R002 requires conformance to the static-service rules of Part 2; the checks of
+MPD@minimumUpdatePeriod, MPD@timeShiftBufferDepth, MPD@suggestedPresentationDelay and
+of the presentation duration are reported against it (the Part 2 identifiers are
+P2-R112 to P2-R114). The first Period start (Part 2 P2-R012) is reported with its
+Part 2 basis. The duration of the last Period may be given by
+MPD@mediaPresentationDuration alone, and signalled gaps are permitted (Part 2); the
+coverage of the Periods is checked by the Part 2 validator.
 
 SegmentTemplate, SegmentList and SegmentBase are inherited from Period to Adaptation Set to
-Representation, the lower level winning, as in ISO/IEC 23009-1.
+Representation, the lower level winning, as in ISO/IEC 23009-1. The profile of a
+Representation is the @profiles of the lowest level that has the attribute
+(Representation, Adaptation Set, MPD).
 
-Not checked, because they depend on open decisions:
-- MPD@availabilityStartTime in a static MPD and P3-R007 (availability independent of wall
-  clock): IOP v4.3 Table 6 lists MPD@availabilityStartTime as optional for the On-Demand
-  profile (D-P3-03).
-- Profile signalling per Period for mixed on-demand content (P3-R028): Period@profiles is
-  not an attribute of the MPD schema; the intended mechanism is open (D-P3-02).
-- The single-`sidx` and `sidx` field rules (Segments; D-P3-04).
-
-The checks of the DASH-IF On-Demand Profile (P3-R016, P3-R017) apply when MPD@profiles, or
-the @profiles of an Adaptation Set or Representation, contains its identifier.
-P3-R014 (the dynamic-service attributes shall not be used with live-profile Segment
-structures) applies when a Representation is addressed with SegmentTemplate or SegmentList;
-it is stricter than P3-R005/P3-R006 ("should not"), which then report nothing extra.
+The checks of the DASH-IF On-Demand Profile (P3-R016, P3-R017, P3-R020, P3-R032,
+P3-R033) apply to Representations whose profile contains its identifier. The checks of
+mixed on-demand content (P3-R028, P3-R035 to P3-R037) apply when MPD@profiles contains
+http://dashif.org/guidelines/dash-if-mixed or the IOP v4.3 spelling
+http://dashif.org/guidelines/dash-if-mixed-ondemand.
 """
 
 from __future__ import annotations
@@ -39,30 +43,40 @@ from pathlib import Path
 from typing import Iterable
 
 DASHIF_ONDEMAND = "http://dashif.org/guidelines/dash-if-ondemand"
+DASHIF_MIXED = "http://dashif.org/guidelines/dash-if-mixed"
+DASHIF_MIXED_V43 = "http://dashif.org/guidelines/dash-if-mixed-ondemand"
+LIVE_PROFILES = {"urn:mpeg:dash:profile:isoff-live:2011", "urn:mpeg:dash:profile:isoff-ext-live:2014"}
+ONDEMAND_PROFILES = {"urn:mpeg:dash:profile:isoff-on-demand:2011", "urn:mpeg:dash:profile:isoff-ext-on-demand:2014",
+                     DASHIF_ONDEMAND}
 SEGMENT_INFO = ("SegmentTemplate", "SegmentList", "SegmentBase")
 TOLERANCE = 0.001  # seconds
 
 # Finding code -> Part 3 requirement identifiers it checks.
 REQUIREMENTS = {
     "P3_TYPE_NOT_STATIC": ("P3-R002",),
-    "P3_PRESENTATION_DURATION_UNDETERMINED": ("P3-R003",),
-    "P3_MINIMUM_UPDATE_PERIOD_PRESENT": ("P3-R004",),
-    "P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT": ("P3-R005",),
-    "P3_SUGGESTED_PRESENTATION_DELAY_PRESENT": ("P3-R006",),
-    "P3_FIRST_PERIOD_START_NOT_ZERO": ("P3-R008",),
-    "P3_LAST_PERIOD_DURATION_MISSING": ("P3-R009",),
-    "P3_PERIOD_NOT_COVERED": ("P3-R010",),
-    "P3_LIVE_STRUCTURE_DYNAMIC_ATTRIBUTE": ("P3-R014",),
+    "P3_PRESENTATION_DURATION_UNDETERMINED": ("P3-R002",),
+    "P3_MINIMUM_UPDATE_PERIOD_PRESENT": ("P3-R002",),
+    "P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT": ("P3-R002",),
+    "P3_SUGGESTED_PRESENTATION_DELAY_PRESENT": ("P3-R002",),
     "P3_ONDEMAND_NOT_INDEXED": ("P3-R016",),
-    "P3_ONDEMAND_INDEX_RANGE_MISSING": ("P3-R017", "P3-R021"),
+    "P3_ONDEMAND_INDEX_RANGE_MISSING": ("P3-R017",),
+    "P3_ONDEMAND_MPD_INFORMATION_MISSING": ("P3-R020",),
+    "P3_ONDEMAND_SUBSEGMENT_ALIGNMENT": ("P3-R032", "P3-R020"),
+    "P3_ONDEMAND_SUBSEGMENT_SAP": ("P3-R033", "P3-R020"),
     "P3_PERIOD_TIMING_NOT_EXPLICIT": ("P3-R023",),
-    "P3_PERIOD_TIMING_INCONSISTENT": ("P3-R023",),
+    "P3_PERIOD_TIMING_INCONSISTENT": ("P3-R034",),
+    "P3_MIXED_PERIOD_STRUCTURES_DIFFER": ("P3-R035",),
+    "P3_MIXED_PROFILE_MISSING": ("P3-R028",),
+    "P3_MIXED_PROFILE_MISMATCH": ("P3-R028", "P3-R035"),
+    "P3_MIXED_PROFILE_NOT_IN_MPD": ("P3-R036",),
+    "P3_MIXED_IDENTIFIER_V43": ("P3-R037",),
 }
 
 # Finding code -> basis, for findings that do not check a Part 3 requirement.
 SCHEMA = "MPD schema"
 PLAUSIBILITY = "validator check, not a Part 3 requirement"
 OTHER_BASIS = {
+    "P3_FIRST_PERIOD_START_NOT_ZERO": "Part 2 P2-R012, referenced by Part 3 period-timing",
     "P3_PERIOD_MISSING": SCHEMA,
     "P3_PERIOD_PROFILES_NOT_IN_SCHEMA": SCHEMA,
     "P3_ADAPTATION_SET_MISSING": PLAUSIBILITY,
@@ -160,32 +174,21 @@ def period_bounds(root: ET.Element, periods: list[ET.Element]) -> list[tuple[flo
     return out
 
 
-def covered_seconds(kind: str, element: ET.Element, levels: list[ET.Element]) -> float | None:
-    """Media time covered by explicit segment references, from the Period start; None if open."""
-    timescale = number(inherited_attribute(levels, kind, "timescale"), 1.0) or 1.0
-    pto = number(inherited_attribute(levels, kind, "presentationTimeOffset"), 0.0)
-    timeline = children(element, "SegmentTimeline")
-    if timeline:
-        t_end = None
-        entries = children(timeline[0], "S")
-        for s in entries:
-            t = number(s.get("t"))
-            d = number(s.get("d"))
-            r = int(number(s.get("r"), 0))
-            if d is None:
-                return None
-            if r < 0:
-                return None  # repeats to the end of the Period
-            start = t if t is not None else (t_end if t_end is not None else pto)
-            t_end = start + d * (r + 1)
-        return None if t_end is None else (t_end - pto) / timescale
-    if kind == "SegmentList":
-        duration = number(inherited_attribute(levels, kind, "duration"))
-        urls = children(element, "SegmentURL")
-        if duration is None:
-            return None
-        return len(urls) * duration / timescale
-    return None  # SegmentTemplate@duration covers the Period by construction
+def effective_profiles(levels: list[ET.Element]) -> set[str]:
+    """@profiles of the lowest level (Representation, Adaptation Set, MPD) that has the attribute."""
+    for element in reversed(levels):
+        if element.get("profiles") is not None:
+            return split_profiles(element.get("profiles"))
+    return set()
+
+
+def structure_kind(kind: str | None) -> str | None:
+    """live (SegmentTemplate) or on-demand (SegmentBase) Segment structure, None otherwise."""
+    return {"SegmentTemplate": "live", "SegmentBase": "on-demand"}.get(kind or "")
+
+
+def signalled_kinds(profiles: set[str]) -> set[str]:
+    return ({"live"} if profiles & LIVE_PROFILES else set()) | ({"on-demand"} if profiles & ONDEMAND_PROFILES else set())
 
 
 def validate_mpd(path: Path) -> list[Finding]:
@@ -202,19 +205,23 @@ def validate_mpd(path: Path) -> list[Finding]:
     if local_name(root.tag) != "MPD":
         return [Finding("ERROR", "MPD_ROOT_NOT_MPD", "Root element is not MPD.")]
 
+    # Static MPD (P3-R002 and the Part 2 static-service rules it refers to).
     if root.get("type", "static") != "static":
         add("ERROR", "P3_TYPE_NOT_STATIC", "MPD@type shall be static.")
     if root.get("minimumUpdatePeriod") is not None:
-        add("ERROR", "P3_MINIMUM_UPDATE_PERIOD_PRESENT", "MPD@minimumUpdatePeriod shall not be present.")
+        add("ERROR", "P3_MINIMUM_UPDATE_PERIOD_PRESENT", "MPD@minimumUpdatePeriod shall not be present (Part 2 P2-R113).")
+    for attribute, code in (("timeShiftBufferDepth", "P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT"),
+                            ("suggestedPresentationDelay", "P3_SUGGESTED_PRESENTATION_DELAY_PRESENT")):
+        if root.get(attribute) is not None:
+            add("WARNING", code, f"MPD@{attribute} should not be present in a static MPD (Part 2 P2-R114).")
 
     periods = children(root, "Period")
     if not periods:
         add("ERROR", "P3_PERIOD_MISSING", "The MPD has no Period.")
         return findings
 
-    # Representations with their hierarchy, and whether live-profile structures are used.
+    # Representations with their hierarchy and their profile.
     representations: list[tuple[str, list[ET.Element], set[str]]] = []
-    mpd_profiles = split_profiles(root.get("profiles"))
     for p_index, period in enumerate(periods, 1):
         if period.get("profiles") is not None:
             add("ERROR", "P3_PERIOD_PROFILES_NOT_IN_SCHEMA",
@@ -228,52 +235,67 @@ def validate_mpd(path: Path) -> list[Finding]:
                 add("WARNING", "P3_REPRESENTATION_MISSING", f"Period[{p_index}]/AdaptationSet[{a_index}] has no Representation.")
             for r_index, rep in enumerate(reps, 1):
                 label = f"Period[{p_index}]/AdaptationSet[{a_index}]/Representation[{rep.get('id') or r_index}]"
-                profiles = mpd_profiles | split_profiles(adaptation_set.get("profiles")) | split_profiles(rep.get("profiles"))
-                representations.append((label, [root, period, adaptation_set, rep], profiles))
+                levels = [root, period, adaptation_set, rep]
+                representations.append((label, levels, effective_profiles([root, adaptation_set, rep])))
 
-    live_structures = False
+    # DASH-IF On-Demand Profile.
+    checked_sets: set[int] = set()
     for label, levels, profiles in representations:
-        kind, element = addressing(levels[1:])
+        kind, _ = addressing(levels[1:])
         has_base_url = any(children(level, "BaseURL") for level in levels)
         if kind is None and not has_base_url:
             add("WARNING", "P3_SEGMENT_ADDRESSING_MISSING", f"{label}: no SegmentTemplate, SegmentList, SegmentBase or BaseURL.")
-        if kind in ("SegmentTemplate", "SegmentList"):
-            live_structures = True
-        if DASHIF_ONDEMAND in profiles:
-            if kind not in (None, "SegmentBase"):
-                add("ERROR", "P3_ONDEMAND_NOT_INDEXED",
-                    f"{label}: the DASH-IF On-Demand Profile needs one Indexed Self-Initializing Media Segment "
-                    f"(SegmentBase), not {kind}.")
-            elif inherited_attribute(levels[1:], "SegmentBase", "indexRange") is None:
-                add("ERROR", "P3_ONDEMAND_INDEX_RANGE_MISSING", f"{label}: @indexRange shall be present.")
-
-    for attribute, code in (("timeShiftBufferDepth", "P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT"),
-                            ("suggestedPresentationDelay", "P3_SUGGESTED_PRESENTATION_DELAY_PRESENT")):
-        if root.get(attribute) is None:
+        if DASHIF_ONDEMAND not in profiles:
             continue
-        if live_structures:
-            add("ERROR", "P3_LIVE_STRUCTURE_DYNAMIC_ATTRIBUTE",
-                f"MPD@{attribute} shall not be used when live-profile Segment structures are used.")
-        else:
-            add("WARNING", code, f"MPD@{attribute} should not be present.")
+        if kind not in (None, "SegmentBase"):
+            add("ERROR", "P3_ONDEMAND_NOT_INDEXED",
+                f"{label}: the DASH-IF On-Demand Profile needs one Indexed Self-Initializing Media Segment "
+                f"with indexed addressing (SegmentBase), not {kind}.")
+            continue
+        if inherited_attribute(levels[1:], "SegmentBase", "indexRange") is None:
+            add("ERROR", "P3_ONDEMAND_INDEX_RANGE_MISSING", f"{label}: SegmentBase@indexRange shall be present.")
+        missing = []
+        if not children(levels[3], "BaseURL"):
+            missing.append("Representation/BaseURL")
+        if inherited_attribute(levels[1:], "SegmentBase", "timescale") is None:
+            missing.append("SegmentBase@timescale")
+        segment_base = effective(levels[1:], "SegmentBase")
+        initialization = children(segment_base, "Initialization") if segment_base is not None else []
+        if not initialization or initialization[0].get("range") is None:
+            missing.append("SegmentBase/Initialization@range")
+        if missing:
+            add("ERROR", "P3_ONDEMAND_MPD_INFORMATION_MISSING",
+                f"{label}: MPD information of the DASH-IF On-Demand Profile missing: {', '.join(missing)}.")
+        adaptation_set = levels[2]
+        if id(adaptation_set) in checked_sets:
+            continue
+        checked_sets.add(id(adaptation_set))
+        set_label = label.rsplit("/", 1)[0]
+        if adaptation_set.get("subsegmentAlignment") != "true":
+            add("ERROR", "P3_ONDEMAND_SUBSEGMENT_ALIGNMENT",
+                f"{set_label}: AdaptationSet@subsegmentAlignment shall be true "
+                f"(found {adaptation_set.get('subsegmentAlignment') or 'absent, default false'}).")
+        if adaptation_set.get("subsegmentStartsWithSAP") not in ("1", "2"):
+            add("ERROR", "P3_ONDEMAND_SUBSEGMENT_SAP",
+                f"{set_label}: AdaptationSet@subsegmentStartsWithSAP shall be 1 or 2 "
+                f"(found {adaptation_set.get('subsegmentStartsWithSAP') or 'absent, default 0'}).")
 
     # Period timing.
     first_start = seconds(periods[0].get("start"))
     if first_start is not None and abs(first_start) > TOLERANCE:
-        add("ERROR", "P3_FIRST_PERIOD_START_NOT_ZERO", "The first Period shall start at 0 (Period@start).")
-    if periods[-1].get("duration") is None:
-        add("ERROR", "P3_LAST_PERIOD_DURATION_MISSING", "The last Period shall have a Period@duration.")
+        add("ERROR", "P3_FIRST_PERIOD_START_NOT_ZERO", "The first Period of a static MPD shall start at 0 (Period@start).")
     bounds = period_bounds(root, periods)
     last_start, last_duration = bounds[-1]
     if root.get("mediaPresentationDuration") is None and (last_start is None or last_duration is None):
         add("ERROR", "P3_PRESENTATION_DURATION_UNDETERMINED",
-            "The Media Presentation duration shall be determinable from MPD@mediaPresentationDuration "
-            "or from the duration of the last Period.")
+            "The Media Presentation duration shall be determinable from the MPD: neither "
+            "MPD@mediaPresentationDuration nor a duration of the last Period (Part 2 P2-R012, P2-R112).")
     if len(periods) > 1:
         for i, period in enumerate(periods[1:], 2):
             if period.get("start") is None and periods[i - 2].get("duration") is None:
                 add("ERROR", "P3_PERIOD_TIMING_NOT_EXPLICIT",
-                    f"Period[{i}] has no @start and Period[{i - 1}] has no @duration.")
+                    f"The start of Period[{i}] is not determinable: Period[{i}] has no @start and "
+                    f"Period[{i - 1}] has no @duration.")
         for i in range(len(periods) - 1):
             start, duration = seconds(periods[i].get("start")), seconds(periods[i].get("duration"))
             nxt = seconds(periods[i + 1].get("start"))
@@ -281,17 +303,41 @@ def validate_mpd(path: Path) -> list[Finding]:
                 add("ERROR", "P3_PERIOD_TIMING_INCONSISTENT",
                     f"Period[{i + 1}] start + duration ({start + duration:g} s) differs from Period[{i + 2}]@start ({nxt:g} s).")
 
-    # Coverage of each Period by explicit segment references.
-    period_of = {id(period): bounds[i] for i, period in enumerate(periods)}
-    for label, levels, _ in representations:
-        _, duration = period_of[id(levels[1])]
-        kind, element = addressing(levels[1:])
-        if duration is None or kind not in ("SegmentTemplate", "SegmentList"):
-            continue
-        covered = covered_seconds(kind, element, levels[1:])
-        if covered is not None and covered + TOLERANCE < duration:
-            add("ERROR", "P3_PERIOD_NOT_COVERED",
-                f"{label}: Segments cover {covered:g} s of a {duration:g} s Period.")
+    # Mixed on-demand content.
+    mpd_profiles = split_profiles(root.get("profiles"))
+    if DASHIF_MIXED_V43 in mpd_profiles:
+        add("WARNING", "P3_MIXED_IDENTIFIER_V43",
+            f"MPD@profiles contains {DASHIF_MIXED_V43}, the IOP v4.3 clause 3.10.4 spelling; use {DASHIF_MIXED}.")
+    if mpd_profiles & {DASHIF_MIXED, DASHIF_MIXED_V43}:
+        for p_index, period in enumerate(periods, 1):
+            kinds: set[str] = set()
+            for a_index, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
+                label = f"Period[{p_index}]/AdaptationSet[{a_index}]"
+                reps = children(adaptation_set, "Representation")
+                structures = {structure_kind(addressing([period, adaptation_set, rep])[0]) for rep in reps} - {None}
+                kinds |= structures
+                if adaptation_set.get("profiles") is not None:
+                    signalled = signalled_kinds(split_profiles(adaptation_set.get("profiles")))
+                else:  # signalled on each Representation
+                    per_rep = [signalled_kinds(split_profiles(rep.get("profiles"))) for rep in reps]
+                    signalled = set.intersection(*per_rep) if per_rep and all(per_rep) else set()
+                used = split_profiles(adaptation_set.get("profiles"))
+                for rep in reps:
+                    used |= split_profiles(rep.get("profiles"))
+                if not signalled:
+                    add("ERROR", "P3_MIXED_PROFILE_MISSING",
+                        f"{label}: no live or on-demand profile identifier in the @profiles of the Adaptation Set "
+                        "or of each of its Representations.")
+                elif structures - signalled:
+                    add("ERROR", "P3_MIXED_PROFILE_MISMATCH",
+                        f"{label}: signals {'/'.join(sorted(signalled))} profile, but its Representations use "
+                        f"{'/'.join(sorted(structures))} Segment structures.")
+                if used - mpd_profiles:
+                    add("WARNING", "P3_MIXED_PROFILE_NOT_IN_MPD",
+                        f"{label}: identifiers not in MPD@profiles: {', '.join(sorted(used - mpd_profiles))}.")
+            if len(kinds) > 1:
+                add("ERROR", "P3_MIXED_PERIOD_STRUCTURES_DIFFER",
+                    f"Period[{p_index}] uses both live-profile Segment structures and the DASH-IF On-Demand Profile.")
 
     return findings
 

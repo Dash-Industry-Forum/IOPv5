@@ -201,7 +201,6 @@ validate_part2_core_cmaf_mpd.py:
 validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/invalid-on-demand.mpd:
     errors:
-    - P3_LAST_PERIOD_DURATION_MISSING
     - P3_MINIMUM_UPDATE_PERIOD_PRESENT
     - P3_PRESENTATION_DURATION_UNDETERMINED
     - P3_TYPE_NOT_STATIC
@@ -211,27 +210,49 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/per-rule/first-period-start-not-zero.mpd:
     errors:
     - P3_FIRST_PERIOD_START_NOT_ZERO
-  specs/part03-on-demand/examples/per-rule/last-period-duration-missing.mpd:
-    errors:
-    - P3_LAST_PERIOD_DURATION_MISSING
-  specs/part03-on-demand/examples/per-rule/live-structure-dynamic-attribute.mpd:
-    errors:
-    - P3_LIVE_STRUCTURE_DYNAMIC_ATTRIBUTE
+  specs/part03-on-demand/examples/per-rule/last-period-duration-from-mpd.mpd: {}
+  specs/part03-on-demand/examples/per-rule/live-structure-time-shift-buffer-depth.mpd:
+    warnings:
+    - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
   specs/part03-on-demand/examples/per-rule/minimum-update-period-present.mpd:
     errors:
     - P3_MINIMUM_UPDATE_PERIOD_PRESENT
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd:
+    warnings:
+    - P3_MIXED_IDENTIFIER_V43
+  specs/part03-on-demand/examples/per-rule/mixed-period-structures-differ.mpd:
+    errors:
+    - P3_MIXED_PERIOD_STRUCTURES_DIFFER
+  specs/part03-on-demand/examples/per-rule/mixed-profile-mismatch.mpd:
+    errors:
+    - P3_MIXED_PROFILE_MISMATCH
+  specs/part03-on-demand/examples/per-rule/mixed-profile-missing.mpd:
+    errors:
+    - P3_MIXED_PROFILE_MISSING
+  specs/part03-on-demand/examples/per-rule/mixed-profile-not-in-mpd.mpd:
+    warnings:
+    - P3_MIXED_PROFILE_NOT_IN_MPD
   specs/part03-on-demand/examples/per-rule/ondemand-index-range-missing.mpd:
     errors:
     - P3_ONDEMAND_INDEX_RANGE_MISSING
+  specs/part03-on-demand/examples/per-rule/ondemand-mpd-information-missing.mpd:
+    errors:
+    - P3_ONDEMAND_MPD_INFORMATION_MISSING
   specs/part03-on-demand/examples/per-rule/ondemand-not-indexed.mpd:
     errors:
     - P3_ONDEMAND_NOT_INDEXED
-  specs/part03-on-demand/examples/per-rule/period-not-covered.mpd:
+  specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd:
     errors:
-    - P3_PERIOD_NOT_COVERED
+    - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
+  specs/part03-on-demand/examples/per-rule/ondemand-subsegment-sap.mpd:
+    errors:
+    - P3_ONDEMAND_SUBSEGMENT_SAP
   specs/part03-on-demand/examples/per-rule/period-profiles.mpd:
     errors:
+    - P3_MIXED_PROFILE_MISSING
     - P3_PERIOD_PROFILES_NOT_IN_SCHEMA
+    warnings:
+    - P3_MIXED_IDENTIFIER_V43
   specs/part03-on-demand/examples/per-rule/period-timing-inconsistent.mpd:
     errors:
     - P3_PERIOD_TIMING_INCONSISTENT
@@ -240,17 +261,20 @@ validate_part3_on_demand_mpd.py:
     - P3_PERIOD_TIMING_NOT_EXPLICIT
   specs/part03-on-demand/examples/per-rule/presentation-duration-undetermined.mpd:
     errors:
-    - P3_LAST_PERIOD_DURATION_MISSING
     - P3_PRESENTATION_DURATION_UNDETERMINED
+  specs/part03-on-demand/examples/per-rule/signalled-gap-at-period-end.mpd: {}
+  specs/part03-on-demand/examples/per-rule/static-availability-start-time.mpd: {}
   specs/part03-on-demand/examples/per-rule/suggested-presentation-delay-present.mpd:
     warnings:
     - P3_SUGGESTED_PRESENTATION_DELAY_PRESENT
   specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd:
     warnings:
     - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
+  specs/part03-on-demand/examples/valid-mixed-on-demand.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand.mpd: {}
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
 validate_part4_live_mpd.py:
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     errors:

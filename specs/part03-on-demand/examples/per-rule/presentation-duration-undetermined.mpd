@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- P3-R003 and P3-R009: neither MPD@mediaPresentationDuration nor a last Period duration. -->
+<!-- P3-R002 with Part 2 P2-R012 and P2-R112: neither MPD@mediaPresentationDuration nor a duration of the last Period. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011" minBufferTime="PT2S">
   <Period id="p0">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Mixed on-demand content signalled as IOP v4.3 clause 3.10.4 reads (Period@profiles). Invalid against the MPD schema on purpose (D-P3-02). -->
+<!-- Mixed on-demand content signalled as IOP v4.3 clause 3.10.4 reads (Period@profiles, identifier spelling dash-if-mixed-ondemand). Invalid against the MPD schema on purpose; the Adaptation Sets carry no @profiles, so P3-R028 fails as well (D-P3-02). -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011,http://dashif.org/guidelines/dash-if-mixed-ondemand" mediaPresentationDuration="PT40S" minBufferTime="PT2S">
   <Period id="p0" start="PT0S" duration="PT20S" profiles="urn:mpeg:dash:profile:isoff-live:2011">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
