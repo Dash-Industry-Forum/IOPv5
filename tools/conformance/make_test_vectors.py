@@ -114,7 +114,7 @@ def write_all(out: Path) -> dict[str, Path]:
         seg = f"{variant}.mp4"
         (out / seg).write_bytes(data)
         mpd = out / f"{variant}.mpd"
-        mpd.write_text(MPD.format(segment=seg, segbase=segbase), encoding="utf-8")
+        mpd.write_text(MPD.format(segment=seg, segbase=segbase), encoding="utf-8", newline="\n")  # LF on every platform (R12-20)
         paths[variant] = mpd
     return paths
 
