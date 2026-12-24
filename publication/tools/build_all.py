@@ -66,6 +66,19 @@ def copy_images(spec_dir: Path, out_dir: Path) -> None:
             copy_image(img_file, out_dir / img_file.name)
 
 
+def relative_links(page: Path) -> None:
+    """Links between the parts are written with an address that does not exist (template.OLD_ADDRESS).
+
+    In the built files they point to the file next to it, as the folder of a build has all parts.
+    assemble_site.py turns them into the addresses of the site, make_pdf.py into permanent addresses.
+    """
+    text = page.read_text(encoding="utf-8")
+    data = template.catalogue()
+    for doc in data["parts"] + data["companions"]:
+        text = text.replace(f'href="{template.OLD_ADDRESS}{doc["folder"]}.html', f'href="{doc["folder"]}.html')
+    page.write_text(text, encoding="utf-8")
+
+
 def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: bool = False) -> bool:
     bs = next(iter(sorted(spec_dir.glob("*.bs"))), None)
     if not bs:
@@ -81,7 +94,10 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: b
     cmd += ["spec", str(bs), str(out_html)]
     if templated:
         cmd += ["--md-Local-Boilerplate=header yes", "--md-Boilerplate=copyright off, conformance off",
-                "--md-Dark-Mode=no"]
+                "--md-Dark-Mode=no",
+                # The address the page will have on the site, in place of the URL line of the .bs file,
+                # which names an address that does not exist.
+                f"--md-ED={template.permanent(template.catalogue(), template.document(spec_dir.name))}draft/"]
     try:
         if templated:
             staged += template.stage(spec_dir)
@@ -92,6 +108,8 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: b
             env={**os.environ, "PYTHONUTF8": "1"},
         )
         ok = res.returncode == 0 and out_html.exists()
+        if ok and templated:
+            relative_links(out_html)
         if ok:
             copy_images(spec_dir, out_dir)
             summary = f"   -> {out_html} ({out_html.stat().st_size} bytes)"

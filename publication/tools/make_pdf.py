@@ -5,10 +5,15 @@
 Needs Chrome, Edge or Chromium (set CHROME to choose one) and network access for the
 Mermaid diagrams. The page is printed at least twice: the first PDF gives the page of
 each heading, the next one contains the contents list with these numbers.
+
+Links to other parts lead to their permanent addresses (site in publication/parts.yaml),
+because a PDF is read without the other files of the build. The PDF fails if Chrome had
+to scale the pages down because something was wider than the page.
 """
 from __future__ import annotations
 
 import argparse
+import collections
 import os
 import re
 import shutil
@@ -18,6 +23,10 @@ import tempfile
 from pathlib import Path
 
 from pypdf import PdfReader
+
+import template
+
+COVER_TEXT_PT = 9.5                                       # size of the document data on the cover, iop.css
 
 CANDIDATES = [
     os.environ.get("CHROME"),
@@ -77,6 +86,26 @@ def add_page_numbers(html: str, pages: dict[str, int]) -> tuple[str, list[str]]:
     return html[:start] + toc + html[end:], missing
 
 
+def permanent_links(html: str) -> str:
+    """Links to the other files of the build, as written by build_all.py, become permanent addresses."""
+    data = template.catalogue()
+    for doc in data["parts"] + data["companions"]:
+        home = template.permanent(data, doc)
+        html = html.replace(f'href="{doc["folder"]}.html#', f'href="{home}#').replace(f'href="{doc["folder"]}.html"', f'href="{home}"')
+        html = html.replace(f'href="index.html#{template.anchor(doc)}"', f'href="{home}versions/"')
+    return html.replace('href="index.html"', f'href="{data["site"]}"')
+
+
+def scale(pdf: Path) -> float:
+    """How much Chrome scaled the pages: the size of the most frequent text on the cover, relative to iop.css."""
+    sizes: collections.Counter[float] = collections.Counter()
+
+    def visit(text, cm, tm, font, size):
+        sizes[round(abs(size * (tm[3] * cm[3] + tm[1] * cm[2])), 1)] += len(text.strip())
+    PdfReader(pdf).pages[0].extract_text(visitor_text=visit)
+    return sizes.most_common(1)[0][0] / COVER_TEXT_PT if sizes else 1.0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("html", type=Path)
@@ -89,11 +118,13 @@ def main() -> int:
     numbered = source.with_name(f"_{source.stem}.print.html")
     try:
         html = source.read_text(encoding="utf-8")
-        print_page(chrome, source, target)
+        printed = permanent_links(html)
+        numbered.write_text(printed, encoding="utf-8")
+        print_page(chrome, numbered, target)
         after = heading_pages(target)
         for _ in range(3):                                # until the page numbers no longer change
             before = after
-            text, missing = add_page_numbers(html, before)
+            text, missing = add_page_numbers(printed, before)
             numbered.write_text(text, encoding="utf-8")
             print_page(chrome, numbered, target)
             after = heading_pages(target)
@@ -109,6 +140,11 @@ def main() -> int:
         return 1
     if missing or moved:
         print(f"ERROR: wrong page numbers. No page found: {missing}; moved: {moved}", file=sys.stderr)
+        return 1
+    factor = scale(target) if "iop-cover" in html else 1.0
+    if factor < 0.97:
+        print(f"ERROR: the pages are scaled down to {factor:.0%}, because something is wider than the page "
+              "(a table, a long code or link without a break, an image).", file=sys.stderr)
         return 1
     if target.parent == source.parent:                    # now the page can offer the PDF
         text, found = re.subn(r'<span\b[^>]*\bid="?iop-pdf"?[^>]*>.*?</span>',

@@ -19,6 +19,8 @@ PUBLICATION = ROOT / "publication"
 TEMPLATE = PUBLICATION / "template"
 LOGO = "dashif-logo.jpg"
 MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.esm.min.mjs"
+OLD_ADDRESS = "https://dashif.org/Guidelines/iop-v5/"     # written in the sources for links between the parts
+WEB_EDITIONS = ("Unconfirmed Web Edition", "Published")   # statuses of a web edition of a published version
 
 # Reader-facing statuses: CSS class and the sentence shown on the cover.
 STATUS = {
@@ -106,9 +108,49 @@ def anchor(doc: dict) -> str:
     return f"part-{doc['number']}" if "number" in doc else doc["folder"]
 
 
+def address(doc: dict) -> str:
+    """Folder of the document on the site: part-7, or feature-inventory for a companion."""
+    return f"part-{doc['number']}" if "number" in doc else re.sub(r"^part\d+-", "", doc["folder"])
+
+
+def document(folder: str) -> dict:
+    data = catalogue()
+    return next(d for d in data["parts"] + data["companions"] if d["folder"] == folder)
+
+
+def version(doc: dict) -> str:
+    """Version of the document: "version" in the catalogue once it is set there, else "Revision" of the .bs file."""
+    return str(doc.get("version") or bs_metadata(doc["folder"])["Revision"][0])
+
+
+def web_edition(doc: dict) -> bool:
+    """A web edition of a published version, as opposed to a working draft."""
+    return doc["status"] in WEB_EDITIONS and "published" in doc and version(doc) == str(doc["published"]["version"])
+
+
+def doc_id(data: dict, doc: dict) -> str:
+    """DASH-IF IOP-7 for a part; a companion has no number, so its title is part of the name."""
+    return f"{data['short']}-{doc['number']}" if "number" in doc else f"{data['short']} {doc['title']}"
+
+
+def identity(data: dict, doc: dict, day: str) -> str:
+    """The line that identifies the document, as on the published PDFs: DASH-IF IOP-7 V5.1.0 (2026-11).
+
+    A web edition carries the month of the published version it reproduces, not the date of
+    its last edit, so that it cannot be mistaken for a new version.
+    """
+    when = str(doc["published"]["date"])[:7] if web_edition(doc) else day
+    return f"{doc_id(data, doc)} V{version(doc)}" + (f" ({when})" if when else "")
+
+
+def permanent(data: dict, doc: dict) -> str:
+    """Stable address of the document on the proposed site (architecture.md, "Addresses")."""
+    return f"{data['site']}{address(doc)}/"
+
+
 def state(doc: dict) -> tuple[str, str]:
     """CSS class and short name with version, for example ("draft", "Working Draft 0.3")."""
-    return STATUS[doc["status"]][0], f"{doc['status']} {bs_metadata(doc['folder'])['Revision'][0]}"
+    return STATUS[doc["status"]][0], f"{doc['status']} {version(doc)}"
 
 
 def navigation(data: dict, doc: dict) -> str:
@@ -131,9 +173,9 @@ def header(folder: str) -> str:
     data = catalogue()
     doc = next(d for d in data["parts"] + data["companions"] if d["folder"] == folder)
     meta = bs_metadata(folder)
-    version, day = meta["Revision"][0], revised(folder)
+    number_, day = version(doc), revised(folder)
     css_class, sentence = STATUS[doc["status"]]
-    doc_id = f"{data['short']}-{doc['number']}" if "number" in doc else data["short"]
+    ident = identity(data, doc, day)
     title = html.escape(label(doc))
     shown = title if "number" not in doc else (
         f'<span class=no>Part {doc["number"]}</span><span class=sep>: </span>{html.escape(doc["title"])}')
@@ -143,8 +185,13 @@ def header(folder: str) -> str:
     use = (f"<p><strong>To implement this part, use the published version {published(doc)}.</strong></p>"
            if "published" in doc and doc["status"] != "Published" else "")
     commit = git("rev-parse", "--short", "HEAD")
+    if web_edition(doc):
+        shown_version = (f"{number_}, published {long_date(doc['published']['date'])}. "
+                         + (f"Web edition, last changed {long_date(day)}" if day else "Web edition"))
+    else:
+        shown_version = number_ + (f", {long_date(day)}" if day else "")
     rows = [
-        ("Version", version + (f", {long_date(day)}" if day else "")),
+        ("Version", shown_version),
         ("Latest published version", published(doc)),
         ("Other versions", link(f"index.html#{anchor(doc)}", "All versions of this document")),
         ("Editors" if len(meta["Editor"]) > 1 else "Editor", "<br>".join(editor(e) for e in meta["Editor"])),
@@ -156,12 +203,12 @@ def header(folder: str) -> str:
     rows_html = "".join(f"<dt>{k}<dd>{v}" for k, v in rows)
     css = (TEMPLATE / "iop.css").read_text(encoding="utf-8")
     script = (TEMPLATE / "iop.js").read_text(encoding="utf-8").replace("MERMAID_URL", MERMAID)
-    running = f"{doc_id} V{version} {doc['status']}" + (f" ({day})" if day else "")
+    running = f"{ident} {doc['status']}"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{doc_id} {title} [{doc['status']} {version}]</title>
+  <title>{doc_id(data, doc) if "number" in doc else data["short"]} {title} [{doc['status']} {number_}]</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style data-fill-with="stylesheet"></style>
   <script type="module">
@@ -175,7 +222,7 @@ def header(folder: str) -> str:
   <div class="iop-panel">
     <p class="iop-series">{html.escape(data['series'])}</p>
     <h1 id="title" class="p-name no-ref">{shown}</h1>
-    <p class="iop-id"><b>{doc_id}</b> V{version}{f' (<time datetime="{day}">{day}</time>)' if day else ''}</p>
+    <p class="iop-id"><b>{doc_id(data, doc)}</b>{html.escape(ident.removeprefix(doc_id(data, doc)))}</p>
   </div>
   <div class="iop-status"><p><strong>{doc['status']}.</strong> {sentence}</p>{use}</div>
   <dl class="iop-meta">{rows_html}</dl>

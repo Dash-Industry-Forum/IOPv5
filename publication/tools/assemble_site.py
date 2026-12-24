@@ -25,7 +25,8 @@ from urllib.parse import unquote
 
 import template
 
-OLD_ADDRESS = "https://dashif.org/Guidelines/iop-v5/"      # used in links between the parts
+OLD_ADDRESS = template.OLD_ADDRESS                         # used in links between the parts
+WORKSPACE = re.compile(r"(?<![\w.-])rag/[\w./-]*")             # paths of the authoring workspace, not DASH-IF content
 OLD_PREVIEW = "previews/tstockhammer-rag-workflow"
 REF = re.compile(r'(\s(?:href|src)=)(?:"([^"]*)"|([^\s">]+))')
 STYLE = """body{font:1rem/1.5 system-ui,sans-serif;color:#1b1f24;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
@@ -34,8 +35,7 @@ th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid #d0d7
 .old{background:#fff8e1;border:1px solid #d9a400;padding:.6rem .9rem}"""
 
 
-def address(doc: dict) -> str:
-    return f"part-{doc['number']}" if "number" in doc else re.sub(r"^part\d+-", "", doc["folder"])
+address = template.address
 
 
 def versions(doc: dict) -> list[dict]:
@@ -78,7 +78,7 @@ def history_page(doc: dict, with_draft: bool = True) -> str:
     rows = "".join(f'<tr><td><a href="../{v["version"]}/">V{v["version"]}</a><td>{v["date"]}'
                    f'<td>{"Published" if i == 0 else "Superseded"}' for i, v in enumerate(versions(doc)))
     if with_draft:
-        draft = template.bs_metadata(doc["folder"])["Revision"][0]
+        draft = template.version(doc)
         rows += f'<tr><td><a href="../draft/">{draft}</a><td><td>{doc["status"]}'
     return page(f"{template.label(doc)}: versions",
                 f'<p><a href="../../">IOP v5 home</a></p><h1>{html.escape(template.label(doc))}: versions</h1>'
@@ -174,6 +174,18 @@ def check(site: Path) -> list[str]:
     return problems
 
 
+def workspace_mentions(site: Path) -> list[str]:
+    """Readers must not see paths of the authoring workspace (rag/...): they are not part of the publication."""
+    found = []
+    for path in sorted(site.rglob("*.html")):
+        text = re.sub(r"<(script|style)\b.*?</\1>|<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
+        text = html.unescape(re.sub(r"<[^>]+>", "", text))
+        names = sorted(set(WORKSPACE.findall(text)))
+        if names:
+            found.append(f"{path.relative_to(site)}: {len(names)} workspace path(s), e.g. {names[0]}")
+    return found
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dist", type=Path)
@@ -193,6 +205,11 @@ def main() -> int:
             return 2
     assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve(), released)
     problems = check(site)
+    mentions = workspace_mentions(site)
+    if released is not None:                          # a release must not show them; a preview reports them
+        problems += mentions
+    elif mentions:
+        print("Workspace paths that must go before a release:\n" + "\n".join(f"  {m}" for m in mentions))
     print("\n".join(problems))
     print(f"{len(list(site.rglob('*.html')))} pages in {site}; {len(problems)} broken link(s)")
     return 1 if problems else 0

@@ -1,0 +1,74 @@
+# Prepared, not in effect. Forwarding of "The DASH Timing Model" (https://dashif.org/Guidelines-TimingModel/)
+# to IOP v5, for use only after DASH-IF approves the deprecation (docs/publication/architecture.md,
+# "Timing Model"). The page is made by publication/tools/make_redirect.py and would be deployed by the
+# Guidelines-TimingModel repository, not by this one.
+#
+# Each anchor of the Timing Model (commit 6202416, 59 anchors) goes to the clause of Part 2 or Part 4
+# named first for it in docs/editor-candidate/timing-model-migration.md, "Clause-level coverage".
+# Anchors without an IOP v5 counterpart (purpose, interpretation, legal) go to the default.
+# tests/test_redirects.py checks that every Timing Model anchor is listed and every target exists.
+
+source: https://dashif.org/Guidelines-TimingModel/
+source_commit: 62024169ceab4272667bd08a0e2bf5973cefc402
+title: "The DASH Timing Model (superseded by DASH-IF IOP v5, Parts 2 and 4)"
+default: {part: 2, anchor: timing-model-differences}
+anchors:
+  why-does-this-document-exist: default
+  interpretation: default
+  legal: default
+  dash-is-important: {part: 2, anchor: overview}
+  what-is-dash: {part: 2, anchor: mpd-timeline}
+  terms-cross-reference: {part: 2, anchor: terminology-cross-reference}
+  confusing-terms: {part: 2, anchor: terminology-choices}
+  timing: {part: 2, anchor: timing-model-general}
+  mpd-general-timeline: {part: 2, anchor: mpd-timeline}
+  timing-and-presentation-types: {part: 2, anchor: static-services}
+  period-timing: {part: 2, anchor: period-timing-general}
+  timing-period-static: {part: 2, anchor: first-last-period-timing}
+  timing-period-dynamic: {part: 2, anchor: first-last-period-timing}
+  representation-timing: {part: 2, anchor: representation-timing-general}
+  timing-sampletimeline: {part: 2, anchor: timing-sampletimeline}
+  timing-segment-references: {part: 2, anchor: timing-segment-references}
+  necessary-references-static: {part: 2, anchor: timing-segment-references}
+  necessary-references-dynamic: {part: 2, anchor: timing-segment-references}
+  unnecessary-segment-references: {part: 2, anchor: timing-segment-references}
+  timing-period-representation-alignment: {part: 2, anchor: samples-on-period-boundaries}
+  no-clock-drift: {part: 2, anchor: no-clock-drift}
+  clock-drift-ugly-hacks: {part: 2, anchor: no-clock-drift}
+  timing-mediasegment: {part: 2, anchor: timing-segment-references-general}
+  timing-connectivity: {part: 2, anchor: period-connectivity}
+  connectivity-duplicates: {part: 2, anchor: period-connectivity}
+  timing-continuity: {part: 2, anchor: period-connectivity}
+  timing-dynamic: {part: 2, anchor: dynamic-services}
+  clock-sync: {part: 2, anchor: clock-sync}
+  leap-seconds: {part: 4, anchor: live-sync-service}
+  timing-availability: {part: 2, anchor: segment-availability}
+  timing-timeshift: {part: 4, anchor: time-shift-buffer}
+  timing-delay: {part: 4, anchor: presentation-delay}
+  timing-mpd-updates: {part: 4, anchor: live-updates-requirements}
+  timing-mpd-mup: {part: 4, anchor: live-mpd-snapshot-validity}
+  timing-mpd-inband: {part: 4, anchor: live-mpd-snapshot-validity}
+  timing-mpd-updates-add-content: {part: 4, anchor: live-mpd-add-content}
+  timing-mpd-updates-remove-content: {part: 4, anchor: live-mpd-remove-content}
+  timing-mpd-updates-theend: {part: 4, anchor: live-mpd-end}
+  timing-mpd-refreshes: {part: 4, anchor: live-mpd-refreshes}
+  conditional-mpd-downloads: {part: 4, anchor: live-mpd-refreshes}
+  missing-segments: {part: 2, anchor: segment-loss-handling}
+  standalone-text-timing: {part: 2, anchor: standalone-text-timing}
+  timing-nonos: {part: 2, anchor: forbidden-techniques}
+  timing-examples: {part: 2, anchor: non-equal-length-tracks}
+  timing-examples-not-same-length: {part: 2, anchor: non-equal-length-tracks}
+  timing-examples-splitperiod: {part: 2, anchor: period-splitting}
+  timing-examples-defaultkid: {part: 2, anchor: period-splitting}
+  addressing: {part: 2, anchor: segment-information-general}
+  addressing-indexed: {part: 2, anchor: indexed-addressing}
+  addressing-indexed-indexstructure: {part: 2, anchor: index-segment-structure}
+  addressing-indexed-startpoint: {part: 2, anchor: indexed-period-start}
+  addressing-explicit: {part: 2, anchor: explicit-addressing}
+  addressing-explicit-startpoint: {part: 2, anchor: explicit-period-start}
+  addressing-simple: {part: 2, anchor: simple-addressing}
+  addressing-simple-inaccuracy: {part: 2, anchor: simple-addressing-inaccuracy}
+  addressing-simple-startpoint: {part: 2, anchor: simple-period-start}
+  addressing-simple-to-explicit: {part: 2, anchor: simple-to-explicit}
+  timescale-constraints: {part: 2, anchor: timescale-constraints}
+  xml-duration-constraints: {part: 2, anchor: xml-duration-constraints}
