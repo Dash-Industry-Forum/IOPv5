@@ -99,6 +99,11 @@ files:
     - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 SegmentTemplate@tolerance
     editions:
       6th: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-low-latency-baseurl.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-path-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-utctiming.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-no-utctiming.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/profile-mp2t.mpd: valid
   specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
   specs/part02-core-cmaf/examples/valid-dynamic-multiperiod.mpd: valid
   specs/part02-core-cmaf/examples/valid-indexed.mpd: valid

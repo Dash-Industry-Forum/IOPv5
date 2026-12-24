@@ -199,7 +199,10 @@ static MPD is an on-demand service under this part, and the rules of Part 2 and 
 this part apply to it like to any other on-demand service. In particular:
 
 - <code><b>MPD</b>@availabilityStartTime</code> can be kept from the live MPD or set to a later
-    time ([[#common-mpd-requirements]]);
+    time ([[#common-mpd-requirements]]); an MPD that keeps it also keeps at least one
+    <b>UTCTiming</b> element, as Part 2 recommends for a static MPD with
+    <code><b>MPD</b>@availabilityStartTime</code>
+    ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync));
 - <code><b>MPD</b>@minimumUpdatePeriod</code> is not present, and <code><b>MPD</b>@timeShiftBufferDepth</code> is
     recommended not to be present ([[#common-mpd-requirements]]);
 - the addressing mode of the live service, simple or explicit addressing with the

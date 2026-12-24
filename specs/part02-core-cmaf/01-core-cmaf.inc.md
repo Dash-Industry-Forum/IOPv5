@@ -289,11 +289,21 @@ The following are not exceptions but are excluded from DASH-IF IOP v5:
     corresponding rule for CMAF track files.
 - <b>Other profiles of ISO/IEC 23009-1</b> (`profile-other-iso`), in particular the
     MPEG-2 TS based profiles, which are outside the CMAF assumption.
+
+    <code><b>MPD</b>@profiles</code> and the `@profiles` attributes of Adaptation Sets and Representations <span class=modal-keyword>shall not</span> contain the identifiers of the MPEG-2 TS based profiles of ISO/IEC 23009-1, `urn:mpeg:dash:profile:mp2t-main:2011` and `urn:mpeg:dash:profile:mp2t-simple:2011`.
+
+    The other profiles of ISO/IEC 23009-1 are not excluded by an identifier rule; content
+    that signals them also conforms to the requirements of this part.
 - <b>Non-CMAF video profiles of IOP v4.3</b> (`cmaf-video-profiles`); Part 7 defines
-    only CMAF video media profiles.
+    only CMAF video media profiles. This is a statement about the scope of Part 7, which
+    specifies the video requirements; this part adds no rule.
 - <b>Identifiers of earlier DASH-IF interoperability points</b>
     (`profile-dashif-legacy`), which Part 1 (Annex A) lists for reference; they are not
-    redefined by IOP v5, except the mixed on-demand identifier, which Part 3 specifies.
+    redefined by IOP v5, except the DASH-IF On-Demand Profile identifier
+    `http://dashif.org/guidelines/dash-if-ondemand` and the mixed on-demand identifier
+    `http://dashif.org/guidelines/dash-if-mixed`, which Part 3 specifies. This is
+    informative: content can still signal an earlier identifier, which then states
+    conformance to the earlier guideline, not to IOP v5.
 
 # DASH Media Presentation — Core Functionalities # {#dash-core}
 
@@ -658,9 +668,14 @@ Advisement: The use of a "default time source" by DASH clients is not allowed, b
 
 The `@schemeIdUri` of a <b>UTCTiming</b> element contained in a <b>ProducerReferenceTime</b> element <span class=modal-keyword>shall</span> also be one of the schemes permitted above for the service ([[#producer-reference-time]]).
 
-A static presentation is not required to contain a <b>UTCTiming</b> element (Part 4
-recommends one when <code><b>MPD</b>@availabilityStartTime</code> is present); if one is
-present, the rules on schemes apply to it.
+A static MPD that contains <code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>should</span> contain at least one <b>UTCTiming</b> element [[DASHIF-IOP43]].
+
+A static MPD without <code><b>MPD</b>@availabilityStartTime</code> needs no <b>UTCTiming</b>
+element. If a static MPD contains <b>UTCTiming</b> elements, the rules on schemes above apply
+to them. The requirement of at least one <b>UTCTiming</b> element applies to dynamic MPDs
+only; IOP v4.3 (clause 4.7.2) recommends one also for a static MPD with
+<code><b>MPD</b>@availabilityStartTime</code>, for example a static MPD converted from a live
+service ([Part 3, On-demand services converted from live services](https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#live-to-ondemand)).
 
 Note: The list of schemes follows the DASH-IF Timing Model [[DASHIF-TIMING]]. IOP v4.3
 [[DASHIF-IOP43]] also listed `urn:mpeg:dash:utc:ntp:2014` and
@@ -690,9 +705,12 @@ segment end point `SE` on the MPD timeline, the Segment availability start time
 without adjustment is the effective availability start time plus `SE` [[!MPEGDASH]].
 The adjusted Segment availability start time is that time minus the effective
 `@availabilityTimeOffset` of the Representation ([[#availability-time-offset]]). The
-Segment availability end time is determined by the time shift buffer
-(<code><b>MPD</b>@timeShiftBufferDepth</code>) as specified in [[!MPEGDASH]] and
-[Part 4, Time shift buffer](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#time-shift-buffer).
+<dfn export>Segment availability end time</dfn> (SAET) of a Media Segment is its Segment
+availability start time without adjustment plus <code><b>MPD</b>@timeShiftBufferDepth</code> plus
+the duration of the Media Segment [[DASHIF-IOP43]] [[!MPEGDASH]]; without
+<code><b>MPD</b>@timeShiftBufferDepth</code>, a Media Segment does not cease to be available.
+[Part 4, Time shift buffer](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#time-shift-buffer)
+specifies the time shift buffer of live services.
 
 An <dfn export>availability window</dfn> is the time span on the MPD timeline that
 determines which Media Segments a client can expect to be available: at wall-clock
@@ -700,7 +718,16 @@ time `now`, it extends from `now - MPD@timeShiftBufferDepth` (or from the effect
 availability start time if <code><b>MPD</b>@timeShiftBufferDepth</code> is absent) to
 `now + ATO`, where `ATO` is the effective `@availabilityTimeOffset`. Media Segments
 whose segment end point lies inside or at the end of the availability window are
-available [[!MPEGDASH]]. Each Adaptation Set has its own availability window.
+available [[!MPEGDASH]]. Each Adaptation Set has its own availability window for each
+delivery path, that is, for each <b>BaseURL</b> that can be used to request its Media
+Segments, since the effective `@availabilityTimeOffset` can differ between paths
+([[#availability-time-offset]]).
+
+Note: The availability window ends the availability of a Media Segment when its segment
+end point leaves the time shift buffer, one Media Segment duration before its Segment
+availability end time. A client that uses the availability window is therefore
+conservative; a service keeps a Media Segment available until its Segment availability
+end time (Part 4).
 
 Advisement: It is the responsibility of the service to ensure that Media Segments
 are available when the MPD describes them as available. The criterion is a
@@ -710,7 +737,7 @@ Clients <span class=modal-keyword>may</span> at any time attempt to acquire any 
 
 Clients <span class=modal-keyword>should not</span> assume that Media Segments described by the MPD as available are available, and <span class=modal-keyword>should</span> implement retry and fallback behaviour for services that publish late or remove content early ([[#segment-loss-handling]]).
 
-The attributes that affect the availability window, `@availabilityTimeOffset` and `@availabilityTimeComplete`, <span class=modal-keyword>shall</span> have the same effective values for every Representation of an Adaptation Set.
+For each delivery path of an Adaptation Set, the attributes that affect the availability window, `@availabilityTimeOffset` and `@availabilityTimeComplete`, <span class=modal-keyword>shall</span> have the same effective values for every Representation of the Adaptation Set.
 
 These attributes <span class=modal-keyword>should</span> be given on the Adaptation Set level or above, and not on a <b>SegmentTemplate</b>, <b>SegmentBase</b> or <b>BaseURL</b> element that is a child of a <b>Representation</b>.
 
@@ -719,9 +746,12 @@ Representation level so that every Adaptation Set has one availability window. T
 rule above keeps that property and also accepts the equivalent signalling of the same
 values in every Representation, which ISO/IEC 23009-1 permits and deployed packagers
 produce (for example a <b>SegmentTemplate</b> with the attributes in each
-Representation) [[!MPEGDASH]]. Part 4 applies the same rule to
-<code><b>MPD</b>@timeShiftBufferDepth</code> and to the element-level time shift buffer
-attributes of recent editions.
+Representation) [[!MPEGDASH]]. The 2022 and 2026 editions of the MPD schema also have a
+`@timeShiftBufferDepth` attribute on <b>SegmentBase</b>, <b>SegmentTemplate</b> and
+<b>BaseURL</b>, which changes the start of the availability window of the Representations
+to which it applies; this part uses only <code><b>MPD</b>@timeShiftBufferDepth</code>, and Part 4
+specifies the constraints on the time shift buffer of live services
+([Part 4, Time shift buffer](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#time-shift-buffer)).
 
 In a static presentation, `@availabilityTimeOffset` and `@availabilityTimeComplete` <span class=modal-keyword>should not</span> be present; clients ignore them.
 
@@ -742,14 +772,17 @@ they combine several values. To make the effective value unambiguous:
 
 For a Representation and each <b>BaseURL</b> that can be used to request its Media Segments, `@availabilityTimeOffset` <span class=modal-keyword>shall</span> be given on at most one of the segment information elements and <b>BaseURL</b> elements that apply.
 
-The <dfn export>effective availability time offset</dfn> of a Representation is the value of
-the one `@availabilityTimeOffset` that applies, or 0 if none applies. Under the rule
-above, adding the values and taking the value of the lowest level give the same
-result.
+The <dfn export>effective availability time offset</dfn> of a Representation for a
+<b>BaseURL</b> (delivery path) is the value of the one `@availabilityTimeOffset` that applies
+on that path, or 0 if none applies. Under the rule above, adding the values and taking
+the value of the lowest level give the same result. Where the text refers to the
+effective availability time offset of a Representation without naming a path, the value
+applies to each of its paths.
 
 Note: A service that offers the same content on a low-latency and a regular
 delivery path can give `@availabilityTimeOffset` on the low-latency <b>BaseURL</b>
-only; each path then has one value.
+only, on the Adaptation Set level or above as recommended above; each path then has one
+value, and the Representations of the Adaptation Set have the same value on each path.
 
 #### Availability Time Complete #### {#availability-time-complete}
 
@@ -829,7 +862,12 @@ Note: A mapping anchored at another presentation time is valid, as long as it is
 consistent with the media; what matters for interoperability is the offset, not the
 anchor.
 
-The `media_time` of a `prft` box <span class=modal-keyword>shall</span> refer to a sample with a non-negative media time, and version 1 of the box <span class=modal-keyword>shall</span> be used whenever the value can reach 2<sup>32</sup>.
+The `media_time` of a `prft` box <span class=modal-keyword>shall not</span> be truncated: if the media time of the sample to which the box refers is 2<sup>32</sup> or larger, version 1 of the box <span class=modal-keyword>shall</span> be used.
+
+Note: `media_time` is an unsigned field, so a `prft` box can refer only to a sample with a
+non-negative media time. A truncated value is detected by comparing `media_time` with the
+media time of the samples of the Media Segment (both readings of the edit list, see the
+Issue below).
 
 In a Representation that carries producer reference times, an edit list that shifts the presentation timeline relative to the media timeline <span class=modal-keyword>should not</span> be used; the earliest presentation time is instead set with the Track Fragment Decode Time Box (`tfdt`) and composition offsets.
 
@@ -1720,9 +1758,10 @@ Note: The <b>Period</b> element has no `@profiles` attribute in any edition of t
 schema [[!MPEGDASH]]. Signalling that differs between Periods is therefore expressed
 on the Adaptation Sets of each Period; in ISO/IEC 23009-1, the `@profiles` value of
 an Adaptation Set or Representation is a subset of the value at the higher level.
-The DASH-IF mixed on-demand identifier of IOP v4.3 is specified for IOP v5 by Part 3,
-with per-Adaptation-Set signalling. The other identifiers of earlier IOP versions are
-listed in Part 1 (Annex A) and are not redefined by this part.
+The DASH-IF On-Demand Profile identifier and the mixed on-demand identifier of IOP v4.3
+are specified for IOP v5 by Part 3, the mixed identifier with per-Adaptation-Set
+signalling. The other identifiers of earlier IOP versions are listed in Part 1 (Annex A)
+and are not redefined by this part.
 
 # Common Service Functions # {#common-service-functions}
 

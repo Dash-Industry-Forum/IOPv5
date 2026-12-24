@@ -4,6 +4,9 @@
 validate_part2_core_cmaf_mpd.py:
   # Part 2/4 reconciliation: Part 4 examples of rules that both parts state or that Part 4 references
   # in Part 2 (docs/editor-candidate/p2-p4-consistency.md); the verdicts agree with validate_part4_live_mpd.py.
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd:
+    warnings:
+    - P2_UTCTIMING_MISSING_STATIC_AST
   specs/part04-live-low-latency/examples/valid-live.mpd: {}
   specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: {}
   specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: {}
@@ -42,7 +45,6 @@ validate_part2_core_cmaf_mpd.py:
     - P2_UTCTIMING_SCHEME_INVALID
   specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-http-ntp.mpd: {}
   specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-scheme.mpd: {}
-  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
   specs/part02-core-cmaf/examples/invalid-core-cmaf.mpd:
     errors:
     - P2_AS_TYPE_MISSING
@@ -73,6 +75,12 @@ validate_part2_core_cmaf_mpd.py:
     errors:
     - P2_ADDRESSING_MODE_MIXED
   specs/part02-core-cmaf/examples/per-rule/availability-chunked-minimal.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/availability-low-latency-baseurl.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/availability-path-differs.mpd:
+    errors:
+    - P2_AVAILABILITY_WINDOW_DIFFERS
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
   specs/part02-core-cmaf/examples/per-rule/availability-representation-level.mpd:
     warnings:
     - P2_AVAILABILITY_REPRESENTATION_LEVEL
@@ -194,6 +202,9 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/prft-wallclock-format.mpd:
     errors:
     - P2_PRFT_WALLCLOCK_FORMAT
+  specs/part02-core-cmaf/examples/per-rule/profile-mp2t.mpd:
+    errors:
+    - P2_PROFILE_MP2T
   specs/part02-core-cmaf/examples/per-rule/segment-duration-exceeds-max.mpd:
     errors:
     - P2_SEGMENT_DURATION_EXCEEDS_MAX
@@ -222,6 +233,10 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/standalone-text-presentation-time-offset.mpd:
     errors:
     - P2_STANDALONE_TEXT_PTO_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-no-utctiming.mpd:
+    warnings:
+    - P2_UTCTIMING_MISSING_STATIC_AST
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-utctiming.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/static-availability-time-offset.mpd:
     warnings:
     - P2_STATIC_AVAILABILITY_ATTRIBUTE

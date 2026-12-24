@@ -47,6 +47,7 @@ REQUIREMENTS = {
     "P2_ADDRESSING_MODE_UNDEFINED": ("P2-R138", "P2-R184"),
     "P2_ADDRESSING_FEATURE_NOT_PERMITTED": ("P2-R185",),
     "P2_CONTENT_COMPONENT_PRESENT": ("P2-R205",),
+    "P2_PROFILE_MP2T": ("P2-R213",),
     "P2_SEGMENT_INFO_MIXED": ("P2-R186",),
     "P2_SEGMENT_TIMELINE_MULTIPLE": ("P2-R187",),
     "P2_ADDRESSING_MODE_MIXED": ("P2-R031",),
@@ -78,6 +79,7 @@ REQUIREMENTS = {
     "P2_INDEXED_INIT_SOURCEURL": ("P2-R041",),
     "P2_UTCTIMING_MISSING_DYNAMIC": ("P2-R026",),
     "P2_UTCTIMING_SCHEME_INVALID": ("P2-R137", "P2-R159", "P2-R165"),
+    "P2_UTCTIMING_MISSING_STATIC_AST": ("P2-R214",),
     "P2_DYNAMIC_PUBLISHTIME_MISSING": (),
     "P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT": (),  # rule stated in Part 4 (P4-R182, Timing Model statement 53)
     "P2_PERIOD_CONNECTIVITY_CONFLICT": ("P2-R068",),
@@ -126,6 +128,7 @@ TEMPLATE_VARIABLE = re.compile(r"\$(Time|Number)(%0\d+[diuxX])?\$")
 TIME_VARIABLE = re.compile(r"\$Time(%0\d+[diuxX])?\$")
 NUMBER_VARIABLE = re.compile(r"\$Number(%0\d+[diuxX])?\$")
 GAP_FREE_IDENTIFIER = "http://dashif.org/guidelines/gap-free-v5"
+MP2T_PROFILES = {"urn:mpeg:dash:profile:mp2t-main:2011", "urn:mpeg:dash:profile:mp2t-simple:2011"}  # profile-other-iso
 # xs:dateTime with a time zone indicator (Z or +hh:mm / -hh:mm)
 DATETIME_WITH_ZONE = re.compile(r"^-?\d{4,}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
 AVAILABILITY_ATTRIBUTES = ("availabilityTimeOffset", "availabilityTimeComplete")
@@ -318,19 +321,23 @@ def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
 
 
 def effective_availability(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
-                           rep: ET.Element) -> tuple[float, str]:
-    """Effective (@availabilityTimeOffset, @availabilityTimeComplete) of a Representation.
+                           rep: ET.Element) -> tuple[tuple[float, ...], str]:
+    """Effective (@availabilityTimeOffset per delivery path, @availabilityTimeComplete) of a Representation.
 
-    The offset is the value of the lowest segment information element that gives it plus the values
-    of the BaseURL elements that apply (the same reading as the Part 4 validator; under P2-R171 at
-    most one of them is present). The completeness is the value of the lowest element that gives
-    it, 'true' by default."""
+    A delivery path chooses one BaseURL on each level that has BaseURL elements (Part 2
+    #availability-time-offset). The offset of a path is the value of the lowest segment information
+    element that gives it plus the values of the BaseURL elements of the path (under P2-R171 at most
+    one of them is present). The offsets of all paths are returned sorted. The completeness is the
+    value of the lowest element that gives it, 'true' by default."""
     elements = applying_elements(root, period, adaptation_set, rep)
     info = [e for e in elements if local_name(e.tag) != "BaseURL" and e.get("availabilityTimeOffset") is not None]
-    ato = (ato_value(info[-1].get("availabilityTimeOffset")) or 0.0) if info else 0.0
+    base_ato = (ato_value(info[-1].get("availabilityTimeOffset")) or 0.0) if info else 0.0
+    paths = [base_ato]
     for level in (root, period, adaptation_set, rep):
-        for base in children(level, "BaseURL")[:1]:
-            ato += ato_value(base.get("availabilityTimeOffset")) or 0.0
+        bases = children(level, "BaseURL")
+        if bases:
+            paths = [p + (ato_value(b.get("availabilityTimeOffset")) or 0.0) for p in paths for b in bases]
+    ato = tuple(sorted(paths))
     atc = "true"
     for elem in elements:
         if elem.get("availabilityTimeComplete") is not None:
@@ -340,16 +347,16 @@ def effective_availability(root: ET.Element, period: ET.Element, adaptation_set:
 
 
 def check_availability_window(root: ET.Element, add) -> None:
-    """P2-R169: the same effective availability values for every Representation of an Adaptation Set."""
+    """P2-R169: for each delivery path, the same effective availability values for every Representation."""
     for p_idx, period in enumerate(children(root, "Period"), 1):
         for as_idx, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
             values = {effective_availability(root, period, adaptation_set, r)
                       for r in children(adaptation_set, "Representation")}
             if len(values) > 1:
-                shown = ", ".join(f"{ato:g} s/{atc}" for ato, atc in sorted(values))
+                shown = ", ".join("/".join(f"{a:g}" for a in ato) + f" s/{atc}" for ato, atc in sorted(values))
                 add("ERROR", "P2_AVAILABILITY_WINDOW_DIFFERS",
                     f"Period[{p_idx}]/AdaptationSet[{as_idx}]: @availabilityTimeOffset and @availabilityTimeComplete "
-                    f"shall have the same effective values for every Representation (found {shown}).")
+                    f"shall have, for each delivery path, the same effective values for every Representation (found {shown}).")
 
 
 def prft_offset(prft: ET.Element, timescale: int | None) -> float | None:
@@ -489,6 +496,10 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         add("ERROR", "P2_PROFILES_MISSING", "MPD@profiles shall be present.")
     elif "dash" not in profiles.lower() and "cmaf" not in profiles.lower():
         add("WARNING", "P2_PROFILES_UNRECOGNIZED", "MPD@profiles has no recognizable DASH or CMAF profile.")
+    for elem in [root, *descendants(root, "AdaptationSet"), *descendants(root, "Representation")]:
+        for ident in sorted(MP2T_PROFILES & set(re.split(r"[,\s]+", elem.get("profiles") or ""))):
+            add("ERROR", "P2_PROFILE_MP2T",
+                f"{local_name(elem.tag)}@profiles contains {ident}, an MPEG-2 TS based profile excluded from IOP v5.")
 
     # UTCTiming schemes (children of MPD, static or dynamic)
     permitted = PERMITTED_UTC_SCHEMES | (LOW_LATENCY_UTC_SCHEMES if low_latency_service(root) else set())
@@ -512,6 +523,9 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                 f"MPD@suggestedPresentationDelay ({spd}s) >= MPD@timeShiftBufferDepth ({tsb}s): the effective time shift "
                 "buffer would be empty (Part 4 #presentation-delay).")
     else:
+        if root.get("availabilityStartTime") is not None and not children(root, "UTCTiming"):
+            add("WARNING", "P2_UTCTIMING_MISSING_STATIC_AST",
+                "A static MPD with MPD@availabilityStartTime should contain at least one UTCTiming element.")
         if root.get("minimumUpdatePeriod") is not None:
             add("ERROR", "P2_STATIC_MUP_PRESENT", "MPD@minimumUpdatePeriod shall not be present in a static MPD.")
         for attr in DYNAMIC_ONLY:
