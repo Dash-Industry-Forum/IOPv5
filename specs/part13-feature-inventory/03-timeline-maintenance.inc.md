@@ -1,0 +1,146 @@
+# DASH core feature timeline (ISO/IEC 23009-1 editions) # {#dash-core-feature-timeline}
+
+This clause lists DASH features by the first edition of ISO/IEC 23009-1 whose published
+MPD schema contains them, up to ISO/IEC 23009-1:2026 (6th edition). "Schema" in the
+"Checked" column means that the edition was checked against the MPD schemas that MPEG
+publishes for each edition ([DASHSchema](https://github.com/MPEGGroup/DASHSchema)); "via
+2nd Amd 1" means that an amendment added the feature before that edition. The schemas are
+not the edition texts, which have not been checked, and no clause numbers are given. The
+timeline identifiers are those of `rag/features/feature-inventory.yaml`; the last column
+gives the inventory record.
+
+<table class="data">
+  <thead>
+    <tr>
+      <th>Timeline ID</th>
+      <th>Feature</th>
+      <th>Edition introduced</th>
+      <th>Checked</th>
+      <th>Inventory record</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>utc-timing</code></td><td>UTCTiming</td><td>3rd</td><td>Schema; via 2nd Amd 1</td><td><a href="#feature-utc-timing"><code>utc-timing</code></a></td></tr>
+    <tr><td><code>preselections</code></td><td>Preselections</td><td>3rd</td><td>Schema</td><td><a href="#feature-preselection"><code>preselection</code></a></td></tr>
+    <tr><td><code>random-access-signalling</code></td><td>RandomAccess signalling</td><td>3rd</td><td>Schema</td><td><a href="#feature-switching-signalling"><code>switching-signalling</code></a></td></tr>
+    <tr><td><code>switching-signalling</code></td><td>Switching signalling</td><td>3rd</td><td>Schema</td><td><a href="#feature-switching-signalling"><code>switching-signalling</code></a></td></tr>
+    <tr><td><code>labels-group-labels</code></td><td>Labels and Group Labels</td><td>3rd</td><td>Schema</td><td><a href="#feature-labels"><code>labels</code></a></td></tr>
+    <tr><td><code>service-description</code></td><td>Service Description</td><td>4th</td><td>Schema</td><td><a href="#feature-service-description"><code>service-description</code></a></td></tr>
+    <tr><td><code>initialization-set-group-presentation</code></td><td>Initialization Set / Group / Presentation</td><td>4th</td><td>Schema</td><td><a href="#feature-initialization-set"><code>initialization-set</code></a></td></tr>
+    <tr><td><code>producer-reference-time</code></td><td>Producer Reference Time</td><td>4th</td><td>Schema</td><td><a href="#feature-producer-reference-time"><code>producer-reference-time</code></a></td></tr>
+    <tr><td><code>leap-seconds</code></td><td>Leap seconds</td><td>4th</td><td>Schema</td><td><a href="#feature-leap-seconds"><code>leap-seconds</code></a></td></tr>
+    <tr><td><code>content-popularity-rate</code></td><td>Content Popularity Rate</td><td>4th</td><td>Schema</td><td><a href="#feature-content-popularity-rate"><code>content-popularity-rate</code></a></td></tr>
+    <tr><td><code>failover-content</code></td><td>Failover Content Signalling</td><td>4th</td><td>Schema</td><td><a href="#feature-failover-content"><code>failover-content</code></a></td></tr>
+    <tr><td><code>availability-time-offset</code></td><td>Availability Time Offset</td><td>2nd/4th</td><td>Schema: 2nd. "4th" not checked</td><td><a href="#feature-availability-time-offset"><code>availability-time-offset</code></a></td></tr>
+    <tr><td><code>mpd-content-protection</code></td><td>MPD/Period-level ContentProtection</td><td>5th</td><td>Schema</td><td><a href="#feature-mpd-level-content-protection"><code>mpd-level-content-protection</code></a></td></tr>
+    <tr><td><code>mpd-patching</code></td><td>MPD Patching</td><td>5th</td><td>Schema; via 4th Amd 1</td><td><a href="#feature-mpd-patching"><code>mpd-patching</code></a></td></tr>
+    <tr><td><code>resync</code></td><td>Resynchronization</td><td>5th</td><td>Schema; via 4th Amd 1</td><td><a href="#feature-resync"><code>resync</code></a></td></tr>
+    <tr><td><code>extended-bandwidth</code></td><td>Extended / variable bitrate bandwidth signalling</td><td>5th</td><td>Schema</td><td><a href="#feature-extended-bandwidth"><code>extended-bandwidth</code></a></td></tr>
+    <tr><td><code>output-protection</code></td><td>Output protection + robustness</td><td>5th</td><td>Schema; via 4th Amd 1</td><td><a href="#feature-output-protection"><code>output-protection</code></a>, <a href="#feature-robustness"><code>robustness</code></a></td></tr>
+    <tr><td><code>container-profiles</code></td><td>Container profile signalling</td><td>5th</td><td>Schema</td><td><a href="#feature-container-profiles"><code>container-profiles</code></a></td></tr>
+    <tr><td><code>content-steering</code></td><td>Content Steering</td><td>6th</td><td>Schema</td><td><a href="#feature-content-steering"><code>content-steering</code></a></td></tr>
+    <tr><td><code>segment-sequences</code></td><td>Segment Sequences</td><td>6th</td><td>Schema</td><td><a href="#feature-segment-sequences"><code>segment-sequences</code></a></td></tr>
+    <tr><td><code>duration-patterns</code></td><td>Duration Patterns</td><td>6th</td><td>Schema</td><td><a href="#feature-segment-timeline-extensions"><code>segment-timeline-extensions</code></a></td></tr>
+    <tr><td><code>cmcd-reporting</code></td><td>CMCD reporting via Service Description</td><td>6th</td><td>Schema</td><td><a href="#feature-cmcd"><code>cmcd</code></a></td></tr>
+    <tr><td><code>playback-restrictions</code></td><td>Event &amp; playback restrictions</td><td>6th</td><td>Schema</td><td><a href="#feature-playback-restrictions"><code>playback-restrictions</code></a></td></tr>
+    <tr><td><code>request-params</code></td><td>Improved query parameters / header extensions</td><td>6th</td><td>Schema</td><td><a href="#feature-request-params"><code>request-params</code></a></td></tr>
+    <tr><td><code>alternative-media-presentation</code></td><td>Alternative Media Presentations + insertion/replacement events</td><td>6th</td><td>Schema</td><td><a href="#feature-alternative-media-presentation"><code>alternative-media-presentation</code></a></td></tr>
+    <tr><td><code>supplementary-video</code></td><td>Supplementary video services + descriptor</td><td>5th/6th</td><td>Not checked</td><td><a href="#feature-supplementary-video"><code>supplementary-video</code></a></td></tr>
+    <tr><td><code>edrap-esr</code></td><td>Main and External Stream Representations (EDRAP/ESR)</td><td>6th</td><td>Not checked</td><td><a href="#feature-edrap-esr"><code>edrap-esr</code></a></td></tr>
+  </tbody>
+</table>
+
+<div class="note" role="note">
+  <p>Rows marked "Not checked" have no evidence in the schemas, and no row was checked
+  against the edition texts. Segment-format and profile additions (for example the ISO
+  BMFF Advanced Linear, List and Single-Period Static profiles), Addressable Resource Index
+  (ARI) tracks, nonlinear playback and multi-key encryption are not in this table; they
+  have inventory records without edition information.</p>
+</div>
+
+# Executable examples # {#executable-examples}
+
+Executable examples are maintained separately from feature definitions and point back to
+the features they cover. The registry is `tests/executable-examples.yaml`. Its feature
+identifiers are those of the seed; <code>segmenttimeline-time</code> corresponds to the
+record <a href="#feature-explicit-addressing"><code>explicit-addressing</code></a>.
+
+<table class="data">
+  <thead>
+    <tr>
+      <th>Example ID</th>
+      <th>Covered feature IDs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>part04-ll-basic</code></td>
+      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code></td>
+    </tr>
+    <tr>
+      <td><code>part04-ll-ultra</code></td>
+      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code></td>
+    </tr>
+    <tr>
+      <td><code>part04-ll-segtimeline</code></td>
+      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code>, <code>segmenttimeline-time</code></td>
+    </tr>
+    <tr>
+      <td><code>part04-ll-utc</code></td>
+      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code>, <code>utc-timing</code></td>
+    </tr>
+  </tbody>
+</table>
+
+The positive and negative example MPDs of Parts 2, 3, 4, 5 and 9 (in the
+<code>examples</code> folder of each part) are tested by the repository validators; their
+checks are counted in the "Part 12 checks" column of the inventory through the Part 12
+check catalogue.
+
+# Maintenance workflow # {#maintenance-workflow}
+
+The inventory is maintained as follows:
+
+1. Change the feature records in `docs/editor-candidate/feature-inventory-review.py` when a
+    part changes a feature, its home or its constraints.
+2. Run `python docs/editor-candidate/feature-inventory-review.py`. It checks every anchor
+    reference against the built sources of the parts, and writes the review table
+    `docs/editor-candidate/feature-inventory-review.csv` and the inventory clause of this
+    part. With `--check` it fails if either file is out of date.
+3. Link executable examples to feature identifiers with `covers_features` in
+    `tests/executable-examples.yaml`, and validate their URLs with
+    `python tools/validation/check_executable_examples.py tests/executable-examples.yaml`.
+4. Use dash.js and livesim2 as support lenses, not as feature definitions. The dash.js
+    sample catalog can be normalized with `python rag/tools/extract_dashjs_samples.py`.
+5. Keep the edition lists of `rag/features/feature-inventory.yaml` consistent with the MPD
+    schemas (`tools/reconciliation/check_dash_editions.py`).
+
+# External feature reviews # {#related-feature-reviews}
+
+Other organizations review DASH features for their deployments; for example, DVB has
+reviewed the additions to ISO/IEC 23009-1 from the 3rd edition onward. Such reviews are
+inputs to this inventory. Their assessments are not DASH-IF positions and are not
+reproduced here; the features they name have inventory records, mostly in
+[[#inventory-later]] and with the status "not addressed".
+
+# Open editorial issues # {#open-editorial-issues}
+
+- `rag/features/feature-inventory.yaml` still holds the seed records and the edition list
+    separately; it is to be aligned with the records of this review, or generated from
+    them.
+- The anchors of features whose home moves (the DASH-IF Timing Model into Part 2, the
+    live-specific provisions into Part 4, the Conversion of Live Services to VoD into Parts
+    2, 3 and 4) are updated when those parts are integrated; see
+    `docs/editor-candidate/handoff-p13.md`.
+- The reference-tool lens has not been checked against current dash.js and livesim2
+    versions.
+
+# Change History # {#change-history}
+
+<table class="data">
+  <caption>Part 13 change history.</caption>
+  <thead><tr><th>Version<th>Date<th>Change
+  <tbody>
+    <tr><td>0.2<td>2026-12-24<td>Feature inventory review (editor direction A): one record for each DASH feature, with support status, home anchor, constraints, CMAF exceptions, coverage and Part 12 checks, generated from the review table. Corrected homes: MPD Patching, CMCD and Content Steering have no IOP v5 text; LCEVC is in Part 7. Added the list of cross-part inconsistencies. Removed the reproduction of an external feature review and the link to an external working document. Fixed the paths of the maintenance commands.
+    <tr><td>0.1<td>2026-08-12<td>Initial seed inventory.
+</table>
