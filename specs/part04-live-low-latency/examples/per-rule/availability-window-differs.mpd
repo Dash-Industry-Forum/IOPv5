@@ -4,7 +4,7 @@
   <ServiceDescription id="0"><Latency target="3000" min="1500" max="5000"/></ServiceDescription>
   <Period id="p0" start="PT0S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4">
-      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/>
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
       <Representation id="v1-r1" bandwidth="1000000" codecs="avc1.4d401f">
         <SegmentTemplate availabilityTimeOffset="1.5"/>
       </Representation>

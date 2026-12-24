@@ -36,6 +36,7 @@ files:
   specs/part02-core-cmaf/examples/per-rule/segment-duration-exceeds-max.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/segment-info-mixed.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/segment-timeline-multiple.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/as-mimetype-missing.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/simple-time-addressing.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/static-availability-time-offset.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/static-last-period-media-presentation-duration.mpd: valid

@@ -45,6 +45,25 @@ validate_part2_core_cmaf_mpd.py:
     - P2_UTCTIMING_SCHEME_INVALID
   specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-http-ntp.mpd: {}
   specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-scheme.mpd: {}
+  # Campaign 9 example fixes (docs/editor-candidate/c9-example-fixes.md): Part 4 examples with distinct
+  # Segment URLs (R-3) and the completed Part 5 and Part 9 examples (R-2), checked as complete Part 2 MPDs.
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-not-on-every-representation.mpd:
+    errors:
+    - P2_PRFT_LEVEL
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-level.mpd: {}
+  specs/part05-ad-insertion/examples/scte35/valid-scte35-eventstream.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-continuity-transition.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-eventstream-split.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-exact-duration.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-multi-ad-pod.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-overrun-truncation.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-underrun-slate.mpd: {}
+  specs/part05-ad-insertion/examples/table5/valid-if5-spliced.mpd: {}
+  specs/part09-text/examples/cea-captions/valid-cea608-multichannel.mpd: {}
+  specs/part09-text/examples/cea-captions/valid-cea608-shorthand.mpd: {}
+  specs/part09-text/examples/cea-captions/valid-cea708-service.mpd: {}
+  specs/part09-text/examples/text/valid-text-tracks.mpd: {}
   specs/part02-core-cmaf/examples/invalid-core-cmaf.mpd:
     errors:
     - P2_AS_TYPE_MISSING
@@ -74,6 +93,9 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd:
     errors:
     - P2_ADDRESSING_MODE_MIXED
+  specs/part02-core-cmaf/examples/per-rule/as-mimetype-missing.mpd:
+    errors:
+    - P2_AS_TYPE_MISSING
   specs/part02-core-cmaf/examples/per-rule/availability-chunked-minimal.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/availability-low-latency-baseurl.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/availability-path-differs.mpd:

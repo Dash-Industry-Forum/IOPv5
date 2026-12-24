@@ -12,7 +12,7 @@
       <ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-07-22T10:00:00.000Z" presentationTime="0">
         <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/?iso&amp;ms"/>
       </ProducerReferenceTime>
-      <SegmentTemplate timescale="90000" duration="360000" startNumber="1" availabilityTimeOffset="3.5" availabilityTimeComplete="false" media="video/$Number$.m4s" initialization="video/init.mp4"/>
+      <SegmentTemplate timescale="90000" duration="360000" startNumber="1" availabilityTimeOffset="3.5" availabilityTimeComplete="false" media="video/$RepresentationID$/$Number$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
       <Representation id="v1" bandwidth="2000000" codecs="avc1.4d401f" width="1280" height="720">
         <Resync type="1" dT="45000"/>
       </Representation>
