@@ -2,6 +2,16 @@
 
 Assessed on 2026-12-21 at commit 637da81. These documents have never been published as parts of IOP v5, so there is no published text to compare them with.
 
+**Status note (2026-12-24).** This assessment describes commit 637da81 and is kept as a record.
+The items that it assigns to a "Working Group" decision for Parts 2, 3 and 12 and the feature
+inventory have since been resolved by the IOPv5 editor directions of 2026-12-24
+([`docs/editor-candidate/EDITOR-DIRECTIONS.md`](../editor-candidate/EDITOR-DIRECTIONS.md)). The
+editor's candidate has Part 2 revision 0.5, Part 3 0.4, Part 12 0.8 and Part 13 0.3. The earlier
+decision items are closed with traceability in
+[`REGISTER-RECONCILIATION.md`](../editor-candidate/REGISTER-RECONCILIATION.md). The remaining
+technical questions, including the scope of Part 11, are in
+[`OPEN-QUESTIONS.md`](../editor-candidate/OPEN-QUESTIONS.md). Part 11 itself was not changed.
+
 ## Result
 
 | Document | Maturity | Main reason | Next step |
