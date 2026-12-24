@@ -67,6 +67,9 @@ jobs:
       - name: Check that the Part 13 feature inventory, its review table and coverage check are up to date
         run: python docs/editor-candidate/feature-inventory-review.py --check
 
+      - name: Test the invariants of the Part 13 feature coverage matrix
+        run: python tests/test_feature_inventory.py
+
       - name: Check the MPD examples against the pinned DASH schemas, 5th and 6th edition (schema validity, not IOP conformance)
         run: python tests/test_mpd_schema.py
 

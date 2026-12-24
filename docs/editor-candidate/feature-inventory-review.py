@@ -36,16 +36,20 @@ import yaml
 
 FEATURES = []
 def F(id, name, cat, iso, p13, status, owner, cons='', exc='', also=(), incon='', action='', re=(), req=None,
-      res='', new=False):
+      res='', new=False, disp='', ext='', target='', why=''):
     """One feature record.
 
     incon: inconsistency that is still open at the current sources, with the conflicting anchors;
     new: True if it was found in this pass (not in the review of bc76d78);
-    res: inconsistency of the review of bc76d78 that the revised parts resolve, with the resolving anchor.
+    res: inconsistency of the review of bc76d78 that the revised parts resolve, with the resolving anchor;
+    disp: assignment (part, external, unsupported, future; default part when a home is given);
+    ext: the external specification (external); target: the target part and work item (future);
+    why: one-line rationale (unsupported, future).
     """
     FEATURES.append(dict(id=id, name=name, cat=cat, iso=iso, p13=p13, status=status, owner=owner,
                          cons=cons, exc=exc, also=list(also), incon=incon, action=action,
-                         re=list(re), req=req, res=res, new=new))
+                         re=list(re), req=req, res=res, new=new,
+                         disp=disp, ext=ext, target=target, why=why, c10=[]))
 
 CMAF_X = 'CMAF exception: '
 
@@ -616,6 +620,296 @@ F('nonlinear-playback', 'Nonlinear playback (interactive storylines)', C, '(6th 
 F('edrap-esr', 'Main and External Stream Representations (EDRAP/ESR)', C, '(6th edition)', 'present: edrap-esr (timeline only)', 'not addressed', '', re=[r'EDRAP'])
 
 
+# ---------------------------------------------------------------- campaign 10 records (revision 0.4)
+F('mpd-anchors', 'MPD anchors (temporal fragments #t=, #period=)', 'live', 'MPD URL fragment identifier (MPD anchors)', 'missing', 'supported', 'P11#mpd-anchors',
+  cons='Used as ISO/IEC 23009-1 specifies; Part 11 adds no rule (P11#mpd-anchors); start position of a presentation converted from live (P4#live-to-vod-client); seeking in on-demand services (P3#seeking-trick-modes).',
+  also=['P4#live-to-vod-client', 'P3#seeking-trick-modes'],
+  incon='For a dynamic MPD with Period@start, the reference point of #t= and the handling of a time in a gap between Periods are open (Issue in P11#mpd-anchors, IOP v5 issue #77).',
+  new=True, action='Verify the ISO/IEC 23009-1 anchor definition against the licensed text (clause to be verified); possibly an MPEG question.',
+  disp='external', ext='ISO/IEC 23009-1, MPD anchors (annex; clause to be verified)', re=[r'MPD anchor|#t='])
+F('live-restart', 'Restart of a live presentation (new MPD@availabilityStartTime at the same MPD URL)', 'live', 'MPD@availabilityStartTime (change in an MPD update)', 'missing', 'excluded', 'P4#live-mpd-update-constraints',
+  cons='MPD@availabilityStartTime does not change in MPD updates, so a restart at the same MPD URL is not a permitted update (P4#live-mpd-update-constraints, P11#restart); continuation after a source or encoder failure (P4#live-robust-encoder-failure, P4#live-robust-redundancy).',
+  also=['P11#restart', 'P4#live-robust-encoder-failure', 'P4#live-robust-redundancy'],
+  re=[r'[Rr]estart'], req=r'availabilityStartTime')
+
+
+# ---------------------------------------------------------------- campaign 10 review (revision 0.4)
+# The review of the records against the sources at BASIS. U() changes a record and records the
+# finding (kind, text) that Part 13 lists in its consistency review. Kinds: assignment (one of the
+# features without an authoritative home is assigned), claim (the record did not say what the
+# source says), status (support status inconsistent with the text), stale (the part changed),
+# resolved (an open inconsistency is resolved), open (an inconsistency found in this review).
+BY_ID = {f['id']: f for f in FEATURES}
+for _f in FEATURES:
+    _f['new'] = False          # "new" marks inconsistencies found at BASIS only
+    _f.setdefault('c10', [])
+
+
+def U(fid, kind, finding, **kw):
+    f = BY_ID[fid]
+    for k, v in kw.items():
+        if k == 'res_add':
+            f['res'] = (f['res'] + ' ' + v).strip()
+        elif k == 'also_add':
+            f['also'] += [a for a in v if a not in f['also']]
+        elif k == 'also_del':
+            f['also'] = [a for a in f['also'] if a not in v]
+        else:
+            assert k in f, (fid, k)
+            f[k] = v
+    f['c10'].append((kind, finding))
+
+
+# --- Task 1: the 26 features without an authoritative home -------------------------------------
+U('mpd-program-information', 'assignment', 'Part 5 has normative table rows ("should be used") for main and ad content MPDs; the record said "not addressed".',
+  status='constrained', owner='P5#ad-if2-content-preparation', disp='part',
+  cons='Recommended to describe the main content (P5#ad-if2-content-preparation) and the ad (P5#ad-if4d-ad-content-storage) in DASH-IF ad insertion MPDs; no other part uses it.',
+  exc='', also_add=['P5#ad-if4d-ad-content-storage'])
+U('mpd-metrics', 'assignment', 'No part uses the Metrics element; client reporting is by CMCD.',
+  disp='unsupported', why='IOP v5 defines no metrics reporting with the MPD Metrics element; client data reporting is by CMCD (P11#cmcd).',
+  cons='Not used by IOP v5; client data reporting is described by reference to CTA-5004 (P11#cmcd).', also_add=['P11#cmcd'])
+U('period-bitstream-switching', 'assignment', 'IOP v4.3 clause 3.2.10 has Bitstream Switching Adaptation Set constraints that no IOP v5 part migrated.',
+  disp='future', target='Part 2 next revision: migrate or drop IOP v4.3 3.2.10 (Bitstream Switching Adaptation Sets) for CMAF switching sets',
+  why='IOP v4.3 3.2.10 permits @bitstreamSwitching true with constraints; IOP v5 has no text and CMAF switching sets do not need it.',
+  action='Part 2: state whether bitstream switching is used with CMAF switching sets (IOP v4.3 3.2.10 has text; IOP v5 none).')
+U('period-subset', 'assignment', 'No part, and not IOP v4.3, uses Subset.',
+  disp='unsupported', why='No DASH-IF use case; IOP v4.3 has no Subset text; clients are not expected to restrict combinations by Subset.')
+U('rating-viewpoint', 'assignment', 'Viewpoint is a client prioritisation criterion in Parts 7 and 8 (IOP v5 text), so the record was not "not addressed"; Rating is not used (IOP v4.3: no Rating scheme, clients may ignore).',
+  status='supported', owner='P7#recommendations-for-track-selection', disp='part',
+  cons='Viewpoint is a client selection and prioritisation criterion for video and audio (P7#recommendations-for-track-selection, P8#client-recommendations).',
+  exc='Rating is not used: DASH-IF defines no Rating scheme and IOP v4.3 lets clients ignore Adaptation Sets with Rating.', also_add=['P8#client-recommendations'])
+U('group', 'assignment', 'IOP v4.3 only refers to ISO/IEC 23009-1 for @group; no IOP v5 constraint.',
+  status='supported', disp='external', ext='ISO/IEC 23009-1, AdaptationSet@group (clause to be verified)',
+  cons='Used with the ISO/IEC 23009-1 semantics; IOP v5 adds no constraint (IOP v4.3 refers to ISO/IEC 23009-1 only).')
+U('switching-signalling', 'assignment', 'No part uses the Switching and RandomAccess elements; CMAF switching sets make the switching points implicit.',
+  disp='unsupported', why='Switching points follow from the CMAF switching set and SAP signalling (P2#mapping-considerations); no DASH-IF use case for the elements.',
+  also_add=['P2#mapping-considerations'])
+U('extended-bandwidth', 'assignment', 'No text; Part 2 owns the bandwidth rule.',
+  disp='future', target='Part 2 next revision: decide with the bandwidth rule (P2#bandwidth-signalling)',
+  why='Variable-bitrate signalling interacts with the @bandwidth rule of Part 2; no DASH-IF text yet.')
+U('media-stream-structure', 'assignment', 'No part uses it; each Representation carries one CMAF track and switching follows the CMAF switching set.',
+  disp='unsupported', why='Not needed for CMAF switching sets (P2#mapping-considerations); no DASH-IF use case.')
+U('content-popularity-rate', 'assignment', 'No part uses it.',
+  disp='unsupported', why='No DASH-IF use case for client-side popularity hints in this edition.')
+U('supplementary-video', 'assignment', 'No part uses it.',
+  disp='future', target='Part 7 next edition (video), if a DASH-IF use case is brought',
+  why='Later-edition video descriptor without a DASH-IF use case or text; edition of introduction not checked.')
+U('index-range-exact', 'assignment', 'No part uses @indexRangeExact or RepresentationIndex; indexed addressing is defined on the CMAF track file index (P2#indexed-addressing).',
+  disp='unsupported', why='Indexed addressing in IOP v5 uses SegmentBase@indexRange on the CMAF track file (P2#indexed-addressing); RepresentationIndex and @indexRangeExact have no DASH-IF use case.',
+  also_add=['P2#indexed-addressing'])
+U('failover-content', 'assignment', 'P2#segment-addressing-features lists FailoverContent among the later-edition features that are not used unless another part permits them; no part does. The record said "not addressed".',
+  status='excluded', owner='P2#segment-addressing-features', disp='part',
+  cons='Not used unless another part permits it; no part does (P2#segment-addressing-features).', req=r'shall not be used')
+U('mpd-patching', 'assignment', 'Part 11 now has a clause with a requirement (P11-R029); the record said "not addressed, no home".',
+  status='constrained', owner='P11#mpd-patch', disp='external', ext='ISO/IEC 23009-1, MPD Patch (PatchLocation, patch document; clause to be verified)',
+  cons='Specified by ISO/IEC 23009-1 and not profiled in this edition; a service that offers MPD Patch documents also offers the complete MPD; a patched MPD is an MPD update subject to the Part 4 constraints (P11#mpd-patch, P4#live-mpd-updates).',
+  incon='Whether IOP v5 profiles MPD Patch (provisions of the unpublished feature draft) is an open Issue (P11#mpd-patch, OQ-15).', new=True,
+  action='DASH-IF IOP Task Force: decide whether to profile MPD Patch (OQ-15).', also_add=['P11#mpd-patch'])
+U('playback-restrictions', 'assignment', 'No text; the element belongs to the ServiceDescription that Part 4 profiles.',
+  disp='future', target='Part 4 next revision (ServiceDescription, P4#ll-service-description)',
+  why='6th-edition ServiceDescription element; no DASH-IF text or use case agreed.')
+U('multi-key', 'assignment', 'No text; P6#Encryption uses one content key per Adaptation Set.',
+  disp='future', target='Part 6 next edition (content protection)',
+  why='Later-edition feature; the published Part 6 assumes one content key per Adaptation Set (P6#Encryption), so support needs a Part 6 change.',
+  also_add=['P6#Encryption'])
+U('alternative-media-presentation', 'assignment', 'Part 5 says the signals for server-guided ad insertion are under study.',
+  disp='future', target='Part 5 next edition (server-guided ad insertion)',
+  why='6th-edition alternative MPD events are the candidate signalling of server-guided ad insertion, which Part 5 lists as under study.')
+U('base-url-service-location', 'assignment', 'Part 11 now refers to @serviceLocation as used by Content Steering.',
+  status='supported', owner='P11#content-steering', disp='external', ext='ETSI TS 103 998 V1.1.1 (Content Steering), clause 5.2; ISO/IEC 23009-1 BaseURL@serviceLocation',
+  cons='@serviceLocation is used by Content Steering as ETSI TS 103 998 specifies (P11#content-steering).',
+  exc='@rangeAccess is not used by IOP v5.')
+U('request-params', 'assignment', 'P11#url-parameters now covers query and header parameters, variable substitution and tokens; the Part 1/Part 11 scope inconsistency is resolved.',
+  status='constrained', owner='P11#url-parameters', disp='external', ext='ISO/IEC 23009-1, flexible insertion of URL parameters (urn:mpeg:dash:urlparam:2014; RequestParam in the 2026 edition; clause to be verified)',
+  cons='MPDs that instruct clients to add query or header parameters should use the ISO/IEC 23009-1 mechanisms; application token APIs and CDN URL signing are out of scope (P11#url-parameters); RequestParam needs the 2026 schema (P11#by-reference-general); ad decisioning (P5#ad-if7a-decisioning-url-parameters).',
+  incon='', action='', res_add='P11#scope and P11#url-parameters now cover the query and token mechanisms that P1#part-11-additional assigns to Part 11.',
+  also_add=['P11#by-reference-general'])
+U('cmcd', 'assignment', 'Part 11 now refers to CTA-5004 with one requirement (P11-R030).',
+  status='supported', owner='P11#cmcd', disp='external', ext='CTA-5004, Common Media Client Data (edition to be verified); MPD ClientDataReporting in ISO/IEC 23009-1, 2026 edition',
+  cons='A client that sends CMCD formats and transmits it as CTA-5004 specifies; ClientDataReporting only in the 2026 MPD schema (P11#cmcd, P11#by-reference-general).',
+  action='Verify the CTA-5004 edition to cite (note in P11#cmcd).')
+U('content-steering', 'assignment', 'Part 11 now refers to ETSI TS 103 998 with two requirements (P11-R031, P11-R032).',
+  status='supported', owner='P11#content-steering', disp='external', ext='ETSI TS 103 998 V1.1.1 (Content Steering for DASH), clauses 5.2 and 7',
+  cons='Signalling as ETSI TS 103 998 clause 5.2 and client procedures as its clause 7 specify; ContentSteering only in the 2026 MPD schema (P11#content-steering, P11#by-reference-general).',
+  action='')
+U('varsub', 'assignment', 'Part 11 identifies variable substitution with the ISO/IEC 23009-1 flexible insertion of URL parameters; same authority as request-params.',
+  status='constrained', owner='P11#url-parameters', disp='external', ext='ISO/IEC 23009-1, flexible insertion of URL parameters (clause to be verified)',
+  cons='Variable substitution is the ISO/IEC 23009-1 flexible insertion of URL parameters, which MPDs should use (P11#url-parameters); the DASH-IF feature draft has no text. Same authority as request-params.')
+U('mpd-chaining', 'assignment', 'No part uses MPD chaining or ImportedMPD; ad insertion uses multi-Period MPDs and remote Periods.',
+  disp='unsupported', why='DASH-IF ad insertion and content replacement use multi-Period MPDs and remote Periods (P5#ad-architectures); no use case for MPD chaining.',
+  also_add=['P5#ad-architectures'])
+U('ari-tracks', 'assignment', 'No text; the use case is adaptation in low-latency services.',
+  disp='future', target='Part 4 next revision (low-latency adaptation), when a DASH-IF use case and tool support exist',
+  why='6th-edition track type for rate adaptation; no DASH-IF text, tool support not reviewed.')
+U('nonlinear-playback', 'assignment', 'No part uses it.',
+  disp='unsupported', why='No DASH-IF use case for interactive storylines in this edition.')
+U('edrap-esr', 'assignment', 'No text; the use case is fast tune-in, which Part 4 lists for a later edition.',
+  disp='future', target='Part 4 next revision, with fast switching (P4#ll-fast-switching)',
+  why='EDRAP/ESR address fast tune-in and random access, the topic of P4#ll-fast-switching (not specified in this edition).',
+  also_add=['P4#ll-fast-switching'])
+
+# --- placeholders and informative homes (assigned like the 26) ----------------------------------
+U('trick-mode-attributes', 'stale', 'Part 11 revision 0.2 specifies trick modes (P11-R001 to P11-R016); the record said "placeholder" and "not addressed".',
+  status='constrained', owner='P11#trick-mode-adaptation-sets', disp='part',
+  cons='Trick-Mode Adaptation Sets with the trickmode descriptor whose @value names the Main Adaptation Set; time-aligned; @maxPlayoutRate and @codingDependency should be signalled; @maximumSAPPeriod and @scanType with their ISO/IEC 23009-1 meaning (P11#trick-mode-general, P11#trick-mode-adaptation-sets); no regular playout (P11#trick-mode-client); live services (P11#trick-mode-live); indexed addressing after conversion (P11#trick-mode-live-to-vod). Part 3 refers to Part 11 (P3#seeking-trick-modes).',
+  exc='Trick modes with ssix or SubRepresentation are not specified in this edition (P11#trick-mode-general).',
+  action='', also_add=['P11#trick-mode-live', 'P11#trick-mode-client'])
+U('thumbnails', 'stale', 'Part 11 revision 0.2 specifies Thumbnail Tile Adaptation Sets (P11-R017 to P11-R028); the record said "placeholder" and "not addressed".',
+  status='constrained', owner='P11#thumbnail-tile-signalling', disp='part',
+  cons='@contentType image; JPEG or PNG tiles; thumbnail_tile EssentialProperty on each Representation; SegmentTemplate with $Number$ and @duration, no Initialization Segment; @width and @height of the tile (P11#thumbnail-tile-signalling); tile timing of simple addressing (P11#thumbnail-timing, P2#simple-addressing); client behaviour (P11#thumbnail-client).',
+  also_add=['P11#thumbnail-timing', 'P11#thumbnail-client', 'P2#simple-addressing'])
+U('ll-multicast', 'assignment', 'Placeholder clause only.',
+  disp='future', target='Part 4 future version ("will be addressed in future versions", P4#ll-multicast)',
+  why='Part 4 has a placeholder note only.')
+U('fast-switching', 'assignment', 'Not specified in this edition (note in Part 4).',
+  disp='future', target='Part 4 next revision (DASH-IF-IOP feature draft specs/l3d; EDRAP/ESR)',
+  why='Part 4 states that fast switching is not specified in this edition; the L3D feature draft is not published.')
+U('ad-insertion-sgai', 'assignment', 'Architecture only; signals under study.',
+  disp='future', target='Part 5 next edition (server-guided ad insertion signalling)',
+  why='Part 5 describes the architecture and lists the signals as under study.')
+U('mpd-size-limits', 'assignment', 'IOP v5 sets no limit; the informative note refers to DVB-DASH.',
+  status='supported', disp='external', ext='ETSI TS 103 285 (DVB-DASH), MPD structural limits (clause to be verified)',
+  cons='No IOP v5 limit; informative note on the DVB-DASH limits (P2#mpd-size-limits).')
+
+# --- Task 2: consistency of the other records with the sources ----------------------------------
+U('utc-timing', 'resolved', 'P2#clock-sync, P4#live-sync-service and P3#live-to-ondemand now all recommend (should) a UTCTiming element in a static MPD with MPD@availabilityStartTime; the record still said Part 4 requires it.',
+  cons='Dynamic MPDs include UTCTiming with a permitted scheme; order is preference; clients synchronise and use no default time source (P2#clock-sync, P4#live-sync-service); a static MPD with MPD@availabilityStartTime should contain one (P2#clock-sync, P4#live-sync-service, P3#live-to-ondemand); low latency: millisecond-accurate schemes only (P4#ll-so-requirements).',
+  incon='', action='', res_add='P2#clock-sync, P4#live-sync-service and P3#live-to-ondemand all recommend UTCTiming in a static MPD with MPD@availabilityStartTime.',
+  also_add=['P3#live-to-ondemand'])
+U('mpd-profiles', 'claim', 'MPD@profiles is required; the @profiles of Adaptation Sets and Representations are additional, not an alternative.',
+  cons='Identifiers in MPD@profiles, and additionally in the @profiles of the Adaptation Sets or Representations to which they apply; no Period@profiles (P2#multi-period-profile-signalling). DASH-IF identifiers (P1#interoperability-points); profiles in use: P3#ondemand-profile, P3#mixed-on-demand, P4#ll-so-general, P2#gap-free-constraints, P5#ad-if5-media-presentation-requirements.')
+U('mpd-time-shift-buffer-depth', 'stale', 'P4#availability-window now admits element-level @timeShiftBufferDepth with the same effective value for every Representation of an Adaptation Set.',
+  exc='Element-level @timeShiftBufferDepth (segment information, BaseURL) is permitted if its effective value is the same for every Representation of an Adaptation Set (P4#availability-window).')
+U('mpd-max-segment-duration', 'claim', 'Part 5 forbids both attributes in DASH-IF ad content MPDs.',
+  exc='Neither attribute is present in DASH-IF ad content MPDs (P5#ad-if4d-ad-content-storage); MPD@maxSubsegmentDuration is not otherwise addressed.',
+  also_add=['P5#ad-if4d-ad-content-storage'])
+U('mpd-suggested-presentation-delay', 'open', 'Part 4 has an Issue: which of MPD@suggestedPresentationDelay and Latency@target the client follows is not specified.',
+  incon='When both MPD@suggestedPresentationDelay and Latency@target are present, which one the client follows is not specified (Issue in P4#presentation-delay).', new=True,
+  action='Part 4: decide the precedence (recommendation in OQ-09: follow Latency@target in low-latency mode at the live edge, otherwise the suggested presentation delay).',
+  also_add=['P4#ll-client'])
+U('service-description-latency', 'open', 'The precedence of the suggested presentation delay and Latency@target is open (recorded under mpd-suggested-presentation-delay).',
+  also_add=['P4#presentation-delay'])
+U('period-connectivity', 'status', 'Part 2 adds shall-not and should rules; "supported" did not fit.',
+  status='constrained')
+U('period-xlink', 'status', 'Parts 5 and 10 restrict xlink (absent on main and ad content Periods and Adaptation Sets; xlink:actuate onLoad).',
+  status='constrained',
+  cons='xlink:href absent on the Periods and Adaptation Sets of DASH-IF main and ad content (P5#ad-if2-content-preparation, P5#ad-if4d-ad-content-storage); remote Periods for late binding described for further study (P5#ad-if7c-remote-periods); xlink:actuate onLoad or absent for InbandEventStream and EventStream (P10#inband-general, P10#mpd-events-general).',
+  also_add=['P5#ad-if2-content-preparation', 'P5#ad-if4d-ad-content-storage'])
+U('period-asset-identifier', 'claim', 'Part 5 recommends (should) an AssetIdentifier with a unique content ID and gives urn:eidr and the DASH-IF scheme as examples; the record named only the DASH-IF scheme.',
+  cons='An AssetIdentifier should carry a unique content identifier for main content Periods and ad content (P5#ad-if2-content-preparation, P5#ad-if4d-ad-content-storage); example schemes urn:eidr and, when no other scheme is available, http://dashif.org/guidelines/v5/asset-id (formerly urn:org:dashif:asset-id:2014).')
+U('initialization-set', 'status', 'Part 5 recommends an Initialization Set per CMAF Switching Set and @initializationSetRef; InitializationGroup and InitializationPresentation are not used.',
+  status='constrained', owner='P5#ad-if2-content-preparation',
+  cons='An Initialization Set should be added for every known CMAF Switching Set (P5#ad-if2-content-preparation); the MPD proxy checks it and inserted Adaptation Sets should reference it with @initializationSetRef (P5#ad-if5-media-presentation-requirements).',
+  exc='InitializationGroup and InitializationPresentation are not addressed.',
+  also_add=['P5#ad-if5-media-presentation-requirements'], also_del=['P5#ad-if2-content-preparation'])
+U('adaptation-set-structure', 'claim', 'Part 2 says a CMAF Switching Set is "typically" one Adaptation Set and recommends compatible decoder configurations; only the shared sample timeline is a requirement.',
+  cons='A CMAF Switching Set is typically one Adaptation Set (P2#mapping-considerations); the Representations of an Adaptation Set share the sample timeline (P2#timing-sampletimeline) and should be switchable with compatible decoder configurations (P2#representation-general). Media-specific constraints in P7#cmaf-switching-set-definition, P8#audio-constraints, P9#text-tracks.')
+U('content-type', 'status', 'Parts 5, 10 and 11 constrain @contentType; Part 10 requires the value meta, which the MPD schemas do not allow (Issue in P11#specific-metadata-tracks).',
+  status='constrained', owner='P10#timed-metadata-signalling',
+  cons='Present in DASH-IF main and ad content (P5#ad-if2-content-preparation, P5#ad-if4d-ad-content-storage); meta for timed metadata Adaptation Sets (P10#timed-metadata-signalling); image for Thumbnail Tile Adaptation Sets (P11#thumbnail-tile-signalling); selection attribute for text (P9#text-tracks).',
+  incon='P10#timed-metadata-signalling requires @contentType meta, which the MPD schemas of ISO/IEC 23009-1 (2022 and 2026) do not allow (Issue in P11#specific-metadata-tracks).', new=True,
+  action='Part 10 (published): erratum or next-edition candidate, possibly an MPEG question; recorded also under timed-metadata.',
+  also_add=['P9#text-tracks', 'P11#thumbnail-tile-signalling', 'P11#specific-metadata-tracks'], also_del=['P10#timed-metadata-signalling'])
+U('role', 'claim', 'Part 7 recommends (should) the DASH role scheme for video; Parts 8 and 9 require it.',
+  cons='DASH role scheme required for audio and text (P8#audio-constraints, P9#text-tracks) and recommended for video (P7#content-requirements); values recognised per media type.')
+U('labels', 'status', 'Part 8 recommends Label for several Preselections; GroupLabel is not used.',
+  status='constrained', cons='Label should be set when there are several audio Preselections (P8#preselection-signalling).', exc='GroupLabel is not addressed.')
+U('sap-alignment', 'claim', 'P2#mapping-considerations states no alignment signalling; the action named Part 2 revision 0.4 (now 0.5).',
+  cons='@startWithSAP is 1 if present for audio (P8#audio-constraints); @subsegmentAlignment true and @subsegmentStartsWithSAP 1 or 2 for the DASH-IF On-Demand Profile (P3#ondemand-profile); Part 2 states no general alignment signalling for CMAF switching sets (P2#mapping-considerations).',
+  action='Part 2: state the alignment signalling for CMAF switching sets once (direction A); not done in revision 0.5.')
+U('adaptation-set-switching', 'claim', 'Part 7 also uses the descriptor for LCEVC base and enhancement layers.',
+  cons='Representations with different content keys go into different Adaptation Sets, which can be linked by the descriptor (P6#Encryption); LCEVC base- and enhancement-layer Adaptation Sets (P7#LCEVC_BC).',
+  also_add=['P7#LCEVC_BC'])
+U('mpd-media-presentation-duration', 'claim', 'Part 5 forbids it in DASH-IF ad content MPDs, which use Period@duration.',
+  cons='Optional; if present it matches the end of the last Period and can give the duration of the last Period of a static MPD; clients add up the Period durations, taking the last from MPD@mediaPresentationDuration when Period@duration is absent (P2#first-last-period-timing). When both are present they agree (P4#live-to-vod-offering). Not present in DASH-IF ad content MPDs (P5#ad-if4d-ad-content-storage).',
+  also_add=['P5#ad-if4d-ad-content-storage'])
+U('explicit-addressing', 'claim', 'SegmentTemplate@duration is "should not" (open Issue) with explicit addressing, not "shall not"; combining $Time$ and $Number$ is an interim "should not".',
+  cons='@media and @initialization present; $Time$ or $Number$; S@t, S@d, S@r; negative S@r only on the last S; no S@n or @eptDelta, and @duration should not be present (open Issue); restricted MPD updates (P2#explicit-addressing); signalled gaps permitted (P2#signalled-gaps). Low latency: $Number$ or $Time$ with SegmentTimeline (P4#ll-adaptation-set).',
+  incon='Whether @duration with a SegmentTimeline is forbidden is open (Issue in P2#explicit-addressing; recommendation OQ-03: shall not).',
+  new=True, action='Part 2: editor decision on OQ-03 (P2-R212).')
+U('template-variables', 'claim', 'Part 2 has an interim "should not" for $Time$ and $Number$ in one template.',
+  cons='Identifiers and format tags listed; at least one of $Time$ and $Number$ in @media; neither in @initialization; $Number$ recommended with simple addressing; @media should not contain both $Time$ and $Number$ (interim rule) (P2#template-variables). Low latency: $Number$, or $Number$ or $Time$ with SegmentTimeline (P4#ll-adaptation-set).',
+  exc='$SubNumber$ is not used (P2#segment-addressing-features). Whether ISO/IEC 23009-1 permits $Time$ and $Number$ together is open; interim should-not rule (Issue in P2#template-variables, OQ-02).')
+U('ept-delta', 'claim', 'Part 2 states the permitted range of @eptDelta; Part 5 recommends absence at splice points.',
+  cons='Required if not zero with simple addressing, greater than -SegmentTemplate@duration and not greater than 0, and @presentationTimeOffset + @eptDelta not negative (P2#simple-addressing); not present with explicit addressing (P2#explicit-addressing); affects the $Time$ value (P2#template-variables); should be absent at splice points (P5#ad-if2-content-preparation); absent in ad content (P5#ad-if4d-ad-content-storage).')
+U('presentation-time-offset', 'status', 'Part 2 forbids @presentationTimeOffset with stand-alone text and Part 5 in ad content; "supported" did not fit.',
+  status='constrained',
+  cons='Maps the sample timeline to the Period start (P2#timing-sampletimeline, P2#segment-time-mapping); not used with stand-alone text (P2#standalone-text-timing); ProducerReferenceTime@presentationTime recommended equal to it (P2#producer-reference-time); set to the earliest presentation time when a live service is converted (P2#static-services, P4#live-to-vod-offering); absent in DASH-IF ad content (P5#ad-if4d-ad-content-storage).',
+  also_add=['P5#ad-if4d-ad-content-storage'])
+U('quality-ranking', 'status', 'Parts 4 and 7 add should rules.',
+  status='constrained',
+  cons='Should be used for the low-bitrate Resync Representation (P4#ll-chunked-as); should be present when adaptation-set switching between LCEVC enhancement and base layers is signalled (P7#LCEVC_BC).')
+U('container-profiles', 'claim', 'smds "shall" be listed in @segmentProfiles when carried; lmsg "should" be listed, and if listed the last Segment carries it.',
+  cons='A single-moof Segment may carry the smds brand, which is then listed in @segmentProfiles (P4#ll-segment-as); @segmentProfiles should list lmsg, and if it does the last Segment carries it (P4#live-mpd-last-segment); @containerProfiles not addressed.')
+U('bandwidth', 'claim', 'Parts 7 and 11 add @bandwidth rules (LCEVC enhancement layer, trick-mode Representations).',
+  also_add=['P7#LCEVC_BC', 'P11#trick-mode-adaptation-sets'])
+U('sub-representation', 'stale', 'The exception now has its Part 11 anchor.',
+  exc='Trick modes with SubRepresentation and ssix are not specified in this edition (P11#trick-mode-general).')
+U('mpd-updates', 'stale', 'Part 11 adds the MPD Patch requirement, and Part 4 and Part 11 state that a restart is not a permitted update.',
+  exc='MPD Patch is not profiled; services that use it also offer the complete MPD (P11#mpd-patch). A restart with a new MPD@availabilityStartTime is not a permitted update (P4#live-mpd-update-constraints, P11#restart).',
+  also_add=['P11#mpd-patch', 'P11#restart'])
+U('profile-dashif-low-latency', 'claim', 'Part 4 has no "Q2"; the question is OQ-14 (keep the identifier, prepare a registry entry, Part 1 erratum E-P1-3). Registration status checked 2026-12-24: not registered. The profile carries requirements, so "constrained".',
+  status='constrained',
+  incon='Not listed in P1#annex-interoperability-points and not registered in the DASH-IF identifier registry (checked 2026-12-24); host www.dashif.org unlike P3#ondemand-profile and P2#gap-free-constraints (OQ-14).',
+  action='Keep the identifier unchanged (OQ-14 recommendation); Part 1 erratum candidate E-P1-3 and registry entry (prepared, not submitted).')
+U('profile-dashif-legacy', 'claim', 'Part 2 excepts both the DASH-IF On-Demand and the mixed on-demand identifiers.',
+  cons='Maintained for reference only (P1#annex-interoperability-points), not redefined by IOP v5 except the DASH-IF On-Demand and mixed on-demand identifiers, which Part 3 specifies (P2#cmaf-exceptions, P3#ondemand-profile, P3#mixed-on-demand); legacy audio points (P8#legacy-interoperability-points).',
+  also_add=['P3#ondemand-profile', 'P3#mixed-on-demand'])
+U('profile-other-iso', 'claim', 'Only the MPEG-2 TS profiles are forbidden; the other ISO/IEC 23009-1 profiles are not excluded by an identifier rule.',
+  cons='MPEG-2 TS based profile identifiers are not used; the other ISO/IEC 23009-1 profiles are outside the CMAF assumption but not excluded by an identifier rule, and content that signals them also conforms to Part 2 (P2#cmaf-exceptions).')
+U('profile-dashif-ad-content', 'status', 'DASH-IF ad content is a format with shall rules; the signalling modality differs ("may be annotated" against "should contain").',
+  status='constrained',
+  cons='DASH-IF ad content: complete static single-Period MPD with the DASH profile for CMAF content, presentation time anchored at 0; identifier annotation (P5#ad-if4d-ad-content-storage).',
+  incon='P5#ad-if4d-ad-content-storage says the content "may be annotated" with the identifier and also that the MPD "should contain" it; the identifier is not listed in P1#annex-interoperability-points.', new=True,
+  action='Part 5 (published): erratum or next-edition candidate (one modality); Part 1 listing.')
+U('playback-rate', 'status', 'Part 4 requires at least one of @min and @max when PlaybackRate is present.',
+  status='constrained', cons='Optional; if present, at least one of @max and @min; clients stay within the rates (P4#ll-so-requirements, P4#ll-client).')
+U('resync', 'status', 'Part 4 recommends Resync with prescribed parameter values.', status='constrained')
+U('service-description', 'claim', 'ServiceDescription@id is required, not only preferred.',
+  cons='At least one ServiceDescription in low-latency services, recommended on the MPD level, otherwise in every Period; ServiceDescription@id required; Scope optional; other parameters permitted; DVB scope URN (P4#ll-so-requirements, P4#ll-service-description, P4#ll-dvb). Which description applies when both MPD and Period carry one is not specified (P4#ll-client; OQ-08).')
+U('availability-time-offset', 'claim', 'In static presentations @availabilityTimeOffset "should not" be present; clients ignore it.',
+  cons='At most one applying value per Representation and BaseURL path; effective value defined (P2#availability-time-offset); same effective value for every Representation of an Adaptation Set, Adaptation Set level recommended, recommended absent in static MPDs, where clients ignore it (P2#segment-availability-general). Low latency: greater than 0 and below the maximum Segment duration in Chunked Adaptation Sets (P4#ll-chunked-as), absent in Segment Adaptation Sets (P4#ll-segment-as), parsed by clients (P4#ll-client); set on BaseURL by the ad MPD proxy (P5#ad-if5-mpd-proxy-guidelines).')
+U('availability-time-complete', 'claim', 'The value true "should not" be signalled explicitly.',
+  cons='Only on an element that also gives @availabilityTimeOffset; false only with a positive finite effective offset; true recommended not to be signalled (default) (P2#availability-time-complete). Effective value false in Low-Latency Chunked Adaptation Sets (P4#ll-chunked-as); absent in Low-Latency Segment Adaptation Sets (P4#ll-segment-as); clients parse it (P4#ll-client).')
+U('end-of-live', 'claim', 'The end is defined by Period@duration of the last Period or by MPD@mediaPresentationDuration.',
+  cons='End of the presentation by Period@duration of the last Period or by MPD@mediaPresentationDuration, remove MPD@minimumUpdatePeriod, stop updates; MPD@type can become static (P4#live-mpd-end); last Segment signalled by an MPD update, lmsg or the last-segment-number descriptor (P4#live-mpd-last-segment); transition at the same MPD URL (P4#live-to-vod-transition).')
+U('profile-isoff-live', 'claim', 'No IOP v5 rule names the live profile; P4#live-introduction names only the DVB profile.',
+  cons='Live-profile Segment structures (simple and explicit addressing) permitted for on-demand (P3#ondemand-live-profile-structures); identifier given as an example of per-Adaptation-Set signalling in mixed content (P3#mixed-on-demand); no IOP v5 rule names the profile or its extended variant.',
+  also_del=['P4#live-introduction'])
+U('audio-aac', 'status', 'Part 8 adds IOP rules (at least one basic stereo HE-AACv2 Level 2 Adaptation Set; SBR signalling).',
+  status='constrained',
+  cons='At least one basic stereo HE-AACv2 Level 2 Adaptation Set when audio is present; SAP, channel configuration and SBR signalling rules; multichannel (P8#codecs-heaacv2, P8#codecs-heaacv2-multichannel, P8#media-profiles).')
+for _a in ('audio-dolby', 'audio-dts', 'audio-mpegh', 'audio-usac'):
+    U(_a, 'status', 'The home clause adds shall rules on MPD signalling beyond the codec specification; "supported" did not fit the definition.', status='constrained')
+U('cmaf-video-profiles', 'status', 'Part 7 adds shall rules for video tracks and Adaptation Sets; the open inconsistency remains and has an erratum candidate (E-P7-1, Part 7 5.1.1 candidate, not on this branch).',
+  status='constrained',
+  action='Part 7 (published): erratum candidate E-P7-1 ("Non-CMAF video profiles, such as those of DASH-IF IOP v4.3, are not part of the present document"), prepared on a maintenance branch; Part 2 keeps the exclusion.')
+U('live-to-vod', 'open', 'Part 4 has an open Issue on whether the MPD update constraints apply to the update that makes the MPD static (OQ-10).',
+  incon='Whether the MPD update constraints apply to the content changes made together with the change of MPD@type to static is open (Issue in P4#live-to-vod-transition, OQ-10).', new=True,
+  action='Editor decision on OQ-10 (keep P4-R240, narrow the Issue); residual MPEG question M-4.')
+U('edit-lists', 'claim', 'P2#timing-sampletimeline fixes the MPD reading after the edit list.',
+  exc='Outside producer reference time, Part 2 states only that MPD timing values are presentation times after the edit list (P2#timing-sampletimeline); the prft reading with edit lists is open (D-T-05, OQ-01).',
+  also_add=['P2#timing-sampletimeline'])
+U('mpd-level-content-protection', 'claim', 'Part 6 permits @ref/@refId referencing between Adaptation Set descriptors; only MPD- and Period-level placement is excluded.',
+  name='MPD- and Period-level ContentProtection',
+  cons='Descriptors are on the Adaptation Set level (P6#SignalingContent, P6#SignalingDRM), which excludes the later-edition MPD- and Period-level form; referencing with @ref and @refId between Adaptation Set descriptors with the same @schemeIdUri is permitted (P6#SignalingDRM).',
+  action='Part 6 (next edition): decide on MPD- and Period-level placement.')
+U('robustness', 'status', 'Part 6 adds client shall rules (fallback, highest robustness level).', status='constrained',
+  cons='Robustness level per DRM system; client fallback to other Adaptation Sets and enforcement of the highest robustness level (P6#SignalingDRM, P6#Compliances).')
+U('output-protection', 'status', 'Part 6 requires Adaptation Set level and enforcement of the highest HDCP version.', status='constrained',
+  cons='urn:mpeg:dash:output-protection:hdcp:2020 with the minimum HDCP version, on the Adaptation Set level only; clients enforce the highest HDCP version (P6#SignalingHDCP).')
+U('key-rotation', 'status', 'Part 6 adds shall rules (new license request, new Period).', status='constrained')
+U('eccp', 'status', 'ECCP is a set of restrictions defined by Part 6 itself.', status='constrained',
+  cons='P6#ECCPConstraintsDASH, P6#ECCPConstraintsProtection, P6#ECCPConstraintsTransport, P6#ECCPConstraintsAccess, P6#ECCPClient.')
+U('dashif-cps-extensions', 'status', 'The elements are defined by Part 6 with should and shall rules.', status='constrained')
+U('text-imsc1', 'claim', '"One document per Segment" is a description ("typically"), not a requirement; Part 9 says text should not be chunked.',
+  cons='stpp.ttml.im1t / im1i; text should not be chunked; empty documents during periods of no content (P9#text-cmaf-media-profiles, P9#chunks-and-gaps).')
+U('timed-metadata', 'resolved', 'The Part 10/11 split is decided: Part 11 adds no rule for metadata tracks. A new inconsistency is the @contentType value meta.',
+  incon='P10#timed-metadata-signalling requires @contentType meta, which the ISO/IEC 23009-1 MPD schemas do not allow (Issue in P11#specific-metadata-tracks).', new=True,
+  res_add='P11#specific-metadata-tracks now states the boundary: Part 11 adds no rule for metadata tracks, which follow Part 10.',
+  action='Part 10 (published): erratum or next-edition candidate on the @contentType value; possibly an MPEG question.')
+
+
 # Anchors whose requirements all belong to the feature (for requirement and check tracing).
 OWN_ALL = {
  'explicit-addressing': ['P2#explicit-addressing', 'P2#explicit-period-start'],
@@ -674,6 +968,33 @@ OWN_ALL = {
  'availability-time-complete': ['P2#availability-time-complete'],
  'profile-gap-free': ['P2#gap-free-constraints'],
  'profile-dashif-ondemand': ['P3#ondemand-profile', 'P3#ondemand-profile-mpd'],
+ # Part 11 (revision 0.2)
+ 'trick-mode-attributes': ['P11#trick-mode-general', 'P11#trick-mode-adaptation-sets', 'P11#trick-mode-client', 'P11#trick-mode-live', 'P11#trick-mode-live-to-vod'],
+ 'thumbnails': ['P11#thumbnail-general', 'P11#thumbnail-tile-signalling', 'P11#thumbnail-timing', 'P11#thumbnail-client'],
+ 'mpd-patching': ['P11#mpd-patch'],
+ 'cmcd': ['P11#cmcd'],
+ 'content-steering': ['P11#content-steering'],
+ 'request-params': ['P11#url-parameters'],
+ 'varsub': ['P11#url-parameters'],
+}
+
+# Parts with a requirement inventory (docs/reconciliation/partNN/requirements.yaml).
+INVENTORY_PARTS = (2, 3, 4, 11)
+# Assignment of a feature (task C of campaign 10): every record has exactly one.
+DISPOSITIONS = {
+    'part': 'an IOP v5 part is authoritative (home clause)',
+    'external': 'an external specification is authoritative; the home, if any, is the IOP v5 pointer',
+    'unsupported': 'not supported in IOP v5 (no interoperability is described; one-line rationale)',
+    'future': 'future enhancement (target part and work item)',
+}
+# Coverage verdicts of the feature coverage matrix, from strongest to weakest.
+VERDICTS = {
+    'checked': 'IOP v5 text with requirements (or a published part) and at least one active Part 12 statement',
+    'specified': 'IOP v5 text with requirements (or a published part), no active Part 12 statement',
+    'informative': 'IOP v5 home without a traced requirement (informative text or note)',
+    'by reference': 'external specification; IOP v5 adds no requirement (Part 12 statements of the external rules are counted)',
+    'not supported': 'not supported in IOP v5',
+    'future': 'future enhancement',
 }
 
 # Requirement sentences of Parts 2 to 4 whose text does not name the feature (for example "If used,
@@ -682,6 +1003,7 @@ EXTRA_REQ = {
     'P2-R127': ['missing-content-segments', 'segment-gaps'], 'P2-R162': ['sample-timeline', 'simple-addressing'],
     'P4-R081': ['playback-rate'], 'P4-R088': ['segment-based-mpd-updates'], 'P4-R101': ['template-variables', 'low-latency-live'],
     'P4-R170': ['chunked-transfer'], 'P4-R062': ['utc-timing'],
+    'P11-R031': ['base-url-service-location'],
 }
 
 # Part 12 statements without a requirement and without feature_ids (the feature-level statements of
@@ -723,11 +1045,16 @@ ROOT = Path(__file__).resolve().parents[2]
 CSV_OUT = ROOT / 'docs/editor-candidate/feature-inventory-review.csv'
 INC_OUT = ROOT / 'specs/part13-feature-inventory/02-inventory-tables.inc.md'
 COVER_OUT = ROOT / 'docs/editor-candidate/feature-coverage-check.md'
+MATRIX_CSV = ROOT / 'docs/editor-candidate/c10/feature-coverage-matrix.csv'
+MATRIX_MD = ROOT / 'docs/editor-candidate/c10/feature-coverage-matrix.md'
+MATRIX_INC = ROOT / 'specs/part13-feature-inventory/04-coverage-matrix.inc.md'
 CATALOGUE = ROOT / 'docs/reconciliation/part12/check-catalogue.csv'
 EXAMPLES = ROOT / 'tests/executable-examples.yaml'
 SEED = ROOT / 'rag/features/feature-inventory.yaml'
 # Commit of the sources that the records reflect, and the counts of the review of bc76d78.
-BASIS = '758338b'
+BASIS = '34c82df'
+# Revisions of the parts at BASIS (named in the generated text).
+BASIS_REVS = 'Part 2 revision 0.5, Part 3 revision 0.4, Part 4 revision 0.7, Part 11 revision 0.2, Part 12 revision 0.9'
 BEFORE = {'features': 182, 'supported': 49, 'constrained': 82, 'excluded': 10, 'not addressed': 41,
           'inconsistencies': 43, 'contradictions': 19, 'with_checks': 74, 'p2p4_homed': 85, 'p2p4_without_check': 15}
 
@@ -832,6 +1159,72 @@ def parse_ref(s):
     return int(p[1:]), a
 
 
+AGREEMENT = {}
+
+
+def agreement_of(r):
+    """agreed, editor-resolved or open, from the agreement field of an inventory requirement (the same
+    reading as the class rule of tools/conformance/part12_catalogue.py)."""
+    a = (r.get('agreement') or '').strip().lower()
+    if a.startswith('editor-resolved'):
+        return 'editor-resolved'
+    if a.startswith(('agreed', 'published', 'change request r8', 'pre-published')) and 'not agreed' not in a:
+        return 'agreed'
+    return 'open'
+
+
+PUBLISHED = (1, 5, 6, 7, 8, 9, 10)
+
+
+def disposition(f):
+    return f['disp'] or ('part' if f['owner'] else '')
+
+
+def verdict(f):
+    d = disposition(f)
+    if d == 'unsupported':
+        return 'not supported'
+    if d == 'future':
+        return 'future'
+    hp = int(f['owner'][1:].split('#')[0]) if f['owner'] else None
+    normative = bool(f['_reqs']) or (hp in PUBLISHED and f['status'] != 'not addressed')
+    if d == 'external' and not f['_reqs']:
+        return 'by reference'
+    if not normative:
+        return 'informative'
+    return 'checked' if f['_stm'] else 'specified'
+
+
+def agreement_cell(f):
+    c = collections.Counter(AGREEMENT[r] for r in f['_reqs'])
+    if not f['_reqs']:
+        hp = int(f['owner'][1:].split('#')[0]) if f['owner'] else None
+        return 'published' if hp in PUBLISHED and disposition(f) in ('part', 'external') and f['status'] != 'not addressed' else ''
+    return ', '.join(f'{k} {c[k]}' for k in ('agreed', 'editor-resolved', 'open') if c[k])
+
+
+def check_dispositions():
+    errors = []
+    for f in FEATURES:
+        d = disposition(f)
+        if d not in DISPOSITIONS:
+            errors.append(f"{f['id']}: no assignment (part, external, unsupported or future)")
+            continue
+        if d == 'part' and not f['owner']:
+            errors.append(f"{f['id']}: assigned to a part without a home anchor")
+        if d == 'external' and not f['ext']:
+            errors.append(f"{f['id']}: external assignment without the external specification")
+        if d == 'future' and not f['target']:
+            errors.append(f"{f['id']}: future enhancement without a target")
+        if d in ('unsupported', 'future') and not f['why']:
+            errors.append(f"{f['id']}: {d} without a rationale")
+        if d in ('unsupported', 'future') and f['status'] != 'not addressed':
+            errors.append(f"{f['id']}: {d} but status {f['status']}")
+        if d in ('part', 'external') and f['status'] == 'not addressed':
+            errors.append(f"{f['id']}: assigned to {d} but status not addressed")
+    return errors
+
+
 def analyse():
     lines = source_lines()
     anchors = {p: {a for a, _ in L if a} for p, L in lines.items()}
@@ -866,13 +1259,14 @@ def analyse():
             errors.append(f'OWN_ALL names unknown feature {fid}')
     # Requirements of Parts 2 to 4 and Part 12 statements; retired ones are skipped.
     req, retired_req = {}, set()
-    for p in (2, 3, 4):
-        y = yaml.safe_load((ROOT / f'docs/reconciliation/part0{p}/requirements.yaml').read_text(encoding='utf-8'))
+    for p in INVENTORY_PARTS:
+        y = yaml.safe_load((ROOT / f'docs/reconciliation/part{p:02d}/requirements.yaml').read_text(encoding='utf-8'))
         for r in y['requirements']:
             if r.get('status') == 'retired':
                 retired_req.add(r['id'])
                 continue
             req[r['id']] = (p, r.get('anchor'), r.get('text') or '')
+            AGREEMENT[r['id']] = agreement_of(r)
     cat = collections.defaultdict(list)
     by_feature = collections.defaultdict(list)
     with open(CATALOGUE, encoding='utf-8') as fh:
@@ -914,7 +1308,7 @@ def analyse():
         f['_cov'] = sorted(cov)
         f['_p12map'] = [a for a in hits.get(12, []) if a.startswith('tools-part')]
         rx = re.compile(f['req'] or '|'.join(f['re']))
-        refset = {r for r in refs_of(f) if r[0] in (2, 3, 4)}
+        refset = {r for r in refs_of(f) if r[0] in INVENTORY_PARTS}
         allset = {parse_ref(x) for x in OWN_ALL.get(f['id'], [])}
         reqs, rows, codes = [], [], set()
         for rid, (p, a, t) in req.items():
@@ -933,6 +1327,7 @@ def analyse():
         f['_codes'] = sorted(codes)
         home = within(parse_ref(f['owner'])) if f['owner'] else set()
         f['_home_reqs'] = [rid for rid in reqs if (req[rid][0], req[rid][1]) in home]
+    errors += check_dispositions()
     return errors, req
 
 
@@ -954,7 +1349,8 @@ def csv_rows():
             'inconsistencies': f['incon'],
             'inconsistency_state': ('new' if f['new'] else 'open') if f['incon'] else '',
             'resolved_inconsistencies': f['res'],
-            'proposed_action': f['action']})
+            'proposed_action': f['action'],
+            'assignment': disposition(f), 'authority': authority(f), 'coverage_verdict': verdict(f)})
     return rows
 
 
@@ -1006,8 +1402,7 @@ def inc_text():
     w('')
     w('This clause lists each DASH feature with its IOP v5 support status, its owning part and the anchor of '
       'the clause that states the constraints. It reflects the sources of Parts 1 to 12 of the editor\'s '
-      f'candidate at commit `{BASIS}` (Part 2 revision 0.4, Part 3 revision 0.3, Part 4 revision 0.6, Part 12 '
-      'revision 0.8). The same records, with requirement identifiers, Part 12 statement identifiers and validator '
+      f'candidate at commit `{BASIS}` ({BASIS_REVS}). The same records, with requirement identifiers, Part 12 statement identifiers and validator '
       'codes, are in `docs/editor-candidate/feature-inventory-review.csv`. A link of the form P2#anchor '
       'points to the clause with that anchor in Part 2. Retired requirements and retired Part 12 statements '
       'are not counted.')
@@ -1135,12 +1530,13 @@ def cover_text():
     w('')
     none = [f for f in FEATURES if f['status'] == 'not addressed']
     nohome = [f for f in none if not f['owner']]
-    w(f'{len(none)} features are not addressed. {len(nohome)} have no home at all:')
+    w(f'{len(none)} features are not addressed. {len(nohome)} have no home at all; each has an assignment '
+      '(unsupported or future, in brackets; see `docs/editor-candidate/c10/feature-coverage-matrix.md`):')
     w('')
     for c, label in CATEGORIES:
-        ids = [f['id'] for f in nohome if f['cat'] == c]
+        ids = [f for f in nohome if f['cat'] == c]
         if ids:
-            w(f'- {label}: ' + ', '.join(f'`{i}`' for i in ids) + '.')
+            w(f'- {label}: ' + ', '.join(f"`{f['id']}` ({disposition(f)})" for f in ids) + '.')
     w('')
     ph = [f for f in none if f['owner']]
     w(f'{len(ph)} have a home that is a placeholder or informative note only: '
@@ -1181,6 +1577,277 @@ def cover_text():
     return '\n'.join(L)
 
 
+# ----------------------------------------------------------------- feature coverage matrix
+MATRIX_COLUMNS = ['feature_id', 'feature', 'category', 'support_status', 'assignment', 'authority', 'iop_pointer',
+                  'requirement_ids', 'requirement_agreement', 'part12_statement_ids', 'part12_statement_classes',
+                  'coverage_verdict', 'target_or_rationale', 'open_inconsistency']
+FINDING_KINDS = [('assignment', 'feature without an authoritative home assigned'),
+                 ('stale', 'record not updated after a change of the part'),
+                 ('claim', 'record did not say what the source says'),
+                 ('status', 'support status inconsistent with the text'),
+                 ('resolved', 'open inconsistency resolved by the parts'),
+                 ('open', 'inconsistency or open question found in this review')]
+
+
+def authority(f):
+    d = disposition(f)
+    if d == 'external':
+        return f['ext']
+    if d == 'part':
+        return f['owner']
+    return ''
+
+
+def stm_classes(f):
+    c = collections.Counter(s[2] for s in f['_stm'])
+    return ', '.join(f'{k} {c[k]}' for k in sorted(c))
+
+
+def matrix_rows():
+    rows = []
+    for f in FEATURES:
+        d = disposition(f)
+        rows.append({
+            'feature_id': f['id'], 'feature': f['name'], 'category': dict(CATEGORIES)[f['cat']],
+            'support_status': f['status'], 'assignment': d, 'authority': authority(f),
+            'iop_pointer': f['owner'] if d != 'part' else '',
+            'requirement_ids': ' '.join(f['_reqs']), 'requirement_agreement': agreement_cell(f),
+            'part12_statement_ids': ' '.join(s[0] for s in f['_stm']), 'part12_statement_classes': stm_classes(f),
+            'coverage_verdict': verdict(f),
+            'target_or_rationale': '; '.join(x for x in (f['target'], f['why']) if x),
+            'open_inconsistency': f['incon']})
+    return rows
+
+
+def matrix_csv():
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=MATRIX_COLUMNS, lineterminator='\n')
+    w.writeheader()
+    w.writerows(matrix_rows())
+    return buf.getvalue()
+
+
+def home_label(f):
+    hp = home_part(f)
+    d = disposition(f)
+    if d == 'part':
+        return f'Part {hp}'
+    if d == 'external':
+        return 'external' + (f' (pointer in Part {hp})' if hp else '')
+    return {'unsupported': 'not supported', 'future': 'future'}[d]
+
+
+def counts():
+    by_d = collections.Counter(disposition(f) for f in FEATURES)
+    by_v = collections.Counter(verdict(f) for f in FEATURES)
+    by_cat = collections.Counter((f['cat'], verdict(f)) for f in FEATURES)
+    by_part = collections.Counter((home_part(f) if disposition(f) in ('part', 'external') and f['owner'] else None, verdict(f))
+                                  for f in FEATURES)
+    kinds = collections.Counter(k for f in FEATURES for k, _ in f['c10'])
+    return by_d, by_v, by_cat, by_part, kinds
+
+
+def part_key(p):
+    return 99 if p is None else p
+
+
+def matrix_md():
+    by_d, by_v, by_cat, by_part, kinds = counts()
+    V = list(VERDICTS)
+    L = []
+    w = L.append
+    w('# Feature coverage matrix (Part 13 revision 0.4)')
+    w('')
+    w('Generated by `docs/editor-candidate/feature-inventory-review.py` (`--check` fails if it is stale) from the '
+      f'feature records and the sources at `{BASIS}` ({BASIS_REVS}). The full matrix, one row per feature with '
+      'its requirement identifiers and Part 12 statement identifiers, is `feature-coverage-matrix.csv`; Part 13 '
+      'shows it in its clause "Feature coverage matrix".')
+    w('')
+    w(f'## 1. Assignment ({len(FEATURES)} features)')
+    w('')
+    w('| Assignment | Meaning | Features |')
+    w('|---|---|---:|')
+    for d, m in DISPOSITIONS.items():
+        w(f'| {d} | {m} | {by_d[d]} |')
+    w('')
+    w('## 2. Coverage verdict')
+    w('')
+    w('| Verdict | Meaning | Features |')
+    w('|---|---|---:|')
+    for v, m in VERDICTS.items():
+        w(f'| {v} | {m} | {by_v[v]} |')
+    w('')
+    w('## 3. By category')
+    w('')
+    w('| Category | ' + ' | '.join(V) + ' | Total |')
+    w('|---|' + '---:|' * (len(V) + 1))
+    for c, label in CATEGORIES:
+        n = [by_cat[(c, v)] for v in V]
+        w(f'| {label} | ' + ' | '.join(map(str, n)) + f' | {sum(n)} |')
+    w('| **All** | ' + ' | '.join(str(by_v[v]) for v in V) + f' | {len(FEATURES)} |')
+    w('')
+    w('## 4. By authoritative part')
+    w('')
+    w('Home part of the features assigned to a part, or the part with the IOP v5 pointer for features assigned to an '
+      'external specification; "none" for features not supported or future, and external features without a pointer.')
+    w('')
+    w('| Part | ' + ' | '.join(V) + ' | Total |')
+    w('|---|' + '---:|' * (len(V) + 1))
+    for p in sorted({k[0] for k in by_part}, key=part_key):
+        n = [by_part[(p, v)] for v in V]
+        w(f'| {p if p is not None else "none"} | ' + ' | '.join(map(str, n)) + f' | {sum(n)} |')
+    w('')
+    w('## 5. Features not assigned to an IOP v5 part')
+    w('')
+    w('| Feature | Assignment | Authority, target or rationale | IOP v5 pointer |')
+    w('|---|---|---|---|')
+    for f in FEATURES:
+        d = disposition(f)
+        if d != 'part':
+            w(f"| `{f['id']}` | {d} | {(f['ext'] or '; '.join(x for x in (f['target'], f['why']) if x)).replace('|', '/')} | {f['owner'] or '-'} |")
+    w('')
+    w('## 6. Specified without a Part 12 statement')
+    w('')
+    spec = [f for f in FEATURES if verdict(f) == 'specified']
+    w(f'{len(spec)} features: ' + ', '.join(f"`{f['id']}` ({home_label(f)})" for f in spec) + '.')
+    w('')
+    w('## 7. Consistency review of revision 0.4')
+    w('')
+    w('| Kind | Meaning | Findings |')
+    w('|---|---|---:|')
+    for k, m in FINDING_KINDS:
+        w(f'| {k} | {m} | {kinds[k]} |')
+    w(f'| **all** | | {sum(kinds.values())} |')
+    w('')
+    w(f"Records with at least one finding: {sum(1 for f in FEATURES if f['c10'])}. The findings are listed in Part 13, "
+      'clause "Consistency review of revision 0.4".')
+    w('')
+    return '\n'.join(L)
+
+
+def matrix_inc():
+    by_d, by_v, by_cat, by_part, kinds = counts()
+    V = list(VERDICTS)
+    L = []
+    w = L.append
+    w('<!-- Generated by docs/editor-candidate/feature-inventory-review.py from its feature records. Do not edit by hand. -->')
+    w('')
+    w('# Feature coverage matrix # {#coverage-matrix}')
+    w('')
+    w('This clause traces each feature to its authority (an IOP v5 part and clause, or an external specification), '
+      'to the requirement identifiers of the parts with a requirement inventory (Parts 2, 3, 4 and 11), to the active '
+      'statements of the Part 12 check catalogue, and gives a coverage verdict. It reflects the sources at commit '
+      f'`{BASIS}` ({BASIS_REVS}). The identifiers are in `docs/editor-candidate/c10/feature-coverage-matrix.csv`. '
+      'Published parts (Parts 1 and 5 to 10) have no requirement inventory; their homes count as specified text.')
+    w('')
+    w('<table class="data" id="table-assignments">')
+    w('  <caption>Assignment values.</caption>')
+    w('  <thead><tr><th>Assignment<th>Meaning<th>Features')
+    w('  <tbody>')
+    for d, m in DISPOSITIONS.items():
+        w(f'    <tr><td>{d}<td>{esc(m)}<td>{by_d[d]}')
+    w('</table>')
+    w('')
+    w('<table class="data" id="table-verdicts">')
+    w('  <caption>Coverage verdicts.</caption>')
+    w('  <thead><tr><th>Verdict<th>Meaning<th>Features')
+    w('  <tbody>')
+    for v, m in VERDICTS.items():
+        w(f'    <tr><td>{v}<td>{esc(m)}<td>{by_v[v]}')
+    w('</table>')
+    w('')
+    w('<table class="data" id="table-verdicts-by-category">')
+    w('  <caption>Coverage verdicts by category.</caption>')
+    w('  <thead><tr><th>Category' + ''.join(f'<th>{v}' for v in V) + '<th>Total')
+    w('  <tbody>')
+    for c, label in CATEGORIES:
+        n = [by_cat[(c, v)] for v in V]
+        w(f'    <tr><td><a href="#inventory-{c}">{esc(label)}</a>' + ''.join(f'<td>{x}' for x in n) + f'<td>{sum(n)}')
+    w('    <tr><td><b>All</b>' + ''.join(f'<td><b>{by_v[v]}</b>' for v in V) + f'<td><b>{len(FEATURES)}</b>')
+    w('</table>')
+    w('')
+    w('<table class="data" id="table-verdicts-by-part">')
+    w('  <caption>Coverage verdicts by authoritative part (for external features: the part with the IOP v5 pointer).</caption>')
+    w('  <thead><tr><th>Part' + ''.join(f'<th>{v}' for v in V) + '<th>Total')
+    w('  <tbody>')
+    for p in sorted({k[0] for k in by_part}, key=part_key):
+        n = [by_part[(p, v)] for v in V]
+        w(f'    <tr><td>{p if p is not None else "none"}' + ''.join(f'<td>{x}' for x in n) + f'<td>{sum(n)}')
+    w('</table>')
+    w('')
+    w('## Matrix ## {#coverage-matrix-table}')
+    w('')
+    w('<table class="data" id="table-coverage-matrix">')
+    w('  <caption>Feature coverage matrix.</caption>')
+    w('  <thead><tr><th>Feature ID<th>Status<th>Assignment<th>Authority<th>Requirements<th>Part 12 statements<th>Verdict')
+    w('  <tbody>')
+    for f in FEATURES:
+        d = disposition(f)
+        if d == 'part':
+            auth = linkify(f['owner'])
+        elif d == 'external':
+            auth = esc(f['ext']) + (f' (pointer {linkify(f["owner"])})' if f['owner'] else '')
+        else:
+            auth = esc(f['target'] or f['why'])
+        nreq = len(f['_reqs'])
+        rq = f'{nreq} ({agreement_cell(f)})' if nreq else (agreement_cell(f) or '&mdash;')
+        st = f"{len(f['_stm'])} ({stm_classes(f)})" if f['_stm'] else '&mdash;'
+        w(f'    <tr><td><a href="#feature-{f["id"]}"><code>{f["id"]}</code></a><td>{f["status"]}<td>{d}<td>{auth}'
+          f'<td>{rq}<td>{st}<td>{verdict(f)}')
+    w('</table>')
+    w('')
+    w('## Assignment of the features without an IOP v5 home ## {#feature-assignments}')
+    w('')
+    w('Revision 0.3 listed 26 features without an authoritative home, and six with a placeholder or an informative '
+      'note only as home. Revision 0.4 assigns each of them, with the rationale and the evidence below.')
+    w('')
+    w('<table class="data" id="table-feature-assignments">')
+    w('  <caption>Assignment of the features without an IOP v5 home in revision 0.3.</caption>')
+    w('  <thead><tr><th>Feature ID<th>Assignment<th>Authority, target or rationale<th>Evidence')
+    w('  <tbody>')
+    for f in FEATURES:
+        ev = [t for k, t in f['c10'] if k == 'assignment' or (k == 'stale' and f['id'] in ('trick-mode-attributes', 'thumbnails'))]
+        if not ev:
+            continue
+        d = disposition(f)
+        if d == 'part':
+            auth = linkify(f['owner'])
+        elif d == 'external':
+            auth = esc(f['ext']) + (f' (pointer {linkify(f["owner"])})' if f['owner'] else '')
+        else:
+            auth = esc('; '.join(x for x in (f['target'], f['why']) if x))
+        w(f'    <tr><td><a href="#feature-{f["id"]}"><code>{f["id"]}</code></a><td>{d}<td>{auth}<td>{linkify(" ".join(ev))}')
+    w('</table>')
+    w('')
+    w('## Consistency review of revision 0.4 ## {#consistency-review}')
+    w('')
+    w(f'Every record was checked against the sources at `{BASIS}`: whether the home clause and the cited clauses say '
+      'what the record claims, whether the support status fits the text, and whether recorded inconsistencies are '
+      'still present. The findings below are corrected in the records of [[#feature-inventory]]; findings that need '
+      'a change in another part are open inconsistencies of [[#cross-part-inconsistencies]].')
+    w('')
+    w('<table class="data" id="table-consistency-kinds">')
+    w('  <caption>Findings by kind.</caption>')
+    w('  <thead><tr><th>Kind<th>Meaning<th>Findings')
+    w('  <tbody>')
+    for k, m in FINDING_KINDS:
+        w(f'    <tr><td>{k}<td>{esc(m)}<td>{kinds[k]}')
+    w(f'    <tr><td><b>All</b><td><td><b>{sum(kinds.values())}</b>')
+    w('</table>')
+    w('')
+    w('<table class="data" id="table-consistency-findings">')
+    w('  <caption>Consistency findings (other than assignments).</caption>')
+    w('  <thead><tr><th>Feature ID<th>Kind<th>Finding')
+    w('  <tbody>')
+    for f in FEATURES:
+        for k, t in f['c10']:
+            if k != 'assignment':
+                w(f'    <tr><td><a href="#feature-{f["id"]}"><code>{f["id"]}</code></a><td>{k}<td>{linkify(t)}')
+    w('</table>')
+    w('')
+    return '\n'.join(L)
+
+
 def summary(req):
     cnt = collections.Counter(f['status'] for f in FEATURES)
     own = collections.Counter((f['owner'].split('#')[0] if f['owner'] else 'none') for f in FEATURES)
@@ -1199,7 +1866,7 @@ def summary(req):
     print('inconsistencies open', sum(1 for f in FEATURES if f['incon']), 'new', sum(1 for f in FEATURES if f['incon'] and f['new']),
           'resolved', sum(1 for f in FEATURES if f['res']))
     print('with P12 statements', sum(1 for f in FEATURES if f['_stm']), 'distinct statements', len(stm))
-    print('active requirements P2-P4 traced', len(used & set(req)), 'of', len(req))
+    print('active requirements of Parts 2, 3, 4 and 11 traced', len(used & set(req)), 'of', len(req))
     print('features without coverage outside home', sum(1 for f in FEATURES if not f['_cov']))
     nocheck = [f['id'] for f in FEATURES if f['owner'][:3] in ('P2#', 'P3#', 'P4#') and not f['_stm']]
     print('P2-P4 homed features without a P12 statement', len(nocheck), ' '.join(nocheck))
@@ -1214,7 +1881,8 @@ def main():
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1
-    outputs = {CSV_OUT: csv_text(), INC_OUT: inc_text() + '\n', COVER_OUT: cover_text()}
+    outputs = {CSV_OUT: csv_text(), INC_OUT: inc_text() + '\n', COVER_OUT: cover_text(),
+               MATRIX_CSV: matrix_csv(), MATRIX_MD: matrix_md(), MATRIX_INC: matrix_inc() + '\n'}
     if args.check:
         stale = [str(p.relative_to(ROOT)) for p, t in outputs.items()
                  if not p.exists() or p.read_text(encoding='utf-8') != t]

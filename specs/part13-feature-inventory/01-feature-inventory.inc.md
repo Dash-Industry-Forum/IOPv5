@@ -5,15 +5,19 @@ DASH feature is supported by DASH-IF IOP v5, with which constraints and exceptio
 where the text that states them is. The requirements themselves are stated only in the
 owning parts; this part points to them by anchor and does not restate them.
 
-This version is the feature inventory review of the editor's candidate (editor
-direction A of 2026-12-24: "Review the Part 13 feature inventory comprehensively. Use it
-to reconcile supported DASH features, interoperability constraints, exceptions and
-coverage across the twelve parts"). Revision 0.3 reviews the sources of Parts 1 to 12 at
-commit `758338b`, which contains Part 2 revision 0.4, Part 3 revision 0.3, Part 4 revision
-0.6 and Part 12 revision 0.8. The records use the anchors of those revisions, including
-the DASH-IF Timing Model in Part 2 and the Conversion of Live Services to VoD in Parts 2, 3
-and 4. Changes that the parts still have to make are recorded in
-`docs/editor-candidate/handoff-p13.md`.
+This part is also the living feature coverage and traceability document of IOP v5
+(editor direction A of 2026-12-24: "Review the Part 13 feature inventory comprehensively.
+Use it to reconcile supported DASH features, interoperability constraints, exceptions and
+coverage across the twelve parts"). Revision 0.4 reviews the sources of Parts 1 to 12 at
+commit `34c82df`, which contains Part 2 revision 0.5, Part 3 revision 0.4, Part 4 revision
+0.7, Part 11 revision 0.2 and Part 12 revision 0.9. It assigns every feature to an
+authoritative part, an external specification, the category "not supported" or a future
+enhancement ([[#feature-assignments]]), traces each feature to requirement identifiers and
+Part 12 statements with a coverage verdict ([[#coverage-matrix]]), and records the
+consistency review of all records ([[#consistency-review]]). The procedure that keeps the
+inventory current is in [[#maintenance-workflow]]. Changes that the parts still have to make
+are recorded in `docs/editor-candidate/handoff-p13.md` and
+`docs/editor-candidate/c10/feature-coverage-report.md`.
 
 The inventory uses the feature structure of the MPD schema of ISO/IEC 23009-1 (6th
 edition, 2026) as its backbone, and adds addressing modes, profiles, descriptor and event
@@ -63,7 +67,10 @@ Each record of [[#feature-inventory]] has these fields:
   <dd>The IOP v5 support status, see [[#support-status]].</dd>
 
   <dt>Home</dt>
-  <dd>The owning part and the anchor of the clause that states the main constraints, or "none" if no part has text.</dd>
+  <dd>The owning part and the anchor of the clause that states the main constraints. For a feature assigned to an external specification, the IOP v5 clause that points to it; "none" if no part has text.</dd>
+
+  <dt>Assignment</dt>
+  <dd>Exactly one of: an IOP v5 part (the home clause is authoritative), an external specification (named with its edition, or "edition to be verified"), not supported in IOP v5 (with a one-line rationale), or future enhancement (with the target part and work item). See [[#coverage-matrix]].</dd>
 
   <dt>Constraints and exceptions</dt>
   <dd>A short summary with the anchors of the clauses that state the constraints, and any CMAF exception or exclusion of Part 2.</dd>
@@ -84,8 +91,13 @@ Each record of [[#feature-inventory]] has these fields:
     <tr><td>supported<td>IOP v5 uses the feature as ISO/IEC 23009-1 or the referenced specification defines it, with no or only general constraints.
     <tr><td>constrained<td>IOP v5 permits the feature with restrictions or additions beyond ISO/IEC 23009-1.
     <tr><td>excluded<td>IOP v5 forbids the feature, explicitly or by allowing only other options.
-    <tr><td>not addressed<td>No IOP v5 part has text on the feature. A client or service that uses it relies on ISO/IEC 23009-1 alone; interoperability is not described by DASH-IF.
+    <tr><td>not addressed<td>No IOP v5 part has text on the feature. A client or service that uses it relies on ISO/IEC 23009-1 alone; interoperability is not described by DASH-IF. Each such feature is assigned as not supported or as a future enhancement ([[#feature-assignments]]).
 </table>
+
+A requirement stated by an IOP v5 part, including a recommendation ("should"), is a
+restriction or addition in the sense of "constrained". A feature that an IOP v5 part only
+points to, without a requirement of its own or with a requirement that only delegates to the
+referenced specification ("as specified in"), is "supported".
 
 ## CMAF assumption ## {#cmaf-assumption}
 
@@ -164,8 +176,8 @@ reflects the text of each part at the reviewed commit.
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html">Part 11 — Additional Functionalities</a></td>
-      <td>Placeholders for trick modes, thumbnail tracks, specific metadata tracks.</td>
-      <td>No substantive text yet.</td>
+      <td>Trick modes and thumbnail tracks; the boundary with Part 10 for metadata tracks; MPD Patch, CMCD, Content Steering, URL query and header parameters, MPD anchors and restart by reference.</td>
+      <td>Trick modes, thumbnail tracks; IOP v5 pointers to the external specifications of the functionalities by reference.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part12-conformance-reference-tools.html">Part 12 — Conformance and Reference Tools</a></td>
@@ -195,13 +207,13 @@ table gives their status in IOP v5.
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/cmcd"><code>specs/cmcd</code></a></td>
       <td>Common Media Client Data (CMCD).</td>
       <td><a href="#feature-cmcd"><code>cmcd</code></a></td>
-      <td>No IOP v5 text.</td>
+      <td>By reference to CTA-5004 (<a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#cmcd">Part 11</a>).</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/content-steering"><code>specs/content-steering</code></a></td>
       <td>Content Steering.</td>
       <td><a href="#feature-content-steering"><code>content-steering</code></a></td>
-      <td>No IOP v5 text.</td>
+      <td>By reference to ETSI TS 103 998 (<a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#content-steering">Part 11</a>).</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/l3d"><code>specs/l3d</code></a></td>
@@ -225,13 +237,13 @@ table gives their status in IOP v5.
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/mpd-patch"><code>specs/mpd-patch</code></a></td>
       <td>MPD Patching.</td>
       <td><a href="#feature-mpd-patching"><code>mpd-patching</code></a></td>
-      <td>Not covered; a note in Part 4 says so.</td>
+      <td>Not profiled; by reference to ISO/IEC 23009-1 with one requirement (<a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#mpd-patch">Part 11</a>).</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/varsub"><code>specs/varsub</code></a></td>
       <td>MPD Variable Substitution.</td>
       <td><a href="#feature-varsub"><code>varsub</code></a></td>
-      <td>No IOP v5 text.</td>
+      <td>By reference to the ISO/IEC 23009-1 flexible insertion of URL parameters (<a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#url-parameters">Part 11</a>).</td>
     </tr>
   </tbody>
 </table>
