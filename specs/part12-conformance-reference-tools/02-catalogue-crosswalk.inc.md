@@ -11,14 +11,14 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
   <thead>
     <tr><th>Statements of<th>Agreed<th>Editor-resolved<th>Experimental<th>Retired<th>Total
   <tbody>
-    <tr><td>Part 2<td>102<td>47<td>5<td>7<td>161
-    <tr><td>Part 3<td>21<td>7<td>1<td>17<td>46
-    <tr><td>Part 4<td>243<td>11<td>0<td>17<td>271
+    <tr><td>Part 2<td>98<td>51<td>5<td>7<td>161
+    <tr><td>Part 3<td>18<td>10<td>1<td>17<td>46
+    <tr><td>Part 4<td>202<td>25<td>27<td>17<td>271
     <tr><td>Part 5<td>0<td>0<td>7<td>0<td>7
     <tr><td>Part 7<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 8<td>0<td>0<td>5<td>0<td>5
     <tr><td>Part 9<td>0<td>0<td>6<td>0<td>6
-    <tr><td><b>All</b><td>366<td>65<td>30<td>41<td>502
+    <tr><td><b>All</b><td>318<td>86<td>57<td>41<td>502
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-coverage">A.2 Coverage by the DASH-IF Conformance Software and dashcheck</h3>
@@ -30,9 +30,9 @@ A tool covers a statement here when its campaign 8 mapping is <i>covered</i> or 
   <thead>
     <tr><th>Class<th>Statements<th>Both tools<th>Conformance Software only<th>dashcheck only<th>Neither<th>Outside automated validation<th>Not assessed<th>Conformance executed<th>dashcheck executed<th>Verified by a tool
   <tbody>
-    <tr><td>agreed<td>366<td>73<td>4<td>9<td>69<td>152<td>59<td>72<td>57<td>5
-    <tr><td>editor-resolved<td>65<td>9<td>1<td>4<td>2<td>11<td>38<td>6<td>7<td>0
-    <tr><td>experimental<td>30<td>0<td>0<td>0<td>0<td>4<td>26<td>0<td>0<td>0
+    <tr><td>agreed<td>318<td>63<td>3<td>9<td>67<td>120<td>56<td>62<td>49<td>4
+    <tr><td>editor-resolved<td>86<td>19<td>2<td>4<td>4<td>16<td>41<td>16<td>15<td>1
+    <tr><td>experimental<td>57<td>0<td>0<td>0<td>0<td>31<td>26<td>0<td>0<td>0
     <tr><td><b>All active</b><td>461<td>82<td>5<td>13<td>71<td>167<td>123<td>78<td>64<td>5
 </table>
 
@@ -64,7 +64,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-2-CLI-01<td>1<td>P2-R007<td>client<td>X<td>error<td>o<td>o<td><td><td>retired
     <tr><td>P12-2-CLI-02<td>1<td>P2-R009<td>client<td>A<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-2-CLI-03<td>1<td>P2-R011<td>client<td>A<td>error<td>o<td>o<td><td><td>
-    <tr><td>P12-2-CLI-04<td>2<td>P2-R017<td>client<td>A<td>error<td>o<td>o<td><td><td>
+    <tr><td>P12-2-CLI-04<td>2<td>P2-R017<td>client<td>E C<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-2-CLI-05<td>2<td>P2-R027<td>client<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-2-CLI-06<td>1<td>P2-R028<td>client<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-2-CLI-07<td>1<td>P2-R069<td>client<td>A<td>error<td>o<td>o<td><td><td>
@@ -102,7 +102,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-2-MAN-11<td>2<td>P2-R127<td>manual<td>E C<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-2-MPD-01<td>1<td>P2-R004<td>mpd<td>A<td>error<td>p+<td>p+<td>1 agree, 0 disagree, 1<td><td>
     <tr><td>P12-2-MPD-02<td>1<td>P2-R010<td>mpd<td>A<td>error<td>p+<td>p+<td>0 agree, 2 disagree, 2<td>CS#789<td>
-    <tr><td>P12-2-MPD-03<td>2<td>P2-R012<td>mpd<td>A<td>error<td>p+<td>p<td><td><td>
+    <tr><td>P12-2-MPD-03<td>2<td>P2-R012<td>mpd<td>E C<td>error<td>p+<td>p<td><td><td>
     <tr><td>P12-2-MPD-04<td>1<td>P2-R013<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-05<td>1<td>P2-R014<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-06<td>1<td>P2-R015<td>mpd<td>A<td>permission<td>m+<td>m+<td>0 agree, 1 disagree, 1<td>CS#789<td>
@@ -127,7 +127,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-2-MPD-25<td>1<td>P2-R047<td>mpd<td>A<td>error<td>m+<td>m<td><td><td>
     <tr><td>P12-2-MPD-26<td>1<td>P2-R048<td>mpd<td>A<td>error<td>p+<td>c+<td><td><td>
     <tr><td>P12-2-MPD-27<td>1<td>P2-R068<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-28<td>3<td>P2-R106<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-28<td>3<td>P2-R106<td>mpd<td>E F<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-29<td>1<td>P2-R110<td>mpd<td>E A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-30<td>1<td>P2-R111<td>mpd<td>A<td>error<td>p<td>p<td><td><td>
     <tr><td>P12-2-MPD-31<td>1<td>P2-R112<td>mpd<td>A<td>error<td>c+<td>c<td><td><td>
@@ -152,7 +152,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-2-MPD-50<td>1<td>P2-R147<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-51<td>1<td>P2-R148<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-52<td>1<td>P2-R149<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-53<td>1<td>P2-R159<td>mpd<td>A<td>permission<td>c+<td>c+<td><td><td>
+    <tr><td>P12-2-MPD-53<td>1<td>P2-R159<td>mpd<td>E E<td>permission<td>c+<td>c+<td><td><td>
     <tr><td>P12-2-MPD-54<td>2<td>P2-R160<td>mpd<td>A<td>error<td>p+<td>p+<td>2 agree, 3 disagree, 6<td>CS#791 CS#772<td>
     <tr><td>P12-2-MPD-55<td>1<td>P2-R163<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-2-MPD-56<td>1<td>P2-R165<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
@@ -240,7 +240,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-3-MPD-09<td>2<td>P3-R013<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-3-MPD-10<td>1<td>P3-R014<td>mpd<td>X<td>error<td>p<td>p<td><td><td>retired
     <tr><td>P12-3-MPD-11<td>1<td>P3-R015<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-3-MPD-12<td>2<td>P3-R020<td>mpd<td>A<td>error<td>p+<td>p+<td>0 agree, 3 disagree, 3<td>CS#789<td>
+    <tr><td>P12-3-MPD-12<td>2<td>P3-R020<td>mpd<td>E F<td>error<td>p+<td>p+<td>0 agree, 3 disagree, 3<td>CS#789<td>
     <tr><td>P12-3-MPD-13<td>2<td>P3-R023<td>mpd<td>E F<td>error<td>m<td>p<td><td><td>
     <tr><td>P12-3-MPD-14<td>1<td>P3-R027<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-3-MPD-15<td>3<td>P3-R028<td>mpd<td>E F<td>error<td>p+<td>m<td>0 agree, 0 disagree, 1<td><td>
@@ -257,14 +257,14 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-3-SEG-04<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-12
     <tr><td>P12-3-SEG-05<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-13
     <tr><td>P12-3-SEG-06<td>3<td>P3-R019<td>segment<td>A<td>error<td>p<td>p<td><td><td>
-    <tr><td>P12-3-SEG-07<td>2<td>P3-R016<td>segment<td>A<td>error<td>p+<td>p+<td><td>CS#790<td>
+    <tr><td>P12-3-SEG-07<td>2<td>P3-R016<td>segment<td>E F<td>error<td>p+<td>p+<td><td>CS#790<td>
     <tr><td>P12-3-SEG-08<td>1<td>P3-R030<td>segment<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-SEG-09<td>1<td>P3-R040<td>segment<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-SEG-10<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-SEG-11<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-SEG-12<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-SEG-13<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-XV-01<td>2<td>P3-R017 P3-R021<td>cross<td>A<td>error<td>c+<td>c+<td><td>CS#787<td>
+    <tr><td>P12-3-XV-01<td>2<td>P3-R017 P3-R021<td>cross<td>E F<td>error<td>c+<td>c+<td><td>CS#787<td>
     <tr><td>P12-3-XV-02<td>1<td>-<td>cross<td>X<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-3-XV-03<td>1<td>P3-R007<td>cross<td>X<td>error<td>m<td>m<td><td><td>retired
     <tr><td>P12-3-XV-04<td>1<td>P3-R024<td>cross<td>E F<td>warning<td>p<td>p<td><td><td>
@@ -276,7 +276,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-CLI-06<td>1<td>P4-R028<td>client<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-07<td>1<td>P4-R029<td>client<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-08<td>1<td>P4-R031<td>client<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-CLI-09<td>2<td>P4-R035<td>client<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-CLI-09<td>2<td>P4-R035<td>client<td>E G<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-10<td>1<td>P4-R036<td>client<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-11<td>1<td>P4-R038<td>client<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-12<td>1<td>P4-R051<td>client<td>A<td>warning<td>o<td>o<td><td><td>
@@ -286,9 +286,9 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-CLI-16<td>2<td>P4-R056<td>client<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-17<td>1<td>P4-R059<td>client<td>A<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-18<td>1<td>P4-R065<td>client<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-CLI-19<td>2<td>P4-R066<td>client<td>A<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-CLI-19<td>2<td>P4-R066<td>client<td>E E<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-20<td>1<td>P4-R067<td>client<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-CLI-21<td>2<td>P4-R068<td>client<td>A<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-CLI-21<td>2<td>P4-R068<td>client<td>E E<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-22<td>1<td>P4-R069<td>client<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-23<td>1<td>P4-R131<td>client<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-24<td>1<td>P4-R132<td>client<td>A<td>permission<td>o<td>o<td><td><td>
@@ -341,43 +341,43 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-CLI-71<td>1<td>P4-R267<td>client<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-72<td>1<td>P4-R268<td>client<td>E G<td>warning<td>o<td>o<td><td><td>retired
     <tr><td>P12-4-CLI-73<td>1<td>P4-R269<td>client<td>A<td>error<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-01<td>1<td>P4-R001<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-02<td>1<td>P4-R002<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-03<td>1<td>P4-R003<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-01<td>1<td>P4-R001<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-02<td>1<td>P4-R002<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-03<td>1<td>P4-R003<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-04<td>1<td>P4-R011<td>manual<td>A<td>permission<td>o<td>o<td><td><td>retired
-    <tr><td>P12-4-MAN-05<td>2<td>P4-R012<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-05<td>2<td>P4-R012<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-06<td>1<td>P4-R024<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-07<td>1<td>P4-R032<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-07<td>1<td>P4-R032<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-08<td>1<td>P4-R033<td>manual<td>A<td>error<td>o<td>o<td><td><td>retired
-    <tr><td>P12-4-MAN-09<td>1<td>P4-R060<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-09<td>1<td>P4-R060<td>manual<td>X<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-10<td>1<td>P4-R062<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-11<td>1<td>P4-R070<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-12<td>1<td>P4-R071<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-13<td>1<td>P4-R074<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-14<td>1<td>P4-R078<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-15<td>1<td>P4-R126<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-16<td>1<td>P4-R138<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-12<td>1<td>P4-R071<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-13<td>1<td>P4-R074<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-14<td>1<td>P4-R078<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-15<td>1<td>P4-R126<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-16<td>1<td>P4-R138<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-17<td>1<td>P4-R145<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-18<td>1<td>P4-R147<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-18<td>1<td>P4-R147<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-19<td>1<td>P4-R149<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-20<td>1<td>P4-R154<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-21<td>1<td>P4-R155<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-22<td>1<td>P4-R158<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-23<td>1<td>P4-R159<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-24<td>1<td>P4-R160<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-25<td>1<td>P4-R161<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-26<td>1<td>P4-R162<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-27<td>1<td>P4-R163<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-28<td>2<td>P4-R164<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-29<td>1<td>P4-R165<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-30<td>1<td>P4-R166<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-31<td>1<td>P4-R167<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-32<td>1<td>P4-R168<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-33<td>1<td>P4-R169<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-34<td>1<td>P4-R170<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-35<td>1<td>P4-R171<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-36<td>1<td>P4-R172<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-37<td>1<td>P4-R173<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-23<td>1<td>P4-R159<td>manual<td>X<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-24<td>1<td>P4-R160<td>manual<td>X<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-25<td>1<td>P4-R161<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-26<td>1<td>P4-R162<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-27<td>1<td>P4-R163<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-28<td>2<td>P4-R164<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-29<td>1<td>P4-R165<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-30<td>1<td>P4-R166<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-31<td>1<td>P4-R167<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-32<td>1<td>P4-R168<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-33<td>1<td>P4-R169<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-34<td>1<td>P4-R170<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-35<td>1<td>P4-R171<td>manual<td>X<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-36<td>1<td>P4-R172<td>manual<td>X<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-37<td>1<td>P4-R173<td>manual<td>X<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-38<td>1<td>P4-R178<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-39<td>1<td>P4-R180<td>manual<td>A<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-40<td>1<td>P4-R185<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
@@ -390,7 +390,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-MAN-47<td>1<td>P4-R207<td>manual<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-48<td>1<td>P4-R213<td>manual<td>A<td>error<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-49<td>1<td>P4-R218<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-4-MAN-50<td>2<td>P4-R219<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MAN-50<td>2<td>P4-R219<td>manual<td>E E<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-51<td>1<td>P4-R220<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-52<td>1<td>P4-R221<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-53<td>1<td>P4-R222<td>manual<td>A<td>warning<td>o<td>o<td><td><td>
@@ -409,21 +409,21 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-MPD-06<td>1<td>P4-R013<td>mpd<td>A<td>error<td>p+<td>p+<td><td><td>
     <tr><td>P12-4-MPD-07<td>1<td>P4-R014<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-MPD-08<td>1<td>P4-R015<td>mpd<td>A<td>error<td>c+*<td>c+*<td>4 agree, 0 disagree, 4<td>CS#793<td>
-    <tr><td>P12-4-MPD-09<td>2<td>P4-R017<td>mpd<td>A<td>error<td>p+<td>p+<td><td>CS#789<td>
+    <tr><td>P12-4-MPD-09<td>2<td>P4-R017<td>mpd<td>E G<td>error<td>p+<td>p+<td><td>CS#789<td>
     <tr><td>P12-4-MPD-10<td>1<td>P4-R018<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-4-MPD-11<td>1<td>P4-R019<td>mpd<td>A<td>permission<td>m+<td>m+<td>2 agree, 1 disagree, 3<td><td>
-    <tr><td>P12-4-MPD-12<td>4<td>P4-R020<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-12<td>4<td>P4-R020<td>mpd<td>E D<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-MPD-13<td>1<td>P4-R027<td>mpd<td>A<td>error<td>m<td>p+<td><td><td>
     <tr><td>P12-4-MPD-14<td>1<td>P4-R030<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-4-MPD-15<td>1<td>P4-R058<td>mpd<td>A<td>error<td>p+<td>p+<td>1 agree, 1 disagree, 2<td><td>
     <tr><td>P12-4-MPD-16<td>1<td>P4-R061<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-17<td>3<td>P4-R063<td>mpd<td>A<td>error<td>p+<td>c+<td><td><td>
+    <tr><td>P12-4-MPD-17<td>3<td>P4-R063<td>mpd<td>E E<td>error<td>p+<td>c+<td><td><td>
     <tr><td>P12-4-MPD-18<td>1<td>P4-R072<td>mpd<td>A<td>warning<td>c+<td>c+<td><td><td>
     <tr><td>P12-4-MPD-19<td>1<td>P4-R073<td>mpd<td>A<td>error<td>p+<td>p+<td><td><td>
     <tr><td>P12-4-MPD-20<td>1<td>P4-R075<td>mpd<td>A<td>error<td>c+<td>c+<td><td><td>
     <tr><td>P12-4-MPD-21<td>1<td>P4-R076<td>mpd<td>A<td>permission<td>c+<td>m<td><td><td>
     <tr><td>P12-4-MPD-22<td>1<td>P4-R077<td>mpd<td>A<td>error<td>c+<td>c+<td><td><td>
-    <tr><td>P12-4-MPD-23<td>2<td>P4-R079<td>mpd<td>A<td>permission<td>c+<td>m<td><td><td>
+    <tr><td>P12-4-MPD-23<td>2<td>P4-R079<td>mpd<td>E G<td>permission<td>c+<td>m<td><td><td>
     <tr><td>P12-4-MPD-24<td>1<td>P4-R080<td>mpd<td>A<td>permission<td>p+<td>m<td><td><td>
     <tr><td>P12-4-MPD-25<td>1<td>P4-R081<td>mpd<td>A<td>error<td>p+<td>p+<td>1 agree, 1 disagree, 2<td><td>
     <tr><td>P12-4-MPD-26<td>1<td>P4-R082<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
@@ -436,14 +436,14 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-MPD-33<td>1<td>P4-R091<td>mpd<td>A<td>error<td>m+<td>m<td><td><td>
     <tr><td>P12-4-MPD-34<td>1<td>P4-R092<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-4-MPD-35<td>1<td>P4-R093<td>mpd<td>A<td>warning<td>m+<td>m<td>1 agree, 1 disagree, 2<td>CS#791<td>
-    <tr><td>P12-4-MPD-36<td>3<td>P4-R094<td>mpd<td>A<td>error<td>c+*<td>c+*<td>6 agree, 13 disagree, 21<td><td>
+    <tr><td>P12-4-MPD-36<td>3<td>P4-R094<td>mpd<td>E E<td>error<td>c+*<td>c+*<td>6 agree, 13 disagree, 21<td><td>
     <tr><td>P12-4-MPD-37<td>1<td>P4-R095<td>mpd<td>A<td>error<td>c+<td>p+<td><td><td>
     <tr><td>P12-4-MPD-38<td>1<td>P4-R096<td>mpd<td>A<td>error<td>p+<td>p+<td>0 agree, 0 disagree, 6<td><td>
     <tr><td>P12-4-MPD-39<td>1<td>P4-R097<td>mpd<td>A<td>error<td>c+<td>c+<td>0 agree, 0 disagree, 6<td><td>
     <tr><td>P12-4-MPD-40<td>2<td>P4-R098<td>mpd<td>A<td>warning<td>p+<td>m<td>0 agree, 0 disagree, 6<td><td>retired, see P12-2-MPD-68
     <tr><td>P12-4-MPD-41<td>1<td>P4-R099<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-4-MPD-42<td>1<td>P4-R100<td>mpd<td>A<td>error<td>c+<td>c<td><td><td>
-    <tr><td>P12-4-MPD-43<td>2<td>P4-R101<td>mpd<td>A<td>error<td>c+<td>c+<td>2 agree, 1 disagree, 3<td><td>
+    <tr><td>P12-4-MPD-43<td>2<td>P4-R101<td>mpd<td>E B<td>error<td>c+<td>c+<td>2 agree, 1 disagree, 3<td><td>
     <tr><td>P12-4-MPD-44<td>1<td>P4-R103<td>mpd<td>A<td>error<td>p+<td>p<td><td><td>
     <tr><td>P12-4-MPD-45<td>1<td>P4-R106<td>mpd<td>A<td>error<td>m<td>p<td><td><td>
     <tr><td>P12-4-MPD-46<td>1<td>P4-R107<td>mpd<td>A<td>error<td>c+<td>c+*<td>0 agree, 4 disagree, 4<td><td>
@@ -481,7 +481,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-MPD-78<td>1<td>P4-R256<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>retired, see P12-2-MPD-64
     <tr><td>P12-4-MPD-79<td>2<td>P4-R260<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-4-MPD-80<td>2<td>P4-R261<td>mpd<td>A<td>error<td>n<td>n<td><td>dashcheck#26<td>
-    <tr><td>P12-4-MPD-81<td>2<td>P4-R262<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
+    <tr><td>P12-4-MPD-81<td>2<td>P4-R262<td>mpd<td>E D<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-4-MPD-82<td>1<td>P4-R274<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-4-MPD-83<td>1<td>P4-R275<td>mpd<td>E G<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-4-SEG-01<td>1<td>P4-R104<td>segment<td>A<td>warning<td>c+<td>c+<td><td><td>
@@ -514,11 +514,11 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-XV-20<td>1<td>P4-R064<td>cross<td>A<td>error<td>m<td>p+<td><td><td>retired
     <tr><td>P12-4-XV-21<td>1<td>P4-R085<td>cross<td>A<td>warning<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-22<td>1<td>P4-R086<td>cross<td>A<td>warning<td>m<td>m<td><td><td>
-    <tr><td>P12-4-XV-23<td>2<td>P4-R102<td>cross<td>A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-4-XV-23<td>2<td>P4-R102<td>cross<td>E B<td>error<td>p<td>p<td><td><td>
     <tr><td>P12-4-XV-24<td>1<td>P4-R105<td>cross<td>A<td>error<td>c+<td>c<td><td><td>
     <tr><td>P12-4-XV-25<td>1<td>P4-R121<td>cross<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-26<td>1<td>P4-R174<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-27<td>2<td>P4-R175<td>cross<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-4-XV-27<td>2<td>P4-R175<td>cross<td>E D<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-28<td>1<td>P4-R181<td>cross<td>A<td>permission<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-29<td>1<td>P4-R188<td>cross<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-30<td>1<td>P4-R189<td>cross<td>A<td>error<td>n<td>n<td><td><td>
@@ -531,9 +531,9 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-XV-37<td>1<td>P4-R230<td>cross<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-38<td>1<td>P4-R236<td>cross<td>A<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-39<td>1<td>P4-R239<td>cross<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-40<td>2<td>P4-R240<td>cross<td>A<td>permission<td>n<td>n<td><td><td>
+    <tr><td>P12-4-XV-40<td>2<td>P4-R240<td>cross<td>E C<td>permission<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-41<td>1<td>P4-R255<td>cross<td>E E<td>error<td>n<td>n<td><td><td>retired, see P12-2-XV-25
-    <tr><td>P12-4-XV-42<td>1<td>P4-R257<td>cross<td>E E<td>warning<td>n<td>n<td><td><td>retired, see P12-2-SEG-04
+    <tr><td>P12-4-XV-42<td>1<td>P4-R257<td>cross<td>X E<td>warning<td>n<td>n<td><td><td>retired, see P12-2-SEG-04
     <tr><td>P12-4-XV-43<td>2<td>P4-R258<td>cross<td>E E<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-44<td>1<td>P4-R270<td>cross<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-45<td>1<td>P4-R271<td>cross<td>A<td>error<td>n<td>n<td><td><td>

@@ -473,13 +473,13 @@ requirements:
     the content described by the MPD is then valid for the MPD validity duration ([#live-mpd-snapshot-validity]).
   fingerprint: 33ae75bffefc
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 4.4.2.2
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-G/D-P2-08
+  check_basis: editor direction applied
   classification: migrated
   topic: mpd-update
-  agreement: Published DASH-IF IOP v4.3 (agreed DASH-IF text)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-G
   - D-P2-08
@@ -490,12 +490,14 @@ requirements:
   tests:
   - P4_MINIMUM_UPDATE_PERIOD_MISSING
   disposition: editor-resolved
-  rationale: 'First half is v4.3 4.4.3.1 and testable. The derivation of the last Period end as NOW +
-    MPD@minimumUpdatePeriod (v4.3 4.4.2.2) conflicts with the unlimited last Period of Timing Model 21:92
-    and P4-R005; the WG has to choose one model (D-P2-08). Resolution 2026-12-24: Rewritten: the derivation
-    of the last Period end as NOW + MPD@minimumUpdatePeriod (v4.3 4.4.2.2) is removed; the MPD validity
-    duration applies (Timing Model). The never-updated dynamic MPD without a known end is not supported
-    (note in #live-so-requirements).'
+  rationale: 'Original source v43#4.4.2.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction G: the derivation of the last Period end as NOW + MPD@minimumUpdatePeriod is replaced
+    by the MPD validity duration. First half is v4.3 4.4.3.1 and testable. The derivation of the last
+    Period end as NOW + MPD@minimumUpdatePeriod (v4.3 4.4.2.2) conflicts with the unlimited last Period
+    of Timing Model 21:92 and P4-R005; the WG has to choose one model (D-P2-08). Resolution 2026-12-24:
+    Rewritten: the derivation of the last Period end as NOW + MPD@minimumUpdatePeriod (v4.3 4.4.2.2) is
+    removed; the MPD validity duration applies (Timing Model). The never-updated dynamic MPD without a
+    known end is not supported (note in #live-so-requirements).'
   history:
   - change: 'Editor''s candidate 0.5 (2026-12-24): editor directions C, D, E, G; see docs/editor-candidate/part04-resolution-log.md'
     previous_text: Where the presentation end time is not known in advance, MPD@minimumUpdatePeriod shall
@@ -573,13 +575,13 @@ requirements:
     Set has one availability window.
   fingerprint: 014bcd39dc98
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: 21-Timing#timing-availability
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-D/P1
+  check_basis: editor direction applied
   classification: restriction
   topic: availability
-  agreement: Published DASH-IF guideline (Timing Model)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - C7
   - dir-D
@@ -591,14 +593,17 @@ requirements:
   tests:
   - P4_TIME_SHIFT_BUFFER_DIFFERS
   disposition: editor-resolved
-  rationale: 'Timing Model 21:425 (no attribute affecting the availability window on Representation level).
-    Part 2/4 reconciliation 2026-12-24: the rule for @availabilityTimeOffset and @availabilityTimeComplete
-    is Part 2 P2-R169 (shall, same effective values) and P2-R206 (should, Adaptation Set level or above).
-    Revision 0.7 (2026-12-24, campaign 9 review, docs/editor-candidate/review-fixes-p4.md): R4-12, the
-    rule was vacuous for MPD@timeShiftBufferDepth alone; it now covers the time shift buffer depth in
-    effect (MPD@timeShiftBufferDepth or an element-level @timeShiftBufferDepth of the segment information
-    or a BaseURL, 5th and 6th edition schemas), the same rule as for the availability attributes. Checked
-    by P4_TIME_SHIFT_BUFFER_DIFFERS.'
+  rationale: 'Original source tm#21-Timing#timing-availability. Editor-resolved (Part 12 review R12-03,
+    coordinator decision Q6): directions D and E and the Part 2/4 reconciliation: one time shift buffer
+    depth per Adaptation Set in effect for each Representation, instead of ''no availability attributes
+    on Representation level''. Timing Model 21:425 (no attribute affecting the availability window on
+    Representation level). Part 2/4 reconciliation 2026-12-24: the rule for @availabilityTimeOffset and
+    @availabilityTimeComplete is Part 2 P2-R169 (shall, same effective values) and P2-R206 (should, Adaptation
+    Set level or above). Revision 0.7 (2026-12-24, campaign 9 review, docs/editor-candidate/review-fixes-p4.md):
+    R4-12, the rule was vacuous for MPD@timeShiftBufferDepth alone; it now covers the time shift buffer
+    depth in effect (MPD@timeShiftBufferDepth or an element-level @timeShiftBufferDepth of the segment
+    information or a BaseURL, 5th and 6th edition schemas), the same rule as for the availability attributes.
+    Checked by P4_TIME_SHIFT_BUFFER_DIFFERS.'
   history:
   - change: 'Editor''s candidate 0.5 (2026-12-24): editor directions C, D, E, G; see docs/editor-candidate/part04-resolution-log.md'
     previous_text: Services shall not define MPD attributes that affect the availability window on the
@@ -1029,13 +1034,13 @@ requirements:
     no validity after it is retrieved ([#live-mpd-snapshot-validity]).
   fingerprint: be21ab442d03
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 4.4.3.2
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-G
+  check_basis: editor direction applied
   classification: migrated
   topic: mpd-update
-  agreement: Published DASH-IF IOP v4.3 (agreed DASH-IF text)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-G
   - D-P2-08
@@ -1044,10 +1049,12 @@ requirements:
   testability: client
   tests: []
   disposition: editor-resolved
-  rationale: 'v4.3 4.4.3.2. The client "should revalidate" is weaker than the Timing Model rule restated
-    in P4-R038 (21:568, "shall acquire a new MPD"); replace by a reference to #live-mpd-snapshot-validity.
-    Resolution 2026-12-24: Rewritten: the client ''should revalidate'' is removed; MPD@minimumUpdatePeriod
-    0 means no validity after retrieval, and P4-R038 gives the client obligation (Timing Model 21:568).'
+  rationale: 'Original source v43#4.4.3.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction G: the client ''should revalidate'' is replaced by the MPD validity rule. v4.3 4.4.3.2.
+    The client "should revalidate" is weaker than the Timing Model rule restated in P4-R038 (21:568, "shall
+    acquire a new MPD"); replace by a reference to #live-mpd-snapshot-validity. Resolution 2026-12-24:
+    Rewritten: the client ''should revalidate'' is removed; MPD@minimumUpdatePeriod 0 means no validity
+    after retrieval, and P4-R038 gives the client obligation (Timing Model 21:568).'
   history:
   - change: 'Editor''s candidate 0.5 (2026-12-24): editor directions C, D, E, G; see docs/editor-candidate/part04-resolution-log.md'
     previous_text: MPD@minimumUpdatePeriod may be set to 0 to indicate that the client should revalidate
@@ -1789,13 +1796,13 @@ requirements:
     which also specifies the client behaviour when none of the signalled methods can be used.
   fingerprint: bb9f59f7eba6
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 4.7.2
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-E/D-P2-02
+  check_basis: editor direction applied
   classification: migrated
   topic: clock-sync
-  agreement: Published DASH-IF IOP v4.3 (agreed DASH-IF text)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - C2
   - C1
@@ -1810,11 +1817,13 @@ requirements:
   - P4_UTC_TIMING_MISSING
   - P4_UTC_TIMING_SCHEME_NOT_PERMITTED
   disposition: editor-resolved
-  rationale: 'v4.3 4.7.2 "should" with six schemes. Timing Model 21:394 and Part 2 require at least one
-    UTCTiming ("shall") and Timing Model 21:402 restricts the schemes to four. D-P2-02 decides the keyword
-    and the scheme list. Resolution 2026-12-24: Rewritten to ''shall'' with the scheme list of Part 2
-    #clock-sync (D-P2-02 option a: Timing Model and Part 2). Removes contradictions C1/C2. Checked by
-    P4_UTC_TIMING_MISSING (now ERROR). Revision 0.7 (2026-12-24, campaign 9 review, docs/editor-candidate/review-fixes-p4.md):
+  rationale: 'Original source v43#4.7.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction E: ''should'' became ''shall'' for dynamic MPDs, with the Part 2 scheme list. v4.3
+    4.7.2 "should" with six schemes. Timing Model 21:394 and Part 2 require at least one UTCTiming ("shall")
+    and Timing Model 21:402 restricts the schemes to four. D-P2-02 decides the keyword and the scheme
+    list. Resolution 2026-12-24: Rewritten to ''shall'' with the scheme list of Part 2 #clock-sync (D-P2-02
+    option a: Timing Model and Part 2). Removes contradictions C1/C2. Checked by P4_UTC_TIMING_MISSING
+    (now ERROR). Revision 0.7 (2026-12-24, campaign 9 review, docs/editor-candidate/review-fixes-p4.md):
     R4-08, restricted to dynamic MPDs (the Part 2 rule); a static MPD with MPD@availabilityStartTime keeps
     the IOP v4.3 "should" (P4-R274).'
   history:
@@ -1905,13 +1914,13 @@ requirements:
     it to do so, as specified in [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync).
   fingerprint: 3f6e874583f9
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 4.7.3
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-E/D-P2-02
+  check_basis: editor direction applied
   classification: migrated
   topic: clock-sync
-  agreement: Published DASH-IF IOP v4.3 (agreed DASH-IF text)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - C3
   - dir-E
@@ -1922,11 +1931,12 @@ requirements:
   testability: client
   tests: []
   disposition: editor-resolved
-  rationale: 'Falling back to the system clock contradicts Timing Model 21:398 and Part 2 (no synchronization
-    method that is not listed in the MPD). Depends on D-P2-02. Resolution 2026-12-24: Rewritten (C3):
-    without a usable UTCTiming method the client reports to the application and uses another time source
-    only when instructed, as Part 2 #clock-sync (Timing Model 21:398) requires; the system-clock default
-    of v4.3 4.7.3 is removed.'
+  rationale: 'Original source v43#4.7.3. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction E: no system-clock fallback unless the application instructs it. Falling back to the
+    system clock contradicts Timing Model 21:398 and Part 2 (no synchronization method that is not listed
+    in the MPD). Depends on D-P2-02. Resolution 2026-12-24: Rewritten (C3): without a usable UTCTiming
+    method the client reports to the application and uses another time source only when instructed, as
+    Part 2 #clock-sync (Timing Model 21:398) requires; the system-clock default of v4.3 4.7.3 is removed.'
   history:
   - change: 'Editor''s candidate 0.5 (2026-12-24): editor directions C, D, E, G; see docs/editor-candidate/part04-resolution-log.md'
     previous_text: If the MPD does not contain any UTCTiming element, the client should acquire an accurate
@@ -1974,13 +1984,13 @@ requirements:
     so.
   fingerprint: d8b94c850a5a
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 4.7.3
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-E/D-P2-02
+  check_basis: editor direction applied
   classification: migrated
   topic: clock-sync
-  agreement: Published DASH-IF IOP v4.3 (agreed DASH-IF text)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-E
   - D-P2-02
@@ -1991,10 +2001,12 @@ requirements:
   testability: client
   tests: []
   disposition: editor-resolved
-  rationale: 'v4.3 4.7.3 ''should'' use one announced method, weaker than Timing Model 21:396 and Part
-    2 (''shall synchronize''). Part 2/4 reconciliation 2026-12-24: for dynamic presentations the Part
-    2 ''shall'' is referenced; the ''should'' is kept only for static presentations with MPD@availabilityStartTime,
-    which Part 2 does not cover.'
+  rationale: 'Original source v43#4.7.3. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction E and the Part 2/4 reconciliation: the Part 2 ''shall'' applies to dynamic presentations,
+    the ''should'' only to static presentations with MPD@availabilityStartTime. v4.3 4.7.3 ''should''
+    use one announced method, weaker than Timing Model 21:396 and Part 2 (''shall synchronize''). Part
+    2/4 reconciliation 2026-12-24: for dynamic presentations the Part 2 ''shall'' is referenced; the ''should''
+    is kept only for static presentations with MPD@availabilityStartTime, which Part 2 does not cover.'
   history:
   - change: 'Part 2/4 reconciliation (2026-12-24): general rule referenced in Part 2; see docs/editor-candidate/p2-p4-consistency.md'
     previous_text: If the MPD contains one or more UTCTiming elements, the client should use at least
@@ -2280,14 +2292,13 @@ requirements:
   text: 'The Latency element may also contain one or both of the following parameters:'
   fingerprint: cce7062c545b
   source:
-    id: r8
-    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
-    locator: LL037
-  check_basis: change request text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-G
+  check_basis: editor direction applied
   classification: migrated
   topic: service-description
-  agreement: Change request r8, cover status Agreed; approving body beyond the Live Task Force and IPR
-    review not recorded
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - P11
   - dir-G
@@ -2295,9 +2306,11 @@ requirements:
   testability: not-testable
   tests: []
   disposition: editor-resolved
-  rationale: 'Identical to r8; "one of" @max and @min conflicts with r8 Table 3 and the example MPD, which
-    use both (defects.md). Resolution 2026-12-24: ''one of'' corrected to ''one or both of'' (@max and
-    @min are independent in ISO/IEC 23009-1 Annex K and r8 Table 2).'
+  rationale: 'Original source r8#LL037. Editor-resolved (Part 12 review R12-03, coordinator decision Q6):
+    direction G (r8 contradictions resolved): ''one of'' @max and @min became ''one or both of''. Identical
+    to r8; "one of" @max and @min conflicts with r8 Table 3 and the example MPD, which use both (defects.md).
+    Resolution 2026-12-24: ''one of'' corrected to ''one or both of'' (@max and @min are independent in
+    ISO/IEC 23009-1 Annex K and r8 Table 2).'
   history:
   - change: 'Editor''s candidate 0.5 (2026-12-24): editor directions C, D, E, G; see docs/editor-candidate/part04-resolution-log.md'
     previous_text: 'The Latency element may also contain one of the following parameters:'
@@ -2725,14 +2738,13 @@ requirements:
     reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time).
   fingerprint: 28f0ed9f85b8
   source:
-    id: r8
-    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
-    locator: LL054
-  check_basis: change request text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-E/D-T-01
+  check_basis: editor direction applied
   classification: restriction
   topic: prft
-  agreement: Change request r8, cover status Agreed; approving body beyond the Live Task Force and IPR
-    review not recorded
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - I-3
   - D-T-01
@@ -2744,11 +2756,14 @@ requirements:
   - P4_LL_PRFT_MAPPING_DIFFERS
   - P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION
   disposition: editor-resolved
-  rationale: 'r8 9.X.4.3 (also r8 Table 3, LL219). Resolution 2026-12-24 (D-T-01 option 1, register I-3):
-    on the Adaptation Set, or on every Representation with the same @type and mapping. Part 2/4 reconciliation
-    2026-12-24: the placement rule is Part 2 P2-R175 and is referenced; Part 4 keeps ''at least one''.
-    Checked by P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION and P4_LL_PRFT_MAPPING_DIFFERS (warning above the
-    2 ms working tolerance of D-T-03, as in the Part 2 validator, until the tolerance is agreed).'
+  rationale: 'Original source r8#LL054. Editor-resolved (Part 12 review R12-03, coordinator decision Q6):
+    direction E, D-T-01 option 1 (I-3): ProducerReferenceTime on the Adaptation Set or on every Representation
+    with the same mapping. r8 9.X.4.3 (also r8 Table 3, LL219). Resolution 2026-12-24 (D-T-01 option 1,
+    register I-3): on the Adaptation Set, or on every Representation with the same @type and mapping.
+    Part 2/4 reconciliation 2026-12-24: the placement rule is Part 2 P2-R175 and is referenced; Part 4
+    keeps ''at least one''. Checked by P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION and P4_LL_PRFT_MAPPING_DIFFERS
+    (warning above the 2 ms working tolerance of D-T-03, as in the Part 2 validator, until the tolerance
+    is agreed).'
   history:
   - change: 'Editor''s candidate 0.5 (2026-12-24): editor directions C, D, E, G; see docs/editor-candidate/part04-resolution-log.md'
     previous_text: 'It shall include at least one ProducerReferenceTime element with the following constraints:'
@@ -2951,14 +2966,13 @@ requirements:
   text: 'One of the two shall be present:'
   fingerprint: a0a1494f4730
   source:
-    id: r8
-    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
-    locator: LL062
-  check_basis: change request text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-B/P3
+  check_basis: editor direction applied
   classification: restriction
   topic: segment-timing
-  agreement: Change request r8, cover status Agreed; approving body beyond the Live Task Force and IPR
-    review not recorded
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - C8
   - dir-B
@@ -2970,10 +2984,11 @@ requirements:
   tests:
   - P4_LL_ADDRESSING
   disposition: editor-resolved
-  rationale: 'Restored from r8 9.X.4.3 item 3. "$Number$ and $Time$" requires both variables in one template,
-    which Part 2 ("Either the $Time$ or $Number$") does not allow; P3 asks to change "and" to "or". Mode
-    rules depend on D-P2-07. Resolution 2026-12-24: ''$Number$ and $Time$'' corrected to ''or'' (P3; r8
-    elsewhere and Part 2 addressing). Checked by P4_LL_ADDRESSING.'
+  rationale: 'Original source r8#LL062. Editor-resolved (Part 12 review R12-03, coordinator decision Q6):
+    direction B: ''$Number$ and $Time$'' of r8 became ''or''. Restored from r8 9.X.4.3 item 3. "$Number$
+    and $Time$" requires both variables in one template, which Part 2 ("Either the $Time$ or $Number$")
+    does not allow; P3 asks to change "and" to "or". Mode rules depend on D-P2-07. Resolution 2026-12-24:
+    ''$Number$ and $Time$'' corrected to ''or'' (P3; r8 elsewhere and Part 2 addressing). Checked by P4_LL_ADDRESSING.'
 - id: P4-R102
   file: specs/part04-live-low-latency/02-low-latency.inc.md
   line: 268
@@ -2987,14 +3002,13 @@ requirements:
     2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing).
   fingerprint: 49eb178448b8
   source:
-    id: r8
-    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
-    locator: LL065
-  check_basis: change request text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-B/P4
+  check_basis: editor direction applied
   classification: migrated
   topic: segment-timing
-  agreement: Change request r8, cover status Agreed; approving body beyond the Live Task Force and IPR
-    review not recorded
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-B
   - P4
@@ -3002,11 +3016,13 @@ requirements:
   testability: not-testable
   tests: []
   disposition: editor-resolved
-  rationale: 'Weakened from r8 9.X.4.3 item 4, which refers to v4.3 4.11.3.7 (most likely 4.11.3.4). Without
-    that reference there is no measurable limit; Part 2 has only an advisement of 50 %. Resolution 2026-12-24:
-    P4: the measurable limit is that of Part 2 (simple addressing tolerance, explicit addressing exact
-    durations); the r8 reference to v4.3 4.11.3.x is replaced by Part 2 references. Part 2 anchor for
-    the tolerance requested in handoff H-4.'
+  rationale: 'Original source r8#LL065. Editor-resolved (Part 12 review R12-03, coordinator decision Q6):
+    direction B: the variation limit is that of Part 2 simple and explicit addressing (r8: ''indicated
+    in the MPD''). Weakened from r8 9.X.4.3 item 4, which refers to v4.3 4.11.3.7 (most likely 4.11.3.4).
+    Without that reference there is no measurable limit; Part 2 has only an advisement of 50 %. Resolution
+    2026-12-24: P4: the measurable limit is that of Part 2 (simple addressing tolerance, explicit addressing
+    exact durations); the r8 reference to v4.3 4.11.3.x is replaced by Part 2 references. Part 2 anchor
+    for the tolerance requested in handoff H-4.'
   history:
   - change: 'Editor''s candidate 0.5 (2026-12-24): editor directions C, D, E, G; see docs/editor-candidate/part04-resolution-log.md'
     previous_text: The segment duration shall not vary more than indicated in the MPD.
@@ -5038,13 +5054,13 @@ requirements:
     be later than PUBT.
   fingerprint: 2f3df372fd08
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 4.3.6
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-D
+  check_basis: editor direction applied
   classification: migrated
   topic: availability
-  agreement: Published DASH-IF IOP v4.3 (agreed DASH-IF text)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-G
   - dir-D
@@ -5053,11 +5069,13 @@ requirements:
   tests:
   - P4_LIVE_EDGE_TIMELINE
   disposition: editor-resolved
-  rationale: 'v4.3 4.3.6: last S element with non-negative @r straddles the publish time. Revision 0.7
-    (2026-12-24, campaign 9 review, docs/editor-candidate/review-fixes-p4.md): R4-01, the rule uses the
-    adjusted Segment availability start time (SAST minus the effective @availabilityTimeOffset), so that
-    it also holds for chunked availability; equal to v4.3 without an offset. Limited to the Period that
-    contains PUBT. Checked by P4_LIVE_EDGE_TIMELINE.'
+  rationale: 'Original source v43#4.3.6. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction D and review fix R4-01: the live-edge rule uses the adjusted Segment availability start
+    time (effective @availabilityTimeOffset). v4.3 4.3.6: last S element with non-negative @r straddles
+    the publish time. Revision 0.7 (2026-12-24, campaign 9 review, docs/editor-candidate/review-fixes-p4.md):
+    R4-01, the rule uses the adjusted Segment availability start time (SAST minus the effective @availabilityTimeOffset),
+    so that it also holds for chunked availability; equal to v4.3 without an offset. Limited to the Period
+    that contains PUBT. Checked by P4_LIVE_EDGE_TIMELINE.'
   history:
   - change: Revision 0.7 review fixes (campaign 9 REVIEW-P4, docs/editor-candidate/review-fixes-p4.md)
     previous_text: If a Representation uses a SegmentTimeline whose last S element has a non-negative
@@ -6252,13 +6270,13 @@ requirements:
     is lost rather than requested too early.
   fingerprint: 5802413e468a
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 4.8.5
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-E/D-P2-02
+  check_basis: editor direction applied
   classification: migrated
   topic: availability
-  agreement: Published DASH-IF IOP v4.3 (agreed DASH-IF text)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-G
   - dir-E
@@ -6268,9 +6286,12 @@ requirements:
   testability: not-testable
   tests: []
   disposition: editor-resolved
-  rationale: 'v4.3 4.8.5 Date header. Revision 0.7 (2026-12-24, campaign 9 review, docs/editor-candidate/review-fixes-p4.md):
-    R4-09, the condition "Unless a UTCTiming element is provided" is dropped because UTCTiming is mandatory
-    (P4-R063); the Date header is generated from the clock of the Segment availability times.'
+  rationale: 'Original source v43#4.8.5. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): review fix R4-09 following direction E (UTCTiming mandatory): the Date header is generated from
+    the availability clock without condition. v4.3 4.8.5 Date header. Revision 0.7 (2026-12-24, campaign
+    9 review, docs/editor-candidate/review-fixes-p4.md): R4-09, the condition "Unless a UTCTiming element
+    is provided" is dropped because UTCTiming is mandatory (P4-R063); the Date header is generated from
+    the clock of the Segment availability times.'
   history:
   - change: Revision 0.7 review fixes (campaign 9 REVIEW-P4, docs/editor-candidate/review-fixes-p4.md)
     previous_text: Unless a UTCTiming element is provided in the MPD, the Date header of the response
@@ -6847,13 +6868,13 @@ requirements:
     this change may be made at the same time as step 1.
   fingerprint: 2f6b03303229
   source:
-    id: l2v
-    document: DASH-IF feature Conversion of Live Services to VoD (live2vod, commit 5618939; https://dashif.org/DASH-IF-IOP/live2vod/)
-    locator: live2vod_content-offering-transition
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-C
+  check_basis: editor direction applied
   classification: migrated
   topic: live-to-vod
-  agreement: Pre-published DASH-IF feature (live2vod)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-C
   - D-P3-06
@@ -6861,7 +6882,10 @@ requirements:
   testability: mpd-dynamic
   tests: []
   disposition: editor-resolved
-  rationale: 'Reconciles live2vod with the Timing Model MPD update constraints: in-place type change keeping
+  rationale: 'Original source l2v#live2vod_content-offering-transition. Editor-resolved (Part 12 review
+    R12-03, coordinator decision Q6): direction C (live2vod reconciled with the MPD update constraints)
+    and review fix R4-06: the in-place type change also requires that no Segment has left the time shift
+    buffer. Reconciles live2vod with the Timing Model MPD update constraints: in-place type change keeping
     the Period structure only with first Period@start 0 and AST at the start. Revision 0.7 (2026-12-24,
     campaign 9 review, docs/editor-candidate/review-fixes-p4.md): R4-06, condition added that no Segment
     has left the time shift buffer (Timing Model 21:657: expired content cannot become available again
@@ -7537,14 +7561,13 @@ requirements:
     only for each BaseURL that can be used to request the Segments.'
   fingerprint: 8d1b3a1ddd64
   source:
-    id: r8
-    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
-    locator: LL078
-  check_basis: change request text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-D/P1
+  check_basis: editor direction applied
   classification: migrated
   topic: chunked
-  agreement: Change request r8, cover status Agreed; approving body beyond the Live Task Force and IPR
-    review not recorded
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-D
   - P1
@@ -7554,10 +7577,12 @@ requirements:
   tests:
   - P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET
   disposition: editor-resolved
-  rationale: 'r8 item 5 ''should be present on Adaptation Set level'' and #41 option iii (single level).
-    Checked by P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET (WARNING). Revision 0.7 (2026-12-24, campaign
-    9 review, docs/editor-candidate/review-fixes-p4.md): R4-14, "on the Adaptation Set level or above,
-    including the low-latency BaseURL", one element per BaseURL path, as Part 2 #availability-time-offset.'
+  rationale: 'Original source r8#LL078. Editor-resolved (Part 12 review R12-03, coordinator decision Q6):
+    direction D (#41 option iii) and review fix R4-14: Adaptation Set level or above including the low-latency
+    BaseURL, one element per BaseURL path. r8 item 5 ''should be present on Adaptation Set level'' and
+    #41 option iii (single level). Checked by P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET (WARNING). Revision
+    0.7 (2026-12-24, campaign 9 review, docs/editor-candidate/review-fixes-p4.md): R4-14, "on the Adaptation
+    Set level or above, including the low-latency BaseURL", one element per BaseURL path, as Part 2 #availability-time-offset.'
   history:
   - change: Revision 0.7 review fixes (campaign 9 REVIEW-P4, docs/editor-candidate/review-fixes-p4.md)
     previous_text: '@availabilityTimeOffset and @availabilityTimeComplete should be signalled on the SegmentTemplate

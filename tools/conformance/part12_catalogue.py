@@ -68,7 +68,7 @@ CURATED = ["proposed_statement_id", "part", "requirement_id", "iopv5_clause", "i
            "mapping_note", "proposed_part12_row"]
 ADDED = ["statement_state", "statement_rev", "requirement_state", "requirement_fingerprint",
          "part_revision", "severity", "direction", "class_override", "class_reason", "replaced_by",
-         "retired_because", "revision_note", "feature_ids", "title"]
+         "retired_because", "revision_note", "feature_ids", "title", "revision_basis"]
 COLUMNS = CURATED + ADDED
 
 KIND_PREFIX = {"mpd": "MPD", "segment": "SEG", "cross": "XV", "client": "CLI", "manual": "MAN"}
@@ -444,6 +444,10 @@ def rule_check(rows: list[dict]) -> list[str]:
                 errs.append(f"{sid}: a statement without a requirement is experimental with a reason")
             if r["agreement_status"] == "editor-resolved" and not r["direction"]:
                 errs.append(f"{sid}: editor-resolved without direction")
+            if (r["statement_state"] == "active" and r["agreement_status"] == "agreed" and int(r["statement_rev"] or 1) > 1
+                    and not re.match(r"(editorial|source):", r["revision_basis"])):
+                errs.append(f"{sid}: agreed at revision {r['statement_rev']} needs a revision_basis 'editorial: ...' or "
+                            "'source: ...' (a change in substance by an editor direction makes the requirement editor-resolved)")
             if r["coverage"] not in MAPPINGS + ("out-of-scope",):
                 errs.append(f"{sid}: coverage {r['coverage']!r}")
             for c in r["validator_code"].split():

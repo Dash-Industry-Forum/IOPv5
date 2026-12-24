@@ -16,12 +16,12 @@ P2-R008	tm#period-timing	migrated	T5	not-testable	keep	part05	T5	Timing Model pr
 P2-R009	tm#period-timing	migrated	T4	client	keep	part05	-	Timing Model; permission for clients.
 P2-R010	tm#period-timing	migrated	general	mpd	keep	-	-	Timing Model; MPD check P2_PERIOD_ZERO_DURATION.
 P2-R011	tm#period-timing	migrated	general	client	keep	-	-	Timing Model; client test needed (Part 12).
-P2-R012	l2v#static-mpd	migrated	general	mpd	keep	part03	-	Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: last static Period duration by Period@duration or MPD@mediaPresentationDuration; Timing Model required Period@duration (difference listed in timing-model-differences). Validator P2_STATIC_LAST_PERIOD_DURATION.
+P2-R012	ed#C	migrated	general	mpd	keep	part03	-	Original source l2v#static-mpd. Editor-resolved (Part 12 review R12-03, coordinator decision Q6): direction C chose the live2vod rule (Period@duration or MPD@mediaPresentationDuration) over the Timing Model rule (Period@duration). Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: last static Period duration by Period@duration or MPD@mediaPresentationDuration; Timing Model required Period@duration (difference listed in timing-model-differences). Validator P2_STATIC_LAST_PERIOD_DURATION.
 P2-R013	tm#timing-period-dynamic	migrated	general	mpd	keep	part04	-	Timing Model.
 P2-R014	tm#timing-period-dynamic	migrated	general	mpd	keep	part04	-	Timing Model.
 P2-R015	tm#timing-and-presentation-types	migrated	general	mpd	keep	-	-	Timing Model.
 P2-R016	tm#timing-and-presentation-types	migrated	general	mpd	keep	-	-	Timing Model; checkable when all Period durations are known.
-P2-R017	l2v#static-mpd	migrated	general	client	keep	-	-	Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: duration of a last Period without @duration derived from MPD@mediaPresentationDuration.
+P2-R017	ed#C	migrated	general	client	keep	-	-	Original source l2v#static-mpd. Editor-resolved (Part 12 review R12-03, coordinator decision Q6): direction C: the duration of a last Period without @duration is derived from MPD@mediaPresentationDuration (was: not rely on it). Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: duration of a last Period without @duration derived from MPD@mediaPresentationDuration.
 P2-R018	tm#timing-sampletimeline	migrated	T7	media	keep	-	-	Timing Model (CMAF switching set alignment); checkable on segments.
 P2-R019	tm#timing-sampletimeline	migrated	T7	mpd	keep	-	-	Timing Model.
 P2-R020	tm#timing-sampletimeline	restriction	T7	mpd	keep	-	-	Timing Model restriction: @timescale mandatory (DASH default is 1). Validator P2_TIMESCALE_MISSING.
@@ -110,7 +110,7 @@ P2-R102	none	unsupported	T5	media	replace	part05	T5	PC-P2-05.
 P2-R103	none	unsupported	T6	not-testable	informative	-	-	Advice list.
 P2-R104	none	new-proposal	T5	media	delete	part05	-	Retired after review S-03: contradicted PC-P2-04 to PC-P2-06 (D-P2-06).
 P2-R105	ed#C/D-P2-04	new-proposal	T5	media	keep	part05	-	Editor direction C (2026-12-24): Good Multi-Period CMAF Content defined by the Period rules of this part; no blanket RAP restriction.
-P2-R106	v43#2.4.2	restriction	general	mpd	keep	part01;part03;part05	-	Editor directions C and F (2026-12-24), D-P2-10, review fix R23-04: the identifier is in MPD@profiles and may additionally be on Adaptation Sets/Representations (IOP v4.3 2.4.2: only MPD@profiles claims a profile; Annex A examples); Period@profiles does not exist in the schema; mixed on-demand per Adaptation Set (Part 3).
+P2-R106	ed#F/D-P2-10	restriction	general	mpd	keep	part01;part03;part05	-	Original source v43#2.4.2. Editor-resolved (Part 12 review R12-03, coordinator decision Q6): directions C and F: signalling moved from MPD or Period level to MPD@profiles, optionally also on Adaptation Sets or Representations. Editor directions C and F (2026-12-24), D-P2-10, review fix R23-04: the identifier is in MPD@profiles and may additionally be on Adaptation Sets/Representations (IOP v4.3 2.4.2: only MPD@profiles claims a profile; Annex A examples); Period@profiles does not exist in the schema; mixed on-demand per Adaptation Set (Part 3).
 P2-R107	ed#F/D-P2-10	new-proposal	general	client	keep	part01;part05	-	Editor direction F (2026-12-24), D-P2-10: clients that claim a profile support its multi-Period rules.
 P2-R108	dash	restates-dash	general	media	keep	-	-	Restates DASH @bandwidth; validator checks only the format.
 P2-R109	ed#A/draft	new-proposal	general	not-testable	keep	-	-	Editor direction A (2026-12-24): draft text kept by the editor. Advice.
@@ -163,7 +163,7 @@ P2-R155	tm#timing-period-representation-alignment	migrated	T5	client	keep	part05
 P2-R156	tm#timing-period-representation-alignment	migrated	T5	client	keep	part05	-	PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
 P2-R157	tm#timing-period-representation-alignment	migrated	T5	client	keep	part04	-	PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
 P2-R158	none	new-proposal	T5	media	delete	part05	T5	PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102 (D-P2-05).
-P2-R159	r8#9.X.4.2	new-proposal	T2	mpd	keep	part04	-	PC-P2-02 accepted by editor direction E (2026-12-24): http-ntp for low-latency services only (r8 scheme list); IOP v4.3 notes NTP clients can be non-trivial in browsers.
+P2-R159	ed#E/PC-P2-02	new-proposal	T2	mpd	keep	part04	-	Original source r8#9.X.4.2. Editor-resolved (Part 12 review R12-03, coordinator decision Q6): new sentence of proposal PC-P2-02, accepted by direction E (http-ntp only in low-latency services). PC-P2-02 accepted by editor direction E (2026-12-24): http-ntp for low-latency services only (r8 scheme list); IOP v4.3 notes NTP clients can be non-trivial in browsers.
 P2-R160	tm#timing-segment-references	migrated	T3	mpd	keep	-	-	PC-P2-03 accepted in part by editor direction C (2026-12-24): the Timing Model overlap prohibition is kept; gaps are permitted when signalled (P2-R198).
 P2-R161	tm#timing-sampletimeline	migrated	T7	media	keep	-	-	Editor direction A: Timing Model statement on sample timeline wrap-around (a new Period is started).
 P2-R162	tm#timing-mediasegment	migrated	T7	media	keep	-	-	Editor direction A: Timing Model media segment content rule, with the simple addressing exception.

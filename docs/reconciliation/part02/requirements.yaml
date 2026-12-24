@@ -314,13 +314,13 @@ requirements:
     be signalled by a Period@duration, by MPD@mediaPresentationDuration, or by both.
   fingerprint: db89860948be
   source:
-    id: l2v
-    document: DASH-IF Conversion of Live Services to VoD (DASH-IF-IOP live2vod, commit 5618939)
-    locator: static-mpd
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: migrated
   topic: general
-  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction C'
+  agreement: editor-resolved
   depends_on:
   - part03
   contradicts: []
@@ -329,9 +329,11 @@ requirements:
   - P2_STATIC_FIRST_PERIOD_START
   - P2_STATIC_LAST_PERIOD_DURATION
   disposition: keep
-  rationale: 'Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: last static Period duration by Period@duration
-    or MPD@mediaPresentationDuration; Timing Model required Period@duration (difference listed in timing-model-differences).
-    Validator P2_STATIC_LAST_PERIOD_DURATION.'
+  rationale: 'Original source l2v#static-mpd. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction C chose the live2vod rule (Period@duration or MPD@mediaPresentationDuration) over the
+    Timing Model rule (Period@duration). Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: last static
+    Period duration by Period@duration or MPD@mediaPresentationDuration; Timing Model required Period@duration
+    (difference listed in timing-model-differences). Validator P2_STATIC_LAST_PERIOD_DURATION.'
   history:
   - change: 'Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: the last Period of a static MPD has
       Period@duration or MPD@mediaPresentationDuration'
@@ -454,20 +456,22 @@ requirements:
     [MPEGDASH].
   fingerprint: 795f14f1c785
   source:
-    id: l2v
-    document: DASH-IF Conversion of Live Services to VoD (DASH-IF-IOP live2vod, commit 5618939)
-    locator: static-mpd
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: migrated
   topic: general
-  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction C'
+  agreement: editor-resolved
   depends_on: []
   contradicts: []
   testability: client
   tests: []
   disposition: keep
-  rationale: 'Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: duration of a last Period without
-    @duration derived from MPD@mediaPresentationDuration.'
+  rationale: 'Original source l2v#static-mpd. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction C: the duration of a last Period without @duration is derived from MPD@mediaPresentationDuration
+    (was: not rely on it). Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: duration of a last Period
+    without @duration derived from MPD@mediaPresentationDuration.'
   history:
   - change: 'Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: the last Period of a static MPD has
       Period@duration or MPD@mediaPresentationDuration'
@@ -2968,13 +2972,13 @@ requirements:
     the Adaptation Sets or Representations to which it applies, as specified by that profile.
   fingerprint: 36b9e579d4d4
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 2.4.2
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: F/D-P2-10
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: restriction
   topic: general
-  agreement: 'agreed: published in IOP v4.3'
+  agreement: editor-resolved
   depends_on:
   - part01
   - part03
@@ -2983,10 +2987,12 @@ requirements:
   testability: mpd
   tests: []
   disposition: keep
-  rationale: 'Editor directions C and F (2026-12-24), D-P2-10, review fix R23-04: the identifier is in
-    MPD@profiles and may additionally be on Adaptation Sets/Representations (IOP v4.3 2.4.2: only MPD@profiles
-    claims a profile; Annex A examples); Period@profiles does not exist in the schema; mixed on-demand
-    per Adaptation Set (Part 3).'
+  rationale: 'Original source v43#2.4.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): directions C and F: signalling moved from MPD or Period level to MPD@profiles, optionally also
+    on Adaptation Sets or Representations. Editor directions C and F (2026-12-24), D-P2-10, review fix
+    R23-04: the identifier is in MPD@profiles and may additionally be on Adaptation Sets/Representations
+    (IOP v4.3 2.4.2: only MPD@profiles claims a profile; Annex A examples); Period@profiles does not exist
+    in the schema; mixed on-demand per Adaptation Set (Part 3).'
   history:
   - change: 'Editor directions C and F (2026-12-24): Period has no @profiles in the MPD schema; signalling
       on MPD, Adaptation Set or Representation'
@@ -4476,13 +4482,13 @@ requirements:
   text: In a [=low-latency service=], urn:mpeg:dash:utc:http-ntp:2014 may also be used.
   fingerprint: a92d49a8c888
   source:
-    id: r8
-    document: DASH-IF CR Low-latency Modes for DASH, r8
-    locator: 9.X.4.2
-  check_basis: change request text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/PC-P2-02
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: T2
-  agreement: 'agreed: change request r8 (source status: see Part 4)'
+  agreement: editor-resolved
   depends_on:
   - part04
   contradicts: []
@@ -4490,8 +4496,10 @@ requirements:
   tests:
   - P2_UTCTIMING_SCHEME_INVALID
   disposition: keep
-  rationale: 'PC-P2-02 accepted by editor direction E (2026-12-24): http-ntp for low-latency services
-    only (r8 scheme list); IOP v4.3 notes NTP clients can be non-trivial in browsers.'
+  rationale: 'Original source r8#9.X.4.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): new sentence of proposal PC-P2-02, accepted by direction E (http-ntp only in low-latency services).
+    PC-P2-02 accepted by editor direction E (2026-12-24): http-ntp for low-latency services only (r8 scheme
+    list); IOP v4.3 notes NTP clients can be non-trivial in browsers.'
 - id: P2-R160
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1893
