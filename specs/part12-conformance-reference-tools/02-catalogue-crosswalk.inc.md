@@ -11,14 +11,14 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
   <thead>
     <tr><th>Statements of<th>Agreed<th>Editor-resolved<th>Experimental<th>Retired<th>Total
   <tbody>
-    <tr><td>Part 2<td>98<td>51<td>5<td>7<td>161
+    <tr><td>Part 2<td>99<td>51<td>5<td>7<td>162
     <tr><td>Part 3<td>18<td>10<td>1<td>17<td>46
-    <tr><td>Part 4<td>202<td>25<td>27<td>17<td>271
+    <tr><td>Part 4<td>207<td>25<td>27<td>17<td>276
     <tr><td>Part 5<td>0<td>0<td>7<td>0<td>7
     <tr><td>Part 7<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 8<td>0<td>0<td>5<td>0<td>5
     <tr><td>Part 9<td>0<td>0<td>6<td>0<td>6
-    <tr><td><b>All</b><td>318<td>86<td>57<td>41<td>502
+    <tr><td><b>All</b><td>324<td>86<td>57<td>41<td>508
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-coverage">A.2 Coverage by the DASH-IF Conformance Software and dashcheck</h3>
@@ -30,10 +30,10 @@ A tool covers a statement here when its campaign 8 mapping is <i>covered</i> or 
   <thead>
     <tr><th>Class<th>Statements<th>Both tools<th>Conformance Software only<th>dashcheck only<th>Neither<th>Outside automated validation<th>Not assessed<th>Conformance executed<th>dashcheck executed<th>Verified by a tool
   <tbody>
-    <tr><td>agreed<td>318<td>63<td>3<td>9<td>67<td>120<td>56<td>62<td>49<td>4
+    <tr><td>agreed<td>324<td>63<td>3<td>9<td>67<td>122<td>60<td>62<td>49<td>4
     <tr><td>editor-resolved<td>86<td>19<td>2<td>4<td>4<td>16<td>41<td>16<td>15<td>1
     <tr><td>experimental<td>57<td>0<td>0<td>0<td>0<td>31<td>26<td>0<td>0<td>0
-    <tr><td><b>All active</b><td>461<td>82<td>5<td>13<td>71<td>167<td>123<td>78<td>64<td>5
+    <tr><td><b>All active</b><td>467<td>82<td>5<td>13<td>71<td>169<td>127<td>78<td>64<td>5
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-vectors">A.3 Test vectors</h3>
@@ -189,6 +189,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-2-MPD-87<td>1<td>P2-R213<td>mpd<td>E A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-2-MPD-88<td>1<td>P2-R214<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-2-MPD-89<td>1<td>P2-R215<td>mpd<td>X<td>warning<td>n<td>n<td><td><td>
+    <tr><td>P12-2-MPD-90<td>1<td>P2-R136<td>mpd<td>A<td>warning<td>n<td>n<td><td>CS#790 dashcheck#26<td>
     <tr><td>P12-2-SEG-01<td>2<td>P2-R002<td>segment<td>E A<td>error<td>p+<td>p+<td>2 agree, 4 disagree, 6<td>CS#772<td>
     <tr><td>P12-2-SEG-02<td>1<td>P2-R128<td>segment<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-2-SEG-03<td>2<td>P2-R182<td>segment<td>E E<td>error<td>n<td>n<td><td><td>
@@ -341,6 +342,8 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-CLI-71<td>1<td>P4-R267<td>client<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-72<td>1<td>P4-R268<td>client<td>E G<td>warning<td>o<td>o<td><td><td>retired
     <tr><td>P12-4-CLI-73<td>1<td>P4-R269<td>client<td>A<td>error<td>o<td>o<td><td><td>
+    <tr><td>P12-4-CLI-74<td>1<td>P4-R142<td>client<td>A<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-CLI-75<td>1<td>P4-R143<td>client<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-01<td>1<td>P4-R001<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-02<td>1<td>P4-R002<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-03<td>1<td>P4-R003<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
@@ -484,6 +487,8 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-MPD-81<td>2<td>P4-R262<td>mpd<td>E D<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-4-MPD-82<td>1<td>P4-R274<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-4-MPD-83<td>1<td>P4-R275<td>mpd<td>E G<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-4-MPD-84<td>1<td>P4-R107<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
+    <tr><td>P12-4-MPD-85<td>1<td>P4-R117<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-4-SEG-01<td>1<td>P4-R104<td>segment<td>A<td>warning<td>c+<td>c+<td><td><td>
     <tr><td>P12-4-SEG-02<td>1<td>P4-R110<td>segment<td>A<td>error<td>c+<td>c<td><td><td>
     <tr><td>P12-4-SEG-03<td>1<td>P4-R111<td>segment<td>A<td>warning<td>m<td>m<td><td><td>
@@ -492,6 +497,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-SEG-06<td>1<td>P4-R115<td>segment<td>A<td>error<td>c<td>c<td><td><td>
     <tr><td>P12-4-SEG-07<td>1<td>P4-R120<td>segment<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-SEG-08<td>1<td>P4-R259<td>segment<td>E E<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-03
+    <tr><td>P12-4-SEG-09<td>1<td>P4-R110<td>segment<td>A<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-4-XV-01<td>1<td>P4-R006<td>cross<td>A<td>error<td>m<td>p+<td><td><td>
     <tr><td>P12-4-XV-02<td>1<td>P4-R007<td>cross<td>A<td>error<td>m<td>p+<td><td><td>
     <tr><td>P12-4-XV-03<td>2<td>P4-R016<td>cross<td>A<td>error<td>p+*<td>c+*<td>4 agree, 0 disagree, 5<td>CS#793<td>

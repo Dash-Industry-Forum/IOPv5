@@ -40,10 +40,15 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import part12_outcomes as po  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 P12 = ROOT / "docs" / "reconciliation" / "part12"
 CATALOGUE = P12 / "check-catalogue.csv"
 LEDGER = P12 / "id-ledger.csv"
+CODE_LINKS = P12 / "code-links.csv"
+OUT_CHECKS = P12 / "checks.csv"
 C8 = P12 / "campaign8"
 ISSUES = P12 / "upstream-issues.csv"
 EDITIONS = P12 / "editions.csv"
@@ -68,7 +73,8 @@ CURATED = ["proposed_statement_id", "part", "requirement_id", "iopv5_clause", "i
            "mapping_note", "proposed_part12_row"]
 ADDED = ["statement_state", "statement_rev", "requirement_state", "requirement_fingerprint",
          "part_revision", "severity", "direction", "class_override", "class_reason", "replaced_by",
-         "retired_because", "revision_note", "feature_ids", "title", "revision_basis"]
+         "retired_because", "revision_note", "feature_ids", "title", "revision_basis", "severity_keywords",
+         "severity_basis"]
 COLUMNS = CURATED + ADDED
 
 KIND_PREFIX = {"mpd": "MPD", "segment": "SEG", "cross": "XV", "client": "CLI", "manual": "MAN"}
@@ -80,18 +86,19 @@ SID_ANY = re.compile(r"P12-\d+-(?:MPD|SEG|XV|CLI|MAN)-\d\d")
 RID = re.compile(r"^P(\d+)-R(\d{3})$")
 REGISTER = re.compile(r"\b(D-P\d-\d+|D-T-\d+[a-z]?|PC-P\d-\d+|D-P3-\d+)\b")
 
-# Validator codes whose check method approximates the rule. The rule itself is settled, but an
-# MPD-only check cannot evaluate it exactly, so a finding above the bound is reported as a warning
-# ("warn"), never as a failure (Part 12 #executable-checks). Part 2 (P2-R175, P2-R176, P2-R180,
-# #producer-reference-time) compares mappings within the duration of one sample; the MPD does
-# not give the sample duration, so both validators use a 2 ms bound (D-T-03 working value).
-# The summation of @availabilityTimeOffset over BaseURL levels (P4_AVAILABILITY_WINDOW_DIFFERS,
-# P4_LL_CHUNKED_ATO_INVALID) is no longer listed: under P2-R171, cited by Part 4 0.6, at most one
-# level carries the attribute, so the sum equals the effective value on conforming content.
-EXPERIMENTAL_CODES = {
+# Validator codes whose check method approximates the rule (R12-05). The rule is settled, but the
+# input of the check does not contain what the rule compares, so the check uses a stated bound or
+# an assumption, and a finding is reported as warn, never as fail (Part 12 #executable-checks;
+# resolution log H-11). The statement keeps its class and severity. Part 2 (P2-R175, P2-R176,
+# P2-R180, #producer-reference-time) compares mappings within the duration of one sample; the MPD
+# does not give the sample duration, so both validators use a 2 ms bound (D-T-03 working value).
+# P4-R208 has an exception that depends on the intent of the service, which an MPD does not show.
+APPROXIMATE_CODES = {
     "P2_PRFT_MAPPING_DIFFERS": "MPD-only bound of 2 ms for 'within one sample' (P2-R176; D-T-03 working value)",
-    "P4_LL_PRFT_MAPPING_DIFFERS": "MPD-only bound of 2 ms for 'within one sample' (P2-R175; D-T-03 working value)",
+    "P4_LL_PRFT_MAPPING_DIFFERS": "MPD-only bound of 2 ms for 'within one sample' (P4-R094; D-T-03 working value)",
     "P4_LL_PRFT_MAPPING_CONFLICT": "MPD-only bound of 2 ms for 'within one sample' (P2-R176; D-T-03 working value)",
+    "P4_LL_LEAP_SECOND_INFORMATION_MISSING": "the exception of P4-R208 (presentation not meant to remain accessible across "
+                                             "a possible leap second) depends on the intent of the service",
 }
 
 
@@ -238,9 +245,27 @@ def default_kind(r: dict) -> str:
 
 # --------------------------------------------------------------------------- sync
 
+def statement_keywords(r: dict, q: dict | None) -> list[str]:
+    """Keywords a statement tests: severity_keywords (';'-separated) when a requirement that mixes
+    keywords is split into several statements (R12-04), else all keywords of the requirement."""
+    own = [k.strip() for k in (r.get("severity_keywords") or "").split(";") if k.strip()]
+    return own or list((q or {}).get("keywords") or [])
+
+
 def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]:
     log: list[str] = []
     rows = [dict(r) for r in rows]
+    links = load_code_links()
+    linked: dict[str, list[str]] = collections.defaultdict(list)
+    unlinked: dict[str, set[str]] = collections.defaultdict(set)
+    for x in links:
+        if x["action"] == "link":
+            linked[x["statement_id"]].append(x["code"])
+        elif x["action"] == "unlink":
+            unlinked[x["statement_id"]].add(x["code"])
+    first_row: dict[str, dict] = {}
+    for r in rows:
+        first_row.setdefault(r["proposed_statement_id"], r)
     revs = {p: part_revision(p) for p in SPEC_DIRS}
     used: dict[str, int] = collections.defaultdict(int)
     for r in rows:
@@ -321,12 +346,22 @@ def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]
         r["agreement_status"], r["direction"] = cls, direction
         if not r["class_override"]:
             r["class_reason"] = reason
-        r["severity"] = severity_of(q.get("keywords"))
+        r["severity"] = severity_of(statement_keywords(r, q))
         codes = r["validator_code"].split()
         for c in q.get("tests") or []:
-            if c not in codes and r["statement_state"] == "active":
+            if c not in codes and r["statement_state"] == "active" and c not in unlinked.get(sid, ()):
                 codes.append(c)
                 log.append(f"{sid}: validator code {c} added from {rid}")
+        r["validator_code"] = " ".join(codes)
+    for r in rows:  # curated links and unlinks of code-links.csv (R12-14, R12-15, handoff fix4)
+        sid = r["proposed_statement_id"]
+        codes = [c for c in r["validator_code"].split() if c not in unlinked.get(sid, ())]
+        if r is first_row.get(sid):
+            for c in linked.get(sid, ()):
+                if c not in codes:
+                    codes.append(c)
+        if codes != r["validator_code"].split():
+            log.append(f"{sid}: validator codes {r['validator_code'] or '-'} -> {' '.join(codes) or '-'} (code-links.csv)")
         r["validator_code"] = " ".join(codes)
     rows.sort(key=lambda r: (int(r["part"]), 0 if r["requirement_id"] else 1, rid_key(r["requirement_id"]),
                              sid_key(r["proposed_statement_id"])))
@@ -401,11 +436,30 @@ def ledger_check(rows: list[dict], ledger: list[dict], req: dict[str, dict]) -> 
 
 # --------------------------------------------------------------------------- catalogue rules
 
+FINDING = re.compile(r'"(ERROR|WARNING|INFO)",\s*"([A-Z][A-Z0-9_]+)"')
+
+
+def validator_inventory() -> dict[str, dict[str, set[str]]]:
+    """code -> validator file name -> severities with which the validator emits the code."""
+    out: dict[str, dict[str, set[str]]] = collections.defaultdict(lambda: collections.defaultdict(set))
+    for f in sorted(VALIDATORS.glob("validate_part*.py")):
+        text = f.read_text(encoding="utf-8")
+        for sev, code in FINDING.findall(text):
+            out[code][f.name].add(sev)
+        for code in re.findall(r'^\s*"([A-Z][A-Z0-9_]+)":\s*(?:\(|PLAUSIBILITY|SCHEMA|")', text, re.M):
+            out[code].setdefault(f.name, set())
+    return out
+
+
 def validator_codes() -> set[str]:
-    codes = set()
-    for f in VALIDATORS.glob("*.py"):
-        codes.update(re.findall(r"\bP\d+_[A-Z0-9_]+\b", f.read_text(encoding="utf-8")))
-    return codes
+    return set(validator_inventory())
+
+
+CODE_LINK_COLUMNS = ["validator", "code", "statement_id", "action", "mapping", "check_severity", "reason"]
+
+
+def load_code_links() -> list[dict]:
+    return read_csv(CODE_LINKS) if CODE_LINKS.exists() else []
 
 
 def rule_check(rows: list[dict]) -> list[str]:
@@ -472,23 +526,131 @@ def rule_check(rows: list[dict]) -> list[str]:
     return errs
 
 
+# --------------------------------------------------------------------------- checks (validator findings -> statements)
+
+SHALL = {"shall", "shall not", "must", "must not"}
+SHOULD = {"should", "should not"}
+
+
+def checks_table(rows: list[dict], req: dict[str, dict]) -> list[dict]:
+    """One row per (validator, code, statement): how a finding of a repository validator maps to a
+    Part 12 outcome (coordinator decision Q9: the validators stay class-blind, Part 12 maps). Codes
+    that test no IOP v5 statement are listed with action none and the reason."""
+    inv = validator_inventory()
+    links = {(x["code"], x["statement_id"]): x for x in load_code_links() if x["action"] == "link"}
+    none = {x["code"]: x for x in load_code_links() if x["action"] == "none"}
+    by_sid: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        by_sid[r["proposed_statement_id"]].append(r)
+    out = []
+    for code in sorted(inv):
+        for validator, sevs in sorted(inv[code].items()):
+            hits = [sid for sid, rs in by_sid.items() if rs[0]["statement_state"] == "active"
+                    and any(code in r["validator_code"].split() for r in rs)]
+            for sid in sorted(hits, key=sid_key):
+                r0 = by_sid[sid][0]
+                x = links.get((code, sid), {})
+                mapping = x.get("mapping") or ("full" if r0["check_class"] == "mpd" else "part")
+                sev = x.get("check_severity") or r0["severity"]
+                method = "approximate" if code in APPROXIMATE_CODES else "exact"
+                basis = x.get("reason") or (APPROXIMATE_CODES.get(code) or "")
+                if not x:
+                    rids = [r["requirement_id"] for r in by_sid[sid] if r["requirement_id"]]
+                    basis = basis or ("requirement tests: " + " ".join(rids) if rids else "catalogue")
+                out.append({"validator": validator, "code": code, "validator_severity": " ".join(sorted(sevs)),
+                            "statement_id": sid, "statement_rev": r0["statement_rev"], "class": r0["agreement_status"],
+                            "statement_severity": r0["severity"], "check_severity": sev, "mapping": mapping,
+                            "method": method,
+                            "outcome_on_finding": po.finding_outcome(r0["agreement_status"], sev, mapping, method),
+                            "outcome_without_finding": po.quiet_outcome(mapping), "basis": basis})
+            if not hits:
+                x = none.get(code, {})
+                out.append({"validator": validator, "code": code, "validator_severity": " ".join(sorted(sevs)),
+                            "statement_id": "", "statement_rev": "", "class": "", "statement_severity": "",
+                            "check_severity": "", "mapping": "", "method": "",
+                            "outcome_on_finding": "none" if x else "UNLINKED", "outcome_without_finding": "",
+                            "basis": x.get("reason", "")})
+    return out
+
+
+CHECK_COLUMNS = ["validator", "code", "validator_severity", "statement_id", "statement_rev", "class",
+                 "statement_severity", "check_severity", "mapping", "method", "outcome_on_finding",
+                 "outcome_without_finding", "basis"]
+
+
+def code_rules(rows: list[dict], req: dict[str, dict], checks: list[dict]) -> list[str]:
+    """R12-04, R12-06, R12-14: every finding code of a repository validator is linked to a statement
+    or excluded with a reason; per-check severities and split requirements are consistent."""
+    errs = []
+    inv = validator_inventory()
+    by_sid: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        by_sid[r["proposed_statement_id"]].append(r)
+    for x in load_code_links():
+        if x["code"] not in inv:
+            errs.append(f"code-links.csv: {x['code']} not emitted by any validator")
+        if x["action"] not in ("link", "unlink", "none"):
+            errs.append(f"code-links.csv: {x['code']}: action {x['action']!r}")
+        if x["action"] == "none" and (x["statement_id"] or not x["reason"]):
+            errs.append(f"code-links.csv: {x['code']}: action none needs a reason and no statement")
+        if x["action"] in ("link", "unlink") and x["statement_id"] not in by_sid:
+            errs.append(f"code-links.csv: {x['code']}: statement {x['statement_id']} does not exist")
+        if x["mapping"] and x["mapping"] not in po.MAPPINGS:
+            errs.append(f"code-links.csv: {x['code']}: mapping {x['mapping']!r}")
+        if x["check_severity"] and (x["check_severity"] not in SEVERITIES or not x["reason"]):
+            errs.append(f"code-links.csv: {x['code']}: check_severity needs one of {SEVERITIES} and a reason")
+    for c in checks:
+        if c["outcome_on_finding"] == "UNLINKED":
+            errs.append(f"{c['validator']}: code {c['code']} is linked to no active statement; link it or record "
+                        "it in code-links.csv with action none and the reason")
+    by_req: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        if r["requirement_id"] and r["statement_state"] == "active":
+            by_req[r["requirement_id"]].append(r)
+        q = req.get(r["requirement_id"])
+        own = [k.strip() for k in r["severity_keywords"].split(";") if k.strip()]
+        if own and q is not None and not set(own) <= set(q.get("keywords") or []) and not r["severity_basis"]:
+            errs.append(f"{r['proposed_statement_id']}: severity_keywords {own} not in {r['requirement_id']} "
+                        "without a severity_basis")
+    for rid, rs in by_req.items():
+        k = set(req[rid].get("keywords") or [])
+        if k & SHALL and k & SHOULD:
+            fams = []
+            for r in rs:
+                own = set(statement_keywords(r, req[rid]))
+                if own & SHALL and own & SHOULD:
+                    errs.append(f"{r['proposed_statement_id']}: {rid} mixes shall and should; split it into one "
+                                "statement per keyword (severity_keywords, R12-04)")
+                fams.append("shall" if own & SHALL else "should" if own & SHOULD else "may")
+            if not {"shall", "should"} <= set(fams):
+                errs.append(f"{rid}: mixes shall and should, but its statements do not cover both ({fams})")
+    return errs
+
+
 # --------------------------------------------------------------------------- vectors
 
-def repo_vectors(rows: list[dict]) -> list[dict]:
+def negative_links(checks: list[dict]) -> dict[tuple[str, str], set[str]]:
+    """(validator, code) -> statements a vector with that finding is negative for (R12-13): only checks
+    whose finding has a failing or observing outcome for a rule that can be violated; a permission or
+    an informative statement has no failing outcome, and a 'related' check proves nothing."""
+    out: dict[tuple[str, str], set[str]] = collections.defaultdict(set)
+    for c in checks:
+        if c["statement_id"] and c["mapping"] != "related" and c["check_severity"] in ("error", "warning"):
+            out[(c["validator"], c["code"])].add(c["statement_id"])
+    return out
+
+
+def repo_vectors(rows: list[dict], checks: list[dict]) -> list[dict]:
     """Example MPDs of the repository with their expected validator codes (tests/mpd-expectations.yaml)."""
     exp = yaml.safe_load(EXPECTATIONS.read_text(encoding="utf-8"))
-    code_sids: dict[str, set[str]] = collections.defaultdict(set)
-    for r in rows:
-        if r["statement_state"] == "active":
-            for c in r["validator_code"].split():
-                code_sids[c].add(r["proposed_statement_id"])
+    neg = negative_links(checks)
     out = []
     for validator, files in sorted(exp.items()):
         for path, res in sorted((files or {}).items()):
             res = res or {}
             p = ROOT / path
             errors, warnings = res.get("errors") or [], res.get("warnings") or []
-            sids = sorted({s for c in errors + warnings for s in code_sids.get(c, ())}, key=sid_key)
+            sids = sorted({s for c in errors + warnings for s in neg.get((validator, c), ())}, key=sid_key)
             vid = "repo:" + re.sub(r"^specs/|\.mpd$", "", path)
             out.append({"vector_id": vid, "set": "repo", "path": path, "segments": "no",
                         "sha256": sha256_text_file(p) if p.exists() else "MISSING",
@@ -608,14 +770,14 @@ def crosswalk(rows: list[dict]) -> list[dict]:
         else:
             agreement = ""
         codes = sorted({c for r in rs for c in r["validator_code"].split()})
-        exp_codes = [c for c in codes if c in EXPERIMENTAL_CODES]
+        exp_codes = [c for c in codes if c in APPROXIMATE_CODES]
         rev = int(r0["statement_rev"] or 1)
         out.append({
             "statement_id": sid, "statement_rev": r0["statement_rev"], "statement_state": r0["statement_state"],
             "part": r0["part"], "requirement_ids": " ".join(reqs), "check_kind": r0["check_class"],
             "class": r0["agreement_status"], "direction": r0["direction"], "severity": r0["severity"],
             "refers_to": r0["part_revision"], "local_validator_codes": " ".join(codes),
-            "experimental_codes": " ".join(exp_codes),
+            "approximate_codes": " ".join(exp_codes),
             "conformance_mapping": conf_map,
             "conformance_test_case": " || ".join(x for x in (r["conf_statement"] for r in rs) if x)[:300],
             "conformance_where": " ".join(x for x in (r["conf_file_line"] for r in rs) if x)[:300],
@@ -636,7 +798,7 @@ def crosswalk(rows: list[dict]) -> list[dict]:
 
 
 CROSS_COLUMNS = ["statement_id", "statement_rev", "statement_state", "part", "requirement_ids", "check_kind", "class",
-                 "direction", "severity", "refers_to", "local_validator_codes", "experimental_codes",
+                 "direction", "severity", "refers_to", "local_validator_codes", "approximate_codes",
                  "conformance_mapping", "conformance_test_case", "conformance_where", "conformance_executed",
                  "conformance_verified", "dashcheck_mapping", "dashcheck_rules", "dashcheck_executed",
                  "dashcheck_verified", "coverage_bucket", "comparison", "correct_tool", "confirmed_defects",
@@ -859,11 +1021,13 @@ def import_campaign8(src: Path, campaign: int = 8, commit: str = "4263a03") -> N
 
 # --------------------------------------------------------------------------- main
 
-def generated(rows: list[dict]) -> dict[Path, str]:
+def generated(rows: list[dict], req: dict[str, dict]) -> dict[Path, str]:
+    checks = checks_table(rows, req)
     cross = crosswalk(rows)
-    vectors = repo_vectors(rows) + poc_vectors() + c8_vectors(read_csv(C8 / "comparison.csv"))
+    vectors = repo_vectors(rows, checks) + poc_vectors() + c8_vectors(read_csv(C8 / "comparison.csv"))
     features = feature_coverage(rows)
     return {OUT_CROSSWALK: csv_text(cross, CROSS_COLUMNS), OUT_VECTORS: csv_text(vectors, VECTOR_COLUMNS),
+            OUT_CHECKS: csv_text(checks, CHECK_COLUMNS),
             OUT_FEATURES: csv_text(features, FEATURE_COLUMNS),
             OUT_INCLUDE: include_text(rows, cross, vectors, features)}
 
@@ -899,7 +1063,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{LEDGER.relative_to(ROOT)}: {'updated' if changed else 'unchanged'}")
         return 0
     if args.command == "generate":
-        for path, text in generated(synced).items():
+        for path, text in generated(synced, req).items():
             print(f"{path.relative_to(ROOT)}: {'updated' if write_if_changed(path, text) else 'unchanged'}")
         return 0
     problems = []
@@ -912,7 +1076,9 @@ def main(argv: list[str] | None = None) -> int:
     elif norm(LEDGER.read_text(encoding="utf-8")) != csv_text(new_ledger, LEDGER_COLUMNS):
         problems.append(f"{LEDGER.relative_to(ROOT)} is not up to date; run sync: " + "; ".join(ledger_log[:8]))
     problems += ledger_check(synced, new_ledger, req)
-    for path, text in generated(synced).items():
+    gen = generated(synced, req)
+    problems += code_rules(synced, req, [r for r in csv.DictReader(io.StringIO(gen[OUT_CHECKS]))])
+    for path, text in gen.items():
         if not path.exists() or norm(path.read_text(encoding="utf-8")) != text:
             problems.append(f"{path.relative_to(ROOT)} is stale; run generate")
     for p in problems:

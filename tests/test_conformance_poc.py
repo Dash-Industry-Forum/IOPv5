@@ -16,7 +16,9 @@ sys.path.insert(0, str(ROOT / "tools" / "conformance"))
 
 import check_ondemand_segments as chk  # noqa: E402
 import make_test_vectors as mk  # noqa: E402
+import map_findings as mf  # noqa: E402
 import part12_catalogue as pc  # noqa: E402
+import part12_outcomes as po  # noqa: E402
 
 FIELDS = {"title", "requirements", "basis", "part12_row", "class", "direction", "severity", "state", "rev",
           "refers_to"}
@@ -163,6 +165,54 @@ class Catalogue(unittest.TestCase):
         rows, _ = pc.sync(self.rows, req)
         new = next(r for r in rows if r["requirement_id"] == rid)
         self.assertEqual(("retired", old["proposed_statement_id"]), (new["statement_state"], new["proposed_statement_id"]))
+
+
+class Mapping(unittest.TestCase):
+    """Q9 / R12-04 to R12-06, R12-10, R12-11: Part 12 maps validator findings to outcomes."""
+
+    def test_outcome_rules(self):
+        self.assertEqual("observation", po.finding_outcome("experimental", "error"))
+        self.assertEqual("observation", po.finding_outcome("agreed", "permission"))
+        self.assertEqual("warn", po.finding_outcome("agreed", "error", method="approximate"))
+        self.assertEqual("fail", po.finding_outcome("editor-resolved", "error", mapping="part"))
+        self.assertEqual("inconclusive", po.finding_outcome("agreed", "error", mapping="related"))
+        self.assertEqual("pass", po.quiet_outcome("full"))
+        self.assertEqual("inconclusive", po.quiet_outcome("part"))
+
+    def test_verdict_needs_evidence(self):
+        self.assertEqual("incomplete", po.verdict([{"class": "agreed", "outcome": "not-run"}]))
+        self.assertEqual("incomplete", po.verdict([{"class": "experimental", "outcome": "pass"}]))
+        self.assertEqual("conforms", po.verdict([{"class": "agreed", "outcome": "pass"},
+                                                 {"class": "experimental", "outcome": "observation"}]))
+        self.assertEqual("does not conform", po.verdict([{"class": "agreed", "outcome": "fail"}]))
+
+    def test_every_validator_code_is_mapped(self):
+        rows = pc.read_csv(pc.OUT_CHECKS)
+        self.assertFalse([r["code"] for r in rows if r["outcome_on_finding"] == "UNLINKED"])
+        self.assertTrue(all(r["outcome_on_finding"] != "fail" for r in rows if r["class"] == "experimental"))
+
+    def test_repository_finding_fails_its_statement(self):
+        rep = mf.run(ROOT / "specs/part04-live-low-latency/examples/per-rule/ll-prft-id-not-unique.mpd")
+        self.assertEqual("does not conform", rep["verdict"])
+        self.assertIn(("P12-2-MPD-66", "fail"), {(r["statement"], r["outcome"]) for r in rep["results"]})
+        self.assertTrue({"catalogue_sha256", "input", "editions", "summary_by_class"} <= set(rep))
+
+    def test_part5_finding_is_an_observation(self):
+        rep = mf.run(ROOT / "specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd")
+        self.assertFalse([r for r in rep["results"] if r["outcome"] == "fail"])
+        self.assertIn("observation", {r["outcome"] for r in rep["results"]})
+        self.assertEqual("incomplete", rep["verdict"])
+
+    def test_approximate_check_warns(self):
+        rep = mf.run(ROOT / "specs/part04-live-low-latency/examples/per-rule/ll-leap-second-information-missing.mpd")
+        self.assertIn(("P12-4-MPD-62", "warn"), {(r["statement"], r["outcome"]) for r in rep["results"]})
+
+    def test_split_requirement_has_one_severity_per_statement(self):
+        rows = {(r["code"], r["statement_id"]): r for r in pc.read_csv(pc.OUT_CHECKS)}
+        self.assertEqual("warn", rows[("P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED", "P12-4-MPD-84")]["outcome_on_finding"])
+        self.assertEqual("fail", rows[("P4_LL_SEGMENT_DURATION_TOO_LONG", "P12-4-MPD-46")]["outcome_on_finding"])
+        self.assertNotIn(("P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED", "P12-4-MPD-46"), rows)
+        self.assertEqual("fail", rows[("P2_S_R_NEGATIVE_NOT_LAST", "P12-2-MPD-47")]["outcome_on_finding"])
 
 
 class Ledger(unittest.TestCase):
