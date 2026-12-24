@@ -4,7 +4,7 @@
      availabilityStartTime="2026-07-22T10:00:00Z" publishTime="2026-07-22T10:00:00Z"
      minimumUpdatePeriod="PT30S" timeShiftBufferDepth="PT60S" minBufferTime="PT1S">
   <ServiceDescription id="0">
-    <Latency target="3500" min="2500" max="6000"/>
+    <Latency target="4500" min="2500" max="6000"/>
     <PlaybackRate min="0.96" max="1.04"/>
   </ServiceDescription>
   <Period id="p0" start="PT0S">

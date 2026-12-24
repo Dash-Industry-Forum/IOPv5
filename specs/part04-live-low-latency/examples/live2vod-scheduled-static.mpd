@@ -3,8 +3,8 @@
      #live-to-vod-offering): the static MPD derived from live2vod-scheduled-ended.mpd. MPD@type is
      static; MPD@timeShiftBufferDepth and MPD@minimumUpdatePeriod are not present; the Period timing
      is unchanged; the same $Number$ templates keep the Segment URLs; a SegmentTimeline gives the
-     accurate Segment timing (3150 video and audio Segments of 2 s = 1 h 45 min). The UTCTiming
-     element is not needed in a static MPD and is removed. Period@duration is also set because Part 2
+     accurate Segment timing (3150 video and audio Segments of 2 s = 1 h 45 min). MPD@availabilityStartTime
+     is kept, so the UTCTiming element is kept as well (Part 4 #live-sync-service recommends it). Period@duration is also set because Part 2
      requires it for the last Period of a static MPD (see handoff-p4-to-p2.md, H-5). -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011"
      availabilityStartTime="2026-07-22T18:00:00Z" publishTime="2026-07-22T19:50:00Z"
@@ -28,4 +28,5 @@
       <Representation id="a1" bandwidth="128000" codecs="mp4a.40.2" audioSamplingRate="48000"/>
     </AdaptationSet>
   </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="https://time.example.com/xsdate"/>
 </MPD>

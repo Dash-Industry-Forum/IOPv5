@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Information and warning (P4-R087, P4-R088; R4-18): the InbandEventStream elements of the urn:mpeg:dash:event:2012 scheme have @value 3, which identifies another kind of MPD event, not MPD validity expiration events (@value 1). The validator reports them for information only (other @value codes are not checked against ISO/IEC 23009-1) and warns that no MPD validity expiration events are signalled. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:cmaf:2019,http://www.dashif.org/guidelines/low-latency-live-v5"
      availabilityStartTime="2026-07-22T10:00:00Z" publishTime="2026-07-22T10:00:00Z"
      minimumUpdatePeriod="PT30S" timeShiftBufferDepth="PT60S" minBufferTime="PT1S">
