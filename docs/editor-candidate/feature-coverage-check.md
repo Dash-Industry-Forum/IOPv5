@@ -59,7 +59,7 @@ Home: features whose home is in the part. Mentioned: features with a clause of t
 | 8 | 12 | 7 | 5 | 0 | 0 | 13 | &mdash; | 10 | 0 (0) |
 | 9 | 6 | 2 | 4 | 0 | 0 | 10 | &mdash; | 9 | 0 (0) |
 | 10 | 7 | 2 | 5 | 0 | 0 | 20 | &mdash; | 0 | 0 (0) |
-| 11 | 2 | 0 | 0 | 0 | 2 | 4 | &mdash; | 0 | 2 (0) |
+| 11 | 2 | 0 | 0 | 0 | 2 | 37 | &mdash; | 0 | 2 (0) |
 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | &mdash; | 0 | 0 (0) |
 | none | 26 | 0 | 0 | 0 | 26 | | | | |
 

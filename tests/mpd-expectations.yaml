@@ -329,6 +329,11 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/xsduration-month.mpd:
     errors:
     - P2_XSDURATION_YEAR_MONTH
+  # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
+  specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: {}
+  specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: {}
 validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/invalid-on-demand.mpd:
     errors:
@@ -420,6 +425,10 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand.mpd: {}
   specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
+  # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
+  specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: {}
 validate_part4_live_mpd.py:
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     errors:
@@ -602,6 +611,8 @@ validate_part4_live_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd:
     errors:
     - P4_UTC_TIMING_SCHEME_NOT_PERMITTED
+  # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
+  specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
 validate_part5_scte35_events.py:
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     errors:
@@ -738,3 +749,57 @@ validate_part9_text_mpd.py:
     - TEXT_LANG_MISSING_OR_INVALID
     - TEXT_ROLE_VALUE_UNRECOGNIZED
   specs/part09-text/examples/text/valid-text-tracks.mpd: {}
+validate_part11_additional_mpd.py:
+  # Part 11 revision 0.2 (docs/editor-candidate/part11-resolution-log.md): trick modes and thumbnail tiles.
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-content-type.mpd:
+    errors:
+    - P11_THUMBNAIL_CONTENT_TYPE
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-on-adaptation-set.mpd:
+    errors:
+    - P11_THUMBNAIL_DESCRIPTOR_MISSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd:
+    errors:
+    - P11_THUMBNAIL_DESCRIPTOR_MISSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-grid-not-divisible.mpd:
+    warnings:
+    - P11_THUMBNAIL_GRID_NOT_DIVISIBLE
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-initialization-present.mpd:
+    errors:
+    - P11_THUMBNAIL_INITIALIZATION_PRESENT
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-mime-type.mpd:
+    errors:
+    - P11_THUMBNAIL_MIME_TYPE
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-scheme-unspecified.mpd:
+    warnings:
+    - P11_IMAGE_WITHOUT_THUMBNAIL_DESCRIPTOR
+    - P11_THUMBNAIL_SCHEME_UNSPECIFIED
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-size-missing.mpd:
+    errors:
+    - P11_THUMBNAIL_SIZE_MISSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-tile-value-invalid.mpd:
+    errors:
+    - P11_THUMBNAIL_TILE_VALUE_INVALID
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-timeline.mpd:
+    errors:
+    - P11_THUMBNAIL_ADDRESSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-two-resolutions.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-live-segment-duration.mpd:
+    warnings:
+    - P11_TRICKMODE_LIVE_SEGMENT_DURATION
+  specs/part11-additional-technologies/examples/per-rule/trickmode-main-is-trickmode.mpd:
+    errors:
+    - P11_TRICKMODE_MAIN_IS_TRICKMODE
+  specs/part11-additional-technologies/examples/per-rule/trickmode-main-unknown.mpd:
+    errors:
+    - P11_TRICKMODE_MAIN_UNKNOWN
+  specs/part11-additional-technologies/examples/per-rule/trickmode-max-playout-rate-missing.mpd:
+    warnings:
+    - P11_TRICKMODE_MAX_PLAYOUT_RATE_MISSING
+  specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-value-missing.mpd:
+    errors:
+    - P11_TRICKMODE_VALUE_MISSING
+  specs/part11-additional-technologies/examples/valid-thumbnails.mpd: {}
+  specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
+  specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: {}

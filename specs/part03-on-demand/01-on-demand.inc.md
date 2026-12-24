@@ -343,7 +343,9 @@ stream access points
 ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#subsegment-information)).
 Trick-mode signalling and the corresponding client behaviour are specified in
 [Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#trick-mode);
-this part adds no trick-mode requirements.
+this part adds no trick-mode requirements. Start positions selected by an MPD
+anchor (for example `#t=`) are described in
+[Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#mpd-anchors).
 
 ## Mixed On-Demand Content ## {#mixed-on-demand}
 

@@ -275,3 +275,24 @@ files:
     errors:
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@selectionPriority
   specs/part09-text/examples/text/valid-text-tracks.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-content-type.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-on-adaptation-set.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-grid-not-divisible.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-initialization-present.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-mime-type.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-scheme-unspecified.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-size-missing.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-tile-value-invalid.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-timeline.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-two-resolutions.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-live-segment-duration.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-main-is-trickmode.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-main-unknown.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-max-playout-rate-missing.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-value-missing.mpd: valid
+  specs/part11-additional-technologies/examples/valid-thumbnails.mpd: valid
+  specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: valid
+  specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: valid

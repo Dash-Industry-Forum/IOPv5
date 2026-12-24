@@ -9,3 +9,5 @@ docs/editor-candidate/feature-inventory-review.csv text eol=lf
 docs/editor-candidate/feature-inventory-review.md text eol=lf
 docs/editor-candidate/feature-coverage-check.md text eol=lf
 specs/part13-feature-inventory/02-inventory-tables.inc.md text eol=lf
+docs/reconciliation/part11/requirements.yaml text eol=lf
+docs/reconciliation/part11/traceability.md text eol=lf
