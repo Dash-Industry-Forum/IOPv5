@@ -161,6 +161,30 @@ files:
   specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-http-ntp.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-scheme.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/utc-timing-scheme-not-permitted.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-on-period.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-on-baseurl.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/availability-boolean-forms.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-adaptation-set-missing-type-on-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-timescale-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-unchecked.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-availability-present.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration-above-half.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/time-shift-buffer-same.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/time-shift-buffer-differs.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/live-edge-timeline.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/live-edge-timeline-stale.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-target.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-without-target.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/live-end-published-late.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-id-missing.mpd:
+    schema: valid
+    editions:
+      6th:
+        schema: invalid
+        class: intentional
+        reason: "ServiceDescription@id is required by the 6th edition schema (optional in the 5th); the example shows the Part 4 rule (R4-13)"
+        errors:
+        - SCHEMAV_CVC_COMPLEX_TYPE_4 ServiceDescription@id
   specs/part04-live-low-latency/examples/valid-live.mpd: valid
   specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: valid
   specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: valid

@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Live-to-VoD, scheduled and bounded live service (Part 4 #live-to-vod-scheduled), after the
      event (step 1 of #live-to-vod-transition): MPD@mediaPresentationDuration added and
-     MPD@minimumUpdatePeriod removed; MPD@type is still dynamic. MPD@availabilityStartTime is the start
+     MPD@minimumUpdatePeriod removed; MPD@type is still dynamic. The update is published at
+     19:44:40, before the end of the presentation (19:45:00) minus the MPD@minimumUpdatePeriod of the
+     previous MPD (10 s) minus a publishing delay of less than 10 s (Part 4 #live-updates-requirements,
+     #live-mpd-remove-content): Segment references after the end are removed only after
+     EarliestRemovalPoint. MPD@availabilityStartTime is the start
      of the event and the first Period starts at 0,
      so that the conversion needs no change of the Period timing [DASHIF-LIVE2VOD]. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011"
-     availabilityStartTime="2026-07-22T18:00:00Z" publishTime="2026-07-22T19:45:10Z" mediaPresentationDuration="PT1H45M"
+     availabilityStartTime="2026-07-22T18:00:00Z" publishTime="2026-07-22T19:44:40Z" mediaPresentationDuration="PT1H45M"
      timeShiftBufferDepth="PT2H" maxSegmentDuration="PT2S" minBufferTime="PT2S">
   <Period id="match" start="PT0S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">

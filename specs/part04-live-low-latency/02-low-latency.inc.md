@@ -137,6 +137,13 @@ identifier `http://www.dashif.org/guidelines/low-latency-live-v5`.
 If an MPD signals conformance to this profile, it <span class=modal-keyword>shall</span> follow the requirements
 and recommendations of [[#ll-so-requirements]] and the referenced clauses.
 
+Note: A Media Presentation that signals this profile identifier, or that has a
+<b>ServiceDescription</b> with `Latency@target`, is a
+[low-latency service](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#low-latency-service)
+in the sense of Part 2, which permits `urn:mpeg:dash:utc:http-ntp:2014` for it.
+The requirements of [[#ll-so-requirements]] apply when the profile identifier is
+signalled; a low-latency service without it is a legacy offering ([[#ll-legacy]]).
+
 A legacy service offering is documented in [[#ll-legacy]]. This legacy offering
 does not conform to the DASH-IF [=Low-Latency Service Offering=] profile but <span class=modal-keyword>may</span>
 be used in practice. DVB Low-Latency DASH is documented in ETSI TS 103 285;
@@ -150,7 +157,8 @@ recommendations:
 - At least one <b>ServiceDescription</b> element <span class=modal-keyword>shall</span> be present. If the MPD has no
     <b>ServiceDescription</b> element as a child of the <b>MPD</b> element, every Period
     <span class=modal-keyword>shall</span> contain one. The <b>ServiceDescription</b> <span class=modal-keyword>should</span> be a child of the <b>MPD</b>
-    element, and `ServiceDescription@id` <span class=modal-keyword>should</span> be present.
+    element. `ServiceDescription@id` <span class=modal-keyword>shall</span> be present; the MPD schema of the 6th
+    edition of [[!MPEGDASH]] requires it (in the 5th edition schema it is optional).
 - One or several <b>Scope</b> elements <span class=modal-keyword>may</span> be present. The <b>Scope</b> element specifies
     the scope of the service description element. If present, the service
     description only targets DASH clients within the scope of this descriptor.
@@ -195,7 +203,7 @@ recommendations:
 
     This is a subset of the schemes permitted by
     [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync), with `http-ntp` added
-    for low-latency services.
+    for [low-latency services](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#low-latency-service).
 - Low latency content provides a <b>LeapSecondInformation</b> element providing
     correction for leap seconds, as required by [[#live-sync-service]]. When the timing of a future leap second becomes
     known, the <b>LeapSecondInformation</b> element <span class=modal-keyword>should</span> be updated to include
@@ -206,6 +214,10 @@ recommendations:
     leap second. For more details, refer to [[#ll-leap-second]].
 - Inband Event Streams carrying MPD validity expiration events as defined in
     [[#live-segment-based]] <span class=modal-keyword>should</span> be present. If used, `@value` <span class=modal-keyword>shall</span> be set to `1`.
+    Other `@value` codes of the `urn:mpeg:dash:event:2012` scheme identify other
+    kinds of MPD events [[MPEGDASH]] (the codes were not checked in this edition);
+    an <b>InbandEventStream</b> with such a code is not an MPD validity expiration
+    event stream.
 - For each media type at least one [=Low-Latency Adaptation Set=] <span class=modal-keyword>shall</span> be present
     as defined in [[#ll-adaptation-set]]. This includes that only [=Low-Latency
     Segment Adaptation Set=]s as defined in [[#ll-segment-as]] or only [=Low-Latency
@@ -266,9 +278,17 @@ that shift the timeline avoids the case; conformance checks report both readings
 A <b>ProducerReferenceTime</b> element and a `prft` box describe the same time
 mapping when the `prft` box is carried in a Segment of a Representation to which
 the element applies, the `reference_track_ID` of the box is the track of that
-Representation, and the `flags` of the box correspond to `@type` as follows:
-`flags` equal to 0 for `encoder` and `flags` equal to 24 for `captured`
-[[MPEGDASH]] [[ISOBMFF]] (clause numbers not checked in this edition).
+Representation, and the `flags` of the box correspond to `@type`. The
+correspondence used in this edition is taken from implementations, not from the
+text of [[ISOBMFF]] or [[MPEGDASH]], which was not checked: `flags` equal to 0
+or 1 for `encoder` (FFmpeg and GPAC write 0 for the encoder input time; 1 is
+used for the encoder output time) and `flags` equal to 24 for `captured` (the
+value FFmpeg and GPAC write for the capture time).
+
+Issue: The ISO/IEC 14496-12 meaning of the `prft` `flags` values, and therefore
+which values correspond to `@type` `encoder` and `captured`, is not confirmed.
+Conformance checks accept 0 and 1 for `encoder` and 24 for `captured` and report
+other combinations for information only.
 
 The offsets of an element and of a `prft` box, the criterion for the same mapping
 (within the duration of one sample), the requirement that both describe the same
@@ -277,7 +297,9 @@ specified in [Part 2, Producer reference time](https://dashif.org/Guidelines/iop
 
 If `@inband` is `true`, the Representations <span class=modal-keyword>shall</span> carry `prft` boxes with the corresponding `flags`.
 
-Note: The producer reference time is provided at the start of the Period.
+Note: With `@presentationTime` equal to `@presentationTimeOffset` (recommended in
+[Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time)) the mapping is
+anchored at the start of the Period.
 
 ### Low-Latency Segment Adaptation Set ### {#ll-segment-as}
 
@@ -361,9 +383,18 @@ recommendations:
     same for every Representation ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
 - The effective `@availabilityTimeComplete` <span class=modal-keyword>shall</span> be `false` for every Representation, so that the Segments have [chunked availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-complete).
 - `@availabilityTimeOffset` and `@availabilityTimeComplete` <span class=modal-keyword>should</span> be signalled
-    on the <b>SegmentTemplate</b> element of the Adaptation Set, and each of them
-    <span class=modal-keyword>should</span> be signalled on one element only. The effective values follow the
+    on the Adaptation Set level or above, including the low-latency <b>BaseURL</b>, and
+    each of them <span class=modal-keyword>should</span> be signalled on one element only for each <b>BaseURL</b> that
+    can be used to request the Segments. The effective values follow the
     rules of [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset).
+
+Note: The bound on the effective `@availabilityTimeOffset` refers to the maximum
+Segment duration. For a Segment that is shorter than the effective
+`@availabilityTimeOffset`, for example the last Segment of a Period, the adjusted
+Segment availability start time is earlier than the start of the Segment's media,
+so the origin has to accept and hold requests for media that is not yet produced.
+Services can avoid this by an effective `@availabilityTimeOffset` smaller than
+the duration of every Segment.
 
 Note: The second option permits downswitching within Segments and Resynchronization
 within Segments. For details on content generation, refer to [[#ll-resync]].
@@ -453,8 +484,11 @@ consuming legacy low-latency content are also provided.
         is its `@presentationTime`; and TS is the `@timescale` of the
         Representation. If `@inband` is `true`, the client <span class=modal-keyword>should</span> use the `prft`
         boxes of the Segments to re-verify the mapping ([[#ll-prft-linkage]]).
-    - Otherwise (legacy content, [[#ll-legacy]]): WCA is the Period start, i.e.
-        the sum of <code><b>MPD</b>@availabilityStartTime</code> and the start of the Period, and PTA
+    - Otherwise (legacy content, [[#ll-legacy]]): WCA is the Period start in
+        wall-clock time, i.e. the sum of the
+        [effective availability start time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#dynamic-services)
+        (<code><b>MPD</b>@availabilityStartTime</code> with the offset of the
+        <b>LeapSecondInformation</b> element applied) and the start of the Period, and PTA
         is the `@presentationTimeOffset` of the Representation.
     - The presentation latency PL, in seconds, of a presentation time PT that is
         presented at the wall-clock time WC is `PL = (WC − WCA) − (PT − PTA)/TS`.
@@ -473,9 +507,10 @@ consuming legacy low-latency content are also provided.
         streaming performance. DASH-IF low-latency clients <span class=modal-keyword>should</span> implement the
         presentation time target and constraints of clause 10.20.4 of the DVB-DASH
         specification [[DVBDASH]].
-    - The client <span class=modal-keyword>should</span> use the <b>ServiceDescription</b> of the MPD level, or, if
-        there is none, the one of the current Period; a <b>ServiceDescription</b>
-        whose <b>Scope</b> the client does not recognize is ignored.
+    - A <b>ServiceDescription</b> whose <b>Scope</b> the client does not recognize is
+        ignored ([[#ll-so-requirements]]). Which <b>ServiceDescription</b> applies when
+        both the MPD and the current Period contain one is not specified in this
+        edition; a service that needs a defined behaviour uses the MPD level only.
     - If the max latency is set, the service provider indicates the maximum
         presentation latency in milliseconds. This value indicates a content
         provider's desire for the content not to be presented if the latency exceeds
@@ -895,7 +930,13 @@ ffmpeg -hide_banner -y \
 </pre>
 
 Without `-media_seg_name`, FFmpeg uses `$Number$` also with a SegmentTimeline. With a
-SegmentTimeline FFmpeg writes no @availabilityTimeOffset.
+SegmentTimeline FFmpeg writes no @availabilityTimeOffset, but with `-streaming 1` and
+`-ldash 1` it writes @availabilityTimeComplete `false`. The MPD therefore does not meet
+[[#ll-chunked-as]] (effective @availabilityTimeOffset greater than zero) or
+[Part 2, Availability time complete](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-complete)
+(`false` only with an effective @availabilityTimeOffset greater than zero), and has to
+be corrected after FFmpeg, for example by adding @availabilityTimeOffset equal to the
+Segment duration minus the chunk duration (here 1.5 s) on the Adaptation Set.
 
 **Example 3: Multi-Bitrate ABR Ladder with Low-Latency**
 
@@ -927,7 +968,9 @@ ffmpeg -hide_banner -y \
 </pre>
 
 On the test machine this example encoded at about 0.3 to 0.4 times real time, so it
-needs faster hardware or lower resolutions to run as a live encoder.
+needs faster hardware or lower resolutions to run as a live encoder. It uses a
+SegmentTimeline with `-streaming 1` and `-ldash 1` like Example 2, so its MPD has to be
+corrected in the same way (@availabilityTimeOffset 1 s).
 
 **Example 4: Low-Latency Segment Adaptation Set (no chunking)**
 
@@ -985,6 +1028,9 @@ ffmpeg -hide_banner -y \
   -f dash output_ultra_low.mpd
 </pre>
 
+As in Example 2, the MPD has @availabilityTimeComplete `false` without
+@availabilityTimeOffset, for video and audio, and has to be corrected after FFmpeg.
+
 Note: Per-frame chunking (`-frag_type every_frame`) creates very small chunks and
 significantly increases HTTP overhead. It should only be used for ultra-low-latency
 scenarios (< 2 seconds target latency) where the trade-off is acceptable.
@@ -1014,6 +1060,12 @@ ffmpeg -hide_banner -y \
 
 Note: In FFmpeg 9.0, per-adaptation-set `seg_duration` and `frag_duration` can be
 specified within the `-adaptation_sets` parameter, overriding the global values.
+
+As in Example 2, the video Adaptation Set has @availabilityTimeComplete `false`
+without @availabilityTimeOffset and has to be corrected after FFmpeg (@availabilityTimeOffset 1 s).
+The unchunked audio Adaptation Set (`frag_type=none`) has neither attribute, as a
+[=Low-Latency Segment Adaptation Set=] requires; its 1 s Segments are within 30 % of the
+target latency of 3.5 s ([[#ll-segment-as]]).
 
 **Key Parameter Trade-offs:**
 
