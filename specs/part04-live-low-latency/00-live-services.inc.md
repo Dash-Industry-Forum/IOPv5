@@ -178,7 +178,8 @@ Media Presentation accessible at time `NOW` at its location:
     Availability End Time (SAET) at their derived URLs.
 - For all Media Segments, the Segment in a Period is available no later than the
     sum of the Period start (in wall-clock time), the earliest presentation time,
-    and the segment duration.
+    and the segment duration, minus the effective `@availabilityTimeOffset`
+    ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
 
 Note: The derivation of SAST, SAET, and Segment URLs follows the addressing and
 timing rules of ISO/IEC 23009-1 (<b>SegmentTemplate</b>, <b>SegmentTimeline</b>,
@@ -229,7 +230,7 @@ of a negative `@r` is constrained by
 gaps are permitted in live services as specified in
 [Part 2, Gap handling](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-handling), and services that claim the gap-free
 constraint set of
-[Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-free-constraints)<!-- PLACEHOLDER anchor: see docs/editor-candidate/handoff-p4-to-p2.md H-3 -->
+[Part 2, Gap-free constraint set](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-free-constraints)
 do not use them.
 
 <b>Media time information.</b> Each Media Segment *k* has an earliest presentation
@@ -246,8 +247,10 @@ Media Presentation:
 - <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be set to `dynamic`.
 - <code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>shall</span> be present and provides the wall-clock anchor
     for the Media Presentation timeline.
-- <code><b>MPD</b>@publishTime</code> <span class=modal-keyword>shall</span> be present and <span class=modal-keyword>shall</span> be updated whenever the MPD content
-    changes, so that clients can detect a changed MPD.
+- <code><b>MPD</b>@publishTime</code> <span class=modal-keyword>shall</span> be present. It is updated whenever the MPD
+    content changes, as required by
+    [Part 2, MPD updates](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#mpd-updates), so that clients can
+    detect a changed MPD.
 - Where the presentation end time is not known in advance,
     <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>shall</span> be present; the content described by
     the MPD is then valid for the MPD validity duration
@@ -266,18 +269,15 @@ intend to update the MPD can signal a large <code><b>MPD</b>@minimumUpdatePeriod
 
 ### Availability Window ### {#availability-window}
 
-A Media Segment is <dfn export>available</dfn> when an HTTP request to acquire the Media
-Segment can be started and successfully performed to completion by a client
-[[!MPEGDASH]]. During playback of a dynamic presentation, new Media Segments
-continuously become available and stop being available with the passage of time.
+The terms available and availability window, the computation of the availability
+window and the client rules on acquiring Media Segments are specified in
+[Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general).
+The rule that `@availabilityTimeOffset` and `@availabilityTimeComplete` have the
+same effective values for every Representation of an Adaptation Set, and are
+preferably given on the Adaptation Set level or above, is also specified there.
+This clause adds the live-specific provisions.
 
-An <dfn export id="dfn-availability-window">availability window</dfn> is a time span on the MPD timeline that
-determines which Media Segments clients can expect to be available. Each Adaptation
-Set has its own availability window. The MPD attributes that affect the
-availability window (<code><b>MPD</b>@timeShiftBufferDepth</code> and the effective
-`@availabilityTimeOffset` and `@availabilityTimeComplete`) <span class=modal-keyword>shall</span> have the same
-effective value for every Representation of an Adaptation Set, and <span class=modal-keyword>should</span> be
-signalled on the Adaptation Set level or above.
+In a dynamic presentation, <code><b>MPD</b>@timeShiftBufferDepth</code> <span class=modal-keyword>shall</span> have the same effective value for every Representation of an Adaptation Set, so that each Adaptation Set has one availability window.
 
 <figure>
   <img src="Images/AvailabilityWindow.png">
@@ -290,23 +290,11 @@ ahead of the current time, depending on its configuration and latency target.
 Furthermore, some Periods <span class=modal-keyword>may</span> be entirely prepared in advance and available at all
 times (e.g., ads inserted between truly live content).
 
-The availability window is calculated as follows:
-
-1. Let `now` be the current wall clock time according to the synchronized clock.
-2. Let `AvailabilityWindowStart` be `now - MPD@timeShiftBufferDepth`.
-   - If <code><b>MPD</b>@timeShiftBufferDepth</code> is not defined, let `AvailabilityWindowStart`
-     be the effective availability start time.
-3. Let `TotalAvailabilityTimeOffset` be the effective `@availabilityTimeOffset`
-   of the Representations of the Adaptation Set, determined from the
-   <b>SegmentBase</b>, <b>SegmentTemplate</b>, <b>SegmentList</b> and <b>BaseURL</b>
-   elements as specified in
-   [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)<!-- PLACEHOLDER anchor: see docs/editor-candidate/handoff-p4-to-p2.md H-1 -->
-   [[!MPEGDASH]].
-4. The availability window is the time span from `AvailabilityWindowStart` to
-   `now + TotalAvailabilityTimeOffset`.
-
-Media Segments that have their segment end point inside or at the end of the
-availability window are available [[!MPEGDASH]].
+In the live services of this Part, the availability window at wall-clock time `now`
+extends from `now - MPD@timeShiftBufferDepth` (the start of the time shift buffer,
+[[#time-shift-buffer]]) to `now + ATO`, where `ATO` is the
+[effective availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)
+of the Representations of the Adaptation Set.
 
 Note: If <code><b>MPD</b>@availabilityEndTime</code> is present, no Segment is available after
 that time [[!MPEGDASH]]. `@timeShiftBufferDepth` can also be signalled on the
@@ -315,14 +303,10 @@ Period, Adaptation Set and Representation level in recent editions of
 that the availability window is the same for all Representations of an
 Adaptation Set also applies to it.
 
-Clients <span class=modal-keyword>may</span> at any point attempt to acquire any Media Segments that the MPD signals
-as available. Clients <span class=modal-keyword>shall not</span> attempt to acquire Media Segments that the MPD
-does not signal as available.
-
 Despite best efforts, DASH services occasionally fail to achieve the availability
-windows advertised in the MPD. To ensure robust behavior, clients <span class=modal-keyword>should not</span> assume
-that Media Segments described by the MPD as available are available and <span class=modal-keyword>should</span>
-implement appropriate retry/fallback behavior.
+windows advertised in the MPD. The client retry and fallback behaviour required by
+[Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general) is
+specified for live services in [[#live-robustness]].
 
 ### Time Shift Buffer ### {#time-shift-buffer}
 
@@ -724,7 +708,10 @@ present, the service <span class=modal-keyword>shall</span> provide a Media Pres
 - The MPD <span class=modal-keyword>shall</span> contain at least one <b>UTCTiming</b> element with `@schemeIdUri` set
     to one of the schemes permitted by
     [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync), which also specifies the
-    client behaviour when none of the signalled methods can be used.
+    client behaviour when none of the signalled methods can be used. For a dynamic
+    MPD, this restates the Part 2 requirement; a static MPD with
+    <code><b>MPD</b>@availabilityStartTime</code> is not covered by Part 2 and is covered by
+    this requirement for the services of this Part.
 - The time servers referenced by the <b>UTCTiming</b> elements <span class=modal-keyword>shall</span> be accessible to
     the clients and <span class=modal-keyword>shall</span> provide the time of the source used to generate the
     Segment availability times [[DASHIF-IOP43]].
@@ -737,10 +724,8 @@ not cached. Schemes for low-latency services are constrained in
 
 The timing of the MPD (<code><b>MPD</b>@availabilityStartTime</code> and the times derived from
 it) is expressed in UTC and does not include leap seconds; the media timeline
-continues without interruption when a leap second occurs. A service that can be
-active across a leap second <span class=modal-keyword>should</span> provide a <b>LeapSecondInformation</b> element, and
-clients <span class=modal-keyword>shall</span> apply the offset it signals when they compute Segment availability
-times. <b>LeapSecondInformation</b> is further constrained for low-latency services in
+continues without interruption when a leap second occurs. The MPD of a dynamic presentation <span class=modal-keyword>shall</span> contain a <b>LeapSecondInformation</b> element unless the service does not intend the presentation to remain accessible across the end of June or the end of December, the times at which leap seconds can occur.
+Clients <span class=modal-keyword>shall</span> process <b>LeapSecondInformation</b> and apply the offset it signals when they compute Segment availability times [[DASHIF-TIMING]]. <b>LeapSecondInformation</b> is further constrained for low-latency services in
 [[#ll-so-requirements]].
 
 Note: DVB-DASH requires support for `http-xsdate` and `http-head`.
@@ -756,8 +741,10 @@ present, the client <span class=modal-keyword>should</span> do the following:
     [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync). The anticipated inaccuracy of the
     timing source <span class=modal-keyword>should</span> be taken into account when requesting Segments close to
     their availability-time boundaries.
-- If the MPD contains one or more <b>UTCTiming</b> elements, the client <span class=modal-keyword>should</span> use at
-    least one of the announced timing methods to synchronize its clock. The client
+- The client synchronizes its clock with one of the announced <b>UTCTiming</b>
+    methods, as required by
+    [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync) for dynamic presentations; for a
+    static presentation with <code><b>MPD</b>@availabilityStartTime</code>, it <span class=modal-keyword>should</span> do so. The client
     <span class=modal-keyword>shall not</span> request Segments prior to their Segment Availability Start Time with
     reference to the chosen <b>UTCTiming</b> method.
 - The client <span class=modal-keyword>shall</span> take time zones into account; all times of the MPD and of the
@@ -853,13 +840,12 @@ When the input or the encoder of one or more Representations fails, the service
 3. Signal a gap in the <b>SegmentTimeline</b> or an early terminated Period
     (a Period with `@start` and `@duration` for which the media ends before the
     next Period starts), while the MPD timeline continues. This is permitted by
-    [Part 2, Gap handling](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-handling) but not by the gap-free
-    constraint set of
-    [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-free-constraints)<!-- PLACEHOLDER anchor: see docs/editor-candidate/handoff-p4-to-p2.md H-3 -->.
+    [Part 2, Signalled gaps](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#signalled-gaps) but not by the
+    [Part 2, Gap-free constraint set](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-free-constraints).
 
 A client that encounters missing media in a live service advances its
 presentation according to the MPD timeline as specified in
-[Part 2, Gap handling](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-handling).
+[Part 2, Client behaviour for gaps and missing media](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#gap-client-behaviour).
 
 To avoid the effects of encoder clock drift, the segmenter <span class=modal-keyword>should not</span> be
 synchronized to the encoder clock; Periods added because of drift <span class=modal-keyword>should</span> be
@@ -934,7 +920,8 @@ When a live service is offered on demand, the following applies:
     Segment boundaries of the video Adaptation Sets.
 - The presentation duration is given by <code><b>MPD</b>@mediaPresentationDuration</code> or,
     if absent, by the start and <code><b>Period</b>@duration</code> of the last Period; when both
-    are present, <code><b>MPD</b>@mediaPresentationDuration</code> takes precedence [[!MPEGDASH]].
+    are present, they agree, as required by
+    [Part 2, First and last Period timing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#first-last-period-timing).
 - The static MPD <span class=modal-keyword>should</span> use a <b>SegmentTimeline</b> with the accurate timing of
     the Segments, including any gaps of the live service, even if the live
     service used <code><b>SegmentTemplate</b>@duration</code>. The accurate timing can require

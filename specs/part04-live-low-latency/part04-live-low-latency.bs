@@ -1,5 +1,5 @@
 <pre class=metadata>
-Revision: 0.5
+Revision: 0.6
 Date: 2026-12-24
 Title: DASH-IF IOP v5 Part 4: Live and Low-Latency Services
 Status: LD
@@ -11,7 +11,7 @@ Editor: Thomas Stockhammer, Qualcomm, https://www.linkedin.com/in/stockhammer/
 Abstract: Working draft of DASH-IF IOP v5 Part 4, covering interoperability points for live and low-latency live DASH services. Authored in the IOPv5 workspace; not a published DASH-IF document.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F30" target="_blank">Currently open Part 4 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+4%5D%3A+" target="_blank">File a new Part 4 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/30" target="_blank">Part 4 project</a>)
-!Document Status: <strong>Working Draft 0.5 (editor's candidate)</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Working Draft 0.6 (editor's candidate)</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
 !Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
 !Key Words: Live, Low-Latency, ARR, Segment Sequence, Resync

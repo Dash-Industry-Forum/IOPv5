@@ -17,6 +17,8 @@ files:
   specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/addressing-feature-end-number.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-representation-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-representation-level-same.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-window-differs.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-false-zero-offset.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-offset-multiple-levels.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/content-component.mpd: valid
@@ -26,6 +28,7 @@ files:
   specs/part02-core-cmaf/examples/per-rule/prft-id-duplicate.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/prft-level.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/prft-mapping-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-mapping-within-tolerance.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/prft-presentation-time-not-pto.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/prft-type-duplicate.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/prft-utctiming-scheme.mpd: valid
@@ -155,6 +158,9 @@ files:
   specs/part04-live-low-latency/examples/per-rule/ll-service-description-missing.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/minimum-update-period-missing.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/publish-time-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-http-ntp.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-scheme.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-scheme-not-permitted.mpd: valid
   specs/part04-live-low-latency/examples/valid-live.mpd: valid
   specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: valid
   specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: valid

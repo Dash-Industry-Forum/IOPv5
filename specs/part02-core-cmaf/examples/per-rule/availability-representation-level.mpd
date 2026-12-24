@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Part 2 per-rule example 'availability-representation-level': expected finding P2_AVAILABILITY_REPRESENTATION_LEVEL (P2-R169): @availabilityTimeOffset on a Representation-level BaseURL. -->
+<!-- Part 2 per-rule example 'availability-representation-level': expected warning P2_AVAILABILITY_REPRESENTATION_LEVEL (P2-R206): @availabilityTimeOffset on a Representation-level BaseURL (one Representation, so P2-R169 is met). -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
      availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
      timeShiftBufferDepth="PT30S" minBufferTime="PT1S">

@@ -71,7 +71,7 @@ Part, are resolved as shown:
 <tr><td>Wall-clock anchor formula (9.X.6.2.3)</td><td>WCA = WC + (PT − PTO), without timescale</td><td>WCA = WC − (PT − PTO)/TS ([[#ll-prft]])</td></tr>
 <tr><td>`prft` flags (9.X.6.2.3)</td><td>flags 8 and 16 stated both for encoding time and for capture time</td><td>flags 0: encoder time (`@type` `encoder`); flags 24: capture time (`@type` `captured`) ([[#ll-prft-linkage]])</td></tr>
 <tr><td>Addressing (9.X.4.3 item 3)</td><td>SegmentTimeline with "`$Number$` and `$Time$`"</td><td>`$Number$` or `$Time$` ([[#ll-adaptation-set]])</td></tr>
-<tr><td>Representation-level availability attributes (9.X.4.5 item 5)</td><td>@availabilityTimeOffset and @availabilityTimeComplete permitted per Representation; the live clause forbade attributes affecting the availability window on Representation level</td><td>The effective values shall be equal for all Representations and should be signalled on Adaptation Set level ([[#availability-window]], [[#ll-chunked-as]])</td></tr>
+<tr><td>Representation-level availability attributes (9.X.4.5 item 5)</td><td>@availabilityTimeOffset and @availabilityTimeComplete permitted per Representation; the live clause forbade attributes affecting the availability window on Representation level</td><td>The effective values shall be equal for all Representations and should be signalled on Adaptation Set level ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general), [[#ll-chunked-as]])</td></tr>
 <tr><td>@availabilityTimeComplete value (9.X.4.5 item 5, Table 3)</td><td>`FALSE` in the text, `TRUE` in Table 3</td><td>`false` ([[#ll-chunked-as]]); xs:boolean values are written in lower case</td></tr>
 <tr><td>Segment Adaptation Set (9.X.4.4 item 3)</td><td>names @availabilityTimeComplete twice</td><td>@availabilityTimeComplete and @availabilityTimeOffset are absent ([[#ll-segment-as]])</td></tr>
 <tr><td>UTCTiming presence and schemes (9.X.4.2 item 2)</td><td>"shall", three schemes; the earlier live clause "should", six schemes</td><td>"shall" in both clauses; the general list is in Part 2, the low-latency subset in [[#ll-so-requirements]]</td></tr>
@@ -196,8 +196,8 @@ recommendations:
     This is a subset of the schemes permitted by
     [Part 2, Clock synchronization](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync), with `http-ntp` added
     for low-latency services.
-- Low latency content <span class=modal-keyword>should</span> provide a <b>LeapSecondInformation</b> element providing
-    correction for leap seconds. When the timing of a future leap second becomes
+- Low latency content provides a <b>LeapSecondInformation</b> element providing
+    correction for leap seconds, as required by [[#live-sync-service]]. When the timing of a future leap second becomes
     known, the <b>LeapSecondInformation</b> element <span class=modal-keyword>should</span> be updated to include
     `@nextLeapChangeTime` and `@nextAvailabilityStartLeapOffset` attributes with
     sufficient notice for players to receive the information before it is needed.
@@ -232,32 +232,19 @@ apply. Service implementation guidelines are provided in
 
 A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
 
-- It <span class=modal-keyword>shall</span> include at least one <b>ProducerReferenceTime</b> element, either as a
-    child of the <b>AdaptationSet</b> element, or as a child of every
-    <b>Representation</b> element of the Adaptation Set with the same `@type` and the
-    same mapping of presentation time to wall-clock time, with the
-    following constraints:
-    - `@id`: <span class=modal-keyword>shall</span> be unique within the MPD.
+- It <span class=modal-keyword>shall</span> include at least one <b>ProducerReferenceTime</b> element, placed as specified in [Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time).
+    The rules of that clause on the placement, the uniqueness of `@id`, the format
+    of `@wallClockTime`, the value of `@presentationTime`, the consistency of the
+    mapping with the Segments and the use of edit lists apply. In addition, the
+    following constraints apply in a [=Low-Latency Adaptation Set=]:
     - `@type`: <span class=modal-keyword>shall</span> be set either to `encoder` or `captured`.
     - A <b>UTCTiming</b> element that is identical to one present in the MPD <span class=modal-keyword>shall</span> be
         present and is used for deriving the value of `@wallClockTime`.
     - `@wallClockTime`: <span class=modal-keyword>shall</span> be present and provide the value at the
-        `@presentationTime`. It <span class=modal-keyword>shall</span> be an `xs:dateTime` value with a time
-        zone, and <span class=modal-keyword>should</span> be expressed in UTC (`Z`), whatever the scheme of the
-        <b>UTCTiming</b> element.
-    - `@presentationTime`: <span class=modal-keyword>should</span> be the value of `@presentationTimeOffset`, if
-        present, or 0 otherwise. The mapping given by `@presentationTime` and
-        `@wallClockTime` <span class=modal-keyword>shall</span> be consistent with the Segments of the
-        Representations, as specified in [[#ll-prft-linkage]].
+        `@presentationTime`.
+    - `@wallClockTime` <span class=modal-keyword>should</span> be expressed in UTC (`Z`), whatever the scheme of the <b>UTCTiming</b> element.
     - `@inband` <span class=modal-keyword>may</span> be set to `false` or `true`.
-    - For more details refer to [[#ll-prft]].
-- If <b>ProducerReferenceTime</b> elements with the same `@type` are present both on
-    the Adaptation Set and on a Representation of it, they <span class=modal-keyword>shall</span> describe the
-    same mapping of presentation time to wall-clock time.
-- An edit list that shifts the presentation timeline <span class=modal-keyword>should not</span> be used in the
-    Representations of an Adaptation Set that carries <b>ProducerReferenceTime</b>;
-    a shift of the composition times can instead be expressed by the `tfdt` box
-    or by negative composition offsets.
+    - For more details refer to [[#ll-prft]] and [[#ll-prft-linkage]].
 - A [=Low-Latency Adaptation Set=] <span class=modal-keyword>shall</span> be either a [=Low-Latency Segment
     Adaptation Set=] or a [=Low-Latency Chunked Adaptation Set=].
 - One of the two <span class=modal-keyword>shall</span> be present:
@@ -266,13 +253,13 @@ A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
     - the <b>SegmentTimeline</b> element and the <code><b>SegmentTemplate</b>@media</code>
         with `$Number$` or `$Time$`.
 
-The segment duration <span class=modal-keyword>shall not</span> vary more than permitted for the addressing mode by [Part 2, Simple addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing) and [Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing).
+The segment duration <span class=modal-keyword>shall not</span> vary more than permitted for the addressing mode by [Part 2, Simple addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing) and [Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing). These limits are specified in [Part 2, Simple addressing inaccuracy](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing-inaccuracy) and [Part 2, Segment durations](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-durations).
 
-Issue: It is not established whether the media time of a `prft` box refers to the
-media timeline before or after the edit list of the track, and the applicable
-specifications can be read either way. Until this is clarified, the recommendation
-above avoids edit lists that shift the timeline; conformance checks report both
-readings.
+Issue: Whether the media time of a `prft` box refers to the media timeline before
+or after the edit list of the track is open; see the Issue in
+[Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time).
+Packagers in the field use both readings. The Part 2 recommendation against edit lists
+that shift the timeline avoids the case; conformance checks report both readings.
 
 #### Linkage of ProducerReferenceTime and `prft` Boxes #### {#ll-prft-linkage}
 
@@ -283,17 +270,12 @@ Representation, and the `flags` of the box correspond to `@type` as follows:
 `flags` equal to 0 for `encoder` and `flags` equal to 24 for `captured`
 [[MPEGDASH]] [[ISOBMFF]] (clause numbers not checked in this edition).
 
-The consistency of the mapping is evaluated in seconds. With `W` the
-`@wallClockTime`, `P` the `@presentationTime` and `TS` the `@timescale` of the
-Representation, the offset of the element is `W − P/TS`. With `U` the NTP
-timestamp and `m` the media time of a `prft` box, and `TS_m` the timescale of the
-media track, the offset of the box is `U − m/TS_m`. Offsets that describe the same
-mapping differ only by the rounding of the timestamps and by encoder drift.
+The offsets of an element and of a `prft` box, the criterion for the same mapping
+(within the duration of one sample), the requirement that both describe the same
+mapping, and the constraints on the `media_time` and the version of the box are
+specified in [Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time).
 
-If `@inband` is `true`, the Representations <span class=modal-keyword>shall</span> carry `prft` boxes with the
-corresponding `flags`, and the boxes <span class=modal-keyword>should</span> describe the same mapping as the
-element. The media time of a `prft` box <span class=modal-keyword>shall not</span> be negative, and version 1
-of the box <span class=modal-keyword>shall</span> be used when the media time can reach 2<sup>32</sup>.
+If `@inband` is `true`, the Representations <span class=modal-keyword>shall</span> carry `prft` boxes with the corresponding `flags`.
 
 Note: The producer reference time is provided at the start of the Period.
 
@@ -372,18 +354,16 @@ recommendations:
         `3`. The `@qualityRanking` <span class=modal-keyword>should</span> be used.
 
 - Every Representation is offered as a low-latency chunked Representation
-    [[DASHIF-LL-R8]]. For this, the effective `@availabilityTimeOffset`
-    ([[#availability-window]]) <span class=modal-keyword>shall</span> be greater than zero, <span class=modal-keyword>shall</span> be smaller
+    [[DASHIF-LL-R8]]. For this, the [effective availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset) <span class=modal-keyword>shall</span> be greater than zero, <span class=modal-keyword>shall</span> be smaller
     than the maximum Segment duration of the Representation, and <span class=modal-keyword>shall</span> be such
     that the maximum Segment duration minus the effective
     `@availabilityTimeOffset` is smaller than the target latency; it is the
-    same for every Representation ([[#availability-window]]).
-- The effective `@availabilityTimeComplete` <span class=modal-keyword>shall</span> be `false` for every
-    Representation.
+    same for every Representation ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
+- The effective `@availabilityTimeComplete` <span class=modal-keyword>shall</span> be `false` for every Representation, so that the Segments have [chunked availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-complete).
 - `@availabilityTimeOffset` and `@availabilityTimeComplete` <span class=modal-keyword>should</span> be signalled
     on the <b>SegmentTemplate</b> element of the Adaptation Set, and each of them
     <span class=modal-keyword>should</span> be signalled on one element only. The effective values follow the
-    rules of [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)<!-- PLACEHOLDER anchor: see docs/editor-candidate/handoff-p4-to-p2.md H-1 -->.
+    rules of [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset).
 
 Note: The second option permits downswitching within Segments and Resynchronization
 within Segments. For details on content generation, refer to [[#ll-resync]].
@@ -845,7 +825,8 @@ In all examples FFmpeg places the <b>ProducerReferenceTime</b> elements in the
 every Representation; this meets the [=Low-Latency Adaptation Set=] requirement of
 [[#ll-adaptation-set]]. FFmpeg also places the <b>SegmentTemplate</b>, with
 `@availabilityTimeOffset` and `@availabilityTimeComplete`, in each Representation;
-the values are the same for every Representation, as [[#availability-window]]
+the values are the same for every Representation, as
+[Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)
 requires, but the recommendation to signal them on the Adaptation Set is not met.
 FFmpeg also does not write the low-latency profile identifier, a <b>PlaybackRate</b>
 element unless `-min_playback_rate`/`-max_playback_rate` are set, a

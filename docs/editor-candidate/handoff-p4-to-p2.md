@@ -1,4 +1,4 @@
-# Handoff: Part 4 to Part 2 (editor's candidate 0.5, 2026-12-24)
+# Handoff: Part 4 to Part 2 (editor's candidate 0.5, 2026-12-24; all items done in Part 2 revision 0.4)
 
 Part 4 references the Part 2 anchors below. The rules marked "needed" are not in Part 2 on
 branch `integration/work-p4` (base bc76d78); Part 4 links to the placeholder anchor named in the
@@ -80,3 +80,19 @@ it to be identical to one of the MPD.
 `#explicit-addressing`, `#gap-handling`, `#segment-loss-handling`, `#mpd-updates`, `#clock-sync`.
 Part 4 removed its duplicates of `#first-last-period-timing` (P4-R004, P4-R005 retired) and
 `#mpd-updates` publish-time rule (P4-R034 retired).
+
+## Status after the Part 2/4 reconciliation (2026-12-24)
+
+Branch `integration/work-p24`, Part 2 revision 0.4, Part 4 revision 0.6
+(`p2-p4-consistency.md`). Every item is done; no placeholder anchor remains in Part 4.
+
+| Item | Status | Part 2 anchor (requirement IDs) | Note |
+|---|---|---|---|
+| H-1 | done | `#availability-time-offset` (P2-R171), `#availability-time-complete` (P2-R172..R174), `#segment-availability-general` (P2-R169, P2-R206) | Part 2 permits `@availabilityTimeOffset` on at most one applying element, so the sum of the Part 4 validator equals the effective value; item 1 of this handoff named SegmentList, which Part 2 does not list (its use is constrained by `#segment-list`) |
+| H-2 | done | `#forbidden-techniques`, `#availability-time-complete` | both cite Part 4 `#ll-chunked-as` instead of r8 |
+| H-3 | done | `#gap-free-constraints`, `#signalled-gaps`, `#gap-client-behaviour` (P2-R198..R204) | identifier `http://dashif.org/guidelines/gap-free-v5`, catalogue entry at publication (Part 1) |
+| H-4 | done | `#simple-addressing-inaccuracy` (P2-R194, P2-R195), `#segment-durations` | P4-R102 links both |
+| H-5 | done | `#first-last-period-timing` | `P2_STATIC_LAST_PERIOD_DURATION` fires only without both `Period@duration` and `MPD@mediaPresentationDuration` |
+| H-6 | done | `#segment-loss-handling` (P2-R207, P2-R208) | |
+| H-7 | done | `#clock-sync` | the PC-P2-02 Issue is no longer in Part 2 |
+| H-8 | done | all listed anchors exist | cross-part links of Parts 2 and 4 checked against the sources |

@@ -31,7 +31,7 @@ requirements:
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 203
   anchor: cmaf-structural-model
-  clause: '8.1'
+  clause: '5.1'
   heading: CMAF Structural Data Model
   keywords:
   - shall
@@ -90,7 +90,7 @@ requirements:
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 295
   anchor: dashif-media-presentation
-  clause: '9.1'
+  clause: '6.1'
   heading: DASH-IF Media Presentation
   keywords:
   - shall
@@ -148,7 +148,7 @@ requirements:
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 304
   anchor: mpd
-  clause: '9.2'
+  clause: '6.2'
   heading: Media Presentation Description
   keywords:
   - shall
@@ -199,9 +199,9 @@ requirements:
     elsewhere carry the requirement'
 - id: P2-R008
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 408
+  line: 410
   anchor: period-timing-general
-  clause: 9.3.4.1
+  clause: 6.3.4.1
   heading: General
   keywords:
   - shall not
@@ -226,9 +226,9 @@ requirements:
   rationale: Timing Model principle "periods are self-contained"; basis for decodability of each Period.
 - id: P2-R009
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 408
+  line: 410
   anchor: period-timing-general
-  clause: 9.3.4.1
+  clause: 6.3.4.1
   heading: General
   keywords:
   - may
@@ -253,9 +253,9 @@ requirements:
   rationale: Timing Model; permission for clients.
 - id: P2-R010
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 423
+  line: 425
   anchor: period-timing-general
-  clause: 9.3.4.1
+  clause: 6.3.4.1
   heading: General
   keywords:
   - shall not
@@ -278,9 +278,9 @@ requirements:
   rationale: Timing Model; MPD check P2_PERIOD_ZERO_DURATION.
 - id: P2-R011
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 423
+  line: 425
   anchor: period-timing-general
-  clause: 9.3.4.1
+  clause: 6.3.4.1
   heading: General
   keywords:
   - shall
@@ -302,9 +302,9 @@ requirements:
   rationale: Timing Model; client test needed (Part 12).
 - id: P2-R012
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 429
+  line: 431
   anchor: first-last-period-timing
-  clause: 9.3.4.2
+  clause: 6.3.4.2
   heading: First and Last Period Timing
   keywords:
   - shall
@@ -341,9 +341,9 @@ requirements:
     previous_fingerprint: 0483f409dece
 - id: P2-R013
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 435
+  line: 437
   anchor: first-last-period-timing
-  clause: 9.3.4.2
+  clause: 6.3.4.2
   heading: First and Last Period Timing
   keywords:
   - shall
@@ -368,9 +368,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R014
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 435
+  line: 437
   anchor: first-last-period-timing
-  clause: 9.3.4.2
+  clause: 6.3.4.2
   heading: First and Last Period Timing
   keywords:
   - may
@@ -393,9 +393,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R015
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 442
+  line: 444
   anchor: first-last-period-timing
-  clause: 9.3.4.2
+  clause: 6.3.4.2
   heading: First and Last Period Timing
   keywords:
   - may
@@ -417,9 +417,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R016
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 442
+  line: 444
   anchor: first-last-period-timing
-  clause: 9.3.4.2
+  clause: 6.3.4.2
   heading: First and Last Period Timing
   keywords:
   - shall
@@ -443,9 +443,9 @@ requirements:
   rationale: Timing Model; checkable when all Period durations are known.
 - id: P2-R017
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 442
+  line: 444
   anchor: first-last-period-timing
-  clause: 9.3.4.2
+  clause: 6.3.4.2
   heading: First and Last Period Timing
   keywords:
   - shall
@@ -476,9 +476,9 @@ requirements:
     previous_fingerprint: 3ae682eda8d5
 - id: P2-R018
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 476
+  line: 483
   anchor: timing-sampletimeline
-  clause: 9.3.5.2
+  clause: 6.3.5.2
   heading: Sample Timeline
   keywords:
   - shall
@@ -500,9 +500,9 @@ requirements:
   rationale: Timing Model (CMAF switching set alignment); checkable on segments.
 - id: P2-R019
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 476
+  line: 483
   anchor: timing-sampletimeline
-  clause: 9.3.5.2
+  clause: 6.3.5.2
   heading: Sample Timeline
   keywords:
   - may
@@ -524,9 +524,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R020
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 489
+  line: 496
   anchor: timing-sampletimeline
-  clause: 9.3.5.2
+  clause: 6.3.5.2
   heading: Sample Timeline
   keywords:
   - shall
@@ -551,9 +551,9 @@ requirements:
   rationale: 'Timing Model restriction: @timescale mandatory (DASH default is 1). Validator P2_TIMESCALE_MISSING.'
 - id: P2-R021
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 496
+  line: 503
   anchor: timing-sampletimeline
-  clause: 9.3.5.2
+  clause: 6.3.5.2
   heading: Sample Timeline
   keywords:
   - may
@@ -575,9 +575,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R022
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 540
+  line: 547
   anchor: necessary-references-static
-  clause: 9.3.6.2
+  clause: 6.3.6.2
   heading: Necessary Segment References in Static Presentations
   keywords:
   - shall
@@ -609,9 +609,9 @@ requirements:
     previous_fingerprint: 93526993d93b
 - id: P2-R023
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 549
+  line: 556
   anchor: necessary-references-dynamic
-  clause: 9.3.6.3
+  clause: 6.3.6.3
   heading: Necessary Segment References in Dynamic Presentations
   keywords:
   - shall
@@ -644,9 +644,9 @@ requirements:
     previous_fingerprint: d0a8b1facd7b
 - id: P2-R024
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 591
+  line: 602
   anchor: clock-drift-general
-  clause: 9.3.7.1
+  clause: 6.3.7.1
   heading: General
   keywords:
   - shall not
@@ -669,9 +669,9 @@ requirements:
   rationale: Timing Model; testable over a long live run.
 - id: P2-R025
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 597
+  line: 608
   anchor: clock-drift-workarounds
-  clause: 9.3.7.2
+  clause: 6.3.7.2
   heading: Workarounds for Clock Drift
   keywords:
   - should
@@ -695,9 +695,9 @@ requirements:
   rationale: Timing Model (wording adapted).
 - id: P2-R026
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 613
+  line: 624
   anchor: clock-sync
-  clause: 9.3.8
+  clause: 6.3.8
   heading: Clock Synchronization
   keywords:
   - shall
@@ -724,9 +724,9 @@ requirements:
     (Timing Model, r8); Part 4 aligns (handoff-p2-to-p4).'
 - id: P2-R027
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 626
+  line: 637
   anchor: clock-sync
-  clause: 9.3.8
+  clause: 6.3.8
   heading: Clock Synchronization
   keywords:
   - shall
@@ -761,9 +761,9 @@ requirements:
     previous_fingerprint: efe6edc7b4a1
 - id: P2-R028
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 628
+  line: 639
   anchor: clock-sync
-  clause: 9.3.8
+  clause: 6.3.8
   heading: Clock Synchronization
   keywords:
   - shall not
@@ -821,9 +821,9 @@ requirements:
     elsewhere carry the requirement'
 - id: P2-R030
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 814
+  line: 839
   anchor: representation-general
-  clause: 9.4.1
+  clause: 6.4.1
   heading: General
   keywords:
   - should
@@ -849,9 +849,9 @@ requirements:
   rationale: v4.3 Adaptation Set principle (wording not matched); media parts define switching.
 - id: P2-R031
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 840
+  line: 865
   anchor: segment-information-general
-  clause: 9.4.2.1
+  clause: 6.4.2.1
   heading: General
   keywords:
   - shall
@@ -874,9 +874,9 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R032
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 840
+  line: 865
   anchor: segment-information-general
-  clause: 9.4.2.1
+  clause: 6.4.2.1
   heading: General
   keywords:
   - may
@@ -898,9 +898,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R033
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 845
+  line: 870
   anchor: segment-information-general
-  clause: 9.4.2.1
+  clause: 6.4.2.1
   heading: General
   keywords:
   - should
@@ -923,9 +923,9 @@ requirements:
     B.
 - id: P2-R034
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 850
+  line: 875
   anchor: segment-information-general
-  clause: 9.4.2.1
+  clause: 6.4.2.1
   heading: General
   keywords:
   - may
@@ -948,9 +948,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R035
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 864
+  line: 889
   anchor: segment-information-general
-  clause: 9.4.2.1
+  clause: 6.4.2.1
   heading: General
   keywords:
   - shall
@@ -975,9 +975,9 @@ requirements:
   rationale: Restates DASH; schema validation.
 - id: P2-R036
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 966
+  line: 1002
   anchor: indexed-addressing
-  clause: 9.4.2.7
+  clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall not
@@ -1001,9 +1001,9 @@ requirements:
   rationale: 'Timing Model: no multiplexed Representations.'
 - id: P2-R037
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 969
+  line: 1005
   anchor: indexed-addressing
-  clause: 9.4.2.7
+  clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall
@@ -1028,9 +1028,9 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R038
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 972
+  line: 1008
   anchor: indexed-addressing
-  clause: 9.4.2.7
+  clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall
@@ -1054,9 +1054,9 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R039
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 977
+  line: 1013
   anchor: indexed-addressing
-  clause: 9.4.2.7
+  clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall
@@ -1090,9 +1090,9 @@ requirements:
     previous_fingerprint: b578ae098b6c
 - id: P2-R040
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 982
+  line: 1018
   anchor: indexed-addressing
-  clause: 9.4.2.7
+  clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall
@@ -1116,9 +1116,9 @@ requirements:
   rationale: Timing Model; RFC 7233 is obsoleted by RFC 9110 (editorial).
 - id: P2-R041
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 982
+  line: 1018
   anchor: indexed-addressing
-  clause: 9.4.2.7
+  clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall not
@@ -1142,9 +1142,9 @@ requirements:
   rationale: Timing Model restriction; needs a validator check.
 - id: P2-R042
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1038
+  line: 1074
   anchor: explicit-addressing
-  clause: 9.4.2.8
+  clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall
@@ -1173,9 +1173,9 @@ requirements:
     previous_fingerprint: b4c80684091c
 - id: P2-R043
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1038
+  line: 1074
   anchor: explicit-addressing
-  clause: 9.4.2.8
+  clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall
@@ -1205,9 +1205,9 @@ requirements:
     previous_fingerprint: 9ea8d8d32d32
 - id: P2-R044
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1042
+  line: 1078
   anchor: explicit-addressing
-  clause: 9.4.2.8
+  clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall
@@ -1237,9 +1237,9 @@ requirements:
     previous_fingerprint: c4b8962c53b8
 - id: P2-R045
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1050
+  line: 1086
   anchor: explicit-addressing
-  clause: 9.4.2.8
+  clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall
@@ -1264,9 +1264,9 @@ requirements:
   rationale: Timing Model (paraphrased).
 - id: P2-R046
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1122
+  line: 1158
   anchor: simple-addressing
-  clause: 9.4.2.9
+  clause: 6.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -1289,9 +1289,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R047
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1122
+  line: 1158
   anchor: simple-addressing
-  clause: 9.4.2.9
+  clause: 6.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -1315,9 +1315,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R048
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1126
+  line: 1162
   anchor: simple-addressing
-  clause: 9.4.2.9
+  clause: 6.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -1370,9 +1370,9 @@ requirements:
     was removed.'
 - id: P2-R050
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1141
+  line: 1177
   anchor: simple-addressing
-  clause: 9.4.2.9
+  clause: 6.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -1423,9 +1423,9 @@ requirements:
     elsewhere carry the requirement'
 - id: P2-R052
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1267
+  line: 1303
   anchor: subsegment-information
-  clause: 9.4.4
+  clause: 6.4.4
   heading: Subsegment Information
   keywords:
   - shall
@@ -1504,9 +1504,9 @@ requirements:
   retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
 - id: P2-R055
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1302
+  line: 1338
   anchor: cmaf-to-dash-intro
-  clause: '10.1'
+  clause: '7.1'
   heading: Introduction
   keywords:
   - shall not
@@ -1855,9 +1855,9 @@ requirements:
     Timing Model.'
 - id: P2-R067
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1399
+  line: 1435
   anchor: period-continuity
-  clause: 10.2.3
+  clause: 7.2.3
   heading: Period Continuity
   keywords:
   - shall not
@@ -1881,9 +1881,9 @@ requirements:
   rationale: Timing Model restriction on continuity signalling.
 - id: P2-R068
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1404
+  line: 1440
   anchor: period-continuity
-  clause: 10.2.3
+  clause: 7.2.3
   heading: Period Continuity
   keywords:
   - may
@@ -1909,9 +1909,9 @@ requirements:
   rationale: Timing Model; validator P2_PERIOD_CONNECTIVITY_CONFLICT.
 - id: P2-R069
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1412
+  line: 1448
   anchor: period-continuity
-  clause: 10.2.3
+  clause: 7.2.3
   heading: Period Continuity
   keywords:
   - may
@@ -2928,9 +2928,9 @@ requirements:
     any point and has no signalling for intended discontinuities'
 - id: P2-R105
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1606
+  line: 1642
   anchor: good-multi-period
-  clause: '10.6'
+  clause: '7.6'
   heading: Good Multi-Period CMAF Content
   keywords:
   - should
@@ -2954,9 +2954,9 @@ requirements:
     of this part; no blanket RAP restriction.'
 - id: P2-R106
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1626
+  line: 1662
   anchor: multi-period-profile-signalling
-  clause: '10.7'
+  clause: '7.7'
   heading: Multi-Period Content Profile Signalling
   keywords:
   - shall
@@ -2990,9 +2990,9 @@ requirements:
     previous_fingerprint: 25ca1ee49a1a
 - id: P2-R107
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1626
+  line: 1662
   anchor: multi-period-profile-signalling
-  clause: '10.7'
+  clause: '7.7'
   heading: Multi-Period Content Profile Signalling
   keywords:
   - shall
@@ -3018,9 +3018,9 @@ requirements:
     rules.'
 - id: P2-R108
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1642
+  line: 1678
   anchor: bandwidth-signalling
-  clause: '11.1'
+  clause: '8.1'
   heading: Bandwidth Signalling
   keywords:
   - shall
@@ -3045,9 +3045,9 @@ requirements:
   rationale: Restates DASH @bandwidth; validator checks only the format.
 - id: P2-R109
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1642
+  line: 1678
   anchor: bandwidth-signalling
-  clause: '11.1'
+  clause: '8.1'
   heading: Bandwidth Signalling
   keywords:
   - should
@@ -3070,9 +3070,9 @@ requirements:
   rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Advice.'
 - id: P2-R110
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1657
+  line: 1693
   anchor: static-services
-  clause: '11.2'
+  clause: '8.2'
   heading: Static Services
   keywords:
   - may
@@ -3096,9 +3096,9 @@ requirements:
   rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Permission.'
 - id: P2-R111
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1664
+  line: 1700
   anchor: static-services
-  clause: '11.2'
+  clause: '8.2'
   heading: Static Services
   keywords:
   - shall
@@ -3121,9 +3121,9 @@ requirements:
   rationale: Definition of a static service.
 - id: P2-R112
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1665
+  line: 1701
   anchor: static-services
-  clause: '11.2'
+  clause: '8.2'
   heading: Static Services
   keywords:
   - shall
@@ -3146,9 +3146,9 @@ requirements:
   rationale: Covered by P2-R012.
 - id: P2-R113
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1666
+  line: 1702
   anchor: static-services
-  clause: '11.2'
+  clause: '8.2'
   heading: Static Services
   keywords:
   - shall not
@@ -3172,9 +3172,9 @@ requirements:
   rationale: v4.3 static rule; needs a validator check.
 - id: P2-R114
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1667
+  line: 1703
   anchor: static-services
-  clause: '11.2'
+  clause: '8.2'
   heading: Static Services
   keywords:
   - should not
@@ -3200,9 +3200,9 @@ requirements:
     should not be present in a static MPD; Part 3 question #81 closed with should not.'
 - id: P2-R115
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1670
+  line: 1706
   anchor: static-services
-  clause: '11.2'
+  clause: '8.2'
   heading: Static Services
   keywords:
   - shall
@@ -3258,9 +3258,9 @@ requirements:
     elsewhere carry the requirement'
 - id: P2-R117
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1704
+  line: 1740
   anchor: mpd-updates
-  clause: '11.4'
+  clause: '8.4'
   heading: MPD Updates
   keywords:
   - shall
@@ -3285,9 +3285,9 @@ requirements:
   rationale: Consistent with the Timing Model update rules (wording not matched); testable over updates.
 - id: P2-R118
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1728
+  line: 1764
   anchor: locations
-  clause: '11.5'
+  clause: '8.5'
   heading: MPD and Segment Locations
   keywords:
   - may
@@ -3310,9 +3310,9 @@ requirements:
   rationale: Permission.
 - id: P2-R119
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1728
+  line: 1764
   anchor: locations
-  clause: '11.5'
+  clause: '8.5'
   heading: MPD and Segment Locations
   keywords:
   - may
@@ -3335,9 +3335,9 @@ requirements:
   rationale: Permission.
 - id: P2-R120
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1728
+  line: 1764
   anchor: locations
-  clause: '11.5'
+  clause: '8.5'
   heading: MPD and Segment Locations
   keywords:
   - shall
@@ -3359,9 +3359,9 @@ requirements:
   rationale: 'Restates DASH; issue #43 asks for clarification.'
 - id: P2-R121
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1734
+  line: 1770
   anchor: locations
-  clause: '11.5'
+  clause: '8.5'
   heading: MPD and Segment Locations
   keywords:
   - may
@@ -3440,9 +3440,9 @@ requirements:
     leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R124
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1783
+  line: 1819
   anchor: gap-client-behaviour
-  clause: 11.6.2
+  clause: 8.6.2
   heading: Client Behaviour for Gaps and Missing Media
   keywords:
   - shall not
@@ -3465,9 +3465,9 @@ requirements:
   rationale: 'Editor direction C (2026-12-24): client rule kept in gap-client-behaviour.'
 - id: P2-R125
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1838
+  line: 1874
   anchor: content-annotation
-  clause: '12'
+  clause: '9'
   heading: Content Annotation and Media Mapping
   keywords:
   - shall
@@ -3498,9 +3498,9 @@ requirements:
     define descriptors.'
 - id: P2-R126
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1866
+  line: 1902
   anchor: segment-loss-handling
-  clause: '13'
+  clause: '10'
   heading: Segment Loss Handling
   keywords:
   - shall not
@@ -3533,9 +3533,9 @@ requirements:
     previous_fingerprint: ac3ce373f6d5
 - id: P2-R127
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1880
+  line: 1916
   anchor: segment-loss-handling
-  clause: '13'
+  clause: '10'
   heading: Segment Loss Handling
   keywords:
   - should
@@ -3566,9 +3566,9 @@ requirements:
     previous_fingerprint: 40bbc7e42034
 - id: P2-R128
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1897
+  line: 1933
   anchor: segment-loss-handling
-  clause: '13'
+  clause: '10'
   heading: Segment Loss Handling
   keywords:
   - may
@@ -3593,9 +3593,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R129
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1919
+  line: 1967
   anchor: standalone-text-timing
-  clause: '14'
+  clause: '11'
   heading: Stand-alone Text Track Timing
   keywords:
   - shall
@@ -3621,9 +3621,9 @@ requirements:
     (cmaf-exceptions); Part 9 does not permit sidecar files.'
 - id: P2-R130
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1921
+  line: 1969
   anchor: standalone-text-timing
-  clause: '14'
+  clause: '11'
   heading: Stand-alone Text Track Timing
   keywords:
   - shall not
@@ -3650,9 +3650,9 @@ requirements:
   rationale: 'Editor direction A (2026-12-24), D-P2-09 option (a): as P2-R129. Validator P2_STANDALONE_TEXT_PTO_PRESENT.'
 - id: P2-R131
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1930
+  line: 1978
   anchor: forbidden-techniques
-  clause: '15'
+  clause: '12'
   heading: Forbidden Techniques
   keywords:
   - shall not
@@ -3715,9 +3715,9 @@ requirements:
     rules of availability-time-complete (resolves D-P2-01, PC-P2-01)'
 - id: P2-R133
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1934
+  line: 1982
   anchor: forbidden-techniques
-  clause: '15'
+  clause: '12'
   heading: Forbidden Techniques
   keywords:
   - shall not
@@ -3740,9 +3740,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R134
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1951
+  line: 2000
   anchor: timescale-constraints
-  clause: '16.1'
+  clause: '13.1'
   heading: Large Timescales and Time Values
   keywords:
   - shall
@@ -3780,9 +3780,9 @@ requirements:
     previous_fingerprint: c04b349e9fb6
 - id: P2-R135
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1965
+  line: 2014
   anchor: xml-duration-constraints
-  clause: '16.2'
+  clause: '13.2'
   heading: Representing Durations in XML
   keywords:
   - shall
@@ -3804,9 +3804,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R136
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1973
+  line: 2022
   anchor: xml-duration-constraints
-  clause: '16.2'
+  clause: '13.2'
   heading: Representing Durations in XML
   keywords:
   - shall not
@@ -3831,9 +3831,9 @@ requirements:
   rationale: Timing Model; validator checks only some attributes.
 - id: P2-R137
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 615
+  line: 626
   anchor: clock-sync
-  clause: 9.3.8
+  clause: 6.3.8
   heading: Clock Synchronization
   keywords:
   - shall
@@ -3863,9 +3863,9 @@ requirements:
     previous_fingerprint: 61d9e2f67bfd
 - id: P2-R138
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 834
+  line: 859
   anchor: segment-information-general
-  clause: 9.4.2.1
+  clause: 6.4.2.1
   heading: General
   keywords:
   - shall not
@@ -3889,9 +3889,9 @@ requirements:
     into the draft (D-P2-07).
 - id: P2-R139
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 834
+  line: 859
   anchor: segment-information-general
-  clause: 9.4.2.1
+  clause: 6.4.2.1
   heading: General
   keywords:
   - should
@@ -3913,9 +3913,9 @@ requirements:
   rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model (D-P2-07).
 - id: P2-R140
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 840
+  line: 865
   anchor: segment-information-general
-  clause: 9.4.2.1
+  clause: 6.4.2.1
   heading: General
   keywords:
   - shall
@@ -3940,9 +3940,9 @@ requirements:
     Periods with the connectivity descriptor.
 - id: P2-R141
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1059
+  line: 1095
   anchor: explicit-addressing
-  clause: 9.4.2.8
+  clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - may
@@ -3967,9 +3967,9 @@ requirements:
   rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model, restating DASH (D-P2-07).
 - id: P2-R142
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1065
+  line: 1101
   anchor: explicit-addressing
-  clause: 9.4.2.8
+  clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall not
@@ -3994,9 +3994,9 @@ requirements:
     via 2nd Amd 1 in the schema) (D-P2-07).
 - id: P2-R143
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1068
+  line: 1104
   anchor: explicit-addressing
-  clause: 9.4.2.8
+  clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall not
@@ -4020,9 +4020,9 @@ requirements:
     4th-edition schema (D-P2-07).
 - id: P2-R144
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1072
+  line: 1108
   anchor: explicit-addressing
-  clause: 9.4.2.8
+  clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - may
@@ -4049,9 +4049,9 @@ requirements:
     elements; testable by comparing MPD updates (D-P2-07).
 - id: P2-R145
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1153
+  line: 1189
   anchor: simple-addressing
-  clause: 9.4.2.9
+  clause: 6.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -4107,9 +4107,9 @@ requirements:
     Model rule on segment references'
 - id: P2-R147
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1325
+  line: 1361
   anchor: period-connectivity-general
-  clause: 10.2.1
+  clause: 7.2.1
   heading: General
   keywords:
   - shall not
@@ -4135,9 +4135,9 @@ requirements:
   rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R148
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1329
+  line: 1365
   anchor: period-connectivity-general
-  clause: 10.2.1
+  clause: 7.2.1
   heading: General
   keywords:
   - may
@@ -4161,9 +4161,9 @@ requirements:
   rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R149
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1329
+  line: 1365
   anchor: period-connectivity-general
-  clause: 10.2.1
+  clause: 7.2.1
   heading: General
   keywords:
   - may
@@ -4186,9 +4186,9 @@ requirements:
   rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R150
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1333
+  line: 1369
   anchor: period-connectivity-general
-  clause: 10.2.1
+  clause: 7.2.1
   heading: General
   keywords:
   - should
@@ -4212,9 +4212,9 @@ requirements:
     Initialization Segments (D-P2-04).
 - id: P2-R151
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1343
+  line: 1379
   anchor: period-connectivity-general
-  clause: 10.2.1
+  clause: 7.2.1
   heading: General
   keywords:
   - may
@@ -4240,9 +4240,9 @@ requirements:
     (D-P2-04).
 - id: P2-R152
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1376
+  line: 1412
   anchor: segment-overlap-period-connectivity
-  clause: 10.2.2
+  clause: 7.2.2
   heading: Segment Overlap on Period Connectivity
   keywords:
   - should not
@@ -4266,9 +4266,9 @@ requirements:
   rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R153
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1379
+  line: 1415
   anchor: segment-overlap-period-connectivity
-  clause: 10.2.2
+  clause: 7.2.2
   heading: Segment Overlap on Period Connectivity
   keywords:
   - should
@@ -4291,9 +4291,9 @@ requirements:
   rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R154
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1379
+  line: 1415
   anchor: segment-overlap-period-connectivity
-  clause: 10.2.2
+  clause: 7.2.2
   heading: Segment Overlap on Period Connectivity
   keywords:
   - may
@@ -4322,9 +4322,9 @@ requirements:
     previous_fingerprint: 8fcac95cf553
 - id: P2-R155
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1432
+  line: 1468
   anchor: samples-on-period-boundaries
-  clause: '10.3'
+  clause: '7.3'
   heading: Samples on Period Boundaries
   keywords:
   - shall not
@@ -4348,9 +4348,9 @@ requirements:
   rationale: PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
 - id: P2-R156
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1435
+  line: 1471
   anchor: samples-on-period-boundaries
-  clause: '10.3'
+  clause: '7.3'
   heading: Samples on Period Boundaries
   keywords:
   - should not
@@ -4375,9 +4375,9 @@ requirements:
   rationale: PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
 - id: P2-R157
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1443
+  line: 1479
   anchor: samples-on-period-boundaries
-  clause: '10.3'
+  clause: '7.3'
   heading: Samples on Period Boundaries
   keywords:
   - may
@@ -4441,9 +4441,9 @@ requirements:
     D-P2-05, PC-P2-05)'
 - id: P2-R159
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 622
+  line: 633
   anchor: clock-sync
-  clause: 9.3.8
+  clause: 6.3.8
   heading: Clock Synchronization
   keywords:
   - may
@@ -4468,9 +4468,9 @@ requirements:
     only (r8 scheme list); IOP v4.3 notes NTP clients can be non-trivial in browsers.'
 - id: P2-R160
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1751
+  line: 1787
   anchor: signalled-gaps
-  clause: 11.6.1
+  clause: 8.6.1
   heading: Signalled Gaps
   keywords:
   - shall not
@@ -4500,9 +4500,9 @@ requirements:
     previous_fingerprint: 6eceb7d8d34f
 - id: P2-R161
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 478
+  line: 485
   anchor: timing-sampletimeline
-  clause: 9.3.5.2
+  clause: 6.3.5.2
   heading: Sample Timeline
   keywords:
   - shall
@@ -4526,9 +4526,9 @@ requirements:
     is started).'
 - id: P2-R162
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 525
+  line: 532
   anchor: timing-segment-references-general
-  clause: 9.3.6.1
+  clause: 6.3.6.1
   heading: General
   keywords:
   - shall
@@ -4553,9 +4553,9 @@ requirements:
     exception.'
 - id: P2-R163
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 563
+  line: 574
   anchor: unnecessary-segment-references
-  clause: 9.3.6.4
+  clause: 6.3.6.4
   heading: Unnecessary Segment References
   keywords:
   - shall not
@@ -4580,9 +4580,9 @@ requirements:
     for static explicit addressing.'
 - id: P2-R164
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 565
+  line: 576
   anchor: unnecessary-segment-references
-  clause: 9.3.6.4
+  clause: 6.3.6.4
   heading: Unnecessary Segment References
   keywords:
   - shall not
@@ -4606,9 +4606,9 @@ requirements:
   rationale: 'Editor direction A: Timing Model statement 19; removal constraints in Part 4.'
 - id: P2-R165
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 632
+  line: 643
   anchor: clock-sync
-  clause: 9.3.8
+  clause: 6.3.8
   heading: Clock Synchronization
   keywords:
   - shall
@@ -4634,9 +4634,9 @@ requirements:
     (open point of PC-P2-02 closed; Part 13 review). Validator P2_UTCTIMING_SCHEME_INVALID.'
 - id: P2-R166
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 680
+  line: 693
   anchor: segment-availability-general
-  clause: 9.3.9.1
+  clause: 6.3.9.1
   heading: General
   keywords:
   - may
@@ -4659,9 +4659,9 @@ requirements:
   rationale: 'Editor direction D: Timing Model availability rule (client permission).'
 - id: P2-R167
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 680
+  line: 693
   anchor: segment-availability-general
-  clause: 9.3.9.1
+  clause: 6.3.9.1
   heading: General
   keywords:
   - shall not
@@ -4684,9 +4684,9 @@ requirements:
   rationale: 'Editor direction D: Timing Model availability rule.'
 - id: P2-R168
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 682
+  line: 695
   anchor: segment-availability-general
-  clause: 9.3.9.1
+  clause: 6.3.9.1
   heading: General
   keywords:
   - should not
@@ -4712,36 +4712,45 @@ requirements:
   rationale: 'Editor direction D: Timing Model robustness rule.'
 - id: P2-R169
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 684
+  line: 697
   anchor: segment-availability-general
-  clause: 9.3.9.1
+  clause: 6.3.9.1
   heading: General
   keywords:
-  - shall not
-  text: 'Attributes that affect the availability window shall not be given on Representation-level elements:'
-  fingerprint: 6b6d3cd7ac64
+  - shall
+  text: The attributes that affect the availability window, @availabilityTimeOffset and @availabilityTimeComplete,
+    shall have the same effective values for every Representation of an Adaptation Set.
+  fingerprint: c9c4d27cda3d
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: timing-availability
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: D/availability-window
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: restriction
   topic: T1
-  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  agreement: editor-resolved
   depends_on:
   - part04
   contradicts: []
   testability: mpd
   tests:
-  - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  - P2_AVAILABILITY_WINDOW_DIFFERS
   disposition: keep
-  rationale: 'Editor direction D: Timing Model statement 41 (no availability attributes on Representation
-    level); validator P2_AVAILABILITY_REPRESENTATION_LEVEL; resolves the Part 4 r8 Issue (handoff).'
+  rationale: 'Editor directions D and E, Part 2/4 reconciliation (2026-12-24): same effective values for
+    every Representation of an Adaptation Set (r8 9.X.4.5 item 5, Part 4 P4-R020 of 0.5, FFmpeg output);
+    relaxes Timing Model statement 41 (no Representation level), recorded in #timing-model-differences.
+    Validator P2_AVAILABILITY_WINDOW_DIFFERS.'
+  history:
+  - change: 'Part 2/4 reconciliation (2026-12-24): Representation-level signalling of the same values
+      accepted (editor directions D and E, r8 9.X.4.5 item 5); see docs/editor-candidate/p2-p4-consistency.md'
+    previous_text: 'Attributes that affect the availability window shall not be given on Representation-level
+      elements:'
+    previous_fingerprint: 6b6d3cd7ac64
 - id: P2-R170
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 686
+  line: 710
   anchor: segment-availability-general
-  clause: 9.3.9.1
+  clause: 6.3.9.1
   heading: General
   keywords:
   - should not
@@ -4767,9 +4776,9 @@ requirements:
     P2_STATIC_AVAILABILITY_ATTRIBUTE (warning).'
 - id: P2-R171
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 703
+  line: 727
   anchor: availability-time-offset
-  clause: 9.3.9.2
+  clause: 6.3.9.2
   heading: Availability Time Offset
   keywords:
   - shall
@@ -4796,9 +4805,9 @@ requirements:
     sums, dash.js takes the deepest level. Validator P2_AVAILABILITY_TIME_OFFSET_MULTIPLE.'
 - id: P2-R172
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 724
+  line: 748
   anchor: availability-time-complete
-  clause: 9.3.9.3
+  clause: 6.3.9.3
   heading: Availability Time Complete
   keywords:
   - shall
@@ -4823,9 +4832,9 @@ requirements:
     on the same element (r8 9.X.4.5 item 5 places both on the chunked Adaptation Set). Validator P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE.'
 - id: P2-R173
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 726
+  line: 750
   anchor: availability-time-complete
-  clause: 9.3.9.3
+  clause: 6.3.9.3
   heading: Availability Time Complete
   keywords:
   - shall
@@ -4851,9 +4860,9 @@ requirements:
     (chunked availability). Validator P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE.'
 - id: P2-R174
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 728
+  line: 752
   anchor: availability-time-complete
-  clause: 9.3.9.3
+  clause: 6.3.9.3
   heading: Availability Time Complete
   keywords:
   - should not
@@ -4877,9 +4886,9 @@ requirements:
     (warning).'
 - id: P2-R175
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 745
+  line: 770
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - shall
@@ -4903,13 +4912,14 @@ requirements:
   - P2_PRFT_MAPPING_DIFFERS
   disposition: keep
   rationale: 'Editor direction E (2026-12-24), D-T-01 option 1 (register I-3): AS level or every Representation
-    with the same mapping. Validators P2_PRFT_LEVEL, P2_PRFT_MAPPING_DIFFERS (warning; tolerance 1 ms
-    in the validator).'
+    with the same mapping; Part 4 P4-R094 refers to it. Validators P2_PRFT_LEVEL, P2_PRFT_MAPPING_DIFFERS
+    (warning above the 2 ms working tolerance of D-T-03, the same in the Part 4 validator, until the tolerance
+    is agreed).'
 - id: P2-R176
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 747
+  line: 772
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - shall
@@ -4931,13 +4941,13 @@ requirements:
   tests:
   - P2_PRFT_MAPPING_DIFFERS
   disposition: keep
-  rationale: 'Editor direction E (2026-12-24), D-T-01a option C: no conflicting same-@type mappings. Validator
-    P2_PRFT_MAPPING_DIFFERS (warning).'
+  rationale: 'Editor direction E (2026-12-24), D-T-01a option C: no conflicting same-@type mappings; replaces
+    Part 4 P4-R256 (retired). Validator P2_PRFT_MAPPING_DIFFERS (warning, 2 ms working tolerance).'
 - id: P2-R177
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 749
+  line: 774
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - shall not
@@ -4963,9 +4973,9 @@ requirements:
     so the box linkage is unique. Validator P2_PRFT_TYPE_DUPLICATE.'
 - id: P2-R178
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 751
+  line: 776
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - shall
@@ -4990,9 +5000,9 @@ requirements:
     P2_PRFT_ID_DUPLICATE.'
 - id: P2-R179
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 753
+  line: 778
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - shall
@@ -5018,9 +5028,9 @@ requirements:
     zone (UTC instant). Validator P2_PRFT_WALLCLOCK_FORMAT.'
 - id: P2-R180
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 779
+  line: 804
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - shall
@@ -5045,9 +5055,9 @@ requirements:
     consistent within one sample duration (cross check, Part 12).'
 - id: P2-R181
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 785
+  line: 810
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - should
@@ -5073,9 +5083,9 @@ requirements:
     replaces the proposed Part 4 shall (P4-R098). Validator P2_PRFT_PRESENTATION_TIME_NOT_PTO (warning).'
 - id: P2-R182
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 791
+  line: 816
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - shall
@@ -5101,9 +5111,9 @@ requirements:
     1 when 2^32 can be reached (segment check, Part 12).'
 - id: P2-R183
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 793
+  line: 818
   anchor: producer-reference-time
-  clause: 9.3.10
+  clause: 6.3.10
   heading: Producer Reference Time
   keywords:
   - should not
@@ -5130,9 +5140,9 @@ requirements:
     readings.'
 - id: P2-R184
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 879
+  line: 904
   anchor: segment-list
-  clause: 9.4.2.2
+  clause: 6.4.2.2
   heading: Segment Lists
   keywords:
   - shall not
@@ -5156,9 +5166,9 @@ requirements:
     modes; DVB-DASH excludes Period.SegmentList); Part 13 review. Validator P2_ADDRESSING_MODE_UNDEFINED.'
 - id: P2-R185
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 893
+  line: 918
   anchor: segment-addressing-features
-  clause: 9.4.2.3
+  clause: 6.4.2.3
   heading: Segment Addressing Features of Later Editions
   keywords:
   - shall not
@@ -5185,9 +5195,9 @@ requirements:
     P2_ADDRESSING_FEATURE_NOT_PERMITTED.'
 - id: P2-R186
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 907
+  line: 932
   anchor: segment-information-inheritance
-  clause: 9.4.2.4
+  clause: 6.4.2.4
   heading: Inheritance of Segment Information
   keywords:
   - shall
@@ -5212,9 +5222,9 @@ requirements:
     P2_SEGMENT_INFO_MIXED.'
 - id: P2-R187
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 909
+  line: 934
   anchor: segment-information-inheritance
-  clause: 9.4.2.4
+  clause: 6.4.2.4
   heading: Inheritance of Segment Information
   keywords:
   - shall
@@ -5262,12 +5272,14 @@ requirements:
   testability: mpd
   tests: []
   disposition: delete
-  rationale: 'Retired: Part 4 uses $Time$ and $Number$ together (r8).'
+  rationale: 'Retired: the rule on combining $Time$ and $Number$ is withdrawn; whether ISO/IEC 23009-1
+    permits both identifiers in one template is an open question (Issue in #template-variables; Part 4
+    r8 reconciliation item 4 reads "or").'
 - id: P2-R189
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 930
+  line: 966
   anchor: template-variables
-  clause: 9.4.2.5
+  clause: 6.4.2.5
   heading: Template Variables
   keywords:
   - shall not
@@ -5291,9 +5303,9 @@ requirements:
     (text not checked). Validator P2_INIT_TEMPLATE_VARIABLE.'
 - id: P2-R190
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 932
+  line: 968
   anchor: template-variables
-  clause: 9.4.2.5
+  clause: 6.4.2.5
   heading: Template Variables
   keywords:
   - should
@@ -5317,9 +5329,9 @@ requirements:
     Model) and on client rounding. Validator P2_SIMPLE_TIME_ADDRESSING (warning).'
 - id: P2-R191
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 947
+  line: 983
   anchor: segment-durations
-  clause: 9.4.2.6
+  clause: 6.4.2.6
   heading: Segment Durations
   keywords:
   - shall not
@@ -5344,9 +5356,9 @@ requirements:
     checked). Validator P2_SEGMENT_DURATION_EXCEEDS_MAX.'
 - id: P2-R192
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 998
+  line: 1034
   anchor: index-segment-structure
-  clause: 9.4.2.7.1
+  clause: 6.4.2.7.1
   heading: Structure of the Index Segment
   keywords:
   - shall
@@ -5369,9 +5381,9 @@ requirements:
   rationale: 'Editor direction A: Timing Model statement 111 (single sidx).'
 - id: P2-R193
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1000
+  line: 1036
   anchor: index-segment-structure
-  clause: 9.4.2.7.1
+  clause: 6.4.2.7.1
   heading: Structure of the Index Segment
   keywords:
   - should
@@ -5395,9 +5407,9 @@ requirements:
     Timing Model issue 235 editorially.'
 - id: P2-R194
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1164
+  line: 1200
   anchor: simple-addressing-inaccuracy
-  clause: 9.4.2.9.1
+  clause: 6.4.2.9.1
   heading: Inaccuracy of Media Segment Timing with Simple Addressing
   keywords:
   - may
@@ -5421,9 +5433,9 @@ requirements:
   rationale: 'Editor direction B: Timing Model statement 125 (permitted inaccuracy).'
 - id: P2-R195
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1166
+  line: 1202
   anchor: simple-addressing-inaccuracy
-  clause: 9.4.2.9.1
+  clause: 6.4.2.9.1
   heading: Inaccuracy of Media Segment Timing with Simple Addressing
   keywords:
   - shall not
@@ -5448,9 +5460,9 @@ requirements:
     (Timing Model statement 126); P4-R102 refers to it.'
 - id: P2-R196
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1283
+  line: 1319
   anchor: segment-time-mapping
-  clause: 9.4.5
+  clause: 6.4.5
   heading: Segment and Representation to Media Presentation Time Mapping
   keywords:
   - shall
@@ -5475,9 +5487,9 @@ requirements:
     to Part 2 (handoff-p2-to-p3).'
 - id: P2-R197
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1674
+  line: 1710
   anchor: static-services
-  clause: '11.2'
+  clause: '8.2'
   heading: Static Services
   keywords:
   - may
@@ -5502,9 +5514,9 @@ requirements:
     MPD (text not checked).'
 - id: P2-R198
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1753
+  line: 1789
   anchor: signalled-gaps
-  clause: 11.6.1
+  clause: 8.6.1
   heading: Signalled Gaps
   keywords:
   - may
@@ -5531,9 +5543,9 @@ requirements:
     4.11, DASHIF-LIVE2VOD). Validators P2_TIMELINE_GAP and P2_TIMELINE_PERIOD_NOT_COVERED (warnings).'
 - id: P2-R199
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1786
+  line: 1822
   anchor: gap-client-behaviour
-  clause: 11.6.2
+  clause: 8.6.2
   heading: Client Behaviour for Gaps and Missing Media
   keywords:
   - shall not
@@ -5556,9 +5568,9 @@ requirements:
   rationale: 'Editor direction C (2026-12-24): client behaviour for signalled gaps (open point of D-P2-03).'
 - id: P2-R200
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1788
+  line: 1824
   anchor: gap-client-behaviour
-  clause: 11.6.2
+  clause: 8.6.2
   heading: Client Behaviour for Gaps and Missing Media
   keywords:
   - should
@@ -5584,9 +5596,9 @@ requirements:
     and DASHIF-LIVE2VOD client guidance.'
 - id: P2-R201
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1790
+  line: 1826
   anchor: gap-client-behaviour
-  clause: 11.6.2
+  clause: 8.6.2
   heading: Client Behaviour for Gaps and Missing Media
   keywords:
   - should
@@ -5613,9 +5625,9 @@ requirements:
     the gap.'
 - id: P2-R202
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1801
+  line: 1837
   anchor: gap-free-constraints
-  clause: 11.6.3
+  clause: 8.6.3
   heading: Gap-Free Constraint Set
   keywords:
   - shall
@@ -5641,9 +5653,9 @@ requirements:
     (gap-free-constraints note); identifier to be catalogued. Validator P2_GAP_FREE_VIOLATION.'
 - id: P2-R203
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1803
+  line: 1839
   anchor: gap-free-constraints
-  clause: 11.6.3
+  clause: 8.6.3
   heading: Gap-Free Constraint Set
   keywords:
   - shall
@@ -5669,9 +5681,9 @@ requirements:
     Validator P2_GAP_FREE_VIOLATION.'
 - id: P2-R204
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1901
+  line: 1937
   anchor: segment-loss-handling
-  clause: '13'
+  clause: '10'
   heading: Segment Loss Handling
   keywords:
   - should
@@ -5699,7 +5711,7 @@ requirements:
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 279
   anchor: cmaf-exceptions
-  clause: '8.3'
+  clause: '5.3'
   heading: Exceptions to the Use of CMAF
   keywords:
   - shall not
@@ -5721,3 +5733,87 @@ requirements:
   disposition: keep
   rationale: 'Editor direction A (2026-12-24): ContentComponent exclusion stated once for all addressing
     modes (Part 13 review). Validator P2_CONTENT_COMPONENT_PRESENT.'
+- id: P2-R206
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 699
+  anchor: segment-availability-general
+  clause: 6.3.9.1
+  heading: General
+  keywords:
+  - should
+  text: These attributes should be given on the Adaptation Set level or above, and not on a SegmentTemplate,
+    SegmentBase or BaseURL element that is a child of a Representation.
+  fingerprint: d2fc8c2f5189
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: D/availability-window
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T1
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  disposition: keep
+  rationale: 'Editor directions D and E, Part 2/4 reconciliation (2026-12-24): Adaptation Set level or
+    above recommended (Timing Model statement 41 kept as a recommendation; Part 4 P4-R262 for chunked
+    low-latency Adaptation Sets). Validator P2_AVAILABILITY_REPRESENTATION_LEVEL (warning).'
+- id: P2-R207
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1939
+  anchor: segment-loss-handling
+  clause: '10'
+  heading: Segment Loss Handling
+  keywords:
+  - should
+  text: A client that receives a 4xx or 5xx response should react to it as specified for the status code
+    in [RFC9110].
+  fingerprint: e2fef15b7f37
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: null
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction G (robustness and failure handling; IOP v4.3 restored), Part 2/4 reconciliation
+    (2026-12-24): IOP v4.3 4.8.2.1 (react to HTTP status codes as specified, RFC 9110); Part 4 #live-robust-http
+    adds the live-specific reactions.'
+- id: P2-R208
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1943
+  anchor: segment-loss-handling
+  clause: '10'
+  heading: Segment Loss Handling
+  keywords:
+  - should
+  text: Clients should follow redirections (for example 301 and 307), since services use them in normal
+    operation.
+  fingerprint: 46659021169f
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: null
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction G (robustness and failure handling; IOP v4.3 restored), Part 2/4 reconciliation
+    (2026-12-24): IOP v4.3 4.8.2.1 and A.7 (follow redirections; number unchecked).'

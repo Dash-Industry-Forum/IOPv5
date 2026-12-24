@@ -18,7 +18,7 @@ Issue in Part 2), **handoff** (resolution needs another part; recorded in a hand
 |---|---|---|---|---|---|
 | D-P2-01 / PC-P2-01 | `@availabilityTimeComplete` forbidden (TM) or allowed for chunked delivery (r8) | Allowed under general MPEG-DASH semantics: only with `@availabilityTimeOffset` on the same element, `false` only with a positive finite effective offset, `true` not signalled; no dependency on a Part 4 Adaptation Set type; P2-R132 retired | D | `#availability-time-complete` (P2-R172 to R174), `#forbidden-techniques` note; C1 | resolved; Part 4 handoff item 2.3 |
 | #41 (and P1 item 5, #60) | Several `@availabilityTimeOffset` values: sum or deepest level | MPEG-DASH semantics described (inheritance within segment information, addition with BaseURL; clause number unchecked); interoperability rule: one value per path, so both readings give the same effective value (option iii, implementation evidence shaka/dash.js) | D | `#availability-time-offset` (P2-R171), validator `P2_AVAILABILITY_TIME_OFFSET_MULTIPLE`; C1 | resolved |
-| P1 items 1 to 4 | Elements and levels of the availability attributes; value rules | Not on Representation-level elements (TM 41, P2-R169); attributes on SegmentTemplate/SegmentBase/BaseURL as in the schema; value rules above | D | `#segment-availability-general`; C1 | resolved; Part 4 applies the low-latency values |
+| P1 items 1 to 4 | Elements and levels of the availability attributes; value rules | Revision 0.4: same effective values for every Representation of an Adaptation Set (P2-R169, shall) and Adaptation Set level or above (P2-R206, should), in place of the TM 41 prohibition; listed in `#timing-model-differences`; attributes on SegmentTemplate/SegmentBase/BaseURL as in the schema; value rules above | D, E | `#segment-availability-general`; C1, revision 0.4 | resolved; Part 4 applies the low-latency values |
 | D-P2-02 / PC-P2-02 | UTCTiming shall or should; scheme list; inside ProducerReferenceTime | Option (a): shall in dynamic MPDs; four TM schemes; `http-ntp` in low-latency services only; no `ntp:2014`; no default time source; the scheme rule applies also to UTCTiming inside ProducerReferenceTime (open point closed, Part 13 finding 5) | E | `#clock-sync` (P2-R026 to R028, R137, R159, R165); C1 | resolved; Part 4 handoff 2.1 |
 | D-P2-03 / PC-P2-03 | Gaps in segment references | Option (b) as directed: signalled gaps permitted with explicit addressing; overlaps forbidden; missing segments still forbidden; client behaviour for gaps and missing media defined; stricter gap-free constraint set with identifier `http://dashif.org/guidelines/gap-free-v5` after evaluating existing identifiers (ISO profiles, CMAF brands, earlier DASH-IF identifiers, Part 4 low-latency identifier, DVB, period-continuity descriptor) | C | `#signalled-gaps`, `#gap-client-behaviour`, `#gap-free-constraints`, `#necessary-references-*`, `#segment-loss-handling` (P2-R022, R023, R126, R127, R160, R198 to R204); validator; C1 | resolved; identifier to be entered in the DASH-IF identifier catalogue at publication |
 | D-P2-04 / PC-P2-04 | Period connectivity text | Option (a): TM text; connectivity and continuity are the only inter-Period signalling (existing MPD descriptors) | C | `#period-connectivity-general` note; C1 | resolved |
@@ -39,14 +39,14 @@ Issue in Part 2), **handoff** (resolution needs another part; recorded in a hand
 | D-T-01 / I-3 | PRFT on the Adaptation Set, or on every Representation with the same mapping | `#producer-reference-time` P2-R175 | resolved |
 | D-T-01a | No conflicting same-`@type` mappings on AS and Representation | P2-R176 | resolved |
 | D-T-02 | Linkage by Representation, `reference_track_ID`, flags/`@type`; one PRFT per `@type` and level; unique `@id` | P2-R177, R178 | resolved |
-| D-T-03 | Offset arithmetic in seconds, consistency within one sample | P2-R180 | resolved (validator tolerance 1 ms is a working value) |
+| D-T-03 | Offset arithmetic in seconds, consistency within one sample | P2-R180 | resolved (validator tolerance 2 ms, shared with Part 4, is a working value; differences above it are warnings) |
 | D-T-04 | `@presentationTime` = PTO as "should"; replaces proposed P4-R098 | P2-R181 | resolved; Part 4 handoff 2.8 |
 | D-T-05 | `prft` `media_time` before or after the edit list | Interim "should not" use timeline-shifting edit lists with PRFT (P2-R183) | **open** (Issue in `#producer-reference-time`) |
 | D-T-06 | `@wallClockTime` as `xs:dateTime` with time zone | P2-R179 | resolved |
 | D-T-07 | `media_time` non-negative, version 1 when 2^32 can be reached | P2-R182 | resolved |
 | D-P3-06 | Static first Period start for converted content | No exception: live2vod sets `Period@start` to 0 and PTO to the start time | resolved; Part 3 handoff 7 |
 | D-P3-10 | Client synchronization rule | Moved to Part 2 (P2-R196) | resolved; Part 3 handoff 3 |
-| Part 4 P3 | "and" or "or" in P4-R101 | Part 2 requires at least one of `$Time$`/`$Number$` and does not forbid both | handoff (Part 4) |
+| Part 4 P3 ("and" or "or" in P4-R101) | Part 4 uses "or". Part 2 requires at least one of `$Time$`/`$Number$` and adds no rule on combining them; whether ISO/IEC 23009-1 permits both is unchecked | `#template-variables` (Issue) | **open** (question 3 below) |
 | Part 4 P4 | Measurable simple-addressing variation | ±50 % normative in Part 2 (P2-R195) | resolved; Part 4 handoff 2.6 |
 | Part 4 P2, P10 | PTA and WCA formulas | Part 2 defines the mapping; corrected formula given in the Part 4 handoff | handoff |
 | Part 4 P7 | Low-latency scheme restriction | Consistent with Part 2 (`http-ntp` only in low latency) | handoff |
@@ -67,7 +67,32 @@ Issue in Part 2), **handoff** (resolution needs another part; recorded in a hand
 2. **Clause numbers of ISO/IEC 23009-1.** Several cited clause numbers come from
    earlier editions and could not be checked because the licensed text of the cited
    edition was not available; they are marked "number unchecked".
+3. **`$Time$` and `$Number$` in one template.** The Timing Model says "either", the
+   IOP v4.3 derivation uses `$Number$` if present and otherwise `$Time$`, and neither the
+   MPD schema nor the public conformance rules decide whether both may appear in one
+   `@media` template. Only the licensed text of ISO/IEC 23009-1 or MPEG can answer it.
+   Services that want the widest interoperability use one of them.
 
 Process item (not a technical question): the new identifier
 `http://dashif.org/guidelines/gap-free-v5` is to be entered in the DASH-IF identifier
 catalogue when Part 2 is published.
+
+## Revision 0.4: reconciliation with Part 4 (2026-12-24)
+
+Branch `integration/work-p24`; details in `p2-p4-consistency.md`, identifier changes in
+`handoff-p24-to-p12.md`. Part 4 now references the Part 2 anchors for availability, the
+effective availability time offset, chunked availability, ProducerReferenceTime, gaps,
+clock synchronization, MPD updates and the duration of the last Period.
+
+| Change | Where | IDs |
+|---|---|---|
+| Representation-level availability attributes accepted with the same effective values; Adaptation Set level recommended; Timing Model difference added | `#segment-availability-general`, `#timing-model-differences` | P2-R169 (rebound), P2-R206 (new) |
+| Static presentation at the live URL listed as a Timing Model difference | `#timing-model-differences` (link to Part 4 `#live-to-vod-transition`) | — |
+| Static MPDs need no UTCTiming; scheme rules apply if present | `#clock-sync` | — |
+| No rule on combining `$Time$` and `$Number$`; Issue | `#template-variables`, `#open-issues` | P2-R188 rationale |
+| HTTP status codes and redirections (IOP v4.3 4.8.2.1; H-6) | `#segment-loss-handling` | P2-R207, P2-R208 (new) |
+| Links to Part 4 `#time-shift-buffer`, `#live-mpd-snapshot-validity`, `#ll-chunked-as`, `#live-robustness` | `#segment-availability-general`, `#necessary-references-dynamic`, `#availability-time-complete`, `#forbidden-techniques`, `#segment-loss-handling` | — |
+| Validator: `P2_AVAILABILITY_WINDOW_DIFFERS` (new, error), `P2_AVAILABILITY_REPRESENTATION_LEVEL` (warning), PRFT tolerance 2 ms, `P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT` (error, Part 4 P4-R182) | `validate_part2_core_cmaf_mpd.py` | P2-R169, P2-R206, P2-R175, P2-R176 |
+
+Handoff items of `handoff-p2-to-p4.md`: all done in Part 4 revision 0.6; the status of
+each item and its Part 4 anchor are recorded in that file.
