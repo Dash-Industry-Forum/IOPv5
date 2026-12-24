@@ -55,7 +55,7 @@ Of the 182 features of Part 13, 95 are homed in Parts 2 to 4. 91 of them have at
 
 <h3 class="no-num" id="annex-crosswalk-table">A.5 Crosswalk</h3>
 
-One row per statement. Retired statements stay listed. Columns: revision; class (A = agreed, E = editor-resolved with its direction, X = experimental); severity (error, warning, permission); the mapping of the Conformance Software and of dashcheck (c = covered, p = partial, m = missing, o = outside automated validation, i = informative only, n = not assessed; a plus sign marks a check that ran in campaign 9, a star a check verified on a positive and a negative vector); campaign 9 agreement of the two tools; upstream issues.
+One row per statement. Retired statements stay listed. Columns: revision; class (A = agreed, E = editor-resolved with its direction, X = experimental); severity (error, warning, permission, info); the mapping of the Conformance Software and of dashcheck (c = covered, p = partial, m = missing, o = outside automated validation, i = informative only, n = not assessed; a plus sign marks a check that ran in campaign 9, a star a check verified on a positive and a negative vector); campaign 9 agreement of the two tools; upstream issues.
 
 <table class="data">
   <caption>Part 12 statements and their coverage by the DASH-IF Conformance Software (59d220b) and dashcheck (n).</caption>

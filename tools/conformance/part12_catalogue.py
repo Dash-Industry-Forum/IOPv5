@@ -1060,7 +1060,7 @@ def include_text(rows: list[dict], cross: list[dict], vectors: list[dict], featu
                 + " The per-feature list is `docs/reconciliation/part12/feature-coverage.csv`."]
     out += ["", '<h3 class="no-num" id="annex-crosswalk-table">A.5 Crosswalk</h3>', "",
             "One row per statement. Retired statements stay listed. Columns: revision; class (A = agreed, "
-            "E = editor-resolved with its direction, X = experimental); severity (error, warning, permission); "
+            "E = editor-resolved with its direction, X = experimental); severity (error, warning, permission, info); "
             "the mapping of the Conformance Software and of dashcheck (c = covered, p = partial, m = missing, "
             f"o = outside automated validation, i = informative only, n = not assessed; a plus sign marks a check that ran in campaign {n}, "
             f"a star a check verified on a positive and a negative vector); campaign {n} agreement of the two tools; "
@@ -1303,6 +1303,23 @@ def import_campaign(src: Path, campaign: int, commit: str) -> None:
 
 # --------------------------------------------------------------------------- main
 
+EDITION_COLUMNS = ["edition_id", "document", "edition_or_revision", "role_in_part12", "used_by"]
+
+
+def editions_table() -> list[dict]:
+    """R12-18: editions.csv. The rows of the IOP v5 parts take their revision from the .bs files; the
+    other rows (external editions) are curated."""
+    rows = read_csv(EDITIONS)
+    for r in rows:
+        m = re.fullmatch(r"IOP5-P(\d)", r["edition_id"])
+        if m:
+            p = int(m.group(1))
+            r["edition_or_revision"] = f"revision {part_revision(p).split()[-1]} ({SPEC_DIRS[p]}.bs; generated)"
+        elif r["edition_id"] == "IOP5-P5-P9":
+            r["edition_or_revision"] = "; ".join(part_revision(p) for p in (5, 7, 8, 9)) + " (from the .bs files; generated)"
+    return rows
+
+
 def generated(rows: list[dict], req: dict[str, dict]) -> dict[Path, str]:
     checks = checks_table(rows, req)
     poc = poc_vectors(rows)
@@ -1314,7 +1331,8 @@ def generated(rows: list[dict], req: dict[str, dict]) -> dict[Path, str]:
     return {OUT_CROSSWALK: csv_text(cross, CROSS_COLUMNS), OUT_VECTORS: csv_text(vectors, VECTOR_COLUMNS),
             OUT_CHECKS: csv_text(checks, CHECK_COLUMNS),
             OUT_FEATURES: csv_text(features, FEATURE_COLUMNS),
-            OUT_INCLUDE: include_text(rows, cross, vectors, features)}
+            OUT_INCLUDE: include_text(rows, cross, vectors, features),
+            EDITIONS: csv_text(editions_table(), EDITION_COLUMNS)}
 
 
 def main(argv: list[str] | None = None) -> int:
