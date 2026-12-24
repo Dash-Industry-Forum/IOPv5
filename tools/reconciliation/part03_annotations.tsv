@@ -1,38 +1,49 @@
 # Annotations of the Part 3 requirement inventory, one line per identifier, tab separated:
 # id  source  classification  topic  testability  disposition  depends_on  contradicts  rationale
-# source: v43#<clause> (IOP v4.3), tm#<file>#<anchor> (Timing Model 6202416), draft (no earlier source found), none
+# source: v43#<clause> (IOP v4.3), tm#<file>#<anchor> (Timing Model 6202416), ed#<direction>/<item> (editor-resolved, 2026-12-24), open#<item>, draft (no earlier source found), none
 # classification: migrated | restriction (stricter than its source) | new-proposal | unsupported
 # topic: general | mpd | period-timing | addressing | ondemand-profile | sidx | multi-period | mixed | client
 # testability: mpd | media | client | not-testable
-# disposition (editors' proposal, not agreed): keep | editorial | informative | replace | delete | wg
-# Sources checked twice: Campaign 4 plan (Appendix A) and an independent assessment (campaign4/INDEPENDENT-ASSESSMENT-PART3.md).
+# disposition: keep | editorial | informative | replace | delete | wg
+# Status (agreement) follows the source class: v43 and tm agreed, ed editor-resolved (EDITOR-DIRECTIONS.md direction F), open open.
+# Every active identifier is agreed or editor-resolved; the draft sources remain only on retired identifiers.
+# Resolutions: docs/editor-candidate/part03-resolution-log.md.
 # Applied by `python tools/reconciliation/requirements_inventory.py part03 annotate`; values here win over the YAML.
-P3-R001	v43#3.10.4	migrated	mixed	not-testable	editorial	D-P3-02		A modal keyword inside a definition; the definition should describe, the rule is P3-R027/R028.
-P3-R002	v43#3.10.2.2.2	migrated	mpd	mpd	keep			Same rule in Part 2 (baseline P2-R111 on #125); may become a reference to Part 2 (owner C29).
-P3-R003	v43#3.10.2.2.2	migrated	period-timing	mpd	keep			Same rule in Part 2 (P2-R112). With P3-R009 it can fail only when P3-R009 fails; v4.3 Table 6 needs either attribute.
-P3-R004	v43#3.10.2.2.2	migrated	mpd	mpd	keep			Same rule in Part 2 (P2-R113).
-P3-R005	v43#3.10.2.2.2	migrated	mpd	mpd	wg	D-P3-03	P3-R014	should not here, shall not in P3-R014 with live-profile structures; Part 12 treats it as forbidden.
-P3-R006	v43#3.10.2.2.2	migrated	mpd	mpd	wg	D-P3-03	P3-R014	As P3-R005.
-P3-R007	draft	new-proposal	mpd	not-testable	wg	D-P3-03		No v4.3 source: v4.3 Table 6 allows MPD@availabilityStartTime in a static MPD (all Segments available at AST). Close to the Timing Model statement on static presentations. Not checked by the validator.
-P3-R008	tm#21-Timing#timing-period-static	restriction	period-timing	mpd	wg	D-P3-06		Stricter than v4.3 (Period@start default 0, optional). v4.3 4.6.2 keeps AST and offsets Period@start when live content is offered on demand; a converted dynamic MPD may start after 0.
-P3-R009	tm#21-Timing#timing-period-static	restriction	period-timing	mpd	keep			Stricter than v4.3 Table 6 (Period duration or MPD@mediaPresentationDuration); published in the Timing Model. Same rule in Part 2 (P2-R012).
-P3-R010	tm#21-Timing#necessary-references-static	migrated	addressing	mpd	keep			Same rule in Part 2 (P2-R022). The validator checks SegmentTimeline and SegmentList coverage.
-P3-R011	v43#3.10.2.2.5	migrated	addressing	not-testable	informative			States a possibility, not a requirement. The sentence before it ("including any gaps") conflicts with the Timing Model and proposal PC-P2-03 (D-P2-03).
-P3-R012	v43#3.10.2.2.7	restriction	client	client	wg			v4.3 describes synchronized playout; the draft makes it a client shall.
-P3-R013	v43#3.10.1	migrated	general	mpd	keep	D-P3-07		The v4.3 table of MPD information for live profiles used on demand (Table 5) is missing.
-P3-R014	draft	new-proposal	mpd	mpd	wg	D-P3-03	P3-R005 P3-R006	No source. Makes the should not of 4.2 a shall not for live-profile structures.
-P3-R015	v43#3.10.3.2	migrated	ondemand-profile	mpd	keep	D-P3-01		
-P3-R016	v43#3.10.3.2	migrated	ondemand-profile	mpd	keep	D-P3-01		v4.3 also requires conformance to the Extended ISO BMFF On-Demand profile; the draft says "based on". The whole list is conditional on "unless superseded by an IOP v5 profile decision".
-P3-R017	v43#3.10.3.2	migrated	ondemand-profile	mpd	keep	D-P3-01		@indexRange of SegmentBase. v4.3 Table 6 writes SegmentTemplate@indexRange, an error the DASH-IF Conformance tool reproduces; do not carry it over.
-P3-R018	v43#3.10.3.2	migrated	sidx	media	keep	D-P3-04		
-P3-R019	v43#3.10.3.4.2	migrated	sidx	media	replace	D-P3-04		Paraphrase; v4.3 gives the sidx field values (reference_ID, timescale, reference_type, SAP fields), which should be restated in own words.
-P3-R020	draft	new-proposal	ondemand-profile	not-testable	replace	D-P3-04 D-P3-07		Replaces "the parameters of Table 6 shall be present" (v4.3 3.10.3.4.1) without the table; as written it is not testable.
-P3-R021	draft	new-proposal	ondemand-profile	media	editorial			Restates P3-R017.
-P3-R022	v43#3.10.3.6.1	restriction	sidx	media	informative	D-P3-04		Descriptive in v4.3; with a single sidx (P3-R018) always met.
-P3-R023	draft	new-proposal	multi-period	mpd	wg			No source. "Explicit" conflicts with the implicit Period start of DASH and Part 2; the validator reads it as: each start known, and explicit values agree.
-P3-R024	v43#3.10.3.5	migrated	multi-period	not-testable	keep			Points to the Part 2 Good Multi-Period CMAF Content rules.
-P3-R025	draft	new-proposal	client	not-testable	informative			Generic client description.
-P3-R026	v43#3.10.3.6.1	migrated	client	client	keep			
-P3-R027	v43#3.10.4	migrated	mixed	mpd	keep	D-P3-02		
-P3-R028	v43#3.10.4	migrated	mixed	mpd	wg	D-P3-02	MPD schema	v4.3 requires @profiles in each Period; Period@profiles is not in the MPD schema (5th and 6th edition). Mechanism open.
-P3-R029	v43#3.10.4	migrated	mixed	client	keep	D-P3-02		v4.3: a mixture of on-demand and live Periods; the draft: the structures used.
+P3-R001	v43#3.10.4	migrated	mixed	not-testable	editorial	D-P3-02	-	Retired (editorial): a modal keyword inside a definition; the definition now describes, the rules are P3-R035 and P3-R028.
+P3-R002	ed#F/D-P3-03	migrated	mpd	mpd	keep	part02	-	Editor direction F (2026-12-24), D-P3-03 and D-P3-08: MPD@type static (IOP v4.3 3.10.2.2.2) and conformance to the Part 2 static-service rules (P2-R111 to P2-R114, P2-R012, P2-R170, P2-R197) instead of restating them; the validator reports the Part 2 rules it refers to (MUP shall not, TSBD/SPD should not, duration determinable).
+P3-R003	v43#3.10.2.2.2	migrated	period-timing	mpd	keep	part02	-	Retired: restated Part 2 rule (P2-R112, P2-R012); covered by P3-R002 (D-P3-08).
+P3-R004	v43#3.10.2.2.2	migrated	mpd	mpd	keep	part02	-	Retired: restated Part 2 rule (P2-R113); covered by P3-R002.
+P3-R005	v43#3.10.2.2.2	migrated	mpd	mpd	keep	D-P3-03	-	Retired: restated Part 2 rule (P2-R114, should not); covered by P3-R002; one level for all on-demand services (D-P3-03).
+P3-R006	v43#3.10.2.2.2	migrated	mpd	mpd	keep	D-P3-03	-	Retired: as P3-R005.
+P3-R007	draft	new-proposal	mpd	not-testable	delete	D-P3-03	-	Retired (D-P3-03): no source; conflicted with MPD@availabilityStartTime in a static MPD (IOP v4.3 Table 6, P2-R197).
+P3-R008	tm#21-Timing#timing-period-static	restriction	period-timing	mpd	keep	D-P3-06	-	Retired: restated Part 2 rule (P2-R012); no exception for converted content (D-P3-06, live2vod).
+P3-R009	tm#21-Timing#timing-period-static	restriction	period-timing	mpd	delete	D-P3-08	-	Retired (D-P3-08): the last Period duration may be given by MPD@mediaPresentationDuration (P2-R012, P2-R017, live2vod).
+P3-R010	tm#21-Timing#necessary-references-static	migrated	addressing	mpd	keep	part02	-	Retired: restated Part 2 rule (P2-R022, with the signalled-gap exception P2-R198; D-P3-09).
+P3-R011	v43#3.10.2.2.5	migrated	addressing	not-testable	informative	D-P3-09	-	Retired: informative restatement of Part 2 segment-list-computation and segment-time-mapping.
+P3-R012	v43#3.10.2.2.7	restriction	client	client	keep	D-P3-10	-	Retired (D-P3-10): moved to Part 2 P2-R196.
+P3-R013	v43#3.10.1	migrated	general	mpd	keep	D-P3-07	-	IOP v4.3 3.10.1 permission; editor direction F (D-P3-07): live-profile Segment structures named as the Part 2 simple and explicit addressing; the v4.3 Table 5 is replaced by references to Part 2.
+P3-R014	draft	new-proposal	mpd	mpd	delete	D-P3-03	-	Retired (D-P3-03): no source; the attributes of dynamic services are should not for every on-demand service (P2-R114).
+P3-R015	v43#3.10.3.2	migrated	ondemand-profile	mpd	keep	D-P3-01	-	IOP v4.3 3.10.3.2; permission, no check.
+P3-R016	v43#3.10.3.2	migrated	ondemand-profile	mpd	keep	D-P3-01	-	IOP v4.3 3.10.3.2 restored (complies with the Indexed Self-Initializing Media Segment; condition "unless superseded" deleted, D-P3-01); indexed addressing per Part 2 (P2-R036 to P2-R039). Clause number unchecked.
+P3-R017	v43#3.10.3.2	migrated	ondemand-profile	mpd	keep	D-P3-01	-	IOP v4.3 3.10.3.2; @indexRange of SegmentBase (v4.3 Table 6 writes SegmentTemplate@indexRange, an error the DASH-IF Conformance Software reproduces). Coincides with P2-R038; kept as a profile item.
+P3-R018	v43#3.10.3.2	migrated	sidx	media	keep	D-P3-04	-	IOP v4.3 3.10.3.2 (single sidx); coincides with P2-R192; kept as a profile item. Segment check (Part 12 P12-3-SEG-01).
+P3-R019	v43#3.10.3.4.2	migrated	sidx	media	keep	D-P3-04	-	IOP v4.3 3.10.3.4.2 in own words (reference_count = all subsegments, referenced_size up to the next fragment or the end of the file). Segment check (Part 12 P12-3-SEG-06).
+P3-R020	v43#3.10.3.4.1	migrated	ondemand-profile	mpd	keep	D-P3-01;D-P3-07	-	IOP v4.3 3.10.3.4.1 ("the parameters of Table 6 shall be present") with Table 6 restated as ondemand-profile-mpd-table (SegmentBase instead of SegmentTemplate). The validator checks BaseURL, SegmentBase@timescale, Initialization@range and the subsegment attributes.
+P3-R021	v43#3.10.3.3	migrated	ondemand-profile	media	keep	D-P3-01	-	IOP v4.3 Table 6 (@indexRange specifies the byte range that contains the Segment Index). Cross check of MPD and Segment (Part 12 P12-3-XV-01).
+P3-R022	v43#3.10.3.6.1	restriction	sidx	media	informative	D-P3-04	-	Retired (D-P3-04): always met when the sidx references every subsegment (P3-R019); text informative in client-operation.
+P3-R023	ed#F/D-P3-08	restriction	multi-period	mpd	keep	-	-	Editor direction F (2026-12-24): the draft "explicit and consistent" replaced by "start determinable from the MPD" (Period start derivation of IOP v4.3 3.10.2.2.3 and ISO/IEC 23009-1); consistency is P3-R034.
+P3-R024	ed#F/D-P3-07	restriction	multi-period	not-testable	keep	part02	-	Editor direction F: IOP v4.3 3.10.3.5 (multiple Periods, continuous and connected) referred to the Part 2 Good Multi-Period CMAF Content rules (should).
+P3-R025	draft	new-proposal	client	not-testable	informative	D-P3-10	-	Retired (D-P3-10): generic client description, replaced by references to Part 2.
+P3-R026	v43#3.10.3.6.1	migrated	client	client	keep	-	-	IOP v4.3 3.10.3.6.1; client permission.
+P3-R027	v43#3.10.4	migrated	mixed	mpd	keep	D-P3-02	-	IOP v4.3 3.10.4; permission, no check.
+P3-R028	ed#F/D-P3-02	migrated	mixed	mpd	keep	D-P3-02;part02	-	Editor direction F (2026-12-24), D-P3-02 with D-P2-10: the v4.3 "@profiles in each Period" (Period@profiles is in no schema edition) implemented by @profiles on each Adaptation Set or on each of its Representations (option 1 of the Period@profiles investigation; P2-R106).
+P3-R029	v43#3.10.4	migrated	mixed	client	keep	D-P3-02	-	IOP v4.3 3.10.4 (multi-Period, mixture of on-demand and live Periods) with the structures named.
+P3-R030	v43#3.10.3.2	migrated	ondemand-profile	media	keep	D-P3-01	-	IOP v4.3 3.10.3.2 restored (D-P3-01): conformance to the Extended ISO BMFF On-Demand profile (clause number unchecked); not checkable by the MPD validator.
+P3-R031	v43#3.10.3.4.2	migrated	sidx	media	keep	D-P3-04;part02	-	IOP v4.3 3.10.3.4.2 restored (D-P3-04): the sidx field values of Part 2 index-segment-structure (P2-R193, should) are mandatory for the profile. Segment checks (Part 12 P12-3-SEG-02 to SEG-05).
+P3-R032	v43#3.10.3.3	migrated	ondemand-profile	mpd	keep	D-P3-04	-	IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentAlignment true.
+P3-R033	v43#3.10.3.3	migrated	ondemand-profile	mpd	keep	D-P3-04	-	IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentStartsWithSAP 1 or 2.
+P3-R034	ed#F/D-P3-08	restriction	multi-period	mpd	keep	-	-	Editor direction F (2026-12-24): consistency of Period@start with the previous Period@start and @duration (second half of the draft P3-R023); ISO/IEC 23009-1 gives @start precedence, IOP v5 requires agreement.
+P3-R035	v43#3.10.4	migrated	mixed	mpd	keep	D-P3-02	-	IOP v4.3 3.10.4: all Representations of a Period conform to a live or to an on-demand profile.
+P3-R036	ed#F/D-P3-02	migrated	mixed	mpd	keep	D-P3-02	-	Editor direction F (2026-12-24), D-P3-02: MPD@profiles also lists the identifiers used on the Adaptation Sets (subset relation of ISO/IEC 23009-1, clause number unchecked).
+P3-R037	ed#F/D-P3-02	migrated	mixed	mpd	keep	D-P3-02;part01	-	Editor direction F (2026-12-24), D-P3-02: one identifier, dash-if-mixed (IOP v4.3 Table 1, Part 1 Annex A, DASH-IF Conformance Software); the v4.3 3.10.4 spelling dash-if-mixed-ondemand should not be signalled.
+P3-R038	ed#F/D-P3-02	migrated	mixed	client	keep	D-P3-02	-	Editor direction F (2026-12-24), D-P3-02: clients treat the v4.3 spelling as equivalent, preserving interoperability with content made after IOP v4.3 3.10.4.

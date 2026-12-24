@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- P3-R032 and P3-R020: the DASH-IF On-Demand Profile is signalled, but AdaptationSet@subsegmentAlignment is false. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011,http://dashif.org/guidelines/dash-if-ondemand" mediaPresentationDuration="PT20S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT20S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" subsegmentAlignment="false" subsegmentStartsWithSAP="1">
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720">
+        <BaseURL>video-800k.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="842-1645"><Initialization range="0-841"/></SegmentBase>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

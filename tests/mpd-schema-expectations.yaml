@@ -82,16 +82,16 @@ files:
   specs/part03-on-demand/examples/invalid-on-demand.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand.mpd: valid
   specs/part03-on-demand/examples/per-rule/first-period-start-not-zero.mpd: valid
-  specs/part03-on-demand/examples/per-rule/last-period-duration-missing.mpd: valid
-  specs/part03-on-demand/examples/per-rule/live-structure-dynamic-attribute.mpd: valid
+  specs/part03-on-demand/examples/per-rule/last-period-duration-from-mpd.mpd: valid
+  specs/part03-on-demand/examples/per-rule/live-structure-time-shift-buffer-depth.mpd: valid
   specs/part03-on-demand/examples/per-rule/minimum-update-period-present.mpd: valid
   specs/part03-on-demand/examples/per-rule/ondemand-index-range-missing.mpd: valid
   specs/part03-on-demand/examples/per-rule/ondemand-not-indexed.mpd: valid
-  specs/part03-on-demand/examples/per-rule/period-not-covered.mpd: valid
+  specs/part03-on-demand/examples/per-rule/signalled-gap-at-period-end.mpd: valid
   specs/part03-on-demand/examples/per-rule/period-profiles.mpd:
     schema: invalid
     class: intentional
-    reason: "Period@profiles is not an attribute of Period (on purpose: the construct of IOP v4.3 clause 3.10.4; the Part 3 test reports P3_PERIOD_PROFILES_NOT_IN_SCHEMA; D-P3-02)"
+    reason: "Period@profiles is not an attribute of Period (on purpose: the construct of IOP v4.3 clause 3.10.4; the Part 3 test reports P3_PERIOD_PROFILES_NOT_IN_SCHEMA; per-Adaptation-Set @profiles replaces it, P3-R028, D-P3-02)"
     errors:
     - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@profiles
   specs/part03-on-demand/examples/per-rule/period-timing-inconsistent.mpd: valid
@@ -101,6 +101,16 @@ files:
   specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-period-structures-differ.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-profile-mismatch.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-profile-missing.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-profile-not-in-mpd.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-mpd-information-missing.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-subsegment-sap.mpd: valid
+  specs/part03-on-demand/examples/per-rule/static-availability-start-time.mpd: valid
+  specs/part03-on-demand/examples/valid-mixed-on-demand.mpd: valid
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid
     class: intentional
