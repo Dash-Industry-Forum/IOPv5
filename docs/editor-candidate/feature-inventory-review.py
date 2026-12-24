@@ -35,61 +35,70 @@ import yaml
 # Feature records (curated review). References are written Pn#anchor.
 
 FEATURES = []
-def F(id, name, cat, iso, p13, status, owner, cons='', exc='', also=(), incon='', action='', re=(), req=None):
+def F(id, name, cat, iso, p13, status, owner, cons='', exc='', also=(), incon='', action='', re=(), req=None,
+      res='', new=False):
+    """One feature record.
+
+    incon: inconsistency that is still open at the current sources, with the conflicting anchors;
+    new: True if it was found in this pass (not in the review of bc76d78);
+    res: inconsistency of the review of bc76d78 that the revised parts resolve, with the resolving anchor.
+    """
     FEATURES.append(dict(id=id, name=name, cat=cat, iso=iso, p13=p13, status=status, owner=owner,
                          cons=cons, exc=exc, also=list(also), incon=incon, action=action,
-                         re=list(re), req=req))
+                         re=list(re), req=req, res=res, new=new))
 
 CMAF_X = 'CMAF exception: '
 
 # ---------------------------------------------------------------- MPD and presentation
 C = 'mpd'
 F('mpd-static', 'Static presentation (MPD@type="static")', C, 'MPD@type', 'missing', 'constrained', 'P2#static-services',
-  cons='No MPD@minimumUpdatePeriod; duration determinable from the MPD (P2#static-services). First Period starts at 0 and the last Period has Period@duration (P2#first-last-period-timing, P3#period-timing).',
-  also=['P3#common-mpd-requirements', 'P3#period-timing'],
-  incon='P3#common-mpd-requirements allows the duration to be taken from MPD@mediaPresentationDuration, while P2#first-last-period-timing tells clients not to rely on it and requires Period@duration on the last Period.',
-  action='Part 3 states only differences from Part 2 (direction B/F).', re=[r'type="static"|@type="static"|<code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be `static`'], req=r'static')
+  cons='No MPD@minimumUpdatePeriod; duration determinable from the MPD; MPD@timeShiftBufferDepth and MPD@suggestedPresentationDelay recommended absent; MPD@availabilityStartTime permitted (P2#static-services). First Period starts at 0; the last Period duration is given by Period@duration, MPD@mediaPresentationDuration or both (P2#first-last-period-timing). On-demand services add only differences (P3#common-mpd-requirements, P3#period-timing).',
+  also=['P3#common-mpd-requirements', 'P3#period-timing', 'P3#live-to-ondemand', 'P4#live-to-vod'],
+  res='P3#common-mpd-requirements and P2#first-last-period-timing now agree: the last Period duration is given by Period@duration, MPD@mediaPresentationDuration or both, and Part 3 restates the Part 2 rule only by reference.',
+  re=[r'type="static"|@type="static"|<code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be `static`'], req=r'static')
 F('dynamic-mpd-live', 'Dynamic presentation (MPD@type="dynamic")', C, 'MPD@type', 'present', 'constrained', 'P4#live-so-requirements',
-  cons='MPD@availabilityStartTime and MPD@publishTime present; MPD@minimumUpdatePeriod when the end is unknown (P4#live-so-requirements). First Period starts at or after 0 (P2#first-last-period-timing, P4#live-period-timing).',
-  also=['P2#dynamic-services', 'P2#first-last-period-timing', 'P4#live-overview', 'P4#live-period-timing'],
-  incon='Period timing for dynamic presentations is stated twice (P2#first-last-period-timing and P4#live-period-timing) with the same content.',
-  action='Part 4 keeps the live-specific rules and references Part 2 for Period timing (direction A).', re=[r'type="dynamic"|`dynamic`'], req=r'dynamic')
-F('mpd-profiles', 'Profile signalling (@profiles on MPD, Adaptation Set, Representation)', C, 'MPD@profiles; RepresentationBase@profiles', 'missing', 'supported', 'P1#interoperability-points',
-  cons='DASH-IF identifiers can be signalled in @profiles (P1#interoperability-points). Profiles in use: P3#ondemand-profile, P4#ll-so-general, P5#ad-if5-media-presentation-requirements.',
-  also=['P1#identifier-types-23009', 'P2#multi-period-profile-signalling', 'P3#mixed-on-demand'],
-  incon='P3#mixed-on-demand requires each Period to signal its profile, but no Period@profiles attribute exists in any schema edition (direction F).',
-  action='Part 3: use Adaptation Set or Representation @profiles (schema-valid) for mixed content.', re=[r'@profiles'], req=r'@profiles|profile')
+  cons='MPD@availabilityStartTime and MPD@publishTime present; MPD@minimumUpdatePeriod when the end is unknown; a dynamic MPD without updates and without a known end is not supported (P4#live-so-requirements). First Period starts at or after 0 (P2#first-last-period-timing, referenced by P4#live-period-timing).',
+  also=['P2#dynamic-services', 'P2#first-last-period-timing', 'P4#live-overview', 'P4#live-period-timing', 'P4#live-segment-derivation'],
+  res='P4#live-period-timing now references P2#first-last-period-timing instead of restating it.',
+  re=[r'type="dynamic"|`dynamic`'], req=r'dynamic')
+F('mpd-profiles', 'Profile signalling (@profiles on MPD, Adaptation Set, Representation)', C, 'MPD@profiles; RepresentationBase@profiles', 'missing', 'constrained', 'P2#multi-period-profile-signalling',
+  cons='Identifiers in MPD@profiles or in the @profiles of the Adaptation Sets or Representations to which they apply; no Period@profiles (P2#multi-period-profile-signalling). DASH-IF identifiers (P1#interoperability-points); profiles in use: P3#ondemand-profile, P3#mixed-on-demand, P4#ll-so-general, P2#gap-free-constraints, P5#ad-if5-media-presentation-requirements.',
+  also=['P1#interoperability-points', 'P1#identifier-types-23009', 'P3#mixed-on-demand', 'P3#ondemand-profile'],
+  res='P3#mixed-on-demand now signals the profile on each Adaptation Set or Representation (schema-valid), as P2#multi-period-profile-signalling specifies; Period@profiles is no longer used.',
+  re=[r'@profiles'], req=r'@profiles|profile')
 F('mpd-availability-start-time', 'MPD@availabilityStartTime', C, 'MPD@availabilityStartTime', 'missing', 'constrained', 'P4#live-so-requirements',
-  cons='Required for dynamic presentations; wall-clock anchor of the MPD timeline (P4#live-so-requirements, P4#live-segment-derivation).',
-  also=['P2#timing-model-general', 'P4#live-sync-service'], re=[r'availabilityStartTime'], req=r'availabilityStartTime')
-F('mpd-availability-end-time', 'MPD@availabilityEndTime', C, 'MPD@availabilityEndTime', 'missing', 'not addressed', '',
-  action='Part 4: state whether the attribute is permitted in live services (no text today).', re=[r'availabilityEndTime'])
+  cons='Required for dynamic presentations; wall-clock anchor of the MPD timeline (P4#live-so-requirements); effective value with LeapSecondInformation (P2#dynamic-services); does not change in MPD updates (P4#live-mpd-update-constraints); permitted in static MPDs (P2#static-services, P3#common-mpd-requirements).',
+  also=['P2#timing-model-general', 'P2#dynamic-services', 'P2#static-services', 'P3#common-mpd-requirements', 'P4#live-sync-service', 'P4#live-mpd-update-constraints'], re=[r'availabilityStartTime'], req=r'availabilityStartTime')
+F('mpd-availability-end-time', 'MPD@availabilityEndTime', C, 'MPD@availabilityEndTime', 'missing', 'supported', 'P4#availability-window',
+  cons='Informative note only: no Segment is available after it (P4#availability-window).', re=[r'availabilityEndTime'])
 F('mpd-publish-time', 'MPD@publishTime', C, 'MPD@publishTime', 'missing', 'constrained', 'P4#live-so-requirements',
-  cons='Present in dynamic MPDs and updated on every change (P4#live-so-requirements, P4#live-updates-requirements, P2#mpd-updates).',
+  cons='Present in dynamic MPDs (P4#live-so-requirements); updated whenever the MPD content changes (P2#mpd-updates).',
   also=['P2#mpd-updates', 'P4#live-updates-requirements'],
-  incon='The update rule is stated in P2#mpd-updates and again in P4#live-so-requirements and P4#live-updates-requirements.',
-  action='Keep one statement (Part 2 general, Part 4 live use).', re=[r'publishTime'], req=r'publishTime')
+  res='P4#live-so-requirements now states presence only and references P2#mpd-updates for the update rule.',
+  re=[r'publishTime'], req=r'publishTime')
 F('mpd-media-presentation-duration', 'MPD@mediaPresentationDuration', C, 'MPD@mediaPresentationDuration', 'missing', 'constrained', 'P2#first-last-period-timing',
-  cons='Optional; if present it matches the end of the last Period; clients add up Period durations and do not rely on it (P2#first-last-period-timing).',
-  also=['P3#common-mpd-requirements', 'P4#live-segment-derivation'],
-  incon='P3#common-mpd-requirements and P4#live-segment-derivation let the duration be determined from MPD@mediaPresentationDuration alone; P2#first-last-period-timing requires Period@duration on the last static Period.',
-  action='Parts 3 and 4: align with Part 2 (directions B, F).', re=[r'mediaPresentationDuration'], req=r'mediaPresentationDuration')
+  cons='Optional; if present it matches the end of the last Period and can give the duration of the last Period of a static MPD; clients add up the Period durations, taking the last from MPD@mediaPresentationDuration when Period@duration is absent (P2#first-last-period-timing). When both are present they agree (P4#live-to-vod-offering).',
+  also=['P3#common-mpd-requirements', 'P3#ondemand-profile-mpd', 'P4#live-segment-derivation', 'P4#live-to-vod-offering'],
+  res='P2#first-last-period-timing now permits Period@duration, MPD@mediaPresentationDuration or both for the last static Period, which P3#common-mpd-requirements and P4#live-segment-derivation follow; P4#live-to-vod-offering no longer gives MPD@mediaPresentationDuration precedence.',
+  re=[r'mediaPresentationDuration'], req=r'mediaPresentationDuration')
 F('mpd-minimum-update-period', 'MPD@minimumUpdatePeriod (MPD validity)', C, 'MPD@minimumUpdatePeriod', 'missing', 'constrained', 'P4#live-mpd-snapshot-validity',
-  cons='Absent in static MPDs (P2#static-services); defines the MPD validity duration; 0 means no validity after retrieval; removed at end of live (P4#live-mpd-snapshot-validity, P4#live-mpd-end).',
-  also=['P2#static-services', 'P2#mpd-updates', 'P3#common-mpd-requirements', 'P4#live-updates-requirements', 'P4#live-mpd-end', 'P5#ad-if5-mpd-proxy-guidelines'],
+  cons='Absent in static MPDs (P2#static-services); present in dynamic MPDs whose end is unknown (P4#live-so-requirements); defines the MPD validity duration; 0 means no validity after retrieval; removed at end of live (P4#live-mpd-snapshot-validity, P4#live-updates-requirements, P4#live-mpd-end).',
+  also=['P2#static-services', 'P2#mpd-updates', 'P3#common-mpd-requirements', 'P4#live-so-requirements', 'P4#live-updates-requirements', 'P4#live-mpd-end', 'P5#ad-if5-mpd-proxy-guidelines'],
   re=[r'minimumUpdatePeriod'], req=r'minimumUpdatePeriod')
-F('mpd-min-buffer-time', 'MPD@minBufferTime', C, 'MPD@minBufferTime; Period@minBufferTime', 'missing', 'not addressed', '',
-  exc='Used only in examples (P5#ad-if4d-ad-content-storage).', action='Part 2: state whether IOP adds anything to ISO/IEC 23009-1 (likely nothing).', re=[r'minBufferTime'])
+F('mpd-min-buffer-time', 'MPD@minBufferTime', C, 'MPD@minBufferTime; Period@minBufferTime', 'missing', 'supported', 'P2#bandwidth-signalling',
+  cons='Used as ISO/IEC 23009-1 defines it, with @bandwidth; IOP adds no interpretation (P2#bandwidth-signalling); present in DASH-IF On-Demand Profile content (P3#ondemand-profile-mpd); does not control the presentation delay (P4#presentation-delay).',
+  also=['P3#ondemand-profile-mpd', 'P4#presentation-delay'], re=[r'minBufferTime'])
 F('mpd-time-shift-buffer-depth', 'MPD@timeShiftBufferDepth (time shift buffer)', C, 'MPD@timeShiftBufferDepth; BaseURL@timeShiftBufferDepth; SegmentBase@timeShiftBufferDepth', 'missing', 'constrained', 'P4#time-shift-buffer',
-  cons='Defines the time shift buffer; clients do not present Segments entirely outside it; no seeking outside Periods (P4#time-shift-buffer). Recommended to be absent in static MPDs (P2#static-services, P3#common-mpd-requirements). Attributes that affect the availability window are not allowed on Representation level (P4#availability-window).',
-  exc='BaseURL@timeShiftBufferDepth and SegmentBase@timeShiftBufferDepth (later editions) are not addressed.',
-  also=['P2#static-services', 'P3#common-mpd-requirements', 'P4#availability-window', 'P4#live-client-joining'],
-  action='Part 4: state the use of the per-element @timeShiftBufferDepth (direction D/G).', re=[r'timeShiftBufferDepth'], req=r'timeShiftBufferDepth')
-F('mpd-suggested-presentation-delay', 'MPD@suggestedPresentationDelay (presentation delay)', C, 'MPD@suggestedPresentationDelay', 'missing', 'supported', 'P4#presentation-delay',
-  cons='Clients calculate a presentation delay and are recommended to use the signalled value (P4#presentation-delay).',
+  cons='Defines the time shift buffer; clients do not present Segments entirely outside it; no seeking outside Periods (P4#time-shift-buffer). Same effective value for every Representation of an Adaptation Set (P4#availability-window). Recommended absent in static MPDs (P2#static-services).',
+  exc='Part 4 uses only MPD@timeShiftBufferDepth; the element-level attributes of later editions are not used (P4#availability-window).',
+  also=['P2#static-services', 'P2#segment-availability-general', 'P3#common-mpd-requirements', 'P4#availability-window', 'P4#live-client-joining'],
+  re=[r'timeShiftBufferDepth'], req=r'timeShiftBufferDepth')
+F('mpd-suggested-presentation-delay', 'MPD@suggestedPresentationDelay (presentation delay)', C, 'MPD@suggestedPresentationDelay', 'missing', 'constrained', 'P4#presentation-delay',
+  cons='Clients calculate a presentation delay and are recommended to use the signalled value; the service does not signal a value that leaves no usable time shift buffer (P4#presentation-delay). Recommended absent in static MPDs (P2#static-services).',
   also=['P2#static-services', 'P3#common-mpd-requirements', 'P4#live-client-joining'], re=[r'suggestedPresentationDelay'], req=r'suggestedPresentationDelay')
-F('mpd-max-segment-duration', 'MPD@maxSegmentDuration and MPD@maxSubsegmentDuration', C, 'MPD@maxSegmentDuration; MPD@maxSubsegmentDuration', 'missing', 'not addressed', '',
-  exc='Used only in examples (P5#ad-if4d-ad-content-storage).', action='Part 2: decide whether the attributes are recommended (none today).', re=[r'maxSegmentDuration|maxSubsegmentDuration'])
+F('mpd-max-segment-duration', 'MPD@maxSegmentDuration and MPD@maxSubsegmentDuration', C, 'MPD@maxSegmentDuration; MPD@maxSubsegmentDuration', 'missing', 'constrained', 'P2#segment-durations',
+  cons='If present, no Media Segment is longer than MPD@maxSegmentDuration (P2#segment-durations).',
+  exc='MPD@maxSubsegmentDuration is not addressed.', re=[r'maxSegmentDuration|maxSubsegmentDuration'], req=r'maxSegmentDuration')
 F('mpd-program-information', 'ProgramInformation', C, 'MPD/ProgramInformation', 'missing', 'not addressed', '', exc='Appears only in Part 5 ad content examples (P5#ad-if4d-ad-content-storage).', re=[r'ProgramInformation'])
 F('mpd-metrics', 'Metrics reporting (Metrics element)', C, 'MPD/Metrics', 'missing', 'not addressed', '', also=['P1#reference-client'], re=[r'\bMetrics\b'])
 F('mpd-descriptors', 'EssentialProperty and SupplementalProperty (generic descriptors)', C, 'EssentialProperty; SupplementalProperty', 'missing', 'supported', 'P2#content-annotation',
@@ -102,17 +111,17 @@ F('mpd-size-limits', 'MPD size and structural limits', C, '(none; DVB-DASH limit
 # ---------------------------------------------------------------- Period and multi-Period
 C = 'period'
 F('period-timing', 'Period start and duration (Period@start, Period@duration)', C, 'Period@start; Period@duration', 'missing', 'constrained', 'P2#period-timing-general',
-  cons='Consecutive, non-overlapping Periods; Periods are self-contained; zero-duration Periods are not allowed and are ignored by clients (P2#period-timing-general).',
-  also=['P2#first-last-period-timing', 'P3#period-timing', 'P4#live-period-timing', 'P4#live-segment-derivation', 'P5#ad-if5-media-presentation-requirements'],
-  incon='P5#ad-if5-media-presentation-requirements forbids Period@duration on main-content Periods of IF-5 MPDs without restricting this to dynamic MPDs, while P2#first-last-period-timing requires Period@duration on the last Period of a static MPD.',
-  action='Part 5 (published) erratum candidate: restrict the rule to dynamic MPDs, or confirm that it does not apply to the last Period.', re=[r'Period</b>@start|Period</b>@duration'], req=r'Period@(start|duration)|Period.*duration')
+  cons='Consecutive, non-overlapping Periods; Periods are self-contained; zero-duration Periods are not allowed and are ignored by clients (P2#period-timing-general); first and last Period (P2#first-last-period-timing); start determinable and consistent in multi-Period on-demand content (P3#service-offering); Period@start and Period@duration do not change in MPD updates (P4#live-mpd-update-constraints).',
+  also=['P2#first-last-period-timing', 'P3#period-timing', 'P3#service-offering', 'P4#live-period-timing', 'P4#live-segment-derivation', 'P4#live-mpd-update-constraints', 'P5#ad-if5-media-presentation-requirements'],
+  res='P2#first-last-period-timing now lets a static MPD give the last Period duration by MPD@mediaPresentationDuration alone, so the IF-5 rule of P5#ad-if5-media-presentation-requirements (no Period@duration on main-content Periods) no longer conflicts with Part 2.',
+  re=[r'Period</b>@start|Period</b>@duration'], req=r'Period@(start|duration)|Period.*duration|Period</b>@start')
 F('multi-period', 'Multi-Period presentations', C, 'MPD/Period (several)', 'missing', 'supported', 'P2#good-multi-period',
-  cons='Reasons for and rules on several Periods (P2#period-timing-general, P2#good-multi-period); Periods start and end at any point (P2#period-splitting).',
-  also=['P3#mixed-on-demand', 'P3#service-offering', 'P4#live-so-requirements', 'P5#ad-if5-media-presentation-requirements', 'P6#KeyRotationManifest'],
+  cons='Reasons for and rules on several Periods (P2#period-timing-general, P2#good-multi-period); Periods start and end at any point (P2#period-splitting); mixed on-demand Periods (P3#mixed-on-demand); Periods added by MPD updates (P4#live-period-timing).',
+  also=['P3#mixed-on-demand', 'P3#service-offering', 'P4#live-so-requirements', 'P4#live-period-timing', 'P5#ad-if5-media-presentation-requirements', 'P6#KeyRotationManifest'],
   re=[r'[Mm]ulti-Period'], req=r'[Mm]ulti-Period|Periods')
-F('period-id', 'Period@id', C, 'Period@id', 'missing', 'supported', 'P2#period-connectivity-general',
-  cons='Referenced by the period-connectivity and period-continuity descriptors (P2#period-connectivity-general); unique ids for inserted Periods (P5#ad-if5-media-presentation-requirements).',
-  also=['P5#ad-if5-media-presentation-requirements'], re=[r'Period@id|Period</b>@id'])
+F('period-id', 'Period@id', C, 'Period@id', 'missing', 'constrained', 'P2#period-connectivity-general',
+  cons='Referenced by the period-connectivity and period-continuity descriptors (P2#period-connectivity-general); does not change in MPD updates and identifies Periods for clients (P4#live-mpd-update-constraints); unique ids for inserted Periods (P5#ad-if5-media-presentation-requirements).',
+  also=['P4#live-mpd-update-constraints', 'P5#ad-if5-media-presentation-requirements'], re=[r'Period@id|Period</b>@id'], req=r'Period</b>@id|Period@id|`@id`')
 F('period-zero-duration', 'Zero-duration Periods', C, 'Period@duration="PT0S"', 'missing', 'excluded', 'P2#period-timing-general',
   cons='Periods with a duration of zero are not allowed; clients ignore such Periods (P2#period-timing-general).', re=[r'duration of zero'], req=r'duration of zero')
 F('period-connectivity', 'Period connectivity (urn:mpeg:dash:period-connectivity:2015)', C, 'SupplementalProperty period-connectivity', 'missing', 'supported', 'P2#period-connectivity-general',
@@ -122,14 +131,14 @@ F('period-continuity', 'Period continuity (urn:mpeg:dash:period-continuity:2015)
   cons='Only if the boundary samples start and end exactly on the Period boundary; not together with connectivity on the same Representation; clients treat it as connectivity (P2#period-continuity).',
   also=['P5#ad-if5-mpd-proxy-guidelines'], re=[r'period-continuity|[Cc]ontinuity'], req=r'continuity|[Cc]ontinuous')
 F('period-boundary-samples', 'Samples and Segments on Period boundaries', C, '(timing model)', 'missing', 'constrained', 'P2#samples-on-period-boundaries',
-  cons='Segments need not align with Period boundaries; clients present only samples within the Period; every presented sample is decodable from the Segments the Period references (P2#samples-on-period-boundaries).',
-  incon='The decodability rule in P2#samples-on-period-boundaries is an editor proposal (PC-P2-05) beyond the Timing Model; direction C says not to add decoding-dependency restrictions beyond the established signalling and decoding model. P5#ad-if5-mpd-segments-general requires main content to follow the DASH profile for CMAF content, "video aligned with Period boundaries".',
-  action='Part 2: re-derive the rule from the agreed sources (direction C). Part 13 home stays P2#samples-on-period-boundaries.', re=[r'Period boundar'], req=r'Period boundar|overlaps the Period')
+  cons='Segments need not align with Period boundaries; clients present only the samples within the Period; no decoding-dependency restriction beyond self-contained Periods, SAP signalling and period connectivity or continuity (P2#samples-on-period-boundaries). Ad content: P5#ad-if5-mpd-segments-general.',
+  res='The decodability rule PC-P2-05 (P2-R158) is retired; P2#samples-on-period-boundaries now states that no decoding-dependency restriction is added (direction C).',
+  re=[r'Period boundar'], req=r'Period boundar|overlaps the Period|outside the Period')
 F('period-splitting', 'Period splitting and tracks of unequal length', C, '(timing model)', 'missing', 'supported', 'P2#period-splitting',
-  cons='Informative: split at any point, MPD-only change; cutting, padding or splitting for unequal tracks (P2#period-splitting, P2#non-equal-length-tracks).',
-  also=['P2#non-equal-length-tracks', 'P5#ad-if5-mpd-proxy-guidelines'],
-  incon='Direction C: random access and Period splitting constraints derived from agreed documents and live2vod; Part 5 (P5#ad-if5-mpd-proxy-guidelines) says that splitting can need access to the Segments.',
-  action='Part 2: incorporate live2vod splitting provisions (direction C).', re=[r'[Ss]plit'], req=r'[Ss]plit')
+  cons='Informative: split at any point, MPD-only change, constrained only by the derived coverage, addressing and connectivity rules; cutting, padding or splitting for unequal tracks (P2#how-to-split, P2#non-equal-length-tracks). Periods added in live services follow the same rules (P4#live-period-timing).',
+  also=['P2#non-equal-length-tracks', 'P4#live-period-timing', 'P5#ad-if5-mpd-proxy-guidelines'],
+  res='P2#period-splitting is informative and derives its constraints from the agreed documents and live2vod (D-P2-06); no blanket random-access restriction.',
+  re=[r'[Ss]plit'], req=r'[Ss]plit')
 F('period-xlink', 'Remote elements (xlink:href on Period, EventStream, Adaptation Set)', C, 'Period@xlink:href; EventStream@xlink:href; AdaptationSet@xlink:href', 'missing', 'supported', 'P5#ad-if7c-remote-periods',
   cons='Late binding of ad Periods (P5#ad-if7c-remote-periods); xlink:actuate onLoad for InbandEventStream and EventStream (P10#inband-general, P10#mpd-events-general).',
   also=['P10#inband-general', 'P10#mpd-events-general', 'P2#mpd-size-limits'],
@@ -144,18 +153,18 @@ F('empty-adaptation-set', 'EmptyAdaptationSet', C, 'Period/EmptyAdaptationSet', 
   cons='Not allowed in DASH-IF ad content (P5#ad-if2-content-preparation, P5#ad-if4d-ad-content-storage); not addressed elsewhere.', also=['P5#ad-if2-content-preparation'], re=[r'EmptyAdaptationSet'])
 F('initialization-set', 'InitializationSet, InitializationGroup, InitializationPresentation', C, 'MPD/InitializationSet; AdaptationSet@initializationSetRef', 'present: initialization-set-group-presentation (timeline only)', 'supported', 'P5#ad-if5-media-presentation-requirements',
   cons='The MPD proxy checks InitializationSet parameters when @inAllPeriods is true; inserted Adaptation Sets reference compatible sets with @initializationSetRef (P5#ad-if5-media-presentation-requirements).',
-  also=['P5#ad-if2-content-preparation'], incon='Part 13 listed the feature without an IOP home.', re=[r'InitializationSet|initializationSetRef'])
+  also=['P5#ad-if2-content-preparation'], res='Error of the earlier Part 13 (no IOP home given), corrected in Part 13 revision 0.2.', re=[r'InitializationSet|initializationSetRef'])
 
 # ---------------------------------------------------------------- Adaptation Set, Representation, descriptors
 C = 'as'
 F('adaptation-set-structure', 'Adaptation Set as CMAF Switching Set (one media type per Adaptation Set)', C, 'AdaptationSet', 'missing', 'constrained', 'P2#mapping-considerations',
   cons='A CMAF Switching Set maps to one Adaptation Set; Representations share the sample timeline and use compatible decoder configurations (P2#mapping-considerations, P2#timing-sampletimeline, P2#representation-general). Media-specific constraints in P7#cmaf-switching-set-definition, P8#audio-constraints, P9#text-tracks.',
   also=['P2#cmaf-to-dash-intro', 'P7#cmaf-switching-set-definition', 'P8#audio-constraints', 'P9#text-tracks', 'P6#Encryption'], re=[r'Switching Set|switching set'], req=r'[Ss]witching [Ss]et|Adaptation Set')
-F('content-component', 'Multiplexed Representations (ContentComponent)', C, 'AdaptationSet/ContentComponent', 'missing', 'excluded', 'P2#indexed-addressing',
-  cons='No multiplexed Representations with indexed addressing (P2#indexed-addressing); one media type per Adaptation Set (CMAF track model, P2#cmaf-structural-model).',
-  exc=CMAF_X + 'not applicable; multiplexed content is not CMAF.', also=['P2#segment-information-general', 'P4#live-introduction'],
-  incon='The exclusion is stated only for indexed addressing (P2#indexed-addressing); for SegmentTemplate addressing it follows only from the CMAF assumption.',
-  action='Part 2: state the exclusion once for all addressing modes, or list the exception.', re=[r'ContentComponent|multiplexed'], req=r'multiplexed')
+F('content-component', 'Multiplexed Representations (ContentComponent)', C, 'AdaptationSet/ContentComponent', 'missing', 'excluded', 'P2#cmaf-exceptions',
+  cons='ContentComponent is not used, in any addressing mode; each Representation carries one CMAF track (P2#cmaf-exceptions); the corresponding rule for CMAF track files (P2#indexed-addressing).',
+  also=['P2#indexed-addressing', 'P2#segment-information-general', 'P4#live-introduction'],
+  res='P2#cmaf-exceptions now states the exclusion for all addressing modes.',
+  re=[r'ContentComponent|multiplexed'], req=r'multiplexed|ContentComponent')
 F('mime-codecs', '@mimeType and @codecs', C, 'RepresentationBase@mimeType; @codecs', 'missing', 'constrained', 'P1#identifier-types-23009',
   cons='Mandatory per media type with values from the media profile tables (P7#content-requirements, P8#audio-constraints, P9#text-tracks).',
   also=['P7#content-requirements', 'P8#audio-constraints', 'P9#text-tracks', 'P9#text-cmaf-media-profiles'], re=[r'@mimeType|@codecs'])
@@ -184,18 +193,19 @@ F('frame-packing', 'FramePacking and video CICP descriptors', C, 'Representation
   cons='CICP ColourPrimaries, TransferCharacteristics, MatrixCoefficients and frame-packing schemes (P7#video-source-metadata-general, P7#source-metadata-signalling-for-hdr-video).',
   also=['P7#source-metadata-signalling-for-hdr-video'], re=[r'FramePacking|cicp:(ColourPrimaries|TransferCharacteristics|MatrixCoefficients|VideoFramePackingType)'])
 F('sap-alignment', 'SAP and alignment signalling (@startWithSAP, @subsegmentStartsWithSAP, @segmentAlignment, @subsegmentAlignment)', C, 'RepresentationBase@startWithSAP; AdaptationSet@segmentAlignment', 'missing', 'constrained', 'P8#audio-constraints',
-  cons='@startWithSAP is 1 if present for audio (P8#audio-constraints); alignment follows CMAF switching sets (P2#mapping-considerations).',
-  also=['P2#mapping-considerations', 'P5#ad-if1-packager-ingest', 'P10#timed-metadata-signalling'],
-  action='Part 2: state the alignment signalling for CMAF switching sets once (direction A).', re=[r'startWithSAP|segmentAlignment|subsegmentStartsWithSAP'])
+  cons='@startWithSAP is 1 if present for audio (P8#audio-constraints); @subsegmentAlignment true and @subsegmentStartsWithSAP 1 or 2 for the DASH-IF On-Demand Profile (P3#ondemand-profile); alignment follows CMAF switching sets (P2#mapping-considerations).',
+  also=['P2#mapping-considerations', 'P3#ondemand-profile', 'P5#ad-if1-packager-ingest', 'P10#timed-metadata-signalling'],
+  action='Part 2: state the alignment signalling for CMAF switching sets once (direction A); not done in revision 0.4.', re=[r'startWithSAP|segmentAlignment|subsegmentStartsWithSAP|subsegmentAlignment'], req=r'SAP|[Aa]lignment')
 F('group', 'AdaptationSet@group', C, 'AdaptationSet@group', 'missing', 'not addressed', '', exc='Appears only in Part 6 examples.', re=[r'group="'])
 F('switching-signalling', 'Switching and RandomAccess elements', C, 'RepresentationBase/Switching; RepresentationBase/RandomAccess', 'present: switching-signalling, random-access-signalling (timeline only)', 'not addressed', '', re=[r'<b>Switching</b>|RandomAccess'])
 F('adaptation-set-switching', 'Adaptation Set switching (urn:mpeg:dash:adaptation-set-switching:2016)', C, 'SupplementalProperty adaptation-set-switching', 'missing', 'constrained', 'P6#Encryption',
   cons='Representations with different content keys go into different Adaptation Sets, which can be linked by the descriptor (P6#Encryption).', also=['P6#SignalingHDCP'], re=[r'adaptation-set-switching'])
 F('container-profiles', 'Container and segment profile signalling (@containerProfiles, @segmentProfiles)', C, 'RepresentationBase@containerProfiles; @segmentProfiles', 'present: container-profiles (timeline only)', 'constrained', 'P4#ll-segment-as',
-  cons='@segmentProfiles carries smds for single-moof Segments (P4#ll-segment-as); @containerProfiles not addressed.', re=[r'containerProfiles|segmentProfiles'])
+  cons='@segmentProfiles carries smds for single-moof Segments (P4#ll-segment-as) and lmsg for the last Segment (P4#live-mpd-last-segment); @containerProfiles not addressed.', also=['P4#live-mpd-last-segment'], re=[r'containerProfiles|segmentProfiles'], req=r'segmentProfiles')
 F('trick-mode-attributes', 'Trick-mode signalling (@maxPlayoutRate, @codingDependency, @maximumSAPPeriod, @scanType)', C, 'RepresentationBase@maxPlayoutRate etc.', 'missing', 'not addressed', 'P11#trick-mode',
-  cons='Placeholder only (P11#trick-mode).', also=['P3#open-issues', 'P4#live-to-vod'],
-  incon='P3#open-issues asks whether trick modes belong to Part 3 or Part 11; P11#trick-mode claims them.', action='Part 11 owns trick modes; Part 3 references it.', re=[r'[Tt]rick'])
+  cons='Placeholder only (P11#trick-mode); Part 3 adds no trick-mode requirement and refers to Part 11 (P3#seeking-trick-modes).', also=['P3#seeking-trick-modes', 'P4#live-to-vod-client'],
+  res='P3#seeking-trick-modes now refers to P11#trick-mode and has no trick-mode rule; the ownership question was removed from P3#open-issues.',
+  action='Part 11 (unrevised draft): specify trick modes.', re=[r'[Tt]rick'])
 F('selection-priority', '@selectionPriority', C, 'RepresentationBase@selectionPriority', 'missing', 'supported', 'P7#recommendations-for-track-selection',
   cons='Client track selection (P7#recommendations-for-track-selection, P8#client-recommendations, P9#client-recommendations).', also=['P8#client-recommendations', 'P9#client-recommendations'], re=[r'selectionPriority'])
 F('bandwidth', 'Representation@bandwidth', C, 'Representation@bandwidth', 'missing', 'constrained', 'P2#bandwidth-signalling',
@@ -217,87 +227,88 @@ F('supplementary-video', 'Supplementary video information', C, 'SupVideoInfo', '
 # ---------------------------------------------------------------- Segment information and addressing
 C = 'seg'
 F('addressing-modes', 'Addressing modes (indexed, explicit, simple)', C, 'SegmentBase; SegmentTemplate; SegmentTimeline', 'missing', 'constrained', 'P2#segment-information-general',
-  cons='Only the three modes of Part 2; one mode per Adaptation Set; period-connected Representations keep the mode (P2#segment-information-general).',
-  also=['P3#segment-information-derivation', 'P3#ondemand-live-profile-structures', 'P4#live-so-requirements', 'P4#ll-adaptation-set', 'P5#ad-if4d-ad-content-storage'],
-  incon='Parts 3 and 4 describe Segment information again (P3#segment-information-derivation, P4#live-segment-derivation) instead of stating only differences (direction B).',
-  action='Parts 3 and 4: replace the repeated descriptions by references to Part 2 (direction B).', re=[r'[Aa]ddressing mode'], req=r'addressing mode|SegmentBase|SegmentTemplate')
+  cons='Only the three modes of Part 2; one mode per Adaptation Set; period-connected Representations keep the mode (P2#segment-information-general); one kind of segment information per Representation and at most one SegmentTimeline (P2#segment-information-inheritance); segment list computation (P2#segment-list-computation). Parts 3 and 4 refer to Part 2 (P3#segment-information-derivation, P3#ondemand-live-profile-structures, P4#live-segment-derivation).',
+  also=['P2#segment-information-inheritance', 'P2#segment-list-computation', 'P3#segment-information-derivation', 'P3#ondemand-live-profile-structures', 'P4#live-so-requirements', 'P4#live-segment-derivation', 'P4#ll-adaptation-set', 'P5#ad-if4d-ad-content-storage'],
+  res='P3#segment-information-derivation and P3#ondemand-live-profile-structures now refer to Part 2; P4#live-segment-derivation keeps only the live (wall-clock) derivation with references to P2#explicit-addressing and P2#gap-handling.',
+  re=[r'[Aa]ddressing mode'], req=r'addressing mode|SegmentBase|SegmentTemplate')
 F('indexed-addressing', 'Indexed addressing (SegmentBase with @indexRange)', C, 'SegmentBase@indexRange; SegmentBase/Initialization@range', 'missing', 'constrained', 'P2#indexed-addressing',
-  cons='One CMAF track file per Representation; BaseURL, @indexRange and @timescale present; Initialization@range; no Initialization@sourceURL (P2#indexed-addressing). On-demand profile: one Segment, single sidx (P3#ondemand-profile).',
-  also=['P3#ondemand-profile', 'P3#service-offering', 'P3#client-operation', 'P5#ad-if4d-ad-content-storage'], re=[r'SegmentBase|[Ii]ndexed addressing|indexRange'], req=r'SegmentBase|indexRange|[Ii]ndexed')
+  cons='One CMAF track file per Representation; BaseURL, @indexRange and @timescale present; Initialization@range; no Initialization@sourceURL (P2#indexed-addressing); single sidx with recommended field values (P2#index-segment-structure). DASH-IF On-Demand Profile: one Segment, the field values required (P3#ondemand-profile, P3#ondemand-profile-mpd).',
+  also=['P2#index-segment-structure', 'P2#indexed-period-start', 'P3#ondemand-profile', 'P3#ondemand-profile-mpd', 'P3#service-offering', 'P3#client-operation', 'P5#ad-if4d-ad-content-storage'], re=[r'SegmentBase|[Ii]ndexed addressing|indexRange'], req=r'SegmentBase|indexRange|[Ii]ndexed|sidx|Segment Index')
 F('explicit-addressing', 'Explicit addressing (SegmentTemplate with SegmentTimeline)', C, 'SegmentTemplate/SegmentTimeline', 'imprecise: segmenttimeline-time', 'constrained', 'P2#explicit-addressing',
-  cons='@media and @initialization present; $Time$ or $Number$; S@t, S@d, S@r; negative S@r only on the last S; no @duration, S@n or @eptDelta; restricted MPD updates (P2#explicit-addressing).',
-  also=['P3#segment-information-derivation', 'P4#live-segment-derivation', 'P4#ll-adaptation-set', 'P4#live-mpd-remove-content'],
-  incon='P4#ll-adaptation-set requires both $Number$ and $Time$ in @media with SegmentTimeline; P2#explicit-addressing requires either. P4#live-segment-derivation and P3#segment-information-derivation say SegmentTimeline expresses gaps; P2#gap-handling forbids gaps (direction C changes this).',
-  action='Part 4: align the template-variable rule with Part 2 (direction B). Part 2: gaps per direction C.', re=[r'SegmentTimeline'], req=r'SegmentTimeline|S@|`S`')
+  cons='@media and @initialization present; $Time$ or $Number$; S@t, S@d, S@r; negative S@r only on the last S; no @duration, S@n or @eptDelta; restricted MPD updates (P2#explicit-addressing); signalled gaps permitted (P2#signalled-gaps). Low latency: $Number$ or $Time$ with SegmentTimeline (P4#ll-adaptation-set).',
+  also=['P2#explicit-period-start', 'P2#signalled-gaps', 'P3#segment-information-derivation', 'P4#live-segment-derivation', 'P4#ll-adaptation-set', 'P4#live-mpd-remove-content'],
+  res='P4#ll-adaptation-set now requires $Number$ or $Time$ (P4-R101, "or"), as P2#explicit-addressing does; gaps are permitted when signalled (P2#signalled-gaps), which P3#segment-information-derivation and P4#live-segment-derivation reference. Whether both identifiers can be combined is an open question (P2#template-variables), not a contradiction.',
+  re=[r'SegmentTimeline'], req=r'SegmentTimeline|S@|`S`')
 F('simple-addressing', 'Simple addressing (SegmentTemplate with @duration)', C, 'SegmentTemplate@duration', 'imprecise: segmenttemplate-number', 'constrained', 'P2#simple-addressing',
-  cons='@media and @initialization present; $Time$ or $Number$; @eptDelta present if not zero; Segments at Period start and end contain the boundary samples (P2#simple-addressing).',
-  also=['P3#ondemand-live-profile-structures', 'P4#live-so-requirements', 'P4#ll-adaptation-set', 'P4#ll-dvb'],
-  incon='Part 13 named the feature "SegmentTemplate Number Addressing"; $Number$ is used by both simple and explicit addressing.', re=[r'[Ss]imple addressing|SegmentTemplate</b>@duration'], req=r'[Ss]imple addressing|@duration')
-F('segment-list', 'SegmentList addressing', C, 'SegmentList; SegmentURL', 'missing', 'excluded', 'P2#segment-information-general',
-  cons='Not one of the Part 2 addressing modes, which excludes it (P2#segment-information-general); not allowed in DASH-IF ad content (P5#ad-if4d-ad-content-storage).',
-  exc='DVB-DASH also excludes Period.SegmentList (informative notes P2#segment-information-general, P3#ondemand-profile).',
-  also=['P5#ad-if2-content-preparation', 'P5#ad-if4d-ad-content-storage', 'P3#ondemand-profile', 'P2#forbidden-techniques'],
-  incon='The exclusion is implicit (only the addressing modes defined in Part 2 are allowed); P2#forbidden-techniques does not list SegmentList.',
-  action='Part 2: name SegmentList explicitly in the exclusion or list the exception (direction B).', re=[r'SegmentList'])
-F('template-variables', 'Template identifiers ($RepresentationID$, $Number$, $Time$, $Bandwidth$, $SubNumber$, format tags)', C, 'SegmentTemplate@media; @initialization; @index', 'missing', 'constrained', 'P2#explicit-addressing',
-  cons='$Number$ or $Time$ required in @media (P2#explicit-addressing, P2#simple-addressing); substitution values (P2#segment-list-computation). $RepresentationID$ and $Bandwidth$ only in examples.',
-  also=['P2#simple-addressing', 'P2#segment-list-computation', 'P4#ll-adaptation-set'],
-  exc='$SubNumber$ (Segment Sequences, 6th edition) not addressed.',
-  incon='P4#ll-adaptation-set requires $Number$ and $Time$ together (see explicit-addressing).',
-  action='Part 2: list all identifiers and their status (direction B).', re=[r'\$Number\$|\$Time\$|\$RepresentationID\$|\$Bandwidth\$|\$SubNumber\$'], req=r'\$Number\$|\$Time\$')
+  cons='@media and @initialization present; $Time$ or $Number$ ($Number$ recommended, P2#template-variables); @eptDelta present if not zero; Segments at Period start and end contain the boundary samples (P2#simple-addressing); deviation of either edge at most 50 % of the nominal duration (P2#simple-addressing-inaccuracy). Low latency: $Number$ only (P4#ll-adaptation-set).',
+  also=['P2#simple-addressing-inaccuracy', 'P2#simple-period-start', 'P2#simple-to-explicit', 'P3#ondemand-live-profile-structures', 'P4#live-so-requirements', 'P4#ll-adaptation-set', 'P4#ll-dvb'],
+  res='Error of the earlier Part 13 (the feature was named after $Number$, which both template modes use), corrected in Part 13 revision 0.2.', re=[r'[Ss]imple addressing|SegmentTemplate</b>@duration'], req=r'[Ss]imple addressing|@duration')
+F('segment-list', 'SegmentList addressing', C, 'SegmentList; SegmentURL', 'missing', 'excluded', 'P2#segment-list',
+  cons='The SegmentList element is not used (P2#segment-list, P2#forbidden-techniques); not allowed in DASH-IF ad content (P5#ad-if4d-ad-content-storage).',
+  exc='DVB-DASH also excludes Period.SegmentList (informative notes P2#segment-information-general, P2#segment-list).',
+  also=['P2#segment-information-general', 'P2#forbidden-techniques', 'P3#segment-information-derivation', 'P5#ad-if2-content-preparation', 'P5#ad-if4d-ad-content-storage'],
+  res='P2#segment-list now forbids SegmentList explicitly and P2#forbidden-techniques lists it.',
+  re=[r'SegmentList'], req=r'SegmentList')
+F('template-variables', 'Template identifiers ($RepresentationID$, $Number$, $Time$, $Bandwidth$, $SubNumber$, format tags)', C, 'SegmentTemplate@media; @initialization; @index', 'missing', 'constrained', 'P2#template-variables',
+  cons='Identifiers and format tags listed; at least one of $Time$ and $Number$ in @media; neither in @initialization; $Number$ recommended with simple addressing (P2#template-variables). Low latency: $Number$, or $Number$ or $Time$ with SegmentTimeline (P4#ll-adaptation-set).',
+  exc='$SubNumber$ is not used (P2#segment-addressing-features). Combining $Time$ and $Number$ in one template is an open question (Issue in P2#template-variables).',
+  also=['P2#explicit-addressing', 'P2#simple-addressing', 'P2#segment-list-computation', 'P2#segment-addressing-features', 'P4#ll-adaptation-set', 'P4#live-to-vod-offering'],
+  res='P2#template-variables lists all identifiers and their status; P4#ll-adaptation-set requires $Number$ or $Time$ instead of both.',
+  re=[r'\$Number\$|\$Time\$|\$RepresentationID\$|\$Bandwidth\$|\$SubNumber\$'], req=r'\$Number\$|\$Time\$|template')
 F('start-number', '@startNumber and @endNumber', C, 'MultipleSegmentBase@startNumber; @endNumber', 'missing', 'constrained', 'P2#explicit-addressing',
   cons='@startNumber default 1; segment numbers continuous; MPD updates can increment it (P2#explicit-addressing).',
-  exc='@endNumber (later edition) open: P2#explicit-addressing asks whether it falls under "modes not defined".', also=['P2#simple-addressing', 'P2#segment-list-computation'], re=[r'startNumber|endNumber'], req=r'startNumber')
+  exc='@endNumber is not used (P2#segment-addressing-features); the end of a live Representation is signalled otherwise (P4#live-mpd-last-segment).',
+  also=['P2#simple-addressing', 'P2#segment-list-computation', 'P2#segment-addressing-features', 'P4#live-mpd-last-segment'], re=[r'startNumber|endNumber'], req=r'startNumber')
 F('timescale', '@timescale', C, 'SegmentBase@timescale', 'missing', 'constrained', 'P2#timing-sampletimeline',
   cons='Present in the MPD; matches sidx and mdhd for indexed addressing (P2#timing-sampletimeline, P2#indexed-addressing); values below 2^53 (P2#timescale-constraints).',
   also=['P2#indexed-addressing', 'P2#timescale-constraints', 'P4#ll-chunked-as'], re=[r'@timescale'], req=r'timescale')
 F('presentation-time-offset', '@presentationTimeOffset', C, 'SegmentBase@presentationTimeOffset', 'missing', 'supported', 'P2#timing-sampletimeline',
-  cons='Maps the sample timeline to the Period start (P2#timing-sampletimeline, P2#segment-time-mapping); not used with stand-alone text (P2#standalone-text-timing); PRFT@presentationTime equals it (P4#ll-adaptation-set).',
-  also=['P2#timing-model-general', 'P2#segment-time-mapping', 'P2#standalone-text-timing', 'P4#ll-adaptation-set', 'P4#ll-legacy', 'P10#mpd-events-general', 'P5#ad-if2-content-preparation'],
-  action='Part 2: one timing model for timescales, presentationTimeOffset and edit lists (direction E).', re=[r'presentationTimeOffset'], req=r'presentationTimeOffset')
+  cons='Maps the sample timeline to the Period start (P2#timing-sampletimeline, P2#segment-time-mapping); not used with stand-alone text (P2#standalone-text-timing); ProducerReferenceTime@presentationTime recommended equal to it (P2#producer-reference-time); set to the earliest presentation time when a live service is converted (P2#static-services, P4#live-to-vod-offering).',
+  also=['P2#timing-model-general', 'P2#segment-time-mapping', 'P2#standalone-text-timing', 'P2#producer-reference-time', 'P2#static-services', 'P3#live-to-ondemand', 'P4#live-to-vod-offering', 'P4#ll-legacy', 'P10#mpd-events-general', 'P5#ad-if2-content-preparation'],
+  re=[r'presentationTimeOffset'], req=r'presentationTimeOffset')
 F('ept-delta', '@eptDelta', C, 'SegmentBase@eptDelta', 'missing', 'constrained', 'P2#simple-addressing',
-  cons='Required if not zero with simple addressing; not present with explicit addressing (P2#simple-addressing, P2#explicit-addressing); absent in ad content (P5#ad-if4d-ad-content-storage).',
-  also=['P2#explicit-addressing', 'P5#ad-if2-content-preparation', 'P5#ad-if4d-ad-content-storage'], re=[r'eptDelta'], req=r'eptDelta')
+  cons='Required if not zero with simple addressing; not present with explicit addressing (P2#simple-addressing, P2#explicit-addressing); affects the $Time$ value (P2#template-variables); absent in ad content (P5#ad-if4d-ad-content-storage).',
+  also=['P2#explicit-addressing', 'P2#template-variables', 'P5#ad-if2-content-preparation', 'P5#ad-if4d-ad-content-storage'], re=[r'eptDelta'], req=r'eptDelta')
 F('pd-delta', '@pdDelta', C, 'SegmentBase@pdDelta', 'missing', 'constrained', 'P5#ad-if4d-ad-content-storage',
-  cons='Non-negative, non-video tracks in ad content (P5#ad-if4d-ad-content-storage); set by the MPD proxy on early termination (P5#ad-if5-mpd-proxy-guidelines).',
-  also=['P5#ad-if5-mpd-proxy-guidelines'],
-  incon='Part 2, the home of addressing, does not mention @pdDelta, while it forbids @presentationDuration (P2#forbidden-techniques) on the grounds that end information serves no purpose in the timing model.',
-  action='Part 2: state the status of @pdDelta consistently with Part 5 (direction B).', re=[r'pdDelta'])
+  cons='Non-negative, non-video tracks in ad content (P5#ad-if4d-ad-content-storage); set by the MPD proxy on early termination (P5#ad-if5-mpd-proxy-guidelines). Not used outside the parts that permit it; distinct from the excluded @presentationDuration (P2#segment-addressing-features).',
+  also=['P2#segment-addressing-features', 'P5#ad-if5-mpd-proxy-guidelines'],
+  res='P2#segment-addressing-features now lists @pdDelta as a later-edition feature that is used only where another part permits it, names Part 5 as that part, and distinguishes it from @presentationDuration.',
+  re=[r'pdDelta'], req=r'pdDelta')
 F('presentation-duration', '@presentationDuration', C, 'SegmentBase@presentationDuration', 'missing', 'excluded', 'P2#forbidden-techniques',
   cons='Not allowed (P2#forbidden-techniques).', re=[r'presentationDuration'], req=r'presentationDuration')
 F('index-range-exact', '@indexRangeExact and RepresentationIndex', C, 'SegmentBase@indexRangeExact; SegmentBase/RepresentationIndex', 'missing', 'not addressed', '', re=[r'indexRangeExact|RepresentationIndex'])
-F('segment-timeline-extensions', 'SegmentTimeline extensions of later editions (S@k, S@p, Pattern, @ssp, @pE)', C, 'SegmentTimeline/Pattern; S@k; S@p', 'present: duration-patterns (timeline only)', 'not addressed', 'P2#explicit-addressing',
-  cons='Open question recorded in P2#explicit-addressing: whether they fall under "addressing modes not defined in this part".',
-  action='Part 2: decide the status (direction B); see open questions.', re=[r'S@k|S@p|<b>Pattern'])
-F('segment-sequences', 'Segment Sequences (SegmentSequenceProperties, $SubNumber$)', C, 'RepresentationBase/SegmentSequenceProperties; @endSubNumber', 'present: segment-sequences (timeline only)', 'not addressed', '',
-  cons='Placeholder definition only (P4#definitions).', also=['P4#definitions'], re=[r'Segment Sequence|SegmentSequence'])
+F('segment-timeline-extensions', 'SegmentTimeline extensions of later editions (S@k, S@p, Pattern, @ssp, @pE)', C, 'SegmentTimeline/Pattern; S@k; S@p', 'present: duration-patterns (timeline only)', 'excluded', 'P2#segment-addressing-features',
+  cons='@k, S@p and Pattern are not used unless another part permits them; no part does (P2#segment-addressing-features).',
+  re=[r'S@k|S@p|<b>Pattern'], req=r'Pattern|@k|S@p|later edition')
+F('segment-sequences', 'Segment Sequences (SegmentSequenceProperties, $SubNumber$)', C, 'RepresentationBase/SegmentSequenceProperties; @endSubNumber', 'present: segment-sequences (timeline only)', 'excluded', 'P2#segment-addressing-features',
+  cons='$SubNumber$ and @endSubNumber are not used (P2#segment-addressing-features); placeholder definition (P4#definitions).', also=['P4#definitions'], re=[r'Segment Sequence|SegmentSequence|SubNumber'])
 F('failover-content', 'FailoverContent', C, 'SegmentBase/FailoverContent', 'present: failover-content (timeline only)', 'not addressed', '', re=[r'FailoverContent|[Ff]ailover [Cc]ontent'])
 F('missing-content-segments', 'Missing content segments', C, '(Segment format)', 'missing', 'excluded', 'P2#segment-loss-handling',
-  cons='Not allowed in published Periods; new Period or replacement content instead (P2#segment-loss-handling, P2#forbidden-techniques).',
-  also=['P2#forbidden-techniques'],
-  incon='Direction C: missing media and timeline advancement are addressed by client behaviour; the exclusion and the client rule are being revised in Part 2.',
-  action='Part 2 home changes (direction C); see handoff.', re=[r'[Mm]issing content'], req=r'[Mm]issing')
-F('segment-gaps', 'Gaps in the segment references', C, '(SegmentTimeline)', 'missing', 'excluded', 'P2#gap-handling',
-  cons='No gaps or overlaps between the segment references of a Representation (P2#gap-handling).',
-  also=['P3#segment-information-derivation', 'P4#live-segment-derivation', 'P9#chunks-and-gaps'],
-  incon='P2#gap-handling forbids gaps; P3#segment-information-derivation and P4#live-segment-derivation describe gaps in SegmentTimeline. Direction C: explicitly signalled gaps are permitted and a stricter gap-free profile is defined.',
-  action='Part 2 home changes (direction C); Part 13 status becomes "constrained" once Part 2 is revised.', re=[r'\bgaps?\b'], req=r'\bgaps?\b')
+  cons='Not allowed in published Periods; new Period, replacement content or, with explicit addressing, a signalled gap instead (P2#segment-loss-handling, P2#forbidden-techniques); clients handle a Segment that cannot be retrieved like a signalled gap (P2#gap-client-behaviour).',
+  also=['P2#forbidden-techniques', 'P2#gap-client-behaviour', 'P2#signalled-gaps', 'P4#live-robust-encoder-failure'],
+  res='Direction C is implemented: missing media and timeline advancement are handled by client behaviour (P2#gap-client-behaviour); P2#segment-loss-handling keeps the prohibition of missing segments and distinguishes signalled gaps.',
+  re=[r'[Mm]issing content|[Mm]issing segment'], req=r'[Mm]issing')
+F('segment-gaps', 'Gaps in the segment references', C, '(SegmentTimeline)', 'missing', 'constrained', 'P2#signalled-gaps',
+  cons='Gaps permitted only when signalled in a SegmentTimeline (explicit addressing); no overlaps (P2#signalled-gaps); client behaviour (P2#gap-client-behaviour); forbidden in the gap-free constraint set (P2#gap-free-constraints). Live and on-demand services refer to Part 2 (P3#period-timing, P4#live-segment-derivation, P4#live-to-vod-client).',
+  also=['P2#gap-client-behaviour', 'P2#gap-free-constraints', 'P2#necessary-references-static', 'P2#necessary-references-dynamic', 'P3#period-timing', 'P3#segment-information-derivation', 'P3#live-to-ondemand', 'P4#live-segment-derivation', 'P4#live-to-vod-client', 'P9#chunks-and-gaps'],
+  res='P2#signalled-gaps now permits signalled gaps (direction C, D-P2-03), which Parts 3 and 4 reference (P3#segment-information-derivation, P4#live-segment-derivation); status changed from excluded to constrained.',
+  re=[r'\bgaps?\b'], req=r'\bgaps?\b|overlapping')
 F('subsegments', 'Subsegments and Segment Index (sidx)', C, 'sidx; @indexRange', 'missing', 'constrained', 'P2#subsegment-information',
-  cons='Consistent with media and addressing (P2#subsegment-information); single sidx for the on-demand profile (P3#ondemand-profile).',
-  also=['P3#ondemand-profile', 'P3#client-operation'], re=[r'sidx|[Ss]ubsegment'], req=r'sidx|[Ss]ubsegment')
+  cons='Consistent with media and addressing (P2#subsegment-information); single sidx (P2#index-segment-structure); every subsegment referenced, field values required, for the DASH-IF On-Demand Profile (P3#ondemand-profile).',
+  also=['P2#index-segment-structure', 'P3#ondemand-profile', 'P3#client-operation', 'P3#seeking-trick-modes'], re=[r'sidx|[Ss]ubsegment'], req=r'sidx|[Ss]ubsegment')
 
 # ---------------------------------------------------------------- Timing and clock
 C = 'timing'
 F('mpd-timeline', 'MPD timeline and Period timing model', C, '(timing model)', 'missing', 'supported', 'P2#mpd-timeline',
-  cons='Four timing domains (P2#timing-model-general); MPD timeline (P2#mpd-timeline).', also=['P2#timing-model-general', 'P4#live-segment-derivation'],
-  action='Part 2 becomes the authoritative timing reference (direction A); the DASH-IF Timing Model references move into Part 2.', re=[r'MPD timeline'], req=r'MPD timeline')
+  cons='Four timing domains (P2#timing-model-general); MPD timeline (P2#mpd-timeline); Part 2 incorporates the DASH-IF Timing Model with listed differences (P2#timing-model-differences).', also=['P2#timing-model-general', 'P2#timing-model-differences', 'P4#live-segment-derivation'],
+  re=[r'MPD timeline'], req=r'MPD timeline')
 F('sample-timeline', 'Sample timeline and media-time mapping', C, '(timing model)', 'missing', 'constrained', 'P2#timing-sampletimeline',
   cons='Same sample timeline for all Representations of an Adaptation Set (P2#timing-sampletimeline); time mapping (P2#segment-time-mapping).',
   also=['P2#segment-time-mapping', 'P3#segment-information-derivation'], re=[r'sample timeline'], req=r'sample timeline')
 F('necessary-segment-references', 'Coverage of Periods by segment references', C, '(timing model)', 'missing', 'constrained', 'P2#timing-segment-references',
-  cons='Static: the whole Period; dynamic: the part within the time shift buffer during the MPD validity (P2#necessary-references-static, P2#necessary-references-dynamic).',
-  also=['P2#necessary-references-static', 'P2#necessary-references-dynamic', 'P3#period-timing'],
-  incon='P3#period-timing restates the static rule.', action='Part 3: reference Part 2 only.', re=[r'cover the entire|enough media segments|enough Media'], req=r'enough')
+  cons='Static: the whole Period; dynamic: the part within the time shift buffer during the MPD validity; signalled gaps excepted (P2#necessary-references-static, P2#necessary-references-dynamic); no unnecessary references (P2#unnecessary-segment-references).',
+  also=['P2#necessary-references-static', 'P2#necessary-references-dynamic', 'P2#unnecessary-segment-references', 'P3#period-timing'],
+  res='P3#period-timing now references P2#necessary-references-static instead of restating it.', re=[r'cover the entire|enough media segments|enough Media'], req=r'enough|unnecessary segment')
 F('clock-drift', 'Clock drift', C, '(timing model)', 'missing', 'constrained', 'P2#no-clock-drift',
   cons='No content with clock drift; packager workarounds (P2#clock-drift-general, P2#clock-drift-workarounds).', re=[r'[Cc]lock drift'], req=r'drift')
 F('timescale-limits', 'Large timescales and time values (2^53 - 1)', C, '(timing model)', 'missing', 'constrained', 'P2#timescale-constraints',
@@ -305,81 +316,91 @@ F('timescale-limits', 'Large timescales and time values (2^53 - 1)', C, '(timing
 F('xml-durations', 'xs:duration values', C, 'xs:duration attributes', 'missing', 'constrained', 'P2#xml-duration-constraints',
   cons='Fixed-size units; no years or months; seconds recommended (P2#xml-duration-constraints).', re=[r'xs:duration'], req=r'xs:duration')
 F('utc-timing', 'Clock synchronization (UTCTiming)', C, 'MPD/UTCTiming', 'present: utc-timing', 'constrained', 'P2#clock-sync',
-  cons='Dynamic MPDs include UTCTiming (required); order is preference; clients synchronise and do not use a default time source (P2#clock-sync). Low latency: millisecond-accurate schemes only (P4#ll-so-requirements).',
+  cons='Dynamic MPDs include UTCTiming with a permitted scheme; order is preference; clients synchronise and use no default time source (P2#clock-sync). Part 4 also requires it for a static MPD with MPD@availabilityStartTime (P4#live-sync-service); low latency: millisecond-accurate schemes only (P4#ll-so-requirements).',
   also=['P4#live-time-sync', 'P4#live-sync-service', 'P4#live-sync-client', 'P4#ll-so-requirements', 'P4#live-client-joining'],
-  incon='P2#clock-sync: required, four schemes (plus http-ntp for low latency), no default time source. P4#live-sync-service: recommended only, six schemes including urn:mpeg:dash:utc:ntp:2014. P4#live-sync-client: clients use the system clock if the MPD has no UTCTiming.',
-  action='Part 4: align with Part 2 (direction E). Part 13 home stays P2#clock-sync.', re=[r'UTCTiming'], req=r'UTCTiming')
+  incon='P2#clock-sync states that Part 4 recommends a UTCTiming element in a static MPD with MPD@availabilityStartTime; P4#live-sync-service requires it. P3#live-to-ondemand lets a converted on-demand MPD keep MPD@availabilityStartTime without saying whether UTCTiming is then required.',
+  new=True, action='Part 2: say "Part 4 requires" (or Part 4 lowers its rule to a recommendation); Part 3: state whether a converted static MPD with MPD@availabilityStartTime falls under P4#live-sync-service.',
+  res='P4#live-sync-service now requires UTCTiming with the scheme list of P2#clock-sync, and P4#live-sync-client no longer falls back to the system clock (D-P2-02, direction E).',
+  re=[r'UTCTiming'], req=r'UTCTiming')
 F('utc-scheme-http-xsdate', 'UTCTiming scheme urn:mpeg:dash:utc:http-xsdate:2014', C, 'UTCTiming@schemeIdUri', 'missing', 'supported', 'P2#clock-sync',
   cons='Permitted; also for low latency (P2#clock-sync, P4#ll-so-requirements).', also=['P4#live-sync-service', 'P4#ll-so-requirements'], re=[r'http-xsdate'])
 F('utc-scheme-http-iso', 'UTCTiming scheme urn:mpeg:dash:utc:http-iso:2014', C, 'UTCTiming@schemeIdUri', 'missing', 'supported', 'P2#clock-sync',
   cons='Permitted; also for low latency (P2#clock-sync, P4#ll-so-requirements).', also=['P4#live-sync-service', 'P4#ll-so-requirements'], re=[r'http-iso'])
 F('utc-scheme-http-head', 'UTCTiming scheme urn:mpeg:dash:utc:http-head:2014', C, 'UTCTiming@schemeIdUri', 'missing', 'constrained', 'P2#clock-sync',
-  cons='Permitted, but not in low-latency services (P2#clock-sync, P4#ll-so-requirements).', also=['P4#live-sync-service', 'P4#ll-so-requirements'], re=[r'http-head'])
+  cons='Permitted, but not in low-latency services (P2#clock-sync, P4#ll-so-requirements); depends on the Date header, which caches can change (P4#live-sync-service).', also=['P4#live-sync-service', 'P4#ll-so-requirements'], re=[r'http-head'])
 F('utc-scheme-direct', 'UTCTiming scheme urn:mpeg:dash:utc:direct:2014', C, 'UTCTiming@schemeIdUri', 'missing', 'constrained', 'P2#clock-sync',
-  cons='Permitted, but not in low-latency services (P2#clock-sync, P4#ll-so-requirements).', also=['P4#live-sync-service'], re=[r'utc:direct'])
+  cons='Permitted, but not in low-latency services (P2#clock-sync, P4#ll-so-requirements); accurate only if the MPD is not cached (P4#live-sync-service).', also=['P4#live-sync-service', 'P4#ll-so-requirements'], re=[r'utc:direct'])
 F('utc-scheme-http-ntp', 'UTCTiming scheme urn:mpeg:dash:utc:http-ntp:2014', C, 'UTCTiming@schemeIdUri', 'missing', 'constrained', 'P2#clock-sync',
   cons='Only in low-latency services (P2#clock-sync, P4#ll-so-requirements).', also=['P4#live-sync-service', 'P4#ll-so-requirements'],
-  incon='P4#live-sync-service lists it for all live services; P2#clock-sync limits it to low latency.', action='Part 4: align (direction E).', re=[r'http-ntp'])
+  res='P4#live-sync-service now refers to the Part 2 list; http-ntp is permitted only in low-latency services (P4#ll-so-requirements).', re=[r'http-ntp'])
 F('utc-scheme-ntp', 'UTCTiming scheme urn:mpeg:dash:utc:ntp:2014 (and other schemes)', C, 'UTCTiming@schemeIdUri', 'missing', 'excluded', 'P2#clock-sync',
   cons='Not in the Part 2 list, so not permitted (P2#clock-sync).', also=['P4#live-sync-service'],
-  incon='P4#live-sync-service lists urn:mpeg:dash:utc:ntp:2014.', action='Part 4: remove or Part 2: add with justification (direction E).', re=[r'utc:ntp:'])
-F('leap-seconds', 'LeapSecondInformation', C, 'MPD/LeapSecondInformation', 'present: leap-seconds (timeline only)', 'supported', 'P4#ll-leap-second',
-  cons='Recommended in low-latency services, to be updated ahead of a leap second (P4#ll-so-requirements, P4#ll-leap-second).',
-  also=['P4#ll-so-requirements', 'P4#live-sync-service'], incon='Only stated for low latency; MPD time does not track leap seconds (P4#live-sync-service).', re=[r'LeapSecond|[Ll]eap second'], req=r'[Ll]eap')
-F('producer-reference-time', 'ProducerReferenceTime (MPD) and prft box', C, 'RepresentationBase/ProducerReferenceTime; prft', 'present: producer-reference-time (timeline only)', 'constrained', 'P4#ll-adaptation-set',
-  cons='At least one element per Low-Latency Adaptation Set with @type encoder or captured, UTCTiming identical to the MPD, @presentationTime equal to @presentationTimeOffset (P4#ll-adaptation-set); MPD strongly recommended, inband optional (P4#ll-prft).',
-  also=['P4#ll-prft', 'P4#ll-so-requirements', 'P4#ll-legacy', 'P2#clock-sync'],
-  incon='P2#clock-sync leaves open whether the UTCTiming rules apply inside ProducerReferenceTime. Direction E: equivalent arrangements (on the Adaptation Set, or on each Representation with the same mapping) are to be supported; P4#ll-adaptation-set states only the Adaptation Set.',
-  action='Parts 2 and 4: one timing model for PRFT and prft (direction E).', re=[r'ProducerReferenceTime|prft'], req=r'ProducerReferenceTime|prft|producer reference')
-F('edit-lists', 'Edit lists (elst) and composition offsets', C, '(ISO BMFF; CMAF)', 'missing', 'not addressed', '',
-  cons='No IOP text; the DASH-IF Conformance Software checks trun v1 or elst with trun v0 (Part 12 catalogue P12-2-SEG-01).', also=['P10#timed-metadata-timing'],
-  action='Part 2: add the edit-list rule to the timing model (direction E).', re=[r'elst|[Ee]dit list'])
+  res='P4#live-sync-service no longer lists urn:mpeg:dash:utc:ntp:2014.', re=[r'utc:ntp:'])
+F('leap-seconds', 'LeapSecondInformation', C, 'MPD/LeapSecondInformation', 'present: leap-seconds (timeline only)', 'constrained', 'P4#live-sync-service',
+  cons='Required in every dynamic presentation that remains accessible across a possible leap second; clients apply its offset (P4#live-sync-service); effective availability start time (P2#dynamic-services); timely updates in low-latency services (P4#ll-so-requirements, P4#ll-leap-second).',
+  also=['P2#dynamic-services', 'P4#ll-so-requirements', 'P4#ll-leap-second', 'P4#live-mpd-update-constraints'],
+  res='P4#live-sync-service now states the rule for every dynamic presentation (P4-R208 for services, P4-R269 for clients), not only for low latency.', re=[r'LeapSecond|[Ll]eap second'], req=r'[Ll]eap')
+F('producer-reference-time', 'ProducerReferenceTime (MPD) and prft box', C, 'RepresentationBase/ProducerReferenceTime; prft', 'present: producer-reference-time (timeline only)', 'constrained', 'P2#producer-reference-time',
+  cons='On the Adaptation Set or on every Representation with the same mapping; one element per @type and level; unique @id; @wallClockTime as xs:dateTime with time zone; @presentationTime recommended equal to @presentationTimeOffset; prft boxes give the same mapping within one sample (P2#producer-reference-time); UTCTiming inside it uses a permitted scheme (P2#clock-sync). Low latency: at least one, @type encoder or captured, UTCTiming identical to the MPD (P4#ll-adaptation-set, P4#ll-prft-linkage, P4#ll-prft).',
+  exc='Whether prft media_time is counted before or after the edit list is open (Issue in P2#producer-reference-time).',
+  also=['P2#clock-sync', 'P4#ll-adaptation-set', 'P4#ll-prft-linkage', 'P4#ll-prft', 'P4#ll-so-requirements', 'P4#ll-legacy', 'P4#ll-client'],
+  res='P2#clock-sync applies the scheme rule inside ProducerReferenceTime; P2#producer-reference-time permits the per-Representation arrangement (D-T-01, direction E) and P4#ll-adaptation-set references it; the duplicated Part 4 rules are retired.',
+  re=[r'ProducerReferenceTime|prft'], req=r'ProducerReferenceTime|prft|producer reference|wallClockTime|presentationTime\b|encoder|captured|@inband')
+F('edit-lists', 'Edit lists (elst) and composition offsets', C, '(ISO BMFF; CMAF)', 'missing', 'constrained', 'P2#producer-reference-time',
+  cons='Edit lists that shift the presentation timeline are recommended not to be used in Representations with producer reference times; tfdt and composition offsets instead (P2#producer-reference-time). The DASH-IF Conformance Software checks trun v1 or elst with trun v0 (Part 12 catalogue P12-2-SEG-01).',
+  exc='No general edit-list rule outside producer reference time; the prft reading with edit lists is open (D-T-05).',
+  also=['P4#ll-adaptation-set', 'P10#timed-metadata-timing'],
+  re=[r'elst|[Ee]dit list'], req=r'edit list')
 
 # ---------------------------------------------------------------- Live services
 C = 'live'
-F('availability-window', 'Segment availability (availability window, SAST, SAET)', C, '(timing model)', 'missing', 'constrained', 'P4#availability-window',
-  cons='Availability window per Adaptation Set; clients do not request Segments the MPD does not signal as available (P4#availability-window, P4#live-timing-model).',
-  also=['P2#timing-model-general', 'P4#live-timing-model', 'P4#live-segment-derivation', 'P4#live-client-general'],
-  incon='Direction A/D: the general semantics move to Part 2; Part 4 keeps the live use.', action='Home changes from Part 4 to Part 2 (see handoff).', re=[r'[Aa]vailability window|Segment Availability Start Time|SAST'], req=r'availab')
-F('availability-time-offset', '@availabilityTimeOffset', C, 'SegmentBase@availabilityTimeOffset; BaseURL@availabilityTimeOffset', 'present: availability-time-offset', 'constrained', 'P4#availability-window',
-  cons='Summed over SegmentBase, SegmentTemplate and BaseURL; not on Representation level (P4#availability-window); absent in Low-Latency Segment Adaptation Sets (P4#ll-segment-as); parsed by low-latency clients (P4#ll-client); set on BaseURL by the ad MPD proxy (P5#ad-if5-mpd-proxy-guidelines).',
-  also=['P2#timing-model-general', 'P4#live-timing-model', 'P4#ll-segment-as', 'P4#ll-chunked-as', 'P4#ll-client', 'P5#ad-if5-media-presentation-requirements', 'P5#ad-if5-mpd-proxy-guidelines'],
-  incon='The issue in P4#ll-chunked-as records that r8 allows the attribute on Representation level, which P4#availability-window forbids. Direction D: Part 2 holds the general semantics, inheritance and effective value; Part 4 the low-latency use.',
-  action='Home changes to Part 2 (direction D); see handoff.', re=[r'availabilityTimeOffset'], req=r'availabilityTimeOffset')
-F('availability-time-complete', '@availabilityTimeComplete', C, 'SegmentBase@availabilityTimeComplete; BaseURL@availabilityTimeComplete', 'missing', 'constrained', 'P2#forbidden-techniques',
-  cons='Only the value false on SegmentTemplate or BaseURL of a Low-Latency Chunked Adaptation Set (P2#forbidden-techniques); absent in Low-Latency Segment Adaptation Sets (P4#ll-segment-as); clients parse it (P4#ll-client).',
-  also=['P4#ll-segment-as', 'P4#ll-chunked-as', 'P4#ll-client'],
-  incon='P4#ll-chunked-as does not state the r8 rule that the exception in P2#forbidden-techniques depends on.',
-  action='Parts 2 and 4: harmonise (direction D).', re=[r'availabilityTimeComplete'], req=r'availabilityTimeComplete')
+F('availability-window', 'Segment availability (availability window, SAST, SAET)', C, '(timing model)', 'missing', 'constrained', 'P2#segment-availability-general',
+  cons='Definitions of available and availability window; adjusted SAST with the effective availability time offset; clients do not request Segments not signalled as available and retry (P2#segment-availability-general). Live use: MPD@timeShiftBufferDepth per Adaptation Set, availability window of live services (P4#availability-window, P4#live-timing-model).',
+  also=['P2#timing-model-general', 'P4#availability-window', 'P4#live-timing-model', 'P4#live-segment-derivation', 'P4#live-client-general', 'P4#live-robustness'],
+  res='Home moved to Part 2 (direction A/D): P2#segment-availability-general holds the definitions and general rules; P4#availability-window keeps the live-specific provisions and references Part 2.',
+  re=[r'[Aa]vailability window|Segment Availability Start Time|SAST'], req=r'availab')
+F('availability-time-offset', '@availabilityTimeOffset', C, 'SegmentBase@availabilityTimeOffset; BaseURL@availabilityTimeOffset', 'present: availability-time-offset', 'constrained', 'P2#availability-time-offset',
+  cons='At most one applying value per Representation and BaseURL path; effective value defined (P2#availability-time-offset); same effective value for every Representation of an Adaptation Set, Adaptation Set level recommended, absent in static MPDs (P2#segment-availability-general). Low latency: greater than 0 and below the maximum Segment duration in Chunked Adaptation Sets (P4#ll-chunked-as), absent in Segment Adaptation Sets (P4#ll-segment-as), parsed by clients (P4#ll-client); set on BaseURL by the ad MPD proxy (P5#ad-if5-mpd-proxy-guidelines).',
+  also=['P2#segment-availability-general', 'P2#timing-model-general', 'P3#common-mpd-requirements', 'P4#availability-window', 'P4#live-timing-model', 'P4#ll-segment-as', 'P4#ll-chunked-as', 'P4#ll-client', 'P5#ad-if5-media-presentation-requirements', 'P5#ad-if5-mpd-proxy-guidelines'],
+  res='Home moved to Part 2 (direction D): Representation-level signalling is accepted with the same effective values (P2#segment-availability-general), which r8 and P4#ll-chunked-as follow; the Issue in P4#ll-chunked-as is removed.',
+  re=[r'availabilityTimeOffset'], req=r'availabilityTimeOffset|availability time offset')
+F('availability-time-complete', '@availabilityTimeComplete', C, 'SegmentBase@availabilityTimeComplete; BaseURL@availabilityTimeComplete', 'missing', 'constrained', 'P2#availability-time-complete',
+  cons='Only on an element that also gives @availabilityTimeOffset; false only with a positive finite effective offset; true not signalled (P2#availability-time-complete). Effective value false in Low-Latency Chunked Adaptation Sets (P4#ll-chunked-as); absent in Low-Latency Segment Adaptation Sets (P4#ll-segment-as); clients parse it (P4#ll-client).',
+  also=['P2#forbidden-techniques', 'P2#segment-availability-general', 'P4#ll-segment-as', 'P4#ll-chunked-as', 'P4#ll-client'],
+  res='P2#availability-time-complete states the general rule (D-P2-01) and P4#ll-chunked-as the low-latency rule (effective false); P2#forbidden-techniques now refers to both.',
+  re=[r'availabilityTimeComplete'], req=r'availabilityTimeComplete')
 F('time-shift-buffer', 'Time shift buffer and seeking', C, '(timing model)', 'missing', 'constrained', 'P4#time-shift-buffer',
-  cons='See mpd-time-shift-buffer-depth (P4#time-shift-buffer).', also=['P2#necessary-references-dynamic'], re=[r'[Tt]ime shift buffer'], req=r'time shift buffer')
+  cons='See mpd-time-shift-buffer-depth (P4#time-shift-buffer); effective time shift buffer and seeking (P4#presentation-delay).', also=['P2#necessary-references-dynamic', 'P2#segment-availability-general', 'P4#presentation-delay'], re=[r'[Tt]ime shift buffer'], req=r'time shift buffer')
 F('mpd-updates', 'MPD updates (adding and removing content)', C, '(MPD update model)', 'missing', 'constrained', 'P4#live-mpd-updates',
-  cons='Consistent MPD timeline, new publishTime (P2#mpd-updates); segment references only added to the last Period; removal limits (P4#live-mpd-add-content, P4#live-mpd-remove-content); SegmentTimeline update rules (P2#explicit-addressing).',
-  also=['P2#mpd-updates', 'P2#explicit-addressing', 'P4#live-updates-requirements', 'P4#live-mpd-add-content', 'P4#live-mpd-remove-content', 'P10#inband-mpd-update', 'P10#mpd-events-update-constraints'],
-  incon='P2#mpd-updates has an open Issue to reconcile with Part 4; DVB update list is quoted in Part 2 only.', action='Part 4 completes MPD updates (direction G); Part 2 keeps the general rule.', re=[r'MPD update'], req=r'MPD update|update')
+  cons='Consistent MPD timeline, new publishTime (P2#mpd-updates); attributes that do not change (P4#live-mpd-update-constraints); segment references only added to the last Period; removal limits (P4#live-mpd-add-content, P4#live-mpd-remove-content); SegmentTimeline update rules (P2#explicit-addressing).',
+  exc='MPD Patch documents are not covered (P4#live-mpd-updates).',
+  also=['P2#mpd-updates', 'P2#explicit-addressing', 'P4#live-updates-requirements', 'P4#live-mpd-update-constraints', 'P4#live-mpd-add-content', 'P4#live-mpd-remove-content', 'P10#inband-mpd-update', 'P10#mpd-events-update-constraints'],
+  res='The Issue in P2#mpd-updates is removed; Part 4 completes the update constraints (P4#live-mpd-update-constraints, direction G).', re=[r'MPD update'], req=r'MPD update|update')
 F('mpd-refresh', 'MPD validity and refreshes', C, 'MPD@minimumUpdatePeriod', 'missing', 'constrained', 'P4#live-mpd-refreshes',
   cons='Clients process state changes during the validity duration and refresh as needed; conditional GET (P4#live-mpd-snapshot-validity, P4#live-mpd-refreshes).',
   also=['P4#live-mpd-snapshot-validity'], re=[r'MPD refresh|validity duration'], req=r'refresh|validity')
 F('mpd-location', 'MPD Location', C, 'MPD/Location', 'missing', 'supported', 'P2#locations',
   cons='Can redirect clients for MPD updates (P2#locations, P2#mpd-updates).', also=['P2#mpd-updates'], re=[r'<b>Location</b>'])
 F('mpd-patching', 'MPD Patch (PatchLocation)', C, 'MPD/PatchLocation; MPD patch document', 'wrong: home given as Part 4, which has no text', 'not addressed', '',
-  cons='Only the DASH-IF-IOP extension specs/mpd-patch; mentioned in P10#mpd-events-efficiency.', also=['P10#mpd-events-efficiency'],
-  action='Part 13 corrected (no IOPv5 home). Part 4: decide whether MPD Patch becomes IOP text (direction G, MPD updates).', re=[r'PatchLocation|MPD [Pp]atch'])
+  cons='Not covered by this edition (note in P4#live-mpd-updates); only the DASH-IF-IOP extension specs/mpd-patch; mentioned in P10#mpd-events-efficiency.', also=['P4#live-mpd-updates', 'P10#mpd-events-efficiency'],
+  re=[r'PatchLocation|MPD [Pp]atch'])
 F('segment-based-mpd-updates', 'MPD validity expiry events (segment-controlled live)', C, 'InbandEventStream urn:mpeg:dash:event:2012', 'missing', 'constrained', 'P4#live-segment-based-requirements',
-  cons='Inband events with urn:mpeg:dash:event:2012 and InbandEventStream (P4#live-segment-based-requirements); @value 1 for low latency (P4#ll-so-requirements); client support (P10#dash-events-support).',
-  also=['P4#live-overview', 'P4#ll-so-requirements', 'P10#dash-events-support'], re=[r'urn:mpeg:dash:event:2012|validity expir'], req=r'expir|event:2012')
+  cons='Inband events with urn:mpeg:dash:event:2012 and InbandEventStream (P4#live-segment-based-requirements); @value 1 for low latency (P4#ll-so-requirements); remaining emsg boxes after conversion to on-demand are ignored (P4#live-to-vod-offering, P3#live-to-ondemand); client support (P10#dash-events-support).',
+  also=['P4#live-overview', 'P4#ll-so-requirements', 'P4#live-to-vod-offering', 'P3#live-to-ondemand', 'P10#dash-events-support'], re=[r'urn:mpeg:dash:event:2012|validity expir'], req=r'expir|event:2012')
 F('end-of-live', 'End of live content (dynamic to static)', C, 'MPD@type change', 'missing', 'constrained', 'P4#live-mpd-end',
-  cons='Fixed duration for the last Period, remove MPD@minimumUpdatePeriod, stop updates; MPD@type can become static (P4#live-mpd-end).', also=['P4#live-to-vod'], re=[r'[Ee]nd of [Ll]ive|no more content'], req=r'end of live|final content|cease')
-F('live-to-vod', 'Conversion of live services to VoD', C, '(MPD conversion)', 'wrong: listed only as a DASH-IF-IOP extension', 'supported', 'P4#live-to-vod',
-  cons='Short statement only (P4#live-to-vod); the pre-published DASH-IF feature is in specs/live2vod of DASH-IF-IOP.',
-  also=['P4#live-mpd-end'],
-  incon='Direction C: the live2vod provisions are incorporated and reconciled in Parts 2, 3 and 4.', action='Homes change (Parts 2, 3, 4); see handoff.', re=[r'[Ll]ive.to.(VoD|On-Demand|on-demand)|live2vod'], req=r'[Oo]n-[Dd]emand|VoD')
+  cons='Fixed duration for the last Period, remove MPD@minimumUpdatePeriod, stop updates; MPD@type can become static (P4#live-mpd-end); last Segment signalled by an MPD update, lmsg or the last-segment-number descriptor (P4#live-mpd-last-segment); transition at the same MPD URL (P4#live-to-vod-transition).',
+  also=['P4#live-mpd-last-segment', 'P4#live-to-vod', 'P4#live-to-vod-transition'], re=[r'[Ee]nd of [Ll]ive|no more content'], req=r'end of live|final content|cease|last Segment|lmsg')
+F('live-to-vod', 'Conversion of live services to VoD', C, '(MPD conversion)', 'wrong: listed only as a DASH-IF-IOP extension', 'constrained', 'P4#live-to-vod',
+  cons='Live-side procedure: scenarios, content offering, Period timing, scheduled and bounded services, same-URL transition, client behaviour (P4#live-to-vod, P4#live-to-vod-offering, P4#live-to-vod-transition, P4#live-to-vod-client); static result under Part 2 and Part 3 (P2#static-services, P3#live-to-ondemand).',
+  also=['P2#static-services', 'P2#timing-model-differences', 'P3#live-to-ondemand', 'P4#live-mpd-end'],
+  res='The live2vod guideline is incorporated (direction C): P2#static-services, P3#live-to-ondemand and P4#live-to-vod with its subclauses.',
+  re=[r'[Ll]ive.to.(VoD|On-Demand|on-demand)|live2vod|LIVE2VOD'], req=r'[Oo]n-[Dd]emand|VoD|static')
 F('live-client-join', 'Live client joining and buffering', C, '(client behaviour)', 'missing', 'supported', 'P4#live-client-joining',
   cons='Recommendations for live edge, start position and availability (P4#live-client-general, P4#live-client-joining).', also=['P4#live-client-general', 'P4#ll-client'], re=[r'[Jj]oin'], req=r'[Jj]oin')
-F('live-robustness', 'Robustness and failure handling (segment loss, retries)', C, '(service and client behaviour)', 'missing', 'constrained', 'P2#segment-loss-handling',
-  cons='Service corrective actions (P2#segment-loss-handling); clients retry and fall back (P4#availability-window); low-latency failover (P4#ll-client).',
-  also=['P4#availability-window', 'P4#ll-client', 'P1#protocols-client'],
-  incon='Direction G: robustness and failure handling to be completed in Part 4; direction C: client behaviour for missing media.', action='Part 4 completes (direction G).', re=[r'retry|failover|[Ss]egment [Ll]oss'], req=r'retry|fallback|failover|loss')
+F('live-robustness', 'Robustness and failure handling (segment loss, retries)', C, '(service and client behaviour)', 'missing', 'constrained', 'P4#live-robustness',
+  cons='HTTP errors, Segment unavailability, encoder and segmenter failure, redundant encoders and origins (P4#live-robust-http, P4#live-robust-segment-unavailability, P4#live-robust-encoder-failure, P4#live-robust-redundancy); low-latency failover (P4#ll-failover). General: service corrective actions, HTTP status codes and redirections, retrieval failures handled like gaps (P2#segment-loss-handling, P2#gap-client-behaviour).',
+  also=['P2#segment-loss-handling', 'P2#gap-client-behaviour', 'P2#segment-availability-general', 'P4#ll-client', 'P4#ll-failover', 'P1#protocols-client'],
+  res='Direction G is implemented: IOP v4.3 robustness restored in P4#live-robustness; general HTTP handling in P2#segment-loss-handling (H-6).', re=[r'retry|failover|[Ss]egment [Ll]oss|[Rr]obust'], req=r'retry|fallback|failover|loss|404|5xx|redundan|failure')
 
 # ---------------------------------------------------------------- Low latency
 C = 'll'
@@ -389,81 +410,91 @@ F('low-latency-live', 'Low-latency service offering', C, '(service profile)', 'p
 F('ll-segment-adaptation-set', 'Low-Latency Segment Adaptation Set (smds)', C, '(Adaptation Set type)', 'missing', 'constrained', 'P4#ll-segment-as',
   cons='Single moof per Segment recommended, smds in @segmentProfiles, no ATO or ATC, Segment duration at most 50% of the target latency (P4#ll-segment-as).', re=[r'Low-Latency Segment Adaptation Set|smds'], req=r'Segment Adaptation Set|smds')
 F('cmaf-chunked-delivery', 'Low-Latency Chunked Adaptation Set (CMAF chunks)', C, '(Adaptation Set type)', 'present', 'constrained', 'P4#ll-chunked-as',
-  cons='DASH profile for CMAF content; Segments are CMAF Fragments with several chunks; Resync recommended; emsg placement (P4#ll-chunked-as).',
-  also=['P2#subsegment-information', 'P2#forbidden-techniques', 'P4#ll-chunk-duration', 'P9#chunks-and-gaps'],
-  exc='Chunking of text tracks is not recommended (P9#chunks-and-gaps). Legacy chunked Adaptation Sets need not follow the DASH profile for CMAF content (P4#ll-legacy).',
+  cons='DASH profile for CMAF content; Segments are CMAF Fragments with several chunks; Resync recommended; emsg placement; effective @availabilityTimeOffset greater than 0 and effective @availabilityTimeComplete false (P4#ll-chunked-as, P2#availability-time-complete).',
+  also=['P2#subsegment-information', 'P2#availability-time-complete', 'P2#cmaf-exceptions', 'P2#forbidden-techniques', 'P4#ll-chunk-duration', 'P9#chunks-and-gaps'],
+  exc='Chunking of text tracks is not recommended (P9#chunks-and-gaps). Legacy chunked Adaptation Sets need not follow the DASH profile for CMAF content (P4#ll-legacy), a CMAF exception listed in P2#cmaf-exceptions.',
   re=[r'Chunked Adaptation Set|CMAF chunk'], req=r'[Cc]hunk')
 F('service-description', 'Service Description (ServiceDescription, Scope)', C, 'MPD/ServiceDescription; Scope', 'present: service-description (timeline only)', 'constrained', 'P4#ll-so-requirements',
-  cons='At least one ServiceDescription in low-latency services; Scope optional; DVB scope URN (P4#ll-so-requirements, P4#ll-service-description, P4#ll-dvb).',
+  cons='At least one ServiceDescription in low-latency services, preferably on the MPD level with @id, otherwise in every Period; Scope optional; other Annex K parameters permitted; DVB scope URN (P4#ll-so-requirements, P4#ll-service-description, P4#ll-dvb).',
   also=['P4#ll-service-description', 'P4#ll-dvb', 'P4#ll-client', 'P5#ad-if5-media-presentation-requirements'],
-  incon='The seed (service-description-latency) and the edition timeline (service-description) described the same element without a common record.', action='Part 13: service-description holds the element, service-description-latency the latency parameters. Direction G: service descriptions to be completed in Part 4.', re=[r'ServiceDescription|[Ss]ervice [Dd]escription'], req=r'ServiceDescription|[Ss]ervice [Dd]escription|Scope')
+  res='Error of the earlier Part 13 (the seed and the edition timeline described the element without a common record), corrected in Part 13 revision 0.2; Part 4 completes the service description (direction G).',
+  re=[r'ServiceDescription|[Ss]ervice [Dd]escription'], req=r'ServiceDescription|[Ss]ervice [Dd]escription|Scope')
 F('service-description-latency', 'Latency targets (Latency@target, @min, @max, QualityLatency)', C, 'ServiceDescription/Latency', 'present', 'constrained', 'P4#ll-so-requirements',
-  cons='Latency@target required; @min and @max optional; client behaviour (P4#ll-so-requirements, P4#ll-client).',
-  also=['P4#ll-client', 'P5#ad-if5-media-presentation-requirements'],
-  exc='QualityLatency and Latency@referenceId not addressed.', incon='The latency computation (r8 9.X.5 item 4) is an open issue in P4#ll-client: r8 gives two presentation time anchors.',
-  action='Part 4 resolves (direction E/G).', re=[r'<b>Latency</b>|[Tt]arget latency'], req=r'[Ll]atency')
+  cons='Latency@target required; @min and @max optional; Latency@referenceId names a ProducerReferenceTime and is recommended with several @type values (P4#ll-so-requirements); latency computation with the presentation time anchor and client behaviour (P4#ll-client).',
+  also=['P4#ll-client', 'P4#ll-latency-control', 'P5#ad-if5-media-presentation-requirements'],
+  exc='QualityLatency is not addressed.',
+  res='The latency computation of P4#ll-client is resolved (presentation time anchor = @presentationTime; r8 contradiction 1); Latency@referenceId is now constrained (P4#ll-so-requirements).',
+  re=[r'<b>Latency</b>|[Tt]arget latency'], req=r'[Ll]atency')
 F('playback-rate', 'PlaybackRate (catch-up)', C, 'ServiceDescription/PlaybackRate', 'missing', 'supported', 'P4#ll-so-requirements',
   cons='Optional @min/@max; clients stay within the rates (P4#ll-so-requirements, P4#ll-client).', also=['P4#ll-client'], re=[r'PlaybackRate|playback rate'], req=r'[Pp]layback ?[Rr]ate|playback speed')
-F('operating-quality', 'OperatingQuality and OperatingBandwidth', C, 'ServiceDescription/OperatingQuality; OperatingBandwidth', 'missing', 'not addressed', '', re=[r'OperatingQuality|OperatingBandwidth'])
+F('operating-quality', 'OperatingQuality and OperatingBandwidth', C, 'ServiceDescription/OperatingQuality; OperatingBandwidth', 'missing', 'supported', 'P4#ll-so-requirements',
+  cons='Permitted in low-latency services as "other service description parameters" of ISO/IEC 23009-1 without IOP constraints (P4#ll-so-requirements).', re=[r'OperatingQuality|OperatingBandwidth|[Oo]ther service description parameters'])
 F('playback-restrictions', 'PlaybackRestrictions (6th edition)', C, 'ServiceDescription/PlaybackRestrictions', 'present: playback-restrictions (timeline only)', 'not addressed', '', re=[r'PlaybackRestrictions'])
 F('resync', 'Resynchronization points (Resync)', C, 'RepresentationBase/Resync', 'present: resync (timeline only)', 'supported', 'P4#ll-resync',
   cons='Recommended for chunked Adaptation Sets and random-access Representations (P4#ll-resync, P4#ll-chunked-as); client use (P4#ll-client).',
   also=['P4#ll-chunked-as', 'P4#ll-client', 'P4#ll-legacy', 'P4#ll-dvb'], re=[r'Resync'], req=r'Resync|[Rr]esynchroni')
 F('ll-client', 'Low-latency client behaviour (latency control, joining, bandwidth estimation)', C, '(client behaviour)', 'missing', 'constrained', 'P4#ll-client',
-  cons='Client requirements (P4#ll-client); guidelines (P4#ll-client-guidelines, P4#ll-bandwidth).', also=['P4#ll-client-guidelines', 'P4#ll-bandwidth', 'P4#ll-reference-playback'],
-  incon='Direction G: low-latency client behaviour to be completed; latency tolerance (r8 item 5a) is open in P4#ll-client.', re=[r'[Ll]ow-[Ll]atency (DASH )?[Cc]lient'], req=r'[Cc]lient')
+  cons='Client requirements, including the latency computation, service description use, availability attributes, joining and resynchronisation (P4#ll-client); guidelines (P4#ll-client-guidelines, P4#ll-latency-control, P4#ll-failover, P4#ll-bandwidth).', also=['P4#ll-client-guidelines', 'P4#ll-latency-control', 'P4#ll-failover', 'P4#ll-bandwidth', 'P4#ll-reference-playback'],
+  res='Direction G is implemented: the open latency-computation and tolerance issues of P4#ll-client are resolved (presentation time anchor, r8 reconciliation in P4#ll-r8-reconciliation).', re=[r'[Ll]ow-[Ll]atency (DASH )?[Cc]lient'], req=r'[Cc]lient')
 F('ll-multicast', 'Low-latency DASH over multicast', C, '(delivery)', 'missing', 'not addressed', 'P4#ll-multicast', cons='Placeholder (P4#ll-multicast).', also=['P1#protocols-general'], re=[r'[Mm]ulticast'])
 F('fast-switching', 'Fast switching and fast tune-in (L3D, Addressable Resync Representation)', C, '(Adaptation Set type)', 'missing', 'not addressed', 'P4#ll-fast-switching',
-  cons='For further study (P4#ll-fast-switching); ARR is a placeholder term (P4#definitions).', also=['P4#definitions'], re=[r'[Ff]ast [Ss]witching|Addressable Resync|L3D'])
+  cons='Not specified in this edition; resynchronisation uses Resync (note in P4#ll-fast-switching, P4#ll-resync); ARR is a placeholder term (P4#definitions).', also=['P4#definitions', 'P4#ll-resync'], re=[r'[Ff]ast [Ss]witching|Addressable Resync|L3D'])
 
 # ---------------------------------------------------------------- Profiles and identifiers
 C = 'profile'
 F('profile-isoff-on-demand', 'ISO BMFF On-Demand profile (urn:mpeg:dash:profile:isoff-on-demand:2011) and extended variant', C, '@profiles', 'missing', 'supported', 'P3#ondemand-profile',
-  cons='Indexed Self-Initializing Media Segment, @indexRange, single sidx (P3#ondemand-profile); servers support byte ranges (P1#protocols-server).',
-  also=['P1#protocols-server', 'P3#client-operation', 'P3#service-offering'], re=[r'isoff-on-demand|On-Demand profile|on-demand profile'], req=r'On-Demand profile|on-demand profile|Indexed Self')
+  cons='On-demand profiles of ISO/IEC 23009-1 are permitted; the DASH-IF On-Demand Profile requires the extended variant (P3#ondemand-profile); signalled per Adaptation Set in mixed content (P3#mixed-on-demand); servers support byte ranges (P1#protocols-server).',
+  also=['P1#protocols-server', 'P3#mixed-on-demand', 'P3#client-operation', 'P3#service-offering'], re=[r'isoff-on-demand|On-Demand profile|on-demand profile|On Demand profile'], req=r'On-Demand profile|on-demand profile|On Demand profile|Indexed Self')
 F('profile-isoff-live', 'ISO BMFF Live profile (urn:mpeg:dash:profile:isoff-live:2011) and extended variant', C, '@profiles', 'missing', 'supported', 'P3#ondemand-live-profile-structures',
-  cons='Live-profile Segment structures for on-demand (P3#ondemand-live-profile-structures); live services (P4#live-introduction).', also=['P4#live-introduction'], re=[r'isoff-live|[Ll]ive[- ]profile'])
+  cons='Live-profile Segment structures for on-demand (P3#ondemand-live-profile-structures); signalled per Adaptation Set in mixed content (P3#mixed-on-demand); live services (P4#live-introduction).', also=['P3#mixed-on-demand', 'P4#live-introduction'], re=[r'isoff-live|[Ll]ive[- ]profile'])
 F('profile-cmaf', 'DASH profiles for CMAF content (urn:mpeg:dash:profile:cmaf:2019, cmaf-extended:2019)', C, '@profiles', 'missing', 'constrained', 'P2#cmaf-structural-model',
   cons='Defines the use of CMAF with DASH (P2#cmaf-structural-model); required for Low-Latency Chunked Adaptation Sets (P4#ll-chunked-as) and IF-5 content (P5#ad-if5-media-presentation-requirements).',
   also=['P4#ll-chunked-as', 'P4#ll-mpd-cmaf', 'P5#ad-if5-media-presentation-requirements', 'P5#ad-if2-content-preparation'], re=[r'profile:cmaf|DASH profile for CMAF|Profile for CMAF'])
-F('profile-other-iso', 'Other ISO/IEC 23009-1 profiles (full, main, MPEG-2 TS, advanced linear, list, single-period static)', C, '@profiles', 'present: DVB review table only', 'not addressed', '',
-  exc='MPEG-2 TS based profiles are outside the CMAF assumption.', re=[r'isoff-main|mp2t|isoff-broadcast'])
-F('profile-dashif-ondemand', 'DASH-IF On-Demand (http://dashif.org/guidelines/dash-if-ondemand)', C, '@profiles', 'missing', 'supported', 'P3#ondemand-profile',
-  cons='Historic identifier; status open (P3#ondemand-profile); listed in P1#annex-interoperability-points.', also=['P1#annex-interoperability-points'],
-  action='Part 3: decide keep, deprecate or replace (direction F).', re=[r'dash-if-ondemand'])
-F('profile-dashif-mixed', 'DASH-IF Mixed On-Demand', C, '@profiles', 'missing', 'supported', 'P3#mixed-on-demand',
-  cons='Each Period signals its structure; clients support multi-Period (P3#mixed-on-demand).', also=['P1#annex-interoperability-points', 'P2#multi-period-profile-signalling'],
-  incon='P3#mixed-on-demand gives http://dashif.org/guidelines/dash-if-mixed-ondemand; P1#annex-interoperability-points gives http://dashif.org/guidelines/dash-if-mixed. Period-level profile signalling is not schema-valid (direction F).',
-  action='Part 3: one identifier, schema-valid signalling (direction F); Part 1 erratum if Part 3 differs.', re=[r'dash-if-mixed'])
+F('profile-other-iso', 'Other ISO/IEC 23009-1 profiles (full, main, MPEG-2 TS, advanced linear, list, single-period static)', C, '@profiles', 'present: DVB review table only', 'excluded', 'P2#cmaf-exceptions',
+  cons='Excluded from IOP v5, in particular the MPEG-2 TS based profiles (P2#cmaf-exceptions).', re=[r'isoff-main|mp2t|isoff-broadcast|MPEG-2 TS'])
+F('profile-dashif-ondemand', 'DASH-IF On-Demand (http://dashif.org/guidelines/dash-if-ondemand)', C, '@profiles', 'missing', 'constrained', 'P3#ondemand-profile',
+  cons='Kept with its IOP v4.3 meaning: Extended ISO BMFF On-Demand profile, one Indexed Self-Initializing Media Segment, single sidx with required field values, @subsegmentAlignment true, @subsegmentStartsWithSAP 1 or 2 (P3#ondemand-profile); MPD information (P3#ondemand-profile-mpd, P3#service-offering); listed in P1#annex-interoperability-points.',
+  also=['P1#annex-interoperability-points', 'P3#ondemand-profile-mpd', 'P3#service-offering', 'P3#mixed-on-demand'],
+  re=[r'dash-if-ondemand'], req=r'On-Demand Profile|dash-if-ondemand|sidx|Segment Index|subsegment')
+F('profile-dashif-mixed', 'DASH-IF Mixed On-Demand (http://dashif.org/guidelines/dash-if-mixed)', C, '@profiles', 'missing', 'constrained', 'P3#mixed-on-demand',
+  cons='Identifier in MPD@profiles; all Representations of a Period use one structure; each Adaptation Set signals its profile in its own or its Representations\' @profiles; the v4.3 spelling dash-if-mixed-ondemand not signalled and treated as equivalent; clients support multi-Period, indexed addressing and live-profile structures (P3#mixed-on-demand).',
+  also=['P1#annex-interoperability-points', 'P2#multi-period-profile-signalling'],
+  res='P3#mixed-on-demand now uses http://dashif.org/guidelines/dash-if-mixed, the spelling of P1#annex-interoperability-points, with schema-valid per-Adaptation-Set signalling (D-P3-02).', re=[r'dash-if-mixed'], req=r'mixed|@profiles')
 F('profile-dashif-low-latency', 'DASH-IF Low-Latency Service Offering (http://www.dashif.org/guidelines/low-latency-live-v5)', C, '@profiles', 'missing', 'supported', 'P4#ll-so-general',
   cons='Signalling recommended; conformance implies P4#ll-so-requirements (P4#ll-so-general).',
-  incon='Not listed with the DASH-IF identifiers in Part 1 (P1#annex-interoperability-points, P1#identifier-registry) or the DASH-IF identifier registry; uses the host www.dashif.org, unlike the other DASH-IF identifiers.',
-  action='Part 4: confirm the identifier; register it.', re=[r'low-latency-live-v5'])
+  incon='Not listed with the DASH-IF identifiers in P1#annex-interoperability-points or the DASH-IF identifier registry; uses the host www.dashif.org, unlike the other DASH-IF identifiers (P3#ondemand-profile, P2#gap-free-constraints). Part 4 records it as open (Q2).',
+  action='Part 1 (published) erratum candidate and registry entry after the identifier is confirmed; Part 4 keeps it open.', re=[r'low-latency-live-v5'])
 F('profile-dashif-ad-content', 'DASH-IF Ad content (http://dashif.org/guidelines/dashif-ad-content)', C, '@profiles', 'missing', 'supported', 'P5#ad-if4d-ad-content-storage',
   cons='Annotation of conforming ad content (P5#ad-if4d-ad-content-storage).', re=[r'dashif-ad-content'])
 F('profile-dashif-legacy', 'Legacy DASH-IF interoperability points (DASH-AVC/264, simple, main)', C, '@profiles', 'missing', 'excluded', 'P1#annex-interoperability-points',
-  cons='Maintained for reference only (P1#annex-interoperability-points); legacy audio points (P8#legacy-interoperability-points).', also=['P8#legacy-interoperability-points'], re=[r'dash264|dash-if-simple|dash-if-main'])
-F('profile-gap-free', 'Gap-free interoperability profile', C, '@profiles', 'missing', 'not addressed', '',
-  cons='Direction C: a stricter gap-free profile is to be defined, evaluating existing identifiers first.', action='Part 2 (direction C); see handoff.', re=[r'gap-free'])
+  cons='Maintained for reference only (P1#annex-interoperability-points), not redefined by IOP v5 except the mixed on-demand identifier (P2#cmaf-exceptions, P2#multi-period-profile-signalling); legacy audio points (P8#legacy-interoperability-points).',
+  also=['P2#cmaf-exceptions', 'P2#multi-period-profile-signalling', 'P8#legacy-interoperability-points'], re=[r'dash264|dash-if-simple|dash-if-main|earlier DASH-IF interoperability points'])
+F('profile-gap-free', 'Gap-free interoperability profile (http://dashif.org/guidelines/gap-free-v5)', C, '@profiles', 'missing', 'constrained', 'P2#gap-free-constraints',
+  cons='Signalled in MPD@profiles; every Representation covers each Period without gaps; defined after evaluating existing identifiers (P2#gap-free-constraints); live and converted services that declare it do not use gaps (P4#live-segment-derivation, P3#live-to-ondemand).',
+  exc='The identifier is to be entered in the DASH-IF identifier catalogue when Part 2 is published; it is not listed in P1#annex-interoperability-points.',
+  also=['P3#live-to-ondemand', 'P4#live-segment-derivation', 'P4#live-robust-encoder-failure'],
+  re=[r'gap-free'], req=r'gap-free')
 
 # ---------------------------------------------------------------- CMAF and media formats
 C = 'media'
 F('cmaf-container', 'CMAF container mapping (Header, Segment, Fragment, Chunk, Track File)', C, '(DASH profile for CMAF content)', 'missing', 'constrained', 'P2#cmaf-structural-model',
-  cons='CMAF is the assumed format; CMAF-compliant tracks where a part or profile requires CMAF (P2#cmaf-structural-model, P2#dashif-media-presentation).',
-  exc='See the CMAF exception list (cmaf-exceptions).', also=['P2#dashif-media-presentation', 'P2#cmaf-to-dash-intro', 'P2#mapping-considerations', 'P7#cmaf-track-definition', 'P6#CMAFConstraints'],
-  incon='Direction A: CMAF assumed but not universally mandatory, container compliance generally sufficient; P2#cmaf-structural-model still carries the open decision D-P2-08.',
-  action='Part 2 implements direction A; Part 13 keeps the exception list.', re=[r'CMAF Header|CMAF Fragment|CMAF track'], req=r'CMAF')
+  cons='CMAF-compliant media tracks unless an exception applies; container compliance sufficient, media profiles only where Parts 7 to 9 or a profile require them (P2#cmaf-structural-model); exceptions and exclusions (P2#cmaf-exceptions).',
+  exc='See the CMAF exception list (cmaf-exceptions).', also=['P2#cmaf-exceptions', 'P2#dashif-media-presentation', 'P2#cmaf-to-dash-intro', 'P2#mapping-considerations', 'P2#timing-segment-references-general', 'P7#cmaf-track-definition', 'P6#CMAFConstraints'],
+  res='D-P2-08 is closed in the text (direction A): P2#cmaf-structural-model and P2#cmaf-exceptions list the nine cases of the review, five as exceptions and four as exclusions.',
+  re=[r'CMAF Header|CMAF Fragment|CMAF track|CMAF-compliant'], req=r'CMAF')
 F('cmaf-video-profiles', 'Video CMAF media profiles', C, '(CMAF media profiles)', 'missing', 'supported', 'P7#cmaf-media-profiles',
   cons='Conformance of video tracks to CMAF media profiles recommended; track and switching set constraints (P7#cmaf-media-profiles, P7#cmaf-track-definition, P7#cmaf-switching-set-definition); signalling table (P7#content-requirements).',
-  exc=CMAF_X + 'non-CMAF video profiles of IOP v4.3 remain usable (P7#cmaf-media-profiles).',
-  incon='P7#cmaf-media-profiles has no list of video media profiles, unlike Parts 8 and 9.', action='Part 7 (published): list the profiles in a later edition.', re=[r'CMAF [Mm]edia [Pp]rofile'])
+  exc='Non-CMAF video profiles of IOP v4.3 are excluded by P2#cmaf-exceptions.',
+  also=['P2#cmaf-exceptions'],
+  incon='P2#cmaf-exceptions excludes the non-CMAF video profiles of IOP v4.3 and says that Part 7 defines only CMAF video media profiles; P7#cmaf-media-profiles only recommends CMAF media profiles, lists none, and points to the non-CMAF video profiles of IOP v4.3 as additional profiles. Part 7 still has no list of video media profiles, unlike Parts 8 and 9.',
+  new=True, action='Part 2: describe the Part 7 situation exactly (or make the non-CMAF video profiles an exception); Part 7 (published): list the profiles and drop or qualify the v4.3 pointer in the next edition.', re=[r'CMAF [Mm]edia [Pp]rofile'])
 F('hdr-metadata', 'HDR source metadata and dynamic mapping', C, 'SupplementalProperty cicp; urn:dvb:dash:hdr-dmi', 'missing', 'constrained', 'P7#source-metadata-signalling-for-hdr-video',
   cons='CICP descriptors and the DVB HDR dynamic metadata scheme; capability discovery (P7#video-source-metadata-signalling, P7#signalling-for-presence-of-hdr-dynamic-mapping-information, P7#capability-discovery-for-hdr-metadata).',
   also=['P7#signalling-for-presence-of-hdr-dynamic-mapping-information', 'P7#capability-discovery-for-hdr-metadata'], re=[r'hdr-dmi|HDR'])
 F('lcevc', 'MPEG-5 Part 2 LCEVC', C, '(video codec carriage)', 'present: lcevc', 'constrained', 'P7#codec-specific',
   cons='Backward-compatible scalable and non-scalable carriage (P7#LCEVC_BC, P7#LCEVC_NS); playback (P7#playback_LCEVC_BC, P7#playback_LCEVC_NS).',
   also=['P7#LCEVC_BC', 'P7#LCEVC_NS', 'P7#playback_LCEVC_BC', 'P7#playback_LCEVC_NS'],
-  incon='Part 13 pointed to the DASH-IF-IOP extension specs/lc-evc although Part 7 now carries the text.', action='Part 13: home is Part 7; the extension is a source.', re=[r'LCEVC'])
+  res='Error of the earlier Part 13 (home given as the DASH-IF-IOP extension), corrected in Part 13 revision 0.2.', re=[r'LCEVC'])
 F('audio-aac', 'Audio media profiles: MPEG-4 AAC family (caac)', C, '(CMAF media profile)', 'missing', 'supported', 'P8#codecs-heaacv2',
   cons='AAC-LC, HE-AAC, HE-AACv2 stereo and multichannel (P8#media-profiles, P8#codecs-heaacv2, P8#codecs-heaacv2-multichannel).', also=['P8#media-profiles', 'P8#codecs-heaacv2-multichannel'], re=[r'caac|HE-AAC'])
 F('audio-dolby', 'Audio media profiles: Enhanced AC-3 and AC-4 (ceac, ca4s, ca4m)', C, '(CMAF media profile)', 'missing', 'supported', 'P8#codecs-dolby',
@@ -475,7 +506,7 @@ F('audio-mpegh', 'Audio media profiles: MPEG-H 3D Audio (cmhs, cmhm)', C, '(CMAF
 F('audio-usac', 'Audio media profiles: MPEG-D USAC (casu)', C, '(CMAF media profile)', 'missing', 'supported', 'P8#codecs-mpegd-speech-and-audio',
   cons='P8#media-profiles, P8#usac-dash.', also=['P8#media-profiles', 'P8#usac-dash'], re=[r'casu|USAC'])
 F('audio-non-cmaf', 'Additional audio formats of IOP v4.3 (Dolby TrueHD, DTS-HD Lossless, MPEG Surround, MPEG-H mha1/mha2)', C, '(non-CMAF)', 'missing', 'supported', 'P8#media-profiles',
-  exc=CMAF_X + 'formats without a CMAF media profile, kept from IOP v4.3 (P8#media-profiles).', re=[r'mlpa|dtsl|MPEG Surround'])
+  exc='CMAF exception (P2#cmaf-exceptions): formats without a CMAF media profile, kept from IOP v4.3 (P8#media-profiles).', also=['P2#cmaf-exceptions'], re=[r'mlpa|dtsl|MPEG Surround'])
 F('multi-audio', 'Multiple audio Adaptation Sets (languages, roles, NGA Preselections)', C, 'AdaptationSet@lang; Role; Preselection', 'present', 'constrained', 'P8#audio-constraints',
   cons='Selection attributes (P8#audio-constraints); Preselections (P8#nga-preselections); client recommendations (P8#client-recommendations).', also=['P8#nga-preselections', 'P8#client-recommendations'], re=[r'Preselection|@lang'])
 F('text-imsc1', 'Text media profiles: IMSC1 Text and Image (im1t, im1i)', C, '(CMAF media profile)', 'present: text-tracks', 'constrained', 'P9#text-cmaf-media-profiles',
@@ -486,13 +517,13 @@ F('text-cea608', 'CTA-608/708 captions in video SEI (ccea)', C, 'Accessibility u
   cons='Accessibility per SCTE 214-1 (P9#codecs-cea608, P9#video-tracks-general, P7#content-requirements).', also=['P9#video-tracks-general', 'P7#content-requirements'], re=[r'cea-608|CTA 608'])
 F('text-standalone', 'Stand-alone (sidecar) text files', C, '(non-CMAF)', 'missing', 'constrained', 'P2#standalone-text-timing',
   cons='Timecodes relative to the Period start; no @presentationTimeOffset (P2#standalone-text-timing).',
-  exc=CMAF_X + 'stand-alone IMSC1 or WebVTT files are not CMAF (P2#standalone-text-timing).', also=['P9#scope'],
-  incon='P1#part-9-text and P9#scope exclude sidecar files from Part 9, while P2#standalone-text-timing gives them timing rules. Part 9 lists non-CMAF text profiles of IOP v4.3 (P9#text-cmaf-media-profiles).',
-  action='Part 2 keeps the rule as a listed CMAF exception (direction A); Part 9 cross-references it.', re=[r'[Ss]tand-alone|sidecar'], req=r'[Ss]tand-alone')
+  exc='CMAF exception where a part or profile permits sidecar files; Part 9 does not (P2#cmaf-exceptions, P9#scope).', also=['P2#cmaf-exceptions', 'P9#scope'],
+  res='P2#cmaf-exceptions now states that Part 9 does not permit sidecar files and that the timing rules apply only to services that use them under another part or profile (D-P2-09), so P1#part-9-text and P9#scope no longer conflict with Part 2.',
+  re=[r'[Ss]tand-alone|sidecar'], req=r'[Ss]tand-alone')
 F('text-non-cmaf', 'Non-CMAF text profiles of IOP v4.3', C, '(non-CMAF)', 'missing', 'supported', 'P9#text-cmaf-media-profiles',
-  exc=CMAF_X + 'referenced from IOP v4.3 (P9#text-cmaf-media-profiles).', re=[r'non-CMAF text'])
-F('thumbnails', 'Thumbnail tracks', C, '(image Adaptation Set)', 'missing', 'not addressed', 'P11#thumbnail-tracks', cons='Placeholder (P11#thumbnail-tracks).', also=['P1#part-11-additional'],
-  exc='Thumbnail tiles of IOP v4.3 are image Segments, not CMAF tracks.', re=[r'[Tt]humbnail'])
+  exc='CMAF exception (P2#cmaf-exceptions): referenced from IOP v4.3 (P9#text-cmaf-media-profiles).', also=['P2#cmaf-exceptions'], re=[r'non-CMAF text'])
+F('thumbnails', 'Thumbnail tracks', C, '(image Adaptation Set)', 'missing', 'not addressed', 'P11#thumbnail-tracks', cons='Placeholder (P11#thumbnail-tracks).', also=['P1#part-11-additional', 'P2#cmaf-exceptions'],
+  exc='Image Segments are a CMAF exception; the timing and addressing rules of Part 2 apply as far as applicable (P2#cmaf-exceptions).', re=[r'[Tt]humbnail'])
 
 # ---------------------------------------------------------------- Content protection
 C = 'cp'
@@ -530,16 +561,16 @@ F('mpd-events', 'MPD events (EventStream, Event)', C, 'Period/EventStream', 'mis
   cons='P10#mpd-events-general, P10#mpd-events-authoring-guidelines; update constraints (P10#mpd-events-update-constraints).',
   also=['P10#mpd-events-general', 'P10#mpd-events-update-constraints', 'P5#ad-if3-scte35-opportunity-signalling', 'P2#mpd-updates'], re=[r'EventStream\b|MPD event'])
 F('inband-emsg-events', 'Inband events (emsg, InbandEventStream)', C, 'RepresentationBase/InbandEventStream; emsg', 'present', 'constrained', 'P10#inband-event-authoring',
-  cons='P10#inband-general, P10#inband-authoring-guidelines; placement in chunked Segments (P4#ll-chunked-as).',
-  also=['P10#inband-general', 'P4#ll-chunked-as', 'P4#live-segment-based-requirements', 'P5#ad-if3-scte35-opportunity-signalling'],
-  incon='Part 13 omitted Part 4 (MPD validity expiry, emsg placement in chunked Segments).', re=[r'emsg|InbandEventStream|DASHEventMessageBox'])
+  cons='P10#inband-general, P10#inband-authoring-guidelines; placement in chunked Segments (P4#ll-chunked-as); MPD validity expiry (P4#live-segment-based-requirements); ignored without InbandEventStream after conversion (P4#live-to-vod-client).',
+  also=['P10#inband-general', 'P4#ll-chunked-as', 'P4#live-segment-based-requirements', 'P4#live-to-vod-client', 'P5#ad-if3-scte35-opportunity-signalling'],
+  res='Error of the earlier Part 13 (Part 4 omitted), corrected in Part 13 revision 0.2.', re=[r'emsg|InbandEventStream|DASHEventMessageBox'])
 F('event-processing-model', 'Event and timed metadata client processing model', C, '(client reference model)', 'missing', 'constrained', 'P10#client-processing',
   cons='Clients conform to the ISO/IEC 23009-1 event processing model, one subclause optional (P10#client-processing).', re=[r'processing model|[Cc]lient processing'])
 F('dash-event-schemes', 'DASH event schemes (event:2012, callback:2015, ttfn:2016)', C, 'EventStream@schemeIdUri', 'missing', 'constrained', 'P10#dash-events-support',
   cons='Client support required for the three schemes (P10#dash-events-support); callback in ad insertion (P5#ad-if6-dash-callback-event).', also=['P5#ad-if6-dash-callback-event', 'P4#live-segment-based-requirements'], re=[r'event:callback|event:ttfn|event:2012'])
 F('timed-metadata', 'Timed metadata tracks', C, '(metadata Representation)', 'missing', 'constrained', 'P10#timed-metadata',
   cons='P10#timed-metadata-general, P10#timed-metadata-signalling.', also=['P10#timed-metadata-signalling', 'P11#specific-metadata-tracks'],
-  incon='P11#specific-metadata-tracks asks for a split between Parts 10 and 11.', re=[r'[Tt]imed [Mm]etadata'])
+  incon='P11#specific-metadata-tracks asks for a split between Parts 10 and 11.', action='Part 11 (unrevised draft): decide the split with Part 10; Part 10 (published) is not changed.', re=[r'[Tt]imed [Mm]etadata'])
 F('external-event-schemes', 'Externally defined event schemes (SCTE-35 and others)', C, 'EventStream@schemeIdUri', 'missing', 'supported', 'P10#external-event-schemes',
   cons='Registry (P10#external-event-schemes); SCTE-35 (P5#ad-if3-scte35-opportunity-signalling).', also=['P5#ad-if3-scte35-opportunity-signalling'], re=[r'scte35|SCTE-35'])
 F('alternative-media-presentation', 'Alternative MPD insertion and replacement events (6th edition)', C, 'Event/InsertPresentation; ReplacePresentation', 'present: alternative-media-presentation (timeline only)', 'not addressed', '',
@@ -557,16 +588,17 @@ F('ad-url-parameters', 'Ad decisioning via URL parameters', C, 'Annex I URL para
 # ---------------------------------------------------------------- Delivery, HTTP, reporting
 C = 'delivery'
 F('base-url', 'BaseURL (multiple CDNs, reference resolution)', C, 'BaseURL', 'missing', 'supported', 'P2#locations',
-  cons='Deterministic reference resolution; several BaseURLs for redundancy (P2#locations, P2#mpd).', also=['P2#mpd', 'P5#ad-if5-media-presentation-requirements', 'P2#indexed-addressing'], re=[r'<b>BaseURL</b>|BaseURL'])
+  cons='Deterministic reference resolution; several BaseURLs for redundancy (P2#locations, P2#mpd); clients try the other BaseURLs before treating a Segment as lost (P2#segment-loss-handling, P4#live-robust-http).', also=['P2#mpd', 'P2#segment-loss-handling', 'P4#live-robust-http', 'P5#ad-if5-media-presentation-requirements', 'P2#indexed-addressing'], re=[r'<b>BaseURL</b>|BaseURL'])
 F('base-url-byte-range', 'BaseURL@byteRange (byte ranges as query)', C, 'BaseURL@byteRange', 'missing', 'supported', 'P1#protocols-server',
   cons='Servers and clients can use the Annex E syntax (P1#protocols-server, P1#protocols-client).', also=['P1#protocols-client'], re=[r'byteRange'])
 F('base-url-service-location', 'BaseURL@serviceLocation and @rangeAccess', C, 'BaseURL@serviceLocation; @rangeAccess', 'missing', 'not addressed', '', re=[r'serviceLocation|rangeAccess'])
 F('http-byte-ranges', 'HTTP byte-range requests', C, '(HTTP)', 'missing', 'constrained', 'P1#protocols-client',
   cons='Client support of partial GET required; server support required for on-demand profile content (P1#protocols-server, P1#protocols-client).', also=['P1#protocols-server', 'P3#client-operation'], re=[r'partial GET|byte range'])
-F('http-status', 'HTTP status and error handling', C, '(HTTP)', 'missing', 'constrained', 'P1#protocols-client',
-  cons='Reaction to status codes per ISO/IEC 23009-1 (P1#protocols-client); conditional GET for MPD refreshes (P4#live-mpd-refreshes).', also=['P4#live-mpd-refreshes'], re=[r'status and error|conditional GET'])
+F('http-status', 'HTTP status and error handling', C, '(HTTP)', 'missing', 'constrained', 'P2#segment-loss-handling',
+  cons='Clients react to 4xx and 5xx responses per RFC 9110 and follow redirections (P2#segment-loss-handling); live reactions to 404 and 5xx (P4#live-robust-http, P4#live-robust-segment-unavailability); conditional GET for MPD refreshes (P4#live-mpd-refreshes); status handling per ISO/IEC 23009-1 (P1#protocols-client).',
+  also=['P1#protocols-client', 'P4#live-robust-http', 'P4#live-robust-segment-unavailability', 'P4#live-mpd-refreshes'], re=[r'status and error|conditional GET|status code|4xx|5xx|redirection'], req=r'status code|4xx|5xx|redirect|404')
 F('chunked-transfer', 'HTTP chunked transfer for low latency', C, '(HTTP)', 'missing (was part of cmaf-chunked-delivery)', 'supported', 'P4#ll-packager',
-  cons='Packager operation and bandwidth estimation (P4#ll-packager, P4#ll-bandwidth).', also=['P4#ll-bandwidth'], re=[r'[Cc]hunked [Tt]ransfer'])
+  cons='Packager operation and bandwidth estimation (P4#ll-packager, P4#ll-bandwidth); chunked availability (P2#availability-time-complete).', also=['P2#availability-time-complete', 'P4#ll-bandwidth'], re=[r'[Cc]hunked [Tt]ransfer'])
 F('request-params', 'URL query and header parameters (RequestParam, Annex I UrlQueryInfo)', C, 'RequestParam; up:UrlQueryInfo; ExtHttpHeaderInfo', 'present: request-params (timeline only)', 'not addressed', '',
   cons='Used for ad decisioning only (P5#ad-if7a-decisioning-url-parameters).', also=['P5#ad-if7a-decisioning-url-parameters', 'P1#part-11-additional'],
   incon='P1#part-11-additional says Part 11 covers query and token mechanisms; P11#scope does not list them.', action='Part 11: add the topic or Part 1 erratum.', re=[r'RequestParam|UrlQueryInfo|[Qq]uery and [Tt]oken'])
@@ -586,33 +618,100 @@ F('edrap-esr', 'Main and External Stream Representations (EDRAP/ESR)', C, '(6th 
 
 # Anchors whose requirements all belong to the feature (for requirement and check tracing).
 OWN_ALL = {
- 'explicit-addressing':['P2#explicit-addressing'], 'simple-addressing':['P2#simple-addressing'], 'indexed-addressing':['P2#indexed-addressing','P3#ondemand-profile'],
- 'addressing-modes':['P2#segment-information-general','P3#segment-information-derivation','P4#live-segment-derivation'], 'period-connectivity':['P2#period-connectivity-general','P2#segment-overlap-period-connectivity'],
- 'period-continuity':['P2#period-continuity'], 'period-boundary-samples':['P2#samples-on-period-boundaries'], 'clock-drift':['P2#clock-drift-general','P2#clock-drift-workarounds'],
- 'timescale-limits':['P2#timescale-constraints'], 'xml-durations':['P2#xml-duration-constraints'], 'utc-timing':['P2#clock-sync','P4#live-sync-service','P4#live-sync-client','P4#live-sync-background'],
- 'availability-window':['P4#availability-window','P4#live-timing-model'], 'time-shift-buffer':['P4#time-shift-buffer'], 'mpd-suggested-presentation-delay':['P4#presentation-delay'],
- 'mpd-refresh':['P4#live-mpd-refreshes','P4#live-mpd-snapshot-validity'], 'end-of-live':['P4#live-mpd-end'], 'live-to-vod':['P4#live-to-vod'],
- 'segment-based-mpd-updates':['P4#live-segment-based-requirements'], 'll-segment-adaptation-set':['P4#ll-segment-as'], 'cmaf-chunked-delivery':['P4#ll-chunked-as'],
- 'resync':['P4#ll-resync'], 'll-client':['P4#ll-client','P4#ll-client-guidelines-general'], 'mpd-static':['P2#static-services','P3#common-mpd-requirements'],
- 'mpd-updates':['P2#mpd-updates','P4#live-updates-requirements','P4#live-mpd-add-content','P4#live-mpd-remove-content','P4#live-updates-preliminaries'],
- 'segment-gaps':['P2#gap-handling'], 'missing-content-segments':['P2#segment-loss-handling'], 'text-standalone':['P2#standalone-text-timing'], 'subsegments':['P2#subsegment-information'],
- 'bandwidth':['P2#bandwidth-signalling'], 'necessary-segment-references':['P2#necessary-references-static','P2#necessary-references-dynamic'],
- 'mpd-timeline':['P2#timing-model-general','P2#mpd-timeline'], 'sample-timeline':['P2#timing-sampletimeline','P2#segment-time-mapping'],
- 'producer-reference-time':['P4#ll-prft','P4#ll-adaptation-set'], 'low-latency-live':['P4#ll-so-general','P4#ll-legacy','P4#ll-dvb','P4#ll-definitions'],
- 'service-description':['P4#ll-service-description'], 'profile-isoff-on-demand':['P3#ondemand-profile','P3#service-offering','P3#client-operation'],
- 'profile-isoff-live':['P3#ondemand-live-profile-structures'], 'profile-dashif-mixed':['P3#mixed-on-demand'], 'profile-dashif-low-latency':['P4#ll-so-general'],
- 'dynamic-mpd-live':['P2#dynamic-services','P4#live-overview','P4#live-segment-derivation'], 'period-timing':['P2#period-timing-general','P2#first-last-period-timing','P3#period-timing','P4#live-period-timing'],
- 'multi-period':['P2#good-multi-period','P2#multi-period-profile-signalling'], 'live-client-join':['P4#live-client-joining','P4#live-client-general'],
- 'live-robustness':[], 'period-splitting':['P2#period-splitting-general','P2#how-to-split','P2#non-equal-length-tracks-general','P2#cutting-strategy','P2#padding-strategy','P2#period-splitting-strategy','P2#mixed-strategy','P2#strategy-selection'], 'cmaf-container':['P2#cmaf-structural-model','P2#mapping-considerations','P2#cmaf-to-dash-intro','P2#dashif-media-presentation'],
- 'mpd-descriptors':['P2#content-annotation'], 'base-url':['P2#locations','P2#mpd'], 'adaptation-set-structure':['P2#representation-general'],
+ 'explicit-addressing': ['P2#explicit-addressing', 'P2#explicit-period-start'],
+ 'simple-addressing': ['P2#simple-addressing', 'P2#simple-addressing-inaccuracy', 'P2#simple-period-start', 'P2#simple-to-explicit'],
+ 'indexed-addressing': ['P2#indexed-addressing', 'P2#index-segment-structure', 'P2#indexed-period-start', 'P3#ondemand-profile'],
+ 'addressing-modes': ['P2#segment-information-general', 'P2#segment-information-inheritance', 'P3#segment-information-derivation', 'P4#live-segment-derivation'],
+ 'period-connectivity': ['P2#period-connectivity-general', 'P2#segment-overlap-period-connectivity'],
+ 'period-continuity': ['P2#period-continuity'],
+ 'period-boundary-samples': ['P2#samples-on-period-boundaries'],
+ 'clock-drift': ['P2#clock-drift-general', 'P2#clock-drift-workarounds'],
+ 'timescale-limits': ['P2#timescale-constraints'],
+ 'xml-durations': ['P2#xml-duration-constraints'],
+ 'utc-timing': ['P2#clock-sync', 'P4#live-sync-client', 'P4#live-sync-background'],
+ 'availability-window': ['P2#segment-availability-general', 'P4#availability-window', 'P4#live-timing-model', 'P4#live-edge'],
+ 'time-shift-buffer': ['P4#time-shift-buffer'],
+ 'mpd-suggested-presentation-delay': ['P4#presentation-delay'],
+ 'mpd-refresh': ['P4#live-mpd-refreshes', 'P4#live-mpd-snapshot-validity'],
+ 'end-of-live': ['P4#live-mpd-end', 'P4#live-mpd-last-segment'],
+ 'live-to-vod': ['P4#live-to-vod', 'P4#live-to-vod-scenarios', 'P4#live-to-vod-offering', 'P4#live-to-vod-scheduled', 'P4#live-to-vod-transition', 'P4#live-to-vod-client', 'P3#live-to-ondemand'],
+ 'segment-based-mpd-updates': ['P4#live-segment-based-requirements'],
+ 'll-segment-adaptation-set': ['P4#ll-segment-as'],
+ 'cmaf-chunked-delivery': ['P4#ll-chunked-as'],
+ 'resync': ['P4#ll-resync'],
+ 'll-client': ['P4#ll-client', 'P4#ll-client-guidelines-general', 'P4#ll-latency-control'],
+ 'mpd-static': ['P2#static-services', 'P3#common-mpd-requirements'],
+ 'mpd-updates': ['P2#mpd-updates', 'P4#live-updates-requirements', 'P4#live-mpd-update-constraints', 'P4#live-mpd-add-content', 'P4#live-mpd-remove-content', 'P4#live-updates-preliminaries'],
+ 'segment-gaps': ['P2#signalled-gaps', 'P2#gap-client-behaviour'],
+ 'text-standalone': ['P2#standalone-text-timing'],
+ 'subsegments': ['P2#subsegment-information'],
+ 'bandwidth': ['P2#bandwidth-signalling'],
+ 'necessary-segment-references': ['P2#necessary-references-static', 'P2#necessary-references-dynamic', 'P2#unnecessary-segment-references'],
+ 'mpd-timeline': ['P2#timing-model-general', 'P2#timing-model-differences', 'P2#mpd-timeline'],
+ 'sample-timeline': ['P2#timing-sampletimeline', 'P2#segment-time-mapping'],
+ 'producer-reference-time': ['P2#producer-reference-time', 'P4#ll-prft', 'P4#ll-prft-linkage'],
+ 'low-latency-live': ['P4#ll-so-general', 'P4#ll-legacy', 'P4#ll-dvb', 'P4#ll-definitions', 'P4#ll-adaptation-set'],
+ 'service-description': ['P4#ll-service-description'],
+ 'profile-isoff-on-demand': ['P3#client-operation'],
+ 'profile-isoff-live': ['P3#ondemand-live-profile-structures'],
+ 'profile-dashif-mixed': ['P3#mixed-on-demand'],
+ 'profile-dashif-low-latency': ['P4#ll-so-general'],
+ 'dynamic-mpd-live': ['P2#dynamic-services', 'P4#live-overview', 'P4#live-segment-derivation', 'P4#live-download-background'],
+ 'period-timing': ['P2#period-timing-general', 'P2#first-last-period-timing', 'P3#period-timing', 'P4#live-period-timing'],
+ 'multi-period': ['P2#good-multi-period', 'P2#multi-period-profile-signalling'],
+ 'live-client-join': ['P4#live-client-joining', 'P4#live-client-general'],
+ 'live-robustness': ['P4#live-robustness', 'P4#live-robust-general', 'P4#live-robust-http', 'P4#live-robust-segment-unavailability', 'P4#live-robust-encoder-failure', 'P4#live-robust-redundancy', 'P4#ll-failover'],
+ 'period-splitting': ['P2#period-splitting-general', 'P2#how-to-split', 'P2#non-equal-length-tracks-general', 'P2#cutting-strategy', 'P2#padding-strategy', 'P2#period-splitting-strategy', 'P2#mixed-strategy', 'P2#strategy-selection'],
+ 'cmaf-container': ['P2#cmaf-structural-model', 'P2#cmaf-exceptions', 'P2#mapping-considerations', 'P2#cmaf-to-dash-intro', 'P2#dashif-media-presentation'],
+ 'mpd-descriptors': ['P2#content-annotation'],
+ 'base-url': ['P2#locations', 'P2#mpd'],
+ 'adaptation-set-structure': ['P2#representation-general'],
+ 'segment-list': ['P2#segment-list'],
+ 'segment-timeline-extensions': ['P2#segment-addressing-features'], 'segment-sequences': ['P2#segment-addressing-features'],
+ 'template-variables': ['P2#template-variables'],
+ 'mpd-max-segment-duration': ['P2#segment-durations'],
+ 'availability-time-offset': ['P2#availability-time-offset'],
+ 'availability-time-complete': ['P2#availability-time-complete'],
+ 'profile-gap-free': ['P2#gap-free-constraints'],
+ 'profile-dashif-ondemand': ['P3#ondemand-profile', 'P3#ondemand-profile-mpd'],
 }
 
-# Features whose exception concerns CMAF but whose exception text names more than CMAF.
-CMAF_ALSO = {
-    'cmaf-chunked-delivery': 'Legacy low-latency chunked Adaptation Sets need not conform to the DASH profile for CMAF content (P4#ll-legacy).',
-    'profile-other-iso': 'MPEG-2 TS based profiles are outside the CMAF assumption.',
-    'profile-dashif-legacy': 'The legacy interoperability points predate CMAF (P1#annex-interoperability-points).',
-    'thumbnails': 'Thumbnail tiles of IOP v4.3 are image Segments, not CMAF tracks (to be migrated to P11#thumbnail-tracks).',
+# Requirement sentences of Parts 2 to 4 whose text does not name the feature (for example "If used,
+# @value shall be set to 1"), assigned by hand.
+EXTRA_REQ = {
+    'P2-R127': ['missing-content-segments', 'segment-gaps'], 'P2-R162': ['sample-timeline', 'simple-addressing'],
+    'P4-R081': ['playback-rate'], 'P4-R088': ['segment-based-mpd-updates'], 'P4-R101': ['template-variables', 'low-latency-live'],
+    'P4-R170': ['chunked-transfer'], 'P4-R062': ['utc-timing'],
+}
+
+# Part 12 statements without a requirement and without feature_ids (the feature-level statements of
+# Parts 5, 7, 8 and 9, and P12-3-XV-02), assigned by hand; proposed as feature_ids to Part 12 (handoff).
+P12_FEATURES = {
+    'P12-3-XV-02': ['indexed-addressing', 'profile-dashif-ondemand'],
+    'P12-5-CLI-01': ['ad-url-parameters', 'period-xlink'], 'P12-5-CLI-02': ['ad-insertion-ssai'], 'P12-5-CLI-03': ['ad-insertion-ssai'],
+    'P12-5-MPD-01': ['mpd-events', 'external-event-schemes'], 'P12-5-MPD-02': ['profile-dashif-ad-content'],
+    'P12-5-MPD-03': ['ad-insertion-ssai'], 'P12-5-MPD-04': ['dash-event-schemes'],
+    'P12-7-MPD-01': ['mime-codecs'], 'P12-7-MPD-02': ['frame-packing', 'hdr-metadata'], 'P12-7-MPD-03': ['cmaf-video-profiles'],
+    'P12-7-MPD-04': ['trick-mode-attributes'], 'P12-7-XV-01': ['cmaf-video-profiles'], 'P12-7-XV-02': ['cmaf-video-profiles'],
+    'P12-8-MPD-01': ['lang', 'audio-channel-configuration'], 'P12-8-MPD-02': ['audio-aac'],
+    'P12-8-MPD-03': ['audio-dolby', 'audio-channel-configuration'], 'P12-8-MPD-04': ['mime-codecs'], 'P12-8-XV-01': ['audio-mpegh'],
+    'P12-9-CLI-01': ['role', 'accessibility'], 'P12-9-MPD-01': ['text-imsc1', 'text-webvtt'], 'P12-9-MPD-02': ['text-cea608'],
+    'P12-9-SEG-01': ['text-imsc1'], 'P12-9-XV-01': ['text-imsc1', 'text-webvtt'], 'P12-9-XV-02': ['text-imsc1'],
+}
+
+
+# CMAF exceptions and exclusions, as listed in P2#cmaf-exceptions (direction A). An exception permits
+# the deviation for the Adaptation Set concerned; an exclusion is not used in IOP v5.
+CMAF = {
+    'text-standalone': ('exception', 'Stand-alone IMSC1 or WebVTT files, where a part or profile permits them; timing in P2#standalone-text-timing. Part 9 does not permit them (P9#scope).'),
+    'text-non-cmaf': ('exception', 'The non-CMAF text profiles of IOP v4.3 to which Part 9 refers (P9#text-cmaf-media-profiles).'),
+    'audio-non-cmaf': ('exception', 'Audio formats of IOP v4.3 without a CMAF media profile that Part 8 lists (P8#media-profiles).'),
+    'thumbnails': ('exception', 'Image Segments of thumbnail Adaptation Sets, not CMAF Segments (P11#thumbnail-tracks, placeholder).'),
+    'cmaf-chunked-delivery': ('exception', 'Legacy low-latency chunked Adaptation Sets need not conform to the DASH profile for CMAF content; their tracks are CMAF-compliant (P4#ll-legacy).'),
+    'content-component': ('exclusion', 'Multiplexed Representations; ContentComponent is not used in any addressing mode.'),
+    'profile-other-iso': ('exclusion', 'Other ISO/IEC 23009-1 profiles, in particular the MPEG-2 TS based profiles.'),
+    'cmaf-video-profiles': ('exclusion', 'Non-CMAF video profiles of IOP v4.3 (P7#cmaf-media-profiles still refers to them; see the inconsistency table).'),
+    'profile-dashif-legacy': ('exclusion', 'Identifiers of earlier DASH-IF interoperability points, listed for reference in P1#annex-interoperability-points.'),
 }
 
 
@@ -623,6 +722,19 @@ CMAF_ALSO = {
 ROOT = Path(__file__).resolve().parents[2]
 CSV_OUT = ROOT / 'docs/editor-candidate/feature-inventory-review.csv'
 INC_OUT = ROOT / 'specs/part13-feature-inventory/02-inventory-tables.inc.md'
+COVER_OUT = ROOT / 'docs/editor-candidate/feature-coverage-check.md'
+CATALOGUE = ROOT / 'docs/reconciliation/part12/check-catalogue.csv'
+EXAMPLES = ROOT / 'tests/executable-examples.yaml'
+SEED = ROOT / 'rag/features/feature-inventory.yaml'
+# Commit of the sources that the records reflect, and the counts of the review of bc76d78.
+BASIS = '758338b'
+BEFORE = {'features': 182, 'supported': 49, 'constrained': 82, 'excluded': 10, 'not addressed': 41,
+          'inconsistencies': 43, 'contradictions': 19, 'with_checks': 74, 'p2p4_homed': 85, 'p2p4_without_check': 15}
+
+
+def sid_key(sid):
+    m = re.match(r'P12-(\d+)-([A-Z]+)-(\d+)', sid)
+    return (int(m.group(1)), m.group(2), int(m.group(3))) if m else (99, sid, 0)
 
 CATEGORIES = [
     ('mpd', 'MPD and presentation'),
@@ -667,6 +779,9 @@ def built_files():
     return out
 
 
+LEVELS = {}
+
+
 def source_lines():
     lines = {}
     for part, files in built_files().items():
@@ -692,6 +807,7 @@ def source_lines():
                 m = HEAD.match(ln)
                 if m:
                     anchor = m.group(2)
+                    LEVELS.setdefault(part, []).append((anchor, len(ln) - len(ln.lstrip('#'))))
                 else:
                     m2 = HHTML.search(ln)
                     if m2:
@@ -703,7 +819,7 @@ def source_lines():
 
 def refs_of(f):
     out = []
-    txt = ' '.join([f['owner'], f['cons'], f['exc'], f['incon'], ' '.join(f['also'])])
+    txt = ' '.join([f['owner'], f['cons'], f['exc'], f['incon'], f['res'], ' '.join(f['also'])])
     for p, a in REF.findall(txt):
         r = (int(p), a)
         if r not in out:
@@ -719,6 +835,21 @@ def parse_ref(s):
 def analyse():
     lines = source_lines()
     anchors = {p: {a for a, _ in L if a} for p, L in lines.items()}
+
+    def within(ref):
+        """The anchor and the anchors of its subclauses (by heading level)."""
+        p, a = ref
+        out, level = set(), None
+        for anc, lvl in LEVELS.get(p, []):
+            if level is None:
+                if anc == a:
+                    level = lvl
+                    out.add((p, anc))
+            elif lvl is not None and lvl <= level:
+                break
+            else:
+                out.add((p, anc))
+        return out
     errors = []
     seen = collections.Counter(f['id'] for f in FEATURES)
     errors += [f'duplicate feature id {k}' for k, v in seen.items() if v > 1]
@@ -733,15 +864,36 @@ def analyse():
     for fid, lst in OWN_ALL.items():
         if fid not in seen:
             errors.append(f'OWN_ALL names unknown feature {fid}')
-    req = {}
+    # Requirements of Parts 2 to 4 and Part 12 statements; retired ones are skipped.
+    req, retired_req = {}, set()
     for p in (2, 3, 4):
         y = yaml.safe_load((ROOT / f'docs/reconciliation/part0{p}/requirements.yaml').read_text(encoding='utf-8'))
         for r in y['requirements']:
+            if r.get('status') == 'retired':
+                retired_req.add(r['id'])
+                continue
             req[r['id']] = (p, r.get('anchor'), r.get('text') or '')
     cat = collections.defaultdict(list)
-    with open(ROOT / 'docs/reconciliation/part12/check-catalogue.csv', encoding='utf-8') as fh:
+    by_feature = collections.defaultdict(list)
+    with open(CATALOGUE, encoding='utf-8') as fh:
         for row in csv.DictReader(fh):
+            if row['statement_state'] == 'retired' or row['requirement_id'] in retired_req:
+                continue
             cat[row['requirement_id']].append(row)
+            for fid in row['feature_ids'].split() + P12_FEATURES.get(row['proposed_statement_id'], []):
+                by_feature[fid].append(row)
+                if fid not in seen:
+                    errors.append(f"{row['proposed_statement_id']}: feature_ids names unknown feature {fid}")
+    known = set(seen)
+    for k, v in list(EXTRA_REQ.items()) + list(P12_FEATURES.items()):
+        errors += [f'{k}: unknown feature {fid}' for fid in v if fid not in seen]
+    for path, key in ((EXAMPLES, 'examples'), (SEED, 'features')):
+        data = yaml.safe_load(path.read_text(encoding='utf-8')) or {}
+        for e in data.get(key) or []:
+            ids = e.get('covers_features', []) if key == 'examples' else [e['id']]
+            for fid in ids:
+                if fid not in known:
+                    errors.append(f"{path.relative_to(ROOT)}: {e['id']} names {fid}, which is no Part 13 feature")
     for f in FEATURES:
         rx_list = [re.compile(r) for r in f['re']]
         hits = {}
@@ -764,14 +916,23 @@ def analyse():
         rx = re.compile(f['req'] or '|'.join(f['re']))
         refset = {r for r in refs_of(f) if r[0] in (2, 3, 4)}
         allset = {parse_ref(x) for x in OWN_ALL.get(f['id'], [])}
-        reqs, stm, codes = [], [], set()
+        reqs, rows, codes = [], [], set()
         for rid, (p, a, t) in req.items():
-            if (p, a) in allset or ((p, a) in refset and rx.search(t)):
+            if (p, a) in allset or ((p, a) in refset and rx.search(t)) or f['id'] in EXTRA_REQ.get(rid, ()):
                 reqs.append(rid)
-                for row in cat.get(rid, []):
-                    stm.append((row['proposed_statement_id'], row['coverage'], row['agreement_status']))
-                    codes.update(row['validator_code'].split())
-        f['_reqs'], f['_stm'], f['_codes'] = reqs, stm, sorted(codes)
+                rows += cat.get(rid, [])
+        bound = by_feature.get(f['id'], [])
+        reqs += [r['requirement_id'] for r in bound if r['requirement_id'] in req and r['requirement_id'] not in reqs]
+        rows += bound
+        stm = {}
+        for row in rows:
+            stm.setdefault(row['proposed_statement_id'], (row['proposed_statement_id'], row['coverage'], row['agreement_status']))
+            codes.update(row['validator_code'].split())
+        f['_reqs'] = reqs
+        f['_stm'] = sorted(stm.values(), key=lambda s: sid_key(s[0]))
+        f['_codes'] = sorted(codes)
+        home = within(parse_ref(f['owner'])) if f['owner'] else set()
+        f['_home_reqs'] = [rid for rid in reqs if (req[rid][0], req[rid][1]) in home]
     return errors, req
 
 
@@ -790,7 +951,10 @@ def csv_rows():
             'part12_coverage': ', '.join(f'{k} {v}' for k, v in sorted(c.items())),
             'part12_mapping_sections': ' '.join(f'P12#{a}' for a in f['_p12map']),
             'local_validator_codes': ' '.join(f['_codes']),
-            'inconsistencies': f['incon'], 'proposed_action': f['action']})
+            'inconsistencies': f['incon'],
+            'inconsistency_state': ('new' if f['new'] else 'open') if f['incon'] else '',
+            'resolved_inconsistencies': f['res'],
+            'proposed_action': f['action']})
     return rows
 
 
@@ -822,11 +986,14 @@ def linkify(text):
     return ''.join(out)
 
 
+COVERAGE_ORDER = ('covered', 'partial', 'missing', 'out-of-scope', 'not-assessed')
+
+
 def p12_cell(f):
     if not f['_stm']:
         return '&mdash;'
     c = collections.Counter(s[1] for s in f['_stm'])
-    parts = [f'{c[k]} {k}' for k in ('covered', 'partial', 'missing', 'out-of-scope') if c[k]]
+    parts = [f'{c[k]} {k}' for k in COVERAGE_ORDER if c[k]]
     return f"{len(f['_stm'])} ({', '.join(parts)})"
 
 
@@ -838,10 +1005,12 @@ def inc_text():
     w('# Feature inventory # {#feature-inventory}')
     w('')
     w('This clause lists each DASH feature with its IOP v5 support status, its owning part and the anchor of '
-      'the clause that states the constraints. It reflects the sources of the editor\'s candidate at commit '
-      '`bc76d78`. The same records, with requirement identifiers, Part 12 check identifiers and validator '
+      'the clause that states the constraints. It reflects the sources of Parts 1 to 12 of the editor\'s '
+      f'candidate at commit `{BASIS}` (Part 2 revision 0.4, Part 3 revision 0.3, Part 4 revision 0.6, Part 12 '
+      'revision 0.8). The same records, with requirement identifiers, Part 12 statement identifiers and validator '
       'codes, are in `docs/editor-candidate/feature-inventory-review.csv`. A link of the form P2#anchor '
-      'points to the clause with that anchor in Part 2.')
+      'points to the clause with that anchor in Part 2. Retired requirements and retired Part 12 statements '
+      'are not counted.')
     w('')
     total = collections.Counter((f['cat'], f['status']) for f in FEATURES)
     w('<table class="data" id="table-feature-status-summary">')
@@ -861,7 +1030,7 @@ def inc_text():
         w('')
         w('<table class="data">')
         w(f'  <caption>{esc(label)}.</caption>')
-        w('  <thead><tr><th>Feature ID<th>Feature<th>Status<th>Home<th>Constraints and exceptions<th>Also in<th>Part 12 checks')
+        w('  <thead><tr><th>Feature ID<th>Feature<th>Status<th>Home<th>Constraints and exceptions<th>Also in<th>Part 12 statements')
         w('  <tbody>')
         for f in fs:
             home = linkify(f['owner']) if f['owner'] else 'none'
@@ -873,37 +1042,141 @@ def inc_text():
               f'<td>{home}<td>{ce or "&mdash;"}<td>{also}<td>{p12_cell(f)}')
         w('</table>')
         w('')
-    w('# CMAF exceptions # {#cmaf-exceptions}')
+    w('# CMAF exceptions and exclusions # {#cmaf-exceptions}')
     w('')
     w('CMAF is the assumed media format of IOP v5, but it is not mandatory everywhere. CMAF container compliance '
       'is generally sufficient; media-specific constraints and explicitly identified media profile requirements '
-      'still apply. The following features are used without CMAF, or with CMAF only in part.')
+      f'still apply. {link(2, "cmaf-exceptions")} lists the exceptions (permitted departures from CMAF for the '
+      'Adaptation Sets concerned) and the exclusions (features outside the CMAF assumption that IOP v5 does '
+      'not use). The table follows that list.')
     w('')
     w('<table class="data" id="table-cmaf-exceptions">')
-    w('  <caption>Features that are not CMAF or only partly CMAF.</caption>')
-    w('  <thead><tr><th>Feature ID<th>Exception<th>Stated in')
+    w('  <caption>CMAF exceptions and exclusions.</caption>')
+    w('  <thead><tr><th>Feature ID<th>Kind<th>Departure from CMAF<th>Home')
     w('  <tbody>')
-    for f in FEATURES:
-        if f['exc'].startswith(CMAF_X) or f['id'] in CMAF_ALSO:
-            text = f['exc'][len(CMAF_X):] if f['exc'].startswith(CMAF_X) else CMAF_ALSO[f['id']]
-            where = linkify(f['owner']) if f['owner'] else 'none'
-            w(f'    <tr><td><a href="#feature-{f["id"]}"><code>{f["id"]}</code></a><td>{linkify(text)}<td>{where}')
+    for kind in ('exception', 'exclusion'):
+        for f in FEATURES:
+            if f['id'] in CMAF and CMAF[f['id']][0] == kind:
+                where = linkify(f['owner']) if f['owner'] else 'none'
+                w(f'    <tr><td><a href="#feature-{f["id"]}"><code>{f["id"]}</code></a><td>{kind}<td>{linkify(CMAF[f["id"]][1])}<td>{where}')
     w('</table>')
     w('')
     w('# Cross-part inconsistencies # {#cross-part-inconsistencies}')
     w('')
-    w('The review found the following inconsistencies between parts, or between a part and the editor '
-      'directions of 2026-12-24. They are recorded here until the owning parts are corrected; '
-      '`docs/editor-candidate/handoff-p13.md` assigns each one to a part.')
+    n_open = sum(1 for f in FEATURES if f['incon'])
+    n_res = sum(1 for f in FEATURES if f['res'])
+    w(f'The review of commit `bc76d78` recorded {BEFORE["inconsistencies"]} inconsistencies between parts, or between a part and '
+      f'the editor directions of 2026-12-24. At commit `{BASIS}`, {n_res} of the records are resolved by the revised '
+      f'parts and {n_open} records have an open inconsistency; "new" marks those found at `{BASIS}`. Parts 1 and 5 to 10 '
+      'are published; their inconsistencies are errata or next-edition candidates. '
+      '`docs/editor-candidate/handoff-p13.md` assigns each open one to a part.')
     w('')
     w('<table class="data" id="table-cross-part-inconsistencies">')
-    w('  <caption>Cross-part inconsistencies found by the review.</caption>')
-    w('  <thead><tr><th>Feature ID<th>Inconsistency<th>Proposed action')
+    w('  <caption>Open cross-part inconsistencies.</caption>')
+    w('  <thead><tr><th>Feature ID<th>State<th>Inconsistency<th>Proposed action')
     w('  <tbody>')
     for f in FEATURES:
         if f['incon']:
-            w(f'    <tr><td><a href="#feature-{f["id"]}"><code>{f["id"]}</code></a><td>{linkify(f["incon"])}<td>{linkify(f["action"]) or "&mdash;"}')
+            w(f'    <tr><td><a href="#feature-{f["id"]}"><code>{f["id"]}</code></a><td>{"new" if f["new"] else "open"}'
+              f'<td>{linkify(f["incon"])}<td>{linkify(f["action"]) or "&mdash;"}')
     w('</table>')
+    w('')
+    w('<table class="data" id="table-resolved-inconsistencies">')
+    w(f'  <caption>Inconsistencies of the review of bc76d78 resolved at {BASIS}.</caption>')
+    w('  <thead><tr><th>Feature ID<th>Resolution')
+    w('  <tbody>')
+    for f in FEATURES:
+        if f['res']:
+            w(f'    <tr><td><a href="#feature-{f["id"]}"><code>{f["id"]}</code></a><td>{linkify(f["res"])}')
+    w('</table>')
+    w('')
+    return '\n'.join(L)
+
+
+# ----------------------------------------------------------------- coverage check
+def home_part(f):
+    return int(f['owner'][1:].split('#')[0]) if f['owner'] else None
+
+
+def cover_text():
+    L = []
+    w = L.append
+    cnt = collections.Counter(f['status'] for f in FEATURES)
+    w('# Part 13 feature coverage check')
+    w('')
+    w('Generated by `docs/editor-candidate/feature-inventory-review.py` (`--check` fails if it is stale). '
+      f'Sources: the built files of Parts 1 to 12 at `{BASIS}`, `docs/reconciliation/part0{{2,3,4}}/requirements.yaml` '
+      'and `docs/reconciliation/part12/check-catalogue.csv`, without retired requirements and retired statements. '
+      'Before: the review of `bc76d78`.')
+    w('')
+    w('## 1. Counts by status')
+    w('')
+    w('| Status | Before | Now |')
+    w('|---|---:|---:|')
+    for s in STATUSES:
+        w(f'| {s} | {BEFORE[s]} | {cnt[s]} |')
+    w(f'| **all** | {BEFORE["features"]} | {len(FEATURES)} |')
+    w('')
+    homed = [f for f in FEATURES if home_part(f) in (2, 3, 4)]
+    w('## 2. Features homed in Parts 2 to 4')
+    w('')
+    no_req = [f for f in homed if not f['_reqs']]
+    no_stm = [f for f in homed if not f['_stm']]
+    no_home_req = [f for f in homed if f['_reqs'] and not f['_home_reqs']]
+    w(f'{len(homed)} features are homed in Parts 2 to 4 (before: {BEFORE["p2p4_homed"]}).')
+    w('')
+    w(f'- Without a requirement ID ({len(no_req)}): ' + (', '.join(f"`{f['id']}` ({f['status']}, {f['owner']})" for f in no_req) or 'none') + '.')
+    w(f'- Without an active Part 12 statement ({len(no_stm)}; before: {BEFORE["p2p4_without_check"]}): '
+      + (', '.join(f"`{f['id']}`" for f in no_stm) or 'none') + '.')
+    w(f'- With requirements, but none of them in the home clause or its subclauses ({len(no_home_req)}): '
+      + (', '.join(f"`{f['id']}` ({f['owner']})" for f in no_home_req) or 'none') + '.')
+    w('')
+    w('## 3. Features addressed by no part')
+    w('')
+    none = [f for f in FEATURES if f['status'] == 'not addressed']
+    nohome = [f for f in none if not f['owner']]
+    w(f'{len(none)} features are not addressed. {len(nohome)} have no home at all:')
+    w('')
+    for c, label in CATEGORIES:
+        ids = [f['id'] for f in nohome if f['cat'] == c]
+        if ids:
+            w(f'- {label}: ' + ', '.join(f'`{i}`' for i in ids) + '.')
+    w('')
+    ph = [f for f in none if f['owner']]
+    w(f'{len(ph)} have a home that is a placeholder or informative note only: '
+      + ', '.join(f"`{f['id']}` ({f['owner']})" for f in ph) + '.')
+    w('')
+    w('## 4. Missing home anchors and requirements')
+    w('')
+    w('- Home anchors that do not exist in the built sources: none (the generator fails on any missing `Pn#anchor`).')
+    w('- Requirement IDs or Part 12 statements that a record or the catalogue names but that do not exist or are '
+      'retired: none (retired ones are skipped; `feature_ids` of the catalogue are checked against the records).')
+    w('- Feature IDs of `tests/executable-examples.yaml` and `rag/features/feature-inventory.yaml` that are no '
+      'Part 13 record: none (checked by the generator).')
+    w('')
+    w('## 5. Coverage per part')
+    w('')
+    w('Home: features whose home is in the part. Mentioned: features with a clause of the part outside the home. '
+      'Open: open inconsistencies that name an anchor of the part (new ones in brackets).')
+    w('')
+    w('| Part | Home | supported | constrained | excluded | not addressed | Mentioned | Requirements traced | Features with statements | Open (new) |')
+    w('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
+    for p in range(1, 13):
+        hs = [f for f in FEATURES if home_part(f) == p]
+        st = collections.Counter(f['status'] for f in hs)
+        mentioned = sum(1 for f in FEATURES if home_part(f) != p and any(q == p for q, _ in f['_cov']))
+        reqs = {rid for f in FEATURES for rid in f['_reqs'] if rid.startswith(f'P{p}-')}
+        stms = sum(1 for f in FEATURES if any(s[0].startswith(f'P12-{p}-') for s in f['_stm']))
+        op = [f for f in FEATURES if f['incon'] and f'P{p}#' in f['incon']]
+        nw = sum(1 for f in op if f['new'])
+        rq = str(len(reqs)) if p in (2, 3, 4) else '&mdash;'
+        w(f'| {p} | {len(hs)} | {st["supported"]} | {st["constrained"]} | {st["excluded"]} | {st["not addressed"]} | '
+          f'{mentioned} | {rq} | {stms} | {len(op)} ({nw}) |')
+    hs = [f for f in FEATURES if not f['owner']]
+    w(f'| none | {len(hs)} | 0 | 0 | 0 | {len(hs)} | | | | |')
+    w('')
+    w('Parts 5, 7, 8 and 9 have feature-level experimental statements only (no requirement inventory); Parts 1, 6, '
+      '10 and 11 have no Part 12 statements. Part 12 owns no feature by design.')
     w('')
     return '\n'.join(L)
 
@@ -922,13 +1195,14 @@ def summary(req):
     print('status', dict(cnt))
     print('owner', dict(sorted(own.items(), key=lambda kv: (kv[0] == 'none', int(kv[0][1:]) if kv[0] != 'none' else 0))))
     print('part13 entry', dict(p13))
-    print('cmaf exceptions', sum(1 for f in FEATURES if f['exc'].startswith(CMAF_X) or f['id'] in CMAF_ALSO))
-    print('inconsistencies', sum(1 for f in FEATURES if f['incon']))
-    print('with P12 checks', sum(1 for f in FEATURES if f['_stm']), 'distinct checks', len(stm))
-    print('requirements P2-P4 traced', len(used & set(req)), 'of', len(req))
+    print('cmaf exceptions/exclusions', collections.Counter(v[0] for v in CMAF.values()))
+    print('inconsistencies open', sum(1 for f in FEATURES if f['incon']), 'new', sum(1 for f in FEATURES if f['incon'] and f['new']),
+          'resolved', sum(1 for f in FEATURES if f['res']))
+    print('with P12 statements', sum(1 for f in FEATURES if f['_stm']), 'distinct statements', len(stm))
+    print('active requirements P2-P4 traced', len(used & set(req)), 'of', len(req))
     print('features without coverage outside home', sum(1 for f in FEATURES if not f['_cov']))
     nocheck = [f['id'] for f in FEATURES if f['owner'][:3] in ('P2#', 'P3#', 'P4#') and not f['_stm']]
-    print('P2-P4 homed features without a P12 check', len(nocheck), ' '.join(nocheck))
+    print('P2-P4 homed features without a P12 statement', len(nocheck), ' '.join(nocheck))
 
 
 def main():
@@ -940,7 +1214,7 @@ def main():
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1
-    outputs = {CSV_OUT: csv_text(), INC_OUT: inc_text() + '\n'}
+    outputs = {CSV_OUT: csv_text(), INC_OUT: inc_text() + '\n', COVER_OUT: cover_text()}
     if args.check:
         stale = [str(p.relative_to(ROOT)) for p, t in outputs.items()
                  if not p.exists() or p.read_text(encoding='utf-8') != t]

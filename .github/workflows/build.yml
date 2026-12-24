@@ -64,6 +64,9 @@ jobs:
       - name: Check the Part 12 statement catalogue, crosswalk and Annex A against the inventories
         run: python tools/conformance/part12_catalogue.py check
 
+      - name: Check that the Part 13 feature inventory, its review table and coverage check are up to date
+        run: python docs/editor-candidate/feature-inventory-review.py --check
+
       - name: Check the MPD examples against the pinned DASH schemas, 5th and 6th edition (schema validity, not IOP conformance)
         run: python tests/test_mpd_schema.py
 

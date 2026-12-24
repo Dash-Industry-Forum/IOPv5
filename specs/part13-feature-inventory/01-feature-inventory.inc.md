@@ -8,10 +8,12 @@ owning parts; this part points to them by anchor and does not restate them.
 This version is the feature inventory review of the editor's candidate (editor
 direction A of 2026-12-24: "Review the Part 13 feature inventory comprehensively. Use it
 to reconcile supported DASH features, interoperability constraints, exceptions and
-coverage across the twelve parts"). It reviews the sources of Parts 1 to 12 at commit
-`bc76d78`. Where the editor directions move a topic to another part (for example the
-DASH-IF Timing Model into Part 2), the inventory keeps the anchor that exists at that
-commit and records the change in `docs/editor-candidate/handoff-p13.md`.
+coverage across the twelve parts"). Revision 0.3 reviews the sources of Parts 1 to 12 at
+commit `758338b`, which contains Part 2 revision 0.4, Part 3 revision 0.3, Part 4 revision
+0.6 and Part 12 revision 0.8. The records use the anchors of those revisions, including
+the DASH-IF Timing Model in Part 2 and the Conversion of Live Services to VoD in Parts 2, 3
+and 4. Changes that the parts still have to make are recorded in
+`docs/editor-candidate/handoff-p13.md`.
 
 The inventory uses the feature structure of the MPD schema of ISO/IEC 23009-1 (6th
 edition, 2026) as its backbone, and adds addressing modes, profiles, descriptor and event
@@ -55,7 +57,7 @@ Each record of [[#feature-inventory]] has these fields:
 
 <dl>
   <dt>Feature ID</dt>
-  <dd>A stable identifier. Identifiers of the earlier seed are kept where the feature is the same (for example <code>dynamic-mpd-live</code>, <code>utc-timing</code>, <code>cmaf-chunked-delivery</code>). Each record has the anchor <code>feature-</code> followed by its identifier.</dd>
+  <dd>A stable identifier. Identifiers of the earlier seed are kept where the feature is the same (for example <code>dynamic-mpd-live</code>, <code>utc-timing</code>, <code>cmaf-chunked-delivery</code>); the seed <code>rag/features/feature-inventory.yaml</code> uses the record identifiers and lists replaced seed identifiers as <code>previous_ids</code>. Each record has the anchor <code>feature-</code> followed by its identifier.</dd>
 
   <dt>Status</dt>
   <dd>The IOP v5 support status, see [[#support-status]].</dd>
@@ -64,13 +66,13 @@ Each record of [[#feature-inventory]] has these fields:
   <dd>The owning part and the anchor of the clause that states the main constraints, or "none" if no part has text.</dd>
 
   <dt>Constraints and exceptions</dt>
-  <dd>A short summary with the anchors of the clauses that state the constraints, and any exception, in particular the use of non-CMAF media.</dd>
+  <dd>A short summary with the anchors of the clauses that state the constraints, and any CMAF exception or exclusion of Part 2.</dd>
 
   <dt>Also in</dt>
   <dd>Other clauses that mention or constrain the feature. They are found by a search of the built sources, so they show where a change of the feature has to be checked, not that the clause adds a requirement.</dd>
 
-  <dt>Part 12 checks</dt>
-  <dd>The number of checks of the Part 12 check catalogue (proposed statement identifiers) that test a requirement of the feature in Parts 2 to 4, with their coverage by the DASH-IF Conformance Software. The identifiers are in the review table.</dd>
+  <dt>Part 12 statements</dt>
+  <dd>The number of active statements of the Part 12 check catalogue (proposed statement identifiers) that test a requirement of the feature in Parts 2 to 4, or that name the feature in their <code>feature_ids</code>, with their coverage by the DASH-IF Conformance Software. Retired statements and statements of retired requirements are not counted. The identifiers are in the review table.</dd>
 </dl>
 
 ## Support status ## {#support-status}
@@ -89,9 +91,10 @@ Each record of [[#feature-inventory]] has these fields:
 
 CMAF is the assumed media format of IOP v5, but it is not universally mandatory. CMAF
 container compliance is generally sufficient; media-specific constraints and explicitly
-identified media profile requirements still apply. Every feature that is used without
-CMAF, or with CMAF only in part, is listed in [[#cmaf-exceptions]] and marked in its
-record.
+identified media profile requirements still apply. Part 2 lists the permitted exceptions
+(features used without CMAF, or with CMAF only in part) and the exclusions (non-CMAF
+features that IOP v5 does not use) in its clause on CMAF exceptions; each of them is
+listed in [[#cmaf-exceptions]] and marked in its record.
 
 # Feature sources # {#feature-sources}
 
@@ -116,17 +119,17 @@ reflects the text of each part at the reviewed commit.
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html">Part 2 — Core Principles and CMAF Mapping</a></td>
-      <td>CMAF mapping, timing model, addressing modes, Period connectivity and splitting, static and dynamic services, clock synchronization, forbidden techniques.</td>
-      <td>The common technical reference; it is to take over the DASH-IF Timing Model (direction A).</td>
+      <td>CMAF mapping and exceptions, the DASH-IF Timing Model, addressing modes, segment availability, gaps, Period connectivity and splitting, static and dynamic services, clock synchronization, forbidden techniques.</td>
+      <td>The common technical reference: timing, addressing, availability, clock synchronization and CMAF exceptions.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part03-on-demand.html">Part 3 — On-demand Services</a></td>
-      <td>Static MPDs, on-demand profiles, mixed on-demand content.</td>
+      <td>Static MPDs, on-demand profiles, mixed on-demand content, seeking and trick modes, conversion of live MPDs to on-demand MPDs.</td>
       <td>On-demand profiles; DASH-IF On-Demand and Mixed On-Demand identifiers.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4 — Live and Low-Latency Services</a></td>
-      <td>Dynamic MPDs, availability, time shift buffer, MPD updates, end of live, low-latency service offering and client.</td>
+      <td>Dynamic MPDs, availability window, MPD updates and their constraints, end of live, robustness, conversion of live services to VoD, low-latency service offering and client.</td>
       <td>Live-specific and low-latency provisions.</td>
     </tr>
     <tr>
@@ -216,13 +219,13 @@ table gives their status in IOP v5.
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/live2vod"><code>specs/live2vod</code></a></td>
       <td>Conversion of live services to VoD (pre-published).</td>
       <td><a href="#feature-live-to-vod"><code>live-to-vod</code></a></td>
-      <td>To be incorporated in Parts 2, 3 and 4 (direction C); a short statement is in Part 4.</td>
+      <td>Incorporated in Parts 2, 3 and 4 (direction C).</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/mpd-patch"><code>specs/mpd-patch</code></a></td>
       <td>MPD Patching.</td>
       <td><a href="#feature-mpd-patching"><code>mpd-patching</code></a></td>
-      <td>No IOP v5 text.</td>
+      <td>Not covered; a note in Part 4 says so.</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/varsub"><code>specs/varsub</code></a></td>
@@ -237,8 +240,9 @@ table gives their status in IOP v5.
 
 The [dash.js sample catalog](https://reference.dashif.org/dash.js/latest/samples/) and the
 [livesim2](https://github.com/Dash-Industry-Forum/livesim2) live source simulator are used
-as support lenses, not as feature definitions. The lens of the records of the earlier
-seed is kept below; it has not been checked against the current tool versions.
+as support lenses, not as feature definitions. The lens of the seed records is kept
+below; it has not been checked against the current tool versions. The seed now uses the
+record identifiers; the earlier seed identifiers are given in brackets.
 
 <table class="data" id="table-tool-lens">
   <caption>Reference-tool lens of the seed records.</caption>

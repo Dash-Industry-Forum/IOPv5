@@ -50,7 +50,7 @@ A tool covers a statement here when its campaign 8 mapping is <i>covered</i> or 
 
 <h3 class="no-num" id="annex-crosswalk-features">A.4 Feature coverage</h3>
 
-Of the 182 features of Part 13, 85 are homed in Parts 2 to 4. 83 of them have at least one active statement. Without a statement: `ll-multicast` (placeholder clause in Part 4 without requirements; a statement is added when Part 4 has text); `fast-switching` (for further study in Part 4, no requirements; a statement is added when Part 4 has text). The per-feature list is `docs/reconciliation/part12/feature-coverage.csv`.
+Of the 182 features of Part 13, 95 are homed in Parts 2 to 4. 90 of them have at least one active statement. Without a statement: `mpd-availability-end-time` (); `mpd-min-buffer-time` (); `ll-multicast` (placeholder clause in Part 4 without requirements; a statement is added when Part 4 has text); `fast-switching` (for further study in Part 4, no requirements; a statement is added when Part 4 has text); `profile-other-iso` (). The per-feature list is `docs/reconciliation/part12/feature-coverage.csv`.
 
 <h3 class="no-num" id="annex-crosswalk-table">A.5 Crosswalk</h3>
 
