@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Review fix R23-03: the last Period has no @duration and MPD@mediaPresentationDuration (15 s) is before its start (20 s). Expected finding P3_LAST_PERIOD_DURATION_NOT_POSITIVE (Part 2 P2-R010, P2-R016). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011" mediaPresentationDuration="PT15S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S" duration="PT20S"><AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1"><SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/><Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720"/></AdaptationSet></Period>
+  <Period id="p1" start="PT20S"><AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1"><SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/><Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720"/></AdaptationSet></Period>
+</MPD>

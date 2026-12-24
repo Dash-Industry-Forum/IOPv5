@@ -2962,34 +2962,43 @@ requirements:
   heading: Multi-Period Content Profile Signalling
   keywords:
   - shall
+  - may
   text: Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints, the identifier
-    shall be signalled in MPD@profiles, or in the @profiles attribute of the Adaptation Sets or Representations
-    to which it applies, as specified by that profile.
-  fingerprint: 1203e5ddaf69
+    shall be signalled in MPD@profiles and may additionally be signalled in the @profiles attribute of
+    the Adaptation Sets or Representations to which it applies, as specified by that profile.
+  fingerprint: 36b9e579d4d4
   source:
-    id: ed
-    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
-    locator: F/D-P2-10
-  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 2.4.2
+  check_basis: guideline text compared
   classification: restriction
   topic: general
-  agreement: editor-resolved
+  agreement: 'agreed: published in IOP v4.3'
   depends_on:
   - part01
+  - part03
   - part05
   contradicts: []
   testability: mpd
   tests: []
   disposition: keep
-  rationale: 'Editor directions C and F (2026-12-24), D-P2-10: identifiers in MPD@profiles or Adaptation
-    Set/Representation @profiles; Period@profiles does not exist in the schema; mixed on-demand per Adaptation
-    Set (Part 3).'
+  rationale: 'Editor directions C and F (2026-12-24), D-P2-10, review fix R23-04: the identifier is in
+    MPD@profiles and may additionally be on Adaptation Sets/Representations (IOP v4.3 2.4.2: only MPD@profiles
+    claims a profile; Annex A examples); Period@profiles does not exist in the schema; mixed on-demand
+    per Adaptation Set (Part 3).'
   history:
   - change: 'Editor directions C and F (2026-12-24): Period has no @profiles in the MPD schema; signalling
       on MPD, Adaptation Set or Representation'
     previous_text: Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints,
       the signalling shall be present at the MPD or Period level as specified by that profile.
     previous_fingerprint: 25ca1ee49a1a
+  - change: 'Review fix R23-04 (2026-12-24): the identifier shall be in MPD@profiles and may additionally
+      be on Adaptation Sets or Representations (IOP v4.3 2.4.2: only MPD@profiles claims a profile)'
+    previous_text: Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints,
+      the identifier shall be signalled in MPD@profiles, or in the @profiles attribute of the Adaptation
+      Sets or Representations to which it applies, as specified by that profile.
+    previous_fingerprint: 1203e5ddaf69
 - id: P2-R107
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 1753
@@ -3020,7 +3029,7 @@ requirements:
     rules.'
 - id: P2-R108
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1770
+  line: 1781
   anchor: bandwidth-signalling
   clause: '8.1'
   heading: Bandwidth Signalling
@@ -3047,7 +3056,7 @@ requirements:
   rationale: Restates DASH @bandwidth; validator checks only the format.
 - id: P2-R109
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1770
+  line: 1781
   anchor: bandwidth-signalling
   clause: '8.1'
   heading: Bandwidth Signalling
@@ -3072,7 +3081,7 @@ requirements:
   rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Advice.'
 - id: P2-R110
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1785
+  line: 1796
   anchor: static-services
   clause: '8.2'
   heading: Static Services
@@ -3098,7 +3107,7 @@ requirements:
   rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Permission.'
 - id: P2-R111
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1792
+  line: 1803
   anchor: static-services
   clause: '8.2'
   heading: Static Services
@@ -3123,7 +3132,7 @@ requirements:
   rationale: Definition of a static service.
 - id: P2-R112
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1793
+  line: 1804
   anchor: static-services
   clause: '8.2'
   heading: Static Services
@@ -3148,7 +3157,7 @@ requirements:
   rationale: Covered by P2-R012.
 - id: P2-R113
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1794
+  line: 1805
   anchor: static-services
   clause: '8.2'
   heading: Static Services
@@ -3174,7 +3183,7 @@ requirements:
   rationale: v4.3 static rule; needs a validator check.
 - id: P2-R114
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1795
+  line: 1806
   anchor: static-services
   clause: '8.2'
   heading: Static Services
@@ -3202,7 +3211,7 @@ requirements:
     should not be present in a static MPD; Part 3 question #81 closed with should not.'
 - id: P2-R115
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1798
+  line: 1809
   anchor: static-services
   clause: '8.2'
   heading: Static Services
@@ -3260,7 +3269,7 @@ requirements:
     elsewhere carry the requirement'
 - id: P2-R117
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1832
+  line: 1844
   anchor: mpd-updates
   clause: '8.4'
   heading: MPD Updates
@@ -3287,7 +3296,7 @@ requirements:
   rationale: Consistent with the Timing Model update rules (wording not matched); testable over updates.
 - id: P2-R118
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1856
+  line: 1868
   anchor: locations
   clause: '8.5'
   heading: MPD and Segment Locations
@@ -3312,7 +3321,7 @@ requirements:
   rationale: Permission.
 - id: P2-R119
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1856
+  line: 1868
   anchor: locations
   clause: '8.5'
   heading: MPD and Segment Locations
@@ -3337,7 +3346,7 @@ requirements:
   rationale: Permission.
 - id: P2-R120
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1856
+  line: 1868
   anchor: locations
   clause: '8.5'
   heading: MPD and Segment Locations
@@ -3361,7 +3370,7 @@ requirements:
   rationale: 'Restates DASH; issue #43 asks for clarification.'
 - id: P2-R121
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1862
+  line: 1874
   anchor: locations
   clause: '8.5'
   heading: MPD and Segment Locations
@@ -3442,7 +3451,7 @@ requirements:
     leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R124
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1913
+  line: 1925
   anchor: gap-client-behaviour
   clause: 8.6.2
   heading: Client Behaviour for Gaps and Missing Media
@@ -3467,7 +3476,7 @@ requirements:
   rationale: 'Editor direction C (2026-12-24): client rule kept in gap-client-behaviour.'
 - id: P2-R125
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1970
+  line: 1982
   anchor: content-annotation
   clause: '9'
   heading: Content Annotation and Media Mapping
@@ -3500,7 +3509,7 @@ requirements:
     define descriptors.'
 - id: P2-R126
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1998
+  line: 2010
   anchor: segment-loss-handling
   clause: '10'
   heading: Segment Loss Handling
@@ -3535,7 +3544,7 @@ requirements:
     previous_fingerprint: ac3ce373f6d5
 - id: P2-R127
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2012
+  line: 2024
   anchor: segment-loss-handling
   clause: '10'
   heading: Segment Loss Handling
@@ -3568,7 +3577,7 @@ requirements:
     previous_fingerprint: 40bbc7e42034
 - id: P2-R128
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2029
+  line: 2041
   anchor: segment-loss-handling
   clause: '10'
   heading: Segment Loss Handling
@@ -3595,7 +3604,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R129
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2063
+  line: 2075
   anchor: standalone-text-timing
   clause: '11'
   heading: Stand-alone Text Track Timing
@@ -3623,7 +3632,7 @@ requirements:
     (cmaf-exceptions); Part 9 does not permit sidecar files.'
 - id: P2-R130
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2065
+  line: 2077
   anchor: standalone-text-timing
   clause: '11'
   heading: Stand-alone Text Track Timing
@@ -3652,7 +3661,7 @@ requirements:
   rationale: 'Editor direction A (2026-12-24), D-P2-09 option (a): as P2-R129. Validator P2_STANDALONE_TEXT_PTO_PRESENT.'
 - id: P2-R131
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2074
+  line: 2086
   anchor: forbidden-techniques
   clause: '12'
   heading: Forbidden Techniques
@@ -3717,7 +3726,7 @@ requirements:
     rules of availability-time-complete (resolves D-P2-01, PC-P2-01)'
 - id: P2-R133
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2078
+  line: 2090
   anchor: forbidden-techniques
   clause: '12'
   heading: Forbidden Techniques
@@ -3742,7 +3751,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R134
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2096
+  line: 2108
   anchor: timescale-constraints
   clause: '13.1'
   heading: Large Timescales and Time Values
@@ -3782,7 +3791,7 @@ requirements:
     previous_fingerprint: c04b349e9fb6
 - id: P2-R135
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2110
+  line: 2122
   anchor: xml-duration-constraints
   clause: '13.2'
   heading: Representing Durations in XML
@@ -3806,7 +3815,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R136
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2118
+  line: 2130
   anchor: xml-duration-constraints
   clause: '13.2'
   heading: Representing Durations in XML
@@ -4485,7 +4494,7 @@ requirements:
     only (r8 scheme list); IOP v4.3 notes NTP clients can be non-trivial in browsers.'
 - id: P2-R160
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1881
+  line: 1893
   anchor: signalled-gaps
   clause: 8.6.1
   heading: Signalled Gaps
@@ -5520,7 +5529,7 @@ requirements:
     to Part 2 (handoff-p2-to-p3).'
 - id: P2-R197
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1802
+  line: 1813
   anchor: static-services
   clause: '8.2'
   heading: Static Services
@@ -5547,7 +5556,7 @@ requirements:
     MPD (text not checked).'
 - id: P2-R198
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1883
+  line: 1895
   anchor: signalled-gaps
   clause: 8.6.1
   heading: Signalled Gaps
@@ -5576,7 +5585,7 @@ requirements:
     4.11, DASHIF-LIVE2VOD). Validators P2_TIMELINE_GAP and P2_TIMELINE_PERIOD_NOT_COVERED (warnings).'
 - id: P2-R199
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1916
+  line: 1928
   anchor: gap-client-behaviour
   clause: 8.6.2
   heading: Client Behaviour for Gaps and Missing Media
@@ -5601,7 +5610,7 @@ requirements:
   rationale: 'Editor direction C (2026-12-24): client behaviour for signalled gaps (open point of D-P2-03).'
 - id: P2-R200
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1918
+  line: 1930
   anchor: gap-client-behaviour
   clause: 8.6.2
   heading: Client Behaviour for Gaps and Missing Media
@@ -5629,7 +5638,7 @@ requirements:
     and DASHIF-LIVE2VOD client guidance.'
 - id: P2-R201
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1920
+  line: 1932
   anchor: gap-client-behaviour
   clause: 8.6.2
   heading: Client Behaviour for Gaps and Missing Media
@@ -5658,7 +5667,7 @@ requirements:
     the gap.'
 - id: P2-R202
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1931
+  line: 1943
   anchor: gap-free-constraints
   clause: 8.6.3
   heading: Gap-Free Constraint Set
@@ -5686,7 +5695,7 @@ requirements:
     (gap-free-constraints note); identifier to be catalogued. Validator P2_GAP_FREE_VIOLATION.'
 - id: P2-R203
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1933
+  line: 1945
   anchor: gap-free-constraints
   clause: 8.6.3
   heading: Gap-Free Constraint Set
@@ -5714,7 +5723,7 @@ requirements:
     Validator P2_GAP_FREE_VIOLATION.'
 - id: P2-R204
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2033
+  line: 2045
   anchor: segment-loss-handling
   clause: '10'
   heading: Segment Loss Handling
@@ -5797,7 +5806,7 @@ requirements:
     low-latency Adaptation Sets). Validator P2_AVAILABILITY_REPRESENTATION_LEVEL (warning).'
 - id: P2-R207
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2035
+  line: 2047
   anchor: segment-loss-handling
   clause: '10'
   heading: Segment Loss Handling
@@ -5825,7 +5834,7 @@ requirements:
     adds the live-specific reactions.'
 - id: P2-R208
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 2039
+  line: 2051
   anchor: segment-loss-handling
   clause: '10'
   heading: Segment Loss Handling
@@ -5882,7 +5891,7 @@ requirements:
     the range open. Validator P2_EPTDELTA_OUT_OF_RANGE.'
 - id: P2-R210
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1935
+  line: 1947
   anchor: gap-free-constraints
   clause: 8.6.3
   heading: Gap-Free Constraint Set
@@ -6023,3 +6032,34 @@ requirements:
   rationale: 'Editor direction E (2026-12-24), Part 13 coverage refresh (with R4-08): IOP v4.3 4.7.2 recommends
     a UTCTiming element when MPD@availabilityStartTime is present; the shall stays for dynamic MPDs only
     (P2-R026). Validator P2_UTCTIMING_MISSING_STATIC_AST (warning).'
+- id: P2-R215
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1757
+  anchor: multi-period-profile-signalling
+  clause: '7.7'
+  heading: Multi-Period Content Profile Signalling
+  keywords:
+  - should
+  - should
+  text: Each identifier in the @profiles attribute of an Adaptation Set should also be contained in MPD@profiles,
+    and each identifier in the @profiles attribute of a Representation should also be contained in the
+    @profiles attribute of its Adaptation Set, or in MPD@profiles if the Adaptation Set has none.
+  fingerprint: bcbd5ea47a14
+  source:
+    id: open
+    document: Interim rule for an open question (Part 2 open-issues)
+    locator: profiles-subset
+  check_basis: open question; see the Issue in the clause
+  classification: new-proposal
+  topic: general
+  agreement: open
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PROFILES_NOT_SUBSET
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), review fix R23-04: interim recommendation for the subset
+    relation of @profiles recalled from ISO/IEC 23009-1 (text not checked; open question). Experimental
+    check P2_PROFILES_NOT_SUBSET (warning).'

@@ -140,6 +140,11 @@ files:
   specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd: valid
   specs/part03-on-demand/examples/per-rule/ondemand-subsegment-sap.mpd: valid
   specs/part03-on-demand/examples/per-rule/static-availability-start-time.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-ondemand-period-isoff-profile.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-live-period-cmaf-profile.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-profile-not-in-mpd.mpd: valid
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent-derived-start.mpd: valid
+  specs/part03-on-demand/examples/per-rule/last-period-duration-not-positive.mpd: valid
   specs/part03-on-demand/examples/valid-mixed-on-demand.mpd: valid
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid

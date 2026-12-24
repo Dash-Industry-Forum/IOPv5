@@ -25,6 +25,7 @@ from typing import Iterable
 REQUIREMENTS = {
     "P2_PROFILES_MISSING": ("P2-R004",),
     "P2_PROFILES_UNRECOGNIZED": (),
+    "P2_PROFILES_NOT_SUBSET": ("P2-R215",),  # experimental: interim rule of an open question
     "P2_PERIOD_MISSING": ("P2-R004",),
     "P2_PERIOD_ZERO_DURATION": ("P2-R010",),
     "P2_PERIOD_OVERLAP": (),  # Periods are consecutive (ISO/IEC 23009-1)
@@ -496,6 +497,22 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         add("ERROR", "P2_PROFILES_MISSING", "MPD@profiles shall be present.")
     elif "dash" not in profiles.lower() and "cmaf" not in profiles.lower():
         add("WARNING", "P2_PROFILES_UNRECOGNIZED", "MPD@profiles has no recognizable DASH or CMAF profile.")
+    mpd_profiles = set(re.split(r"[,\s]+", profiles or "")) - {""}
+    for p_idx, period in enumerate(children(root, "Period"), 1):
+        for as_idx, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
+            as_profiles = set(re.split(r"[,\s]+", adaptation_set.get("profiles") or "")) - {""}
+            if as_profiles - mpd_profiles:
+                add("WARNING", "P2_PROFILES_NOT_SUBSET",
+                    f"Period[{p_idx}]/AdaptationSet[{as_idx}]@profiles has identifiers not in MPD@profiles: "
+                    f"{', '.join(sorted(as_profiles - mpd_profiles))} (experimental check of an open question).")
+            parent = as_profiles if adaptation_set.get("profiles") is not None else mpd_profiles
+            for rep in children(adaptation_set, "Representation"):
+                rep_profiles = set(re.split(r"[,\s]+", rep.get("profiles") or "")) - {""}
+                if rep_profiles - parent:
+                    add("WARNING", "P2_PROFILES_NOT_SUBSET",
+                        f"Period[{p_idx}]/AdaptationSet[{as_idx}]/Representation[@id='{rep.get('id')}']@profiles has "
+                        f"identifiers not in the higher level: {', '.join(sorted(rep_profiles - parent))} "
+                        "(experimental check of an open question).")
     for elem in [root, *descendants(root, "AdaptationSet"), *descendants(root, "Representation")]:
         for ident in sorted(MP2T_PROFILES & set(re.split(r"[,\s]+", elem.get("profiles") or ""))):
             add("ERROR", "P2_PROFILE_MP2T",

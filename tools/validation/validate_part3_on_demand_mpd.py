@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Validate DASH-IF IOP v5 Part 3 (On-Demand Services) MPD signalling.
 
-Checks one MPD against the Part 3 text (revision 0.3, editor direction F). Rules that
+Checks one MPD against the Part 3 text (revision 0.4, editor direction F and the review fixes of
+docs/editor-candidate/review-fixes-p2-p3.md). Rules that
 need the Segments (the `sidx` rules P3-R018, P3-R019, P3-R021, P3-R030, P3-R031) or a
 client (P3-R026, P3-R029, P3-R038) are not checked here; the Part 12 segment checks
 cover the `sidx` rules. The severity follows the keyword of the requirement: ERROR for
@@ -26,7 +27,10 @@ Representation is the @profiles of the lowest level that has the attribute
 (Representation, Adaptation Set, MPD).
 
 The checks of the DASH-IF On-Demand Profile (P3-R016, P3-R017, P3-R020, P3-R032,
-P3-R033) apply to Representations whose profile contains its identifier. The checks of
+P3-R033) apply to Representations whose profile contains its identifier and, in mixed
+on-demand content, to every Representation with indexed addressing, whatever on-demand
+identifier it signals (P3-R035). The identifier is required in MPD@profiles (P3-R039, outside
+mixed content; P3-R036 in mixed content). The checks of
 mixed on-demand content (P3-R028, P3-R035 to P3-R037) apply when MPD@profiles contains
 http://dashif.org/guidelines/dash-if-mixed or the IOP v4.3 spelling
 http://dashif.org/guidelines/dash-if-mixed-ondemand.
@@ -45,7 +49,8 @@ from typing import Iterable
 DASHIF_ONDEMAND = "http://dashif.org/guidelines/dash-if-ondemand"
 DASHIF_MIXED = "http://dashif.org/guidelines/dash-if-mixed"
 DASHIF_MIXED_V43 = "http://dashif.org/guidelines/dash-if-mixed-ondemand"
-LIVE_PROFILES = {"urn:mpeg:dash:profile:isoff-live:2011", "urn:mpeg:dash:profile:isoff-ext-live:2014"}
+LIVE_PROFILES = {"urn:mpeg:dash:profile:isoff-live:2011", "urn:mpeg:dash:profile:isoff-ext-live:2014",
+                 "urn:mpeg:dash:profile:cmaf:2019"}
 ONDEMAND_PROFILES = {"urn:mpeg:dash:profile:isoff-on-demand:2011", "urn:mpeg:dash:profile:isoff-ext-on-demand:2014",
                      DASHIF_ONDEMAND}
 SEGMENT_INFO = ("SegmentTemplate", "SegmentList", "SegmentBase")
@@ -69,6 +74,7 @@ REQUIREMENTS = {
     "P3_MIXED_PROFILE_MISSING": ("P3-R028",),
     "P3_MIXED_PROFILE_MISMATCH": ("P3-R028", "P3-R035"),
     "P3_MIXED_PROFILE_NOT_IN_MPD": ("P3-R036",),
+    "P3_ONDEMAND_PROFILE_NOT_IN_MPD": ("P3-R039",),
     "P3_MIXED_IDENTIFIER_V43": ("P3-R037",),
 }
 
@@ -77,6 +83,7 @@ SCHEMA = "MPD schema"
 PLAUSIBILITY = "validator check, not a Part 3 requirement"
 OTHER_BASIS = {
     "P3_FIRST_PERIOD_START_NOT_ZERO": "Part 2 P2-R012, referenced by Part 3 period-timing",
+    "P3_LAST_PERIOD_DURATION_NOT_POSITIVE": "Part 2 P2-R010 and P2-R016, referenced by Part 3 period-timing",
     "P3_PERIOD_MISSING": SCHEMA,
     "P3_PERIOD_PROFILES_NOT_IN_SCHEMA": SCHEMA,
     "P3_ADAPTATION_SET_MISSING": PLAUSIBILITY,
@@ -238,14 +245,23 @@ def validate_mpd(path: Path) -> list[Finding]:
                 levels = [root, period, adaptation_set, rep]
                 representations.append((label, levels, effective_profiles([root, adaptation_set, rep])))
 
-    # DASH-IF On-Demand Profile.
+    # DASH-IF On-Demand Profile: Representations that signal it, and every Representation with indexed
+    # addressing in mixed on-demand content, whatever on-demand identifier it signals (P3-R035).
+    mpd_profiles = split_profiles(root.get("profiles"))
+    mixed = bool(mpd_profiles & {DASHIF_MIXED, DASHIF_MIXED_V43})
+    signalled_ondemand = [label for label, levels, _ in representations
+                          if any(DASHIF_ONDEMAND in split_profiles(level.get("profiles")) for level in levels[2:])]
+    if signalled_ondemand and DASHIF_ONDEMAND not in mpd_profiles and not mixed:  # mixed: P3_MIXED_PROFILE_NOT_IN_MPD
+        add("ERROR", "P3_ONDEMAND_PROFILE_NOT_IN_MPD",
+            f"{signalled_ondemand[0].rsplit('/', 1)[0]}: {DASHIF_ONDEMAND} is signalled on an Adaptation Set or "
+            "Representation but not in MPD@profiles.")
     checked_sets: set[int] = set()
     for label, levels, profiles in representations:
         kind, _ = addressing(levels[1:])
         has_base_url = any(children(level, "BaseURL") for level in levels)
         if kind is None and not has_base_url:
             add("WARNING", "P3_SEGMENT_ADDRESSING_MISSING", f"{label}: no SegmentTemplate, SegmentList, SegmentBase or BaseURL.")
-        if DASHIF_ONDEMAND not in profiles:
+        if DASHIF_ONDEMAND not in profiles and not (mixed and kind == "SegmentBase"):
             continue
         if kind not in (None, "SegmentBase"):
             add("ERROR", "P3_ONDEMAND_NOT_INDEXED",
@@ -290,6 +306,10 @@ def validate_mpd(path: Path) -> list[Finding]:
         add("ERROR", "P3_PRESENTATION_DURATION_UNDETERMINED",
             "The Media Presentation duration shall be determinable from the MPD: neither "
             "MPD@mediaPresentationDuration nor a duration of the last Period (Part 2 P2-R012, P2-R112).")
+    if periods[-1].get("duration") is None and last_duration is not None and last_duration <= TOLERANCE:
+        add("ERROR", "P3_LAST_PERIOD_DURATION_NOT_POSITIVE",
+            f"The duration of the last Period derived from MPD@mediaPresentationDuration is {last_duration:g} s; "
+            "it shall be greater than 0.")
     if len(periods) > 1:
         for i, period in enumerate(periods[1:], 2):
             if period.get("start") is None and periods[i - 2].get("duration") is None:
@@ -297,14 +317,13 @@ def validate_mpd(path: Path) -> list[Finding]:
                     f"The start of Period[{i}] is not determinable: Period[{i}] has no @start and "
                     f"Period[{i - 1}] has no @duration.")
         for i in range(len(periods) - 1):
-            start, duration = seconds(periods[i].get("start")), seconds(periods[i].get("duration"))
+            start, duration = bounds[i][0], seconds(periods[i].get("duration"))  # start explicit or derived
             nxt = seconds(periods[i + 1].get("start"))
             if start is not None and duration is not None and nxt is not None and abs(start + duration - nxt) > TOLERANCE:
                 add("ERROR", "P3_PERIOD_TIMING_INCONSISTENT",
                     f"Period[{i + 1}] start + duration ({start + duration:g} s) differs from Period[{i + 2}]@start ({nxt:g} s).")
 
     # Mixed on-demand content.
-    mpd_profiles = split_profiles(root.get("profiles"))
     if DASHIF_MIXED_V43 in mpd_profiles:
         add("WARNING", "P3_MIXED_IDENTIFIER_V43",
             f"MPD@profiles contains {DASHIF_MIXED_V43}, the IOP v4.3 clause 3.10.4 spelling; use {DASHIF_MIXED}.")
@@ -333,7 +352,7 @@ def validate_mpd(path: Path) -> list[Finding]:
                         f"{label}: signals {'/'.join(sorted(signalled))} profile, but its Representations use "
                         f"{'/'.join(sorted(structures))} Segment structures.")
                 if used - mpd_profiles:
-                    add("WARNING", "P3_MIXED_PROFILE_NOT_IN_MPD",
+                    add("ERROR", "P3_MIXED_PROFILE_NOT_IN_MPD",
                         f"{label}: identifiers not in MPD@profiles: {', '.join(sorted(used - mpd_profiles))}.")
             if len(kinds) > 1:
                 add("ERROR", "P3_MIXED_PERIOD_STRUCTURES_DIFFER",

@@ -1751,13 +1751,24 @@ with random access points ([[#period-splitting]]).
 ## Multi-Period Content Profile Signalling ## {#multi-period-profile-signalling}
 
 Where a DASH-IF profile or identifier is used to signal multi-Period CMAF
-constraints, the identifier <span class=modal-keyword>shall</span> be signalled in <code><b>MPD</b>@profiles</code>, or in the `@profiles` attribute of the Adaptation Sets or Representations to which it applies, as specified by that profile. Clients that claim support for the profile <span class=modal-keyword>shall</span>
+constraints, the identifier <span class=modal-keyword>shall</span> be signalled in <code><b>MPD</b>@profiles</code> and <span class=modal-keyword>may</span> additionally be signalled in the `@profiles` attribute of the Adaptation Sets or Representations to which it applies, as specified by that profile. Clients that claim support for the profile <span class=modal-keyword>shall</span>
 support the associated multi-Period processing rules.
+
+Each identifier in the `@profiles` attribute of an Adaptation Set <span class=modal-keyword>should</span> also be contained in <code><b>MPD</b>@profiles</code>, and each identifier in the `@profiles` attribute of a Representation <span class=modal-keyword>should</span> also be contained in the `@profiles` attribute of its Adaptation Set, or in <code><b>MPD</b>@profiles</code> if the Adaptation Set has none.
+
+Note: Under the profile conformance rules of IOP v4.3 (clause 2.4.2) [[DASHIF-IOP43]], an
+MPD conforms to a profile only if the profile is in <code><b>MPD</b>@profiles</code>; for the
+check, every Adaptation Set and Representation whose `@profiles`, given or inherited from the
+higher level, does not include the profile is removed. An identifier signalled only on an
+Adaptation Set therefore claims nothing. Whether ISO/IEC 23009-1 also requires the `@profiles`
+value of an Adaptation Set or Representation to be a subset of the value at the higher level,
+which would make such an MPD non-conforming, could not be checked against the text of the
+standard; until it is, the rule above is a recommendation and conformance checks report a
+violation as an experimental warning.
 
 Note: The <b>Period</b> element has no `@profiles` attribute in any edition of the MPD
 schema [[!MPEGDASH]]. Signalling that differs between Periods is therefore expressed
-on the Adaptation Sets of each Period; in ISO/IEC 23009-1, the `@profiles` value of
-an Adaptation Set or Representation is a subset of the value at the higher level.
+on the Adaptation Sets of each Period, in addition to <code><b>MPD</b>@profiles</code>.
 The DASH-IF On-Demand Profile identifier and the mixed on-demand identifier of IOP v4.3
 are specified for IOP v5 by Part 3, the mixed identifier with per-Adaptation-Set
 signalling. The other identifiers of earlier IOP versions are listed in Part 1 (Annex A)
@@ -1805,7 +1816,8 @@ Note: A static MPD can result from the conversion of a live service, and the rul
 of this part apply to it like to any static MPD: the first Period starts at 0 with
 `@presentationTimeOffset` set to the earliest presentation time to be presented, the
 duration of the last Period follows [[#first-last-period-timing]], the addressing
-mode of the live service is kept, and signalled gaps can remain ([[#gap-handling]])
+mode of the live service is normally kept (Part 3 describes when simple addressing with
+`$Time$` needs conversion to explicit addressing), and signalled gaps can remain ([[#gap-handling]])
 [[DASHIF-LIVE2VOD]]. The conversion procedure and the transition of clients from the
 live MPD are specified in Part 4.
 
@@ -2131,6 +2143,7 @@ do not settle them:
   <tbody>
     <tr><td>Edit lists and producer reference time<td>Is the `media_time` of a `prft` box a time before or after the edit list of the track?<td>[[#producer-reference-time]]<td>Avoid timeline-shifting edit lists where producer reference times are used; conformance checks report both readings.
     <tr><td>`$Time$` and `$Number$` in one template<td>Does ISO/IEC 23009-1 permit both identifiers in one <code><b>SegmentTemplate</b>@media</code>? (The low-latency change request r8 names both; Part 4 reads it as "or".)<td>[[#template-variables]]<td>Should not be combined; experimental conformance warning.
+    <tr><td>Subset rule of `@profiles`<td>Does ISO/IEC 23009-1 require every identifier in the `@profiles` of an Adaptation Set or Representation to appear also at the higher level (MPD, Adaptation Set)?<td>[[#multi-period-profile-signalling]]<td>Should; experimental conformance warning. IOP v4.3 already requires the identifier of a claimed profile in <code><b>MPD</b>@profiles</code>.
     <tr><td>`@duration` with a SegmentTimeline<td>Does ISO/IEC 23009-1 forbid <code><b>SegmentTemplate</b>@duration</code> when a <b>SegmentTimeline</b> is present, as the Timing Model states?<td>[[#explicit-addressing]]<td>Should not be present; experimental conformance warning.
     <tr><td>ISO/IEC 23009-1 clause numbers<td>The cited clause numbers come partly from earlier editions and are marked "number unchecked"; they need to be checked against the licensed text of the cited edition before publication. A move of all parts to the 2026 editions is done together for all parts (D-P2-12).<td>Throughout<td>References stay on ISO/IEC 23009-1:2022 and ISO/IEC 14496-12:2022.
 </table>

@@ -320,6 +320,9 @@ validate_part3_on_demand_mpd.py:
     errors:
     - P3_FIRST_PERIOD_START_NOT_ZERO
   specs/part03-on-demand/examples/per-rule/last-period-duration-from-mpd.mpd: {}
+  specs/part03-on-demand/examples/per-rule/last-period-duration-not-positive.mpd:
+    errors:
+    - P3_LAST_PERIOD_DURATION_NOT_POSITIVE
   specs/part03-on-demand/examples/per-rule/live-structure-time-shift-buffer-depth.mpd:
     warnings:
     - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
@@ -329,6 +332,11 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd:
     warnings:
     - P3_MIXED_IDENTIFIER_V43
+  specs/part03-on-demand/examples/per-rule/mixed-live-period-cmaf-profile.mpd: {}
+  specs/part03-on-demand/examples/per-rule/mixed-ondemand-period-isoff-profile.mpd:
+    errors:
+    - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
+    - P3_ONDEMAND_SUBSEGMENT_SAP
   specs/part03-on-demand/examples/per-rule/mixed-period-structures-differ.mpd:
     errors:
     - P3_MIXED_PERIOD_STRUCTURES_DIFFER
@@ -339,7 +347,7 @@ validate_part3_on_demand_mpd.py:
     errors:
     - P3_MIXED_PROFILE_MISSING
   specs/part03-on-demand/examples/per-rule/mixed-profile-not-in-mpd.mpd:
-    warnings:
+    errors:
     - P3_MIXED_PROFILE_NOT_IN_MPD
   specs/part03-on-demand/examples/per-rule/ondemand-index-range-missing.mpd:
     errors:
@@ -350,6 +358,9 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/per-rule/ondemand-not-indexed.mpd:
     errors:
     - P3_ONDEMAND_NOT_INDEXED
+  specs/part03-on-demand/examples/per-rule/ondemand-profile-not-in-mpd.mpd:
+    errors:
+    - P3_ONDEMAND_PROFILE_NOT_IN_MPD
   specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd:
     errors:
     - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
@@ -362,6 +373,9 @@ validate_part3_on_demand_mpd.py:
     - P3_PERIOD_PROFILES_NOT_IN_SCHEMA
     warnings:
     - P3_MIXED_IDENTIFIER_V43
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent-derived-start.mpd:
+    errors:
+    - P3_PERIOD_TIMING_INCONSISTENT
   specs/part03-on-demand/examples/per-rule/period-timing-inconsistent.mpd:
     errors:
     - P3_PERIOD_TIMING_INCONSISTENT

@@ -24,10 +24,10 @@ below comes from an accepted proposal, from an editor direction, or from an edit
 | — by proposal PC-P2-05 (accepted, editor direction C) | 7 |
 | — by proposal PC-P2-06 (accepted, editor direction C) | 27 |
 | — by proposal PC-P2-08 (accepted, editor direction A) | 2 |
-| New records since the baseline | 78 |
-| — active, each from a proposal or an editor direction | 75 |
+| New records since the baseline | 79 |
+| — active, each from a proposal or an editor direction | 76 |
 | — retired again | 3 |
-| **Active requirements** (77 + 75) | **152** |
+| **Active requirements** (77 + 76) | **153** |
 | Retired identifiers now | 62 |
 
 The maturity report (`docs/reconciliation/maturity-parts-2-3-11-12-13.md`) counted 139 sentences in
@@ -58,7 +58,7 @@ extractor): P2-R134.
 | Editor direction C | P2-R158 | P2-R197, P2-R198, P2-R199, P2-R200, P2-R201, P2-R202, P2-R203, P2-R204, P2-R210 |
 | Editor direction D | P2-R132 | P2-R166, P2-R167, P2-R168, P2-R169, P2-R170, P2-R171, P2-R172, P2-R173, P2-R174, P2-R206 |
 | Editor direction E | — | P2-R175, P2-R176, P2-R177, P2-R178, P2-R179, P2-R180, P2-R181, P2-R182, P2-R183, P2-R214 |
-| Editor direction F | — | P2-R196 |
+| Editor direction F | — | P2-R196, P2-R215 |
 | Editor direction G | — | P2-R207, P2-R208 |
 
 ## Reclassification of the baseline sentences
@@ -296,3 +296,4 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R212 | active | open | Editor direction B (2026-12-24), review fix R23-16: the Timing Model states that SegmentTemplate@duration "is not presen |
 | P2-R213 | active | ed | Editor direction A (2026-12-24), Part 13 exclusion profile-other-iso made testable for the MPEG-2 TS based profiles (ide |
 | P2-R214 | active | v43 | Editor direction E (2026-12-24), Part 13 coverage refresh (with R4-08): IOP v4.3 4.7.2 recommends a UTCTiming element wh |
+| P2-R215 | active | open | Editor direction F (2026-12-24), review fix R23-04: interim recommendation for the subset relation of @profiles recalled |

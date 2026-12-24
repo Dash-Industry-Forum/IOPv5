@@ -33,7 +33,7 @@ requirements:
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 96
   anchor: common-mpd-requirements
-  clause: '7.2'
+  clause: '4.2'
   heading: Common MPD Requirements
   keywords:
   - shall
@@ -363,7 +363,7 @@ requirements:
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 168
   anchor: ondemand-live-profile-structures
-  clause: '7.5'
+  clause: '4.5'
   heading: On-Demand Services Using Live-Profile Segment Structures
   keywords:
   - may
@@ -425,9 +425,9 @@ requirements:
     dynamic services are should not for all on-demand services (Part 2 P2-R114)'
 - id: P3-R015
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 223
+  line: 236
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - may
@@ -450,9 +450,9 @@ requirements:
   rationale: IOP v4.3 3.10.3.2; permission, no check.
 - id: P3-R016
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 234
+  line: 252
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - shall
@@ -487,9 +487,9 @@ requirements:
     previous_fingerprint: 5b29f90fc05c
 - id: P3-R017
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 235
+  line: 253
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - shall
@@ -518,9 +518,9 @@ requirements:
     previous_fingerprint: c445ea6a40e5
 - id: P3-R018
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 236
+  line: 254
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - shall
@@ -549,15 +549,15 @@ requirements:
     previous_fingerprint: cd550b1db658
 - id: P3-R019
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 237
+  line: 255
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - shall
-  text: The Segment Index Box shall reference every subsegment (movie fragment) of the Segment, in order,
-    so that the referenced subsegments follow each other without gaps up to the end of the Segment.
-  fingerprint: 6aac8182ba42
+  text: The Segment Index Box shall reference every subsegment of the Segment, in order, so that the referenced
+    subsegments follow each other without gaps up to the end of the Segment.
+  fingerprint: 7cbc26bddcef
   source:
     id: v43
     document: DASH-IF IOP v4.3 (2018-11-15)
@@ -572,18 +572,26 @@ requirements:
   testability: media
   tests: []
   disposition: keep
-  rationale: IOP v4.3 3.10.3.4.2 in own words (reference_count = all subsegments, referenced_size up to
-    the next fragment or the end of the file). Segment check (Part 12 P12-3-SEG-06).
+  rationale: 'IOP v4.3 3.10.3.4.2 in own words (reference_count = all subsegments, referenced_size up
+    to the next fragment or the end of the file). Review fix R23-14: the parenthesis equating subsegment
+    and movie fragment moved into P3-R040. Segment check (Part 12 P12-3-SEG-06).'
   history:
   - change: 'Editor direction F (2026-12-24): sidx coverage of all subsegments stated in own words (D-P3-04)'
     previous_text: The sidx box shall describe the subsegments (movie fragments) needed for client request
       construction.
     previous_fingerprint: f7251a80c1fb
+  - change: 'Review fixes R23-02, R23-04, R23-05, R23-14 (2026-12-24): P3-R019 without the parenthesis
+      equating subsegment and movie fragment (now P3-R040); P3-R028 open identifier lists including cmaf:2019;
+      P3-R034 with the derived start of the previous Period; P3-R036 shall (IOP v4.3 2.4.2)'
+    previous_text: The Segment Index Box shall reference every subsegment (movie fragment) of the Segment,
+      in order, so that the referenced subsegments follow each other without gaps up to the end of the
+      Segment.
+    previous_fingerprint: 6aac8182ba42
 - id: P3-R020
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 283
+  line: 302
   anchor: service-offering
-  clause: '7.8'
+  clause: '4.8'
   heading: Service Offering Requirements and Guidelines
   keywords:
   - shall
@@ -618,9 +626,9 @@ requirements:
     previous_fingerprint: 3168b7cc692e
 - id: P3-R021
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 283
+  line: 302
   anchor: service-offering
-  clause: '7.8'
+  clause: '4.8'
   heading: Service Offering Requirements and Guidelines
   keywords:
   - shall
@@ -679,9 +687,9 @@ requirements:
     every subsegment (P3-R019); text made informative in client-operation'
 - id: P3-R023
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 285
+  line: 304
   anchor: service-offering
-  clause: '7.8'
+  clause: '4.8'
   heading: Service Offering Requirements and Guidelines
   keywords:
   - shall
@@ -712,9 +720,9 @@ requirements:
     previous_fingerprint: 54996becf092
 - id: P3-R024
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 285
+  line: 304
   anchor: service-offering
-  clause: '7.8'
+  clause: '4.8'
   heading: Service Offering Requirements and Guidelines
   keywords:
   - should
@@ -769,9 +777,9 @@ requirements:
     references to Part 2 segment-list-computation and segment-time-mapping'
 - id: P3-R026
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 300
+  line: 323
   anchor: client-operation
-  clause: '7.9'
+  clause: '4.9'
   heading: Client Operation, Requirements and Guidelines
   keywords:
   - may
@@ -795,9 +803,9 @@ requirements:
   rationale: IOP v4.3 3.10.3.6.1; client permission.
 - id: P3-R027
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 327
+  line: 350
   anchor: mixed-on-demand
-  clause: '7.11'
+  clause: '4.11'
   heading: Mixed On-Demand Content
   keywords:
   - may
@@ -820,18 +828,18 @@ requirements:
   rationale: IOP v4.3 3.10.4; permission, no check.
 - id: P3-R028
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 337
+  line: 360
   anchor: mixed-on-demand
-  clause: '7.11'
+  clause: '4.11'
   heading: Mixed On-Demand Content
   keywords:
   - shall
   text: 'Each Adaptation Set shall signal, in its own @profiles attribute or in the @profiles attribute
     of each of its Representations, the identifier of the profile to which its Representations conform:
-    an identifier of a live profile (for example urn:mpeg:dash:profile:isoff-live:2011) for live-profile
-    Segment structures, or an identifier of an on-demand profile (urn:mpeg:dash:profile:isoff-on-demand:2011
-    or http://dashif.org/guidelines/dash-if-ondemand) for the DASH-IF On-Demand Profile.'
-  fingerprint: d4681618cea8
+    an identifier of a profile for live-profile Segment structures (for example urn:mpeg:dash:profile:isoff-live:2011
+    or urn:mpeg:dash:profile:cmaf:2019), or an identifier of an on-demand profile (for example http://dashif.org/guidelines/dash-if-ondemand
+    or urn:mpeg:dash:profile:isoff-on-demand:2011) for the DASH-IF On-Demand Profile.'
+  fingerprint: ad130e2ac944
   source:
     id: ed
     document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
@@ -851,18 +859,28 @@ requirements:
   disposition: keep
   rationale: 'Editor direction F (2026-12-24), D-P3-02 with D-P2-10: the v4.3 "@profiles in each Period"
     (Period@profiles is in no schema edition) implemented by @profiles on each Adaptation Set or on each
-    of its Representations (option 1 of the Period@profiles investigation; P2-R106).'
+    of its Representations (option 1 of the Period@profiles investigation; P2-R106). Review fix R23-05:
+    both identifier lists are examples; cmaf:2019 named for live-profile structures.'
   history:
   - change: 'Editor direction F (2026-12-24): per-Adaptation-Set @profiles signalling replaces the non-existent
       Period@profiles (D-P3-02, D-P2-10)'
     previous_text: A mixed on-demand service may contain multiple Periods, and each Period shall explicitly
       signal the applicable profile or representation structure.
     previous_fingerprint: d3aa88c73de7
+  - change: 'Review fixes R23-02, R23-04, R23-05, R23-14 (2026-12-24): P3-R019 without the parenthesis
+      equating subsegment and movie fragment (now P3-R040); P3-R028 open identifier lists including cmaf:2019;
+      P3-R034 with the derived start of the previous Period; P3-R036 shall (IOP v4.3 2.4.2)'
+    previous_text: 'Each Adaptation Set shall signal, in its own @profiles attribute or in the @profiles
+      attribute of each of its Representations, the identifier of the profile to which its Representations
+      conform: an identifier of a live profile (for example urn:mpeg:dash:profile:isoff-live:2011) for
+      live-profile Segment structures, or an identifier of an on-demand profile (urn:mpeg:dash:profile:isoff-on-demand:2011
+      or http://dashif.org/guidelines/dash-if-ondemand) for the DASH-IF On-Demand Profile.'
+    previous_fingerprint: d4681618cea8
 - id: P3-R029
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 355
+  line: 385
   anchor: mixed-on-demand
-  clause: '7.11'
+  clause: '4.11'
   heading: Mixed On-Demand Content
   keywords:
   - shall
@@ -893,9 +911,9 @@ requirements:
     previous_fingerprint: 121d92c6560d
 - id: P3-R030
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 233
+  line: 251
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - shall
@@ -920,9 +938,9 @@ requirements:
     (clause number unchecked); not checkable by the MPD validator.'
 - id: P3-R031
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 238
+  line: 257
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - shall
@@ -949,9 +967,9 @@ requirements:
     (P2-R193, should) are mandatory for the profile. Segment checks (Part 12 P12-3-SEG-02 to SEG-05).'
 - id: P3-R032
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 239
+  line: 258
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - shall
@@ -975,9 +993,9 @@ requirements:
   rationale: 'IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentAlignment true.'
 - id: P3-R033
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 240
+  line: 259
   anchor: ondemand-profile
-  clause: '7.7'
+  clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
   keywords:
   - shall
@@ -1001,15 +1019,16 @@ requirements:
   rationale: 'IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentStartsWithSAP 1 or 2.'
 - id: P3-R034
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 285
+  line: 304
   anchor: service-offering
-  clause: '7.8'
+  clause: '4.8'
   heading: Service Offering Requirements and Guidelines
   keywords:
   - shall
-  text: Where the start of a Period is given both by its Period@start and by the Period@start and Period@duration
-    of the previous Period, the two values shall be equal.
-  fingerprint: 6628f14237f5
+  text: Where the start of a Period is given both by its Period@start and by the start of the previous
+    Period (explicit, or derived as for the first Period) plus the Period@duration of the previous Period,
+    the two values shall be equal.
+  fingerprint: 90edd1e2a09a
   source:
     id: ed
     document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
@@ -1024,14 +1043,22 @@ requirements:
   tests:
   - P3_PERIOD_TIMING_INCONSISTENT
   disposition: keep
-  rationale: 'Editor direction F (2026-12-24): consistency of Period@start with the previous Period@start
+  rationale: 'Editor direction F (2026-12-24): consistency of Period@start with the previous Period start
     and @duration (second half of the draft P3-R023); ISO/IEC 23009-1 gives @start precedence, IOP v5
-    requires agreement.'
+    requires agreement. Review fix R23-02: the previous start may be derived (first Period without @start);
+    excludes early terminated Periods from on-demand content.'
+  history:
+  - change: 'Review fixes R23-02, R23-04, R23-05, R23-14 (2026-12-24): P3-R019 without the parenthesis
+      equating subsegment and movie fragment (now P3-R040); P3-R028 open identifier lists including cmaf:2019;
+      P3-R034 with the derived start of the previous Period; P3-R036 shall (IOP v4.3 2.4.2)'
+    previous_text: Where the start of a Period is given both by its Period@start and by the Period@start
+      and Period@duration of the previous Period, the two values shall be equal.
+    previous_fingerprint: 6628f14237f5
 - id: P3-R035
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 335
+  line: 358
   anchor: mixed-on-demand
-  clause: '7.11'
+  clause: '4.11'
   heading: Mixed On-Demand Content
   keywords:
   - shall
@@ -1057,37 +1084,45 @@ requirements:
   rationale: 'IOP v4.3 3.10.4: all Representations of a Period conform to a live or to an on-demand profile.'
 - id: P3-R036
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 339
+  line: 368
   anchor: mixed-on-demand
-  clause: '7.11'
+  clause: '4.11'
   heading: Mixed On-Demand Content
   keywords:
-  - should
-  text: MPD@profiles should also contain each identifier that is signalled on the Adaptation Sets and
-    Representations.
-  fingerprint: 9723bc1dc922
+  - shall
+  text: MPD@profiles shall also contain each identifier that is signalled on the Adaptation Sets and Representations.
+  fingerprint: 22f979d9b841
   source:
-    id: ed
-    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
-    locator: F/D-P3-02
-  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 2.4.2
+  check_basis: guideline text compared
   classification: migrated
   topic: mixed
-  agreement: editor-resolved
+  agreement: 'agreed: published in IOP v4.3'
   depends_on:
   - D-P3-02
+  - part02
   contradicts: []
   testability: mpd
   tests:
   - P3_MIXED_PROFILE_NOT_IN_MPD
   disposition: keep
-  rationale: 'Editor direction F (2026-12-24), D-P3-02: MPD@profiles also lists the identifiers used on
-    the Adaptation Sets (subset relation of ISO/IEC 23009-1, clause number unchecked).'
+  rationale: 'Editor direction F (2026-12-24), D-P3-02, review fix R23-04: MPD@profiles lists the identifiers
+    used on the Adaptation Sets, now shall: under IOP v4.3 2.4.2 only MPD@profiles claims a profile (the
+    ISO/IEC 23009-1 subset relation is recalled, not checked). Validator P3_MIXED_PROFILE_NOT_IN_MPD (ERROR).'
+  history:
+  - change: 'Review fixes R23-02, R23-04, R23-05, R23-14 (2026-12-24): P3-R019 without the parenthesis
+      equating subsegment and movie fragment (now P3-R040); P3-R028 open identifier lists including cmaf:2019;
+      P3-R034 with the derived start of the previous Period; P3-R036 shall (IOP v4.3 2.4.2)'
+    previous_text: MPD@profiles should also contain each identifier that is signalled on the Adaptation
+      Sets and Representations.
+    previous_fingerprint: 9723bc1dc922
 - id: P3-R037
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 350
+  line: 380
   anchor: mixed-on-demand
-  clause: '7.11'
+  clause: '4.11'
   heading: Mixed On-Demand Content
   keywords:
   - should not
@@ -1114,9 +1149,9 @@ requirements:
     should not be signalled.'
 - id: P3-R038
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 350
+  line: 380
   anchor: mixed-on-demand
-  clause: '7.11'
+  clause: '4.11'
   heading: Mixed On-Demand Content
   keywords:
   - should
@@ -1139,3 +1174,64 @@ requirements:
   disposition: keep
   rationale: 'Editor direction F (2026-12-24), D-P3-02: clients treat the v4.3 spelling as equivalent,
     preserving interoperability with content made after IOP v4.3 3.10.4.'
+- id: P3-R039
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 242
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  - may
+  text: Content that claims the DASH-IF On-Demand Profile shall signal its identifier in MPD@profiles;
+    the identifier may additionally be signalled in the @profiles attribute of the Adaptation Sets or
+    Representations to which it applies.
+  fingerprint: 22e44e2097d2
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 2.4.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_PROFILE_NOT_IN_MPD
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), review fix R23-04: content claiming the DASH-IF On-Demand
+    Profile signals it in MPD@profiles (IOP v4.3 2.4.2 profile conformance; Annex A examples); Adaptation
+    Set/Representation signalling is additional. Validator P3_ONDEMAND_PROFILE_NOT_IN_MPD.'
+- id: P3-R040
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 256
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: Each subsegment shall consist of one CMAF Fragment (one movie fragment), as in IOP v4.3, which
+    equates subsegments and movie fragments for this profile.
+  fingerprint: 247348a0e501
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.4.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: sidx
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-04
+  - part02
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), review fix R23-14: IOP v4.3 3.10.3.4.2 equates subsegments
+    and movie fragments for the DASH-IF On-Demand Profile (reference_count = number of movie fragments);
+    stated explicitly because Part 2 lets a Media Segment hold several CMAF Fragments. Segment check (Part
+    12).'
