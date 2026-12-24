@@ -28,6 +28,10 @@ from requirements_inventory import CONFIG, ROOT, SKIP_PARA, blocks, load_parts, 
 BASELINE = "3cbcab9"  # Part 2 before the reconciliation (merge of PR #123)
 BASELINE_REPORT = ROOT / "docs/reconciliation/part02/baseline-reconciliation.md"
 PROPOSAL = re.compile(r"PC-P2-0\d")
+DIRECTION = re.compile(r"Editor directions? ([A-H])")
+# Editor directions of 2026-12-24 that resolved each proposal (docs/editor-candidate/part02-resolution-log.md)
+RESOLVED_BY = {"PC-P2-01": "D", "PC-P2-02": "E", "PC-P2-03": "C", "PC-P2-04": "C", "PC-P2-05": "C",
+               "PC-P2-06": "C", "PC-P2-07": "B", "PC-P2-08": "A"}
 GENERATOR = "python tools/reconciliation/part02_baseline.py baseline"
 
 
@@ -70,15 +74,19 @@ def baseline_map(rev: str = BASELINE) -> tuple[list[dict], dict[str, str], list[
 
 
 def cause(r: dict) -> str:
-    """What retired a record: a proposal (contingent on its decision) or an editorial correction."""
+    """What retired a record: an editor direction, a proposal accepted by an editor direction, or an
+    editorial correction."""
     reason = r.get("retired_because") or ""
     if reason.startswith("Editorial"):
         return "editorial correction"
+    if m := DIRECTION.match(reason):
+        return f"editor direction {m.group(1)}"
     pcs = sorted(set(PROPOSAL.findall(reason))) or sorted(
         {"PC-P2-" + n for n in re.findall(r"\bD-P2-(0\d)\b", reason + " " + (r.get("rationale") or ""))})
     if not pcs:
-        raise SystemExit(f"{r['id']}: retirement reason names no proposal and is not editorial")
-    return "proposal " + ", ".join(pcs) + " (contingent on " + ", ".join(p.replace("PC-", "D-") for p in pcs) + ")"
+        raise SystemExit(f"{r['id']}: retirement reason names no proposal or editor direction and is not editorial")
+    return "proposal " + ", ".join(pcs) + " (accepted, editor direction " + ", ".join(
+        sorted({RESOLVED_BY[p] for p in pcs})) + ")"
 
 
 def baseline_text(rev: str = BASELINE) -> str:
@@ -97,14 +105,15 @@ def baseline_text(rev: str = BASELINE) -> str:
     new = [r for r in reqs if r["id"] not in from_baseline]
     changed = lambda r: any(loose(h.get("previous_text", "")) != loose(r["text"]) for h in r.get("history", []))
     reworded = [r for r in kept if changed(r)]
-    proposal_of = lambda r: sorted(set(PROPOSAL.findall(r.get("rationale") or "")))
+    proposal_of = lambda r: sorted(set(PROPOSAL.findall(r.get("rationale") or "")) | {
+        "direction " + d for d in DIRECTION.findall(r.get("rationale") or "")})
     contingent_new = [r for r in new if active(r) and proposal_of(r)]
     if len(contingent_new) != sum(map(active, new)):
-        raise SystemExit("an active new record names no proposal: " + ", ".join(r["id"] for r in new if active(r) and not proposal_of(r)))
+        raise SystemExit("an active new record names no proposal or editor direction: "
+                         + ", ".join(r["id"] for r in new if active(r) and not proposal_of(r)))
     by_cause: dict[str, list[str]] = {}
     for r in gone:
         by_cause.setdefault(cause(r), []).append(r["id"])
-    contingent_gone = sum(len(v) for k, v in by_cause.items() if k.startswith("proposal"))
     kw = sum(len(b["keywords"]) for b in then)
     cell = lambda s: str(s).replace("|", "\\|").replace("\n", " ")
     n_active = sum(map(active, reqs))
@@ -113,10 +122,9 @@ def baseline_text(rev: str = BASELINE) -> str:
            f"Baseline: `{p.specs[0].relative_to(ROOT).as_posix()}` at commit {rev}. Every requirement sentence of the",
            "baseline, as the inventory's sentence splitter counts them, has exactly one identifier. An identifier",
            "is never reused or renumbered.", "",
-           "**Status.** Almost every retirement and every new record below comes from proposals PC-P2-01 to",
-           "PC-P2-08, which the Working Group has not decided (D-P2-01 to D-P2-08). They are contingent. If a",
-           "proposal is rejected, its retired sentences return under their old identifiers and its new records are",
-           "retired. Only the editorial corrections are independent of a decision.", "",
+           "**Status.** The proposals PC-P2-01 to PC-P2-08 were resolved by the IOPv5 editor directions A to H",
+           "of 2026-12-24 (docs/editor-candidate/part02-resolution-log.md). Every retirement and every new record",
+           "below comes from an accepted proposal, from an editor direction, or from an editorial correction.", "",
            "| | Count |", "|---|---|",
            f"| Requirement sentences at the baseline ({kw} marked keywords) | {len(then)} |",
            f"| still active, same text | {len(kept) - len(reworded)} |",
@@ -124,10 +132,9 @@ def baseline_text(rev: str = BASELINE) -> str:
            f"| retired | {len(gone)} |"]
     out += [f"| — by {k} | {len(v)} |" for k, v in sorted(by_cause.items())]
     out += [f"| New records since the baseline | {len(new)} |",
-            f"| — active, each from a proposal (contingent) | {len(contingent_new)} |",
+            f"| — active, each from a proposal or an editor direction | {len(contingent_new)} |",
             f"| — retired again | {len(new) - sum(map(active, new))} |",
-            f"| **Active requirements with all proposals applied** ({len(kept)} + {len(contingent_new)}) | **{n_active}** |",
-            f"| Baseline sentences that stay active if every proposal is rejected ({len(then)} − {len(gone) - contingent_gone} editorial) | {len(kept) + contingent_gone} |",
+            f"| **Active requirements** ({len(kept)} + {len(contingent_new)}) | **{n_active}** |",
             f"| Retired identifiers now | {len(reqs) - n_active} |", "",
             "The maturity report (`docs/reconciliation/maturity-parts-2-3-11-12-13.md`) counted 139 sentences in",
             f"the same text, with the same {kw} keywords. Its sentence splitter is not in the repository, so the",
@@ -140,12 +147,18 @@ def baseline_text(rev: str = BASELINE) -> str:
         out += ["Found through an earlier text recorded in `history` (fingerprint taken before a change of the",
                 "extractor): " + ", ".join(sorted(fallback)) + ".", ""]
     out += ["## Consolidations: what replaced retired sentences", "",
-            "| Proposal | Retired | New |", "|---|---|---|"]
+            "| Proposal or editor direction | Retired | New |", "|---|---|---|"]
     for pc in sorted({m for r in gone + new for m in PROPOSAL.findall((r.get("retired_because") or "") + (r.get("rationale") or ""))}):
         g = [r["id"] for r in gone if PROPOSAL.findall(r.get("retired_because") or "")[:1] == [pc]]
         n = [r["id"] for r in new if active(r) and pc in (r.get("rationale") or "")]
         if g or n:
             out.append(f"| {pc} | {', '.join(g) or '—'} | {', '.join(n) or '—'} |")
+    for d in "ABCDEFGH":
+        g = [r["id"] for r in gone + new if not active(r) and (DIRECTION.match(r.get("retired_because") or "") or [None, None])[1] == d]
+        n = [r["id"] for r in new if active(r) and d in DIRECTION.findall(r.get("rationale") or "")
+             and not PROPOSAL.findall(r.get("rationale") or "")]
+        if g or n:
+            out.append(f"| Editor direction {d} | {', '.join(g) or '—'} | {', '.join(n) or '—'} |")
     out += ["", "## Reclassification of the baseline sentences", "",
             "Class from the source check, and what is proposed for the sentence.", "",
             "| Class | Sentences | Active now | Retired |", "|---|---|---|---|"]

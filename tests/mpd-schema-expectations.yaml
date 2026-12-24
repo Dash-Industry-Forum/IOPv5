@@ -15,10 +15,32 @@ files:
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@duration
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@startNumber
   specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-end-number.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-representation-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-false-zero-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-offset-multiple-levels.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/content-component.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/gap-free-positive.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/gap-free-timeline-gap.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/init-template-variable.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-id-duplicate.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-mapping-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-presentation-time-not-pto.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-type-duplicate.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-utctiming-scheme.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-wallclock-format.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/segment-duration-exceeds-max.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/segment-info-mixed.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/segment-timeline-multiple.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-time-addressing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-availability-time-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-last-period-media-presentation-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/unnecessary-segment-reference.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-period-level.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-true.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-offset.mpd: valid
-  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-producer-reference-time.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-chunked-minimal.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/connectivity-addressing-differs.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/connectivity-and-continuity.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/connectivity-period-unknown.mpd: valid
