@@ -1,12 +1,12 @@
 # Annotations of the Part 2 requirement inventory, one line per identifier, tab separated:
 # id  source  classification  topic  testability  disposition  depends_on  contradicts  rationale
-# source: tm#anchor (DASH-IF Timing Model 6202416), v43 (IOP v4.3), r8 (LL CR r8), dash (restates ISO/IEC 23009-1; text not checked), none
+# source: tm#anchor (DASH-IF Timing Model 6202416), v43 (IOP v4.3), r8 (LL CR r8), l2v#anchor (live2vod 5618939), dash (restates ISO/IEC 23009-1; text not checked), ed#direction/item (editor-resolved, 2026-12-24), open#item (interim rule, open question), none
 # classification: migrated | restriction | restates-dash | new-proposal | unsupported
 # testability: mpd | mpd-dynamic | media | client | not-testable
 # disposition: keep | editorial | informative | replace | delete | wg
 # Applied by `requirements_inventory.py part02 annotate`; values here win over the YAML.
 P2-R001	none	unsupported	general	not-testable	editorial	-	-	Modal keyword inside a definition; a definition states what something is, not a requirement.
-P2-R002	none	new-proposal	T8	mpd	wg	part01	-	Plausible IOP principle, but "when the part or profile requires" is circular; which parts require CMAF is a WG decision (Part 1 architecture; D-P2-08).
+P2-R002	ed#A/D-P2-08	migrated	T8	mpd	keep	part01	-	Editor direction A (2026-12-24), D-P2-08 Q1 option (a): CMAF-compliant tracks unless an exception of cmaf-exceptions applies; container compliance sufficient, media profiles from Parts 7-9.
 P2-R003	none	unsupported	T8	not-testable	informative	-	-	List of mapping goals; no testable criterion.
 P2-R004	dash	restates-dash	general	mpd	keep	-	-	Conformance to ISO/IEC 23009-1 is the IOP baseline; schema validation covers part of it.
 P2-R005	none	unsupported	general	not-testable	informative	-	-	Goal statement; each item is covered by specific rules elsewhere.
@@ -16,34 +16,34 @@ P2-R008	tm#period-timing	migrated	T5	not-testable	keep	part05	T5	Timing Model pr
 P2-R009	tm#period-timing	migrated	T4	client	keep	part05	-	Timing Model; permission for clients.
 P2-R010	tm#period-timing	migrated	general	mpd	keep	-	-	Timing Model; MPD check P2_PERIOD_ZERO_DURATION.
 P2-R011	tm#period-timing	migrated	general	client	keep	-	-	Timing Model; client test needed (Part 12).
-P2-R012	tm#timing-period-static	restriction	general	mpd	keep	part03	-	Timing Model restriction: last Period needs @duration even when @mediaPresentationDuration is present (stricter than DASH; check against ISO).
+P2-R012	l2v#static-mpd	migrated	general	mpd	keep	part03	-	Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: last static Period duration by Period@duration or MPD@mediaPresentationDuration; Timing Model required Period@duration (difference listed in timing-model-differences). Validator P2_STATIC_LAST_PERIOD_DURATION.
 P2-R013	tm#timing-period-dynamic	migrated	general	mpd	keep	part04	-	Timing Model.
 P2-R014	tm#timing-period-dynamic	migrated	general	mpd	keep	part04	-	Timing Model.
 P2-R015	tm#timing-and-presentation-types	migrated	general	mpd	keep	-	-	Timing Model.
 P2-R016	tm#timing-and-presentation-types	migrated	general	mpd	keep	-	-	Timing Model; checkable when all Period durations are known.
-P2-R017	tm#timing-and-presentation-types	restriction	general	client	keep	-	-	Timing Model client rule.
+P2-R017	l2v#static-mpd	migrated	general	client	keep	-	-	Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: duration of a last Period without @duration derived from MPD@mediaPresentationDuration.
 P2-R018	tm#timing-sampletimeline	migrated	T7	media	keep	-	-	Timing Model (CMAF switching set alignment); checkable on segments.
 P2-R019	tm#timing-sampletimeline	migrated	T7	mpd	keep	-	-	Timing Model.
 P2-R020	tm#timing-sampletimeline	restriction	T7	mpd	keep	-	-	Timing Model restriction: @timescale mandatory (DASH default is 1). Validator P2_TIMESCALE_MISSING.
 P2-R021	tm#timing-sampletimeline	migrated	T7	mpd	keep	-	-	Timing Model.
-P2-R022	tm#necessary-references-static	restriction	T3	mpd	keep	part03	T3	Timing Model: no gaps in static presentations. Contradicted by P2-R122/R123.
-P2-R023	tm#necessary-references-dynamic	restriction	T3	mpd-dynamic	keep	part04	T3	Timing Model: no gaps in the time shift buffer. Contradicted by P2-R122/R123.
+P2-R022	ed#C/D-P2-03	restriction	T3	mpd	keep	part03	T3	Editor direction C (2026-12-24), D-P2-03: Timing Model coverage rule with the exception of signalled gaps; validator P2_TIMELINE_PERIOD_NOT_COVERED (warning) and P2_GAP_FREE_VIOLATION.
+P2-R023	ed#C/D-P2-03	restriction	T3	mpd-dynamic	keep	part04	T3	Editor direction C (2026-12-24), D-P2-03: Timing Model coverage rule with the exception of signalled gaps.
 P2-R024	tm#no-clock-drift	migrated	T2	media	keep	part04	-	Timing Model; testable over a long live run.
 P2-R025	tm#clock-drift-ugly-hacks	migrated	T2	not-testable	keep	part04	-	Timing Model (wording adapted).
-P2-R026	tm#clock-sync	restriction	T2	mpd	wg	part04	T2	Timing Model and r8 require UTCTiming; Part 4 (from v4.3) says "should" and has rules for MPDs without it. WG decision D-P2-02.
-P2-R027	tm#clock-sync	migrated	T2	client	wg	part04	T2	Timing Model; Timing Model; PC-P2-02 restores the full warning condition of the Timing Model. Part 4 client text conflicts (D-P2-02).
-P2-R028	tm#clock-sync	restriction	T2	client	wg	part04	T2	Timing Model forbids default time sources; Part 4 tells clients to use the system clock if no UTCTiming. WG decision D-P2-02.
+P2-R026	tm#clock-sync	restriction	T2	mpd	keep	part04	T2	Editor direction E (2026-12-24), D-P2-02 option (a): UTCTiming is a shall for dynamic MPDs (Timing Model, r8); Part 4 aligns (handoff-p2-to-p4).
+P2-R027	tm#clock-sync	migrated	T2	client	keep	part04	T2	Editor direction E (2026-12-24), D-P2-02: Timing Model client rule with the full warning condition.
+P2-R028	tm#clock-sync	restriction	T2	client	keep	part04	T2	Editor direction E (2026-12-24), D-P2-02: no default time source (Timing Model); Part 4 client system-clock fallback to be removed (handoff-p2-to-p4).
 P2-R029	none	unsupported	general	mpd	informative	part07;part08;part09	-	Unbounded "sufficient" list; media parts define the actual signalling.
 P2-R030	v43	migrated	general	media	keep	part07;part08	-	v4.3 Adaptation Set principle (wording not matched); media parts define switching.
 P2-R031	tm#addressing	migrated	T7	mpd	keep	-	-	Timing Model; needs a validator check.
 P2-R032	tm#addressing	migrated	T7	mpd	keep	-	-	Timing Model.
-P2-R033	tm#addressing	migrated	T7	not-testable	informative	-	-	Timing Model guidance ("you should choose").
+P2-R033	tm#addressing	migrated	T7	not-testable	keep	-	-	Timing Model guidance ("you SHOULD choose"); kept as a recommendation by editor direction B.
 P2-R034	tm#addressing	migrated	T7	not-testable	keep	-	-	Timing Model.
 P2-R035	dash	restates-dash	T7	mpd	keep	-	-	Restates DASH; schema validation.
 P2-R036	tm#addressing-indexed	restriction	T7	media	keep	part03	-	Timing Model: no multiplexed Representations.
 P2-R037	tm#addressing-indexed	migrated	T7	mpd	keep	part03	-	Timing Model; needs a validator check.
 P2-R038	tm#addressing-indexed	restriction	T7	mpd	keep	part03	-	Timing Model; needs a validator check.
-P2-R039	tm#addressing-indexed	migrated	T7	media	editorial	part03	-	Timing Model text names the `tkhd` box, which has no timescale field; IOP v4.3 names the Media Header Box (`mdhd`). Editorial correction.
+P2-R039	ed#A/D-P2-12	migrated	T7	media	keep	part03	-	Editor direction A (2026-12-24), D-P2-12 Q2: Media Header Box (mdhd) confirmed; the Timing Model names tkhd, which has no timescale (timing-model-differences).
 P2-R040	tm#addressing-indexed	migrated	T7	mpd	editorial	part03	-	Timing Model; RFC 7233 is obsoleted by RFC 9110 (editorial).
 P2-R041	tm#addressing-indexed	restriction	T7	mpd	keep	part03	-	Timing Model restriction; needs a validator check.
 P2-R042	tm#addressing-explicit	migrated	T7	mpd	keep	-	-	Timing Model; validator only warns for @media and does not check @initialization.
@@ -56,10 +56,10 @@ P2-R048	tm#addressing-simple	migrated	T7	mpd	keep	-	-	Timing Model.
 P2-R049	none	unsupported	T7	mpd	editorial	-	-	Not in the Timing Model; restates the meaning of @eptDelta, which is not a requirement. @eptDelta first appears in the 4th-edition schema.
 P2-R050	tm#addressing-simple	migrated	T7	mpd	keep	-	-	Timing Model.
 P2-R051	none	unsupported	T7	not-testable	informative	part04	-	Permission without content.
-P2-R052	none	new-proposal	T7	media	keep	-	-	Plausible (sidx consistent with media); testable on segments.
+P2-R052	ed#A/draft	new-proposal	T7	media	keep	-	-	Editor direction A (2026-12-24): draft text kept by the editor. Plausible (sidx consistent with media); testable on segments.
 P2-R053	none	new-proposal	T3	media	replace	-	T3	Vague; superseded by the rules on necessary segment references and gaps (proposal PC-P2-03).
 P2-R054	none	unsupported	T8	not-testable	informative	-	-	Goal statement.
-P2-R055	none	new-proposal	T8	media	keep	-	-	Plausible and testable in principle (switching sets vs. signalling).
+P2-R055	ed#A/draft	new-proposal	T8	media	keep	-	-	Editor direction A (2026-12-24): draft text kept by the editor. Plausible and testable in principle (switching sets vs. signalling).
 P2-R056	none	unsupported	T4	not-testable	replace	part05	T4	Not in the Timing Model; replaced by the Timing Model connectivity rules (PC-P2-04).
 P2-R057	none	unsupported	T4	media	replace	part05	T4	Contradicts the Timing Model: sample timelines of period-connected Adaptation Sets may be discontinuous (PC-P2-04).
 P2-R058	none	unsupported	T4	not-testable	replace	part05	T4	Imprecise; connectivity means functionally equivalent Initialization Segments (PC-P2-04).
@@ -109,17 +109,17 @@ P2-R101	none	unsupported	T6	media	replace	part05	T6	PC-P2-06.
 P2-R102	none	unsupported	T5	media	replace	part05	T5	PC-P2-05.
 P2-R103	none	unsupported	T6	not-testable	informative	-	-	Advice list.
 P2-R104	none	new-proposal	T5	media	delete	part05	-	Retired after review S-03: contradicted PC-P2-04 to PC-P2-06 (D-P2-06).
-P2-R105	none	new-proposal	T5	media	wg	part05	-	As P2-R104.
-P2-R106	v43	new-proposal	general	mpd	wg	part01;part05	-	v4.3 had profile identifiers; whether IOP v5 keeps them is open (D-P2-10).
-P2-R107	none	new-proposal	general	client	wg	part01;part05	-	As P2-R106.
+P2-R105	ed#C/D-P2-04	new-proposal	T5	media	keep	part05	-	Editor direction C (2026-12-24): Good Multi-Period CMAF Content defined by the Period rules of this part; no blanket RAP restriction.
+P2-R106	ed#F/D-P2-10	restriction	general	mpd	keep	part01;part05	-	Editor directions C and F (2026-12-24), D-P2-10: identifiers in MPD@profiles or Adaptation Set/Representation @profiles; Period@profiles does not exist in the schema; mixed on-demand per Adaptation Set (Part 3).
+P2-R107	ed#F/D-P2-10	new-proposal	general	client	keep	part01;part05	-	Editor direction F (2026-12-24), D-P2-10: clients that claim a profile support its multi-Period rules.
 P2-R108	dash	restates-dash	general	media	keep	-	-	Restates DASH @bandwidth; validator checks only the format.
-P2-R109	none	new-proposal	general	not-testable	informative	-	-	Advice.
-P2-R110	none	new-proposal	general	mpd	keep	part03	-	Permission.
+P2-R109	ed#A/draft	new-proposal	general	not-testable	keep	-	-	Editor direction A (2026-12-24): draft text kept by the editor. Advice.
+P2-R110	ed#A/draft	new-proposal	general	mpd	keep	part03	-	Editor direction A (2026-12-24): draft text kept by the editor. Permission.
 P2-R111	dash	restates-dash	general	mpd	keep	part03	-	Definition of a static service.
 P2-R112	dash	restates-dash	general	mpd	keep	part03	-	Covered by P2-R012.
 P2-R113	v43	restriction	general	mpd	keep	part03	-	v4.3 static rule; needs a validator check.
-P2-R114	none	new-proposal	general	mpd	wg	part03	-	Part 3 question #81 ("should not" or "shall not").
-P2-R115	none	new-proposal	general	client	keep	part03	-	Plausible client robustness rule.
+P2-R114	l2v#static-mpd	migrated	general	mpd	keep	part03	-	Editor direction F (2026-12-24): DASHIF-LIVE2VOD says @timeShiftBufferDepth and @minimumUpdatePeriod should not be present in a static MPD; Part 3 question #81 closed with should not.
+P2-R115	ed#A/draft	new-proposal	general	client	keep	part03	-	Editor direction A (2026-12-24): draft text kept by the editor. Plausible client robustness rule.
 P2-R116	none	unsupported	general	not-testable	informative	part04	-	"segment-based signalling for MPD validity" refers to Part 4 in-band events; not a requirement here.
 P2-R117	tm#timing-mpd-updates	migrated	general	mpd-dynamic	keep	part04	-	Consistent with the Timing Model update rules (wording not matched); testable over updates.
 P2-R118	dash	restates-dash	general	mpd	keep	part04	-	Permission.
@@ -128,40 +128,85 @@ P2-R120	dash	restates-dash	general	mpd	keep	-	-	Restates DASH; issue #43 asks fo
 P2-R121	dash	restates-dash	general	client	keep	-	-	Permission; issue #43.
 P2-R122	none	unsupported	T3	not-testable	replace	-	T3	Contradicts P2-R022/R023/R126/R133 (PC-P2-03).
 P2-R123	none	unsupported	T3	mpd	replace	-	T3	Contradicts P2-R022/R023 (PC-P2-03).
-P2-R124	none	new-proposal	T3	client	keep	-	-	Plausible client rule; consistent with the Timing Model availability rules.
-P2-R125	none	unsupported	general	not-testable	informative	part07;part08;part09;part10	-	Principles; media parts define descriptors.
-P2-R126	tm#missing-segments	restriction	T3	mpd-dynamic	keep	part04	-	Timing Model.
-P2-R127	tm#missing-segments	migrated	T3	not-testable	keep	part04	-	Timing Model.
+P2-R124	ed#A/draft	new-proposal	T3	client	keep	-	-	Editor direction C (2026-12-24): client rule kept in gap-client-behaviour.
+P2-R125	ed#A/draft	unsupported	general	not-testable	keep	part07;part08;part09;part10	-	Editor direction A (2026-12-24): draft text kept by the editor. Principles; media parts define descriptors.
+P2-R126	ed#C/D-P2-03	restriction	T3	mpd-dynamic	keep	part04	-	Editor direction C (2026-12-24), D-P2-03: missing segments forbidden; signalled gaps are not missing segments.
+P2-R127	ed#C/D-P2-03	migrated	T3	not-testable	keep	part04	-	Editor direction C (2026-12-24), D-P2-03: Period split, or a signalled gap outside the gap-free constraint set.
 P2-R128	tm#missing-segments	migrated	T3	media	keep	part04	-	Timing Model.
-P2-R129	tm#standalone-text-timing	migrated	general	media	wg	part09;part01	G	Timing Model; published Part 1 (5.4.9) says Part 9 does not cover stand-alone text files (D-P2-09).
-P2-R130	tm#standalone-text-timing	migrated	general	mpd	wg	part09	G	As P2-R129.
+P2-R129	tm#standalone-text-timing	migrated	general	media	keep	part09;part01	G	Editor direction A (2026-12-24), D-P2-09 option (a): kept in Part 2 as a listed CMAF exception (cmaf-exceptions); Part 9 does not permit sidecar files.
+P2-R130	tm#standalone-text-timing	migrated	general	mpd	keep	part09	G	Editor direction A (2026-12-24), D-P2-09 option (a): as P2-R129. Validator P2_STANDALONE_TEXT_PTO_PRESENT.
 P2-R131	tm#timing-nonos	restriction	T7	mpd	keep	-	-	Timing Model; validator checks the wrong element (MPD instead of SegmentBase/SegmentTemplate).
-P2-R132	r8#9.X.4.5-item5	restriction	T1	mpd	wg	part04	T1	Timing Model forbids it (21-Timing timing-nonos); r8 9.X.4.5 item 5 requires it (false) for Low-Latency Chunked Adaptation Sets. PC-P2-01 makes the exception self-contained and names the schema elements (SegmentTemplate, BaseURL); Part 4 lacks the r8 rules (D-P2-01).
+P2-R132	r8#9.X.4.5-item5	restriction	T1	mpd	replace	part04	T1	Timing Model forbids it (21-Timing timing-nonos); r8 9.X.4.5 item 5 requires it (false) for Low-Latency Chunked Adaptation Sets. PC-P2-01 makes the exception self-contained and names the schema elements (SegmentTemplate, BaseURL); Part 4 lacks the r8 rules (D-P2-01).
 P2-R133	tm#timing-nonos	restriction	T3	mpd	keep	part04	-	Timing Model.
-P2-R134	tm#timescale-constraints	restriction	T7	mpd-dynamic	editorial	-	-	Timing Model; the value written for 2^53 is 2^53-1 (editorial).
+P2-R134	ed#A/D-P2-12	restriction	T7	mpd-dynamic	keep	-	-	Editor direction A (2026-12-24), D-P2-12 Q2: 2^53 - 1 confirmed (largest safe ECMAScript integer).
 P2-R135	tm#xml-duration-constraints	migrated	T7	mpd	keep	-	-	Timing Model.
 P2-R136	tm#xml-duration-constraints	restriction	T7	mpd	keep	-	-	Timing Model; validator checks only some attributes.
-P2-R137	tm#clock-sync	migrated	T2	mpd	wg	part04	T2	PC-P2-02: the Timing Model list of four schemes. Part 4 lists six schemes and makes UTCTiming a should (D-P2-02).
-P2-R138	tm#addressing	restriction	T7	mpd	wg	-	-	PC-P2-07: Timing Model rule not carried over into the draft (D-P2-07).
-P2-R139	tm#addressing	migrated	T7	client	wg	-	-	PC-P2-07: Timing Model (D-P2-07).
-P2-R140	tm#addressing	restriction	T7	mpd	wg	part05	-	PC-P2-07: Timing Model (D-P2-07); checkable across Periods with the connectivity descriptor.
-P2-R141	tm#addressing-explicit	restates-dash	T7	mpd	wg	-	-	PC-P2-07: Timing Model, restating DASH (D-P2-07).
-P2-R142	tm#addressing-explicit	restriction	T7	mpd	wg	-	-	PC-P2-07: Timing Model forbids S@n (3rd edition via 2nd Amd 1 in the schema) (D-P2-07).
-P2-R143	tm#addressing-explicit	restriction	T7	mpd	wg	-	-	PC-P2-07: Timing Model; @eptDelta first in the 4th-edition schema (D-P2-07).
-P2-R144	tm#addressing-explicit	restriction	T7	mpd-dynamic	wg	part04	-	PC-P2-07: Timing Model MPD update rule for S elements; testable by comparing MPD updates (D-P2-07).
-P2-R145	tm#addressing-simple-inaccuracy	restriction	T7	media	wg	-	-	PC-P2-07: Timing Model (simple addressing inaccuracy) (D-P2-07).
+P2-R137	tm#clock-sync	migrated	T2	mpd	keep	part04	T2	PC-P2-02 accepted by editor direction E (2026-12-24). The Timing Model list of four schemes. Part 4 lists six schemes and makes UTCTiming a should (D-P2-02).
+P2-R138	tm#addressing	restriction	T7	mpd	keep	-	-	PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model rule not carried over into the draft (D-P2-07).
+P2-R139	tm#addressing	migrated	T7	client	keep	-	-	PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model (D-P2-07).
+P2-R140	tm#addressing	restriction	T7	mpd	keep	part05	-	PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model (D-P2-07); checkable across Periods with the connectivity descriptor.
+P2-R141	tm#addressing-explicit	restates-dash	T7	mpd	keep	-	-	PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model, restating DASH (D-P2-07).
+P2-R142	tm#addressing-explicit	restriction	T7	mpd	keep	-	-	PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model forbids S@n (3rd edition via 2nd Amd 1 in the schema) (D-P2-07).
+P2-R143	tm#addressing-explicit	restriction	T7	mpd	keep	-	-	PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model; @eptDelta first in the 4th-edition schema (D-P2-07).
+P2-R144	tm#addressing-explicit	restriction	T7	mpd-dynamic	keep	part04	-	PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model MPD update rule for S elements; testable by comparing MPD updates (D-P2-07).
+P2-R145	tm#addressing-simple-inaccuracy	restriction	T7	media	keep	-	-	PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model (simple addressing inaccuracy) (D-P2-07).
 P2-R146	tm#timing-mediasegment	migrated	T3	media	delete	-	-	Retired after review S-04: a statement of fact about CMAF was turned into a requirement; replaced by P2-R160 (D-P2-03).
-P2-R147	tm#timing-connectivity	restriction	T4	mpd	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
-P2-R148	tm#timing-connectivity	migrated	T4	mpd	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
-P2-R149	tm#timing-connectivity	migrated	T4	mpd	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
-P2-R150	tm#timing-connectivity	migrated	T4	media	wg	part05	-	PC-P2-04: Timing Model; testable by comparing Initialization Segments (D-P2-04).
-P2-R151	tm#timing-connectivity	migrated	T4	media	wg	part05	-	PC-P2-04: Timing Model; replaces P2-R057/R064 (D-P2-04).
-P2-R152	tm#connectivity-duplicates	migrated	T4	client	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
-P2-R153	tm#connectivity-duplicates	migrated	T4	client	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
-P2-R154	tm#connectivity-duplicates	migrated	T4	client	wg	part05	-	PC-P2-04: Timing Model (D-P2-04).
-P2-R155	tm#timing-period-representation-alignment	migrated	T5	client	wg	part05	-	PC-P2-05: Timing Model (D-P2-05).
-P2-R156	tm#timing-period-representation-alignment	migrated	T5	client	wg	part05	-	PC-P2-05: Timing Model (D-P2-05).
-P2-R157	tm#timing-period-representation-alignment	migrated	T5	client	wg	part04	-	PC-P2-05: Timing Model (D-P2-05).
-P2-R158	none	new-proposal	T5	media	wg	part05	T5	PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102 (D-P2-05).
-P2-R159	r8#9.X.4.2	new-proposal	T2	mpd	wg	part04	-	PC-P2-02: http-ntp for low-latency services only, as in the r8 scheme list; IOP v4.3 notes NTP clients may be non-trivial in browsers; dash.js and shaka do not implement it (D-P2-02).
-P2-R160	tm#timing-segment-references	migrated	T3	mpd	keep	-	-	PC-P2-03 after review S-04: Timing Model rule on segment references, verbatim (D-P2-03).
+P2-R147	tm#timing-connectivity	restriction	T4	mpd	keep	part05	-	PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
+P2-R148	tm#timing-connectivity	migrated	T4	mpd	keep	part05	-	PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
+P2-R149	tm#timing-connectivity	migrated	T4	mpd	keep	part05	-	PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
+P2-R150	tm#timing-connectivity	migrated	T4	media	keep	part05	-	PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model; testable by comparing Initialization Segments (D-P2-04).
+P2-R151	tm#timing-connectivity	migrated	T4	media	keep	part05	-	PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model; replaces P2-R057/R064 (D-P2-04).
+P2-R152	tm#connectivity-duplicates	migrated	T4	client	keep	part05	-	PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
+P2-R153	tm#connectivity-duplicates	migrated	T4	client	keep	part05	-	PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
+P2-R154	tm#connectivity-duplicates	migrated	T4	client	keep	part05	-	PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
+P2-R155	tm#timing-period-representation-alignment	migrated	T5	client	keep	part05	-	PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
+P2-R156	tm#timing-period-representation-alignment	migrated	T5	client	keep	part05	-	PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
+P2-R157	tm#timing-period-representation-alignment	migrated	T5	client	keep	part04	-	PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
+P2-R158	none	new-proposal	T5	media	delete	part05	T5	PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102 (D-P2-05).
+P2-R159	r8#9.X.4.2	new-proposal	T2	mpd	keep	part04	-	PC-P2-02 accepted by editor direction E (2026-12-24): http-ntp for low-latency services only (r8 scheme list); IOP v4.3 notes NTP clients can be non-trivial in browsers.
+P2-R160	tm#timing-segment-references	migrated	T3	mpd	keep	-	-	PC-P2-03 accepted in part by editor direction C (2026-12-24): the Timing Model overlap prohibition is kept; gaps are permitted when signalled (P2-R198).
+P2-R161	tm#timing-sampletimeline	migrated	T7	media	keep	-	-	Editor direction A: Timing Model statement on sample timeline wrap-around (a new Period is started).
+P2-R162	tm#timing-mediasegment	migrated	T7	media	keep	-	-	Editor direction A: Timing Model media segment content rule, with the simple addressing exception.
+P2-R163	tm#unnecessary-segment-references	migrated	T7	mpd	keep	-	-	Editor direction A: Timing Model statement 18 (coverage table); validator P2_UNNECESSARY_SEGMENT_REFERENCE for static explicit addressing.
+P2-R164	tm#unnecessary-segment-references	migrated	T7	mpd-dynamic	keep	part04	-	Editor direction A: Timing Model statement 19; removal constraints in Part 4.
+P2-R165	ed#E/PC-P2-02	restriction	T2	mpd	keep	part04	-	Editor direction E (2026-12-24): UTCTiming rules also apply inside ProducerReferenceTime (open point of PC-P2-02 closed; Part 13 review). Validator P2_UTCTIMING_SCHEME_INVALID.
+P2-R166	tm#timing-availability	migrated	T1	client	keep	part04	-	Editor direction D: Timing Model availability rule (client permission).
+P2-R167	tm#timing-availability	migrated	T1	client	keep	part04	-	Editor direction D: Timing Model availability rule.
+P2-R168	tm#timing-availability	migrated	T1	client	keep	part04	-	Editor direction D: Timing Model robustness rule.
+P2-R169	tm#timing-availability	restriction	T1	mpd	keep	part04	-	Editor direction D: Timing Model statement 41 (no availability attributes on Representation level); validator P2_AVAILABILITY_REPRESENTATION_LEVEL; resolves the Part 4 r8 Issue (handoff).
+P2-R170	ed#D/static	new-proposal	T1	mpd	keep	part03	-	Editor direction D (2026-12-24): availability attributes have no use in a static MPD; validator P2_STATIC_AVAILABILITY_ATTRIBUTE (warning).
+P2-R171	ed#D/#41	restriction	T1	mpd	keep	part04	-	Editor direction D (2026-12-24), issue #41 option (iii): one @availabilityTimeOffset per path, so the MPEG-DASH addition and the lowest-level override agree; implementation evidence: shaka sums, dash.js takes the deepest level. Validator P2_AVAILABILITY_TIME_OFFSET_MULTIPLE.
+P2-R172	ed#D/D-P2-01	restriction	T1	mpd	keep	part04	-	Editor direction D (2026-12-24), D-P2-01: @availabilityTimeComplete only together with @availabilityTimeOffset on the same element (r8 9.X.4.5 item 5 places both on the chunked Adaptation Set). Validator P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE.
+P2-R173	ed#D/D-P2-01	restriction	T1	mpd	keep	part04	-	Editor direction D (2026-12-24), D-P2-01: false only with a positive finite effective offset (chunked availability). Validator P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE.
+P2-R174	ed#D/D-P2-01	new-proposal	T1	mpd	keep	-	-	Editor direction D (2026-12-24): true is the MPEG-DASH default. Validator P2_AVAILABILITY_TIME_COMPLETE_TRUE (warning).
+P2-R175	ed#E/D-T-01	restriction	T2	mpd	keep	part04	-	Editor direction E (2026-12-24), D-T-01 option 1 (register I-3): AS level or every Representation with the same mapping. Validators P2_PRFT_LEVEL, P2_PRFT_MAPPING_DIFFERS (warning; tolerance 1 ms in the validator).
+P2-R176	ed#E/D-T-01a	restriction	T2	mpd	keep	part04	-	Editor direction E (2026-12-24), D-T-01a option C: no conflicting same-@type mappings. Validator P2_PRFT_MAPPING_DIFFERS (warning).
+P2-R177	ed#E/D-T-02	restriction	T2	mpd	keep	part04	-	Editor direction E (2026-12-24), D-T-02 option B: at most one PRFT per @type and level, so the box linkage is unique. Validator P2_PRFT_TYPE_DUPLICATE.
+P2-R178	ed#E/D-T-02	restriction	T2	mpd	keep	part04	-	Editor direction E (2026-12-24), D-T-02: @id unique in the MPD (Conformance Software). Validator P2_PRFT_ID_DUPLICATE.
+P2-R179	ed#E/D-T-06	restriction	T2	mpd	keep	part04	-	Editor direction E (2026-12-24), D-T-06 option A: @wallClockTime as xs:dateTime with a time zone (UTC instant). Validator P2_PRFT_WALLCLOCK_FORMAT.
+P2-R180	ed#E/D-T-03	restriction	T2	media	keep	part04	-	Editor direction E (2026-12-24), D-T-03 option A: offsets in seconds, MPD and box mapping consistent within one sample duration (cross check, Part 12).
+P2-R181	ed#E/D-T-04	new-proposal	T2	mpd	keep	part04	-	Editor direction E (2026-12-24), D-T-04 option B: anchor at the Period start is a should; replaces the proposed Part 4 shall (P4-R098). Validator P2_PRFT_PRESENTATION_TIME_NOT_PTO (warning).
+P2-R182	ed#E/D-T-07	restriction	T2	media	keep	part04	-	Editor direction E (2026-12-24), D-T-07 option A: prft media_time non-negative, version 1 when 2^32 can be reached (segment check, Part 12).
+P2-R183	open#D-T-05	new-proposal	T2	media	keep	part04	-	Editor direction E (2026-12-24): interim rule for the open question D-T-05 (edit list and prft media_time), applied to every Representation with producer reference times. Part 12 reports both readings.
+P2-R184	tm#addressing	restriction	T7	mpd	keep	-	-	Editor direction B (2026-12-24): SegmentList named explicitly (Timing Model defines three modes; DVB-DASH excludes Period.SegmentList); Part 13 review. Validator P2_ADDRESSING_MODE_UNDEFINED.
+P2-R185	ed#B/D-P2-07	restriction	T7	mpd	keep	part05	-	Editor direction B (2026-12-24), open point of D-P2-07: later-edition features not used unless another part permits them (Part 5 permits @pdDelta). No client support evidence. Validator P2_ADDRESSING_FEATURE_NOT_PERMITTED.
+P2-R186	ed#B/inheritance	restriction	T7	mpd	keep	-	-	Editor direction B (2026-12-24): one kind of segment information per Representation. Validator P2_SEGMENT_INFO_MIXED.
+P2-R187	ed#B/inheritance	restriction	T7	mpd	keep	-	-	Editor direction B (2026-12-24): one SegmentTimeline per Representation. Validator P2_SEGMENT_TIMELINE_MULTIPLE.
+P2-R188	ed#B/template-variables	restriction	T7	mpd	delete	-	part04	Retired: Part 4 uses $Time$ and $Number$ together (r8).
+P2-R189	dash	restates-dash	T7	mpd	keep	-	-	Editor direction B (2026-12-24): restates the ISO/IEC 23009-1 rule for @initialization templates (text not checked). Validator P2_INIT_TEMPLATE_VARIABLE.
+P2-R190	ed#B/template-variables	new-proposal	T7	mpd	keep	-	-	Editor direction B (2026-12-24): $Time$ with simple addressing depends on @eptDelta (Timing Model) and on client rounding. Validator P2_SIMPLE_TIME_ADDRESSING (warning).
+P2-R191	dash	restates-dash	T7	mpd	keep	-	-	Editor direction B (2026-12-24): restates the meaning of MPD@maxSegmentDuration (text not checked). Validator P2_SEGMENT_DURATION_EXCEEDS_MAX.
+P2-R192	tm#addressing-indexed-indexstructure	migrated	T7	media	keep	part03	-	Editor direction A: Timing Model statement 111 (single sidx).
+P2-R193	tm#addressing-indexed-indexstructure	migrated	T7	media	keep	part03	-	Editor direction A: Timing Model statement 112 (sidx field values); SAP_type wording resolves Timing Model issue 235 editorially.
+P2-R194	tm#addressing-simple-inaccuracy	migrated	T7	media	keep	part04	-	Editor direction B: Timing Model statement 125 (permitted inaccuracy).
+P2-R195	tm#addressing-simple-inaccuracy	migrated	T7	media	keep	part04	-	Editor direction B, Part 4 question P4 option (i): the 50 % limit is normative in Part 2 (Timing Model statement 126); P4-R102 refers to it.
+P2-R196	ed#F/D-P3-10	migrated	T7	client	keep	part03	-	Editor direction F (2026-12-24), D-P3-10: client synchronization rule moved from Part 3 to Part 2 (handoff-p2-to-p3).
+P2-R197	dash	restates-dash	general	mpd	keep	part03	-	Editor direction C with DASHIF-LIVE2VOD: @availabilityStartTime may be kept in a static MPD (text not checked).
+P2-R198	ed#C/D-P2-03	new-proposal	T3	mpd	keep	part03;part04	-	Editor direction C (2026-12-24), D-P2-03 option (b): signalled gaps permitted (IOP v4.3 4.11, DASHIF-LIVE2VOD). Validators P2_TIMELINE_GAP and P2_TIMELINE_PERIOD_NOT_COVERED (warnings).
+P2-R199	ed#C/D-P2-03	new-proposal	T3	client	keep	part04	-	Editor direction C (2026-12-24): client behaviour for signalled gaps (open point of D-P2-03).
+P2-R200	v43	migrated	T3	client	keep	part04	-	Editor direction C (2026-12-24): IOP v4.3 4.11.5.3 (look for alternative Representations) and DASHIF-LIVE2VOD client guidance.
+P2-R201	v43	migrated	T3	client	keep	part04	-	Editor direction C (2026-12-24): IOP v4.3 4.11.5.3 (conceal), advance the timeline through the gap.
+P2-R202	ed#C/gap-free	new-proposal	T3	mpd	keep	part01	-	Editor direction C (2026-12-24): gap-free constraint set; existing identifiers evaluated (gap-free-constraints note); identifier to be catalogued. Validator P2_GAP_FREE_VIOLATION.
+P2-R203	ed#C/gap-free	restriction	T3	mpd	keep	-	-	Editor direction C (2026-12-24): the Timing Model coverage rule without the gap exception. Validator P2_GAP_FREE_VIOLATION.
+P2-R204	ed#C/D-P2-03	new-proposal	T3	client	keep	part04	-	Editor direction C (2026-12-24): missing media handled like a signalled gap after retry and BaseURL fallback (IOP v4.3 robustness).
+P2-R205	ed#A/content-component	restriction	T8	mpd	keep	-	-	Editor direction A (2026-12-24): ContentComponent exclusion stated once for all addressing modes (Part 13 review). Validator P2_CONTENT_COMPONENT_PRESENT.

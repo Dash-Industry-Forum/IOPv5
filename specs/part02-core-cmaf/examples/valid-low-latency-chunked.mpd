@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Part 2 example: Low-Latency Chunked Adaptation Set (Part 4), with ServiceDescription/Latency and
-     ProducerReferenceTime. The exception of Part 2 permits @availabilityTimeComplete="false" on the
-     SegmentTemplate together with a positive @availabilityTimeOffset; http-ntp is permitted in low-latency services. -->
+     ProducerReferenceTime. Part 2 (availability-time-complete) permits @availabilityTimeComplete="false" on the
+     SegmentTemplate that also gives a positive, finite @availabilityTimeOffset; http-ntp is permitted in low-latency services. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
      availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
      timeShiftBufferDepth="PT30S" minBufferTime="PT1S">

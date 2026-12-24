@@ -6,8 +6,12 @@
   - dashif-iop-v4-3#74..#90 (on-demand/live-profile and multi-period basics)
   - dashif-iop-v4-3#192..#206, #242..#247 (period/adaptation-set carry-over)
   - iso-iec-23009-1-2026 and iso-iec-23000-19-2024 as normative baselines
-  This is intentionally a consolidated working draft with Issues marking topics
-  that still need editorial or technical closure.
+  - DASH-IF Timing Model (Guidelines-TimingModel @6202416), incorporated by
+    editor direction A (2026-12-24); see docs/editor-candidate/timing-model-migration.md
+  - DASH-IF "Conversion of Live Services to VoD" (DASH-IF-IOP live2vod @5618939)
+  - Low-latency modes change request r8 (source status: see Part 4)
+  Revision 0.3 implements the IOPv5 editor directions A to H of 2026-12-24.
+  Remaining Issues are genuinely open technical questions.
 -->
 
 # Scope # {#scope}
@@ -17,7 +21,17 @@ CMAF content structures to DASH Media Presentations. It defines the shared DASH
 and CMAF concepts used by the other parts, including the Media Presentation,
 DASH timing model, Segment information, CMAF-to-DASH mappings, multi-Period CMAF
 content, bandwidth signalling, static and dynamic services, MPD updates, MPD and
-Segment locations, and gap handling.
+Segment locations, Segment availability, and gap handling.
+
+This part incorporates the DASH-IF Timing Model [[DASHIF-TIMING]]. It is the
+common technical reference of DASH-IF IOP v5 for the DASH timing model: provisions
+of the Timing Model that apply to all services are specified in this part;
+provisions that apply only to live services are specified in Part 4, which refers
+to this part for the common model. Where this part deliberately differs from the
+Timing Model, the difference is listed in [[#timing-model-differences]]. This part
+also takes over the general provisions of the DASH-IF guideline for the conversion
+of live services to on-demand services [[DASHIF-LIVE2VOD]]; the conversion
+procedure itself is specified in Part 4.
 
 This part is normative for the common structures used by the other IOP v5 parts.
 Media-specific constraints are defined in Parts 7, 8, and 9; live and low-latency
@@ -25,10 +39,10 @@ service constraints are defined in Part 4; on-demand-service constraints are
 defined in Part 3; content protection constraints are defined in Part 6; ad
 insertion and content replacement constraints are defined in Part 5.
 
-Issue: This Part 2 draft is a consolidated migration from the Part 2 working
-draft and v4.3. Several tables and precise formulae from the working draft remain
-to be reconstructed and reviewed against the current edition of ISO/IEC 23009-1
-and ISO/IEC 23000-19. See [[#open-issues]].
+Clause numbers of ISO/IEC 23009-1 cited in this part refer to the edition named in
+the references. Where a clause number has been taken from an earlier edition (for
+example through the Timing Model, which is based on the fourth edition) and has not
+been checked against the cited edition, it is marked "number unchecked".
 
 # References # {#doc-references}
 
@@ -42,6 +56,16 @@ part:
 - ISO/IEC 14496-12, *ISO base media file format* [[!ISOBMFF]].
 - DASH-IF IOP v5 Part 1, *Overview, Architecture and Interfaces*.
 - DASH-IF IOP v5 Part 12, *Conformance and Reference Tools*.
+
+The following documents are sources of this part; their provisions are specified in
+this part and they are cited for background only:
+
+- DASH-IF, *DASH-IF Implementation Guidelines: The DASH Timing Model*
+    [[DASHIF-TIMING]].
+- DASH-IF, *DASH-IF Implementation Guidelines: Conversion of Live Services to VoD*
+    [[DASHIF-LIVE2VOD]].
+- DASH-IF, *Guidelines for Implementation: DASH-IF Interoperability Points*,
+    version 4.3 [[DASHIF-IOP43]].
 
 Note: ETSI TS 103 285 [[DVBDASH]] (the "DVB-DASH" profile) constrains a subset of
 ISO/IEC 23009-1 [[!MPEGDASH]] for DVB IP-based services. Where this part and
@@ -176,22 +200,21 @@ for DASH delivery are:
 - <b>CMAF Track Files</b>, which in practical DASH usage are analogous to
     self-initializing Media Segments or single-file Representations.
 
-A DASH-IF Media Presentation <span class=modal-keyword>shall</span> use CMAF-compliant media tracks when the part
-or profile requires CMAF content. The use of CMAF with DASH is defined by the DASH
+A DASH-IF Media Presentation <span class=modal-keyword>shall</span> use CMAF-compliant media tracks, unless an
+exception listed in [[#cmaf-exceptions]] applies. The use of CMAF with DASH is defined by the DASH
 profile for CMAF content in ISO/IEC 23009-1 [[!MPEGDASH]]; this part adds
 interoperability constraints. A DASH client consumes CMAF media through the
 DASH MPD, not directly through the CMAF content model; therefore the CMAF model
 is mapped into Periods, Adaptation Sets, Representations, Initialization
 Segments, Media Segments, and Subsegments.
 
-Issue: Proposed change PC-P2-08, Working Group decision D-P2-08: which parts and
-profiles require CMAF, and whether the requirement covers the CMAF container only or
-also CMAF media profiles. The DASH-IF Timing Model requires CMAF-compatible
-containers and no conformance to CMAF media profiles. The clause of ISO/IEC 23009-1
-that defines the DASH profile for CMAF content has not been checked against the 2026
-edition. The two sentences on what the mapping preserves (in this clause and in
-[[#segment-time-mapping]]) are informative descriptions; the draft stated them with
-"shall".
+Conformance of the media tracks to the CMAF track and container constraints
+[[!MPEGCMAF]] is sufficient for this part. This part does not require conformance to
+a CMAF media profile. Where a media-specific part (Parts 7, 8 and 9) or a profile
+requires a CMAF media profile or defines further media-specific constraints, those
+requirements apply in addition, as specified in that part. This follows the DASH-IF
+Timing Model, which requires CMAF-compatible containers but no conformance to CMAF
+media profiles [[DASHIF-TIMING]].
 
 ## CMAF to DASH Mapping Considerations ## {#mapping-considerations}
 
@@ -210,16 +233,71 @@ The mapping preserves:
     the list of available Segments; and
 - metadata and content-protection signalling required by the applicable parts.
 
+## Exceptions to the Use of CMAF ## {#cmaf-exceptions}
+
+CMAF is the assumed media format of DASH-IF IOP v5, but its use is not mandatory
+for every media type. This clause lists every case in which IOP v5 content or
+signalling departs from the CMAF assumption of [[#cmaf-structural-model]]; the
+Part 13 feature inventory marks the same cases.
+
+The following are exceptions to the use of CMAF-compliant media tracks:
+
+1. <b>Stand-alone text files</b> (`text-standalone`). Text Adaptation Sets that use a
+    single IMSC1 or WebVTT file per Representation, without segmentation or
+    [[!ISOBMFF]] encapsulation, where a part or profile permits them. The timing rules
+    are specified in [[#standalone-text-timing]]. Part 9 does not currently permit
+    stand-alone ("sidecar") text files; the rules apply to services that use them
+    under another part or profile.
+2. <b>Non-CMAF text profiles</b> (`text-non-cmaf`). The additional text profiles of
+    IOP v4.3 to which Part 9 refers.
+3. <b>Additional audio formats</b> (`audio-non-cmaf`). The audio formats of IOP v4.3
+    without a CMAF media profile that Part 8 lists as additional formats (for example
+    Dolby TrueHD, DTS-HD Lossless, MPEG Surround and MPEG-H 3D Audio `mha1`/`mha2`).
+    Part 8 and the referenced DASH-IF audio amendment specify their packaging; where
+    they are packaged in CMAF-compliant tracks, only the absence of a CMAF media
+    profile is an exception, which this part does not require anyway.
+4. <b>Image Segments</b> (`thumbnails`). Thumbnail and other image Adaptation Sets
+    defined by Part 11, whose Segments are image files (for example JPEG tiles) and
+    not CMAF Segments. The timing and addressing rules of this part apply to such
+    Adaptation Sets as far as they are applicable to Segments without media samples;
+    Part 11 specifies the remaining constraints.
+5. <b>Chunked Adaptation Sets outside the DASH profile for CMAF content</b>
+    (`cmaf-chunked-delivery`). Part 4 specifies where Low-Latency Adaptation Sets are
+    required to conform to the DASH profile for CMAF content of [[!MPEGDASH]] and
+    where legacy chunked Adaptation Sets need not; their media tracks are
+    CMAF-compliant.
+
+An exception permits only the deviation stated for the Adaptation Set concerned; the
+other requirements of this part continue to apply to the MPD and to all other
+Adaptation Sets.
+
+The following are not exceptions but are excluded from DASH-IF IOP v5:
+
+- <b>Multiplexed content</b> (`content-component`). Each Representation carries
+    exactly one CMAF track.
+
+    The <b>ContentComponent</b> element <span class=modal-keyword>shall not</span> be used.
+
+    This applies to all addressing modes; [[#indexed-addressing]] states the
+    corresponding rule for CMAF track files.
+- <b>Other profiles of ISO/IEC 23009-1</b> (`profile-other-iso`), in particular the
+    MPEG-2 TS based profiles, which are outside the CMAF assumption.
+- <b>Non-CMAF video profiles of IOP v4.3</b> (`cmaf-video-profiles`); Part 7 defines
+    only CMAF video media profiles.
+- <b>Identifiers of earlier DASH-IF interoperability points</b>
+    (`profile-dashif-legacy`), which Part 1 (Annex A) lists for reference; they are not
+    redefined by IOP v5, except the mixed on-demand identifier, which Part 3 specifies.
+
 # DASH Media Presentation — Core Functionalities # {#dash-core}
 
 ## DASH-IF Media Presentation ## {#dashif-media-presentation}
 
 A DASH-IF Media Presentation <span class=modal-keyword>shall</span> conform to ISO/IEC 23009-1 [[!MPEGDASH]] and
 the applicable DASH-IF IOP v5 parts. Unless otherwise specified, DASH-IF IOP v5
-uses CMAF media as the segment format baseline. The MPD <span class=modal-keyword>shall</span> provide sufficient
-information for a DASH client to select Adaptation Sets, choose Representations,
-derive Segment URLs, map Segment media times to presentation times, and schedule
-Segment requests.
+uses CMAF media as the segment format baseline. The requirements of this part
+ensure that the MPD provides the information a DASH client needs to select
+Adaptation Sets, choose Representations, derive Segment URLs, map Segment media
+times to presentation times, and schedule Segment requests.
 
 ## Media Presentation Description ## {#mpd}
 
@@ -243,18 +321,41 @@ The DASH timing model relates four domains:
 
 For each Representation in a Period, the mapping between Segment media time and
 presentation time is determined by the Period start time and any
-`@presentationTimeOffset`. The client <span class=modal-keyword>shall</span> use the MPD timing information and
-media timing information to present samples at the intended Media Presentation
-time.
+`@presentationTimeOffset`. Clients use the MPD timing information and the media
+timing information to present samples at the intended Media Presentation time
+([[#segment-time-mapping]]).
 
 For dynamic services, availability is additionally constrained by
 <code><b>MPD</b>@availabilityStartTime</code>, `@availabilityTimeOffset`, Segment duration, and the
 rules for Segment Availability Start Time and Segment Availability End Time in
-ISO/IEC 23009-1 and Part 4.
+ISO/IEC 23009-1, [[#segment-availability]] and Part 4.
 
-Note: For a comprehensive discussion of the DASH timing model, including detailed
-explanations of timing concepts and interoperability constraints, refer to the
-DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]].
+Note: This part incorporates the DASH-IF Timing Model [[DASHIF-TIMING]]; the mapping
+of every Timing Model statement to this part or to Part 4 is documented in the
+migration table of the editor's candidate (`docs/editor-candidate/timing-model-migration.md`).
+
+### Differences from the DASH-IF Timing Model ### {#timing-model-differences}
+
+This subclause is informative.
+
+This part deliberately differs from the DASH-IF Timing Model [[DASHIF-TIMING]] in
+the following points. All other provisions of the Timing Model that apply to all
+services are specified in this part without change of meaning; provisions for live
+services only are specified in Part 4.
+
+<table class="data">
+  <caption>Deliberate differences between Part 2 and the DASH-IF Timing Model.</caption>
+  <thead><tr><th>Topic<th>DASH-IF Timing Model<th>This part<th>Reason
+  <tbody>
+    <tr><td>Gaps in the segment references<td>Forbidden<td>Permitted when signalled in a SegmentTimeline; forbidden in the gap-free constraint set ([[#gap-handling]], [[#gap-free-constraints]])<td>Editor direction C; existing practice of IOP v4.3 and [[DASHIF-LIVE2VOD]]
+    <tr><td>`@availabilityTimeComplete`<td>Not used<td>Permitted with rules on levels and values ([[#availability-time-complete]])<td>Editor direction D; low-latency chunked delivery
+    <tr><td>Duration of the last Period of a static MPD<td>`Period@duration` required<td>`Period@duration` or <code><b>MPD</b>@mediaPresentationDuration</code> ([[#first-last-period-timing]])<td>[[DASHIF-LIVE2VOD]]
+    <tr><td>Timescale of indexed addressing<td>Track Header Box (`tkhd`)<td>Media Header Box (`mdhd`) ([[#indexed-addressing]])<td>Error in the Timing Model; `tkhd` has no timescale field
+    <tr><td>Largest time value<td>2<sup>53</sup><td>2<sup>53</sup> − 1 ([[#timescale-constraints]])<td>Largest safe integer of [[!ECMASCRIPT]]
+    <tr><td>Clock synchronization schemes<td>Four schemes<td>Four schemes, and `http-ntp` in low-latency services ([[#clock-sync]])<td>Low-latency change request r8
+    <tr><td>Producer reference time<td>Not covered<td>General mapping rules ([[#producer-reference-time]])<td>Editor direction E
+    <tr><td>Later-edition segment addressing features<td>Not covered<td>Not used unless another part permits them ([[#segment-addressing-features]])<td>Editor direction B
+</table>
 
 ### MPD Timeline ### {#mpd-timeline}
 
@@ -327,8 +428,9 @@ ignore Periods with a duration of zero.
 
 For static presentations (`MPD@type="static"`), the first Period <span class=modal-keyword>shall</span> start at the
 zero point of the MPD timeline (with a <code><b>Period</b>@start</code> value of 0 seconds), and the
-last Period <span class=modal-keyword>shall</span> have a <code><b>Period</b>@duration</code>. See Part 3 for additional on-demand
-service constraints.
+duration of the last Period <span class=modal-keyword>shall</span> be signalled by a <code><b>Period</b>@duration</code>, by
+<code><b>MPD</b>@mediaPresentationDuration</code>, or by both. See Part 3 for additional on-demand
+service constraints and Part 4 for the conversion of a live service to a static MPD.
 
 For dynamic presentations (`MPD@type="dynamic"`), the first Period <span class=modal-keyword>shall</span> start at or
 after the zero point of the MPD timeline (with a <code><b>Period</b>@start</code> value of 0 seconds
@@ -340,12 +442,22 @@ update. See Part 4 for additional live and low-latency service constraints.
 <code><b>MPD</b>@mediaPresentationDuration</code> <span class=modal-keyword>may</span> be present in an MPD. If present, it <span class=modal-keyword>shall</span>
 accurately match the duration between the zero point on the MPD timeline and the
 end of the last Period. Clients <span class=modal-keyword>shall</span> calculate the total duration of a static
-presentation by adding up the durations of each Period and <span class=modal-keyword>shall not</span> rely on the
-presence of <code><b>MPD</b>@mediaPresentationDuration</code>.
+presentation by adding up the durations of each Period, where the duration of a last
+Period without <code><b>Period</b>@duration</code> is derived from
+<code><b>MPD</b>@mediaPresentationDuration</code> [[!MPEGDASH]].
 
-Issue: Carry over additional v4.3 timing-model formulae where they add
-interoperability value beyond ISO/IEC 23009-1. Avoid duplicating formulae that are
-now fully specified in the current MPEG-DASH edition.
+Note: The durations that are added up include those of XLink Periods, which are
+known only after the XLink is resolved; for this reason only the client can always
+compute the total duration, and <code><b>MPD</b>@mediaPresentationDuration</code>, if present,
+covers them as well.
+
+Note: The DASH-IF Timing Model requires <code><b>Period</b>@duration</code> on the last
+Period of a static MPD. The DASH-IF guideline for the conversion of live services to
+on-demand services [[DASHIF-LIVE2VOD]] permits either attribute, because a converted
+MPD often only adds <code><b>MPD</b>@mediaPresentationDuration</code> to the live MPD.
+Where both are present, they agree; in ISO/IEC 23009-1,
+<code><b>MPD</b>@mediaPresentationDuration</code> determines the end of the last Period
+[[!MPEGDASH]] (Annex A.3.2, number unchecked).
 
 ### Representation Timing ### {#representation-timing}
 
@@ -368,6 +480,17 @@ The sample timeline does not determine what samples are presented. It merely con
 
 The same sample timeline <span class=modal-keyword>shall</span> be shared by all representations in the same adaptation set [[!MPEGCMAF]]. Representations in different adaptation sets <span class=modal-keyword>may</span> use different sample timelines.
 
+A sample timeline is linear. Encoders are expected to use a timescale and timestamp
+fields large enough to avoid any wrap-around. If the sample timeline of a
+representation wraps around, a new period <span class=modal-keyword>shall</span> be started at the wrap-around point to establish a new sample timeline.
+
+The sample timeline is formed after any [[!ISOBMFF]] edit list in the Initialization
+Segment has been applied (see ISO/IEC 23009-1 [[!MPEGDASH]] clause 7.3.2, number
+unchecked). Values in the MPD that refer to the sample timeline, such as
+`@presentationTimeOffset`, `S@t` and the value substituted for `$Time$`, are
+therefore presentation times after the edit list. For the use of edit lists together
+with producer reference times, see [[#producer-reference-time]].
+
 A sample timeline is measured in <dfn export>timescale units</dfn> defined as a number of units per second. This value (the <dfn export>timescale</dfn>) <span class=modal-keyword>shall</span> be present in the MPD as <code><b>SegmentTemplate</b>@timescale</code> or <code><b>SegmentBase</b>@timescale</code> (depending on the addressing mode).
 
 <figure>
@@ -377,9 +500,15 @@ A sample timeline is measured in <dfn export>timescale units</dfn> defined as a 
 
 The zero point of a sample timeline <span class=modal-keyword>may</span> be at the start of the period or at any earlier point. The point on the sample timeline indicated by `@presentationTimeOffset` is equivalent to the period start point on the MPD timeline (see ISO/IEC 23009-1 [[!MPEGDASH]] clause 5.3.9.2).
 
+`@presentationTimeOffset` is provided by <code><b>SegmentTemplate</b>@presentationTimeOffset</code> or
+<code><b>SegmentBase</b>@presentationTimeOffset</code>, depending on the addressing mode; if it is absent,
+its value is 0 timescale units [[!MPEGDASH]].
+
 Note: To transform a sample timeline position `SampleTime` to an MPD timeline position, use the formula `MpdTime = Period@start + (SampleTime - @presentationTimeOffset) / @timescale`.
 
-See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for detailed discussion of sample timeline mechanics.
+Note: While `@timescale` is optional in [[!MPEGDASH]], its default value of 1 is
+unlikely to match real content and more likely indicates an authoring error; this
+part therefore requires its presence.
 
 ### Referencing Media Segments ### {#timing-segment-references}
 
@@ -387,9 +516,33 @@ See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for detailed d
 
 Each segment reference addresses a media segment that corresponds to a specific time span on the sample timeline. The exact mechanism used to define segment references depends on the addressing mode used by the representation.
 
+A media segment is an HTTP-addressable data structure that contains media samples
+and is referenced by the MPD via a segment reference. Its structure is that of a
+CMAF Segment consisting of one or more CMAF Fragments [[!MPEGCMAF]], unless an
+exception in [[#cmaf-exceptions]] applies. Different media segments can be different
+byte ranges of the same URL.
+
+The <dfn export>segment start point</dfn> is the point on the MPD timeline where the
+media segment starts according to its segment reference. The <dfn export>segment end
+point</dfn> is the segment start point plus the media segment duration defined by
+the segment reference.
+
+A media segment <span class=modal-keyword>shall</span> contain the media samples that exactly match the time span on the sample timeline that its segment reference associates with it, except with simple addressing, where the inaccuracy defined in [[#simple-addressing-inaccuracy]] is permitted.
+
+Advisement: All timing provisions of this part refer to the nominal timing described
+in the MPD unless otherwise noted. DASH clients are expected to operate with nominal
+times in their playback logic, even if the real values differ within the permitted
+inaccuracy. In [[!MPEGDASH]] terminology, the segment start point often equals the
+earliest presentation time of the media segment; it differs when simple addressing
+inaccuracy is present.
+
+Media segments in different representations of the same adaptation set are aligned
+[[!MPEGCMAF]]: they contain media samples for the same time span on the sample
+timeline, both nominally and in the true sample timing, also with simple addressing.
+
 #### Necessary Segment References in Static Presentations #### {#necessary-references-static}
 
-In a static presentation, a representation <span class=modal-keyword>shall</span> provide enough media segments to cover the entire time span of the period.
+In a static presentation, a representation <span class=modal-keyword>shall</span> provide enough media segments to cover the entire time span of the period, except for gaps signalled as specified in [[#gap-handling]].
 
 <figure>
 	<img src="images/StaticMpdMustBeCovered.png" alt="In a static presentation, the entire period must be covered with media segments.">
@@ -398,16 +551,34 @@ In a static presentation, a representation <span class=modal-keyword>shall</span
 
 #### Necessary Segment References in Dynamic Presentations #### {#necessary-references-dynamic}
 
-In a dynamic presentation, a representation <span class=modal-keyword>shall</span> provide enough media segments to cover the time span of the period that intersects with the time shift buffer at any point during the MPD validity duration.
+In a dynamic presentation, a representation <span class=modal-keyword>shall</span> provide enough media segments to cover the time span of the period that intersects with the time shift buffer at any point during the MPD validity duration, except for gaps signalled as specified in [[#gap-handling]].
 
 <figure>
 	<img src="images/MandatorySegmentReferencesInDynamicMpd.png" alt="In a dynamic presentation, the time shift buffer and MPD validity duration determine the set of required segment references for each representation.">
 	<figcaption>In a dynamic presentation, the time shift buffer and MPD validity duration determine the set of required segment references for each representation.</figcaption>
 </figure>
 
-Note: It is a valid and common situation that a media segment is required to be referenced but is not yet available. See ISO/IEC 23009-1 [[!MPEGDASH]] for segment availability timing rules.
+Note: It is a valid and common situation that a media segment is required to be referenced but is not yet available. See [[#segment-availability]] for segment availability timing rules.
 
-See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for detailed discussion of segment reference requirements.
+#### Unnecessary Segment References #### {#unnecessary-segment-references}
+
+An <dfn export>unnecessary segment reference</dfn> is a segment reference that is not
+required by [[#necessary-references-static]] or [[#necessary-references-dynamic]].
+
+In a static presentation, the MPD <span class=modal-keyword>shall not</span> contain unnecessary segment references, except for representations that use indexed addressing.
+
+In a dynamic presentation, the MPD <span class=modal-keyword>shall not</span> contain unnecessary segment references, except a segment reference for which one of the following applies:
+
+1. it is for future content and will eventually become necessary;
+2. it is defined by indexed addressing;
+3. it is defined by an `S` element that uses `S@r` to define several segment
+    references, some of which are necessary; or
+4. its removal is not permitted by the rules for removing content in MPD updates
+    (Part 4).
+
+Note: Simple addressing defines segment references only for the time span of the
+period, so it does not create unnecessary segment references in a static
+presentation.
 
 ### Clock Drift ### {#no-clock-drift}
 
@@ -435,7 +606,6 @@ If the encoder cannot be adjusted to not suffer from clock drift, DASH packagers
 
 Such workarounds can be disruptive and only serve as a backstop to prevent complete playback failure caused by timing model violations.
 
-See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for detailed discussion of clock drift issues and solutions.
 
 ### Clock Synchronization ### {#clock-sync}
 
@@ -464,19 +634,187 @@ A DASH client <span class=modal-keyword>shall not</span> use a synchronization m
 
 Advisement: The use of a "default time source" by DASH clients is not allowed, because it often hides interoperability problems and introduces inconsistent behaviour due to device clock differences.
 
-Issue: Proposed change PC-P2-02, Working Group decision D-P2-02. The rules follow the DASH-IF Timing Model, including its list of four schemes. `http-ntp` is added for low-latency services only, as in the low-latency change request r8. IOP v4.3 also listed `urn:mpeg:dash:utc:ntp:2014` and `http-ntp`, noting that an NTP client "may be non-trivial, especially in browser-based clients". Part 4 differs: it makes <b>UTCTiming</b> a "should", lists six schemes, and tells clients to use the system clock when the MPD has no <b>UTCTiming</b>. Part 4 needs to follow the decision. The rule covers <b>UTCTiming</b> elements that are children of the MPD element; whether it also applies to <b>UTCTiming</b> in <b>ProducerReferenceTime</b> is open.
+The `@schemeIdUri` of a <b>UTCTiming</b> element contained in a <b>ProducerReferenceTime</b> element <span class=modal-keyword>shall</span> also be one of the schemes permitted above for the service ([[#producer-reference-time]]).
 
-See Part 4 for detailed requirements on clock synchronization in live services. See the DASH-IF Guidelines-TimingModel document [[DASHIF-TIMING]] for comprehensive discussion of clock synchronization.
+A static presentation does not need a <b>UTCTiming</b> element; if one is present,
+the rules on schemes apply to it.
+
+Note: The list of schemes follows the DASH-IF Timing Model [[DASHIF-TIMING]]. IOP v4.3
+[[DASHIF-IOP43]] also listed `urn:mpeg:dash:utc:ntp:2014` and
+`urn:mpeg:dash:utc:http-ntp:2014`, noting that an NTP client can be non-trivial to
+implement, especially in browser-based clients; `http-ntp` is therefore permitted
+only in low-latency services, as in the low-latency change request r8, and
+`urn:mpeg:dash:utc:ntp:2014` is not used.
+
+The requirements of this clause are the common requirements for all dynamic
+presentations. Part 4 specifies the additional requirements for live and
+low-latency services, including the use of the synchronized clock in latency
+calculations, and refers to this clause for the permitted schemes.
+
+### Segment Availability ### {#segment-availability}
+
+#### General #### {#segment-availability-general}
+
+A Media Segment is <dfn export>available</dfn> when an HTTP request to acquire it can be
+started and successfully performed to completion by a client [[!MPEGDASH]]. In a
+static presentation, all Media Segments are available at all times (from
+<code><b>MPD</b>@availabilityStartTime</code>, if present). In a dynamic presentation, Media
+Segments become available and cease to be available with the passage of time.
+
+In a dynamic presentation, the MPD timeline is mapped to wall-clock time at the
+effective availability start time ([[#dynamic-services]]). For a Media Segment with
+segment end point `SE` on the MPD timeline, the Segment availability start time
+without adjustment is the effective availability start time plus `SE` [[!MPEGDASH]].
+The adjusted Segment availability start time is that time minus the effective
+`@availabilityTimeOffset` of the Representation ([[#availability-time-offset]]). The
+Segment availability end time is determined by the time shift buffer
+(<code><b>MPD</b>@timeShiftBufferDepth</code>) as specified in [[!MPEGDASH]] and Part 4.
+
+An <dfn export>availability window</dfn> is the time span on the MPD timeline that
+determines which Media Segments a client can expect to be available: at wall-clock
+time `now`, it extends from `now - MPD@timeShiftBufferDepth` (or from the effective
+availability start time if <code><b>MPD</b>@timeShiftBufferDepth</code> is absent) to
+`now + ATO`, where `ATO` is the effective `@availabilityTimeOffset`. Media Segments
+whose segment end point lies inside or at the end of the availability window are
+available [[!MPEGDASH]]. Each Adaptation Set has its own availability window.
+
+Advisement: It is the responsibility of the service to ensure that Media Segments
+are available when the MPD describes them as available. The criterion is a
+successful download by clients, not successful publishing by a packager.
+
+Clients <span class=modal-keyword>may</span> at any time attempt to acquire any Media Segment that the MPD signals as available. Clients <span class=modal-keyword>shall not</span> attempt to acquire Media Segments that the MPD does not signal as available.
+
+Clients <span class=modal-keyword>should not</span> assume that Media Segments described by the MPD as available are available, and <span class=modal-keyword>should</span> implement retry and fallback behaviour for services that publish late or remove content early ([[#segment-loss-handling]]).
+
+Attributes that affect the availability window <span class=modal-keyword>shall not</span> be given on Representation-level elements: `@availabilityTimeOffset` and `@availabilityTimeComplete` are not given on a <b>SegmentTemplate</b>, <b>SegmentBase</b> or <b>BaseURL</b> element that is a child of a <b>Representation</b>.
+
+In a static presentation, `@availabilityTimeOffset` and `@availabilityTimeComplete` <span class=modal-keyword>should not</span> be present; clients ignore them.
+
+#### Availability Time Offset #### {#availability-time-offset}
+
+`@availabilityTimeOffset` makes Media Segments available earlier than their segment
+end point, by the given number of seconds, for example because they are delivered in
+chunks ([[#availability-time-complete]]) or because they are produced in advance. The
+value `INF` indicates that availability is not restricted by the segment end point
+[[!MPEGDASH]]. The attribute can be given on <b>SegmentBase</b>,
+<b>SegmentTemplate</b> and <b>BaseURL</b> elements [[!MPEGDASH]].
+
+In ISO/IEC 23009-1, the value given on segment information follows the inheritance
+of segment information ([[#segment-information-inheritance]]), and a value given on
+the <b>BaseURL</b> used to request a Media Segment is combined with it by addition
+[[!MPEGDASH]] (clause 5.3.9.5.3, number unchecked). Deployed clients differ in how
+they combine several values. To make the effective value unambiguous:
+
+For a Representation and each <b>BaseURL</b> that can be used to request its Media Segments, `@availabilityTimeOffset` <span class=modal-keyword>shall</span> be given on at most one of the segment information elements and <b>BaseURL</b> elements that apply.
+
+The <dfn export>effective availability time offset</dfn> of a Representation is the value of
+the one `@availabilityTimeOffset` that applies, or 0 if none applies. Under the rule
+above, adding the values and taking the value of the lowest level give the same
+result.
+
+Note: A service that offers the same content on a low-latency and a regular
+delivery path can give `@availabilityTimeOffset` on the low-latency <b>BaseURL</b>
+only; each path then has one value.
+
+#### Availability Time Complete #### {#availability-time-complete}
+
+`@availabilityTimeComplete` indicates whether the Media Segments are complete at the
+adjusted Segment availability start time (`true`, the default) or only become
+complete at the unadjusted Segment availability start time (`false`) [[!MPEGDASH]]. With
+`false`, a Media Segment requested between the two times is delivered progressively,
+for example chunk by chunk with HTTP chunked transfer encoding; this is <dfn export>chunked
+availability</dfn>. With `true`, every available Media Segment can be downloaded at
+once (<dfn export>complete-segment availability</dfn>).
+
+`@availabilityTimeComplete` <span class=modal-keyword>shall</span> be given only on an element that also gives `@availabilityTimeOffset`.
+
+The value `false` <span class=modal-keyword>shall</span> be used only when the effective availability time offset is greater than 0 and finite.
+
+The value `true` <span class=modal-keyword>should not</span> be signalled explicitly; it is the default.
+
+Clients that request a Media Segment with chunked availability before its unadjusted
+Segment availability start time receive it progressively and can start processing
+CMAF Chunks as they arrive. Part 4 specifies the use of chunked availability in
+low-latency services, including the values of `@availabilityTimeOffset` and the
+client behaviour.
+
+### Producer Reference Time ### {#producer-reference-time}
+
+A <b>ProducerReferenceTime</b> element in the MPD associates a presentation time of a
+Representation with a wall-clock time at which the media was produced, for example
+encoded or captured [[!MPEGDASH]]. A Producer Reference Time Box (`prft`) in a Media
+Segment carries the same kind of association for a sample of a track [[!ISOBMFF]].
+This clause specifies the common rules for both; their use for latency measurement
+and control in live and low-latency services is specified in Part 4.
+
+<b>ProducerReferenceTime</b> elements <span class=modal-keyword>shall</span> be signalled either as children of the Adaptation Set or in every Representation of the Adaptation Set, with the same mapping in every Representation.
+
+If <b>ProducerReferenceTime</b> elements with the same `@type` apply to a Representation both from the Adaptation Set and from the Representation, they <span class=modal-keyword>shall</span> describe the same mapping.
+
+For each value of `@type`, an Adaptation Set or Representation <span class=modal-keyword>shall not</span> contain more than one <b>ProducerReferenceTime</b> element.
+
+The value of <code><b>ProducerReferenceTime</b>@id</code> <span class=modal-keyword>shall</span> be unique within the MPD.
+
+<code><b>ProducerReferenceTime</b>@wallClockTime</code> <span class=modal-keyword>shall</span> be an `xs:dateTime` value with a time zone indicator, whatever the scheme of the associated <b>UTCTiming</b> element.
+
+Note: The schema types `@wallClockTime` as `xs:string`. The restriction to
+`xs:dateTime` with a time zone (preferably `Z`) makes the value an unambiguous UTC
+instant; values taken from NTP timestamps are converted to UTC.
+
+The mapping signalled by a <b>ProducerReferenceTime</b> element is the offset, in
+seconds, between wall-clock time and presentation time:
+
+<pre>
+O_mpd = W - P / TS_mpd
+</pre>
+
+where `W` is `@wallClockTime` in seconds, `P` is `@presentationTime`, and `TS_mpd` is
+the `@timescale` of the segment information of the Representation. The mapping
+signalled by a `prft` box is
+
+<pre>
+O_box = U - m / TS_mdhd
+</pre>
+
+where `U` is the NTP timestamp of the box converted to UTC seconds, `m` is its
+`media_time`, and `TS_mdhd` is the timescale in the Media Header Box of the
+reference track. Two mappings are the same if their offsets are equal; implementations
+compare them with a tolerance of no more than the duration of one sample.
+
+If `prft` boxes are present for a Representation that also has a <b>ProducerReferenceTime</b> element of the corresponding type, the two mappings <span class=modal-keyword>shall</span> be the same within the duration of one sample.
+
+A `prft` box corresponds to a <b>ProducerReferenceTime</b> element if it is in a Media
+Segment of the same Representation, its `reference_track_ID` identifies the track of
+the Representation, and its flags correspond to `@type` [[!MPEGDASH]] [[!ISOBMFF]].
+
+<code><b>ProducerReferenceTime</b>@presentationTime</code> <span class=modal-keyword>should</span> be equal to the `@presentationTimeOffset` of the Representation (0 if absent), so that the mapping is anchored at the Period start.
+
+Note: A mapping anchored at another presentation time is valid, as long as it is
+consistent with the media; what matters for interoperability is the offset, not the
+anchor.
+
+The `media_time` of a `prft` box <span class=modal-keyword>shall</span> refer to a sample with a non-negative media time, and version 1 of the box <span class=modal-keyword>shall</span> be used whenever the value can reach 2<sup>32</sup>.
+
+In a Representation that carries producer reference times, an edit list that shifts the presentation timeline relative to the media timeline <span class=modal-keyword>should not</span> be used; the earliest presentation time is instead set with the Track Fragment Decode Time Box (`tfdt`) and composition offsets.
+
+Issue: Whether the `media_time` of a `prft` box is a time on the media timeline of the
+track (before the edit list is applied) or on the presentation timeline (after the
+edit list) is not settled by the public text of ISO/IEC 14496-12 and ISO/IEC 23009-1
+that was available to the editors. Packagers in the field use both readings, so the
+offsets computed with the two formulae above differ by the edit-list shift when an
+edit list is present. Until the intended reading is confirmed by MPEG, the
+recommendation above avoids the case, and conformance checks report both readings
+instead of failing on a difference of the size of the edit-list shift.
 
 ## DASH Representation Structures and Signalling ## {#representation-structures}
 
 ### General ### {#representation-general}
 
 Representations in an Adaptation Set are alternatives for the same media
-component unless otherwise signalled. Adaptation Sets and Representations <span class=modal-keyword>shall</span>
-carry sufficient codec, profile, resolution, language, role, accessibility,
-content-protection, and essential/supplemental property signalling for a client
-to select and play the content.
+component unless otherwise signalled. The codec, profile, resolution, language,
+role, accessibility, content-protection, and essential and supplemental property
+signalling that a client needs to select and play the content is specified by the
+media-specific parts (Parts 7, 8 and 9) and Part 6.
 
 Adaptation Set constraints from v4.3 remain applicable unless superseded by the
 media-specific parts: Representations in an Adaptation Set <span class=modal-keyword>should</span> be switchable
@@ -499,7 +837,10 @@ Initialization Segments, and Index Segments in interoperable DASH presentations:
    duration to derive Media Segment timing
 
 Addressing modes not defined in this part <span class=modal-keyword>shall not</span> be used. Clients <span class=modal-keyword>should</span>
-support all addressing modes defined in this part.
+support all addressing modes defined in this part. In particular, segment
+information given by <b>SegmentList</b> elements is not an addressing mode of this
+part ([[#segment-list]]), and the addressing features listed in
+[[#segment-addressing-features]] are not part of the three addressing modes.
 
 All Representations in the same Adaptation Set <span class=modal-keyword>shall</span> use the same addressing
 mode. Representations in different Adaptation Sets <span class=modal-keyword>may</span> use different addressing
@@ -537,6 +878,78 @@ Indexed addressing (SegmentBase) exclusively, with a single Segment per
 Representation. Content intended to remain compatible with DVB-DASH players
 should avoid mixing addressing modes within a Period in ways that are
 incompatible with these constraints.
+
+#### Segment Lists #### {#segment-list}
+
+The <b>SegmentList</b> element <span class=modal-keyword>shall not</span> be used.
+
+Note: A segment list enumerates a URL for every Media Segment. It is not one of the
+addressing modes of the DASH-IF Timing Model [[DASHIF-TIMING]], it is excluded at
+Period level by DVB-DASH [[DVBDASH]], and every interoperable use of it can be
+expressed with explicit addressing.
+
+#### Segment Addressing Features of Later Editions #### {#segment-addressing-features}
+
+Later editions of ISO/IEC 23009-1 add segment addressing features that are not part
+of the addressing modes of this part: <code><b>SegmentTemplate</b>@endNumber</code>, the `@k` attribute on
+segment information and on `S` elements, <code><b>S</b>@p</code>, the <b>Pattern</b> element, and the
+`$SubNumber$` template identifier together with `@endSubNumber`, and `@pdDelta` [[!MPEGDASH]].
+
+These features <span class=modal-keyword>shall not</span> be used, unless another part of DASH-IF IOP v5 permits a feature for the services that it specifies.
+
+Note: At the time of this revision, Part 5 permits `@pdDelta` for ad insertion and
+content replacement; no part permits the other features. A part that permits one of
+these features specifies the client behaviour required for it. `@pdDelta` is not the
+`@presentationDuration` attribute that [[#forbidden-techniques]] excludes.
+
+#### Inheritance of Segment Information #### {#segment-information-inheritance}
+
+Segment information can be given at Period, Adaptation Set and Representation level.
+An attribute or element given at a lower level overrides the same attribute or
+element given at a higher level, and attributes and elements not given at a lower
+level are inherited from the higher level [[!MPEGDASH]].
+
+All segment information elements that apply to a Representation <span class=modal-keyword>shall</span> be of the same kind: either all <b>SegmentTemplate</b> or all <b>SegmentBase</b>.
+
+At most one <b>SegmentTimeline</b> element <span class=modal-keyword>shall</span> apply to a Representation.
+
+Note: Common practice is to give the <b>SegmentTemplate</b> at Adaptation Set level and
+to give only Representation-specific attributes, such as `@presentationTimeOffset`
+for Representations with different sample timelines, at Representation level. The
+effective value of an attribute is the value at the lowest level at which it is
+given, or its default value. For `@availabilityTimeOffset` see
+[[#availability-time-offset]].
+
+#### Template Variables #### {#template-variables}
+
+The template identifiers of ISO/IEC 23009-1 that can be used in
+<code><b>SegmentTemplate</b>@media</code> are `$RepresentationID$`, `$Number$`, `$Bandwidth$`,
+`$Time$` and the escape sequence `$$`; `$Number$`, `$Bandwidth$` and `$Time$` can carry a
+width format tag such as `%05d` [[!MPEGDASH]].
+
+This part does not forbid the use of both `$Time$` and `$Number$` in one
+<code><b>SegmentTemplate</b>@media</code>; Part 4 uses this combination for low-latency Adaptation Sets
+with explicit addressing. Where both are used, the segment number and the segment
+start point substituted into the URL identify the same Media Segment.
+
+<code><b>SegmentTemplate</b>@initialization</code> <span class=modal-keyword>shall not</span> contain `$Time$` or `$Number$` [[!MPEGDASH]].
+
+Representations that use simple addressing <span class=modal-keyword>should</span> use `$Number$` rather than `$Time$` in <code><b>SegmentTemplate</b>@media</code>.
+
+Note: With simple addressing, the value substituted for `$Time$` is the segment start
+point minus `@eptDelta` ([[#simple-addressing]]), which clients compute from the
+nominal timing; clients that do not support `@eptDelta` or that round differently
+request URLs that do not exist.
+
+#### Segment Durations #### {#segment-durations}
+
+With explicit addressing, the duration of every Media Segment is signalled by
+`S@d`; durations can vary between Media Segments. With simple addressing, every Media
+Segment has the nominal duration <code><b>SegmentTemplate</b>@duration</code>; the true durations
+can deviate as specified in [[#simple-addressing-inaccuracy]]. With indexed
+addressing, the durations are given by the index segment.
+
+If <code><b>MPD</b>@maxSegmentDuration</code> is present, the duration of every Media Segment of the Media Presentation, as signalled in the MPD or in the index segment, <span class=modal-keyword>shall not</span> exceed it [[!MPEGDASH]].
 
 #### Indexed Addressing (SegmentBase) #### {#indexed-addressing}
 
@@ -584,6 +997,39 @@ gives it unique advantages:
   files, reducing computational and I/O overhead
 - CDNs are aware of the nature of byte-range requests and can preemptively
   read-ahead to fill the cache ahead of playback
+
+##### Structure of the Index Segment ##### {#index-segment-structure}
+
+The index segment <span class=modal-keyword>shall</span> consist of a single Segment Index Box (`sidx`) [[!ISOBMFF]].
+
+The fields of the Segment Index Box are defined by [[!ISOBMFF]]. Their values <span class=modal-keyword>should</span> be determined as follows:
+
+- `reference_ID`: the `track_ID` of the track that contains the data of the
+    Representation;
+- `timescale`: the `timescale` of the Media Header Box, equal to
+    <code><b>SegmentBase</b>@timescale</code>;
+- `earliest_presentation_time`: the segment start point of the first Media Segment
+    on the sample timeline, in timescale units;
+- `first_offset`: the distance in bytes from the end of the index segment to the
+    first Media Segment (0 if the first Media Segment immediately follows);
+- `reference_count`: the number of Media Segments referenced by the index segment;
+- `reference_type`: 0 for every reference;
+- `referenced_size`: the size of the Media Segment in bytes (Media Segments are
+    consecutive, so this is also the distance to the next Media Segment);
+- `subsegment_duration`: the duration of the Media Segment in timescale units;
+- `starts_with_SAP`: 1;
+- `SAP_type`: the type of the stream access point with which the Media Segment
+    starts, 1 or 2 for CMAF Segments that start with a SAP of type 1 or 2; and
+- `SAP_delta_time`: 0.
+
+##### Moving the Period Start Point (Indexed Addressing) ##### {#indexed-period-start}
+
+This subclause is informative.
+
+To start a Period at a later point than the natural start of its Representations,
+for example when splitting a Period, a service that uses indexed addressing updates
+<code><b>SegmentBase</b>@presentationTimeOffset</code> to the desired start point on the sample
+timeline and updates <code><b>Period</b>@duration</code> to the new duration.
 
 #### Explicit Addressing (SegmentTemplate with SegmentTimeline) #### {#explicit-addressing}
 
@@ -633,21 +1079,32 @@ elements, increment <code><b>SegmentTemplate</b>@startNumber</code>, add `S@t` t
 element or increase `S@r` of the last `S` element, but <span class=modal-keyword>shall not</span> otherwise modify
 existing `S` elements.
 
-Issue: Proposed change PC-P2-07, Working Group decision D-P2-07. These rules, and the
-rules on addressing modes in [[#segment-information-general]] and on Period start
-and end in [[#simple-addressing]], come from the DASH-IF Timing Model and were not
-carried over into the draft. Not carried over yet: the Timing Model rules on
-unnecessary segment references and on the structure of the index segment. Open:
-whether the SegmentTimeline and SegmentTemplate features added by later editions of
-ISO/IEC 23009-1 (for example `S@k`, `S@p`, <b>Pattern</b> and
-<code><b>SegmentTemplate</b>@endNumber</code>) fall under "addressing modes not
-defined in this part".
+A discontinuity between the end of one Media Segment and the `S@t` of the next `S`
+element signals a gap; gaps are permitted only as specified in [[#gap-handling]].
+Overlapping Media Segments are not permitted ([[#gap-handling]]).
+
+Note: The rules of this subclause, and the rules on addressing modes in
+[[#segment-information-general]] and on the Period start and end in
+[[#simple-addressing]], are those of the DASH-IF Timing Model [[DASHIF-TIMING]].
 
 Explicit addressing is particularly suitable for:
 
 - Content generated on the fly (e.g., live encoding)
 - Variable Media Segment durations
 - Accurate timeline signaling for multi-period content
+
+##### Moving the Period Start Point (Explicit Addressing) ##### {#explicit-period-start}
+
+This subclause is informative.
+
+To start a Period at a later point than the natural start of its Representations, a
+service that uses explicit addressing updates
+<code><b>SegmentTemplate</b>@presentationTimeOffset</code> to the desired start point on the
+sample timeline, updates <code><b>Period</b>@duration</code>, removes any unnecessary segment
+references ([[#unnecessary-segment-references]]) and, with `$Number$` addressing,
+increments <code><b>SegmentTemplate</b>@startNumber</code> by the number of Media Segments removed
+from the beginning of the Representation. Part 4 specifies the constraints on removing
+segment references in MPD updates.
 
 #### Simple Addressing (SegmentTemplate with duration) #### {#simple-addressing}
 
@@ -661,8 +1118,8 @@ SegmentTimeline" in other documents.
 
 Advisement: Simple addressing defines the nominal time span of each Media Segment
 in the MPD. The true time span covered by samples within the Media Segment can be
-slightly different than the nominal time span (up to ±50% of the nominal
-duration).
+slightly different than the nominal time span, within the limits of
+[[#simple-addressing-inaccuracy]].
 
 The <code><b>SegmentTemplate</b>@duration</code> attribute defines the nominal duration of a Media
 Segment in timescale units [[!MPEGDASH]].
@@ -679,9 +1136,20 @@ Either the `$Time$` or `$Number$` template variable <span class=modal-keyword>sh
 - If using `$Time$` addressing, the template value for each segment reference is
   the segment start point on the sample timeline minus `@eptDelta` [[!MPEGDASH]]
 
+The set of segment references consists of the first Media Segment, starting
+`@eptDelta` timescale units relative to the Period start point, and all following
+Media Segments in a consecutive series of equal time spans of
+<code><b>SegmentTemplate</b>@duration</code> timescale units, ending with a Media Segment that ends
+at or overlaps the Period end point [[!MPEGDASH]]. Simple addressing therefore cannot
+signal gaps.
+
 The `@eptDelta` attribute indicates the offset of the first Media Segment relative to
 the Period start point. The `@eptDelta` attribute <span class=modal-keyword>shall</span> be present if its
 value is not zero.
+
+Advisement: `@eptDelta` was added in the fourth edition of [[!MPEGDASH]]. Clients that
+do not support it can fail to begin or end the playback of Periods that use simple
+addressing with a non-zero `@eptDelta`; explicit addressing avoids the problem.
 
 Note: `@eptDelta` is expressed as an offset from the Period start point to the
 segment start point of the first Media Segment [[!MPEGDASH]]. The value will be
@@ -696,6 +1164,67 @@ Simple addressing enables packager logic to be very simple. This simplicity come
 at a cost of reduced applicability to multi-period scenarios and reduced client
 compatibility.
 
+##### Inaccuracy of Media Segment Timing with Simple Addressing ##### {#simple-addressing-inaccuracy}
+
+With simple addressing, the samples of a Media Segment <span class=modal-keyword>may</span> cover a time span on the sample timeline that differs from the nominal time span in the MPD, within the limits of this subclause.
+
+The deviation is the offset between an edge of the nominal time span and the same
+edge of the true time span covered by the samples of the Media Segment; it is
+evaluated separately for the start and the end edge. The deviation of either edge <span class=modal-keyword>shall not</span> exceed 50 % of the nominal Media Segment duration, in either direction (see ISO/IEC 23009-1 [[!MPEGDASH]] clause 7.2.1, number unchecked).
+
+Advisement: The permitted deviation does not relax any other requirement of this
+part unless that requirement states an exception. In particular, the Period start and
+end rules above apply to the true sample timing.
+
+Note: The true duration of a Media Segment can thus be between one sample and 200 %
+of the nominal duration. The permitted inaccuracy allows clients to reason with the
+average duration; content is expected to be packaged so that deviations in one
+direction are compensated later, not accumulated.
+
+<div class="example">
+
+For a Media Segment with a nominal start 8 seconds after the Period start and a
+nominal duration of 4 seconds, in a Period of unlimited duration, samples from 8 to
+12 s, from 6 to 14 s, from 9.9 to 10 s, from 6 to 10 s or from 10 to 14 s are all
+permitted. For the first Media Segment of a Period with nominal start 0 and duration
+4 s, samples from 1 to 5 s are not permitted, because the Media Segment would not
+contain a sample that starts at or overlaps the Period start point.
+
+</div>
+
+##### Moving the Period Start Point (Simple Addressing) ##### {#simple-period-start}
+
+This subclause is informative.
+
+When the true timing of the Media Segments deviates from the nominal timing, the
+Period start and end rules usually make it impossible to move the Period start point
+or to split a Period that uses simple addressing; such content is converted to
+explicit addressing ([[#simple-to-explicit]]) or repackaged. When the nominal timing
+matches the true timing, a service moves the Period start point by updating
+<code><b>SegmentTemplate</b>@presentationTimeOffset</code> and <code><b>SegmentTemplate</b>@eptDelta</code>,
+renaming the Media Segments if `$Time$` is used and `@eptDelta` changed, incrementing
+<code><b>SegmentTemplate</b>@startNumber</code> by the number of Media Segments removed if
+`$Number$` is used, and updating <code><b>Period</b>@duration</code>. A non-zero `@eptDelta`
+can be avoided only by choosing a Period start point that coincides with a segment
+start point of all Representations that use simple addressing.
+
+##### Converting Simple Addressing to Explicit Addressing ##### {#simple-to-explicit}
+
+This subclause is informative.
+
+A Representation that uses simple addressing without timing inaccuracy can be
+converted to explicit addressing as follows; with inaccuracy, the content is
+repackaged instead:
+
+1. Calculate `SegmentCount = Ceil((Period@duration - @eptDelta / @timescale) / (@duration / @timescale))`,
+    with durations in seconds.
+2. Add one <b>SegmentTimeline</b> element with one `S` element to the
+    <b>SegmentTemplate</b>; set `S@t` to `@presentationTimeOffset + @eptDelta`, `S@d` to
+    `@duration` and `S@r` to `SegmentCount - 1`.
+3. Remove <code><b>SegmentTemplate</b>@duration</code> and <code><b>SegmentTemplate</b>@eptDelta</code>.
+4. If `$Time$` is used, rename the Media Segments to match the segment start points,
+    as explicit addressing does not subtract `@eptDelta`.
+
 ### Segment List Computation ### {#segment-list-computation}
 
 A DASH client derives the Segment list for a Representation from the MPD. For
@@ -709,13 +1238,38 @@ on the sample timeline: as signalled by the SegmentTimeline for explicit address
 and as defined in [[#simple-addressing]] for simple addressing. For `$Number$` addressing, the
 value substituted into the URL is the segment number starting at `@startNumber`.
 
-Issue: Reconstruct the full Part 2 draft Table 5 (mandatory/optional/default
-SegmentTemplate parameters for the three modes) and the detailed segment-list
-computation examples. [GROUNDED_BY=dashif-iop-v5-part2-draft#45..#51]
+For explicit addressing, the segment start point of the first Media Segment of an
+`S` element is `S@t` if present, otherwise the segment end point of the previous
+Media Segment (0 for the first `S` element); every Media Segment of the `S` element
+lasts `S@d`, and `S@r` gives the number of additional Media Segments (a negative
+value on the last `S` element repeats up to the Period end point, or until the next
+MPD update in a dynamic presentation) [[!MPEGDASH]]. For simple addressing, Media
+Segment `k` (counting from 0) starts at `@presentationTimeOffset + @eptDelta + k × @duration`
+on the sample timeline and has number `@startNumber + k`. For indexed addressing, the
+Media Segments, their durations and byte ranges are listed by the index segment.
+
+<table class="data" id="segment-template-parameters">
+  <caption>SegmentTemplate parameters for the four SegmentTemplate modes (M: mandatory, O: optional, —: not present). Defaults per [[!MPEGDASH]].</caption>
+  <thead><tr><th>Parameter<th>Number + Duration<th>Time + Duration<th>Number + SegmentTimeline<th>Time + SegmentTimeline
+  <tbody>
+    <tr><td>`@media`<td>M, with `$Number$`<td>M, with `$Time$`<td>M, with `$Number$`<td>M, with `$Time$`
+    <tr><td>`@initialization`<td>M<td>M<td>M<td>M
+    <tr><td>`@timescale`<td>M<td>M<td>M<td>M
+    <tr><td>`@duration`<td>M<td>M<td>—<td>—
+    <tr><td><b>SegmentTimeline</b><td>—<td>—<td>M<td>M
+    <tr><td>`@startNumber`<td>O (default 1)<td>O (not used in URLs)<td>O (default 1)<td>O (not used in URLs)
+    <tr><td>`@presentationTimeOffset`<td>O (default 0)<td>O (default 0)<td>O (default 0)<td>O (default 0)
+    <tr><td>`@eptDelta`<td>M if not 0<td>M if not 0<td>—<td>—
+    <tr><td>`S@n`, `@endNumber`, `@k`, <b>Pattern</b><td>—<td>—<td>—<td>—
+    <tr><td>`@availabilityTimeOffset`, `@availabilityTimeComplete`<td colspan=4>O, see [[#segment-availability]]
+</table>
+
+Note: The Time + Duration mode is permitted but not recommended
+([[#template-variables]]).
 
 ### Subsegment Information ### {#subsegment-information}
 
-Subsegment information <span class=modal-keyword>may</span> be used by clients for byte-range access, random
+Clients can use subsegment information for byte-range access, random
 access, trick modes, low-latency operation, and other optimizations. Where CMAF
 Chunks are used, the low-latency constraints of Part 4 apply. Subsegment
 information <span class=modal-keyword>shall</span> be consistent with the media data and Segment addressing.
@@ -724,6 +1278,14 @@ information <span class=modal-keyword>shall</span> be consistent with the media 
 
 For each Segment, the media presentation time is derived from media timestamps,
 `@timescale`, `@presentationTimeOffset`, and the Period start.
+
+A sample with presentation time `PT` on the sample timeline (after any edit list,
+[[#timing-sampletimeline]]) of a Representation in a Period with start `PS` is
+presented at the MPD timeline position `PS + (PT - @presentationTimeOffset) / @timescale`.
+In a dynamic presentation, that position corresponds to the wall-clock time obtained
+by adding it to the effective availability start time ([[#dynamic-services]]).
+
+Clients <span class=modal-keyword>shall</span> use presentation time, not download order, as the synchronization basis across Adaptation Sets and between the Representations of an Adaptation Set.
 
 Media Segments contain one or more consecutive media samples, and consecutive
 Media Segments in the same Representation contain consecutive media samples
@@ -797,12 +1359,10 @@ period-connected across two Periods [[!MPEGDASH]]:
 - The two Adaptation Sets have the same `@id` and the same set of
     `Representation@id` values.
 
-Issue: Proposed change PC-P2-04, Working Group decision D-P2-04. This text follows
-the DASH-IF Timing Model [[DASHIF-TIMING]]. It replaces draft text that had no
-source, attributed conditions to a clause of ISO/IEC 23009-1 that could not be
-verified, and contradicted the Timing Model: it required adjacent Periods and a
-continuous timeline, and asked for "period-disconnected" signalling, which does not
-exist.
+Note: Period connectivity and period continuity are the only MPD signalling of this
+part for the relationship between Periods. No other signalling (for example of
+"period-disconnected" content) is defined; the absence of both descriptors means that
+the client cannot assume that its decoder configuration can be reused.
 
 ### Segment Overlap on Period Connectivity ### {#segment-overlap-period-connectivity}
 
@@ -891,22 +1451,16 @@ permitted by this part) when playing a dynamic
 presentation and moving into or out of a Period whose boundary is not aligned with
 sample boundaries.
 
-Every sample that a Period presents <span class=modal-keyword>shall</span> be decodable from the Initialization
-Segment and the Media Segments that the Period references. A Media Segment that
-overlaps the Period start point is referenced by the Period, so samples presented in
-the Period can depend on earlier samples in the same Media Segment, but not on
-samples that only another Period references.
-
-Issue: Proposed change PC-P2-05, Working Group decision D-P2-05. The client rules
-follow the DASH-IF Timing Model. The decodability rule is new: it states what
-"Periods are self-contained" ([[#period-timing-general]]) means for decoding. It is a
-proposal of the editors, not text from a source, and the Working Group needs to
-check it against content with open GOP structures, where the leading samples of a
-Media Segment depend on the previous Media Segment. The
-draft text it replaces had no source, allowed samples to depend on samples of the
-previous Period, which contradicts [[#period-timing-general]], and required
-continuous presentation times and random access points at Period boundaries, which
-contradicts the Timing Model.
+Note: This part does not add decoding-dependency restrictions at Period boundaries.
+Decoding follows the established model: Periods are self-contained
+([[#period-timing-general]]), a client starts decoding a Representation at a stream
+access point as signalled by the media (for example by the SAP signalling of the
+index segment or the CMAF Segment structure), and a Media Segment that overlaps the
+Period start point is referenced by the Period, so it is available to the client for
+decoding. Samples that precede the Period start point in such a Media Segment are
+decoded but not presented (see the client rules above). Seamless
+decoding across a boundary is indicated only by period connectivity or period
+continuity ([[#period-connectivity]], [[#period-continuity]]).
 
 ## Tracks of Unequal Length ## {#non-equal-length-tracks}
 
@@ -1033,13 +1587,18 @@ makes it unsuitable for some multi-Period cases (see [[#simple-addressing]]). Ot
 Periods, for example ads, can be inserted between the two Periods; this does not
 change the addressing and timing of the two Periods.
 
-Issue: Proposed change PC-P2-06, Working Group decision D-P2-06. The two subclauses
-become informative and follow the examples of the DASH-IF Timing Model
-[[DASHIF-TIMING]]. The draft had turned these examples into requirements without a
-source: Period boundaries at random access points, decoder reset, and no sample
-dependencies across a boundary for "period-disconnected" Periods, together with
-requirements that cannot be tested (for example "decision criteria shall be
-clearly defined"). The Timing Model splits Periods at any point.
+Random access and Period splitting are thus constrained only by the requirements
+that each resulting Period satisfies: the Period coverage rules
+([[#necessary-references-static]], [[#necessary-references-dynamic]]), the Period
+start and end rules of the addressing mode (in particular [[#simple-addressing]]),
+and, where the Representations continue, the period connectivity rules
+([[#period-connectivity]]). No requirement of this part places Period boundaries at
+random access points; services that need to place a boundary at a random access
+point for a specific purpose (for example a profile of Part 5) follow that part.
+
+Note: Changing the `default_KID` of an Adaptation Set is a common reason to split a
+Period: the Initialization Segments of the two Periods then differ, so the
+Adaptation Sets are not period-connected ([[#period-connectivity-general]]).
 
 ## Good Multi-Period CMAF Content ## {#good-multi-period}
 
@@ -1057,27 +1616,29 @@ A service offering continuous multi-Period CMAF content <span class=modal-keywor
 - Period start times and Segment timing are consistent with the intended media
     presentation timeline.
 
-Issue: The Part 2 draft contains substantial unfinished text on Good
-Multi-Period CMAF Content, including continuous CMAF multi-Period content,
-service-offering requirements, client-processing requirements, and profile
-signalling. This draft captures the core intent only; the detailed profile text
-must be completed with Part 5 ad-insertion alignment. [GROUNDED_BY=dashif-iop-v5-part2-draft#73..#93]
-Following proposals PC-P2-04 to PC-P2-06, the draft's requirements that Period
-boundaries align with random access points and that a Period boundary does not
-require a decoder reset "unless such discontinuity is intentionally signalled" are
-removed: the Timing Model splits Periods at any point and has no signalling for
-intended discontinuities.
+Content that satisfies the requirements of this part on Periods
+([[#period-timing]]), Period connectivity and continuity
+([[#period-connectivity]], [[#period-continuity]]), samples on Period boundaries
+([[#samples-on-period-boundaries]]) and addressing modes of period-connected
+Representations ([[#segment-information-general]]) is Good Multi-Period CMAF Content
+in the sense of this part. Part 5 specifies the additional constraints for ad
+insertion and content replacement. No signalling of intended discontinuities exists
+beyond the absence of period connectivity, and Period boundaries need not coincide
+with random access points ([[#period-splitting]]).
 
 ## Multi-Period Content Profile Signalling ## {#multi-period-profile-signalling}
 
 Where a DASH-IF profile or identifier is used to signal multi-Period CMAF
-constraints, the signalling <span class=modal-keyword>shall</span> be present at the MPD or Period level as
-specified by that profile. Clients that claim support for the profile <span class=modal-keyword>shall</span>
+constraints, the identifier <span class=modal-keyword>shall</span> be signalled in <code><b>MPD</b>@profiles</code>, or in the `@profiles` attribute of the Adaptation Sets or Representations to which it applies, as specified by that profile. Clients that claim support for the profile <span class=modal-keyword>shall</span>
 support the associated multi-Period processing rules.
 
-Issue: Confirm whether legacy v4.3 profile identifiers such as the DASH-IF Mixed
-On-Demand profile remain valid, are deprecated, or are replaced by IOP v5
-identifiers. [GROUNDED_BY=dashif-iop-v4-3#90]
+Note: The <b>Period</b> element has no `@profiles` attribute in any edition of the MPD
+schema [[!MPEGDASH]]. Signalling that differs between Periods is therefore expressed
+on the Adaptation Sets of each Period; in ISO/IEC 23009-1, the `@profiles` value of
+an Adaptation Set or Representation is a subset of the value at the higher level.
+The DASH-IF mixed on-demand identifier of IOP v4.3 is specified for IOP v5 by Part 3,
+with per-Adaptation-Set signalling. The other identifiers of earlier IOP versions are
+listed in Part 1 (Annex A) and are not redefined by this part.
 
 # Common Service Functions # {#common-service-functions}
 
@@ -1089,9 +1650,12 @@ Representation. Content authors <span class=modal-keyword>should</span> ensure t
 sufficiently accurate for adaptation logic and are consistent across equivalent
 Representations.
 
-Issue: Reconcile the Part 2 draft bandwidth-signalling requirements and client
-processing guidance with the current MPEG-DASH definition of `@bandwidth` and
-with media-specific constraints. [GROUNDED_BY=dashif-iop-v5-part2-draft#94..#97]
+Note: In ISO/IEC 23009-1, `@bandwidth` and <code><b>MPD</b>@minBufferTime</code> together
+describe a hypothetical constant-bitrate channel: if the Representation is delivered
+over a channel of `@bandwidth` bits per second, starting at any stream access point,
+a client that first buffers `@minBufferTime` worth of data can present it without
+interruption [[!MPEGDASH]]. This part adds no other interpretation; media-specific
+parts can constrain the values further.
 
 ## Static Services ## {#static-services}
 
@@ -1112,15 +1676,33 @@ Client implementations <span class=modal-keyword>shall</span> ignore dynamic-onl
 erroneously present in a static service unless a referenced profile specifies
 otherwise.
 
+<code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>may</span> be present in a static MPD; if it is present, all Media Segments are available from that time [[!MPEGDASH]].
+
+Note: A static MPD can result from the conversion of a live service, and the rules
+of this part apply to it like to any static MPD: the first Period starts at 0 with
+`@presentationTimeOffset` set to the earliest presentation time to be presented, the
+duration of the last Period follows [[#first-last-period-timing]], the addressing
+mode of the live service is kept, and signalled gaps can remain ([[#gap-handling]])
+[[DASHIF-LIVE2VOD]]. The conversion procedure and the transition of clients from the
+live MPD are specified in Part 4.
+
 ## Dynamic Services ## {#dynamic-services}
 
 A dynamic service uses `MPD@type="dynamic"`. Media availability evolves over
 wall-clock time, and the client derives Segment availability from the MPD and the
-time-synchronization rules in Part 4. Dynamic services <span class=modal-keyword>may</span> be MPD-controlled or
-<span class=modal-keyword>may</span> use segment-based signalling for MPD validity and updates.
+time-synchronization rules in Part 4. Part 4 specifies how MPD validity and updates are
+signalled, in the MPD or in the Segments.
+
+In a dynamic presentation, the zero point of the MPD timeline is mapped to the
+wall-clock time given by the <dfn export>effective availability start time</dfn>, which is
+<code><b>MPD</b>@availabilityStartTime</code> with any offset of the
+<b>LeapSecondInformation</b> element applied [[!MPEGDASH]]. The rules for publishing and
+processing leap-second information are specified in Part 4.
 
 The generic timing and addressing principles in this part apply to dynamic
-services; live-service-specific requirements are defined in Part 4.
+services; live-service-specific requirements, including the time shift buffer,
+presentation delay, MPD update constraints and the end of a live service, are
+defined in Part 4.
 
 ## MPD Updates ## {#mpd-updates}
 
@@ -1141,8 +1723,10 @@ updates (`@timeShiftBufferDepth`, `@availabilityStartTime`,
 several per-Representation identifiers). Services targeting DVB-DASH
 compatibility should restrict MPD updates to this enumerated set.
 
-Issue: Complete the Part 2 draft MPD update rules and reconcile with Part 4 live
-service text to avoid duplication. [GROUNDED_BY=dashif-iop-v5-part2-draft#105..#108]
+The constraints on what an MPD update can change, how content is added to and
+removed from the MPD, MPD validity and refresh, and the end of a live service are
+specified in Part 4, which is the only part whose services use MPD updates. For
+updates of <b>SegmentTimeline</b> elements, see also [[#explicit-addressing]].
 
 ## MPD and Segment Locations ## {#locations}
 
@@ -1158,29 +1742,90 @@ ISO/IEC 23009-1 and any applicable DASH-IF part.
 
 ## Gaps and Discontinuities ## {#gap-handling}
 
-An MPD can express gaps, for example with a SegmentTimeline whose `S@t` value lies
-after the end of the previous Media Segment. The sequence of segment references
-provided for a Representation <span class=modal-keyword>shall not</span> leave gaps between Media Segments or define
-overlapping Media Segments [[DASHIF-TIMING]]. Every Representation also covers its
-Period with Media Segments ([[#necessary-references-static]],
-[[#necessary-references-dynamic]]), and consecutive Media Segments contain
-consecutive media samples ([[#segment-time-mapping]]). Periods are consecutive, so
-there are no gaps between Periods either.
+This clause specifies when a Representation can have gaps in its segment references,
+how clients handle gaps and missing media, and a constraint set for services without
+gaps.
 
-If media is lost, the service applies one of the techniques in
-[[#segment-loss-handling]]. For discontinuities of the sample timeline between
-Periods, see [[#period-connectivity]].
+### Signalled Gaps ### {#signalled-gaps}
+
+A <dfn export>gap</dfn> is a time span within a Period for which a Representation has no
+segment reference. Periods are consecutive, so there are no gaps between Periods, and
+consecutive Media Segments contain consecutive media samples
+([[#segment-time-mapping]]), so a gap is always a gap in the segment references.
+
+The segment references of a Representation <span class=modal-keyword>shall not</span> define overlapping Media Segments.
+
+A Representation that uses explicit addressing <span class=modal-keyword>may</span> contain gaps that are signalled in its <b>SegmentTimeline</b>.
+
+A gap is signalled in a <b>SegmentTimeline</b> by:
+
+- an `S` element whose `S@t` is greater than the segment end point of the previous
+    Media Segment (the gap lies between the two);
+- a first Media Segment whose segment start point lies after the Period start point
+    (the gap lies at the start of the Period); or
+- in a Period whose end is known, a last Media Segment that ends before the Period
+    end point and is not followed by a negative `S@r` (the gap lies at the end of the
+    Period).
+
+Simple addressing and indexed addressing cannot signal gaps: with these modes, a
+Representation covers its Period completely ([[#necessary-references-static]],
+[[#necessary-references-dynamic]]). Gaps are not signalled by "missing content
+segments" ([[#forbidden-techniques]]). In a dynamic presentation, a time span at the
+live edge for which the MPD does not yet contain segment references is not a gap.
+
+Note: The DASH-IF Timing Model [[DASHIF-TIMING]] forbids gaps. IOP v4.3
+[[DASHIF-IOP43]] signalled gaps in the SegmentTimeline of live services, and the
+DASH-IF guideline for the conversion of live services to on-demand services
+[[DASHIF-LIVE2VOD]] keeps such gaps in the converted MPD. Not all deployed clients
+handle gaps well; services that need the widest interoperability avoid them and can
+declare this with the gap-free constraint set ([[#gap-free-constraints]]). If media
+is lost, the techniques of [[#segment-loss-handling]] avoid gaps. For
+discontinuities of the sample timeline between Periods, see
+[[#period-connectivity]].
+
+### Client Behaviour for Gaps and Missing Media ### {#gap-client-behaviour}
 
 A client <span class=modal-keyword>shall not</span> infer media availability in an interval that is not signalled by
 the MPD or media data.
 
-Issue: Proposed change PC-P2-03, Working Group decision D-P2-03. The draft allowed
-signalled gaps here, but forbade them in [[#necessary-references-static]],
-[[#necessary-references-dynamic]], [[#segment-loss-handling]] and
-[[#forbidden-techniques]], following the DASH-IF Timing Model. This text keeps the
-prohibition and states the Timing Model rule on segment references. Parts 3 and 4 still name gap signalling as a use of SegmentTimeline and
-need to follow the decision. Client behaviour when a service violates the rule is not
-specified yet.
+A client <span class=modal-keyword>shall not</span> treat a signalled gap as the end of the Period or of the Media Presentation.
+
+When the presentation reaches a signalled gap in the selected Representation, a client <span class=modal-keyword>should</span> switch to a Representation of the same Adaptation Set that has Media Segments for the time span of the gap, if one exists.
+
+If no such Representation exists, the client <span class=modal-keyword>should</span> continue to advance the presentation time through the gap, presenting the other media components and concealing the missing media component (for example with silence or by holding the last picture), and resume the presentation of the Adaptation Set with the first Media Segment after the gap.
+
+The same behaviour applies when a referenced Media Segment cannot be retrieved
+([[#segment-loss-handling]]).
+
+### Gap-Free Constraint Set ### {#gap-free-constraints}
+
+The <dfn export>gap-free constraint set</dfn> is a stricter interoperability constraint set for
+services whose Representations have no gaps. It is identified by the identifier
+`http://dashif.org/guidelines/gap-free-v5`.
+
+An MPD that includes the identifier `http://dashif.org/guidelines/gap-free-v5` in <code><b>MPD</b>@profiles</code> <span class=modal-keyword>shall</span> conform to the gap-free constraint set.
+
+In an MPD that conforms to the gap-free constraint set, every Representation <span class=modal-keyword>shall</span> provide segment references for the entire time span of each Period that it is part of (in a dynamic presentation, for the time span required by [[#necessary-references-dynamic]]), without any gap.
+
+The other requirements of this part, including those on segment loss handling
+([[#segment-loss-handling]]), apply unchanged. The constraint set corresponds to the
+timing model of the DASH-IF Timing Model [[DASHIF-TIMING]]. A client that supports
+the gap-free constraint set can rely on the absence of gaps, for example to compute
+the Media Segment that contains a given presentation time without consulting the
+SegmentTimeline of every Representation.
+
+Note: Before defining a new identifier, the existing identifiers were evaluated. The
+profiles of ISO/IEC 23009-1 (including the profiles for CMAF content) permit
+SegmentTimeline discontinuities; the CMAF brands constrain the structure of tracks
+and fragments, not the segment references of the MPD; the identifiers of earlier
+DASH-IF interoperability points (Part 1, Annex A) combine media and service
+constraints, and IOP v4.3 itself signalled gaps in live services; the low-latency
+identifier of Part 4 identifies low-latency services; the DVB-DASH profile
+identifiers identify DVB services [[DVBDASH]]; and the period-continuity descriptor
+[[!MPEGDASH]] describes the transition between two Periods, not the content of a
+Period. None of them states the absence of gaps, so a new identifier is defined.
+DASH-IF avoids defining identifiers where possible (Part 1); the identifier is to be
+entered in the DASH-IF identifier catalogue when this part is published.
 
 ## MPD Size and Structural Limits ## {#mpd-size-limits}
 
@@ -1202,18 +1847,19 @@ media data, and <span class=modal-keyword>shall</span> provide enough informatio
 application to perform selection, switching, accessibility handling, and
 protection processing.
 
-Issue: The Part 2 draft contains a future framework for content annotation and
-media mapping (including client processing reference model text). This needs to
-be reconciled with Parts 7, 8, 9, 10, and HTML5/MSE platform processing before it
-can become normative. [GROUNDED_BY=dashif-iop-v5-part2-draft#116..#129]
+The descriptors and attributes for each media type and their client processing are
+specified in Parts 7, 8 and 9 (video, audio and text), Part 10 (events and timed
+metadata) and Part 6 (content protection). The content annotation framework of the
+Part 2 working draft, including its client processing reference model, is not part
+of this part; it is not needed for the interoperability requirements of this part.
 
 # Segment Loss Handling # {#segment-loss-handling}
 
 Due to network or other faults, it is possible that Media Segments do not reach
 the DASH packager, effectively creating a discontinuity in a Representation. As
-DASH clients typically have difficulties processing content with gaps and the
-timing model forbids gaps in general, missing segments would likely lead to an
-unsatisfactory playback experience for end-users.
+DASH clients typically have difficulties processing content with gaps, missing
+segments would likely lead to an unsatisfactory playback experience for end-users,
+and segment references to Media Segments that do not exist make clients fail.
 
 <figure>
   <img src="images/MissingSegment.png" alt="A DASH packager might not have every Media Segment available when it needs to publish them. Corrective actions must be taken to ensure an uninterrupted timeline is presented to DASH clients.">
@@ -1224,7 +1870,9 @@ unsatisfactory playback experience for end-users.
 
 DASH services <span class=modal-keyword>shall not</span> publish Periods that have missing segments, whether the
 segment loss is described by "missing content segments" ([[!MPEGDASH]] clause
-6.2.6) or by any other means (including not describing it).
+6.2.6, number unchecked) or not described at all (a segment reference to a Media
+Segment that is not made available); a gap signalled as specified in
+[[#signalled-gaps]] is not a missing segment.
 
 <figure>
   <img src="images/MissingSegment-FixWithPeriodSplitting.png" alt="The simplest correction is to start a new Period that does not include the affected Representation for the duration of the loss. Other Representations remain present and a client can often continue seamless playback without the missing Representation.">
@@ -1236,7 +1884,8 @@ segment loss is described by "missing content segments" ([[!MPEGDASH]] clause
 
 Instead, DASH services <span class=modal-keyword>should</span> start a new Period that does not include the
 Representation that would experience a gap, later restoring the Representation
-with a new Period transition. Period-connected Adaptation Sets can enable DASH
+with a new Period transition, or, with explicit addressing and outside the gap-free
+constraint set, signal a gap ([[#signalled-gaps]]). Period-connected Adaptation Sets can enable DASH
 clients to perform such transitions seamlessly in some scenarios.
 
 <figure>
@@ -1254,6 +1903,13 @@ Alternatively, given a sufficiently capable DASH packager and provided that
 technical constraints of Representations are satisfied, the missing Media Segment
 <span class=modal-keyword>may</span> be replaced with an aligned Media Segment from a lower bitrate.
 
+A client that cannot retrieve a referenced Media Segment, after retrying and after trying the other <b>BaseURL</b> elements that apply, <span class=modal-keyword>should</span> handle the time span of the Media Segment like a signalled gap ([[#gap-client-behaviour]]) instead of stopping the presentation.
+
+Note: In a dynamic presentation, a Media Segment that is not yet available because
+the client clock or the service is late is not lost; clients retry within the
+availability window ([[#segment-availability-general]]). Part 4 specifies the
+robustness and failure handling of live clients.
+
 # Stand-alone Text Track Timing # {#standalone-text-timing}
 
 Some services store text Adaptation Sets in stand-alone IMSC1 or WebVTT files,
@@ -1261,7 +1917,9 @@ without segmentation or [[!ISOBMFF]] encapsulation.
 
 Note: Storing text tracks in stand-alone files is not permitted by [[!MPEGCMAF]].
 A DASH service that is intended to conform to [[!MPEGCMAF]] stores text tracks as
-segmented CMAF tracks.
+segmented CMAF tracks. Stand-alone text files are an exception to the use of CMAF
+([[#cmaf-exceptions]]); this clause specifies their timing wherever a part or
+profile permits them.
 
 Timecodes in stand-alone text files <span class=modal-keyword>shall</span> be relative to the Period start point.
 
@@ -1276,11 +1934,8 @@ listed here:
 
 - The `@presentationDuration` attribute <span class=modal-keyword>shall not</span> be used. This information
     serves no purpose under the interoperable timing model.
-- The `@availabilityTimeComplete` attribute <span class=modal-keyword>shall not</span> be used, except with the value
-    `false` on a <b>SegmentTemplate</b> or <b>BaseURL</b> element that applies to a
-    Low-Latency Chunked Adaptation Set as defined in Part 4. Outside those Adaptation
-    Sets, the concept of "incomplete but available" Media Segments that this attribute
-    enables is not part of the interoperable timing model.
+- The <b>SegmentList</b> element and the later-edition addressing features are
+    not used ([[#segment-list]], [[#segment-addressing-features]]).
 - There <span class=modal-keyword>shall not</span> be "missing content segments" ([[!MPEGDASH]] clause 6.2.6) in
     the content. If content is lost during processing, the expectation is that the
     encoder/packager will either replace it with valid content (e.g. content from
@@ -1288,15 +1943,9 @@ listed here:
     that does not contain the Representation that incurs data loss (see
     [[#segment-loss-handling]]).
 
-Issue: Proposed change PC-P2-01, Working Group decision D-P2-01. The draft forbade
-`@availabilityTimeComplete` for all services, following the DASH-IF Timing Model.
-The low-latency change request r8 (clause 9.X.4.5, item 5) requires the attribute,
-set to `false`, for Low-Latency Chunked Adaptation Sets, and names it as an
-attribute of the Adaptation Set or the Representation. In the MPD schema the
-attribute exists only on <b>SegmentBase</b>, <b>SegmentTemplate</b>,
-<b>SegmentList</b> and <b>BaseURL</b>, so the exception names those elements. Part 4
-defines Low-Latency Chunked Adaptation Sets but does not include the r8 rules for
-this attribute yet; Part 4 and this exception need to be agreed together.
+Note: The DASH-IF Timing Model also forbade `@availabilityTimeComplete`. This part
+permits it under the rules of [[#availability-time-complete]], which Part 4 uses for
+Low-Latency Chunked Adaptation Sets.
 
 # Timing Constraints # {#timing-constraints}
 
@@ -1331,28 +1980,17 @@ MPD fields having datatype `xs:duration` <span class=modal-keyword>shall not</sp
 
 # Open Issues and Work Items # {#open-issues}
 
-The following work items remain before Part 2 can be considered complete:
+Revision 0.3 resolves the proposals PC-P2-01 to PC-P2-08 and the decision items
+D-P2-01 to D-P2-12 according to the editor directions of 2026-12-24. The following
+questions remain open because the applicable specifications available to the editors
+do not settle them:
 
 <table class="data">
-  <caption>Part 2 open issues and topics to progress.</caption>
-  <thead><tr><th>Topic<th>Status<th>Source grounding<th>Next action
+  <caption>Part 2 open questions.</caption>
+  <thead><tr><th>Topic<th>Question<th>Where<th>Interim rule
   <tbody>
-    <tr><td>Overview clause<td>Drafted<td>`dashif-iop-v5-part2-draft#10`<td>Replace the draft's "To be done" with reviewed overview text.
-    <tr><td>CMAF structural model figure<td>Open<td>`dashif-iop-v5-part2-draft#13..#17`<td>Redraw the CMAF content model as a clean diagram or table.
-    <tr><td>SegmentTemplate parameter table<td>Open<td>`dashif-iop-v5-part2-draft#45..#51`<td>Recreate Table 5 (M/O/defaults for Number+Duration, Time+Duration, Number+SegmentTimeline, Time+SegmentTimeline).
-    <tr><td>ISO/IEC 23009-1 clause numbers<td>Open<td>[[!MPEGDASH]]<td>The references name ISO/IEC 23009-1:2022 and ISO/IEC 14496-12:2024. A move to the 2026 editions is a decision for all parts together (D-P2-12). The cited clause numbers come from earlier editions (several through the Timing Model, which is based on the 4th edition) and need to be checked against the 2026 text first.
-    <tr><td>Segment-list computation formulae<td>Partial<td>`dashif-iop-v5-part2-draft#46..#51`; `dashif-iop-v4-3#75..#80`<td>Carry over only formulae that add interoperability value beyond current MPEG-DASH.
-    <tr><td>Subsegment information<td>Partial<td>`dashif-iop-v5-part2-draft#52..#56`<td>Complete relationship to CMAF chunks and Part 4 low-latency.
-    <tr><td>Good Multi-Period CMAF Content<td>Proposed<td>`dashif-iop-v5-part2-draft#73..#93`; `dashif-iop-v4-3#90`; [[DASHIF-TIMING]]<td>Period connectivity, samples on Period boundaries and Period splitting follow the Timing Model (proposals PC-P2-04 to PC-P2-06, decisions D-P2-04 to D-P2-06). Profile signalling remains open (D-P2-10); align with Part 5.
-    <tr><td>Bandwidth signalling<td>Partial<td>`dashif-iop-v5-part2-draft#94..#97`<td>Define exact `@bandwidth` interpretation and validator expectations.
-    <tr><td>Static/dynamic split<td>Partial<td>`dashif-iop-v5-part2-draft#98..#104`; `dashif-iop-v4-3#74..#80`<td>Deduplicate with Part 3 and Part 4.
-    <tr><td>MPD updates<td>Partial<td>`dashif-iop-v5-part2-draft#105..#108`<td>Consolidate with live-service update rules in Part 4.
-    <tr><td>Locations/BaseURL<td>Partial<td>`dashif-iop-v5-part2-draft#109..#110`<td>Add normative client and content-author guidance.
-    <tr><td>Gap handling<td>Proposed<td>`dashif-iop-v5-part2-draft#111..#115`; [[DASHIF-TIMING]]<td>No gaps or overlaps between the segment references of a Representation, following the Timing Model; handling of gaps in the media (proposal PC-P2-03, decision D-P2-03).
-    <tr><td>Clock synchronization and availability time<td>Proposed<td>[[DASHIF-TIMING]]; Low-latency modes change request r8<td>UTCTiming schemes and preference order (PC-P2-02, D-P2-02); `@availabilityTimeComplete` in Low-Latency Chunked Adaptation Sets (PC-P2-01, D-P2-01); align Part 4.
-    <tr><td>Segment addressing restrictions<td>Proposed<td>[[DASHIF-TIMING]]<td>Undefined modes, `S@n`, `S@r`, `@eptDelta` and MPD updates of SegmentTimeline (PC-P2-07, D-P2-07).
-    <tr><td>CMAF mapping and Timing Model status<td>Open<td>[[DASHIF-TIMING]]; [[!MPEGCMAF]]<td>Decide whether Part 2 replaces the Timing Model as the normative DASH-IF timing text (PC-P2-08, D-P2-08).
-    <tr><td>Content annotation framework<td>Open<td>`dashif-iop-v5-part2-draft#116..#129`<td>Reconcile with media parts and event/metadata parts.
+    <tr><td>Edit lists and producer reference time<td>Is the `media_time` of a `prft` box a time before or after the edit list of the track?<td>[[#producer-reference-time]]<td>Avoid timeline-shifting edit lists where producer reference times are used; conformance checks report both readings.
+    <tr><td>ISO/IEC 23009-1 clause numbers<td>The cited clause numbers come partly from earlier editions and are marked "number unchecked"; they need to be checked against the licensed text of the cited edition before publication. A move of all parts to the 2026 editions is done together for all parts (D-P2-12).<td>Throughout<td>References stay on ISO/IEC 23009-1:2022 and ISO/IEC 14496-12:2022.
 </table>
 
 # Change History # {#change-history}
@@ -1361,6 +1999,7 @@ The following work items remain before Part 2 can be considered complete:
   <caption>Part 2 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.3<td>2026-12-24<td>Editor's candidate implementing the IOPv5 editor directions A to H of 2026-12-24: incorporation of the DASH-IF Timing Model with a list of deliberate differences; exceptions to the use of CMAF; segment lists, later-edition addressing features, inheritance, template variables, segment durations, unnecessary segment references, index segment structure and simple addressing inaccuracy; signalled gaps, client behaviour for gaps and missing media, and the gap-free constraint set; segment availability, `@availabilityTimeOffset` and `@availabilityTimeComplete`; producer reference time; static MPDs from the conversion of live services; removal of the decodability rule at Period boundaries. All proposal Issues resolved; two open questions remain ([[#open-issues]]).
     <tr><td>0.2<td>2026-12-23<td>Reconciled the requirements with the DASH-IF Timing Model, IOP v4.3 and the low-latency change request r8, with an inventory of stable requirement identifiers (`docs/reconciliation/part02/requirements.yaml`). Editorial corrections: RFC 9110 byte ranges, image text alternatives and keyword markup. Corrections that change the text's meaning: Media Header Box instead of Track Header Box and 2<sup>53</sup> − 1 instead of 2<sup>53</sup>. Proposed changes PC-P2-01 to PC-P2-08 for Working Group decision, each marked by an Issue.
     <tr><td>0.1<td>Initial<td>Consolidated initial Bikeshed draft from the Part 2 working draft and carried-over v4.3 timing/on-demand/multi-period basics; added explicit open issues.
 </table>

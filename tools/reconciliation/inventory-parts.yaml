@@ -23,26 +23,39 @@ parts:
     annotations: tools/reconciliation/part02_annotations.tsv
     validator: tools/validation/validate_part2_core_cmaf_mpd.py
     validator_codes: P2_[A-Z0-9_]+
-    decisions: D-P2-\d+
+    decisions: D-P2-\d+|D-T-\d+
     sources:
       tm: "DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)"
       v43: "DASH-IF IOP v4.3 (2018-11-15)"
       r8: "DASH-IF CR Low-latency Modes for DASH, r8"
-      dash: "Restates ISO/IEC 23009-1; edition 2026 text not checked"
+      l2v: "DASH-IF Conversion of Live Services to VoD (DASH-IF-IOP live2vod, commit 5618939)"
+      dash: "Restates ISO/IEC 23009-1; edition 2022 text not checked"
+      ed: "IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item"
+      open: "Interim rule for an open question (Part 2 open-issues)"
       none: "No source found"
     agreement:
-      tm: "Published DASH-IF guideline (Timing Model); not agreed for IOP v5"
-      v43: "Published in IOP v4.3; not agreed for IOP v5"
-      r8: "Agreed change request r8"
+      tm: "agreed: published DASH-IF guideline, incorporated by editor direction A"
+      v43: "agreed: published in IOP v4.3"
+      r8: "agreed: change request r8 (source status: see Part 4)"
+      l2v: "agreed: published DASH-IF guideline, incorporated by editor direction C"
+      dash: "agreed: restates ISO/IEC 23009-1"
+      ed: "editor-resolved"
+      open: "open"
     check_basis:
       tm: "guideline text compared"
       v43: "guideline text compared"
       r8: "change request text compared"
+      l2v: "guideline text compared"
       dash: "standard text not available; not checked"
+      ed: "editor direction applied; see docs/editor-candidate/part02-resolution-log.md"
+      open: "open question; see the Issue in the clause"
     matrix_note: >-
-      Source *dash* means the sentence restates ISO/IEC 23009-1, whose 2026 text was not
-      available: it was not checked against the standard. Agreement says what the source
-      is, not that the Working Group has agreed the sentence for IOP v5.
+      Status follows the source class: tm, v43, r8, l2v and dash are agreed (published
+      text carried over with its meaning); ed is editor-resolved (editor directions of
+      2026-12-24, locator = direction/decision item; the rationale names the original
+      source); open marks an interim rule for an open question. Source *dash* means the
+      sentence restates ISO/IEC 23009-1, whose text was not available: it was not
+      checked against the standard.
   part03:
     title: Part 3
     prefix: P3-R

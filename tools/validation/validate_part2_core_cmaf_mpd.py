@@ -17,6 +17,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Iterable
 
@@ -29,9 +30,11 @@ REQUIREMENTS = {
     "P2_PERIOD_OVERLAP": (),  # Periods are consecutive (ISO/IEC 23009-1)
     "P2_STATIC_FIRST_PERIOD_START": ("P2-R012",),
     "P2_STATIC_LAST_PERIOD_DURATION": ("P2-R012",),
+    "P2_STATIC_AVAILABILITY_ATTRIBUTE": ("P2-R170",),
     "P2_DYNAMIC_FIRST_PERIOD_START": ("P2-R013",),
     "P2_MPD_DURATION_MISMATCH": ("P2-R016",),
-    "P2_TIMELINE_PERIOD_NOT_COVERED": ("P2-R022",),
+    "P2_TIMELINE_PERIOD_NOT_COVERED": ("P2-R022", "P2-R198"),  # WARNING: a gap signalled at the Period start or end
+    "P2_UNNECESSARY_SEGMENT_REFERENCE": ("P2-R163",),
     "P2_STATIC_MUP_PRESENT": ("P2-R113",),
     "P2_STATIC_DYNAMIC_ATTRIBUTE": ("P2-R114",),
     "P2_ADAPTATION_SET_MISSING": ("P2-R004",),
@@ -40,7 +43,11 @@ REQUIREMENTS = {
     "P2_CODECS_MISSING": (),  # ISO/IEC 23009-1 and CMAF codec signalling; P2-R029 is informative
     "P2_BANDWIDTH_INVALID": ("P2-R108",),
     "P2_SEGMENT_ADDRESSING_MISSING": ("P2-R035",),
-    "P2_ADDRESSING_MODE_UNDEFINED": ("P2-R138",),
+    "P2_ADDRESSING_MODE_UNDEFINED": ("P2-R138", "P2-R184"),
+    "P2_ADDRESSING_FEATURE_NOT_PERMITTED": ("P2-R185",),
+    "P2_CONTENT_COMPONENT_PRESENT": ("P2-R205",),
+    "P2_SEGMENT_INFO_MIXED": ("P2-R186",),
+    "P2_SEGMENT_TIMELINE_MULTIPLE": ("P2-R187",),
     "P2_ADDRESSING_MODE_MIXED": ("P2-R031",),
     "P2_TIMESCALE_MISSING": ("P2-R020", "P2-R039"),
     "P2_SEGMENT_TIMESCALE_INVALID": ("P2-R020",),
@@ -51,9 +58,13 @@ REQUIREMENTS = {
     "P2_SEGMENT_MEDIA_MISSING": ("P2-R042", "P2-R046"),
     "P2_SEGMENT_INIT_MISSING": ("P2-R043", "P2-R047"),
     "P2_SEGMENT_TEMPLATE_VARIABLE_MISSING": ("P2-R044", "P2-R048"),
+    "P2_INIT_TEMPLATE_VARIABLE": ("P2-R189",),
+    "P2_SIMPLE_TIME_ADDRESSING": ("P2-R190",),
+    "P2_SEGMENT_DURATION_EXCEEDS_MAX": ("P2-R191",),
     "P2_TIMELINE_EMPTY": ("P2-R045",),
-    "P2_TIMELINE_GAP": ("P2-R160",),
+    "P2_TIMELINE_GAP": ("P2-R198",),  # WARNING: a gap signalled between S elements (permitted)
     "P2_TIMELINE_OVERLAP": ("P2-R160",),
+    "P2_GAP_FREE_VIOLATION": ("P2-R202", "P2-R203"),
     "P2_TIMELINE_WITH_DURATION": (),  # Timing Model: SegmentTemplate@duration is not present
     "P2_S_N_PRESENT": ("P2-R142",),
     "P2_S_R_NEGATIVE_NOT_LAST": ("P2-R141",),
@@ -62,7 +73,7 @@ REQUIREMENTS = {
     "P2_INDEXED_INDEXRANGE_MISSING": ("P2-R038",),
     "P2_INDEXED_INIT_SOURCEURL": ("P2-R041",),
     "P2_UTCTIMING_MISSING_DYNAMIC": ("P2-R026",),
-    "P2_UTCTIMING_SCHEME_INVALID": ("P2-R137", "P2-R159"),
+    "P2_UTCTIMING_SCHEME_INVALID": ("P2-R137", "P2-R159", "P2-R165"),
     "P2_DYNAMIC_PUBLISHTIME_MISSING": (),
     "P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT": (),
     "P2_PERIOD_CONNECTIVITY_CONFLICT": ("P2-R068",),
@@ -71,7 +82,16 @@ REQUIREMENTS = {
     "P2_CONNECTIVITY_REPRESENTATIONS_DIFFER": ("P2-R147",),
     "P2_CONNECTIVITY_ADDRESSING_DIFFERS": ("P2-R140",),
     "P2_FORBIDDEN_PRESENTATION_DURATION": ("P2-R131",),
-    "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE": ("P2-R132",),
+    "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE": ("P2-R172", "P2-R173"),  # code kept; rule changed (editor direction D)
+    "P2_AVAILABILITY_TIME_COMPLETE_TRUE": ("P2-R174",),
+    "P2_AVAILABILITY_REPRESENTATION_LEVEL": ("P2-R169",),
+    "P2_AVAILABILITY_TIME_OFFSET_MULTIPLE": ("P2-R171",),
+    "P2_PRFT_LEVEL": ("P2-R175",),
+    "P2_PRFT_MAPPING_DIFFERS": ("P2-R175", "P2-R176"),
+    "P2_PRFT_TYPE_DUPLICATE": ("P2-R177",),
+    "P2_PRFT_ID_DUPLICATE": ("P2-R178",),
+    "P2_PRFT_WALLCLOCK_FORMAT": ("P2-R179",),
+    "P2_PRFT_PRESENTATION_TIME_NOT_PTO": ("P2-R181",),
     "P2_STANDALONE_TEXT_PTO_PRESENT": ("P2-R130",),
     "P2_XSDURATION_YEAR_MONTH": ("P2-R136",),
 }
@@ -79,7 +99,7 @@ REQUIREMENTS = {
 # ECMAScript safe integer limit (2^53 - 1)
 JS_MAX_SAFE_INT = 9007199254740991
 
-# Permitted UTCTiming schemes (Part 2, proposal PC-P2-02)
+# Permitted UTCTiming schemes (Part 2 clock-sync; editor direction E, D-P2-02 option a)
 PERMITTED_UTC_SCHEMES = {
     "urn:mpeg:dash:utc:http-xsdate:2014",
     "urn:mpeg:dash:utc:http-iso:2014",
@@ -97,6 +117,12 @@ DURATION = re.compile(r"^-?P(?=\d|T\d)(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)D)?(?:T(?=\d
 DURATION_ATTRIBUTES = {"mediaPresentationDuration", "minimumUpdatePeriod", "minBufferTime", "timeShiftBufferDepth",
                        "suggestedPresentationDelay", "maxSegmentDuration", "maxSubsegmentDuration", "start", "duration"}
 TEMPLATE_VARIABLE = re.compile(r"\$(Time|Number)(%0\d+[diuxX])?\$")
+TIME_VARIABLE = re.compile(r"\$Time(%0\d+[diuxX])?\$")
+NUMBER_VARIABLE = re.compile(r"\$Number(%0\d+[diuxX])?\$")
+GAP_FREE_IDENTIFIER = "http://dashif.org/guidelines/gap-free-v5"
+# xs:dateTime with a time zone indicator (Z or +hh:mm / -hh:mm)
+DATETIME_WITH_ZONE = re.compile(r"^-?\d{4,}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
+AVAILABILITY_ATTRIBUTES = ("availabilityTimeOffset", "availabilityTimeComplete")
 DYNAMIC_ONLY = ("timeShiftBufferDepth", "suggestedPresentationDelay")
 
 
@@ -208,19 +234,143 @@ def low_latency_service(root: ET.Element) -> bool:
                for sd in children(level, "ServiceDescription"))
 
 
-def low_latency_chunked(root: ET.Element, adaptation_set: ET.Element, elements: list[ET.Element]) -> bool:
-    """Markers of a Part 4 Low-Latency Chunked Adaptation Set: low-latency service, ProducerReferenceTime and a
-    finite positive @availabilityTimeOffset that applies to the Representation."""
-    if not low_latency_service(root) or not descendants(adaptation_set, "ProducerReferenceTime"):
-        return False
-    for e in elements:
-        try:
-            ato = float(e.get("availabilityTimeOffset", "0"))
-        except ValueError:
-            continue
-        if 0 < ato < float("inf"):
-            return True
-    return False
+def ato_value(value: str | None) -> float | None:
+    """@availabilityTimeOffset as seconds (INF allowed); None if absent or not a number."""
+    if value is None:
+        return None
+    try:
+        return float("inf") if value.strip() == "INF" else float(value)
+    except ValueError:
+        return None
+
+
+def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
+    """Part 2 segment availability rules (editor direction D)."""
+    reported: set[tuple[int, str]] = set()
+
+    def once(elem: ET.Element, key: str) -> bool:
+        if (id(elem), key) in reported:
+            return False
+        reported.add((id(elem), key))
+        return True
+
+    for period, adaptation_set, rep, _chain, label in representations(root):
+        elements = applying_elements(root, period, adaptation_set, rep)
+        rep_level = [e for name in SEGMENT_INFO for e in children(rep, name)]
+        for elem in elements:
+            present = [a for a in AVAILABILITY_ATTRIBUTES if elem.get(a) is not None]
+            if not present:
+                continue
+            if not is_dynamic and once(elem, "static"):
+                add("WARNING", "P2_STATIC_AVAILABILITY_ATTRIBUTE",
+                    f"{label}: {local_name(elem.tag)}@{present[0]} should not be present in a static MPD.")
+            if any(elem is r for r in rep_level) and once(elem, "rep"):
+                add("ERROR", "P2_AVAILABILITY_REPRESENTATION_LEVEL",
+                    f"{label}: {local_name(elem.tag)}@{present[0]} shall not be given on a Representation-level element.")
+        # at most one @availabilityTimeOffset on the segment information and BaseURL elements of one path
+        info = [e for e in elements if local_name(e.tag) != "BaseURL" and e.get("availabilityTimeOffset") is not None]
+        bases = [e for e in elements if local_name(e.tag) == "BaseURL" and e.get("availabilityTimeOffset") is not None]
+        base_levels = {id(level) for level in [root, period, adaptation_set, rep]
+                       for b in children(level, "BaseURL") if any(b is x for x in bases)}
+        if (len(info) > 1 or (info and bases) or len(base_levels) > 1) and once(rep, "ato-multiple"):
+            add("ERROR", "P2_AVAILABILITY_TIME_OFFSET_MULTIPLE",
+                f"{label}: @availabilityTimeOffset is given on more than one segment information or BaseURL "
+                "element that applies; give it on one element only.")
+        effective_info = ato_value(info[-1].get("availabilityTimeOffset")) if info else None
+        for elem in elements:
+            atc = elem.get("availabilityTimeComplete")
+            if atc is None:
+                continue
+            value = atc.strip()
+            if elem.get("availabilityTimeOffset") is None:
+                if once(elem, "atc"):
+                    add("ERROR", "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE",
+                        f"{label}: {local_name(elem.tag)}@availabilityTimeComplete='{atc}' is given on an element "
+                        "without @availabilityTimeOffset.")
+            elif value in ("false", "0"):
+                own = ato_value(elem.get("availabilityTimeOffset"))
+                effective = own if own is not None else effective_info
+                if (not effective or effective <= 0 or effective == float("inf")) and once(elem, "atc"):
+                    add("ERROR", "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE",
+                        f"{label}: @availabilityTimeComplete='false' requires an effective @availabilityTimeOffset "
+                        "greater than 0 and finite.")
+            elif value in ("true", "1") and once(elem, "atc-true"):
+                add("WARNING", "P2_AVAILABILITY_TIME_COMPLETE_TRUE",
+                    f"{label}: {local_name(elem.tag)}@availabilityTimeComplete='true' is the default and should not be "
+                    "signalled.")
+
+
+def prft_offset(prft: ET.Element, timescale: int | None) -> float | None:
+    """O_mpd = W - P / TS in seconds, or None if it cannot be computed."""
+    wall = (prft.get("wallClockTime") or "").strip()
+    if not DATETIME_WITH_ZONE.match(wall) or not timescale:
+        return None
+    try:
+        w = datetime.fromisoformat(wall.replace("Z", "+00:00")).timestamp()
+        return w - int(prft.get("presentationTime", "0")) / timescale
+    except ValueError:
+        return None
+
+
+def check_prft(root: ET.Element, add) -> None:
+    """Part 2 ProducerReferenceTime rules (editor direction E; D-T-01 to D-T-07)."""
+    ids: dict[str, int] = {}
+    permitted = PERMITTED_UTC_SCHEMES | (LOW_LATENCY_UTC_SCHEMES if low_latency_service(root) else set())
+    for prft in descendants(root, "ProducerReferenceTime"):
+        if prft.get("id") is not None:
+            ids[prft.get("id")] = ids.get(prft.get("id"), 0) + 1
+        wall = prft.get("wallClockTime")
+        if wall is not None and not DATETIME_WITH_ZONE.match(wall.strip()):
+            add("ERROR", "P2_PRFT_WALLCLOCK_FORMAT",
+                f"ProducerReferenceTime[@id='{prft.get('id')}']@wallClockTime='{wall}' is not an xs:dateTime with a time zone.")
+        for utc in children(prft, "UTCTiming"):
+            if utc.get("schemeIdUri", "") not in permitted:
+                add("ERROR", "P2_UTCTIMING_SCHEME_INVALID",
+                    f"ProducerReferenceTime[@id='{prft.get('id')}']/UTCTiming@schemeIdUri='{utc.get('schemeIdUri', '')}' "
+                    "is not permitted.")
+    for rid, count in ids.items():
+        if count > 1:
+            add("ERROR", "P2_PRFT_ID_DUPLICATE", f"ProducerReferenceTime@id='{rid}' is used {count} times in the MPD.")
+    for p_idx, period in enumerate(children(root, "Period"), 1):
+        for as_idx, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
+            label = f"Period[{p_idx}]/AdaptationSet[{as_idx}]"
+            reps = children(adaptation_set, "Representation")
+            for owner in [adaptation_set, *reps]:
+                types = [p.get("type", "encoder") for p in children(owner, "ProducerReferenceTime")]
+                for t in sorted({t for t in types if types.count(t) > 1}):
+                    add("ERROR", "P2_PRFT_TYPE_DUPLICATE",
+                        f"{label}: more than one ProducerReferenceTime with @type='{t}' in one {local_name(owner.tag)}.")
+            as_prft = {p.get("type", "encoder"): p for p in children(adaptation_set, "ProducerReferenceTime")}
+            rep_types: set[str] = set()
+            for r in reps:
+                rep_types |= {p.get("type", "encoder") for p in children(r, "ProducerReferenceTime")}
+            for t in sorted(rep_types):
+                carrying = [r for r in reps
+                            if any(p.get("type", "encoder") == t for p in children(r, "ProducerReferenceTime"))]
+                if t not in as_prft and len(carrying) != len(reps):
+                    add("ERROR", "P2_PRFT_LEVEL",
+                        f"{label}: ProducerReferenceTime @type='{t}' is signalled on {len(carrying)} of {len(reps)} "
+                        "Representations; signal it on the Adaptation Set or on every Representation.")
+            for t in sorted(rep_types | set(as_prft)):
+                offsets = []
+                for r in reps:
+                    chain = Chain(period, adaptation_set, r)
+                    ts = as_int(chain.attr("SegmentTemplate", "timescale") or chain.attr("SegmentBase", "timescale"))
+                    pto = as_int(chain.attr("SegmentTemplate", "presentationTimeOffset")
+                                 or chain.attr("SegmentBase", "presentationTimeOffset")) or 0
+                    own = [p for p in children(r, "ProducerReferenceTime") if p.get("type", "encoder") == t]
+                    for p in ([as_prft[t]] if t in as_prft else []) + own:
+                        o = prft_offset(p, ts)
+                        if o is not None:
+                            offsets.append(o)
+                        if p.get("presentationTime") is not None and as_int(p.get("presentationTime")) != pto:
+                            add("WARNING", "P2_PRFT_PRESENTATION_TIME_NOT_PTO",
+                                f"{label}/Representation[@id='{r.get('id')}']: ProducerReferenceTime@presentationTime="
+                                f"{p.get('presentationTime')} differs from @presentationTimeOffset ({pto}).")
+                if offsets and max(offsets) - min(offsets) > 0.001:
+                    add("WARNING", "P2_PRFT_MAPPING_DIFFERS",
+                        f"{label}: ProducerReferenceTime @type='{t}' mappings differ by "
+                        f"{(max(offsets) - min(offsets)) * 1000:.1f} ms between Representations or levels.")
 
 
 def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
@@ -244,19 +394,30 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             add("ERROR", "P2_FORBIDDEN_PRESENTATION_DURATION",
                 f"{local_name(elem.tag)}@presentationDuration shall not be used.")
             break
-    reported: set[int] = set()
-    for period, adaptation_set, rep, _chain, label in representations(root):
-        elements = applying_elements(root, period, adaptation_set, rep)
-        allowed = is_dynamic and low_latency_chunked(root, adaptation_set, elements)
-        for elem in elements:
-            value = elem.get("availabilityTimeComplete")
-            if value is None or id(elem) in reported:
-                continue
-            if not (allowed and value.strip() in ("false", "0")):
-                reported.add(id(elem))
-                add("ERROR", "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE",
-                    f"{label}: {local_name(elem.tag)}@availabilityTimeComplete='{value}' is not allowed here; it is "
-                    "allowed only with the value false in Low-Latency Chunked Adaptation Sets (Part 4).")
+    check_availability(root, is_dynamic, add)
+    check_prft(root, add)
+    gap_free = GAP_FREE_IDENTIFIER in re.split(r"[,\s]+", root.get("profiles") or "")
+    for _elem in descendants(root, "ContentComponent"):
+        add("ERROR", "P2_CONTENT_COMPONENT_PRESENT", "ContentComponent shall not be used (no multiplexed content).")
+        break
+
+    # Later-edition addressing features (editor direction B); @pdDelta is permitted by Part 5 and not checked
+    for elem in root.iter():
+        name = local_name(elem.tag)
+        features = []
+        if name == "Pattern":
+            features.append("Pattern element")
+        if name in ("SegmentTemplate", "SegmentBase", "SegmentList", "S") and elem.get("k") is not None:
+            features.append(f"{name}@k")
+        if name == "S" and elem.get("p") is not None:
+            features.append("S@p")
+        if name == "SegmentTemplate":
+            features += [f"SegmentTemplate@{a}" for a in ("endNumber", "endSubNumber") if elem.get(a) is not None]
+            if "$SubNumber" in (elem.get("media") or ""):
+                features.append("$SubNumber$")
+        for feature in features:
+            add("ERROR", "P2_ADDRESSING_FEATURE_NOT_PERMITTED",
+                f"{feature} is not part of the addressing modes of Part 2 and no other part permits it.")
 
     # xs:duration values of the MPD and its Periods
     for elem in [root, *children(root, "Period")]:
@@ -347,8 +508,10 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         first_secs = parse_duration_seconds(periods[0].get("start", "PT0S"))
         if first_secs not in (None, 0):
             add("ERROR", "P2_STATIC_FIRST_PERIOD_START", "In a static presentation, the first Period shall start at 0.")
-        if not periods[-1].get("duration"):
-            add("ERROR", "P2_STATIC_LAST_PERIOD_DURATION", "In a static presentation, the last Period shall have @duration.")
+        if not periods[-1].get("duration") and root.get("mediaPresentationDuration") is None:
+            add("ERROR", "P2_STATIC_LAST_PERIOD_DURATION",
+                "In a static presentation, the duration of the last Period shall be signalled by Period@duration or "
+                "MPD@mediaPresentationDuration.")
 
     # Adaptation Sets and Representations
     if not descendants(root, "AdaptationSet"):
@@ -375,8 +538,14 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
 
     # Segment addressing, per Representation
     modes: dict[tuple[int, str], set[str]] = {}
+    max_segment = parse_duration_seconds(root.get("maxSegmentDuration"))
     for period, adaptation_set, rep, chain, label in representations(root):
         mode = chain.mode()
+        if chain.first("SegmentTemplate") and chain.first("SegmentBase"):
+            add("ERROR", "P2_SEGMENT_INFO_MIXED",
+                f"{label}: SegmentTemplate and SegmentBase both apply; use one kind of segment information.")
+        if len([tl for t in chain.first("SegmentTemplate") for tl in children(t, "SegmentTimeline")]) > 1:
+            add("ERROR", "P2_SEGMENT_TIMELINE_MULTIPLE", f"{label}: more than one SegmentTimeline applies.")
         modes.setdefault((id(adaptation_set), adaptation_set.get("id", "?")), set()).add(mode)
         standalone_text = is_standalone_text(chain, adaptation_set, rep)
         if standalone_text:
@@ -415,14 +584,27 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             add("ERROR", "P2_SEGMENT_MEDIA_MISSING", f"{label}: SegmentTemplate@media shall be present.")
         elif not TEMPLATE_VARIABLE.search(media):
             add("ERROR", "P2_SEGMENT_TEMPLATE_VARIABLE_MISSING", f"{label}: SegmentTemplate@media shall contain $Time$ or $Number$.")
-        if not chain.attr("SegmentTemplate", "initialization"):
+        initialization = chain.attr("SegmentTemplate", "initialization")
+        if not initialization:
             add("ERROR", "P2_SEGMENT_INIT_MISSING", f"{label}: SegmentTemplate@initialization shall be present.")
+        elif TEMPLATE_VARIABLE.search(initialization):
+            add("ERROR", "P2_INIT_TEMPLATE_VARIABLE",
+                f"{label}: SegmentTemplate@initialization shall not contain $Time$ or $Number$.")
         start_number = chain.attr("SegmentTemplate", "startNumber")
         if start_number is not None and (as_int(start_number) is None or as_int(start_number) < 0):
             add("ERROR", "P2_SEGMENT_START_NUMBER_INVALID", f"{label}: SegmentTemplate@startNumber shall be a non-negative integer.")
+        scale = as_int(timescale) if validate_positive_int(timescale) else None
         if mode == "simple":
-            if not validate_positive_int(chain.attr("SegmentTemplate", "duration")):
+            duration = chain.attr("SegmentTemplate", "duration")
+            if not validate_positive_int(duration):
                 add("ERROR", "P2_SEGMENT_DURATION_INVALID", f"{label}: SegmentTemplate@duration shall be a positive integer.")
+            elif scale and max_segment is not None and int(duration) / scale > max_segment + 1e-9:
+                add("ERROR", "P2_SEGMENT_DURATION_EXCEEDS_MAX",
+                    f"{label}: SegmentTemplate@duration ({int(duration) / scale:g}s) exceeds MPD@maxSegmentDuration "
+                    f"({max_segment:g}s).")
+            if media and TIME_VARIABLE.search(media) and not NUMBER_VARIABLE.search(media):
+                add("WARNING", "P2_SIMPLE_TIME_ADDRESSING",
+                    f"{label}: simple addressing should use $Number$ rather than $Time$.")
             continue
         if chain.attr("SegmentTemplate", "duration") is not None:
             add("WARNING", "P2_TIMELINE_WITH_DURATION",
@@ -446,24 +628,39 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             if s.get("t") is not None and i > 0:
                 st = as_int(s.get("t")) or 0
                 if st > t:
-                    add("ERROR", "P2_TIMELINE_GAP", f"{label}: gap before S[{i + 1}] (S@t={st}, previous end {t}).")
+                    add("WARNING", "P2_TIMELINE_GAP", f"{label}: signalled gap before S[{i + 1}] (S@t={st}, previous end {t}).")
+                    if gap_free:
+                        add("ERROR", "P2_GAP_FREE_VIOLATION",
+                            f"{label}: gap before S[{i + 1}] in an MPD that declares the gap-free constraint set.")
                 elif st < t:
                     add("ERROR", "P2_TIMELINE_OVERLAP", f"{label}: S[{i + 1}] overlaps the previous Media Segment (S@t={st}, previous end {t}).")
             t = as_int(s.get("t")) if s.get("t") is not None else t
             d = as_int(s.get("d")) or 0
+            if scale and max_segment is not None and d / scale > max_segment + 1e-9:
+                add("ERROR", "P2_SEGMENT_DURATION_EXCEEDS_MAX",
+                    f"{label}: S[{i + 1}]@d ({d / scale:g}s) exceeds MPD@maxSegmentDuration ({max_segment:g}s).")
+            if (not is_dynamic and scale and id(period) in period_duration and r >= 0):
+                first_start = ((t or 0) - (pto or 0)) / scale  # Media Segments of one S are consecutive
+                last_start = first_start + r * d / scale
+                if d and (first_start + d / scale <= 0 or last_start >= period_duration[id(period)]):
+                    add("ERROR", "P2_UNNECESSARY_SEGMENT_REFERENCE",
+                        f"{label}: S[{i + 1}] references a Media Segment entirely outside the Period.")
             t = (t or 0) + d * (max(r, 0) + 1)
             if t > JS_MAX_SAFE_INT:
                 add("ERROR", "P2_TIME_VALUE_EXCEEDS_JS_MAX", f"{label}: SegmentTimeline time values exceed 2^53 - 1.")
                 break
-        scale = as_int(timescale) if validate_positive_int(timescale) else None
         if not is_dynamic and scale and s_elements and id(period) in period_duration:
             offset = pto or 0
             begin = ((first_t or 0) - offset) / scale
             end = (t - offset) / scale
             if begin > 1 / scale or (not open_ended and end < period_duration[id(period)] - 1 / scale):
                 covered = f"{begin:g}s to the Period end" if open_ended else f"{begin:g}s to {end:g}s"
-                add("ERROR", "P2_TIMELINE_PERIOD_NOT_COVERED",
-                    f"{label}: the SegmentTimeline covers {covered} of a Period of {period_duration[id(period)]:g}s.")
+                add("WARNING", "P2_TIMELINE_PERIOD_NOT_COVERED",
+                    f"{label}: the SegmentTimeline covers {covered} of a Period of {period_duration[id(period)]:g}s "
+                    "(a gap signalled at the Period start or end).")
+                if gap_free:
+                    add("ERROR", "P2_GAP_FREE_VIOLATION",
+                        f"{label}: the Period is not covered in an MPD that declares the gap-free constraint set.")
 
     for (_, as_id), used in modes.items():
         used.discard("none")

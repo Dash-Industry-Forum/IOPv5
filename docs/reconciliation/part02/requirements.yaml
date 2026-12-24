@@ -29,31 +29,37 @@ requirements:
     was removed.'
 - id: P2-R002
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 179
+  line: 203
   anchor: cmaf-structural-model
   clause: '8.1'
   heading: CMAF Structural Data Model
   keywords:
   - shall
-  text: A DASH-IF Media Presentation shall use CMAF-compliant media tracks when the part or profile requires
-    CMAF content.
-  fingerprint: d1c5bef60ea1
+  text: A DASH-IF Media Presentation shall use CMAF-compliant media tracks, unless an exception listed
+    in [#cmaf-exceptions] applies.
+  fingerprint: cb53946f9fca
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
-  classification: new-proposal
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/D-P2-08
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: migrated
   topic: T8
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on:
   - part01
   contradicts: []
   testability: mpd
   tests: []
-  disposition: wg
-  rationale: Plausible IOP principle, but "when the part or profile requires" is circular; which parts
-    require CMAF is a WG decision (Part 1 architecture; D-P2-08).
+  disposition: keep
+  rationale: 'Editor direction A (2026-12-24), D-P2-08 Q1 option (a): CMAF-compliant tracks unless an
+    exception of cmaf-exceptions applies; container compliance sufficient, media profiles from Parts 7-9.'
+  history:
+  - change: 'Editor direction A (2026-12-24): CMAF is assumed but not universally mandatory; exceptions
+      listed in cmaf-exceptions (resolves D-P2-08 Q1 option a)'
+    previous_text: A DASH-IF Media Presentation shall use CMAF-compliant media tracks when the part or
+      profile requires CMAF content.
+    previous_fingerprint: d1c5bef60ea1
 - id: P2-R003
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 193
@@ -82,7 +88,7 @@ requirements:
   retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
 - id: P2-R004
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 217
+  line: 295
   anchor: dashif-media-presentation
   clause: '9.1'
   heading: DASH-IF Media Presentation
@@ -93,12 +99,12 @@ requirements:
   fingerprint: 872abeb91b4e
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -111,7 +117,7 @@ requirements:
   rationale: Conformance to ISO/IEC 23009-1 is the IOP baseline; schema validation covers part of it.
 - id: P2-R005
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 217
+  line: 265
   anchor: dashif-media-presentation
   clause: '9.1'
   heading: DASH-IF Media Presentation
@@ -135,9 +141,12 @@ requirements:
   tests: []
   disposition: informative
   rationale: Goal statement; each item is covered by specific rules elsewhere.
+  status: retired
+  retired_because: 'Editor direction A (2026-12-24): goal statement made informative; the specific rules
+    elsewhere carry the requirement'
 - id: P2-R006
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 226
+  line: 304
   anchor: mpd
   clause: '9.2'
   heading: Media Presentation Description
@@ -148,12 +157,12 @@ requirements:
   fingerprint: 42c0869c82c6
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -162,7 +171,7 @@ requirements:
   rationale: Restates DASH reference resolution; testable by URL resolution.
 - id: P2-R007
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 244
+  line: 292
   anchor: timing-model-general
   clause: 9.3.1
   heading: General
@@ -185,11 +194,14 @@ requirements:
   tests: []
   disposition: informative
   rationale: Restates the purpose of the timing model; not a separate requirement.
+  status: retired
+  retired_because: 'Editor direction A (2026-12-24): goal statement made informative; the specific rules
+    elsewhere carry the requirement'
 - id: P2-R008
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 307
+  line: 408
   anchor: period-timing-general
-  clause: 9.3.3.1
+  clause: 9.3.4.1
   heading: General
   keywords:
   - shall not
@@ -203,7 +215,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T5
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts:
@@ -214,9 +226,9 @@ requirements:
   rationale: Timing Model principle "periods are self-contained"; basis for decodability of each Period.
 - id: P2-R009
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 307
+  line: 408
   anchor: period-timing-general
-  clause: 9.3.3.1
+  clause: 9.3.4.1
   heading: General
   keywords:
   - may
@@ -231,7 +243,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
@@ -241,9 +253,9 @@ requirements:
   rationale: Timing Model; permission for clients.
 - id: P2-R010
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 322
+  line: 423
   anchor: period-timing-general
-  clause: 9.3.3.1
+  clause: 9.3.4.1
   heading: General
   keywords:
   - shall not
@@ -256,7 +268,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -266,9 +278,9 @@ requirements:
   rationale: Timing Model; MPD check P2_PERIOD_ZERO_DURATION.
 - id: P2-R011
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 322
+  line: 423
   anchor: period-timing-general
-  clause: 9.3.3.1
+  clause: 9.3.4.1
   heading: General
   keywords:
   - shall
@@ -281,7 +293,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: client
@@ -290,24 +302,25 @@ requirements:
   rationale: Timing Model; client test needed (Part 12).
 - id: P2-R012
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 328
+  line: 429
   anchor: first-last-period-timing
-  clause: 9.3.3.2
+  clause: 9.3.4.2
   heading: First and Last Period Timing
   keywords:
   - shall
   - shall
   text: For static presentations (MPD@type="static"), the first Period shall start at the zero point of
-    the MPD timeline (with a Period@start value of 0 seconds), and the last Period shall have a Period@duration.
-  fingerprint: 0483f409dece
+    the MPD timeline (with a Period@start value of 0 seconds), and the duration of the last Period shall
+    be signalled by a Period@duration, by MPD@mediaPresentationDuration, or by both.
+  fingerprint: db89860948be
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: timing-period-static
+    id: l2v
+    document: DASH-IF Conversion of Live Services to VoD (DASH-IF-IOP live2vod, commit 5618939)
+    locator: static-mpd
   check_basis: guideline text compared
-  classification: restriction
+  classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction C'
   depends_on:
   - part03
   contradicts: []
@@ -316,13 +329,21 @@ requirements:
   - P2_STATIC_FIRST_PERIOD_START
   - P2_STATIC_LAST_PERIOD_DURATION
   disposition: keep
-  rationale: 'Timing Model restriction: last Period needs @duration even when @mediaPresentationDuration
-    is present (stricter than DASH; check against ISO).'
+  rationale: 'Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: last static Period duration by Period@duration
+    or MPD@mediaPresentationDuration; Timing Model required Period@duration (difference listed in timing-model-differences).
+    Validator P2_STATIC_LAST_PERIOD_DURATION.'
+  history:
+  - change: 'Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: the last Period of a static MPD has
+      Period@duration or MPD@mediaPresentationDuration'
+    previous_text: For static presentations (MPD@type="static"), the first Period shall start at the zero
+      point of the MPD timeline (with a Period@start value of 0 seconds), and the last Period shall have
+      a Period@duration.
+    previous_fingerprint: 0483f409dece
 - id: P2-R013
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 333
+  line: 435
   anchor: first-last-period-timing
-  clause: 9.3.3.2
+  clause: 9.3.4.2
   heading: First and Last Period Timing
   keywords:
   - shall
@@ -336,7 +357,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
@@ -347,9 +368,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R014
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 333
+  line: 435
   anchor: first-last-period-timing
-  clause: 9.3.3.2
+  clause: 9.3.4.2
   heading: First and Last Period Timing
   keywords:
   - may
@@ -362,7 +383,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
@@ -372,9 +393,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R015
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 340
+  line: 442
   anchor: first-last-period-timing
-  clause: 9.3.3.2
+  clause: 9.3.4.2
   heading: First and Last Period Timing
   keywords:
   - may
@@ -387,7 +408,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -396,9 +417,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R016
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 340
+  line: 442
   anchor: first-last-period-timing
-  clause: 9.3.3.2
+  clause: 9.3.4.2
   heading: First and Last Period Timing
   keywords:
   - shall
@@ -412,7 +433,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -422,35 +443,42 @@ requirements:
   rationale: Timing Model; checkable when all Period durations are known.
 - id: P2-R017
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 340
+  line: 442
   anchor: first-last-period-timing
-  clause: 9.3.3.2
+  clause: 9.3.4.2
   heading: First and Last Period Timing
   keywords:
   - shall
-  - shall not
   text: Clients shall calculate the total duration of a static presentation by adding up the durations
-    of each Period and shall not rely on the presence of MPD@mediaPresentationDuration.
-  fingerprint: 3ae682eda8d5
+    of each Period, where the duration of a last Period without Period@duration is derived from MPD@mediaPresentationDuration
+    [MPEGDASH].
+  fingerprint: 795f14f1c785
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: timing-and-presentation-types
+    id: l2v
+    document: DASH-IF Conversion of Live Services to VoD (DASH-IF-IOP live2vod, commit 5618939)
+    locator: static-mpd
   check_basis: guideline text compared
-  classification: restriction
+  classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction C'
   depends_on: []
   contradicts: []
   testability: client
   tests: []
   disposition: keep
-  rationale: Timing Model client rule.
+  rationale: 'Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: duration of a last Period without
+    @duration derived from MPD@mediaPresentationDuration.'
+  history:
+  - change: 'Editor direction C (2026-12-24) with DASHIF-LIVE2VOD: the last Period of a static MPD has
+      Period@duration or MPD@mediaPresentationDuration'
+    previous_text: Clients shall calculate the total duration of a static presentation by adding up the
+      durations of each Period and shall not rely on the presence of MPD@mediaPresentationDuration.
+    previous_fingerprint: 3ae682eda8d5
 - id: P2-R018
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 369
+  line: 476
   anchor: timing-sampletimeline
-  clause: 9.3.4.2
+  clause: 9.3.5.2
   heading: Sample Timeline
   keywords:
   - shall
@@ -463,7 +491,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: media
@@ -472,9 +500,9 @@ requirements:
   rationale: Timing Model (CMAF switching set alignment); checkable on segments.
 - id: P2-R019
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 369
+  line: 476
   anchor: timing-sampletimeline
-  clause: 9.3.4.2
+  clause: 9.3.5.2
   heading: Sample Timeline
   keywords:
   - may
@@ -487,7 +515,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -496,9 +524,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R020
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 371
+  line: 489
   anchor: timing-sampletimeline
-  clause: 9.3.4.2
+  clause: 9.3.5.2
   heading: Sample Timeline
   keywords:
   - shall
@@ -512,7 +540,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -523,9 +551,9 @@ requirements:
   rationale: 'Timing Model restriction: @timescale mandatory (DASH default is 1). Validator P2_TIMESCALE_MISSING.'
 - id: P2-R021
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 378
+  line: 496
   anchor: timing-sampletimeline
-  clause: 9.3.4.2
+  clause: 9.3.5.2
   heading: Sample Timeline
   keywords:
   - may
@@ -538,7 +566,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -547,23 +575,23 @@ requirements:
   rationale: Timing Model.
 - id: P2-R022
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 392
+  line: 540
   anchor: necessary-references-static
-  clause: 9.3.5.2
+  clause: 9.3.6.2
   heading: Necessary Segment References in Static Presentations
   keywords:
   - shall
   text: In a static presentation, a representation shall provide enough media segments to cover the entire
-    time span of the period.
-  fingerprint: 93526993d93b
+    time span of the period, except for gaps signalled as specified in [#gap-handling].
+  fingerprint: b6b7f761d4dc
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: necessary-references-static
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/D-P2-03
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: restriction
   topic: T3
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: editor-resolved
   depends_on:
   - part03
   contradicts:
@@ -572,27 +600,33 @@ requirements:
   tests:
   - P2_TIMELINE_PERIOD_NOT_COVERED
   disposition: keep
-  rationale: 'Timing Model: no gaps in static presentations. Contradicted by P2-R122/R123.'
+  rationale: 'Editor direction C (2026-12-24), D-P2-03: Timing Model coverage rule with the exception
+    of signalled gaps; validator P2_TIMELINE_PERIOD_NOT_COVERED (warning) and P2_GAP_FREE_VIOLATION.'
+  history:
+  - change: 'Editor direction C (2026-12-24): signalled gaps are exceptions to Period coverage'
+    previous_text: In a static presentation, a representation shall provide enough media segments to cover
+      the entire time span of the period.
+    previous_fingerprint: 93526993d93b
 - id: P2-R023
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 401
+  line: 549
   anchor: necessary-references-dynamic
-  clause: 9.3.5.3
+  clause: 9.3.6.3
   heading: Necessary Segment References in Dynamic Presentations
   keywords:
   - shall
   text: In a dynamic presentation, a representation shall provide enough media segments to cover the time
     span of the period that intersects with the time shift buffer at any point during the MPD validity
-    duration.
-  fingerprint: d0a8b1facd7b
+    duration, except for gaps signalled as specified in [#gap-handling].
+  fingerprint: a5454917d049
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: necessary-references-dynamic
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/D-P2-03
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: restriction
   topic: T3
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: editor-resolved
   depends_on:
   - part04
   contradicts:
@@ -600,12 +634,19 @@ requirements:
   testability: mpd-dynamic
   tests: []
   disposition: keep
-  rationale: 'Timing Model: no gaps in the time shift buffer. Contradicted by P2-R122/R123.'
+  rationale: 'Editor direction C (2026-12-24), D-P2-03: Timing Model coverage rule with the exception
+    of signalled gaps.'
+  history:
+  - change: 'Editor direction C (2026-12-24): signalled gaps are exceptions to Period coverage'
+    previous_text: In a dynamic presentation, a representation shall provide enough media segments to
+      cover the time span of the period that intersects with the time shift buffer at any point during
+      the MPD validity duration.
+    previous_fingerprint: d0a8b1facd7b
 - id: P2-R024
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 425
+  line: 591
   anchor: clock-drift-general
-  clause: 9.3.6.1
+  clause: 9.3.7.1
   heading: General
   keywords:
   - shall not
@@ -618,7 +659,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T2
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
@@ -628,9 +669,9 @@ requirements:
   rationale: Timing Model; testable over a long live run.
 - id: P2-R025
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 431
+  line: 597
   anchor: clock-drift-workarounds
-  clause: 9.3.6.2
+  clause: 9.3.7.2
   heading: Workarounds for Clock Drift
   keywords:
   - should
@@ -644,7 +685,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T2
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
@@ -654,9 +695,9 @@ requirements:
   rationale: Timing Model (wording adapted).
 - id: P2-R026
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 448
+  line: 613
   anchor: clock-sync
-  clause: 9.3.7
+  clause: 9.3.8
   heading: Clock Synchronization
   keywords:
   - shall
@@ -670,7 +711,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T2
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts:
@@ -678,14 +719,14 @@ requirements:
   testability: mpd
   tests:
   - P2_UTCTIMING_MISSING_DYNAMIC
-  disposition: wg
-  rationale: Timing Model and r8 require UTCTiming; Part 4 (from v4.3) says "should" and has rules for
-    MPDs without it. WG decision D-P2-02.
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-P2-02 option (a): UTCTiming is a shall for dynamic MPDs
+    (Timing Model, r8); Part 4 aligns (handoff-p2-to-p4).'
 - id: P2-R027
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 461
+  line: 626
   anchor: clock-sync
-  clause: 9.3.7
+  clause: 9.3.8
   heading: Clock Synchronization
   keywords:
   - shall
@@ -702,16 +743,16 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T2
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts:
   - T2
   testability: client
   tests: []
-  disposition: wg
-  rationale: Timing Model; Timing Model; PC-P2-02 restores the full warning condition of the Timing Model.
-    Part 4 client text conflicts (D-P2-02).
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-P2-02: Timing Model client rule with the full warning
+    condition.'
   history:
   - change: 'Proposal PC-P2-02/PC-P2-01 (2026-12-23): sentence extended'
     previous_text: A client presenting a dynamic presentation shall synchronize its local clock according
@@ -720,9 +761,9 @@ requirements:
     previous_fingerprint: efe6edc7b4a1
 - id: P2-R028
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 463
+  line: 628
   anchor: clock-sync
-  clause: 9.3.7
+  clause: 9.3.8
   heading: Clock Synchronization
   keywords:
   - shall not
@@ -736,19 +777,19 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T2
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts:
   - T2
   testability: client
   tests: []
-  disposition: wg
-  rationale: Timing Model forbids default time sources; Part 4 tells clients to use the system clock if
-    no UTCTiming. WG decision D-P2-02.
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-P2-02: no default time source (Timing Model); Part 4
+    client system-clock fallback to be removed (handoff-p2-to-p4).'
 - id: P2-R029
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 475
+  line: 778
   anchor: representation-general
   clause: 9.4.1
   heading: General
@@ -775,9 +816,12 @@ requirements:
   tests: []
   disposition: informative
   rationale: Unbounded "sufficient" list; media parts define the actual signalling.
+  status: retired
+  retired_because: 'Editor direction A (2026-12-24): goal statement made informative; the specific rules
+    elsewhere carry the requirement'
 - id: P2-R030
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 481
+  line: 814
   anchor: representation-general
   clause: 9.4.1
   heading: General
@@ -794,7 +838,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published in IOP v4.3; not agreed for IOP v5
+  agreement: 'agreed: published in IOP v4.3'
   depends_on:
   - part07
   - part08
@@ -805,7 +849,7 @@ requirements:
   rationale: v4.3 Adaptation Set principle (wording not matched); media parts define switching.
 - id: P2-R031
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 504
+  line: 840
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -820,7 +864,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -830,7 +874,7 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R032
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 504
+  line: 840
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -845,7 +889,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -854,7 +898,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R033
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 509
+  line: 845
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -869,16 +913,17 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: not-testable
   tests: []
-  disposition: informative
-  rationale: Timing Model guidance ("you should choose").
+  disposition: keep
+  rationale: Timing Model guidance ("you SHOULD choose"); kept as a recommendation by editor direction
+    B.
 - id: P2-R034
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 514
+  line: 850
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -894,7 +939,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: not-testable
@@ -903,7 +948,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R035
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 528
+  line: 864
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -914,12 +959,12 @@ requirements:
   fingerprint: d7cf0d1cb308
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: T7
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -930,9 +975,9 @@ requirements:
   rationale: Restates DASH; schema validation.
 - id: P2-R036
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 558
+  line: 966
   anchor: indexed-addressing
-  clause: 9.4.2.2
+  clause: 9.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall not
@@ -946,7 +991,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part03
   contradicts: []
@@ -956,9 +1001,9 @@ requirements:
   rationale: 'Timing Model: no multiplexed Representations.'
 - id: P2-R037
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 561
+  line: 969
   anchor: indexed-addressing
-  clause: 9.4.2.2
+  clause: 9.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall
@@ -972,7 +1017,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part03
   contradicts: []
@@ -983,9 +1028,9 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R038
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 564
+  line: 972
   anchor: indexed-addressing
-  clause: 9.4.2.2
+  clause: 9.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall
@@ -998,7 +1043,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part03
   contradicts: []
@@ -1009,9 +1054,9 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R039
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 569
+  line: 977
   anchor: indexed-addressing
-  clause: 9.4.2.2
+  clause: 9.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall
@@ -1021,22 +1066,22 @@ requirements:
     in the Initialization Segment (in the Media Header Box mdhd [ISOBMFF]).
   fingerprint: 307c9d402419
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: addressing-indexed
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/D-P2-12
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: editor-resolved
   depends_on:
   - part03
   contradicts: []
   testability: media
   tests:
   - P2_TIMESCALE_MISSING
-  disposition: editorial
-  rationale: Timing Model text names the `tkhd` box, which has no timescale field; IOP v4.3 names the
-    Media Header Box (`mdhd`). Editorial correction.
+  disposition: keep
+  rationale: 'Editor direction A (2026-12-24), D-P2-12 Q2: Media Header Box (mdhd) confirmed; the Timing
+    Model names tkhd, which has no timescale (timing-model-differences).'
   history:
   - change: 'Editorial (2026-12-23): tkhd -> mdhd (P2-R039); 2^53 -> 2^53 - 1 (P2-R134)'
     previous_text: The SegmentBase@timescale attribute shall be present and its value shall match the
@@ -1045,9 +1090,9 @@ requirements:
     previous_fingerprint: b578ae098b6c
 - id: P2-R040
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 574
+  line: 982
   anchor: indexed-addressing
-  clause: 9.4.2.2
+  clause: 9.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall
@@ -1061,7 +1106,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part03
   contradicts: []
@@ -1071,9 +1116,9 @@ requirements:
   rationale: Timing Model; RFC 7233 is obsoleted by RFC 9110 (editorial).
 - id: P2-R041
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 574
+  line: 982
   anchor: indexed-addressing
-  clause: 9.4.2.2
+  clause: 9.4.2.7
   heading: Indexed Addressing (SegmentBase)
   keywords:
   - shall not
@@ -1086,7 +1131,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part03
   contradicts: []
@@ -1097,9 +1142,9 @@ requirements:
   rationale: Timing Model restriction; needs a validator check.
 - id: P2-R042
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 597
+  line: 1038
   anchor: explicit-addressing
-  clause: 9.4.2.3
+  clause: 9.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall
@@ -1112,7 +1157,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -1128,9 +1173,9 @@ requirements:
     previous_fingerprint: b4c80684091c
 - id: P2-R043
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 597
+  line: 1038
   anchor: explicit-addressing
-  clause: 9.4.2.3
+  clause: 9.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall
@@ -1144,7 +1189,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -1160,9 +1205,9 @@ requirements:
     previous_fingerprint: 9ea8d8d32d32
 - id: P2-R044
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 601
+  line: 1042
   anchor: explicit-addressing
-  clause: 9.4.2.3
+  clause: 9.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall
@@ -1176,7 +1221,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -1192,9 +1237,9 @@ requirements:
     previous_fingerprint: c4b8962c53b8
 - id: P2-R045
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 609
+  line: 1050
   anchor: explicit-addressing
-  clause: 9.4.2.3
+  clause: 9.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall
@@ -1209,7 +1254,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -1219,9 +1264,9 @@ requirements:
   rationale: Timing Model (paraphrased).
 - id: P2-R046
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 670
+  line: 1122
   anchor: simple-addressing
-  clause: 9.4.2.4
+  clause: 9.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -1234,7 +1279,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -1244,9 +1289,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R047
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 670
+  line: 1122
   anchor: simple-addressing
-  clause: 9.4.2.4
+  clause: 9.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -1260,7 +1305,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -1270,9 +1315,9 @@ requirements:
   rationale: Timing Model.
 - id: P2-R048
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 674
+  line: 1126
   anchor: simple-addressing
-  clause: 9.4.2.4
+  clause: 9.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -1286,7 +1331,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -1325,9 +1370,9 @@ requirements:
     was removed.'
 - id: P2-R050
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 682
+  line: 1141
   anchor: simple-addressing
-  clause: 9.4.2.4
+  clause: 9.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -1340,7 +1385,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -1349,7 +1394,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R051
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 718
+  line: 1232
   anchor: subsegment-information
   clause: 9.4.4
   heading: Subsegment Information
@@ -1373,9 +1418,12 @@ requirements:
   tests: []
   disposition: informative
   rationale: Permission without content.
+  status: retired
+  retired_because: 'Editor direction A (2026-12-24): goal statement made informative; the specific rules
+    elsewhere carry the requirement'
 - id: P2-R052
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 718
+  line: 1267
   anchor: subsegment-information
   clause: 9.4.4
   heading: Subsegment Information
@@ -1384,19 +1432,20 @@ requirements:
   text: Subsegment information shall be consistent with the media data and Segment addressing.
   fingerprint: 054a41e30790
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/draft
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: T7
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on: []
   contradicts: []
   testability: media
   tests: []
   disposition: keep
-  rationale: Plausible (sidx consistent with media); testable on segments.
+  rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Plausible (sidx consistent
+    with media); testable on segments.'
 - id: P2-R053
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 663
@@ -1455,7 +1504,7 @@ requirements:
   retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
 - id: P2-R055
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 745
+  line: 1302
   anchor: cmaf-to-dash-intro
   clause: '10.1'
   heading: Introduction
@@ -1465,19 +1514,20 @@ requirements:
     CMAF media.
   fingerprint: 816b1170b96a
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/draft
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: T8
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on: []
   contradicts: []
   testability: media
   tests: []
   disposition: keep
-  rationale: Plausible and testable in principle (switching sets vs. signalling).
+  rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Plausible and testable in
+    principle (switching sets vs. signalling).'
 - id: P2-R056
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 704
@@ -1675,7 +1725,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
@@ -1805,7 +1855,7 @@ requirements:
     Timing Model.'
 - id: P2-R067
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 844
+  line: 1399
   anchor: period-continuity
   clause: 10.2.3
   heading: Period Continuity
@@ -1821,7 +1871,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
@@ -1831,7 +1881,7 @@ requirements:
   rationale: Timing Model restriction on continuity signalling.
 - id: P2-R068
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 849
+  line: 1404
   anchor: period-continuity
   clause: 10.2.3
   heading: Period Continuity
@@ -1848,7 +1898,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
@@ -1859,7 +1909,7 @@ requirements:
   rationale: Timing Model; validator P2_PERIOD_CONNECTIVITY_CONFLICT.
 - id: P2-R069
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 857
+  line: 1412
   anchor: period-continuity
   clause: 10.2.3
   heading: Period Continuity
@@ -1876,7 +1926,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
@@ -2110,7 +2160,7 @@ requirements:
   check_basis: guideline text compared
   classification: new-proposal
   topic: T6
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: media
@@ -2137,7 +2187,7 @@ requirements:
   check_basis: guideline text compared
   classification: new-proposal
   topic: T6
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: media
@@ -2164,7 +2214,7 @@ requirements:
   check_basis: guideline text compared
   classification: new-proposal
   topic: T6
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: media
@@ -2191,7 +2241,7 @@ requirements:
   check_basis: guideline text compared
   classification: new-proposal
   topic: T6
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: media
@@ -2359,7 +2409,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T6
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -2521,7 +2571,7 @@ requirements:
   check_basis: guideline text compared
   classification: new-proposal
   topic: T6
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
@@ -2634,7 +2684,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T6
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
@@ -2878,7 +2928,7 @@ requirements:
     any point and has no signalling for intended discontinuities'
 - id: P2-R105
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1052
+  line: 1606
   anchor: good-multi-period
   clause: '10.6'
   heading: Good Multi-Period CMAF Content
@@ -2887,50 +2937,60 @@ requirements:
   text: 'A service offering continuous multi-Period CMAF content should ensure:'
   fingerprint: bdedcabb7672
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/D-P2-04
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: T5
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on:
   - part05
   contradicts: []
   testability: media
   tests: []
-  disposition: wg
-  rationale: As P2-R104.
+  disposition: keep
+  rationale: 'Editor direction C (2026-12-24): Good Multi-Period CMAF Content defined by the Period rules
+    of this part; no blanket RAP restriction.'
 - id: P2-R106
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1073
+  line: 1626
   anchor: multi-period-profile-signalling
   clause: '10.7'
   heading: Multi-Period Content Profile Signalling
   keywords:
   - shall
-  text: Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints, the signalling
-    shall be present at the MPD or Period level as specified by that profile.
-  fingerprint: 25ca1ee49a1a
+  text: Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints, the identifier
+    shall be signalled in MPD@profiles, or in the @profiles attribute of the Adaptation Sets or Representations
+    to which it applies, as specified by that profile.
+  fingerprint: 1203e5ddaf69
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: null
-  check_basis: guideline text compared
-  classification: new-proposal
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: F/D-P2-10
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
   topic: general
-  agreement: Published in IOP v4.3; not agreed for IOP v5
+  agreement: editor-resolved
   depends_on:
   - part01
   - part05
   contradicts: []
   testability: mpd
   tests: []
-  disposition: wg
-  rationale: v4.3 had profile identifiers; whether IOP v5 keeps them is open (D-P2-10).
+  disposition: keep
+  rationale: 'Editor directions C and F (2026-12-24), D-P2-10: identifiers in MPD@profiles or Adaptation
+    Set/Representation @profiles; Period@profiles does not exist in the schema; mixed on-demand per Adaptation
+    Set (Part 3).'
+  history:
+  - change: 'Editor directions C and F (2026-12-24): Period has no @profiles in the MPD schema; signalling
+      on MPD, Adaptation Set or Representation'
+    previous_text: Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints,
+      the signalling shall be present at the MPD or Period level as specified by that profile.
+    previous_fingerprint: 25ca1ee49a1a
 - id: P2-R107
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1073
+  line: 1626
   anchor: multi-period-profile-signalling
   clause: '10.7'
   heading: Multi-Period Content Profile Signalling
@@ -2940,24 +3000,25 @@ requirements:
     rules.
   fingerprint: dc35c435183e
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: F/D-P2-10
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on:
   - part01
   - part05
   contradicts: []
   testability: client
   tests: []
-  disposition: wg
-  rationale: As P2-R106.
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), D-P2-10: clients that claim a profile support its multi-Period
+    rules.'
 - id: P2-R108
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1086
+  line: 1642
   anchor: bandwidth-signalling
   clause: '11.1'
   heading: Bandwidth Signalling
@@ -2969,12 +3030,12 @@ requirements:
   fingerprint: 66a54f8f4ce4
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on: []
   contradicts: []
   testability: media
@@ -2984,7 +3045,7 @@ requirements:
   rationale: Restates DASH @bandwidth; validator checks only the format.
 - id: P2-R109
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1086
+  line: 1642
   anchor: bandwidth-signalling
   clause: '11.1'
   heading: Bandwidth Signalling
@@ -2994,22 +3055,22 @@ requirements:
     and are consistent across equivalent Representations.
   fingerprint: f0baa5ca4670
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/draft
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on: []
   contradicts: []
   testability: not-testable
   tests: []
-  disposition: informative
-  rationale: Advice.
+  disposition: keep
+  rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Advice.'
 - id: P2-R110
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1098
+  line: 1657
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -3019,23 +3080,23 @@ requirements:
     the applicable profile.
   fingerprint: 96a04291dc88
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/draft
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on:
   - part03
   contradicts: []
   testability: mpd
   tests: []
   disposition: keep
-  rationale: Permission.
+  rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Permission.'
 - id: P2-R111
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1105
+  line: 1664
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -3045,12 +3106,12 @@ requirements:
   fingerprint: 9a7513763150
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on:
   - part03
   contradicts: []
@@ -3060,7 +3121,7 @@ requirements:
   rationale: Definition of a static service.
 - id: P2-R112
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1106
+  line: 1665
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -3070,12 +3131,12 @@ requirements:
   fingerprint: 57396d7ef759
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on:
   - part03
   contradicts: []
@@ -3085,7 +3146,7 @@ requirements:
   rationale: Covered by P2-R012.
 - id: P2-R113
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1107
+  line: 1666
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -3100,7 +3161,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: general
-  agreement: Published in IOP v4.3; not agreed for IOP v5
+  agreement: 'agreed: published in IOP v4.3'
   depends_on:
   - part03
   contradicts: []
@@ -3111,7 +3172,7 @@ requirements:
   rationale: v4.3 static rule; needs a validator check.
 - id: P2-R114
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1108
+  line: 1667
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -3121,24 +3182,25 @@ requirements:
     should not be present.
   fingerprint: 8323abcf1faa
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
-  classification: new-proposal
+    id: l2v
+    document: DASH-IF Conversion of Live Services to VoD (DASH-IF-IOP live2vod, commit 5618939)
+    locator: static-mpd
+  check_basis: guideline text compared
+  classification: migrated
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction C'
   depends_on:
   - part03
   contradicts: []
   testability: mpd
   tests:
   - P2_STATIC_DYNAMIC_ATTRIBUTE
-  disposition: wg
-  rationale: 'Part 3 question #81 ("should not" or "shall not").'
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24): DASHIF-LIVE2VOD says @timeShiftBufferDepth and @minimumUpdatePeriod
+    should not be present in a static MPD; Part 3 question #81 closed with should not.'
 - id: P2-R115
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1111
+  line: 1670
   anchor: static-services
   clause: '11.2'
   heading: Static Services
@@ -3148,23 +3210,24 @@ requirements:
     in a static service unless a referenced profile specifies otherwise.
   fingerprint: beff0e0c5a8e
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/draft
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on:
   - part03
   contradicts: []
   testability: client
   tests: []
   disposition: keep
-  rationale: Plausible client robustness rule.
+  rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Plausible client robustness
+    rule.'
 - id: P2-R116
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1117
+  line: 1651
   anchor: dynamic-services
   clause: '11.3'
   heading: Dynamic Services
@@ -3190,9 +3253,12 @@ requirements:
   disposition: informative
   rationale: '"segment-based signalling for MPD validity" refers to Part 4 in-band events; not a requirement
     here.'
+  status: retired
+  retired_because: 'Editor direction A (2026-12-24): goal statement made informative; the specific rules
+    elsewhere carry the requirement'
 - id: P2-R117
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1127
+  line: 1704
   anchor: mpd-updates
   clause: '11.4'
   heading: MPD Updates
@@ -3209,7 +3275,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
@@ -3219,7 +3285,7 @@ requirements:
   rationale: Consistent with the Timing Model update rules (wording not matched); testable over updates.
 - id: P2-R118
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1149
+  line: 1728
   anchor: locations
   clause: '11.5'
   heading: MPD and Segment Locations
@@ -3229,12 +3295,12 @@ requirements:
   fingerprint: 223d8c80ad6c
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on:
   - part04
   contradicts: []
@@ -3244,7 +3310,7 @@ requirements:
   rationale: Permission.
 - id: P2-R119
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1149
+  line: 1728
   anchor: locations
   clause: '11.5'
   heading: MPD and Segment Locations
@@ -3255,12 +3321,12 @@ requirements:
   fingerprint: ab91e70f215a
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -3269,7 +3335,7 @@ requirements:
   rationale: Permission.
 - id: P2-R120
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1149
+  line: 1728
   anchor: locations
   clause: '11.5'
   heading: MPD and Segment Locations
@@ -3279,12 +3345,12 @@ requirements:
   fingerprint: 2ee9f0ebf3c6
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -3293,7 +3359,7 @@ requirements:
   rationale: 'Restates DASH; issue #43 asks for clarification.'
 - id: P2-R121
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1155
+  line: 1734
   anchor: locations
   clause: '11.5'
   heading: MPD and Segment Locations
@@ -3303,12 +3369,12 @@ requirements:
   fingerprint: d1a213f6a588
   source:
     id: dash
-    document: Restates ISO/IEC 23009-1; edition 2026 text not checked
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
     locator: null
   check_basis: standard text not available; not checked
   classification: restates-dash
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: 'agreed: restates ISO/IEC 23009-1'
   depends_on: []
   contradicts: []
   testability: client
@@ -3374,32 +3440,32 @@ requirements:
     leave no gaps and do not overlap (P2-R160, after review S-04); signalled gaps not permitted.'
 - id: P2-R124
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1174
-  anchor: gap-handling
-  clause: '11.6'
-  heading: Gaps and Discontinuities
+  line: 1783
+  anchor: gap-client-behaviour
+  clause: 11.6.2
+  heading: Client Behaviour for Gaps and Missing Media
   keywords:
   - shall not
   text: A client shall not infer media availability in an interval that is not signalled by the MPD or
     media data.
   fingerprint: 99e3e2a13c00
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/draft
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: new-proposal
   topic: T3
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on: []
   contradicts: []
   testability: client
   tests: []
   disposition: keep
-  rationale: Plausible client rule; consistent with the Timing Model availability rules.
+  rationale: 'Editor direction C (2026-12-24): client rule kept in gap-client-behaviour.'
 - id: P2-R125
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1198
+  line: 1838
   anchor: content-annotation
   clause: '12'
   heading: Content Annotation and Media Mapping
@@ -3412,13 +3478,13 @@ requirements:
     selection, switching, accessibility handling, and protection processing.'
   fingerprint: 3fc3749723ea
   source:
-    id: none
-    document: No source found
-    locator: null
-  check_basis: no source
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/draft
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: unsupported
   topic: general
-  agreement: Not agreed (Part 2 draft)
+  agreement: editor-resolved
   depends_on:
   - part07
   - part08
@@ -3427,64 +3493,80 @@ requirements:
   contradicts: []
   testability: not-testable
   tests: []
-  disposition: informative
-  rationale: Principles; media parts define descriptors.
+  disposition: keep
+  rationale: 'Editor direction A (2026-12-24): draft text kept by the editor. Principles; media parts
+    define descriptors.'
 - id: P2-R126
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1225
+  line: 1866
   anchor: segment-loss-handling
   clause: '13'
   heading: Segment Loss Handling
   keywords:
   - shall not
   text: DASH services shall not publish Periods that have missing segments, whether the segment loss is
-    described by "missing content segments" ([MPEGDASH] clause 6.2.6) or by any other means (including
-    not describing it).
-  fingerprint: ac3ce373f6d5
+    described by "missing content segments" ([MPEGDASH] clause 6.2.6, number unchecked) or not described
+    at all (a segment reference to a Media Segment that is not made available); a gap signalled as specified
+    in [#signalled-gaps] is not a missing segment.
+  fingerprint: 10e764adc06a
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: missing-segments
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/D-P2-03
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: restriction
   topic: T3
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: editor-resolved
   depends_on:
   - part04
   contradicts: []
   testability: mpd-dynamic
   tests: []
   disposition: keep
-  rationale: Timing Model.
+  rationale: 'Editor direction C (2026-12-24), D-P2-03: missing segments forbidden; signalled gaps are
+    not missing segments.'
+  history:
+  - change: 'Editor direction C (2026-12-24): missing segments distinguished from signalled gaps'
+    previous_text: DASH services shall not publish Periods that have missing segments, whether the segment
+      loss is described by "missing content segments" ([MPEGDASH] clause 6.2.6) or by any other means
+      (including not describing it).
+    previous_fingerprint: ac3ce373f6d5
 - id: P2-R127
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1237
+  line: 1880
   anchor: segment-loss-handling
   clause: '13'
   heading: Segment Loss Handling
   keywords:
   - should
   text: Instead, DASH services should start a new Period that does not include the Representation that
-    would experience a gap, later restoring the Representation with a new Period transition.
-  fingerprint: 40bbc7e42034
+    would experience a gap, later restoring the Representation with a new Period transition, or, with
+    explicit addressing and outside the gap-free constraint set, signal a gap ([#signalled-gaps]).
+  fingerprint: a6c96124da27
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: missing-segments
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/D-P2-03
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: migrated
   topic: T3
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: editor-resolved
   depends_on:
   - part04
   contradicts: []
   testability: not-testable
   tests: []
   disposition: keep
-  rationale: Timing Model.
+  rationale: 'Editor direction C (2026-12-24), D-P2-03: Period split, or a signalled gap outside the gap-free
+    constraint set.'
+  history:
+  - change: 'Editor direction C (2026-12-24): missing segments distinguished from signalled gaps'
+    previous_text: Instead, DASH services should start a new Period that does not include the Representation
+      that would experience a gap, later restoring the Representation with a new Period transition.
+    previous_fingerprint: 40bbc7e42034
 - id: P2-R128
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1253
+  line: 1897
   anchor: segment-loss-handling
   clause: '13'
   heading: Segment Loss Handling
@@ -3501,7 +3583,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T3
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
@@ -3511,7 +3593,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R129
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1266
+  line: 1919
   anchor: standalone-text-timing
   clause: '14'
   heading: Stand-alone Text Track Timing
@@ -3526,7 +3608,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part09
   - part01
@@ -3534,12 +3616,12 @@ requirements:
   - G
   testability: media
   tests: []
-  disposition: wg
-  rationale: Timing Model; published Part 1 (5.4.9) says Part 9 does not cover stand-alone text files
-    (D-P2-09).
+  disposition: keep
+  rationale: 'Editor direction A (2026-12-24), D-P2-09 option (a): kept in Part 2 as a listed CMAF exception
+    (cmaf-exceptions); Part 9 does not permit sidecar files.'
 - id: P2-R130
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1268
+  line: 1921
   anchor: standalone-text-timing
   clause: '14'
   heading: Stand-alone Text Track Timing
@@ -3556,7 +3638,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: general
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part09
   contradicts:
@@ -3564,11 +3646,11 @@ requirements:
   testability: mpd
   tests:
   - P2_STANDALONE_TEXT_PTO_PRESENT
-  disposition: wg
-  rationale: As P2-R129.
+  disposition: keep
+  rationale: 'Editor direction A (2026-12-24), D-P2-09 option (a): as P2-R129. Validator P2_STANDALONE_TEXT_PTO_PRESENT.'
 - id: P2-R131
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1277
+  line: 1930
   anchor: forbidden-techniques
   clause: '15'
   heading: Forbidden Techniques
@@ -3583,7 +3665,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -3609,15 +3691,14 @@ requirements:
   check_basis: change request text compared
   classification: restriction
   topic: T1
-  agreement: Agreed change request r8
+  agreement: 'agreed: change request r8 (source status: see Part 4)'
   depends_on:
   - part04
   contradicts:
   - T1
   testability: mpd
-  tests:
-  - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
-  disposition: wg
+  tests: []
+  disposition: replace
   rationale: Timing Model forbids it (21-Timing timing-nonos); r8 9.X.4.5 item 5 requires it (false) for
     Low-Latency Chunked Adaptation Sets. PC-P2-01 makes the exception self-contained and names the schema
     elements (SegmentTemplate, BaseURL); Part 4 lacks the r8 rules (D-P2-01).
@@ -3629,9 +3710,12 @@ requirements:
     previous_text: The @availabilityTimeComplete attribute shall not be used, except as specified for
       Low-Latency Chunked Adaptation Sets in Part 4.
     previous_fingerprint: e6c301b70c1c
+  status: retired
+  retired_because: 'Editor direction D (2026-12-24): @availabilityTimeComplete is permitted under the
+    rules of availability-time-complete (resolves D-P2-01, PC-P2-01)'
 - id: P2-R133
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1284
+  line: 1934
   anchor: forbidden-techniques
   clause: '15'
   heading: Forbidden Techniques
@@ -3646,7 +3730,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T3
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
@@ -3656,7 +3740,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R134
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1307
+  line: 1951
   anchor: timescale-constraints
   clause: '16.1'
   heading: Large Timescales and Time Values
@@ -3667,21 +3751,22 @@ requirements:
     live services.
   fingerprint: 9b7c360f89e6
   source:
-    id: tm
-    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
-    locator: timescale-constraints
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/D-P2-12
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: editor-resolved
   depends_on: []
   contradicts: []
   testability: mpd-dynamic
   tests:
   - P2_TIMESCALE_EXCEEDS_JS_MAX
   - P2_TIME_VALUE_EXCEEDS_JS_MAX
-  disposition: editorial
-  rationale: Timing Model; the value written for 2^53 is 2^53-1 (editorial).
+  disposition: keep
+  rationale: 'Editor direction A (2026-12-24), D-P2-12 Q2: 2^53 - 1 confirmed (largest safe ECMAScript
+    integer).'
   history:
   - change: 'Editorial (2026-12-23): tkhd -> mdhd (P2-R039); 2^53 -> 2^53 - 1 (P2-R134)'
     previous_text: All timescales and start times used in a DASH presentation shall be sufficiently small
@@ -3695,7 +3780,7 @@ requirements:
     previous_fingerprint: c04b349e9fb6
 - id: P2-R135
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1321
+  line: 1965
   anchor: xml-duration-constraints
   clause: '16.2'
   heading: Representing Durations in XML
@@ -3710,7 +3795,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -3719,7 +3804,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R136
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1329
+  line: 1973
   anchor: xml-duration-constraints
   clause: '16.2'
   heading: Representing Durations in XML
@@ -3736,7 +3821,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
@@ -3746,9 +3831,9 @@ requirements:
   rationale: Timing Model; validator checks only some attributes.
 - id: P2-R137
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 450
+  line: 615
   anchor: clock-sync
-  clause: 9.3.7
+  clause: 9.3.8
   heading: Clock Synchronization
   keywords:
   - shall
@@ -3761,7 +3846,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T2
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts:
@@ -3769,16 +3854,16 @@ requirements:
   testability: mpd
   tests:
   - P2_UTCTIMING_SCHEME_INVALID
-  disposition: wg
-  rationale: 'PC-P2-02: the Timing Model list of four schemes. Part 4 lists six schemes and makes UTCTiming
-    a should (D-P2-02).'
+  disposition: keep
+  rationale: PC-P2-02 accepted by editor direction E (2026-12-24). The Timing Model list of four schemes.
+    Part 4 lists six schemes and makes UTCTiming a should (D-P2-02).
   history:
   - change: 'Independent review S-01/S-02/S-05: wording aligned with the sources'
     previous_text: 'The @schemeIdUri of each UTCTiming element shall be one of the following:'
     previous_fingerprint: 61d9e2f67bfd
 - id: P2-R138
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 501
+  line: 834
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -3793,17 +3878,18 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
   tests:
   - P2_ADDRESSING_MODE_UNDEFINED
-  disposition: wg
-  rationale: 'PC-P2-07: Timing Model rule not carried over into the draft (D-P2-07).'
+  disposition: keep
+  rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model rule not carried over
+    into the draft (D-P2-07).
 - id: P2-R139
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 501
+  line: 834
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -3818,16 +3904,16 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: client
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-07: Timing Model (D-P2-07).'
+  disposition: keep
+  rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model (D-P2-07).
 - id: P2-R140
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 504
+  line: 840
   anchor: segment-information-general
   clause: 9.4.2.1
   heading: General
@@ -3842,20 +3928,21 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: mpd
   tests:
   - P2_CONNECTIVITY_ADDRESSING_DIFFERS
-  disposition: wg
-  rationale: 'PC-P2-07: Timing Model (D-P2-07); checkable across Periods with the connectivity descriptor.'
+  disposition: keep
+  rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model (D-P2-07); checkable across
+    Periods with the connectivity descriptor.
 - id: P2-R141
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 618
+  line: 1059
   anchor: explicit-addressing
-  clause: 9.4.2.3
+  clause: 9.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - may
@@ -3870,19 +3957,19 @@ requirements:
   check_basis: guideline text compared
   classification: restates-dash
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
   tests:
   - P2_S_R_NEGATIVE_NOT_LAST
-  disposition: wg
-  rationale: 'PC-P2-07: Timing Model, restating DASH (D-P2-07).'
+  disposition: keep
+  rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model, restating DASH (D-P2-07).
 - id: P2-R142
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 624
+  line: 1065
   anchor: explicit-addressing
-  clause: 9.4.2.3
+  clause: 9.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall not
@@ -3896,19 +3983,20 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
   tests:
   - P2_S_N_PRESENT
-  disposition: wg
-  rationale: 'PC-P2-07: Timing Model forbids S@n (3rd edition via 2nd Amd 1 in the schema) (D-P2-07).'
+  disposition: keep
+  rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model forbids S@n (3rd edition
+    via 2nd Amd 1 in the schema) (D-P2-07).
 - id: P2-R143
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 627
+  line: 1068
   anchor: explicit-addressing
-  clause: 9.4.2.3
+  clause: 9.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - shall not
@@ -3921,19 +4009,20 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
   tests:
   - P2_EPTDELTA_WITH_TIMELINE
-  disposition: wg
-  rationale: 'PC-P2-07: Timing Model; @eptDelta first in the 4th-edition schema (D-P2-07).'
+  disposition: keep
+  rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model; @eptDelta first in the
+    4th-edition schema (D-P2-07).
 - id: P2-R144
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 631
+  line: 1072
   anchor: explicit-addressing
-  clause: 9.4.2.3
+  clause: 9.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
   - may
@@ -3949,20 +4038,20 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
   testability: mpd-dynamic
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-07: Timing Model MPD update rule for S elements; testable by comparing MPD updates
-    (D-P2-07).'
+  disposition: keep
+  rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model MPD update rule for S
+    elements; testable by comparing MPD updates (D-P2-07).
 - id: P2-R145
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 690
+  line: 1153
   anchor: simple-addressing
-  clause: 9.4.2.4
+  clause: 9.4.2.9
   heading: Simple Addressing (SegmentTemplate with duration)
   keywords:
   - shall
@@ -3979,13 +4068,14 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T7
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: media
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-07: Timing Model (simple addressing inaccuracy) (D-P2-07).'
+  disposition: keep
+  rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model (simple addressing inaccuracy)
+    (D-P2-07).
 - id: P2-R146
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
   line: 718
@@ -4004,7 +4094,7 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T3
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: media
@@ -4017,7 +4107,7 @@ requirements:
     Model rule on segment references'
 - id: P2-R147
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 768
+  line: 1325
   anchor: period-connectivity-general
   clause: 10.2.1
   heading: General
@@ -4033,7 +4123,7 @@ requirements:
   check_basis: guideline text compared
   classification: restriction
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
@@ -4041,11 +4131,11 @@ requirements:
   tests:
   - P2_CONNECTIVITY_AS_ID_MISSING
   - P2_CONNECTIVITY_REPRESENTATIONS_DIFFER
-  disposition: wg
-  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+  disposition: keep
+  rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R148
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 772
+  line: 1329
   anchor: period-connectivity-general
   clause: 10.2.1
   heading: General
@@ -4061,17 +4151,17 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: mpd
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+  disposition: keep
+  rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R149
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 772
+  line: 1329
   anchor: period-connectivity-general
   clause: 10.2.1
   heading: General
@@ -4086,17 +4176,17 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: mpd
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+  disposition: keep
+  rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R150
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 776
+  line: 1333
   anchor: period-connectivity-general
   clause: 10.2.1
   heading: General
@@ -4111,17 +4201,18 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: media
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-04: Timing Model; testable by comparing Initialization Segments (D-P2-04).'
+  disposition: keep
+  rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model; testable by comparing
+    Initialization Segments (D-P2-04).
 - id: P2-R151
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 786
+  line: 1343
   anchor: period-connectivity-general
   clause: 10.2.1
   heading: General
@@ -4138,17 +4229,18 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: media
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-04: Timing Model; replaces P2-R057/R064 (D-P2-04).'
+  disposition: keep
+  rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model; replaces P2-R057/R064
+    (D-P2-04).
 - id: P2-R152
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 821
+  line: 1376
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
   heading: Segment Overlap on Period Connectivity
@@ -4164,17 +4256,17 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: client
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+  disposition: keep
+  rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R153
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 824
+  line: 1379
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
   heading: Segment Overlap on Period Connectivity
@@ -4189,17 +4281,17 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: client
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+  disposition: keep
+  rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
 - id: P2-R154
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 824
+  line: 1379
   anchor: segment-overlap-period-connectivity
   clause: 10.2.2
   heading: Segment Overlap on Period Connectivity
@@ -4215,14 +4307,14 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T4
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: client
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-04: Timing Model (D-P2-04).'
+  disposition: keep
+  rationale: PC-P2-04 accepted by editor direction C (2026-12-24). Timing Model (D-P2-04).
   history:
   - change: 'Independent review S-01/S-02/S-05: wording aligned with the sources'
     previous_text: Clients unable to ensure seamless playback may incur some amount of time shift at the
@@ -4230,7 +4322,7 @@ requirements:
     previous_fingerprint: 8fcac95cf553
 - id: P2-R155
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 877
+  line: 1432
   anchor: samples-on-period-boundaries
   clause: '10.3'
   heading: Samples on Period Boundaries
@@ -4246,17 +4338,17 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T5
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: client
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+  disposition: keep
+  rationale: PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
 - id: P2-R156
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 880
+  line: 1435
   anchor: samples-on-period-boundaries
   clause: '10.3'
   heading: Samples on Period Boundaries
@@ -4273,17 +4365,17 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T5
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part05
   contradicts: []
   testability: client
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+  disposition: keep
+  rationale: PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
 - id: P2-R157
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 888
+  line: 1443
   anchor: samples-on-period-boundaries
   clause: '10.3'
   heading: Samples on Period Boundaries
@@ -4301,14 +4393,14 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T5
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on:
   - part04
   contradicts: []
   testability: client
   tests: []
-  disposition: wg
-  rationale: 'PC-P2-05: Timing Model (D-P2-05).'
+  disposition: keep
+  rationale: PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05).
   history:
   - change: 'Independent review S-01/S-02/S-05: wording aligned with the sources'
     previous_text: As perfect alignment between sample and Period boundaries cannot be expected, clients
@@ -4340,14 +4432,18 @@ requirements:
   - T5
   testability: media
   tests: []
-  disposition: wg
+  disposition: delete
   rationale: 'PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102
     (D-P2-05).'
+  status: retired
+  retired_because: 'Editor direction C (2026-12-24): no decoding-dependency restriction beyond the established
+    signalling and decoding model; the decodability rule was an editors'' proposal without source (resolves
+    D-P2-05, PC-P2-05)'
 - id: P2-R159
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 457
+  line: 622
   anchor: clock-sync
-  clause: 9.3.7
+  clause: 9.3.8
   heading: Clock Synchronization
   keywords:
   - may
@@ -4360,27 +4456,26 @@ requirements:
   check_basis: change request text compared
   classification: new-proposal
   topic: T2
-  agreement: Agreed change request r8
+  agreement: 'agreed: change request r8 (source status: see Part 4)'
   depends_on:
   - part04
   contradicts: []
   testability: mpd
   tests:
   - P2_UTCTIMING_SCHEME_INVALID
-  disposition: wg
-  rationale: 'PC-P2-02: http-ntp for low-latency services only, as in the r8 scheme list; IOP v4.3 notes
-    NTP clients may be non-trivial in browsers; dash.js and shaka do not implement it (D-P2-02).'
+  disposition: keep
+  rationale: 'PC-P2-02 accepted by editor direction E (2026-12-24): http-ntp for low-latency services
+    only (r8 scheme list); IOP v4.3 notes NTP clients can be non-trivial in browsers.'
 - id: P2-R160
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1161
-  anchor: gap-handling
-  clause: '11.6'
-  heading: Gaps and Discontinuities
+  line: 1751
+  anchor: signalled-gaps
+  clause: 11.6.1
+  heading: Signalled Gaps
   keywords:
   - shall not
-  text: The sequence of segment references provided for a Representation shall not leave gaps between
-    Media Segments or define overlapping Media Segments [DASHIF-TIMING].
-  fingerprint: 6eceb7d8d34f
+  text: The segment references of a Representation shall not define overlapping Media Segments.
+  fingerprint: a47b31adf67e
   source:
     id: tm
     document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
@@ -4388,12 +4483,1241 @@ requirements:
   check_basis: guideline text compared
   classification: migrated
   topic: T3
-  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
   tests:
-  - P2_TIMELINE_GAP
   - P2_TIMELINE_OVERLAP
   disposition: keep
-  rationale: 'PC-P2-03 after review S-04: Timing Model rule on segment references, verbatim (D-P2-03).'
+  rationale: 'PC-P2-03 accepted in part by editor direction C (2026-12-24): the Timing Model overlap prohibition
+    is kept; gaps are permitted when signalled (P2-R198).'
+  history:
+  - change: 'Editor direction C (2026-12-24): gaps signalled in a SegmentTimeline are permitted; the overlap
+      prohibition is kept and moved to Signalled Gaps'
+    previous_text: The sequence of segment references provided for a Representation shall not leave gaps
+      between Media Segments or define overlapping Media Segments [DASHIF-TIMING].
+    previous_fingerprint: 6eceb7d8d34f
+- id: P2-R161
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 478
+  anchor: timing-sampletimeline
+  clause: 9.3.5.2
+  heading: Sample Timeline
+  keywords:
+  - shall
+  text: If the sample timeline of a representation wraps around, a new period shall be started at the
+    wrap-around point to establish a new sample timeline.
+  fingerprint: bc8953cb5917
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-sampletimeline
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction A: Timing Model statement on sample timeline wrap-around (a new Period
+    is started).'
+- id: P2-R162
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 525
+  anchor: timing-segment-references-general
+  clause: 9.3.6.1
+  heading: General
+  keywords:
+  - shall
+  text: A media segment shall contain the media samples that exactly match the time span on the sample
+    timeline that its segment reference associates with it, except with simple addressing, where the inaccuracy
+    defined in [#simple-addressing-inaccuracy] is permitted.
+  fingerprint: 1058cddb9046
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-mediasegment
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction A: Timing Model media segment content rule, with the simple addressing
+    exception.'
+- id: P2-R163
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 563
+  anchor: unnecessary-segment-references
+  clause: 9.3.6.4
+  heading: Unnecessary Segment References
+  keywords:
+  - shall not
+  text: In a static presentation, the MPD shall not contain unnecessary segment references, except for
+    representations that use indexed addressing.
+  fingerprint: 9e7d1958d095
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: unnecessary-segment-references
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_UNNECESSARY_SEGMENT_REFERENCE
+  disposition: keep
+  rationale: 'Editor direction A: Timing Model statement 18 (coverage table); validator P2_UNNECESSARY_SEGMENT_REFERENCE
+    for static explicit addressing.'
+- id: P2-R164
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 565
+  anchor: unnecessary-segment-references
+  clause: 9.3.6.4
+  heading: Unnecessary Segment References
+  keywords:
+  - shall not
+  text: 'In a dynamic presentation, the MPD shall not contain unnecessary segment references, except a
+    segment reference for which one of the following applies:'
+  fingerprint: 6b603a5b4efb
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: unnecessary-segment-references
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction A: Timing Model statement 19; removal constraints in Part 4.'
+- id: P2-R165
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 632
+  anchor: clock-sync
+  clause: 9.3.8
+  heading: Clock Synchronization
+  keywords:
+  - shall
+  text: The @schemeIdUri of a UTCTiming element contained in a ProducerReferenceTime element shall also
+    be one of the schemes permitted above for the service ([#producer-reference-time]).
+  fingerprint: 7faceab37fd8
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/PC-P2-02
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_UTCTIMING_SCHEME_INVALID
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24): UTCTiming rules also apply inside ProducerReferenceTime
+    (open point of PC-P2-02 closed; Part 13 review). Validator P2_UTCTIMING_SCHEME_INVALID.'
+- id: P2-R166
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 680
+  anchor: segment-availability-general
+  clause: 9.3.9.1
+  heading: General
+  keywords:
+  - may
+  text: Clients may at any time attempt to acquire any Media Segment that the MPD signals as available.
+  fingerprint: de992327c0dd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-availability
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T1
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction D: Timing Model availability rule (client permission).'
+- id: P2-R167
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 680
+  anchor: segment-availability-general
+  clause: 9.3.9.1
+  heading: General
+  keywords:
+  - shall not
+  text: Clients shall not attempt to acquire Media Segments that the MPD does not signal as available.
+  fingerprint: ab9ad13c1940
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-availability
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T1
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction D: Timing Model availability rule.'
+- id: P2-R168
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 682
+  anchor: segment-availability-general
+  clause: 9.3.9.1
+  heading: General
+  keywords:
+  - should not
+  - should
+  text: Clients should not assume that Media Segments described by the MPD as available are available,
+    and should implement retry and fallback behaviour for services that publish late or remove content
+    early ([#segment-loss-handling]).
+  fingerprint: 49f317968471
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-availability
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T1
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction D: Timing Model robustness rule.'
+- id: P2-R169
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 684
+  anchor: segment-availability-general
+  clause: 9.3.9.1
+  heading: General
+  keywords:
+  - shall not
+  text: 'Attributes that affect the availability window shall not be given on Representation-level elements:'
+  fingerprint: 6b6d3cd7ac64
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: timing-availability
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T1
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  disposition: keep
+  rationale: 'Editor direction D: Timing Model statement 41 (no availability attributes on Representation
+    level); validator P2_AVAILABILITY_REPRESENTATION_LEVEL; resolves the Part 4 r8 Issue (handoff).'
+- id: P2-R170
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 686
+  anchor: segment-availability-general
+  clause: 9.3.9.1
+  heading: General
+  keywords:
+  - should not
+  text: In a static presentation, @availabilityTimeOffset and @availabilityTimeComplete should not be
+    present; clients ignore them.
+  fingerprint: e100b5e40f7a
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: D/static
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: new-proposal
+  topic: T1
+  agreement: editor-resolved
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_STATIC_AVAILABILITY_ATTRIBUTE
+  disposition: keep
+  rationale: 'Editor direction D (2026-12-24): availability attributes have no use in a static MPD; validator
+    P2_STATIC_AVAILABILITY_ATTRIBUTE (warning).'
+- id: P2-R171
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 703
+  anchor: availability-time-offset
+  clause: 9.3.9.2
+  heading: Availability Time Offset
+  keywords:
+  - shall
+  text: For a Representation and each BaseURL that can be used to request its Media Segments, @availabilityTimeOffset
+    shall be given on at most one of the segment information elements and BaseURL elements that apply.
+  fingerprint: 210400e49143
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: D/#41
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T1
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_AVAILABILITY_TIME_OFFSET_MULTIPLE
+  disposition: keep
+  rationale: 'Editor direction D (2026-12-24), issue #41 option (iii): one @availabilityTimeOffset per
+    path, so the MPEG-DASH addition and the lowest-level override agree; implementation evidence: shaka
+    sums, dash.js takes the deepest level. Validator P2_AVAILABILITY_TIME_OFFSET_MULTIPLE.'
+- id: P2-R172
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 724
+  anchor: availability-time-complete
+  clause: 9.3.9.3
+  heading: Availability Time Complete
+  keywords:
+  - shall
+  text: '@availabilityTimeComplete shall be given only on an element that also gives @availabilityTimeOffset.'
+  fingerprint: 8b0052158fea
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: D/D-P2-01
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T1
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+  disposition: keep
+  rationale: 'Editor direction D (2026-12-24), D-P2-01: @availabilityTimeComplete only together with @availabilityTimeOffset
+    on the same element (r8 9.X.4.5 item 5 places both on the chunked Adaptation Set). Validator P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE.'
+- id: P2-R173
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 726
+  anchor: availability-time-complete
+  clause: 9.3.9.3
+  heading: Availability Time Complete
+  keywords:
+  - shall
+  text: The value false shall be used only when the effective availability time offset is greater than
+    0 and finite.
+  fingerprint: 709c11884710
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: D/D-P2-01
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T1
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+  disposition: keep
+  rationale: 'Editor direction D (2026-12-24), D-P2-01: false only with a positive finite effective offset
+    (chunked availability). Validator P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE.'
+- id: P2-R174
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 728
+  anchor: availability-time-complete
+  clause: 9.3.9.3
+  heading: Availability Time Complete
+  keywords:
+  - should not
+  text: The value true should not be signalled explicitly; it is the default.
+  fingerprint: 60b7facd64b7
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: D/D-P2-01
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: new-proposal
+  topic: T1
+  agreement: editor-resolved
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_AVAILABILITY_TIME_COMPLETE_TRUE
+  disposition: keep
+  rationale: 'Editor direction D (2026-12-24): true is the MPEG-DASH default. Validator P2_AVAILABILITY_TIME_COMPLETE_TRUE
+    (warning).'
+- id: P2-R175
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 745
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - shall
+  text: ProducerReferenceTime elements shall be signalled either as children of the Adaptation Set or
+    in every Representation of the Adaptation Set, with the same mapping in every Representation.
+  fingerprint: 562dbb1dbab0
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/D-T-01
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PRFT_LEVEL
+  - P2_PRFT_MAPPING_DIFFERS
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-T-01 option 1 (register I-3): AS level or every Representation
+    with the same mapping. Validators P2_PRFT_LEVEL, P2_PRFT_MAPPING_DIFFERS (warning; tolerance 1 ms
+    in the validator).'
+- id: P2-R176
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 747
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - shall
+  text: If ProducerReferenceTime elements with the same @type apply to a Representation both from the
+    Adaptation Set and from the Representation, they shall describe the same mapping.
+  fingerprint: 2a44c016a2a1
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/D-T-01a
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PRFT_MAPPING_DIFFERS
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-T-01a option C: no conflicting same-@type mappings. Validator
+    P2_PRFT_MAPPING_DIFFERS (warning).'
+- id: P2-R177
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 749
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - shall not
+  text: For each value of @type, an Adaptation Set or Representation shall not contain more than one ProducerReferenceTime
+    element.
+  fingerprint: d556f2384895
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/D-T-02
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PRFT_TYPE_DUPLICATE
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-T-02 option B: at most one PRFT per @type and level,
+    so the box linkage is unique. Validator P2_PRFT_TYPE_DUPLICATE.'
+- id: P2-R178
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 751
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - shall
+  text: The value of ProducerReferenceTime@id shall be unique within the MPD.
+  fingerprint: 488ea3dd59c6
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/D-T-02
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PRFT_ID_DUPLICATE
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-T-02: @id unique in the MPD (Conformance Software). Validator
+    P2_PRFT_ID_DUPLICATE.'
+- id: P2-R179
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 753
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - shall
+  text: ProducerReferenceTime@wallClockTime shall be an xs:dateTime value with a time zone indicator,
+    whatever the scheme of the associated UTCTiming element.
+  fingerprint: 52b07d755641
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/D-T-06
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PRFT_WALLCLOCK_FORMAT
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-T-06 option A: @wallClockTime as xs:dateTime with a time
+    zone (UTC instant). Validator P2_PRFT_WALLCLOCK_FORMAT.'
+- id: P2-R180
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 779
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - shall
+  text: If prft boxes are present for a Representation that also has a ProducerReferenceTime element of
+    the corresponding type, the two mappings shall be the same within the duration of one sample.
+  fingerprint: 7c382a8cc899
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/D-T-03
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-T-03 option A: offsets in seconds, MPD and box mapping
+    consistent within one sample duration (cross check, Part 12).'
+- id: P2-R181
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 785
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - should
+  text: ProducerReferenceTime@presentationTime should be equal to the @presentationTimeOffset of the Representation
+    (0 if absent), so that the mapping is anchored at the Period start.
+  fingerprint: 9d0f56a7dd0a
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/D-T-04
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: new-proposal
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_PRFT_PRESENTATION_TIME_NOT_PTO
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-T-04 option B: anchor at the Period start is a should;
+    replaces the proposed Part 4 shall (P4-R098). Validator P2_PRFT_PRESENTATION_TIME_NOT_PTO (warning).'
+- id: P2-R182
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 791
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - shall
+  - shall
+  text: The media_time of a prft box shall refer to a sample with a non-negative media time, and version
+    1 of the box shall be used whenever the value can reach 2^32.
+  fingerprint: d2bc10edaf62
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: E/D-T-07
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T2
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24), D-T-07 option A: prft media_time non-negative, version
+    1 when 2^32 can be reached (segment check, Part 12).'
+- id: P2-R183
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 793
+  anchor: producer-reference-time
+  clause: 9.3.10
+  heading: Producer Reference Time
+  keywords:
+  - should not
+  text: In a Representation that carries producer reference times, an edit list that shifts the presentation
+    timeline relative to the media timeline should not be used; the earliest presentation time is instead
+    set with the Track Fragment Decode Time Box (tfdt) and composition offsets.
+  fingerprint: 38655e200d75
+  source:
+    id: open
+    document: Interim rule for an open question (Part 2 open-issues)
+    locator: D-T-05
+  check_basis: open question; see the Issue in the clause
+  classification: new-proposal
+  topic: T2
+  agreement: open
+  depends_on:
+  - part04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction E (2026-12-24): interim rule for the open question D-T-05 (edit list and
+    prft media_time), applied to every Representation with producer reference times. Part 12 reports both
+    readings.'
+- id: P2-R184
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 879
+  anchor: segment-list
+  clause: 9.4.2.2
+  heading: Segment Lists
+  keywords:
+  - shall not
+  text: The SegmentList element shall not be used.
+  fingerprint: f1469295e5c7
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing
+  check_basis: guideline text compared
+  classification: restriction
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_ADDRESSING_MODE_UNDEFINED
+  disposition: keep
+  rationale: 'Editor direction B (2026-12-24): SegmentList named explicitly (Timing Model defines three
+    modes; DVB-DASH excludes Period.SegmentList); Part 13 review. Validator P2_ADDRESSING_MODE_UNDEFINED.'
+- id: P2-R185
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 893
+  anchor: segment-addressing-features
+  clause: 9.4.2.3
+  heading: Segment Addressing Features of Later Editions
+  keywords:
+  - shall not
+  text: These features shall not be used, unless another part of DASH-IF IOP v5 permits a feature for
+    the services that it specifies.
+  fingerprint: 319cf5f1542d
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: B/D-P2-07
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T7
+  agreement: editor-resolved
+  depends_on:
+  - part05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_ADDRESSING_FEATURE_NOT_PERMITTED
+  disposition: keep
+  rationale: 'Editor direction B (2026-12-24), open point of D-P2-07: later-edition features not used
+    unless another part permits them (Part 5 permits @pdDelta). No client support evidence. Validator
+    P2_ADDRESSING_FEATURE_NOT_PERMITTED.'
+- id: P2-R186
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 907
+  anchor: segment-information-inheritance
+  clause: 9.4.2.4
+  heading: Inheritance of Segment Information
+  keywords:
+  - shall
+  text: 'All segment information elements that apply to a Representation shall be of the same kind: either
+    all SegmentTemplate or all SegmentBase.'
+  fingerprint: 6916648d6626
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: B/inheritance
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T7
+  agreement: editor-resolved
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_INFO_MIXED
+  disposition: keep
+  rationale: 'Editor direction B (2026-12-24): one kind of segment information per Representation. Validator
+    P2_SEGMENT_INFO_MIXED.'
+- id: P2-R187
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 909
+  anchor: segment-information-inheritance
+  clause: 9.4.2.4
+  heading: Inheritance of Segment Information
+  keywords:
+  - shall
+  text: At most one SegmentTimeline element shall apply to a Representation.
+  fingerprint: 27f22eab428c
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: B/inheritance
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T7
+  agreement: editor-resolved
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_TIMELINE_MULTIPLE
+  disposition: keep
+  rationale: 'Editor direction B (2026-12-24): one SegmentTimeline per Representation. Validator P2_SEGMENT_TIMELINE_MULTIPLE.'
+- id: P2-R188
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 893
+  anchor: template-variables
+  clause: 9.4.2.5
+  heading: Template Variables
+  keywords:
+  - shall not
+  text: SegmentTemplate@media shall not contain both $Time$ and $Number$.
+  fingerprint: 4fa982f07a2c
+  status: retired
+  retired_because: 'Editor direction B (2026-12-24), after Part 13 review: Part 4 (r8) uses $Time$ and
+    $Number$ together; Part 2 does not forbid the combination'
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: B/template-variables
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T7
+  agreement: editor-resolved
+  depends_on: []
+  contradicts:
+  - part04
+  testability: mpd
+  tests: []
+  disposition: delete
+  rationale: 'Retired: Part 4 uses $Time$ and $Number$ together (r8).'
+- id: P2-R189
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 930
+  anchor: template-variables
+  clause: 9.4.2.5
+  heading: Template Variables
+  keywords:
+  - shall not
+  text: SegmentTemplate@initialization shall not contain $Time$ or $Number$ [MPEGDASH].
+  fingerprint: d081638c1f16
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: T7
+  agreement: 'agreed: restates ISO/IEC 23009-1'
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_INIT_TEMPLATE_VARIABLE
+  disposition: keep
+  rationale: 'Editor direction B (2026-12-24): restates the ISO/IEC 23009-1 rule for @initialization templates
+    (text not checked). Validator P2_INIT_TEMPLATE_VARIABLE.'
+- id: P2-R190
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 932
+  anchor: template-variables
+  clause: 9.4.2.5
+  heading: Template Variables
+  keywords:
+  - should
+  text: Representations that use simple addressing should use $Number$ rather than $Time$ in SegmentTemplate@media.
+  fingerprint: 2247cf1155cf
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: B/template-variables
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: new-proposal
+  topic: T7
+  agreement: editor-resolved
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SIMPLE_TIME_ADDRESSING
+  disposition: keep
+  rationale: 'Editor direction B (2026-12-24): $Time$ with simple addressing depends on @eptDelta (Timing
+    Model) and on client rounding. Validator P2_SIMPLE_TIME_ADDRESSING (warning).'
+- id: P2-R191
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 947
+  anchor: segment-durations
+  clause: 9.4.2.6
+  heading: Segment Durations
+  keywords:
+  - shall not
+  text: If MPD@maxSegmentDuration is present, the duration of every Media Segment of the Media Presentation,
+    as signalled in the MPD or in the index segment, shall not exceed it [MPEGDASH].
+  fingerprint: 314573ca9302
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: T7
+  agreement: 'agreed: restates ISO/IEC 23009-1'
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_SEGMENT_DURATION_EXCEEDS_MAX
+  disposition: keep
+  rationale: 'Editor direction B (2026-12-24): restates the meaning of MPD@maxSegmentDuration (text not
+    checked). Validator P2_SEGMENT_DURATION_EXCEEDS_MAX.'
+- id: P2-R192
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 998
+  anchor: index-segment-structure
+  clause: 9.4.2.7.1
+  heading: Structure of the Index Segment
+  keywords:
+  - shall
+  text: The index segment shall consist of a single Segment Index Box (sidx) [ISOBMFF].
+  fingerprint: a1f351d6626a
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-indexed-indexstructure
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part03
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction A: Timing Model statement 111 (single sidx).'
+- id: P2-R193
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1000
+  anchor: index-segment-structure
+  clause: 9.4.2.7.1
+  heading: Structure of the Index Segment
+  keywords:
+  - should
+  text: 'Their values should be determined as follows:'
+  fingerprint: a16c9ccc0c6a
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-indexed-indexstructure
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part03
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction A: Timing Model statement 112 (sidx field values); SAP_type wording resolves
+    Timing Model issue 235 editorially.'
+- id: P2-R194
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1164
+  anchor: simple-addressing-inaccuracy
+  clause: 9.4.2.9.1
+  heading: Inaccuracy of Media Segment Timing with Simple Addressing
+  keywords:
+  - may
+  text: With simple addressing, the samples of a Media Segment may cover a time span on the sample timeline
+    that differs from the nominal time span in the MPD, within the limits of this subclause.
+  fingerprint: 0e22aa6f1edd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-simple-inaccuracy
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction B: Timing Model statement 125 (permitted inaccuracy).'
+- id: P2-R195
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1166
+  anchor: simple-addressing-inaccuracy
+  clause: 9.4.2.9.1
+  heading: Inaccuracy of Media Segment Timing with Simple Addressing
+  keywords:
+  - shall not
+  text: The deviation of either edge shall not exceed 50 % of the nominal Media Segment duration, in either
+    direction (see ISO/IEC 23009-1 [MPEGDASH] clause 7.2.1, number unchecked).
+  fingerprint: a9408b494fbd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-simple-inaccuracy
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T7
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction B, Part 4 question P4 option (i): the 50 % limit is normative in Part 2
+    (Timing Model statement 126); P4-R102 refers to it.'
+- id: P2-R196
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1283
+  anchor: segment-time-mapping
+  clause: 9.4.5
+  heading: Segment and Representation to Media Presentation Time Mapping
+  keywords:
+  - shall
+  text: Clients shall use presentation time, not download order, as the synchronization basis across Adaptation
+    Sets and between the Representations of an Adaptation Set.
+  fingerprint: 31b811a512ad
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-10
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: migrated
+  topic: T7
+  agreement: editor-resolved
+  depends_on:
+  - part03
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), D-P3-10: client synchronization rule moved from Part 3
+    to Part 2 (handoff-p2-to-p3).'
+- id: P2-R197
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1674
+  anchor: static-services
+  clause: '11.2'
+  heading: Static Services
+  keywords:
+  - may
+  text: MPD@availabilityStartTime may be present in a static MPD; if it is present, all Media Segments
+    are available from that time [MPEGDASH].
+  fingerprint: a2588cf8b528
+  source:
+    id: dash
+    document: Restates ISO/IEC 23009-1; edition 2022 text not checked
+    locator: null
+  check_basis: standard text not available; not checked
+  classification: restates-dash
+  topic: general
+  agreement: 'agreed: restates ISO/IEC 23009-1'
+  depends_on:
+  - part03
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction C with DASHIF-LIVE2VOD: @availabilityStartTime may be kept in a static
+    MPD (text not checked).'
+- id: P2-R198
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1753
+  anchor: signalled-gaps
+  clause: 11.6.1
+  heading: Signalled Gaps
+  keywords:
+  - may
+  text: A Representation that uses explicit addressing may contain gaps that are signalled in its SegmentTimeline.
+  fingerprint: 5f75912775d4
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/D-P2-03
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: new-proposal
+  topic: T3
+  agreement: editor-resolved
+  depends_on:
+  - part03
+  - part04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_TIMELINE_GAP
+  - P2_TIMELINE_PERIOD_NOT_COVERED
+  disposition: keep
+  rationale: 'Editor direction C (2026-12-24), D-P2-03 option (b): signalled gaps permitted (IOP v4.3
+    4.11, DASHIF-LIVE2VOD). Validators P2_TIMELINE_GAP and P2_TIMELINE_PERIOD_NOT_COVERED (warnings).'
+- id: P2-R199
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1786
+  anchor: gap-client-behaviour
+  clause: 11.6.2
+  heading: Client Behaviour for Gaps and Missing Media
+  keywords:
+  - shall not
+  text: A client shall not treat a signalled gap as the end of the Period or of the Media Presentation.
+  fingerprint: cd48d4460929
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/D-P2-03
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: new-proposal
+  topic: T3
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction C (2026-12-24): client behaviour for signalled gaps (open point of D-P2-03).'
+- id: P2-R200
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1788
+  anchor: gap-client-behaviour
+  clause: 11.6.2
+  heading: Client Behaviour for Gaps and Missing Media
+  keywords:
+  - should
+  text: When the presentation reaches a signalled gap in the selected Representation, a client should
+    switch to a Representation of the same Adaptation Set that has Media Segments for the time span of
+    the gap, if one exists.
+  fingerprint: 8b2fe96fecaa
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: null
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction C (2026-12-24): IOP v4.3 4.11.5.3 (look for alternative Representations)
+    and DASHIF-LIVE2VOD client guidance.'
+- id: P2-R201
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1790
+  anchor: gap-client-behaviour
+  clause: 11.6.2
+  heading: Client Behaviour for Gaps and Missing Media
+  keywords:
+  - should
+  text: If no such Representation exists, the client should continue to advance the presentation time
+    through the gap, presenting the other media components and concealing the missing media component
+    (for example with silence or by holding the last picture), and resume the presentation of the Adaptation
+    Set with the first Media Segment after the gap.
+  fingerprint: 121ab64fa327
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: null
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T3
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction C (2026-12-24): IOP v4.3 4.11.5.3 (conceal), advance the timeline through
+    the gap.'
+- id: P2-R202
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1801
+  anchor: gap-free-constraints
+  clause: 11.6.3
+  heading: Gap-Free Constraint Set
+  keywords:
+  - shall
+  text: An MPD that includes the identifier http://dashif.org/guidelines/gap-free-v5 in MPD@profiles shall
+    conform to the gap-free constraint set.
+  fingerprint: 06f3664ae536
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/gap-free
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: new-proposal
+  topic: T3
+  agreement: editor-resolved
+  depends_on:
+  - part01
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_GAP_FREE_VIOLATION
+  disposition: keep
+  rationale: 'Editor direction C (2026-12-24): gap-free constraint set; existing identifiers evaluated
+    (gap-free-constraints note); identifier to be catalogued. Validator P2_GAP_FREE_VIOLATION.'
+- id: P2-R203
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1803
+  anchor: gap-free-constraints
+  clause: 11.6.3
+  heading: Gap-Free Constraint Set
+  keywords:
+  - shall
+  text: In an MPD that conforms to the gap-free constraint set, every Representation shall provide segment
+    references for the entire time span of each Period that it is part of (in a dynamic presentation,
+    for the time span required by [#necessary-references-dynamic]), without any gap.
+  fingerprint: ca972065cd66
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/gap-free
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T3
+  agreement: editor-resolved
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_GAP_FREE_VIOLATION
+  disposition: keep
+  rationale: 'Editor direction C (2026-12-24): the Timing Model coverage rule without the gap exception.
+    Validator P2_GAP_FREE_VIOLATION.'
+- id: P2-R204
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 1901
+  anchor: segment-loss-handling
+  clause: '13'
+  heading: Segment Loss Handling
+  keywords:
+  - should
+  text: A client that cannot retrieve a referenced Media Segment, after retrying and after trying the
+    other BaseURL elements that apply, should handle the time span of the Media Segment like a signalled
+    gap ([#gap-client-behaviour]) instead of stopping the presentation.
+  fingerprint: b8183c60d51a
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: C/D-P2-03
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: new-proposal
+  topic: T3
+  agreement: editor-resolved
+  depends_on:
+  - part04
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction C (2026-12-24): missing media handled like a signalled gap after retry
+    and BaseURL fallback (IOP v4.3 robustness).'
+- id: P2-R205
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 279
+  anchor: cmaf-exceptions
+  clause: '8.3'
+  heading: Exceptions to the Use of CMAF
+  keywords:
+  - shall not
+  text: The ContentComponent element shall not be used.
+  fingerprint: 0374bf406fad
+  source:
+    id: ed
+    document: 'IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item'
+    locator: A/content-component
+  check_basis: editor direction applied; see docs/editor-candidate/part02-resolution-log.md
+  classification: restriction
+  topic: T8
+  agreement: editor-resolved
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P2_CONTENT_COMPONENT_PRESENT
+  disposition: keep
+  rationale: 'Editor direction A (2026-12-24): ContentComponent exclusion stated once for all addressing
+    modes (Part 13 review). Validator P2_CONTENT_COMPONENT_PRESENT.'
