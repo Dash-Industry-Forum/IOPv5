@@ -240,7 +240,7 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R156 | active | tm | PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05). |
 | P2-R157 | active | tm | PC-P2-05 accepted by editor direction C (2026-12-24). Timing Model (D-P2-05). |
 | P2-R158 | retired | none | PC-P2-05: new rule stating "Periods are self-contained" for decoding; replaces P2-R074/R098/R102 (D-P2-05). |
-| P2-R159 | active | r8 | PC-P2-02 accepted by editor direction E (2026-12-24): http-ntp for low-latency services only (r8 scheme list); IOP v4.3  |
+| P2-R159 | active | ed | Original source r8#9.X.4.2. Editor-resolved (Part 12 review R12-03, coordinator decision Q6): new sentence of proposal P |
 | P2-R160 | active | tm | PC-P2-03 accepted in part by editor direction C (2026-12-24): the Timing Model overlap prohibition is kept; gaps are per |
 | P2-R161 | active | tm | Editor direction A: Timing Model statement on sample timeline wrap-around (a new Period is started). |
 | P2-R162 | active | tm | Editor direction A: Timing Model media segment content rule, with the simple addressing exception. |
