@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- P3-R023: Period p0 ends at 20 s, Period p1@start is 25 s. -->
+<!-- P3-R034: Period p0 starts at 0 and lasts 20 s, but Period p1 has @start 25 s. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011" mediaPresentationDuration="PT40S" minBufferTime="PT2S">
   <Period id="p0" start="PT0S" duration="PT20S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
