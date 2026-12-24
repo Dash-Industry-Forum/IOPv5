@@ -395,13 +395,16 @@ Revision 0.3 resolves the open topics of the earlier drafts of this part (the
 MPD information for live-profile Segment structures, the DASH-IF On-Demand Profile
 identifier, the `sidx` constraints, the mixed on-demand identifier and its
 signalling, the static MPD that results from a live service, and trick modes)
-according to the IOPv5 editor direction F of 2026-12-24. The following question
-remains open because the documents available to the editors do not settle it:
+according to the IOPv5 editor direction F of 2026-12-24; revision 0.4 corrects the
+defects found by an independent technical review
+(`docs/editor-candidate/review-fixes-p2-p3.md`). The following questions remain open
+because the documents available to the editors do not settle them:
 
 <table class="data">
   <caption>Part 3 open questions.</caption>
   <thead><tr><th>Topic<th>Question<th>Where<th>Interim rule
   <tbody>
+    <tr><td>Mixed identifier on the Adaptation Sets<td>Under the profile conformance rules of IOP v4.3 (clause 2.4.2), an Adaptation Set whose `@profiles` lists only a live or on-demand identifier is left out when conformance to `http://dashif.org/guidelines/dash-if-mixed` is checked. Should the `@profiles` of each Adaptation Set (or Representation) of mixed content also contain `http://dashif.org/guidelines/dash-if-mixed`?<td>[[#mixed-on-demand]]<td>No rule; the examples signal only the live or on-demand identifier on the Adaptation Sets, as IOP v4.3 3.10.4 describes.
     <tr><td>ISO/IEC 23009-1 clause numbers<td>The clause numbers of the Extended ISO Base Media File Format On Demand profile and of the Indexed Self-Initializing Media Segment, and the subset relation of `@profiles`, are taken from the edition cited by IOP v4.3; they need to be checked against the licensed text of the cited edition before publication.<td>[[#ondemand-profile]], [[#mixed-on-demand]]<td>Clause numbers are marked "number unchecked"; the reference stays on ISO/IEC 23009-1:2022.
 </table>
 
@@ -411,6 +414,7 @@ remains open because the documents available to the editors do not settle it:
   <caption>Part 3 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.4<td>2026-12-24<td>Corrections after an independent technical review (`docs/editor-candidate/review-fixes-p2-p3.md`): the DASH-IF On-Demand Profile identifier and the identifiers of mixed content are required in <code><b>MPD</b>@profiles</code> (IOP v4.3 2.4.2); each subsegment of the DASH-IF On-Demand Profile is one CMAF Fragment; the identifier lists of mixed content are examples and name `urn:mpeg:dash:profile:cmaf:2019`, and the DASH-IF On-Demand Profile checks apply to every indexed Period of mixed content; Period start consistency uses the derived start of the previous Period; conversion of live services with simple addressing and `$Time$`; UTCTiming kept with `@availabilityStartTime`.
     <tr><td>0.3<td>2026-12-24<td>Editor's candidate implementing IOPv5 editor direction F of 2026-12-24: the common MPD, Period timing, Segment information and client rules are references to Part 2 (static services, first and last Period timing, signalled gaps, segment time mapping); the duration of the last Period can be given by `MPD@mediaPresentationDuration`; the attributes of dynamic services are "should not" for all on-demand services and `MPD@availabilityStartTime` is permitted; the MPD information for live-profile Segment structures refers to Part 2; new clause on on-demand services converted from live services; the DASH-IF On-Demand Profile identifier is kept with the IOP v4.3 constraints (Extended On-Demand profile, `sidx` field values, subsegment alignment and SAP, MPD information table with `SegmentBase`); mixed on-demand content uses the identifier `http://dashif.org/guidelines/dash-if-mixed` with per-Adaptation-Set `@profiles` signalling; new informative clause on seeking and trick modes (trick modes in Part 11); DVB-DASH notes reduced to statements that need no verification.
     <tr><td>0.2<td>Reconciliation<td>Added static period coverage diagram and cross-reference to Part 2 necessary segment references; created images directory.
     <tr><td>0.1<td>Initial<td>Initial Bikeshed draft from DASH-IF IOP v4.3 on-demand services, aligned with Part 2.
