@@ -16,12 +16,12 @@ Status follows the source class: tm, v43, r8, l2v and dash are agreed (published
 | P2-R009 | 6.3.4.1 | may | Knowledge of the contents of different Periods may be used by a client to … | tm `period-timing` | migrated | T4 | client |  | keep |  |
 | P2-R010 | 6.3.4.1 | shall not | A Period shall not have a duration of zero. | tm `period-timing` | migrated | general | mpd | P2_PERIOD_ZERO_DURATION | keep |  |
 | P2-R011 | 6.3.4.1 | shall | Clients shall ignore Periods with a duration of zero. | tm `period-timing` | migrated | general | client |  | keep |  |
-| P2-R012 | 6.3.4.2 | shall/shall | For static presentations (MPD@type="static"), the first Period shall start at the zero point of … | l2v `static-mpd` | migrated | general | mpd | P2_STATIC_FIRST_PERIOD_START, P2_STATIC_LAST_PERIOD_DURATION | keep |  |
+| P2-R012 | 6.3.4.2 | shall/shall | For static presentations (MPD@type="static"), the first Period shall start at the zero point of … | ed `C` | migrated | general | mpd | P2_STATIC_FIRST_PERIOD_START, P2_STATIC_LAST_PERIOD_DURATION | keep |  |
 | P2-R013 | 6.3.4.2 | shall | For dynamic presentations (MPD@type="dynamic"), the first Period shall start at or after the zero … | tm `timing-period-dynamic` | migrated | general | mpd | P2_DYNAMIC_FIRST_PERIOD_START | keep |  |
 | P2-R014 | 6.3.4.2 | may | The last Period may have a Period@duration, in which case it has a fixed … | tm `timing-period-dynamic` | migrated | general | mpd |  | keep |  |
 | P2-R015 | 6.3.4.2 | may | MPD@mediaPresentationDuration may be present in an MPD. | tm `timing-and-presentation-types` | migrated | general | mpd |  | keep |  |
 | P2-R016 | 6.3.4.2 | shall | If present, it shall accurately match the duration between the zero point on the … | tm `timing-and-presentation-types` | migrated | general | mpd | P2_MPD_DURATION_MISMATCH | keep |  |
-| P2-R017 | 6.3.4.2 | shall | Clients shall calculate the total duration of a static presentation by adding up the … | l2v `static-mpd` | migrated | general | client |  | keep |  |
+| P2-R017 | 6.3.4.2 | shall | Clients shall calculate the total duration of a static presentation by adding up the … | ed `C` | migrated | general | client |  | keep |  |
 | P2-R018 | 6.3.5.2 | shall | The same sample timeline shall be shared by all representations in the same adaptation … | tm `timing-sampletimeline` | migrated | T7 | media |  | keep |  |
 | P2-R019 | 6.3.5.2 | may | Representations in different adaptation sets may use different sample timelines. | tm `timing-sampletimeline` | migrated | T7 | mpd |  | keep |  |
 | P2-R020 | 6.3.5.2 | shall | This value (the timescale) shall be present in the MPD as SegmentTemplate@timescale or SegmentBase@timescale … | tm `timing-sampletimeline` | restriction | T7 | mpd | P2_SEGMENT_TIMESCALE_INVALID, P2_TIMESCALE_MISSING | keep |  |
@@ -59,7 +59,7 @@ Status follows the source class: tm, v43, r8, l2v and dash are agreed (published
 | P2-R068 | 7.2.3 | may/shall not | Period continuity may be signalled in the MPD when the above condition is met, … | tm `timing-continuity` | migrated | T4 | mpd | P2_PERIOD_CONNECTIVITY_CONFLICT | keep |  |
 | P2-R069 | 7.2.3 | may/shall | Clients may take advantage of any platform-specific optimizations for seamless playback that knowledge of … | tm `timing-continuity` | migrated | T4 | client |  | keep |  |
 | P2-R105 | 7.6 | should | A service offering continuous multi-Period CMAF content should ensure: | ed `C/D-P2-04` | new-proposal | T5 | media |  | keep |  |
-| P2-R106 | 7.7 | shall/may | Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints, the … | v43 `2.4.2` | restriction | general | mpd |  | keep | D-P2-10 |
+| P2-R106 | 7.7 | shall/may | Where a DASH-IF profile or identifier is used to signal multi-Period CMAF constraints, the … | ed `F/D-P2-10` | restriction | general | mpd |  | keep | D-P2-10 |
 | P2-R107 | 7.7 | shall | Clients that claim support for the profile shall support the associated multi-Period processing rules. | ed `F/D-P2-10` | new-proposal | general | client |  | keep | D-P2-10 |
 | P2-R108 | 8.1 | shall/shall | Representation@bandwidth shall be authored according to ISO/IEC 23009-1 and shall reflect the bandwidth needed … | dash | restates-dash | general | media | P2_BANDWIDTH_INVALID | keep |  |
 | P2-R109 | 8.1 | should | Content authors should ensure that bandwidth values are sufficiently accurate for adaptation logic and … | ed `A/draft` | new-proposal | general | not-testable |  | keep |  |
@@ -106,7 +106,7 @@ Status follows the source class: tm, v43, r8, l2v and dash are agreed (published
 | P2-R155 | 7.3 | shall not | Clients shall not present any samples from Media Segments that are entirely outside the … | tm `timing-period-representation-alignment` | migrated | T5 | client |  | keep | D-P2-05 |
 | P2-R156 | 7.3 | should not/should | If a Media Segment overlaps a Period boundary, clients should not present the samples … | tm `timing-period-representation-alignment` | migrated | T5 | client |  | keep | D-P2-05 |
 | P2-R157 | 7.3 | may | As perfect alignment between sample and Period boundaries cannot be expected, clients may incur … | tm `timing-period-representation-alignment` | migrated | T5 | client |  | keep | D-P2-05 |
-| P2-R159 | 6.3.8 | may | In a [=low-latency service=], urn:mpeg:dash:utc:http-ntp:2014 may also be used. | r8 `9.X.4.2` | new-proposal | T2 | mpd | P2_UTCTIMING_SCHEME_INVALID | keep |  |
+| P2-R159 | 6.3.8 | may | In a [=low-latency service=], urn:mpeg:dash:utc:http-ntp:2014 may also be used. | ed `E/PC-P2-02` | new-proposal | T2 | mpd | P2_UTCTIMING_SCHEME_INVALID | keep |  |
 | P2-R160 | 8.6.1 | shall not | The segment references of a Representation shall not define overlapping Media Segments. | tm `timing-segment-references` | migrated | T3 | mpd | P2_TIMELINE_OVERLAP | keep |  |
 | P2-R161 | 6.3.5.2 | shall | If the sample timeline of a representation wraps around, a new period shall be … | tm `timing-sampletimeline` | migrated | T7 | media |  | keep |  |
 | P2-R162 | 6.3.6.1 | shall | A media segment shall contain the media samples that exactly match the time span … | tm `timing-mediasegment` | migrated | T7 | media |  | keep |  |

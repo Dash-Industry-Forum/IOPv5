@@ -462,13 +462,13 @@ requirements:
     and shall use indexed addressing as specified in [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing).
   fingerprint: cf57689b8752
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 3.10.3.2
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-01
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
   classification: migrated
   topic: ondemand-profile
-  agreement: 'agreed: published in IOP v4.3'
+  agreement: editor-resolved
   depends_on:
   - D-P3-01
   contradicts: []
@@ -476,9 +476,10 @@ requirements:
   tests:
   - P3_ONDEMAND_NOT_INDEXED
   disposition: keep
-  rationale: IOP v4.3 3.10.3.2 restored (complies with the Indexed Self-Initializing Media Segment; condition
-    "unless superseded" deleted, D-P3-01); indexed addressing per Part 2 (P2-R036 to P2-R039). Clause
-    number unchecked.
+  rationale: 'Original source v43#3.10.3.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction F adds the Part 2 indexed addressing rules and deletes the condition ''unless superseded''.
+    IOP v4.3 3.10.3.2 restored (complies with the Indexed Self-Initializing Media Segment; condition "unless
+    superseded" deleted, D-P3-01); indexed addressing per Part 2 (P2-R036 to P2-R039). Clause number unchecked.'
   history:
   - change: 'Editor direction F (2026-12-24): Indexed Self-Initializing Media Segment with Part 2 indexed
       addressing; condition ''unless superseded'' deleted (D-P3-01)'
@@ -496,13 +497,13 @@ requirements:
   text: SegmentBase@indexRange shall be present in the MPD.
   fingerprint: 257325f35fba
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 3.10.3.2
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-01
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
   classification: migrated
   topic: ondemand-profile
-  agreement: 'agreed: published in IOP v4.3'
+  agreement: editor-resolved
   depends_on:
   - D-P3-01
   contradicts: []
@@ -510,8 +511,11 @@ requirements:
   tests:
   - P3_ONDEMAND_INDEX_RANGE_MISSING
   disposition: keep
-  rationale: IOP v4.3 3.10.3.2; @indexRange of SegmentBase (v4.3 Table 6 writes SegmentTemplate@indexRange,
-    an error the DASH-IF Conformance Software reproduces). Coincides with P2-R038; kept as a profile item.
+  rationale: 'Original source v43#3.10.3.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction F names SegmentBase@indexRange where IOP v4.3 Table 6 writes SegmentTemplate@indexRange
+    (a deviation the Conformance Software does not follow, #787). IOP v4.3 3.10.3.2; @indexRange of SegmentBase
+    (v4.3 Table 6 writes SegmentTemplate@indexRange, an error the DASH-IF Conformance Software reproduces).
+    Coincides with P2-R038; kept as a profile item.'
   history:
   - change: 'Editor direction F (2026-12-24): @indexRange named on SegmentBase (D-P3-01)'
     previous_text: '@indexRange shall be present in the MPD.'
@@ -599,13 +603,13 @@ requirements:
     lists as present.
   fingerprint: 6f00f626abfe
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 3.10.3.4.1
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-01
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
   classification: migrated
   topic: ondemand-profile
-  agreement: 'agreed: published in IOP v4.3'
+  agreement: editor-resolved
   depends_on:
   - D-P3-01
   - D-P3-07
@@ -616,9 +620,11 @@ requirements:
   - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
   - P3_ONDEMAND_SUBSEGMENT_SAP
   disposition: keep
-  rationale: IOP v4.3 3.10.3.4.1 ("the parameters of Table 6 shall be present") with Table 6 restated
-    as ondemand-profile-mpd-table (SegmentBase instead of SegmentTemplate). The validator checks BaseURL,
-    SegmentBase@timescale, Initialization@range and the subsegment attributes.
+  rationale: 'Original source v43#3.10.3.4.1. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction F restates the IOP v4.3 Table 6 parameters with SegmentBase instead of SegmentTemplate.
+    IOP v4.3 3.10.3.4.1 ("the parameters of Table 6 shall be present") with Table 6 restated as ondemand-profile-mpd-table
+    (SegmentBase instead of SegmentTemplate). The validator checks BaseURL, SegmentBase@timescale, Initialization@range
+    and the subsegment attributes.'
   history:
   - change: 'Editor direction F (2026-12-24): MPD information table of IOP v4.3 restored (D-P3-01, D-P3-07)'
     previous_text: An on-demand service offering shall provide all MPD information required by the selected
@@ -636,21 +642,23 @@ requirements:
     that a client can retrieve the Segment Index with one request.
   fingerprint: dcd7d22b1f4a
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 3.10.3.3
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-01
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
   classification: migrated
   topic: ondemand-profile
-  agreement: 'agreed: published in IOP v4.3'
+  agreement: editor-resolved
   depends_on:
   - D-P3-01
   contradicts: []
   testability: media
   tests: []
   disposition: keep
-  rationale: IOP v4.3 Table 6 (@indexRange specifies the byte range that contains the Segment Index).
-    Cross check of MPD and Segment (Part 12 P12-3-XV-01).
+  rationale: 'Original source v43#3.10.3.3. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction F: the byte range of SegmentBase@indexRange (IOP v4.3 Table 6: SegmentTemplate@indexRange)
+    contains the complete sidx. IOP v4.3 Table 6 (@indexRange specifies the byte range that contains the
+    Segment Index). Cross check of MPD and Segment (Part 12 P12-3-XV-01).'
   history:
   - change: 'Editor direction F (2026-12-24): @indexRange range contains the complete sidx (D-P3-01)'
     previous_text: If the On-Demand profile is used, @indexRange shall allow the client to retrieve the

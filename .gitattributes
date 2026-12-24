@@ -1,0 +1,11 @@
+# Generated files are written with LF line endings by their generators. Keep them LF in the
+# working tree on every platform, so that a regeneration does not show line-ending churn
+# ("LF will be replaced by CRLF") and the SHA-256 values of the files are the same everywhere.
+docs/reconciliation/part12/** text eol=lf
+specs/part12-conformance-reference-tools/02-catalogue-crosswalk.inc.md text eol=lf
+docs/reconciliation/part0[234]/requirements.yaml text eol=lf
+docs/reconciliation/part0[234]/traceability.md text eol=lf
+docs/editor-candidate/feature-inventory-review.csv text eol=lf
+docs/editor-candidate/feature-inventory-review.md text eol=lf
+docs/editor-candidate/feature-coverage-check.md text eol=lf
+specs/part13-feature-inventory/02-inventory-tables.inc.md text eol=lf

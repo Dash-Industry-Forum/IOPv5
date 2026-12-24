@@ -152,7 +152,15 @@ Identifier rules:
     and <span class=modal-keyword>shall not</span> be deleted. Numbers are assigned without
     gaps; a gap in the numbering of a part and kind is an error of the catalogue.
 - When a requirement is retired, its statements are retired. A statement that is replaced
-    names its successors. Retired statements are not run.
+    names its successors. Retired statements are not run. A retired statement stays retired:
+    when its rule returns, the rule gets a new statement ID (`P12-3-SEG-02` to `P12-3-SEG-05`,
+    retired into `P12-2-SEG-06`, stay retired; the four parts of `P3-R031` are
+    `P12-3-SEG-10` to `P12-3-SEG-13`).
+- These rules are checked against an append-only identifier ledger
+    (`docs/reconciliation/part12/id-ledger.csv`: every statement ID ever issued, with its kind,
+    requirement set and state). The catalogue check fails when an ID of the ledger is missing
+    from the catalogue, tests a different requirement set (a requirement may only be dropped
+    by retiring it), changes its kind, or goes from retired back to active.
 - When the requirement keeps its ID but its rule changes in substance (for example a
     "should" becomes a "shall", or an alternative becomes permitted), the statement keeps
     its ID and its revision increases. Results name the statement with its revision, for
@@ -163,8 +171,9 @@ Identifier rules:
     of a part without requirement inventory) is always experimental.
 - A statement normally tests one requirement. A statement can test several requirements
     when one check decides all of them (`P12-3-XV-01`: `P3-R017`, `P3-R021`), and several
-    statements can test parts of one requirement (`P12-3-SEG-02` to `P12-3-SEG-05`: four parts
-    of `P3-R031`). When one of
+    statements can test parts of one requirement (`P12-3-SEG-10` to `P12-3-SEG-13`: four parts
+    of `P3-R031`), or the parts of a requirement that carry different keywords
+    ([[#statement-severity]]). When one of
     several requirements of a statement is retired, its row is removed and the statement keeps
     the others (`P12-3-SEG-06` keeps `P3-R019` after `P3-R022` was retired).
 
@@ -182,15 +191,29 @@ in the requirement inventory of its part (the status vocabulary of the editor di
     <tr><th>Class<th>The requirement is<th>A statement of this class
   <tbody>
     <tr><td>agreed<td>taken unchanged in substance from an agreed or published source: ISO/IEC 23009-1, CMAF, DASH-IF IOP v4.3, the DASH-IF Timing Model, the pre-published DASH-IF "Conversion of Live Services to VoD", or the CR Low-latency Modes r8 (with its documented source status)<td>is normative: a failed check is a conformance failure (severity error) or a warning
-    <tr><td>editor-resolved<td>new or changed text that implements an editor direction (A to H), recorded with the direction and the earlier register ID<td>is normative in the same way; every result carries the direction, and a report lists these failures separately
-    <tr><td>experimental<td>an open item, a draft sentence without status, or no requirement at all; or the check method is exploratory<td>never produces a conformance failure; a failed check is reported as an observation
+    <tr><td>editor-resolved<td>new or changed text that implements an editor direction (A to H), recorded with the direction and the earlier register ID; this includes agreed text changed in substance by an editor direction<td>is normative in the same way; every result carries the direction, and a report lists these failures separately
+    <tr><td>experimental<td>an open item, a draft sentence without status, an informative sentence, or no requirement at all<td>never produces a conformance failure; a failed check is reported as an observation
 </table>
+
+A requirement taken from an agreed source whose text was changed in substance by an editor
+direction is editor-resolved, with that direction. A purely editorial rewording (the same rule
+in other words) keeps the class agreed. Each agreed statement above revision 1 records which
+of the two applies, or that the change is in the agreed source itself (catalogue column
+`revision_basis`). The class of a requirement changes only through the annotations of its
+inventory, never by editing a generated inventory. A statement that depends on an open
+register item is experimental even when an equal requirement of another part is agreed; for
+example `P12-4-XV-42` stays experimental while register item D-T-05 is open.
+
+Sentences that a part marks as informative but that still carry keyword markup (27 sentences
+of Part 4, for example P4-R001) are experimental until the part removes the markup.
 
 A check method can approximate a normative statement when the input of the check does not
 contain what the requirement compares, for example a comparison "within the duration of one
-sample" made from an MPD, which gives no sample duration. Such a method uses a stated bound,
-and a finding beyond the bound is reported as warn, never as fail. The catalogue can also set a statement to experimental
-explicitly (`class_override`); it can never raise a class.
+sample" made from an MPD, which gives no sample duration. Such an approximate method uses a
+stated bound, and a finding beyond the bound is reported as <i>warn</i>, never as <i>fail</i>,
+whatever the severity of the statement (`checks.csv`, method `approximate`; crosswalk column
+`approximate_codes`). The catalogue can also set a statement to experimental explicitly
+(`class_override`); it can never raise a class.
 
 Note: Parts 5, 7, 8 and 9 have no requirement inventory; their statements
 ([[#conformance-mapping]]) are feature-level and experimental until their sentences have
@@ -207,13 +230,18 @@ The severity of a statement follows the conformance keyword of its requirement
     that a correct check accepts; it has no failing outcome;
 - no keyword (informative statements): <b>info</b>.
 
-A requirement with several keywords takes the strongest. The severity reported by a tool
-for its own test case does not change the severity of the statement.
+A statement has one severity. Where a requirement states a "shall" and a "should" for
+different parts of its rule, each part is a statement of its own with the keywords it tests
+(catalogue column `severity_keywords`, for example `P12-4-MPD-46` and `P12-4-MPD-84`); a
+requirement with several keywords for one rule takes the strongest. Each check of a statement
+also has a severity (`docs/reconciliation/part12/checks.csv`, column `check_severity`): the
+severity of the statement, unless the check tests only a weaker part of it. The severity
+reported by a tool for its own test case does not change either.
 
 ## Specification editions ## {#edition-model}
 
 A statement refers to the revision of the IOP v5 part that contains its requirement
-(`part_revision`, for example "Part 4 0.5"). The source of the requirement determines the
+(`part_revision`, for example "Part 4 0.7"). The source of the requirement determines the
 edition of the earlier document. The editions used are:
 
 <table class="data">
@@ -221,8 +249,8 @@ edition of the earlier document. The editions used are:
   <thead>
     <tr><th>Edition<th>Document<th>Edition or revision<th>Role
   <tbody>
-    <tr><td>IOP5-P2, IOP5-P3, IOP5-P4<td>DASH-IF IOP v5 Parts 2, 3 and 4<td>the revision in each part (editor's candidates 0.3 and 0.5 for Parts 2 and 4)<td>source of the requirement IDs
-    <tr><td>IOP5-P5-P9<td>DASH-IF IOP v5 Parts 5, 7, 8 and 9<td>published editions<td>feature-level statements
+    <tr><td>IOP5-P2, IOP5-P3, IOP5-P4<td>DASH-IF IOP v5 Parts 2, 3 and 4<td>the revision in each part (today Part 2 0.5, Part 3 0.4 and Part 4 0.7; generated from the parts)<td>source of the requirement IDs
+    <tr><td>IOP5-P5-P9<td>DASH-IF IOP v5 Parts 5, 7, 8 and 9<td>the revision in each part (today Part 5 5.0.0, Part 7 5.1.0, Part 8 5.1.0, Part 9 5.0.0)<td>feature-level statements
     <tr><td>DASH-5<td>ISO/IEC 23009-1<td>5th edition (2022); MPD schema 169fbd3<td>normative baseline cited by the IOP v5 parts; primary schema check
     <tr><td>DASH-6<td>ISO/IEC 23009-1<td>6th edition (2026); MPD schema cc941bd<td>additional schema check; its new features are used only where a part permits them; clause numbers of its text are not checked
     <tr><td>CMAF<td>ISO/IEC 23000-19<td>2024 edition, as cited by Part 2<td>media format of the CMAF checks
@@ -232,10 +260,13 @@ edition of the earlier document. The editions used are:
     <tr><td>L2V<td>Conversion of Live Services to VoD<td>DASH-IF-IOP live2vod at 5618939<td>source of agreed live-to-VoD requirements
 </table>
 
+The rows of the IOP v5 parts are generated from the revisions of the parts, so that they
+cannot go stale; the crosswalk gives the editions of each statement (column `editions`).
+
 The tools apply their own editions, which differ from the IOP v5 baseline:
 
 <table class="data">
-  <caption>Edition baselines of the tools (campaign 8).</caption>
+  <caption>Edition baselines of the tools (campaigns 8 and 9).</caption>
   <thead>
     <tr><th>Tool<th>MPD schema<th>DASH-IF rules<th>CMAF
   <tbody>
@@ -253,17 +284,25 @@ Schema validity and IOP conformance are recorded separately. `tests/mpd-schema-e
 
 A [=test vector=] has a stable vector ID, the SHA-256 of its MPD (and, where it has media,
 of the media files), the tools it was checked with, and its expected result. The registry is
-`docs/reconciliation/part12/vectors.csv`. Three sets are registered:
+`docs/reconciliation/part12/vectors.csv`. All SHA-256 values of MPDs are computed on the MPD
+with LF line endings (the form stored in git), whatever line endings a tool was served; for
+campaign vectors the hash of the served bytes and their line endings are recorded as well, and a
+campaign vector with the same content as a repository or proof-of-concept vector names it
+(`same_content_as`). The sets are:
 
 <table class="data">
   <caption>Test vector sets.</caption>
   <thead>
     <tr><th>Set<th>Vector ID<th>SHA-256 of<th>Expected result
   <tbody>
-    <tr><td>Repository examples<td>`repo:<path below specs/>`, for example `repo:part02-core-cmaf/examples/per-rule/addressing-mode-mixed`<td>the MPD with LF line endings (as stored in git)<td>the validator codes of `tests/mpd-expectations.yaml`; the statements with these codes are the statements the vector is negative for
-    <tr><td>Proof of concept<td>`poc:<name>`<td>the generated MPD (LF) and its Segment<td>the statements that must not pass (`tools/conformance/make_test_vectors.py`)
-    <tr><td>Campaign 8<td>`c8:<key>`, the key of the validator comparison<td>the MPD as served to both tools<td>per comparison row: the finding must be reported (negative) or must not be reported (positive)
+    <tr><td>Repository examples<td>`repo:<path below specs/>`, for example `repo:part02-core-cmaf/examples/per-rule/addressing-mode-mixed`<td>the MPD<td>the validator codes of `tests/mpd-expectations.yaml`: negative for the statements of these codes (never for a permission or informative statement); positive for a statement that its validator checks in full when the vector is the accepted counterpart of a negative vector of the statement (same folder and rule name)
+    <tr><td>Proof of concept<td>`poc:<name>`<td>the generated MPD and its Segment (bytes)<td>the outcome of every statement that does not pass (`tools/conformance/make_test_vectors.py`); negative and positive links follow from a run of the checker
+    <tr><td>Campaign <i>N</i><td>`c<N>:<key>`, the key of the validator comparison of campaign <i>N</i><td>the MPD<td>per comparison row: the finding must be reported (negative) or must not be reported (positive)
 </table>
+
+A link to a retired statement is carried to the statements that replace it. A vector of a
+cross check that needs more than one input (for example two successive MPDs, `P12-4-XV-44`)
+is registered with kind `cross`; a single-MPD validator reports nothing for it.
 
 A vector is negative for a statement when a correct check reports the statement as not met,
 and positive when a correct check reports it as met. Each normative statement needs at least
@@ -279,16 +318,25 @@ Executable checks are available from three kinds of backend:
 
 - **IOP v5 repository validators** (`tools/validation/validate_part*.py`). Each finding code
     is linked to statements through the catalogue column `validator_code`, and each
-    requirement names its codes in the inventory. Every rule has a positive and a negative
-    example.
+    requirement names its codes in the inventory. The codes of the Part 5 and Part 9
+    validators are linked to the feature-level statements of those parts, which are
+    experimental. Every finding code of every validator is linked to a statement or
+    explicitly unlinked with a reason (`docs/reconciliation/part12/code-links.csv`); the
+    catalogue check fails on a code that is neither. Part 12, not the validator, decides the
+    outcome of a finding ([[#result-vocabulary]]); `tools/conformance/map_findings.py` runs
+    the validators on an MPD and reports the outcomes in the vocabulary of this part.
 - **Proof of concept** (`tools/conformance/check_ondemand_segments.py`). Segment and
     cross checks of indexed addressing that MPD-only validators cannot do: a single `sidx`
     (`P12-2-SEG-05`, `P12-3-SEG-01`), the `sidx` field values of Part 2 (`P12-2-SEG-06`,
-    a recommendation) and of the on-demand profile (`P12-3-SEG-02` to `P12-3-SEG-05`, mandatory),
+    a recommendation) and of the on-demand profile (`P12-3-SEG-10` to `P12-3-SEG-13`, mandatory),
     the tiling of the Segment (`P12-3-SEG-06`), `SegmentBase@indexRange` (`P12-3-XV-01`),
     `SegmentBase@timescale` (`P12-2-XV-01`) and a plausibility check of
-    `Initialization@range` (`P12-3-XV-02`). It reads class, severity and state from the
-    catalogue and reports in the vocabulary of [[#result-vocabulary]].
+    `Initialization@range` (`P12-3-XV-02`). The Part 3 statements apply only to a
+    Representation with an on-demand profile identifier in `@profiles` (of the MPD, the
+    Adaptation Set or the Representation); otherwise they are not-applicable. A Segment that
+    is not available gives not-run, an index that cannot be read gives inconclusive, for every
+    statement concerned. It reads class, severity and state from the catalogue and reports in
+    the vocabulary of [[#result-vocabulary]].
 - **External validators**: the [=DASH-IF Conformance Validator=] and [=dashcheck=], through the
     [[#tool-crosswalk|crosswalk]].
 
@@ -298,12 +346,19 @@ tolerance of no more than the duration of one sample. The rule is settled; the c
 depends on the input:
 
 - From an MPD alone (`P2_PRFT_MAPPING_DIFFERS`, `P4_LL_PRFT_MAPPING_DIFFERS`,
-    `P4_LL_PRFT_MAPPING_CONFLICT`) the sample duration is not known. Both repository validators
+    `P4_LL_PRFT_MAPPING_CONFLICT`; approximate methods) the sample duration is not known. Both repository validators
     use a bound of 2 ms, which is shorter than the sample duration of common audio and video
     formats (for example 8.3 ms at 120 frames per second, 21.3 ms for AAC at 48 kHz); a difference within it is a pass, a difference beyond it is reported as warn,
     since it may still be within one sample.
 - A cross check with the Media Segments (`P12-2-XV-25`, P2-R180; not yet implemented) can use
     the sample duration of the reference track and reports fail beyond it.
+
+The Part 4 validator checks some producer reference time rules on the basis of Part 2. Its
+codes count for the Part 2 statements: `P4_LL_PRFT_ID_NOT_UNIQUE` for `P12-2-MPD-66`
+(P2-R178), `P4_LL_PRFT_MAPPING_CONFLICT` for `P12-2-MPD-64` (P2-R176),
+`P4_LL_PRFT_PRESENTATION_TIME` for `P12-2-MPD-68` (P2-R181) and
+`P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT` for `P12-2-MPD-67` (P2-R179, a time zone is present),
+not for the Part 4 recommendation of UTC (P4-R254).
 
 Effective `@availabilityTimeOffset`. P2-R171 (cited by Part 4 for low-latency services,
 P4-R260) allows the attribute on at most one of the elements that apply, so its effective value
@@ -317,7 +372,7 @@ repository validator raises `P4_LL_LEAP_SECOND_INFORMATION_MISSING` only for low
 so other dynamic MPDs are not checked: a known check gap. Whether the exception of P4-R208
 applies (the presentation is not meant to remain accessible across a possible leap second)
 depends on the intent of the service, so from an MPD alone a missing element is reported as
-warn.
+warn (an approximate method).
 
 ## Tool crosswalk ## {#tool-crosswalk}
 
@@ -325,11 +380,11 @@ For every statement the [=crosswalk=] (`docs/reconciliation/part12/crosswalk.csv
 records, separately for the DASH-IF Conformance Software and for dashcheck:
 
 - **Mapping**: covered, partial, missing, outside automated validation (client and manual
-    statements), or not assessed (statements added after campaign 8). A mapping is read from
+    statements), informative only, or not assessed. A mapping is read from
     the tool source and is never counted as executed. For the Conformance Software the
     module, file and line, test text and specification section are given; for dashcheck the
     rule names.
-- **Executed**: a check for the statement ran on a campaign 8 vector (not SKIP; for dashcheck,
+- **Executed**: a check for the statement ran on a vector of the campaign (not SKIP; for dashcheck,
     a finding, or a run whose rule gates held, because dashcheck reports no passes).
 - **Verified**: executed, with the expected result on at least one negative and one positive
     vector, and no wrong result on another vector of the statement.
@@ -337,8 +392,15 @@ records, separately for the DASH-IF Conformance Software and for dashcheck:
     which tool gave the expected result.
 - **Defects and upstream issues**: confirmed defects of the tools and the issues that report
     them.
-- **Basis**: the statement revision the campaign data refer to. For statements at revision 2
-    the campaign 8 verdict is to be re-evaluated.
+- **Basis** (`campaign`, `campaign_basis`): the campaign and the statement revision its data
+    refer to.
+
+The crosswalk uses the latest campaign snapshot (today campaign 9, run on the repository
+examples of commit c8ea0a8; `docs/reconciliation/part12/campaigns.csv`). The evidence of a
+campaign counts only for a statement whose revision is the revision at the campaign's commit.
+A statement added or revised after that commit is <i>not assessed at the current revision</i>
+until a later campaign covers it. Each snapshot is kept in its own folder with its own vector
+IDs, and the catalogue check verifies the SHA-256 of the snapshot files.
 
 A tool covers a statement when its mapping is covered or partial. Annex A gives the counts by
 class (both tools, only the Conformance Software, only dashcheck, neither, outside automated
@@ -374,60 +436,95 @@ Each result of a check names one statement with its revision and has one of thes
     <tr><td>pass<td>The check ran and the statement is met
     <tr><td>fail<td>A normative statement (agreed or editor-resolved) of severity error is not met: a conformance failure
     <tr><td>warn<td>A normative statement of severity warning is not met
-    <tr><td>observation<td>An experimental statement, a permission, or an exploratory method is not met; never a conformance failure
+    <tr><td>observation<td>An experimental, permission or informative statement is not met; never a conformance failure
     <tr><td>not-applicable<td>The conditions of the statement do not apply to the input
     <tr><td>not-run<td>The check did not run (input not available, module not selected, gate of the tool not met)
-    <tr><td>inconclusive<td>The check ran but its result cannot be used: tool error, or a confirmed defect of the tool for this statement (see the crosswalk)
+    <tr><td>inconclusive<td>The check ran but its result cannot be used: tool error, input that cannot be read, a check that tests only a related rule, or a confirmed defect of the tool for this statement (see the crosswalk)
 </table>
 
 Tool results are mapped as follows. The outcome is decided by the class and severity of the
-statement, not by the severity the tool reports.
+statement and by how the check relates to it, not by the severity the tool reports. A check
+relates to a statement in one of three ways (`checks.csv`, column `mapping`): <i>full</i>, the
+check decides the whole statement; <i>part</i>, it tests a necessary part (a finding shows that
+the statement is not met; no finding does not show that it is met); <i>related</i>, it tests
+something related, and neither result decides the statement. For the external tools the
+crosswalk mappings covered and partial correspond to full and part.
 
 <table class="data">
   <caption>Mapping of tool results to outcomes.</caption>
   <thead>
     <tr><th>Tool result<th>Outcome
   <tbody>
-    <tr><td>Conformance Software PASS<td>pass
-    <tr><td>Conformance Software FAIL or WARN<td>fail or warn by the severity of the statement; observation for an experimental statement
+    <tr><td>Conformance Software PASS, full mapping<td>pass
+    <tr><td>Conformance Software PASS, part mapping<td>inconclusive (the part tested is met)
+    <tr><td>Conformance Software FAIL or WARN, full or part mapping<td>fail or warn by the severity of the check; observation for an experimental, permission or informative statement; warn for an approximate method
     <tr><td>Conformance Software SKIP, or test case absent<td>not-run
-    <tr><td>dashcheck finding (error, warning or info) of a mapped rule<td>fail or warn by the severity of the statement; observation for an experimental statement
-    <tr><td>dashcheck without a finding, with the gates of the rule met<td>pass (inferred; dashcheck reports no passes)
+    <tr><td>dashcheck finding of severity error or warning of a rule with full or part mapping<td>as for a Conformance Software FAIL or WARN
+    <tr><td>dashcheck finding of severity info<td>no outcome (listed as tool evidence only)
+    <tr><td>dashcheck without a finding, gates of the rule met, full mapping<td>pass (inferred; dashcheck reports no passes)
+    <tr><td>dashcheck without a finding, gates met, part mapping<td>inconclusive
     <tr><td>dashcheck without a finding, gates not met<td>not-run
-    <tr><td>Repository validator finding code<td>fail or warn by the severity of the statement; observation for an experimental statement or an exploratory code
+    <tr><td>Repository validator finding code, full or part mapping<td>fail or warn by the severity of the check; observation for an experimental, permission or informative statement; warn for an approximate method
+    <tr><td>Repository validator without a finding of the statement's codes<td>pass for a full mapping, inconclusive for a part mapping
+    <tr><td>Any result of a check with a related mapping<td>inconclusive
     <tr><td>Any tool result of a check with a confirmed defect for the statement<td>inconclusive
 </table>
+
+The outcome of every check of the repository validators is listed in
+`docs/reconciliation/part12/checks.csv` (columns `outcome_on_finding` and
+`outcome_without_finding`).
 
 ## Reporting ## {#reporting}
 
 A conformance report <span class=modal-keyword>shall</span> contain:
 
-- the tool and its revision, and the catalogue revision it uses;
-- the input: vector ID and SHA-256, or the URL and the time of the request for a live
-    service;
+- the tool and its revision, and the catalogue revision it uses: the Part 12 revision and the
+    SHA-256 of `check-catalogue.csv` (LF line endings);
+- the input: vector ID or file name and SHA-256 (LF line endings for an MPD; bytes for
+    media), or the URL and the time of the request for a live service;
 - the editions: the IOP v5 part revisions the statements refer to, and the schema edition
     used;
 - per result: the statement ID and revision, the class (with the editor direction for an
     editor-resolved statement), the requirement IDs, the severity, the outcome, the location
     in the MPD or Segment, a message, and the tool evidence (test case or rule);
-- a summary per class.
+- a summary per class;
+- the verdict and the applicable normative statements it does not cover.
 
-The input conforms when no result has the outcome <i>fail</i>. A report lists failures of
-editor-resolved statements separately from failures of agreed statements, with their
-direction. Observations are listed, and never change the verdict. A report that uses results
-of several backends names the backend of each result.
+The verdict is one of:
 
-The proof of concept writes its report as JSON (`--json`), for example:
+- <i>does not conform</i>: a result has the outcome fail;
+- <i>incomplete</i>: no result fails, but an applicable normative statement is not-run or
+    inconclusive, or no normative statement was decided at all; the report lists these
+    statements;
+- <i>conforms</i>: no result fails, and every applicable normative statement reported is
+    decided. The verdict covers the statements reported, not statements outside the tool.
+
+A report lists failures of editor-resolved statements separately from failures of agreed
+statements, with their direction. Observations are listed, and never change the verdict. A
+report that uses results of several backends names the backend of each result.
+
+The proof of concept writes its report as JSON (`--json`), for example (shortened):
 
 ```json
-{"tool": "iopv5-part12-poc", "version": "0.2-poc", "mpd": "two-sidx.mpd",
- "catalogue": "docs/reconciliation/part12/check-catalogue.csv",
+{"tool": "iopv5-part12-poc", "version": "0.3-poc", "part12_revision": "Part 12 0.9",
+ "catalogue": "docs/reconciliation/part12/check-catalogue.csv", "catalogue_sha256": "…",
+ "input": {"mpd": "two-sidx.mpd", "sha256": "7219fcaf…", "hash_basis": "MPD with LF line endings",
+           "segments": {"two-sidx.mp4": "38023d3e…"}},
+ "editions": {"refers_to": ["Part 2 0.5", "Part 3 0.4"],
+              "schema": "not checked by this tool; see tests/test_mpd_schema.py (5th and 6th edition)"},
+ "verdict": "does not conform",
  "summary": {"fail": 3, "pass": 11},
+ "summary_by_class": {"agreed": {"fail": 3, "pass": 8}, "editor-resolved": {"pass": 2},
+                      "experimental": {"pass": 1}},
+ "editor_resolved_failures": [], "not_covered_by_verdict": [],
  "results": [{"statement": "P12-2-SEG-05", "rev": 1, "class": "agreed", "direction": null,
-              "requirements": ["P2-R192"], "refers_to": "Part 2 0.3", "severity": "error",
+              "requirements": ["P2-R192"], "refers_to": "Part 2 0.5", "severity": "error",
               "outcome": "fail", "location": "Period[1]/AdaptationSet[1]/Representation[v1]",
               "message": "2 top-level sidx box(es); expected exactly 1"}]}
 ```
+
+`tools/conformance/map_findings.py` writes the same report for the findings of the repository
+validators, with the backend and the finding code of each result.
 
 ## Maintenance ## {#framework-maintenance}
 
@@ -435,15 +532,20 @@ The catalogue is maintained with `tools/conformance/part12_catalogue.py`:
 
 1. When a part adds or retires requirement IDs, `sync` adds statements for the new active
     requirements (next free number of their part and kind), retires the statements of
-    retired requirements and recomputes class, severity, revision and part revision. A new
-    status value that the classification does not know stops the update.
+    retired requirements, recomputes class, severity, revision and part revision, and adds
+    new IDs to the identifier ledger. A new status value that the classification does not
+    know stops the update.
 2. The editors review the new statements: kind, validator codes, feature traces, and the
     replacement of retired statements.
-3. `generate` writes the crosswalk, the vector registry, the feature coverage and Annex A;
-    `check` fails if any of them, or the catalogue, is stale, or if an identifier rule is
-    broken. The check is part of the repository tests.
+3. `generate` writes the crosswalk, the check table, the vector registry, the feature
+    coverage, the edition rows of the IOP v5 parts and Annex A; `check` fails if any of them,
+    or the catalogue or the ledger, is stale, if an identifier rule is broken, if a finding
+    code is not linked, or if a campaign snapshot differs from its recorded SHA-256. The check
+    is part of the repository tests.
 4. New tool revisions or comparison campaigns are imported as a new snapshot
-    (`import-campaign8`, or a successor) and do not change statement IDs.
+    (`import-campaign SOURCE --campaign N --commit SHA`, with the commit whose files the
+    campaign served) in their own folder and with their own vector IDs; earlier snapshots
+    and statement IDs do not change.
 
 # Conformance Interpretations # {#conformance-interpretations}
 
@@ -467,9 +569,9 @@ statement, the following applies:
     issues an <b>error</b> if the requirement is not fulfilled.
 - <span class=modal-keyword>should</span> / <span class=modal-keyword>should not</span>:
     the check issues a <b>warning</b> if the recommendation is not fulfilled.
-- <span class=modal-keyword>should</span> / <span class=modal-keyword>may</span>:
-    where present, a feature check <b>documents</b> the feature of the content
-    (informational). A permission is not a failure when the option is used.
+- <span class=modal-keyword>may</span>: where present, a feature check <b>documents</b>
+    that the content uses the option (informational). A permission is not a failure when the
+    option is used.
 
 Not every content-authoring requirement can be decided from an MPD. The kind of a statement
 ([[#statement-model]]) says whether it needs the Segments, a comparison of MPD and Segments, a
@@ -491,6 +593,12 @@ the following applies:
     implement the feature unless there is a justification for doing so.
 - <span class=modal-keyword>may</span>: test content is provided and the reference
     client implements the feature where justified.
+
+These are expectations on the test content and the reference client. A client statement of
+this part (kind `CLI`) is decided by playing the test content in the client under test and
+observing its behaviour: a statement of severity error fails when the client does not behave
+as required. Client statements are outside automated validation today and are reported as
+not-run until such a test exists.
 
 # Conformance and Reference Tools # {#tools}
 
@@ -545,7 +653,7 @@ and is hosted by DASH-IF at
 [https://conformance.dashif.org](https://conformance.dashif.org).
 
 A source review of the `development` branch at commit 59d220bc (2026-10-23), and the runs of
-campaign 8 (2026-12-23), found:
+campaigns 8 and 9 (2026-12-23 and 2026-12-24, same commit), found:
 - The validator is organised in modules (Global, DVB, HbbTV, Low Latency, IOP, CMAF, CTA WAVE,
     Dolby, WAVE HLS Interop). The user selects the modules; the profiles signalled in the MPD
     do not select them.
@@ -1211,4 +1319,8 @@ Remaining Part 5 conformance synchronization items include:
       <td>0.8
       <td>Editor's candidate (direction H)
       <td>Clause 3, conformance framework: statement model with stable IDs and revisions, conformance classes (agreed, editor-resolved, experimental), severity, specification editions, test vectors with SHA-256, executable checks, crosswalk to the DASH-IF Conformance Software and dashcheck, result vocabulary, reporting, maintenance. Replaces the proposals PC-P12-01 to PC-P12-04. Statement catalogue updated to Part 2 0.3, Part 3 0.3 and Part 4 0.5 (new, retired and changed requirement IDs); feature-level statements for Parts 5, 7, 8 and 9; dashcheck added to the tools; mapping tables updated to the editor's candidates. Annex A generated from the catalogue and the campaign 8 data. Followed by the Part 2 0.4 and Part 4 0.6 reconciliation: retired Part 4 IDs replaced by their Part 2 statements; producer reference time comparison settled by Part 2 (MPD-only checks warn beyond a 2 ms bound); `@availabilityTimeOffset` checks normative under P2-R171; LeapSecondInformation check gap recorded.
+    <tr>
+      <td>0.9
+      <td>Editor's candidate (direction H; review fixes)
+      <td>Independent review of Part 12 (R12-01 to R12-25) applied. Identifier ledger and the rule that a retired statement stays retired (P12-3-SEG-02 to -05 retired; P3-R031 checked by the new P12-3-SEG-10 to -13). Classes: agreed text changed in substance by an editor direction is editor-resolved (22 requirements of Parts 2, 3 and 4 reclassified through their annotations); informative Part 4 sentences with keyword markup and statements on the open item D-T-05 are experimental. Severity per check, and statements that mix shall and should split. Part 12 maps tool findings to outcomes (check table, mapping full, part or related; approximate methods give warn; every validator code linked; Part 5 and Part 9 validators linked to their feature-level statements). Verdict "incomplete" for reports with normative statements not run or inconclusive; report contents defined (catalogue revision, input SHA-256, editions, summary per class). Proof of concept: on-demand profile gating, not-run and inconclusive outcomes, three new vectors. One hash basis for vectors; positive vectors registered. Per-campaign snapshots; tool crosswalk on campaign 9 (commit c8ea0a8), with campaign evidence used only for statements whose revision has not changed. Edition rows generated from the parts (Part 2 0.5, Part 3 0.4, Part 4 0.7); feature traces for the statements of Parts 5, 7, 8 and 9.
 </table>
