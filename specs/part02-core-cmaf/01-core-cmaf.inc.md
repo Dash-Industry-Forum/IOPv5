@@ -928,8 +928,8 @@ The template identifiers of ISO/IEC 23009-1 that can be used in
 width format tag such as `%05d` [[!MPEGDASH]].
 
 This part does not forbid the use of both `$Time$` and `$Number$` in one
-<code><b>SegmentTemplate</b>@media</code>; Part 4 uses this combination for low-latency Adaptation Sets
-with explicit addressing. Where both are used, the segment number and the segment
+<code><b>SegmentTemplate</b>@media</code>; Part 4 requires `$Number$` or `$Time$` for low-latency
+Adaptation Sets and does not require the combination. Where both are used, the segment number and the segment
 start point substituted into the URL identify the same Media Segment.
 
 <code><b>SegmentTemplate</b>@initialization</code> <span class=modal-keyword>shall not</span> contain `$Time$` or `$Number$` [[!MPEGDASH]].
