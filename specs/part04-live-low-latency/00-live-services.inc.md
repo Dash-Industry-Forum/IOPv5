@@ -1018,15 +1018,16 @@ for all Adaptation Sets.
     <em>P<sub>0</sub></em>, the duration <span class=modal-keyword>shall</span> be <em>τ<sub>1</sub></em>
     minus its *PeriodStart*.
 
+- The durations are preferably signalled by <code><b>Period</b>@duration</code> without
+    <code><b>Period</b>@start</code>; <code><b>Period</b>@start</code> <span class=modal-keyword>may</span> be used instead, and the duration of
+    the last Period <span class=modal-keyword>may</span> be signalled by <code><b>MPD</b>@mediaPresentationDuration</code>.
+
 Example: A live Period <em>P<sub>0</sub></em> starts at 3600 s on the MPD
 timeline with a `@presentationTimeOffset` of 0 and a `@timescale` of 90000, the
 on-demand content starts 10 s into it (<em>T<sub>0</sub></em> = 900000, so
 <em>τ<sub>0</sub></em> = 3610 s), and the next live Period starts at 3700 s.
 The first on-demand Period has a `@presentationTimeOffset` of 900000 and a
 duration of 3700 s − 3610 s = 90 s.
-- The durations are preferably signalled by <code><b>Period</b>@duration</code> without
-    <code><b>Period</b>@start</code>; <code><b>Period</b>@start</code> <span class=modal-keyword>may</span> be used instead, and the duration of
-    the last Period <span class=modal-keyword>may</span> be signalled by <code><b>MPD</b>@mediaPresentationDuration</code>.
 
 Note: The source text of [[DASHIF-LIVE2VOD]] describes the last Period by
 repeating the rule for the first Period, and describes <em>P<sub>1</sub></em>
