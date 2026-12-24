@@ -160,6 +160,15 @@ main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid
   main .overlarge { display: block; overflow: visible; }
   main table.data { font-size: 8.5pt; line-height: 1.32; width: 100% !important; max-width: none !important; }
   main table.data :is(th, td) { padding: 1.1mm 1.7mm; overflow-wrap: break-word; }
+  /* A table wider than the page makes Chrome scale every page down (Part 13 was printed at 68 %,
+     Part 12 at 78 %, Part 7 at 88 %); make_pdf.py stops if that happens. Long URNs, identifiers and
+     links in code or link markup may break anywhere; words of plain text are not broken. Tables
+     with seven or more columns, and the heading or paragraph just before them, go on landscape pages. */
+  main table.data :is(th, td) * { overflow-wrap: anywhere; }
+  @page iop-wide { size: A4 landscape; }
+  /* Bikeshed's script wraps each table in div.overlarge */
+  main :is(table.data, .overlarge):has(> thead > tr > :nth-child(7), > table.data > thead > tr > :nth-child(7)),
+  main :is(h2, h3, h4, h5, p):has(+ table.data > thead > tr > :nth-child(7), + .overlarge > table.data > thead > tr > :nth-child(7)) { page: iop-wide; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8pt; line-height: 1.35; }
   main img, main svg { max-width: 100% !important; max-height: 165mm; height: auto; }
   .index { font-size: 8.5pt; }

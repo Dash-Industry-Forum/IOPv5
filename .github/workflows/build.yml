@@ -92,6 +92,12 @@ jobs:
           ! grep -rqi "6th.edition" release-site || { echo "Unreleased content in the release"; exit 1; }
           ! grep -qi "working draft 0\." release-site/index.html || { echo "The home page shows data of unreleased drafts"; exit 1; }
 
+      - name: Rehearse a release of a published part and a draft, with its rollback point (publishes nothing)
+        run: python publication/tools/release_dry_run.py rehearsal --approve part07-video --approve part02-core-cmaf --no-pdf
+
+      - name: Check the prepared forwarding of superseded documents (not deployed)
+        run: python tests/test_redirects.py
+
       - name: Upload the documents
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

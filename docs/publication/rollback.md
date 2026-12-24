@@ -56,6 +56,7 @@ Two people: one starts the run, the other approves the deployment, as for a rele
 - `tests/test_restore.py` (in every CI run): an exact copy passes; a changed file, an extra file, a missing file, folders merged as on Windows, a link and a name outside the site are refused.
 - `tests/test_restore.py` also accepts a list in the format of the `checksums` artifact (`./path`).
 - `tests/test_release_gate.py`: the gate accepts only names of the form `site-YYYY-MM-DD`.
+- `publication/tools/release_dry_run.py` (in every CI run, for Parts 7 and 2): makes the checksum list of a rehearsed release in the format of the `checksums` artifact, makes a rollback point from it with `restore_site.py --pack`, unpacks it again with the same checks as the workflow and compares every file. This rehearses "Making a rollback point after a release" without deploying. Passed locally on 2026-12-25 (Parts 2 and 7 with the published PDFs: 93 files).
 - On 2026-12-21, in a Linux container: the archive was unpacked as the workflow does it and served under `/IOPv5/`; all 42 addresses gave files identical to the list. A changed file, a renamed folder and a name outside the site were refused, and nothing was unpacked.
 
 Not tested: the run on GitHub, because the workflow can run only from `main`.

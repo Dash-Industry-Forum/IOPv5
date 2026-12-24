@@ -13,6 +13,9 @@ series: DASH-IF Interoperability Guidelines, Version 5
 short: DASH-IF IOP
 repository: https://github.com/Dash-Industry-Forum/IOPv5
 website: https://dashif.org/guidelines/iop-v5/
+# Proposed permanent address of the site (docs/publication/architecture.md, "Addresses"; decision 1 is open).
+# The template uses it for the canonical address of each page and for links between the parts in the PDFs.
+site: https://dashif.org/IOPv5/
 
 parts:
   - {number: 1, folder: part01-overview, title: "Overview, Architecture and Interfaces", status: Unconfirmed Web Edition, template: true,

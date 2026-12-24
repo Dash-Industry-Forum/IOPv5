@@ -1,4 +1,4 @@
-# Release checklist
+# Release checklist and runbook
 
 What has to be true before `release-site.yml` deploys the public site, and what follows. Nothing here is done by the workflow alone; each item names who does it. See [safety](safety.md) for the settings and [rollback](rollback.md) for the way back.
 
@@ -32,6 +32,70 @@ Starter and approver are two different people; GitHub enforces this with "Preven
 6. **Approve.** The approver reads the summary, downloads `checksums`, and approves the deployment.
 7. **Compare** the live site with `checksums`.
 8. **Rollback point.** Make `site-<date>` as described in [rollback](rollback.md). The release is finished when this exists.
+
+## Rehearsal (dry run)
+
+Run before step 4 of every release, on the commit that will be released, with a clean working tree. It builds, assembles and checks the release on the local disk exactly as the release job does, makes the checksum list and a rollback point, and unpacks that again. It publishes nothing and does not read or change `publication/approvals.yaml`: the documents named with `--approve` are treated as approved with their present content.
+
+```bash
+python publication/tools/fetch_published.py published          # or a local copy of the published PDFs
+python publication/tools/release_dry_run.py REHEARSAL --approve part07-video --approve part02-core-cmaf --pdfs published
+```
+
+It fails if a document other than the approved ones has a web edition on the site, if the home page shows data of an unreleased draft, if a link is broken, if a page shows a path of the authoring workspace (`rag/...`), if a published PDF differs from its checksum in `parts.yaml`, or if the rollback point does not give back the same files. `build.yml` runs it on every pull request for Parts 7 and 2, without PDFs.
+
+`python publication/tools/check_approvals.py` then shows what the real approvals give; it must name the same documents.
+
+## What an approval in `publication/approvals.yaml` means
+
+Each entry: `item` (a `specs/` folder, `specs/_boilerplate` or `publication/parts.yaml`), `id` (from `check_approvals.py --list`), `by`, `date`, `reference` (link to the decision). The id is Git's fingerprint of the folder or file, so any later change invalidates the approval and stops the release; the approval must then be renewed.
+
+| Item | The approver confirms | Who |
+|---|---|---|
+| Web edition of a published part | It matches the published PDF in substance; differences are listed in the [reconciliation matrix](reconciliation-matrix.md) | Editor of the part |
+| Working draft | DASH-IF agrees to show this draft publicly, marked as a draft | Working Group, recorded by the editor |
+| Draft in Community Review | The review was decided; `review_ends` is set in `parts.yaml` | Working Group |
+| `specs/_boilerplate` | The shared legal text (IPR, disclaimer, foreword, modal verbs) | DASH-IF, for any change of wording |
+| `publication/parts.yaml` | Titles, statuses, versions, dates, addresses and checksums of the published PDFs | Release manager |
+
+`approvals.yaml` itself is not an approved item, so adding entries does not invalidate them.
+
+## Runbook: releasing a new version of a part
+
+Example: the editorial correction of Part 7, from 5.1.0 to 5.1.1. Steps 1 to 6 are pull requests; nothing is public before step 9.
+
+1. **Content.** The corrected text is on `main` through a pull request with a passing `build` check on its final head. The change history of the part has the new version. PATCH for editorial corrections, MINOR for technical changes ([architecture](architecture.md), "Status and version"). Editorial and technical changes go in separate versions.
+2. **Final document.** From that commit: `python publication/tools/build_all.py --template --part part07-video --out final --die-on warning` and `python publication/tools/make_pdf.py final/part07-video.html`. Record the SHA-256 of the PDF.
+3. **DASH-IF approval** of exactly that PDF. Keep the link to the decision.
+4. **Store the PDF** at a permanent address: a GitHub release with the tag `part-7/v5.1.1` and the PDF attached. Creating a release is public; it needs the approval of step 3.
+5. **Catalogue.** In `publication/parts.yaml`: `published` becomes `{version: 5.1.1, date, url of the release asset, sha256}`; the former `published` entry moves to the top of `earlier`, with its address unchanged. Status: `Published` once the editor has confirmed that the web edition matches, else `Unconfirmed Web Edition`. Run `fetch_published.py` to check the checksums.
+6. **Approvals.** Entries for `specs/part07-video`, `publication/parts.yaml` and `specs/_boilerplate`, with the ids from `check_approvals.py --list` on the commit of step 5. Merge.
+7. **Rehearse** on the merged head of `main` (see above) and compare with step 2: the PDF of the part must be the approved one.
+8. **Run.** The release starter starts "Release the public site" with the head of `main` and `publish`.
+9. **Approve.** The release approver reads the summary and `released.txt`, downloads `checksums` and the site, and approves the deployment.
+10. **Verify** the live site against the checksum list. Read-only; it sends only GET requests:
+
+    ```bash
+    while read -r sum path; do
+      p=${path#./}; got=$(curl -fsSL "https://dashif.org/IOPv5/$p" | sha256sum | cut -d' ' -f1)
+      [ "$got" = "$sum" ] || echo "DIFFERENT: $p"
+    done < SHA256SUMS
+    ```
+
+    Then open `/IOPv5/part-7/` (latest version), `/IOPv5/part-7/5.1.1/`, `/IOPv5/part-7/5.1.0/` (kept, with a notice), `/IOPv5/part-7/versions/`, and an old address with a clause, for example `/IOPv5/part07-video.html#scope`.
+11. **Rollback point** `site-<date>`, as in [rollback](rollback.md). The release is finished only when it exists.
+
+Variants:
+
+| Release | Differences from the steps above |
+|---|---|
+| Web edition of a published version (confirmation only) | No new version and no PDF: steps 1 (status `Published`), 6 to 11 |
+| Public working draft | No PDF release and no tag: status stays `Working Draft`; steps 1, 6 to 11. The draft PDF is made by the release job and lies next to the draft |
+| WG or Community Review | Tag `part-N/v5.x.y-draft.N` on the reviewed commit; `review_ends` for Community Review; steps 1, 6 to 11 |
+| First published version of a part (for example Part 2 5.0.0) | All steps; there is no `earlier` entry |
+| Several documents | One release can carry several; each needs its own entries in step 6 |
+
+**When to roll back.** The live site differs from the checksum list; a document is shown that was not approved; a published version page or PDF is missing or wrong; a forwarding page loses the `#clause`. Put back the previous rollback point as in [rollback](rollback.md), with a starter and an approver, then correct and release again. A published version is never changed in place: a correction is a new PATCH version.
 
 ## What the first release changes
 

@@ -9,7 +9,32 @@ Settled direction:
 - Nothing is published without explicit approval.
 - Review previews are separate from the public site.
 
-Related: [who can change the public site](safety.md), [rollback](rollback.md), [release checklist](release-checklist.md), [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
+Related: [release checklist and runbook](release-checklist.md), [who can change the public site](safety.md), [rollback](rollback.md), [release checklist](release-checklist.md), [template and style rules](template.md), [migration plan and release automation](migration.md), [repository layout](repository-layout.md), [reconciliation matrix](reconciliation-matrix.md).
+
+## Target architecture
+
+The permanent publication has four pieces. None of them reads `rag/` or the knowledge base.
+
+| Piece | What it is | Where |
+|---|---|---|
+| Sources | One folder per document in `specs/`, the shared front matter in `specs/_boilerplate/`, the catalogue `publication/parts.yaml` | This repository, branch `main` |
+| Tools | `publication/tools/`: build, PDF, site assembly, link check, approvals, rehearsal, rollback | This repository |
+| Checks and previews | `build.yml` on every pull request: all checks, both layouts, PDFs, the complete site and a release rehearsal, attached as downloads | GitHub Actions, no right to publish |
+| Public site | `release-site.yml`, started by hand, deploys the approved documents with their versions, PDFs and forwarding pages | GitHub Pages of this repository, `https://dashif.org/IOPv5/` |
+
+`https://dashif.org/guidelines/iop-v5/` stays the page of the DASH-IF website. It describes IOP v5 and links to the addresses below; it is maintained in the website repository, not here.
+
+### From the RAG preview to the permanent site
+
+| | Today (2026-12-25) | Permanent |
+|---|---|---|
+| What `https://dashif.org/IOPv5/` shows | The preview of the branch `tstockhammer-rag-workflow` of 2026-08-13: a home page and the drafts under `/IOPv5/previews/tstockhammer-rag-workflow/` (42 files, listed in `publication/rollback/site-2026-08-13.sha256`) | The home page and one folder per document, as in "Addresses" |
+| How it got there | A preview workflow of the RAG branch, removed since (see [safety](safety.md)) | `release-site.yml`, with approvals and a second person |
+| Content | Unapproved drafts of August 2026 | Only documents approved in `publication/approvals.yaml`, each with exactly its approved content |
+| Links between parts | `https://dashif.org/Guidelines/iop-v5/<folder>.html`, which does not exist | Relative links on the site; permanent addresses in PDFs |
+| Old preview addresses | – | Forwarding pages, so links that were shared keep working |
+
+The switch is step 5 of the [migration plan](migration.md). It replaces the whole site in one deployment. Before it: the settings of [safety](safety.md), the approvals, and a rehearsal with `release_dry_run.py` (see [release checklist](release-checklist.md)).
 
 ## What needs to change
 
@@ -18,7 +43,7 @@ Related: [who can change the public site](safety.md), [rollback](rollback.md), [
 | A merge to `main` that touches `specs/` is published at once | Merging and publishing are separate. Publishing needs an approval |
 | A branch preview replaces the whole public site | Previews never touch the public site |
 | `https://dashif.org/IOPv5/` shows a temporary preview notice | It becomes the permanent home page of IOP v5 |
-| Links in the documents point to `/Guidelines/iop-v5/...`, which does not exist | Every document links to an address that works |
+| Links in the documents point to `/Guidelines/iop-v5/...`, which does not exist | Every document links to an address that works. Done in the template build: the sources keep the old form, the build rewrites it (see [template](template.md)) |
 | Drafts use versions 0.x; published parts use 5.x.y | A draft carries the version it will become |
 | Three sets of status names | One set |
 
@@ -39,6 +64,9 @@ Base: `https://dashif.org/IOPv5/`. This is the GitHub Pages address of this repo
 - A specification or MPD that cites IOP v5 uses the address with the version.
 - Published PDFs are stored at the versioned address. Two of them (Parts 6 and 7) exist today only as GitHub issue attachments, which is not a dependable home.
 - `https://dashif.org/guidelines/iop-v5/` remains the page on the DASH-IF website and links to the addresses above.
+- The canonical address of a draft page is `/IOPv5/part-7/draft/`. The PDF of a draft lies next to it, `/IOPv5/part-7/draft/part07-video.pdf`; it is replaced with the draft.
+- Links from a PDF to another part go to `/IOPv5/part-N/#clause`. That address never changes, and it forwards with the `#clause` to the current web edition.
+- The base address is written once, as `site` in `publication/parts.yaml`. If decision 1 below chooses another base, only that line changes.
 
 ### Try it
 
@@ -49,7 +77,7 @@ python publication/tools/build_all.py --template --out dist
 python publication/tools/assemble_site.py dist SITE --pdfs FOLDER_WITH_PUBLISHED_PDFS
 ```
 
-Result on 2026-12-21: 78 pages, 10 published PDFs in seven parts, no broken links. Forwarding, including the `#clause` part, was tested in Chrome.
+Result on 2026-12-21: 78 pages, 10 published PDFs in seven parts, no broken links. Forwarding, including the `#clause` part, was tested in Chrome. The result of campaign 10 is in `docs/editor-candidate/c10/publication-report.md`.
 
 ### Redirects
 
@@ -60,6 +88,22 @@ GitHub Pages cannot send HTTP redirects. Old addresses get a small page that for
 | `/IOPv5/previews/tstockhammer-rag-workflow/part07-video.html` | `/IOPv5/part-7/draft/` | This repository |
 | `/IOPv5/part07-video.html` | `/IOPv5/part-7/` | This repository |
 | `/Guidelines/iop-v5/part07-video.html` | `/IOPv5/part-7/` | DASH-IF website repository |
+| `/Guidelines-TimingModel/#clause` | The clause of Part 2 or Part 4 that took it over, through `/IOPv5/part-2/#clause` | `Guidelines-TimingModel` repository. **Prepared, not in effect** |
+
+#### Timing Model (prepared, not in effect)
+
+The DASH Timing Model is superseded by Parts 2 and 4 (`docs/editor-candidate/timing-model-migration.md`). Its deprecation has two stages, each with its own approval:
+
+1. **Notice.** After DASH-IF approves a release with Part 2 and Part 4, the notice prepared in the migration record is added at the top of the Timing Model page. Its address and anchors stay. This is the step the migration record describes.
+2. **Forwarding.** Later, if DASH-IF decides so, the Timing Model page is replaced by a forwarding page. `publication/redirects/timing-model.yaml` maps each of its 59 anchors to the IOP v5 clause; anchors without a counterpart (purpose, interpretation, legal) go to Part 2, "Differences from the DASH-IF Timing Model". The page is made with
+
+   ```bash
+   python publication/tools/make_redirect.py publication/redirects/timing-model.yaml OUT --check dist
+   ```
+
+   and deployed by the `Guidelines-TimingModel` repository. It carries `noindex` and a visible link for readers without JavaScript. The old content stays available as a tagged release of that repository.
+
+`tests/test_redirects.py` (in every CI run) fails if a target anchor disappears from Part 2 or Part 4, so a renamed clause is noticed before the forwarding is used. Nothing of this is deployed by this repository.
 
 ## Status and version
 
@@ -82,6 +126,16 @@ GitHub Pages cannot send HTTP redirects. Old addresses get a small page that for
 - Git tag for a published version: `part-7/v5.2.0`. Tag for a review version: `part-7/v5.2.0-draft.3`.
 
 Examples: Part 7 is published as 5.1.0, so its next technical draft is `5.2.0-draft.1`. Part 2 has never been published, so its draft is `5.0.0-draft.1`.
+
+**State on 2026-12-25.** The template already shows one status set (the table above) and reads the version from the catalogue field `version` once it is set, else from `Revision` in the `.bs` file. Not yet consistent:
+
+| Item | Today | Proposal |
+|---|---|---|
+| Draft versions | `Revision` 0.1 to 0.9 (Part 2 0.5, Part 3 0.4, Part 4 0.7, Part 11 0.1, Part 12 0.9, Part 13 0.3) | If decision 2 is taken: `version: 5.0.0-draft.N` in `parts.yaml`, with N continuing the present counter (Part 2 `5.0.0-draft.5`). A draft of an erratum of a published part: `5.0.1-draft.1` (Part 1), `5.1.1-draft.1` (Part 7) |
+| Web editions of published parts | `Revision` is the published version (5.0.0, 5.1.0); status Unconfirmed Web Edition | Unchanged. The cover and running header show the identity of the published PDF, for example `DASH-IF IOP-7 V5.1.0 (2026-11)`; the date of the last edit is shown separately |
+| `!Document Status` lines of the `.bs` files | Eight different wordings, for example Part 1 "Working Draft 0.3" with `Revision` 5.0.0, Part 12 "Editor's candidate 0.9", Parts 6 and 9 without a number. They link to Part 1 Annex Z at an address that does not exist. Only the old layout shows them | Remove them together with the other copied lines when the old layout is retired; the catalogue is the only source of status and version |
+| `URL` lines of the `.bs` files | `https://dashif.org/Guidelines/iop-v5/<folder>.html`, which does not exist | The template build already replaces it with the permanent address. Change the lines when the old layout is retired |
+| Document identity | Published PDFs: `DASH-IF IOP-7 V5.1.0 (2026-11)`. Template: the same form; drafts carry the day (`DASH-IF IOP-2 V0.5 (2026-12-24)`) | A published version carries year and month, as the published PDFs |
 
 This replaces the version rules in `docs/governance/status-lifecycle.md` and in Part 1, Annex Z.3. That annex is part of a specification, so changing it needs Working Group agreement.
 
@@ -143,12 +197,20 @@ python publication/tools/assemble_site.py dist SITE --pdfs FOLDER --only release
 
 ## Separation from the RAG corpus
 
-Publishing does not need the RAG data: all 13 documents build without the `rag/` folder. To keep it that way:
+Publishing does not need the RAG data: all 13 documents build without the `rag/` folder. Three checks keep it that way:
+
+| Check | What it catches | Where |
+|---|---|---|
+| `tests/test_build_independence.py` | A publication tool that opens a path under `rag/`, or a Bikeshed source that includes a file from `rag/` | Draft pull request #130 (branch `knowledge/verified-findings`), added to `build.yml` there |
+| `assemble_site.py` | A built page whose visible text names a path under `rag/`. A release stops; a preview lists the pages | This repository, campaign 10 |
+| Build in a checkout without `rag/` | Anything the static checks miss | Done once by hand (2026-12-21 and in #130): identical output. Repeat before the switch |
+
+To keep it that way:
 
 - The licensed documents and everything derived from them (text, chunks, index) live outside the repository. The tools find them through an environment variable, `IOP_CORPUS_DIR`.
 - Publication workflows use only `specs/`, `publication/` and `publication/tools/`.
 - Specification text does not mention `rag/` paths or the authoring workspace. Today, Parts 4, 5, 6, 9, 12 and 13 have such mentions in their source folders. Some are only comments; the visible ones, for example in Part 4 clauses 1 and 3, must go before a review starts.
-- Proposed check: the build fails if a built page contains `rag/`.
+- The check proposed here is in `assemble_site.py`: a release fails if a released page shows a `rag/` path. On 2026-12-25 Parts 4, 12 and 13 still show such paths (2, 9 and 2 different ones), so they cannot be released before an editorial change.
 
 ## Decisions needed
 
@@ -158,3 +220,6 @@ Settled: independent versions, stable and historical addresses, explicit approva
 2. Are drafts named after their target version (`5.2.0-draft.1`)?
 3. Who approves a publication, and who confirms the deployment?
 4. Which drafts may be public at `/draft/`? Each one needs its own approval.
+5. Series name on the covers. The published PDFs say "DASH-IF Interoperability Points; Part N: …"; the template and the home page say "DASH-IF Interoperability Guidelines, Version 5". One of them should be used everywhere.
+6. Titles of Parts 5 and 6. Published: "Ad Insertion in DASH" and "Content Protection". Catalogue, `.bs` files and the published Part 1: "Ad Insertion and Content Replacement" and "Content Protection and Security". A web edition should carry the title of the version it reproduces; the new titles can come with the next version.
+7. Should the forwarding of the Timing Model (stage 2 above) follow the notice at all, and when?
