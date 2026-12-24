@@ -4,9 +4,7 @@
 validate_part2_core_cmaf_mpd.py:
   # Part 2/4 reconciliation: Part 4 examples of rules that both parts state or that Part 4 references
   # in Part 2 (docs/editor-candidate/p2-p4-consistency.md); the verdicts agree with validate_part4_live_mpd.py.
-  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd:
-    warnings:
-    - P2_UTCTIMING_MISSING_STATIC_AST
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
   specs/part04-live-low-latency/examples/valid-live.mpd: {}
   specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: {}
   specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: {}
