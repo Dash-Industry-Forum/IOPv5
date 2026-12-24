@@ -62,8 +62,8 @@ gives the inventory record.
 
 Executable examples are maintained separately from feature definitions and point back to
 the features they cover. The registry is `tests/executable-examples.yaml`. Its feature
-identifiers are those of the seed; <code>segmenttimeline-time</code> corresponds to the
-record <a href="#feature-explicit-addressing"><code>explicit-addressing</code></a>.
+identifiers are the record identifiers of this inventory; the generator of the inventory
+fails if one of them is unknown.
 
 <table class="data">
   <thead>
@@ -83,7 +83,7 @@ record <a href="#feature-explicit-addressing"><code>explicit-addressing</code></
     </tr>
     <tr>
       <td><code>part04-ll-segtimeline</code></td>
-      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code>, <code>segmenttimeline-time</code></td>
+      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code>, <code>explicit-addressing</code></td>
     </tr>
     <tr>
       <td><code>part04-ll-utc</code></td>
@@ -94,8 +94,8 @@ record <a href="#feature-explicit-addressing"><code>explicit-addressing</code></
 
 The positive and negative example MPDs of Parts 2, 3, 4, 5 and 9 (in the
 <code>examples</code> folder of each part) are tested by the repository validators; their
-checks are counted in the "Part 12 checks" column of the inventory through the Part 12
-check catalogue.
+statements are counted in the "Part 12 statements" column of the inventory through the
+Part 12 check catalogue.
 
 # Maintenance workflow # {#maintenance-workflow}
 
@@ -105,8 +105,10 @@ The inventory is maintained as follows:
     part changes a feature, its home or its constraints.
 2. Run `python docs/editor-candidate/feature-inventory-review.py`. It checks every anchor
     reference against the built sources of the parts, and writes the review table
-    `docs/editor-candidate/feature-inventory-review.csv` and the inventory clause of this
-    part. With `--check` it fails if either file is out of date.
+    `docs/editor-candidate/feature-inventory-review.csv`, the inventory clause of this
+    part and the coverage check `docs/editor-candidate/feature-coverage-check.md`. With
+    `--check` it fails if one of them is out of date. Then run
+    `python tools/conformance/part12_catalogue.py generate`, which reads the review table.
 3. Link executable examples to feature identifiers with `covers_features` in
     `tests/executable-examples.yaml`, and validate their URLs with
     `python tools/validation/check_executable_examples.py tests/executable-examples.yaml`.
@@ -125,13 +127,12 @@ reproduced here; the features they name have inventory records, mostly in
 
 # Open editorial issues # {#open-editorial-issues}
 
-- `rag/features/feature-inventory.yaml` still holds the seed records and the edition list
-    separately; it is to be aligned with the records of this review, or generated from
-    them.
-- The anchors of features whose home moves (the DASH-IF Timing Model into Part 2, the
-    live-specific provisions into Part 4, the Conversion of Live Services to VoD into Parts
-    2, 3 and 4) are updated when those parts are integrated; see
-    `docs/editor-candidate/handoff-p13.md`.
+- `rag/features/feature-inventory.yaml` uses the record identifiers but still holds its
+    seed records and the edition list separately from this review; it could be generated
+    from the review table.
+- The open inconsistencies of [[#cross-part-inconsistencies]] and the coverage gaps of
+    `docs/editor-candidate/feature-coverage-check.md` are to be resolved in the owning
+    parts; see `docs/editor-candidate/handoff-p13.md`.
 - The reference-tool lens has not been checked against current dash.js and livesim2
     versions.
 
@@ -141,6 +142,7 @@ reproduced here; the features they name have inventory records, mostly in
   <caption>Part 13 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.3<td>2026-12-24<td>Review of the parts at commit 758338b (Part 2 0.4, Part 3 0.3, Part 4 0.6, Part 12 0.8). Homes moved to the new anchors (Timing Model, addressing, availability, gaps and clock synchronization in Part 2; live-to-ondemand in Part 3; robustness, live-to-VoD and MPD update constraints in Part 4). CMAF exceptions and exclusions follow Part 2. Part 12 statements counted without retired statements and with the catalogue feature identifiers. Inconsistencies marked resolved, open or new. Added the coverage check. Seed and executable-example identifiers aligned with the records.
     <tr><td>0.2<td>2026-12-24<td>Feature inventory review (editor direction A): one record for each DASH feature, with support status, home anchor, constraints, CMAF exceptions, coverage and Part 12 checks, generated from the review table. Corrected homes: MPD Patching, CMCD and Content Steering have no IOP v5 text; LCEVC is in Part 7. Added the list of cross-part inconsistencies. Removed the reproduction of an external feature review and the link to an external working document. Fixed the paths of the maintenance commands.
     <tr><td>0.1<td>2026-08-12<td>Initial seed inventory.
 </table>
