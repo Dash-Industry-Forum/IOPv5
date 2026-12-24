@@ -13,7 +13,7 @@ catalogue when the content moved).
 
 ## Part 13
 
-- The catalogue changed (177 new statements, 24 retired, new columns). `feature-inventory-review.py --check`
+- The catalogue changed (181 new statements, 34 retired, new columns). `feature-inventory-review.py --check`
   reports `feature-inventory-review.csv` and `specs/part13-feature-inventory/02-inventory-tables.inc.md`
   out of date: regenerate them on the Part 13 branch. The columns it reads are unchanged
   (`proposed_statement_id`, `requirement_id`, `coverage`, `agreement_status`, `validator_code`);
@@ -24,11 +24,15 @@ catalogue when the content moved).
 
 ## Part 2 and Part 4
 
-- PRFT mapping tolerance: the Part 2 validator uses 1 ms, Part 4 2 ms (D-T-03 working value) and
-  P2-R180 says one sample. Part 12 keeps the mapping checks experimental until one value is agreed.
-- P2-R171 now limits `@availabilityTimeOffset` to at most one level; `P4_LL_CHUNKED_ATO_INVALID`
-  still sums over BaseURL levels (handoff-p4-to-p2 H-1). With P2-R171 the sum and a single value
-  agree on conforming content; once Part 4 cites P2-R171 the code can leave `EXPERIMENTAL_CODES`.
+- PRFT mapping tolerance: settled by Part 2 0.4 (within one sample). The 2 ms bound of both
+  validators is an MPD-only approximation; Part 12 reports beyond it as warn. Nothing to do.
+- `P4_AVAILABILITY_WINDOW_DIFFERS` and `P4_LL_CHUNKED_ATO_INVALID` are normative checks now (P2-R171
+  cited by Part 4). Optional: the Part 4 validator could take the single applying value instead of
+  the sum, to give the same message as Part 2 on content with several values.
+- Part 4 validator: `P4_LL_LEAP_SECOND_INFORMATION_MISSING` runs only for low-latency MPDs, but
+  P4-R208 applies to every dynamic presentation (check gap, P12-4-MPD-62). Extend it to all dynamic
+  MPDs as a warning, with a positive and a negative example.
+- P4-R020 (time shift buffer) has no check; Part 4 uses only `MPD@timeShiftBufferDepth`.
 
 ## Part 1
 
@@ -44,7 +48,11 @@ catalogue when the content moved).
 
 ## Tool owners (needs owner approval before filing)
 
-- Still to assess: 112 active statements are "not assessed" (added after campaign 8) and 35 are at
+- Campaign 9 (`_assets/iopv5/campaign9/validator-comparison/`): `part12_catalogue.py import-campaign
+  <dir> --campaign 9 --commit c8ea0a8` imports it if it uses the campaign 8 layout (`SHA256SUMS`,
+  `coverage-both.csv`, `comparison-results.csv`); otherwise it lists the missing files. The
+  crosswalk switches from campaign 8 to 9 only after review.
+- Still to assess (counts before campaign 9): 108 active statements are "not assessed" (added after campaign 8) and 42 are at
   revision 2 or higher with campaign 8 data from revision 1. A campaign 9 run of both tools
   against the vectors in `vectors.csv` would close this.
 - Known Conformance Software deviation not yet filed: `MixedOnDemand.php` and the schematron

@@ -9,7 +9,8 @@ and experimental checks are kept apart") and the handoffs `handoff-p2-to-p12.md`
 Branch `integration/work-p12` (base e6ab8a1, Part 3 0.3 merged in e2edf6c), revision 0.8.
 Commits: C1 = 9fe123a (catalogue, vector registry, crosswalk generator); C2 = 573df2b (Part 3 0.3
 data update, checker and tests); C3 = 9370341 (framework text, revision 0.8); C4 = the commit with
-this log and `handoff-p12.md`.
+this log and `handoff-p12.md`; C5 = the follow-up commit for the Part 2 0.4 / Part 4 0.6 reconciliation
+(after c8ea0a8).
 
 Status: **resolved** (closed with traceability), **open** (kept as an Issue in the text),
 **handoff** (needs another part; in `handoff-p12.md`).
@@ -28,7 +29,10 @@ Status: **resolved** (closed with traceability), **open** (kept as an Issue in t
 | H-08 | Traceability to both tools | Generated crosswalk statement ↔ Conformance Software ↔ dashcheck from the committed campaign 8 snapshot (`campaign8/`), with `--check` mode; statements revised after campaign 8 are flagged; statements added after it are "not assessed" | `#tool-crosswalk`, Annex A; `crosswalk.csv` | C1, C2 | resolved |
 | H-09 | Old coverage tables PC-P12-01 to PC-P12-04 | Replaced by Annex A (generated) | Annex A | C3 | resolved |
 | H-10 | Part 1 reference to "Part 12 clause 4" | Clause 4 is again Conformance Interpretations | clause 4 | C3 | resolved |
-| H-11 | ProducerReferenceTime mapping tolerance (Part 2 validator 1 ms, Part 4 2 ms working value, P2-R180 "one sample") | Checks kept experimental (`EXPERIMENTAL_CODES`) until one tolerance is agreed | `#executable-checks` Issue | C1, C3 | **open** |
+| H-11 | ProducerReferenceTime mapping tolerance (Part 2 validator 1 ms, Part 4 2 ms working value, P2-R180 "one sample") | Closed by Part 2 0.4: `#producer-reference-time` defines "the same mapping" as equal offsets compared within the duration of one sample (P2-R175, R176, R180). The MPD-only checks cannot know the sample duration; both validators use a 2 ms bound and report a warning beyond it, which Part 12 records as an approximating method (outcome warn, never fail). A Segment cross check (P12-2-XV-25) would use the sample duration | `#executable-checks` (Issue removed) | C5 | resolved |
+| H-12 | Is the BaseURL-level summation of `@availabilityTimeOffset` (`P4_AVAILABILITY_WINDOW_DIFFERS`, `P4_LL_CHUNKED_ATO_INVALID`) still experimental | No: P2-R171 (cited by Part 4 0.6, P4-R260) allows one level only, so the sum is the effective value on conforming content, and content with several values fails P12-2-MPD-59. Both codes leave `EXPERIMENTAL_CODES` | `#executable-checks`, Part 4 mapping row | C5 | resolved |
+| H-13 | P4-R208 LeapSecondInformation applies to every dynamic presentation; the Part 4 validator checks low-latency MPDs only | Recorded as a check gap on P12-4-MPD-62 and in `#executable-checks`; from an MPD alone a missing element is warn (the exception depends on the service intent). Part 4 validator not changed | P12-4-MPD-62 note | C5 | resolved (gap recorded; validator change in `handoff-p12.md`) |
+| H-14 | `part12_catalogue.py check` in CI | Own step after `test_conformance_poc.py` in `.github/workflows/build.yml` | workflow | C5 | resolved |
 
 ## Data updates from the other parts
 
@@ -47,7 +51,9 @@ Status: **resolved** (closed with traceability), **open** (kept as an Issue in t
 | D-11 | Part 13 Q3: are multi-requirement statements intended | Yes (one check can verify a group); rows per requirement share the statement ID; consistency checked | C1 | resolved |
 | D-12 | Parts 5, 7, 8, 9 mapping clauses | Feature-level experimental statements (P12-5-*, P12-7-*, P12-8-*, P12-9-*, 24 in all) added to the mapping tables; they become agreed/editor-resolved only when those parts have requirement inventories | C1, C3 | resolved; inventories in `handoff-p12.md` |
 
-## Counts (revision 0.8)
+| D-13 | Part 2 0.4 / Part 4 0.6 reconciliation (`handoff-p24-to-p12.md`, `p2-p4-consistency.md`) | `sync`: new P12-2-MPD-82 (P2-R206), P12-2-CLI-27/28 (P2-R207/R208), P12-4-CLI-73 (P4-R269); revisions for P2-R169, P4-R016, R020, R068, R094, R208, R254, R258, R260, R261; retired P12-4-CLI-01..03 → P12-2-CLI-19..21, MPD-28 → P12-4-MPD-62, MPD-40 → P12-2-MPD-68, MPD-76 → P12-2-MPD-66, XV-41 → P12-2-XV-25, MPD-78 → P12-2-MPD-64, XV-42 → P12-2-SEG-04, SEG-08 → P12-2-SEG-03. Availability codes moved from P12-4-MPD-12 (P4-R020, now time shift buffer only, not checked) to P12-2-MPD-57/82 with the Part 4 codes. P12-2-MPD-22 note: combining `$Number$` and `$Time$` is open in Part 2, a check does not reject it. Spec text: P4-R084 → P4-R208, P4-R098 → P2-R181 (with P2-R175, R176, R178..R181), availability row now normative | C5 | resolved |
+
+## Counts (revision 0.8, before the Part 2 0.4 / Part 4 0.6 update; current counts in Annex A)
 
 479 statements (302 at e6ab8a1; 177 added; 24 retired; 35 active statements at revision 2 or
 higher). Active: 362 agreed, 66 editor-resolved, 27 experimental. Tool coverage of the 455 active

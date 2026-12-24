@@ -22,10 +22,15 @@ python tools/conformance/part12_catalogue.py sync       # follow the requirement
 python tools/conformance/part12_catalogue.py generate   # write the generated files
 python tools/conformance/part12_catalogue.py check      # CI-style: fails if anything is stale or a rule is broken
 python tools/conformance/part12_catalogue.py import-campaign8 <assets>/campaign8/validator-comparison
+python tools/conformance/part12_catalogue.py import-campaign <assets>/campaign9/validator-comparison --campaign 9 --commit c8ea0a8
 ```
 
-`check` also runs in `tests/test_conformance_poc.py`. `check` and `generate` read only repository files; only
-`import-campaign8` reads the assets folder (and verifies the source files against its `SHA256SUMS`).
+`check` also runs in `tests/test_conformance_poc.py` and as its own CI step in `.github/workflows/build.yml`.
+`check` and `generate` read only repository files; only the import commands read the assets folder (and verify
+the source files against its `SHA256SUMS`). `import-campaign` expects the campaign 8 file layout
+(`SHA256SUMS`, `coverage-both.csv`, `comparison-results.csv`, optional `tools/vectors*.tsv`) and writes
+`campaign<N>/`; repository vectors are hashed from the git blob at `--commit`. It stops with a list of the missing
+files if the folder has another layout.
 
 ## Catalogue columns
 
@@ -74,7 +79,8 @@ silently. A part without an inventory (Parts 5, 7, 8 and 9 today) has only exper
 
 ## Campaign 8 data
 
-The snapshot in `campaign8/` is the input of the crosswalk. Its mappings describe the statements as they were at campaign 8
+The snapshot in `campaign8/` is the input of the crosswalk. A later snapshot (`campaign9/`) is imported next to
+it and replaces it as the crosswalk input only after review (a one-line change of `C8` in the generator). Its mappings describe the statements as they were at campaign 8
 (statement revision 1). For statements at revision 2 the crosswalk column `campaign8_basis` says that the verdict needs
 re-evaluation. A mapping is a claim from reading the tool source and is never counted as executed; see
 `campaign8/provenance.csv` for the source files and `COVERAGE-BOTH-VALIDATORS.md` in the owner's assets for the method.

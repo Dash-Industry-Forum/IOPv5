@@ -186,9 +186,10 @@ in the requirement inventory of its part (the status vocabulary of the editor di
     <tr><td>experimental<td>an open item, a draft sentence without status, or no requirement at all; or the check method is exploratory<td>never produces a conformance failure; a failed check is reported as an observation
 </table>
 
-A check method can be exploratory even when its statement is normative, for example a
-comparison with a working-value tolerance that no requirement states. Findings of such a
-method are reported as observations. The catalogue can also set a statement to experimental
+A check method can approximate a normative statement when the input of the check does not
+contain what the requirement compares, for example a comparison "within the duration of one
+sample" made from an MPD, which gives no sample duration. Such a method uses a stated bound,
+and a finding beyond the bound is reported as warn, never as fail. The catalogue can also set a statement to experimental
 explicitly (`class_override`); it can never raise a class.
 
 Note: Parts 5, 7, 8 and 9 have no requirement inventory; their statements
@@ -291,19 +292,32 @@ Executable checks are available from three kinds of backend:
 - **External validators**: the [=DASH-IF Conformance Validator=] and [=dashcheck=], through the
     [[#tool-crosswalk|crosswalk]].
 
-These findings of the repository validators depend on working values that no requirement
-states; they are reported as observations: `P2_PRFT_MAPPING_DIFFERS` (tolerance 1 ms),
-`P4_LL_PRFT_MAPPING_DIFFERS` and `P4_LL_PRFT_MAPPING_CONFLICT` (tolerance 2 ms), and
-`P4_AVAILABILITY_WINDOW_DIFFERS` and `P4_LL_CHUNKED_ATO_INVALID` (effective
-`@availabilityTimeOffset` summed over the BaseURL levels).
+Producer reference time mappings. Part 2 (`#producer-reference-time`, P2-R175, P2-R176,
+P2-R180) defines two mappings as the same when their offsets are equal, compared with a
+tolerance of no more than the duration of one sample. The rule is settled; the check method
+depends on the input:
 
-Issue: The comparison of two ProducerReferenceTime mappings (the MPD element against the
-`prft` boxes, and Adaptation Set against Representation elements) uses a working tolerance
-of 1 ms in the Part 2 validator and 2 ms in the Part 4 validator, and Part 2 (P2-R180) allows a
-difference of up to one sample duration only between the element and the boxes. Which
-tolerance, if any beyond the millisecond resolution of `@wallClockTime`, makes two mappings
-"the same" for P2-R176 and P4-R256 is not stated. Until it is, these findings stay
-observations.
+- From an MPD alone (`P2_PRFT_MAPPING_DIFFERS`, `P4_LL_PRFT_MAPPING_DIFFERS`,
+    `P4_LL_PRFT_MAPPING_CONFLICT`) the sample duration is not known. Both repository validators
+    use a bound of 2 ms, which is shorter than the sample duration of common audio and video
+    formats (for example 8.3 ms at 120 frames per second, 21.3 ms for AAC at 48 kHz); a difference within it is a pass, a difference beyond it is reported as warn,
+    since it may still be within one sample.
+- A cross check with the Media Segments (`P12-2-XV-25`, P2-R180; not yet implemented) can use
+    the sample duration of the reference track and reports fail beyond it.
+
+Effective `@availabilityTimeOffset`. P2-R171 (cited by Part 4 for low-latency services,
+P4-R260) allows the attribute on at most one of the elements that apply, so its effective value
+is that single value. The Part 4 validator adds the values of the BaseURL levels; on content
+that meets P2-R171 the sum is the single value, and content with more than one value already
+fails `P12-2-MPD-59`. `P4_AVAILABILITY_WINDOW_DIFFERS` and `P4_LL_CHUNKED_ATO_INVALID` are
+therefore normative checks of their statements.
+
+LeapSecondInformation. P4-R208 (`P12-4-MPD-62`) applies to every dynamic presentation. The
+repository validator raises `P4_LL_LEAP_SECOND_INFORMATION_MISSING` only for low-latency MPDs,
+so other dynamic MPDs are not checked: a known check gap. Whether the exception of P4-R208
+applies (the presentation is not meant to remain accessible across a possible leap second)
+depends on the intent of the service, so from an MPD alone a missing element is reported as
+warn.
 
 ## Tool crosswalk ## {#tool-crosswalk}
 
@@ -547,8 +561,9 @@ campaign 8 (2026-12-23), found:
     rules test `Period@profiles`, which no schema edition defines, instead of the Adaptation
     Set or Representation `@profiles` of P3-R028; the live checks misspell the identifiers
     `isoff-live` and `dash-if-ondemand` (#786); the low-latency check of template identifiers
-    follows the r8 wording "$Number$ and $Time$" where IOP v5 requires one of them
-    (P12-2-MPD-22, P12-4-MPD-43); Representation-level ProducerReferenceTime and MPD-level
+    follows the r8 wording "$Number$ and $Time$" where IOP v5 requires at least one of them
+    (P12-2-MPD-22, P12-4-MPD-43; whether both may be combined in one template is open in Part 2
+    `#template-variables`, so a check does not reject a template with both); Representation-level ProducerReferenceTime and MPD-level
     ServiceDescription are not read (#781). The defects reported upstream are listed in
     [[#tool-crosswalk]].
 
@@ -882,13 +897,13 @@ define new Part 4 requirements. The requirement identifiers are those of
       <td>Test assets should cover each permitted scheme and a negative case with no <b>UTCTiming</b> element.
     <tr>
       <td>Low-latency service description
-      <td>When <code><b>MPD</b>@profiles</code> contains the low-latency profile: a <b>ServiceDescription</b> with a <b>Latency</b>@target is present; a <b>PlaybackRate</b> element has `@min` or `@max`; a <b>LeapSecondInformation</b> element should be present.
-      <td>P4-R075, P4-R077, P4-R081, P4-R084
+      <td>When <code><b>MPD</b>@profiles</code> contains the low-latency profile: a <b>ServiceDescription</b> with a <b>Latency</b>@target is present; a <b>PlaybackRate</b> element has `@min` or `@max`; a <b>LeapSecondInformation</b> element is present unless the presentation is not meant to remain accessible across a possible leap second (P4-R208 applies to every dynamic presentation; the repository validator checks only low-latency MPDs, see [[#executable-checks]]).
+      <td>P4-R075, P4-R077, P4-R081, P4-R208
       <td>Test assets should include low-latency services with and without each element.
     <tr>
       <td>Low-latency Adaptation Sets and producer reference time
-      <td>Each media type has a Low-Latency Adaptation Set with a <b>ProducerReferenceTime</b> on the Adaptation Set or on every Representation (same `@type` and mapping), whose `@type` is `encoder` or `captured`, which contains a <b>UTCTiming</b> identical to one in the MPD, has `@wallClockTime`, and should have `@presentationTime` equal to `@presentationTimeOffset` (or 0), with a mapping consistent with the Segments; the <b>UTCTiming</b> in the producer reference times is the same for all Low-Latency Adaptation Sets; the addressing uses `SegmentTemplate@duration` with `$Number$`, or a SegmentTimeline with `$Number$` or `$Time$`. Whether the `prft` boxes match needs the Media Segments.
-      <td>P4-R089, P4-R091, P4-R094 to P4-R098, P4-R101
+      <td>Each media type has a Low-Latency Adaptation Set with a <b>ProducerReferenceTime</b> on the Adaptation Set or on every Representation (same `@type` and mapping), whose `@type` is `encoder` or `captured`, which contains a <b>UTCTiming</b> identical to one in the MPD, has `@wallClockTime`, and should have `@presentationTime` equal to `@presentationTimeOffset` (or 0), with a mapping consistent with the Segments within one sample (Part 2); the <b>UTCTiming</b> in the producer reference times is the same for all Low-Latency Adaptation Sets; the addressing uses `SegmentTemplate@duration` with `$Number$`, or a SegmentTimeline with `$Number$` or `$Time$`. Whether the `prft` boxes match needs the Media Segments.
+      <td>P4-R089, P4-R091, P4-R094 to P4-R097, P4-R101, P2-R175, P2-R176, P2-R178 to P2-R181
       <td>Test assets should include low-latency services with Segment and Chunked Adaptation Sets, with `prft` boxes in the Segments.
     <tr>
       <td>Segment duration and resynchronization in low-latency services
@@ -897,8 +912,8 @@ define new Part 4 requirements. The requirement identifiers are those of
       <td>Test assets should include chunked streams with and without <b>Resync</b> signalling, and with Segment durations around the limits.
     <tr>
       <td>Availability time offset and completeness in low-latency services
-      <td>In a Low-Latency Chunked Adaptation Set the effective `@availabilityTimeOffset` is positive and finite and `@availabilityTimeComplete` is `false`, given on the Adaptation Set level; all Representations have the same effective availability values (error), and Representation-level attributes are a warning. The effective value is computed with the Part 2 rules (one level only); the summation over BaseURL levels in the repository validator is an experimental method.
-      <td>P4-R020, P4-R106, P4-R142, P4-R143
+      <td>In a Low-Latency Chunked Adaptation Set the effective `@availabilityTimeOffset` is positive and finite and `@availabilityTimeComplete` is `false`, given on the Adaptation Set level; all Representations have the same effective availability values (error, P2-R169), and Representation-level attributes are a warning (P2-R206). The effective `@availabilityTimeOffset` is given on at most one level (P2-R171), so the summation over BaseURL levels in the repository validator gives the same value on conforming content; these are normative checks.
+      <td>P2-R169, P2-R171 to P2-R174, P2-R206, P4-R106, P4-R142, P4-R143, P4-R260 to P4-R262
       <td>Test assets should include chunked streams with `@availabilityTimeOffset` on SegmentTemplate and BaseURL.
     <tr>
       <td>Live client joining and presentation delay
@@ -1195,5 +1210,5 @@ Remaining Part 5 conformance synchronization items include:
     <tr>
       <td>0.8
       <td>Editor's candidate (direction H)
-      <td>Clause 3, conformance framework: statement model with stable IDs and revisions, conformance classes (agreed, editor-resolved, experimental), severity, specification editions, test vectors with SHA-256, executable checks, crosswalk to the DASH-IF Conformance Software and dashcheck, result vocabulary, reporting, maintenance. Replaces the proposals PC-P12-01 to PC-P12-04. Statement catalogue updated to Part 2 0.3, Part 3 0.3 and Part 4 0.5 (new, retired and changed requirement IDs); feature-level statements for Parts 5, 7, 8 and 9; dashcheck added to the tools; mapping tables updated to the editor's candidates. Annex A generated from the catalogue and the campaign 8 data.
+      <td>Clause 3, conformance framework: statement model with stable IDs and revisions, conformance classes (agreed, editor-resolved, experimental), severity, specification editions, test vectors with SHA-256, executable checks, crosswalk to the DASH-IF Conformance Software and dashcheck, result vocabulary, reporting, maintenance. Replaces the proposals PC-P12-01 to PC-P12-04. Statement catalogue updated to Part 2 0.3, Part 3 0.3 and Part 4 0.5 (new, retired and changed requirement IDs); feature-level statements for Parts 5, 7, 8 and 9; dashcheck added to the tools; mapping tables updated to the editor's candidates. Annex A generated from the catalogue and the campaign 8 data. Followed by the Part 2 0.4 and Part 4 0.6 reconciliation: retired Part 4 IDs replaced by their Part 2 statements; producer reference time comparison settled by Part 2 (MPD-only checks warn beyond a 2 ms bound); `@availabilityTimeOffset` checks normative under P2-R171; LeapSecondInformation check gap recorded.
 </table>

@@ -16,9 +16,14 @@ Commands:
                        or a catalogue rule is broken; writes nothing
   import-campaign8 DIR refresh the committed campaign 8 snapshot (docs/reconciliation/part12/
                        campaign8/) from the validator-comparison folder DIR of the owner's assets
+  import-campaign DIR --campaign N [--commit SHA]
+                       the same for a later campaign with the campaign 8 file layout; writes
+                       docs/reconciliation/part12/campaign<N>/. Repository vectors (port 9003 or
+                       source "repo") are hashed from the git blob at SHA. The crosswalk keeps
+                       reading campaign 8 until the new snapshot is reviewed (see README)
 
 `check` and `generate` read only files of the repository, so they are reproducible on any
-checkout. Only `import-campaign8` reads the assets folder. Standard library and PyYAML only.
+checkout. Only the import commands read the assets folder. Standard library and PyYAML only.
 """
 from __future__ import annotations
 
@@ -74,16 +79,18 @@ SID_ANY = re.compile(r"P12-\d+-(?:MPD|SEG|XV|CLI|MAN)-\d\d")
 RID = re.compile(r"^P(\d+)-R(\d{3})$")
 REGISTER = re.compile(r"\b(D-P\d-\d+|D-T-\d+[a-z]?|PC-P\d-\d+|D-P3-\d+)\b")
 
-# Validator codes whose result depends on a working value that is not a requirement. Their
-# findings are experimental whatever the class of the statement (Part 2 and Part 4 handoffs).
+# Validator codes whose check method approximates the rule. The rule itself is settled, but an
+# MPD-only check cannot evaluate it exactly, so a finding above the bound is reported as a warning
+# ("warn"), never as a failure (Part 12 #executable-checks). Part 2 (P2-R175, P2-R176, P2-R180,
+# #producer-reference-time) compares mappings within the duration of one sample; the MPD does
+# not give the sample duration, so both validators use a 2 ms bound (D-T-03 working value).
+# The summation of @availabilityTimeOffset over BaseURL levels (P4_AVAILABILITY_WINDOW_DIFFERS,
+# P4_LL_CHUNKED_ATO_INVALID) is no longer listed: under P2-R171, cited by Part 4 0.6, at most one
+# level carries the attribute, so the sum equals the effective value on conforming content.
 EXPERIMENTAL_CODES = {
-    "P2_PRFT_MAPPING_DIFFERS": "comparison tolerance 1 ms (working value of D-T-03)",
-    "P4_LL_PRFT_MAPPING_DIFFERS": "comparison tolerance 2 ms (working value of D-T-03)",
-    "P4_LL_PRFT_MAPPING_CONFLICT": "comparison tolerance 2 ms (working value of D-T-03)",
-    "P4_AVAILABILITY_WINDOW_DIFFERS": "effective @availabilityTimeOffset summed over BaseURL levels (Timing Model "
-                                      "reading) until Part 2 states the rule (handoff-p4-to-p2 H-1)",
-    "P4_LL_CHUNKED_ATO_INVALID": "effective @availabilityTimeOffset summed over BaseURL levels (Timing Model "
-                                 "reading) until Part 2 states the rule (handoff-p4-to-p2 H-1)",
+    "P2_PRFT_MAPPING_DIFFERS": "MPD-only bound of 2 ms for 'within one sample' (P2-R176; D-T-03 working value)",
+    "P4_LL_PRFT_MAPPING_DIFFERS": "MPD-only bound of 2 ms for 'within one sample' (P2-R175; D-T-03 working value)",
+    "P4_LL_PRFT_MAPPING_CONFLICT": "MPD-only bound of 2 ms for 'within one sample' (P2-R176; D-T-03 working value)",
 }
 
 
@@ -703,21 +710,35 @@ def include_text(rows: list[dict], cross: list[dict], vectors: list[dict], featu
 
 # --------------------------------------------------------------------------- campaign 8 import
 
-def import_campaign8(src: Path) -> None:
-    """Refresh the committed snapshot from the validator-comparison folder of campaign 8."""
+CAMPAIGN_FILES = ("coverage-both.csv", "comparison-results.csv", "tools/vectors.tsv", "tools/vectors-derived.tsv",
+                  "tools/vectors-chunked.tsv", "COVERAGE-BOTH-VALIDATORS.md", "COMPARISON.md")
+
+
+def import_campaign8(src: Path, campaign: int = 8, commit: str = "4263a03") -> None:
+    """Refresh the committed snapshot from the validator-comparison folder of a campaign (8 or later,
+    campaign 8 file layout)."""
+    missing = [f for f in ("SHA256SUMS", "coverage-both.csv", "comparison-results.csv") if not (src / f).is_file()]
+    if missing:
+        raise SystemExit(f"{src}: not a validator-comparison folder in the campaign 8 layout; missing: "
+                         + ", ".join(missing))
+    tag = f"c{campaign}"
+    out_dir = P12 / f"campaign{campaign}"
     sums = {}
     for line in (src / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         if line.strip():
             d, f = line.split(None, 1)
             sums[f.strip()] = d
     prov = []
-    for f in ("coverage-both.csv", "comparison-results.csv", "tools/vectors.tsv", "tools/vectors-derived.tsv",
-              "tools/vectors-chunked.tsv", "COVERAGE-BOTH-VALIDATORS.md", "COMPARISON.md"):
+    for f in CAMPAIGN_FILES:
+        if not (src / f).is_file():
+            if campaign == 8:
+                raise SystemExit(f"{src / f}: missing")
+            continue
         d = sha256_bytes((src / f).read_bytes())
         listed = sums.get(f)
         if listed and listed != d:
             raise SystemExit(f"{f}: SHA-256 differs from SHA256SUMS")
-        prov.append({"file": f"campaign8/validator-comparison/{f}", "sha256": d,
+        prov.append({"file": f"campaign{campaign}/validator-comparison/{f}", "sha256": d,
                      "in_SHA256SUMS": "yes" if listed else "no"})
     keep = ["proposed_statement_id", "requirement_id", "agreement_status", "conf_mapping", "conf_executed",
             "conf_verified", "conf_verified_detail", "dc_mapping", "dc_rules", "dc_executed", "dc_verified",
@@ -738,26 +759,31 @@ def import_campaign8(src: Path) -> None:
              "9004": src / "vectors" / "p12-poc"}
     vec = []
     for lst, f in (("primary", "vectors.tsv"), ("derived", "vectors-derived.tsv"), ("chunked", "vectors-chunked.tsv")):
+        if not (src / "tools" / f).is_file():
+            continue
         for r in csv.DictReader(open(src / "tools" / f, encoding="utf-8", newline=""), delimiter="\t"):
-            path, port = r["path"], r["port"]
-            if port == "9003":
-                blob = subprocess.run(["git", "-C", str(ROOT), "show", f"4263a03:specs/{path}"], capture_output=True,
+            path, port = r["path"], r.get("port", "")
+            if port == "9003" or r.get("source") == "repo":
+                blob = subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:specs/{path}"], capture_output=True,
                                       check=True, stdin=subprocess.DEVNULL).stdout
-                digest, basis = sha256_bytes(blob), "git blob at 4263a03 (LF), as served from IOPv5-part12/specs"
+                digest, basis = sha256_bytes(blob), f"git blob at {commit} (LF), as served from " + ("IOPv5-part12/specs" if campaign == 8 else "specs/")
             else:
-                if path.startswith("C8-SD/"):
+                if path.startswith("C8-SD/") and campaign == 8:
                     fp = src / "vectors" / "cs-mpd-sd" / path[len("C8-SD/"):]
                 else:
                     fp = ports[port] / path
                 digest, basis = sha256_bytes(fp.read_bytes()), "MPD bytes as served"
-            vec.append({"vector_id": "c8:" + r["id"], "list": lst, "source": r["source"], "path": path,
+            vec.append({"vector_id": f"{tag}:" + r["id"], "list": lst, "source": r["source"], "path": path,
                         "segments": r["seg"], "modules": r["modules"].strip('"'), "sha256": digest, "hash_basis": basis})
-    C8.mkdir(parents=True, exist_ok=True)
-    write_if_changed(C8 / "coverage.csv", csv_text(cov, keep))
-    write_if_changed(C8 / "comparison.csv", csv_text(comp, list(comp[0])))
-    write_if_changed(C8 / "vectors.csv", csv_text(vec, list(vec[0])))
-    write_if_changed(C8 / "provenance.csv", csv_text(prov, list(prov[0])))
-    print(f"campaign 8 snapshot: {len(cov)} coverage rows, {len(comp)} comparison rows, {len(vec)} vectors")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    write_if_changed(out_dir / "coverage.csv", csv_text(cov, keep))
+    if comp:
+        write_if_changed(out_dir / "comparison.csv", csv_text(comp, list(comp[0])))
+    if vec:
+        write_if_changed(out_dir / "vectors.csv", csv_text(vec, list(vec[0])))
+    write_if_changed(out_dir / "provenance.csv", csv_text(prov, list(prov[0])))
+    print(f"campaign {campaign} snapshot ({out_dir.relative_to(ROOT)}): {len(cov)} coverage rows, "
+          f"{len(comp)} comparison rows, {len(vec)} vectors")
 
 
 # --------------------------------------------------------------------------- main
@@ -773,13 +799,20 @@ def generated(rows: list[dict]) -> dict[Path, str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["sync", "generate", "check", "import-campaign8"])
-    ap.add_argument("source", nargs="?", type=Path, help="campaign 8 validator-comparison folder (import-campaign8)")
+    ap.add_argument("command", choices=["sync", "generate", "check", "import-campaign8", "import-campaign"])
+    ap.add_argument("source", nargs="?", type=Path, help="validator-comparison folder (import commands)")
+    ap.add_argument("--campaign", type=int, help="campaign number (import-campaign; 9 or later)")
+    ap.add_argument("--commit", default=None, help="commit of the repository examples (import-campaign)")
     args = ap.parse_args(argv)
-    if args.command == "import-campaign8":
+    if args.command in ("import-campaign8", "import-campaign"):
         if not args.source:
-            ap.error("import-campaign8 needs the validator-comparison folder")
-        import_campaign8(args.source)
+            ap.error(f"{args.command} needs the validator-comparison folder")
+        if args.command == "import-campaign8":
+            import_campaign8(args.source)
+        else:
+            if not args.campaign or args.campaign <= 8:
+                ap.error("import-campaign needs --campaign 9 or later (use import-campaign8 for campaign 8)")
+            import_campaign8(args.source, args.campaign, args.commit or "HEAD")
         return 0
     rows = read_csv(CATALOGUE)
     req = load_requirements()
