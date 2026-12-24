@@ -1,29 +1,23 @@
 # Introduction # {#introduction}
 
-<div class="note" role="note">
-  <p><strong>Early draft — work in progress.</strong> This part is at a very early,
-  exploratory stage. The feature model, the taxonomy, the inventory tables, and the
-  tool/example lenses below are <em>preliminary placeholders</em> intended to
-  establish structure and to seed discussion. Nothing in this part is stable, complete,
-  or agreed. Feature names, groupings, granularity, references, and support claims are
-  expected to change substantially, and entries may be added, merged, split, or removed
-  without notice. Do not treat this part as an authoritative statement of DASH-IF
-  feature support or of IOPv5 scope.</p>
-</div>
+This part is informative. It answers one question that no other part answers: which
+DASH feature is supported by DASH-IF IOP v5, with which constraints and exceptions, and
+where the text that states them is. The requirements themselves are stated only in the
+owning parts; this part points to them by anchor and does not restate them.
 
-This part provides an editorial inventory of DASH interoperability features used across DASH-IF IOP v5.
+This version is the feature inventory review of the editor's candidate (editor
+direction A of 2026-12-24: "Review the Part 13 feature inventory comprehensively. Use it
+to reconcile supported DASH features, interoperability constraints, exceptions and
+coverage across the twelve parts"). It reviews the sources of Parts 1 to 12 at commit
+`bc76d78`. Where the editor directions move a topic to another part (for example the
+DASH-IF Timing Model into Part 2), the inventory keeps the anchor that exists at that
+commit and records the change in `docs/editor-candidate/handoff-p13.md`.
 
-The inventory is intended to connect feature definitions to:
-
-- the relevant IOPv5 parts;
-- DASH-IF-IOP extension specifications in [Dash-Industry-Forum/DASH-IF-IOP](https://github.com/Dash-Industry-Forum/DASH-IF-IOP);
-- MPD, inband, and HTTP signalling;
-- content offering requirements and recommendations;
-- client requirements and recommendations;
-- reference implementations and tools such as [dash.js](https://github.com/Dash-Industry-Forum/dash.js) and [livesim2](https://github.com/Dash-Industry-Forum/livesim2);
-- executable examples.
-
-This part is initially non-normative and editorial. It is expected to evolve as the feature taxonomy is reviewed by the DASH-IF community.
+The inventory uses the feature structure of the MPD schema of ISO/IEC 23009-1 (6th
+edition, 2026) as its backbone, and adds addressing modes, profiles, descriptor and event
+schemes, timing and low-latency features, CMAF media profiles, content protection and
+delivery features. No text of ISO/IEC 23009-1 is reproduced; clause numbers of ISO/IEC
+23009-1 are not given because they have not been checked against the 2026 edition.
 
 # Feature model # {#feature-model}
 
@@ -46,637 +40,224 @@ The inventory distinguishes three levels.
 
 <dl>
   <dt>Feature</dt>
-  <dd>A recognizable interoperability capability, such as Low-Latency Live DASH, MPD Patching, CMCD, Content Steering, Content Protection, Multi-Period, Multi-Audio, Text Tracks, Events, LCEVC, or Variable Substitution.</dd>
+  <dd>A recognizable interoperability capability, such as low-latency live services, Period connectivity, content protection or inband events.</dd>
 
   <dt>Sub-feature</dt>
-  <dd>A feature component with independent signalling or client behavior, such as ServiceDescription latency signalling, ProducerReferenceTime, Resync, SegmentTimeline addressing, CMCD header mode, ClearKey, WebVTT, MPD EventStream, or inband <code>emsg</code>.</dd>
+  <dd>A feature component with independent signalling or client behavior, such as a <b>UTCTiming</b> scheme, ProducerReferenceTime, the Resync element, a CMAF media profile or W3C Clear Key. Sub-features that a part constrains separately have their own record.</dd>
 
   <dt>Option</dt>
-  <dd>A parameterization of a feature or sub-feature, such as a specific target latency, chunk duration, codec, language, role, or DASH-IF-IOP extension mode.</dd>
+  <dd>A parameterization of a feature or sub-feature, such as a target latency, chunk duration, codec, language or role. Options have no record.</dd>
 </dl>
+
+## Record fields ## {#record-fields}
+
+Each record of [[#feature-inventory]] has these fields:
+
+<dl>
+  <dt>Feature ID</dt>
+  <dd>A stable identifier. Identifiers of the earlier seed are kept where the feature is the same (for example <code>dynamic-mpd-live</code>, <code>utc-timing</code>, <code>cmaf-chunked-delivery</code>). Each record has the anchor <code>feature-</code> followed by its identifier.</dd>
+
+  <dt>Status</dt>
+  <dd>The IOP v5 support status, see [[#support-status]].</dd>
+
+  <dt>Home</dt>
+  <dd>The owning part and the anchor of the clause that states the main constraints, or "none" if no part has text.</dd>
+
+  <dt>Constraints and exceptions</dt>
+  <dd>A short summary with the anchors of the clauses that state the constraints, and any exception, in particular the use of non-CMAF media.</dd>
+
+  <dt>Also in</dt>
+  <dd>Other clauses that mention or constrain the feature. They are found by a search of the built sources, so they show where a change of the feature has to be checked, not that the clause adds a requirement.</dd>
+
+  <dt>Part 12 checks</dt>
+  <dd>The number of checks of the Part 12 check catalogue (proposed statement identifiers) that test a requirement of the feature in Parts 2 to 4, with their coverage by the DASH-IF Conformance Software. The identifiers are in the review table.</dd>
+</dl>
+
+## Support status ## {#support-status}
+
+<table class="data" id="table-support-status">
+  <caption>Support status values.</caption>
+  <thead><tr><th>Status<th>Meaning
+  <tbody>
+    <tr><td>supported<td>IOP v5 uses the feature as ISO/IEC 23009-1 or the referenced specification defines it, with no or only general constraints.
+    <tr><td>constrained<td>IOP v5 permits the feature with restrictions or additions beyond ISO/IEC 23009-1.
+    <tr><td>excluded<td>IOP v5 forbids the feature, explicitly or by allowing only other options.
+    <tr><td>not addressed<td>No IOP v5 part has text on the feature. A client or service that uses it relies on ISO/IEC 23009-1 alone; interoperability is not described by DASH-IF.
+</table>
+
+## CMAF assumption ## {#cmaf-assumption}
+
+CMAF is the assumed media format of IOP v5, but it is not universally mandatory. CMAF
+container compliance is generally sufficient; media-specific constraints and explicitly
+identified media profile requirements still apply. Every feature that is used without
+CMAF, or with CMAF only in part, is listed in [[#cmaf-exceptions]] and marked in its
+record.
 
 # Feature sources # {#feature-sources}
 
-## IOPv5 parts ## {#iopv5-parts}
+## IOP v5 parts ## {#iopv5-parts}
 
-Features may be defined, constrained, or referenced by the following IOPv5 parts:
+Features are defined, constrained or referenced by the following parts. The scope column
+reflects the text of each part at the reviewed commit.
 
 <table class="data">
   <thead>
     <tr>
       <th>Part</th>
-      <th>Scope</th>
+      <th>Scope in the reviewed text</th>
+      <th>Homes</th>
     </tr>
   </thead>
   <tbody>
     <tr>
+      <td><a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html">Part 1 — Overview, Architecture and Interfaces</a></td>
+      <td>Architecture, HTTP protocol requirements, interoperability points, DASH-IF identifiers.</td>
+      <td>HTTP byte ranges and status handling, legacy interoperability points.</td>
+    </tr>
+    <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html">Part 2 — Core Principles and CMAF Mapping</a></td>
-      <td>Core DASH timing, addressing, CMAF mapping, UTCTiming, and MPD structure.</td>
+      <td>CMAF mapping, timing model, addressing modes, Period connectivity and splitting, static and dynamic services, clock synchronization, forbidden techniques.</td>
+      <td>The common technical reference; it is to take over the DASH-IF Timing Model (direction A).</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part03-on-demand.html">Part 3 — On-demand Services</a></td>
-      <td>On-demand service features and content offering constraints.</td>
+      <td>Static MPDs, on-demand profiles, mixed on-demand content.</td>
+      <td>On-demand profiles; DASH-IF On-Demand and Mixed On-Demand identifiers.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4 — Live and Low-Latency Services</a></td>
-      <td>Dynamic MPDs, live timing, low-latency live, availability timing, ServiceDescription, and related client behavior.</td>
+      <td>Dynamic MPDs, availability, time shift buffer, MPD updates, end of live, low-latency service offering and client.</td>
+      <td>Live-specific and low-latency provisions.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part05-ad-insertion.html">Part 5 — Ad Insertion and Content Replacement</a></td>
-      <td>Period-based ad insertion, SGAI, SSAI, ad signalling, and content replacement.</td>
+      <td>Ad insertion architecture and interfaces, ad content format, MPD proxy operation.</td>
+      <td>Server-side ad insertion, ad content profile, AssetIdentifier.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part06-content-protection.html">Part 6 — Content Protection and Security</a></td>
-      <td>ContentProtection signalling, CENC, key rotation, Enhanced Clear Key, and security guidance.</td>
+      <td>Common Encryption in CMAF, MPD signalling of DRM systems, Clear Key, key rotation, HTTPS, ECCP.</td>
+      <td>All content protection features.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part07-video.html">Part 7 — Video</a></td>
-      <td>Video profiles, codec signalling, representation constraints, and DASH/CMAF video interoperability.</td>
+      <td>Video tracks and switching sets, video signalling, HDR metadata, LCEVC.</td>
+      <td>Video media profiles and descriptors.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part08-audio.html">Part 8 — Audio</a></td>
-      <td>Audio profiles, multi-audio, language, role, accessibility, and channel signalling.</td>
+      <td>Audio CMAF media profiles, audio signalling, NGA Preselections.</td>
+      <td>Audio media profiles, Preselections.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part09-text.html">Part 9 — Text</a></td>
-      <td>Subtitles, captions, WebVTT, IMSC/TTML, and related text-track signalling.</td>
+      <td>Text CMAF media profiles, captions in video.</td>
+      <td>IMSC1, WebVTT, CTA-608/708.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html">Part 10 — Events</a></td>
-      <td>MPD events, inband events, timed metadata, and application event handling.</td>
+      <td>MPD and inband events, timed metadata, client processing.</td>
+      <td>Event features and DASH event schemes.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html">Part 11 — Additional Functionalities</a></td>
-      <td>Thumbnails, query/token mechanisms, metadata tracks, and additional feature areas.</td>
+      <td>Placeholders for trick modes, thumbnail tracks, specific metadata tracks.</td>
+      <td>No substantive text yet.</td>
     </tr>
     <tr>
       <td><a href="https://dashif.org/Guidelines/iop-v5/part12-conformance-reference-tools.html">Part 12 — Conformance and Reference Tools</a></td>
-      <td>Validator, dash.js, livesim2, reference assets, and conformance interpretation.</td>
+      <td>Conformance interpretation, check classes and catalogue, reference tools.</td>
+      <td>No feature; checks for the features of Parts 2 to 5, 7, 8 and 9.</td>
     </tr>
   </tbody>
 </table>
 
 ## DASH-IF-IOP extension specifications ## {#dash-if-iop-extensions}
 
-Some features are currently defined as standalone DASH-IF-IOP extension specifications. Until those features are incorporated or profiled directly in IOPv5, this inventory references the corresponding folders in [Dash-Industry-Forum/DASH-IF-IOP](https://github.com/Dash-Industry-Forum/DASH-IF-IOP).
+Some features are defined as standalone extension specifications in
+[Dash-Industry-Forum/DASH-IF-IOP](https://github.com/Dash-Industry-Forum/DASH-IF-IOP). The
+table gives their status in IOP v5.
 
 <table class="data">
   <thead>
     <tr>
       <th>DASH-IF-IOP folder</th>
-      <th>Feature inventory candidate</th>
+      <th>Feature</th>
+      <th>Inventory record</th>
+      <th>IOP v5 status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/cmcd"><code>specs/cmcd</code></a></td>
       <td>Common Media Client Data (CMCD).</td>
+      <td><a href="#feature-cmcd"><code>cmcd</code></a></td>
+      <td>No IOP v5 text.</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/content-steering"><code>specs/content-steering</code></a></td>
       <td>Content Steering.</td>
+      <td><a href="#feature-content-steering"><code>content-steering</code></a></td>
+      <td>No IOP v5 text.</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/l3d"><code>specs/l3d</code></a></td>
-      <td>L3D-related distribution feature, pending closer mapping.</td>
+      <td>Fast tune-in for low-latency services (L3D).</td>
+      <td><a href="#feature-fast-switching"><code>fast-switching</code></a></td>
+      <td>Placeholder in Part 4.</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/lc-evc"><code>specs/lc-evc</code></a></td>
       <td>MPEG-5 Part 2 LCEVC carriage.</td>
+      <td><a href="#feature-lcevc"><code>lcevc</code></a></td>
+      <td>Incorporated in Part 7.</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/live2vod"><code>specs/live2vod</code></a></td>
-      <td>Live-to-VoD transition.</td>
+      <td>Conversion of live services to VoD (pre-published).</td>
+      <td><a href="#feature-live-to-vod"><code>live-to-vod</code></a></td>
+      <td>To be incorporated in Parts 2, 3 and 4 (direction C); a short statement is in Part 4.</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/mpd-patch"><code>specs/mpd-patch</code></a></td>
       <td>MPD Patching.</td>
+      <td><a href="#feature-mpd-patching"><code>mpd-patching</code></a></td>
+      <td>No IOP v5 text.</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/varsub"><code>specs/varsub</code></a></td>
       <td>MPD Variable Substitution.</td>
+      <td><a href="#feature-varsub"><code>varsub</code></a></td>
+      <td>No IOP v5 text.</td>
     </tr>
   </tbody>
 </table>
 
-## dash.js perspective ## {#dashjs-perspective}
+## Reference tools ## {#reference-tools}
 
-The [dash.js sample catalog](https://reference.dashif.org/dash.js/latest/samples/) provides a client-oriented view of feature support. The inventory uses dash.js as a support lens for:
+The [dash.js sample catalog](https://reference.dashif.org/dash.js/latest/samples/) and the
+[livesim2](https://github.com/Dash-Industry-Forum/livesim2) live source simulator are used
+as support lenses, not as feature definitions. The lens of the records of the earlier
+seed is kept below; it has not been checked against the current tool versions.
 
-- client implementation status;
-- relevant player settings and APIs;
-- sample availability;
-- player-observable behavior;
-- features requiring a custom application rather than only the reference player.
-
-Major dash.js sample areas include live playback, low latency, ABR, buffering, DRM, multi-period playback, subtitles and captions, multi-audio, thumbnails, audio-only playback, SCTE/emsg events, CMCD, MPD patching, MediaCapabilities filtering, MPD anchors, and LCEVC.
-
-## livesim2 perspective ## {#livesim2-perspective}
-
-The [livesim2](https://github.com/Dash-Industry-Forum/livesim2) live source simulator provides a content/offering-oriented view of feature support. The inventory uses livesim2 as a support lens for:
-
-- generated MPDs;
-- URL-parameter-controlled feature combinations;
-- live and low-latency test streams;
-- SegmentTemplate and SegmentTimeline modes;
-- generated subtitles;
-- UTC timing;
-- CMAF chunking and ingest-related behavior.
-
-# Initial feature inventory # {#initial-feature-inventory}
-
-The machine-readable source for the seed inventory is maintained at:
-
-[`rag/features/feature-inventory.yaml`](https://github.com/Dash-Industry-Forum/IOPv5/blob/tstockhammer-rag-workflow/rag/features/feature-inventory.yaml)
-
-The current seed is intentionally incomplete. It is included here to establish the publication structure and to support review of feature granularity.
-
-<table class="data">
-  <thead>
-    <tr>
-      <th>Feature ID</th>
-      <th>Feature</th>
-      <th>Category</th>
-      <th>IOPv5 reference</th>
-      <th>DASH-IF-IOP reference</th>
-      <th>Current tool/example lens</th>
-    </tr>
-  </thead>
+<table class="data" id="table-tool-lens">
+  <caption>Reference-tool lens of the seed records.</caption>
+  <thead><tr><th>Inventory record<th>dash.js and livesim2 lens
   <tbody>
-    <tr>
-      <td><code>dynamic-mpd-live</code></td>
-      <td>Dynamic MPD / Live DASH</td>
-      <td>Live</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4</a></td>
-      <td>—</td>
-      <td>dash.js Live samples; livesim2 dynamic live streams.</td>
-    </tr>
-    <tr>
-      <td><code>segmenttemplate-number</code></td>
-      <td>SegmentTemplate Number Addressing</td>
-      <td>Core</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html">Part 2</a></td>
-      <td>—</td>
-      <td>livesim2 default addressing mode.</td>
-    </tr>
-    <tr>
-      <td><code>segmenttimeline-time</code></td>
-      <td>SegmentTimeline Time Addressing</td>
-      <td>Core</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html">Part 2</a></td>
-      <td>—</td>
-      <td>livesim2 <code>segtimeline_1</code>; executable Part 4 example.</td>
-    </tr>
-    <tr>
-      <td><code>utc-timing</code></td>
-      <td>UTCTiming</td>
-      <td>Core</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html">Part 2</a>, <a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4</a></td>
-      <td>—</td>
-      <td>livesim2 <code>utc_direct</code>; executable Part 4 example.</td>
-    </tr>
-    <tr>
-      <td><code>availability-time-offset</code></td>
-      <td>Availability Time Offset</td>
-      <td>Live</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4</a></td>
-      <td>—</td>
-      <td>dash.js Live sample; livesim2 <code>ato</code>; executable Part 4 examples.</td>
-    </tr>
-    <tr>
-      <td><code>low-latency-live</code></td>
-      <td>Low-Latency Live DASH</td>
-      <td>Low latency</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4</a></td>
-      <td>—</td>
-      <td>dash.js low-latency test player; livesim2 <code>chunkdur</code>, <code>ato</code>, <code>ltgt</code>.</td>
-    </tr>
-    <tr>
-      <td><code>service-description-latency</code></td>
-      <td>ServiceDescription Latency Signalling</td>
-      <td>Low latency</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4</a></td>
-      <td>—</td>
-      <td>dash.js ServiceDescription settings; livesim2 <code>ltgt</code>.</td>
-    </tr>
-    <tr>
-      <td><code>cmaf-chunked-delivery</code></td>
-      <td>CMAF Chunked Delivery</td>
-      <td>Low latency</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4</a></td>
-      <td>—</td>
-      <td>dash.js low-latency playback; livesim2 <code>chunkdur</code>.</td>
-    </tr>
-    <tr>
-      <td><code>mpd-patching</code></td>
-      <td>MPD Patching</td>
-      <td>Live</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html">Part 4</a></td>
-      <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/mpd-patch"><code>specs/mpd-patch</code></a></td>
-      <td>dash.js MPD patching sample.</td>
-    </tr>
-    <tr>
-      <td><code>cmcd</code></td>
-      <td>Common Media Client Data</td>
-      <td>Reporting</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part12-conformance-reference-tools.html">Part 12</a></td>
-      <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/cmcd"><code>specs/cmcd</code></a></td>
-      <td>dash.js CMCD samples; HTTP request observability.</td>
-    </tr>
-    <tr>
-      <td><code>content-steering</code></td>
-      <td>Content Steering</td>
-      <td>Delivery</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part12-conformance-reference-tools.html">Part 12</a></td>
-      <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/content-steering"><code>specs/content-steering</code></a></td>
-      <td>dash.js Content Steering support.</td>
-    </tr>
-    <tr>
-      <td><code>content-protection</code></td>
-      <td>Content Protection</td>
-      <td>Protection</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part06-content-protection.html">Part 6</a></td>
-      <td>—</td>
-      <td>dash.js DRM samples; browser/CDM dependent.</td>
-    </tr>
-    <tr>
-      <td><code>text-tracks</code></td>
-      <td>Text Tracks</td>
-      <td>Media</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part09-text.html">Part 9</a></td>
-      <td>—</td>
-      <td>dash.js subtitle/caption samples; livesim2 generated time subtitles.</td>
-    </tr>
-    <tr>
-      <td><code>multi-audio</code></td>
-      <td>Multi-Audio</td>
-      <td>Media</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part08-audio.html">Part 8</a></td>
-      <td>—</td>
-      <td>dash.js multi-audio samples; source asset dependent in livesim2.</td>
-    </tr>
-    <tr>
-      <td><code>inband-emsg-events</code></td>
-      <td>Inband <code>emsg</code> Events</td>
-      <td>Events</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html">Part 10</a>, <a href="https://dashif.org/Guidelines/iop-v5/part05-ad-insertion.html">Part 5</a></td>
-      <td>—</td>
-      <td>dash.js SCTE/emsg sample; usually requires app event handling.</td>
-    </tr>
-    <tr>
-      <td><code>lcevc</code></td>
-      <td>MPEG-5 Part 2 LCEVC Carriage</td>
-      <td>Video</td>
-      <td><a href="https://dashif.org/Guidelines/iop-v5/part07-video.html">Part 7</a></td>
-      <td><a href="https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs/lc-evc"><code>specs/lc-evc</code></a></td>
-      <td>dash.js LCEVC sample; requires LCEVC-capable pipeline.</td>
-    </tr>
-  </tbody>
+    <tr><td><a href="#feature-dynamic-mpd-live"><code>dynamic-mpd-live</code></a><td>dash.js Live samples; livesim2 dynamic live streams.
+    <tr><td><a href="#feature-simple-addressing"><code>simple-addressing</code></a> (seed <code>segmenttemplate-number</code>)<td>livesim2 default addressing mode.
+    <tr><td><a href="#feature-explicit-addressing"><code>explicit-addressing</code></a> (seed <code>segmenttimeline-time</code>)<td>livesim2 <code>segtimeline_1</code>; executable Part 4 example.
+    <tr><td><a href="#feature-utc-timing"><code>utc-timing</code></a><td>livesim2 <code>utc_direct</code>; executable Part 4 example.
+    <tr><td><a href="#feature-availability-time-offset"><code>availability-time-offset</code></a><td>dash.js Live sample; livesim2 <code>ato</code>; executable Part 4 examples.
+    <tr><td><a href="#feature-low-latency-live"><code>low-latency-live</code></a><td>dash.js low-latency test player; livesim2 <code>chunkdur</code>, <code>ato</code>, <code>ltgt</code>.
+    <tr><td><a href="#feature-service-description-latency"><code>service-description-latency</code></a><td>dash.js ServiceDescription settings; livesim2 <code>ltgt</code>.
+    <tr><td><a href="#feature-cmaf-chunked-delivery"><code>cmaf-chunked-delivery</code></a><td>dash.js low-latency playback; livesim2 <code>chunkdur</code>.
+    <tr><td><a href="#feature-mpd-patching"><code>mpd-patching</code></a><td>dash.js MPD patching sample.
+    <tr><td><a href="#feature-cmcd"><code>cmcd</code></a><td>dash.js CMCD samples; HTTP request observability.
+    <tr><td><a href="#feature-content-steering"><code>content-steering</code></a><td>dash.js Content Steering support.
+    <tr><td><a href="#feature-content-protection"><code>content-protection</code></a><td>dash.js DRM samples; browser and CDM dependent.
+    <tr><td><a href="#feature-text-imsc1"><code>text-imsc1</code></a>, <a href="#feature-text-webvtt"><code>text-webvtt</code></a> (seed <code>text-tracks</code>)<td>dash.js subtitle and caption samples; livesim2 generated time subtitles.
+    <tr><td><a href="#feature-multi-audio"><code>multi-audio</code></a><td>dash.js multi-audio samples; source asset dependent in livesim2.
+    <tr><td><a href="#feature-inband-emsg-events"><code>inband-emsg-events</code></a><td>dash.js SCTE and emsg sample; usually requires application event handling.
+    <tr><td><a href="#feature-lcevc"><code>lcevc</code></a><td>dash.js LCEVC sample; requires an LCEVC-capable pipeline.
 </table>
-
-# Executable examples # {#executable-examples}
-
-Executable examples are maintained separately from feature definitions and point back to the features they cover.
-
-The current example registry is maintained at:
-
-[`tests/executable-examples.yaml`](https://github.com/Dash-Industry-Forum/IOPv5/blob/tstockhammer-rag-workflow/tests/executable-examples.yaml)
-
-The initial examples focus on Part 4 low-latency livesim2 streams.
-
-<table class="data">
-  <thead>
-    <tr>
-      <th>Example ID</th>
-      <th>Covered feature IDs</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>part04-ll-basic</code></td>
-      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code></td>
-    </tr>
-    <tr>
-      <td><code>part04-ll-ultra</code></td>
-      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code></td>
-    </tr>
-    <tr>
-      <td><code>part04-ll-segtimeline</code></td>
-      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code>, <code>segmenttimeline-time</code></td>
-    </tr>
-    <tr>
-      <td><code>part04-ll-utc</code></td>
-      <td><code>dynamic-mpd-live</code>, <code>low-latency-live</code>, <code>service-description-latency</code>, <code>cmaf-chunked-delivery</code>, <code>availability-time-offset</code>, <code>utc-timing</code></td>
-    </tr>
-  </tbody>
-</table>
-
-# Maintenance workflow # {#maintenance-workflow}
-
-The feature inventory is maintained editorially using the following workflow:
-
-1. Add or update feature records in `rag/features/feature-inventory.yaml`.
-2. Link executable examples to feature IDs using `covers_features`.
-3. Use dash.js and livesim2 references as support lenses rather than as normative feature definitions.
-4. Reference DASH-IF-IOP extension folders until the corresponding functionality is incorporated into IOPv5 text.
-5. Periodically regenerate or update the published Part 13 summary from the machine-readable registry.
-
-The dash.js sample catalog can be normalized using:
-
-```bash
-python tools/features/extract_dashjs_samples.py
-```
-
-The executable example registry can be URL-validated using:
-
-```bash
-python tools/validation/check_executable_examples.py rag/examples/executable-examples.yaml
-```
-
-# Related feature-review activities # {#related-feature-reviews}
-
-Feature inventories and feature-selection reviews are being carried out in other
-organizations as well. These are valuable inputs for scoping Part 13 and for deciding
-which DASH features are relevant for interoperable deployment. They are summarized here
-as editorial context only; none of the assessments below are DASH-IF positions.
-
-## DVB feature review of MPEG DASH editions ## {#dvb-feature-review}
-
-DVB has begun a systematic review of what has been added to MPEG DASH (ISO/IEC 23009-1)
-from the 3rd edition onward, with the aim of deciding which additions are relevant for
-DVB-DASH. This is directly useful for Part 13 because it frames each DASH feature in
-terms of concrete use cases, HLS equivalence, reference-tool support, and deployment
-relevance.
-
-Key observations from the DVB review that are relevant to this inventory:
-
-- ISO withdraws older DASH editions when a new one is published (e.g. the 4th edition
-    was withdrawn when the 5th was published), which complicates stable referencing and
-    argues for a curated, editorially-maintained feature view such as Part 13.
-- Investment in reference tools and unit tests for additions after the 3rd edition is
-    still limited, so tool/example support is an important dimension when assessing a
-    feature's readiness.
-- Each added feature is best characterized by: a short summary, a use case or scenario,
-    an HLS equivalent (if any), the relevant DASH clause references, the closest existing
-    DVB-DASH functionality, and open-source support status (dash.js, livesim2, Shaka,
-    hls.js, and others).
-
-The following table summarizes DASH features highlighted by the DVB review, grouped by
-the edition in which they were introduced. The "DVB relevance" column reflects the DVB
-review's own preliminary assessment and is included here purely as external context.
-
-<table class="data">
-  <thead>
-    <tr>
-      <th>Feature / clause</th>
-      <th>Introduced</th>
-      <th>Summary</th>
-      <th>DVB relevance (per DVB review)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Producer Reference Time (5.12)</td>
-      <td>4th edition</td>
-      <td>Signalling and mapping of media time to wall-clock time, including capture/encoding context.</td>
-      <td>Relevant</td>
-    </tr>
-    <tr>
-      <td>Leap seconds (5.13)</td>
-      <td>4th edition</td>
-      <td>Support for client timing calculations when leap seconds occur.</td>
-      <td>Relevant</td>
-    </tr>
-    <tr>
-      <td>Service Description (Annex K)</td>
-      <td>4th edition</td>
-      <td>Provider signalling on how a service is expected to be consumed.</td>
-      <td>Relevant</td>
-    </tr>
-    <tr>
-      <td>Missing Content Segment (6.2.6)</td>
-      <td>4th edition</td>
-      <td>Signals that content is missing while conveying the media duration of the gap.</td>
-      <td>Probably (live)</td>
-    </tr>
-    <tr>
-      <td>Location and reference resolution (Annex A.11)</td>
-      <td>4th edition</td>
-      <td>Consistent URL/reference resolution for MPD updates, segments, and other MPD resources.</td>
-      <td>Probably</td>
-    </tr>
-    <tr>
-      <td>Failover Content Signalling (5.3.9.7/5.3.9.8)</td>
-      <td>4th edition</td>
-      <td>Offering failover content in place of properly-encoded main content on ingest/encoding errors.</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>Initialization Set / Group / Presentation (5.3.12)</td>
-      <td>4th edition</td>
-      <td>Simplifies playback across Period boundaries.</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>Resynchronization (5.3.13, 6.3.2.5, Annex A.12)</td>
-      <td>5th edition</td>
-      <td>In-segment resynchronization and early access; fast tune-in, loss recovery, seek accuracy.</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>MPD Patch framework (5.15)</td>
-      <td>5th edition</td>
-      <td>Transmit only changed parts of a dynamic MPD to reduce bandwidth/processing overhead.</td>
-      <td>Perhaps (currently recommended against in DVB)</td>
-    </tr>
-    <tr>
-      <td>DASH profile for CMAF content (8.12)</td>
-      <td>5th edition</td>
-      <td>Prescriptive mapping of CMAF structures/timelines to DASH.</td>
-      <td>Partial</td>
-    </tr>
-    <tr>
-      <td>Output protection / robustness signalling (5.8.4.12, 5.8.5.14)</td>
-      <td>5th edition</td>
-      <td>Efficient content-protection signalling, robustness levels, and HDCP output-protection descriptor.</td>
-      <td>Relevant</td>
-    </tr>
-    <tr>
-      <td>Event/timed-metadata client reference model (Annex A.13)</td>
-      <td>5th edition</td>
-      <td>Timing and processing model for MPD/inband event streams and timed metadata tracks.</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>Variable bitrate bandwidth signalling (5.3.5.6)</td>
-      <td>5th edition</td>
-      <td>More flexible bandwidth signalling for VBR encoding.</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>Alternative Media Presentation (5.16, 8.14, Annex A.14) and Media Presentation Insertion events</td>
-      <td>6th edition</td>
-      <td>Switching between main and alternative presentations (e.g. preroll/midroll ads, blackouts); enables SGAI.</td>
-      <td>Not yet; potential broadband ad-insertion alternative</td>
-    </tr>
-    <tr>
-      <td>Content Steering (K.3.6)</td>
-      <td>6th edition</td>
-      <td>Interoperable server-centric multi-CDN steering (HLS-equivalent exists).</td>
-      <td>Overlaps with DVB multiple BaseURLs (client-centric)</td>
-    </tr>
-    <tr>
-      <td>Enhanced segment sequences / fast tune-in (5.3.5.7, 5.3.9.7, "L3D")</td>
-      <td>6th edition</td>
-      <td>Faster time-to-first-video on join; relevant for ultra-low-latency services.</td>
-      <td>Relevant</td>
-    </tr>
-    <tr>
-      <td>Segment duration patterns (5.3.9.6.5)</td>
-      <td>6th edition</td>
-      <td>Compact MPDs for fractional frame rates and when audio/video durations differ.</td>
-      <td>Relevant outside 50 Hz markets</td>
-    </tr>
-    <tr>
-      <td>CMCD reporting via service description (K.3.7)</td>
-      <td>6th edition</td>
-      <td>In-manifest CMCD (v1) configuration without a bespoke application.</td>
-      <td>Relevant (relates to DVB metrics)</td>
-    </tr>
-    <tr>
-      <td>Event and playback restrictions via service description (K.3.8)</td>
-      <td>6th edition</td>
-      <td>Signals ff/seek restrictions (e.g. no skipping during ads).</td>
-      <td>Relevant for ad insertion</td>
-    </tr>
-    <tr>
-      <td>Improved query parameters and header extensions (Annex I.3.6, I.4)</td>
-      <td>6th edition</td>
-      <td>Token pass-through and richer URL parameterization; CDN authorization tokens.</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>Addressable Resource Index (ARI) Tracks (Annex M)</td>
-      <td>6th edition</td>
-      <td>Exact quality/bitrate and inband-message presence for segments/chunks.</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>Alternative codecs via preselection (G.30)</td>
-      <td>6th edition</td>
-      <td>A track decodable by more than one codec (e.g. HEVC / MV-HEVC / LCEVC).</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>Nonlinear playback / interactive storylines (Annex L)</td>
-      <td>6th edition</td>
-      <td>User-driven nonlinear Period selection (Bandersnatch-style experiences).</td>
-      <td>Not relevant to DVB (app-level)</td>
-    </tr>
-    <tr>
-      <td>Multi-key encryption (G.25)</td>
-      <td>6th edition</td>
-      <td>Different keys across CMAF-aligned switching sets (e.g. HD vs UHD).</td>
-      <td>Uncertain</td>
-    </tr>
-    <tr>
-      <td>ISO BMFF Advanced Linear / List / Single-Period Static profiles (8.13–8.15)</td>
-      <td>5th/6th edition</td>
-      <td>Profiles for long-running linear content and imported/list MPDs supporting SGAI and blackouts.</td>
-      <td>Potential input for feature selection</td>
-    </tr>
-  </tbody>
-</table>
-
-Additional editorial context from the DVB review:
-
-- <strong>MPD Chaining (5.11)</strong> and <strong>Flexible Insertion of URL Parameters
-    (Annex I)</strong> were noted as, respectively, largely unused and only beginning to
-    see adoption; Annex I is relevant for CDN authorization tokens (e.g. Common Access
-    Token) and has partial dash.js support.
-- The DVB review draws on the DASH-IF April 2024 special presentation on the 6th edition
-    ([SpecialPresentation-6thEdition.pdf](https://github.com/Dash-Industry-Forum/Dash-Industry-Forum.github.io/files/14887658/SpecialPresentation-6thEdition.pdf))
-    as background material.
-
-## DASH core feature timeline (ISO/IEC 23009-1 editions) ## {#dash-core-feature-timeline}
-
-This subsection lists DASH features by the first edition of ISO/IEC 23009-1 whose
-published MPD schema contains them, up to ISO/IEC 23009-1:2026 (6th edition). "Schema" in the last column
-means that the edition was checked against the MPD schemas that MPEG publishes for each
-edition ([DASHSchema](https://github.com/MPEGGroup/DASHSchema)); "via 2nd Amd 1" means
-that an amendment added the feature before that edition. The schemas are not the edition
-texts, which have not been checked, and no clause numbers are given. The element and
-attribute lists are in
-`rag/features/feature-inventory.yaml`.
-
-<table class="data">
-  <thead>
-    <tr>
-      <th>Feature ID</th>
-      <th>Feature</th>
-      <th>Edition introduced</th>
-      <th>Checked</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td><code>utc-timing</code></td><td>UTCTiming</td><td>3rd</td><td>Schema; via 2nd Amd 1</td></tr>
-    <tr><td><code>preselections</code></td><td>Preselections</td><td>3rd</td><td>Schema</td></tr>
-    <tr><td><code>random-access-signalling</code></td><td>RandomAccess signalling</td><td>3rd</td><td>Schema</td></tr>
-    <tr><td><code>switching-signalling</code></td><td>Switching signalling</td><td>3rd</td><td>Schema</td></tr>
-    <tr><td><code>labels-group-labels</code></td><td>Labels and Group Labels</td><td>3rd</td><td>Schema</td></tr>
-    <tr><td><code>service-description</code></td><td>Service Description</td><td>4th</td><td>Schema</td></tr>
-    <tr><td><code>initialization-set-group-presentation</code></td><td>Initialization Set / Group / Presentation</td><td>4th</td><td>Schema</td></tr>
-    <tr><td><code>producer-reference-time</code></td><td>Producer Reference Time</td><td>4th</td><td>Schema</td></tr>
-    <tr><td><code>leap-seconds</code></td><td>Leap seconds</td><td>4th</td><td>Schema</td></tr>
-    <tr><td><code>content-popularity-rate</code></td><td>Content Popularity Rate</td><td>4th</td><td>Schema</td></tr>
-    <tr><td><code>failover-content</code></td><td>Failover Content Signalling</td><td>4th</td><td>Schema</td></tr>
-    <tr><td><code>availability-time-offset</code></td><td>Availability Time Offset</td><td>2nd/4th</td><td>Schema: 2nd. "4th" not checked</td></tr>
-    <tr><td><code>mpd-content-protection</code></td><td>MPD/Period-level ContentProtection</td><td>5th</td><td>Schema</td></tr>
-    <tr><td><code>mpd-patching</code></td><td>MPD Patching</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
-    <tr><td><code>resync</code></td><td>Resynchronization</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
-    <tr><td><code>extended-bandwidth</code></td><td>Extended / variable bitrate bandwidth signalling</td><td>5th</td><td>Schema</td></tr>
-    <tr><td><code>output-protection</code></td><td>Output protection + robustness</td><td>5th</td><td>Schema; via 4th Amd 1</td></tr>
-    <tr><td><code>container-profiles</code></td><td>Container profile signalling</td><td>5th</td><td>Schema</td></tr>
-    <tr><td><code>content-steering</code></td><td>Content Steering</td><td>6th</td><td>Schema</td></tr>
-    <tr><td><code>segment-sequences</code></td><td>Segment Sequences</td><td>6th</td><td>Schema</td></tr>
-    <tr><td><code>duration-patterns</code></td><td>Duration Patterns</td><td>6th</td><td>Schema</td></tr>
-    <tr><td><code>cmcd-reporting</code></td><td>CMCD reporting via Service Description</td><td>6th</td><td>Schema</td></tr>
-    <tr><td><code>playback-restrictions</code></td><td>Event &amp; playback restrictions</td><td>6th</td><td>Schema</td></tr>
-    <tr><td><code>request-params</code></td><td>Improved query parameters / header extensions</td><td>6th</td><td>Schema</td></tr>
-    <tr><td><code>alternative-media-presentation</code></td><td>Alternative Media Presentations + insertion/replacement events</td><td>6th</td><td>Schema</td></tr>
-    <tr><td><code>supplementary-video</code></td><td>Supplementary video services + descriptor</td><td>5th/6th</td><td>Not checked</td></tr>
-    <tr><td><code>edrap-esr</code></td><td>Main and External Stream Representations (EDRAP/ESR)</td><td>6th</td><td>Not checked</td></tr>
-  </tbody>
-</table>
-
-<div class="note" role="note">
-  <p>This timeline is preliminary: rows marked "Not checked" have no evidence in the
-  schemas, and no row was checked against the edition texts. Segment-format and profile
-  additions (for example the ISO BMFF Advanced Linear, List, and Single-Period Static
-  profiles), Addressable Resource Index (ARI) tracks, nonlinear playback, and multi-key
-  encryption are not in this table; they are tracked through the DVB feature review
-  above.</p>
-</div>
-
-## Features beyond IOPv5 ## {#features-beyond-iopv5}
-
-A separate, longer-term "features beyond IOPv5" exploration collects candidate features
-and technologies that are not (yet) in scope for IOPv5 but may become relevant in future
-guidelines. It is maintained as a living document:
-
-- [Features beyond IOPv5 (Google Doc)](https://docs.google.com/document/d/1x5CPEG0KYp20U84PEvcnonkHbVr4OUMAhcBc9IOotkU/edit?usp=sharing)
-
-<div class="note" role="note">
-  <p>The "features beyond IOPv5" document has not been updated recently, so some entries
-  may be stale. It is nonetheless a useful source of candidate features and open
-  questions when extending this inventory.</p>
-</div>
-
-# Open editorial issues # {#open-editorial-issues}
-
-The following issues require review:
-
-- Whether DASH-IF-IOP extensions should remain external references or become IOPv5 feature definitions.
-- Whether feature granularity should be finer for codec, DRM, audio, and text options.
-- Whether Part 13 should eventually become a generated document from `rag/features/feature-inventory.yaml`.
-- Which features require conformance validator checks, executable examples, or custom test applications.
