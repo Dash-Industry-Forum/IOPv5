@@ -131,7 +131,7 @@ For the purposes of the present document, the following abbreviations apply:
 
 All video tracks <span class=modal-keyword>should</span> conform to CMAF Media Profiles, as outlined in draft DASH-IF v5.0.0, Part 2 [[!DASHIF-IOP5_2]]. DASH-IF IOPs do not require support for any specific codecs, but rather permits to add different codecs as long as they are addressing basic CMAF media profile related requirements. Codecs validated to fulfill these requirements are documented in the online DASH-IF specification repository found here: [https://dashif.org/codecs/video/](https://dashif.org/codecs/video/) including the Media profile name, the CMAF brand, a reference to the relevant specifications, a recommended <code>`@codecs`</code> parameter and any additional information.
 
-Additional non-CMAF video profiles can be found in DASH-IF IOP v4.3 [[DASHIF-IOP4_3]].
+Non-CMAF video profiles, such as those of DASH-IF IOP v4.3 [[DASHIF-IOP4_3]], are not part of the present document.
 
 # Mapping to delivery # {#mapping-to-delivery}
 
@@ -581,5 +581,12 @@ See [https://github.com/orgs/Dash-Industry-Forum/projects/33](https://github.com
           <li>series name “IOP v5” in the introduction (issue #114),
           <li>“DASH-IF” instead of “ETSI” in the note on hyperlinks in clause 2,
           <li>bibliography data: “Versatile” in the VVC title, H.274 edition date
+        </ul>
+    <tr>
+      <td>(candidate)
+      <td>5.1.1-draft.2
+      <td>As 5.1.1-draft.1, and (candidate, not approved):
+        <ul>
+          <li>clause 4: the sentence on the non-CMAF video profiles of IOP v4.3 now says, as the scope does, that they are not part of the present document
         </ul>
 </table>

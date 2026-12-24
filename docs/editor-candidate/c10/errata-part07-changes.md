@@ -1,0 +1,7 @@
+# Part 7 candidate 5.1.1-draft.2: editorial change list (addition to 5.1.1-draft.1)
+
+Branch maintenance/part07-5.1.1-candidate. 5.1.1-draft.1 (commit e42111d, not approved) holds the corrections listed in its commit message: four of the seven clause-reference cases of issue #111, 'Void.' (#113), 'IOP v5' (#114), 'DASH-IF' for 'ETSI', and two bibliography data fixes. 5.1.1-draft.2 adds the row below. No requirement text and no modal keyword is changed. Not approved, not published.
+
+| ID | Location | Kind | Old text | New text | Justification | Source evidence |
+|---|---|---|---|---|---|---|
+| E-P7-1 | 4 CMAF Media Profiles, last paragraph | informative pointer contradicting the scope | `Additional non-CMAF video profiles can be found in DASH-IF IOP v4.3 [[DASHIF-IOP4_3]].` | `Non-CMAF video profiles, such as those of DASH-IF IOP v4.3 [[DASHIF-IOP4_3]], are not part of the present document.` | The informative sentence reads as if the v4.3 non-CMAF profiles were an addition to Part 7, while the scope of the same document says that it 'does not contain non-CMAF profiles'; IOP v5 Part 2 lists them as excluded (cmaf-video-profiles). The new sentence says what the scope says and keeps the pointer to v4.3. No requirement and no modal keyword changes; the 'should' of the first paragraph of clause 4 is not touched. | Part 7 v5.1.0 scope and clause 4 (PDF p.5 and p.8); OPEN-QUESTIONS section 4 (settled: 'Part 7 erratum E-P7-1', Direction A); feature-inventory-review 3.3 (cmaf-video-profiles). |
