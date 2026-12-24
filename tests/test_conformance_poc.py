@@ -70,21 +70,31 @@ class Vectors(unittest.TestCase):
                     self.assertEqual({"error": "fail", "warning": "warn"}.get(r["severity"], "observation"),
                                      r["outcome"], r)
 
+    def test_experimental_never_fails(self):
+        st = {"class": "experimental", "severity": "error"}
+        self.assertEqual("observation", chk.outcome_of(st, False))
+        self.assertEqual("observation", chk.outcome_of({"class": "agreed", "severity": "permission"}, False))
+        self.assertEqual("warn", chk.outcome_of({"class": "editor-resolved", "severity": "warning"}, False))
+
     def test_retired_statements_are_not_run(self):
-        retired = {s for s, st in chk.load_statements().items() if st["state"] == "retired"}
-        self.assertTrue(retired)
-        for mpd in self.paths.values():
-            self.assertFalse(retired & {r["statement"] for r in chk.run(mpd).results})
+        stm = chk.load_statements()
+        stm["P12-3-SEG-02"]["state"] = "retired"
+        report = chk.Report(stm, Path("x.mpd"))
+        report.add("P12-3-SEG-02", False, "here", "message")
+        report.add("P12-3-SEG-03", True, "here", "message")
+        self.assertEqual(["P12-3-SEG-03"], [r["statement"] for r in report.results])
 
     def test_cli_exit_codes_and_json(self):
         out = Path(self.tmp.name) / "report.json"
         with redirect_stdout(io.StringIO()):
             self.assertEqual(1, chk.main([str(self.paths["two-sidx"]), "--json", str(out)]))  # P2-R192 fails
-            self.assertEqual(0, chk.main([str(self.paths["hierarchical-reference"])]))  # warning only
-            self.assertEqual(1, chk.main([str(self.paths["hierarchical-reference"]), "--fail-on", "warning"]))
-            self.assertEqual(0, chk.main([str(self.paths["references-short"])]))  # experimental only
-            self.assertEqual(1, chk.main([str(self.paths["references-short"]), "--fail-on", "all"]))
-            self.assertEqual(1, chk.main([str(self.paths["references-short"]), "--fail-on", "draft"]))
+            # P2-R193 (should) gives warn, P3-R031 (shall, on-demand profile) gives fail
+            self.assertEqual(1, chk.main([str(self.paths["hierarchical-reference"])]))
+            outcomes = {r["statement"]: r["outcome"] for r in chk.run(self.paths["hierarchical-reference"]).results
+                        if r["outcome"] != "pass"}
+            self.assertEqual({"P12-2-SEG-06": "warn", "P12-3-SEG-02": "fail"}, outcomes)
+            self.assertEqual(1, chk.main([str(self.paths["references-short"])]))  # P3-R019 (agreed) fails
+            self.assertEqual(0, chk.main([str(self.paths["valid"]), "--fail-on", "all"]))
         data = json.loads(out.read_text(encoding="utf-8"))
         self.assertEqual("iopv5-part12-poc", data["tool"])
         self.assertTrue(all({"class", "rev", "requirements", "refers_to", "outcome"} <= set(r) for r in data["results"]))

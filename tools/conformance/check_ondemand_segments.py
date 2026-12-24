@@ -148,7 +148,8 @@ def check_representation(rep_report: Report, where: str, data: bytes, segbase: E
         rep_report.add(sid, len(sidx_boxes) == 1, where,
                        f"{len(sidx_boxes)} top-level sidx box(es); expected exactly 1")
     if not sidx_boxes:
-        for sid in ("P12-2-SEG-06", "P12-3-SEG-06", "P12-3-XV-01", "P12-2-XV-01"):
+        for sid in ("P12-2-SEG-06", "P12-3-SEG-02", "P12-3-SEG-03", "P12-3-SEG-04", "P12-3-SEG-05",
+                    "P12-3-SEG-06", "P12-3-XV-01", "P12-2-XV-01"):
             rep_report.add(sid, None, where, "no sidx box")
         return
     try:
@@ -158,20 +159,28 @@ def check_representation(rep_report: Report, where: str, data: bytes, segbase: E
         return
     refs = sidx.references
     hier = [i for i, r in enumerate(refs) if r.reference_type != 0]
-    # P12-2-SEG-06 (P2-R193): one result per field group of the Part 2 index segment structure.
+    # P12-2-SEG-06 (P2-R193, should) and P12-3-SEG-02..05 (P3-R031, shall for the on-demand profile)
+    # check the field values of the Part 2 index segment structure.
+    ok_type = not hier
+    rep_report.add("P12-3-SEG-02", ok_type, where,
+                   "reference_type: all references point to media" if not hier
+                   else f"reference_type: references {hier} point to another sidx")
     rep_report.add("P12-2-SEG-06", not hier, where,
                    "reference_type: all references point to media" if not hier
                    else f"reference_type: references {hier} point to another sidx")
     tids, tss = isobmff.track_ids(data, boxes), isobmff.media_timescales(data, boxes)
-    rep_report.add("P12-2-SEG-06", len(tids) == 1 and sidx.reference_id == tids[0], where,
-                   f"reference_ID: sidx {sidx.reference_id}; track_ID(s) {tids}")
-    rep_report.add("P12-2-SEG-06", len(tss) == 1 and sidx.timescale == tss[0], where,
-                   f"timescale: sidx {sidx.timescale}; mdhd timescale(s) {tss}")
+    for sid in ("P12-3-SEG-03", "P12-2-SEG-06"):
+        rep_report.add(sid, len(tids) == 1 and sidx.reference_id == tids[0], where,
+                       f"reference_ID: sidx {sidx.reference_id}; track_ID(s) {tids}")
+    for sid in ("P12-3-SEG-04", "P12-2-SEG-06"):
+        rep_report.add(sid, len(tss) == 1 and sidx.timescale == tss[0], where,
+                       f"timescale: sidx {sidx.timescale}; mdhd timescale(s) {tss}")
     bad_sap = [i for i, r in enumerate(refs)
                if not (r.starts_with_sap == 1 and r.sap_type in (1, 2) and r.sap_delta_time == 0)]
-    rep_report.add("P12-2-SEG-06", bool(refs) and not bad_sap, where,
-                   f"SAP: {len(refs)} subsegment(s); not starting with SAP 1/2 at delta 0: {bad_sap}" if refs
-                   else "SAP: sidx has no references")
+    for sid in ("P12-3-SEG-05", "P12-2-SEG-06"):
+        rep_report.add(sid, bool(refs) and not bad_sap, where,
+                       f"SAP: {len(refs)} subsegment(s); not starting with SAP 1/2 at delta 0: {bad_sap}" if refs
+                       else "SAP: sidx has no references")
     # Subsegments: first one starts first_offset bytes after the end of the sidx; together they
     # must reach the end of the file, and each must start with a moof (after optional styp/emsg/prft).
     pos, problems = sidx.end + sidx.first_offset, []
