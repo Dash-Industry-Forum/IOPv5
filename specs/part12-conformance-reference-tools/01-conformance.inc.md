@@ -81,6 +81,65 @@ the following applies:
 - <span class=modal-keyword>may</span>: test content is provided and the reference
     client implements the feature where justified.
 
+## Check classes and agreement status ## {#conformance-check-classes}
+
+Issue: Proposed change PC-P12-01 (editors' proposal, not agreed). The interpretations above
+assume that every content-authoring "shall" becomes a validator check. In the candidate check
+list for Parts 2, 3 and 4 (304 checks), only part of the rules can be checked from an MPD.
+Others need the media Segments, a comparison of MPD and Segments, a client, or a person. The
+proposal below classifies each check. It also records the agreement status of its source, so
+that a report does not present a draft rule as a conformance failure.
+
+Each check of the [[#conformance-catalogue|check catalogue]] has one of the following classes:
+
+- <b>MPD</b>: decided from the MPD (and its schema) alone.
+- <b>Segment</b>: decided from the media Segments alone (for example the `sidx` box of an
+    Indexed Self-Initializing Media Segment).
+- <b>Cross-validation</b>: decided by comparing the MPD with the Segments, or successive MPDs
+    of a dynamic presentation with each other and with time.
+- <b>Client</b>: decided by observing a client with test content; not a validator check.
+- <b>Manual</b>: decided by a person (operational practice, authoring choices); not automated.
+
+Each check also carries the agreement status of the rule it tests:
+
+- <b>agreed-published</b>: the rule comes from a published DASH-IF guideline and the IOP v5 text
+    keeps its meaning;
+- <b>agreed-cr</b>: the rule comes from an agreed DASH-IF change request that is not a published
+    guideline (CR "Low-latency Modes for DASH" r8). This status stays separate from
+    agreed-published until the approval of that change request is confirmed;
+- <b>proposed</b>: the rule is editors' draft text;
+- <b>provisional</b>: the rule depends on an open Working Group decision.
+
+A validator reports a failed check as an error (for "shall") or a warning (for "should") only
+for agreed-published checks, and for agreed-cr checks where the user asks for them. Failed
+checks with any other status are reported as draft findings, together with their status and
+the open decision.
+
+## Check catalogue and identifiers ## {#conformance-catalogue}
+
+Issue: Proposed change PC-P12-02 (editors' proposal, not agreed). The DASH-IF Conformance
+Validator identifies its test cases by specification name, version, section and test text;
+it has no stable test-case identifier. The proposal gives every check a stable statement
+identifier, with these links:
+
+<table class="data">
+  <caption>Fields of a check catalogue entry (proposal).</caption>
+  <thead>
+    <tr><th>Field<th>Content
+  <tbody>
+    <tr><td>Statement ID<td>`P12-<part>-<class>-<nn>`, for example `P12-3-SEG-01`; never reused for a different rule
+    <tr><td>Requirement IDs<td>The IOP v5 requirement identifiers the check tests (for example `P3-R018`), or none if the rule is not (yet) an IOP v5 requirement
+    <tr><td>Clause<td>The anchor of the IOP v5 clause that states the rule
+    <tr><td>Class<td>MPD, Segment, Cross-validation, Client or Manual
+    <tr><td>Agreement status and decision<td>As defined in [[#conformance-check-classes]], with the open decision if any
+    <tr><td>Local validator code<td>The finding code of the IOP v5 repository validator, if implemented
+    <tr><td>Conformance Validator test case<td>Module, specification name and version, section and test text of the matching test case, with its coverage (covered, partial, missing, outside automated validation)
+    <tr><td>Test vectors<td>At least one positive and one negative vector, with the expected result
+</table>
+
+A proof of concept of the identifiers, the agreement-aware report and the on-demand Segment
+and cross-validation checks is in the IOP v5 repository under `tools/conformance/`.
+
 # Conformance and Reference Tools # {#tools}
 
 ## Overview ## {#tools-overview}
@@ -132,6 +191,23 @@ GitHub at
 [https://github.com/Dash-Industry-Forum/DASH-IF-Conformance](https://github.com/Dash-Industry-Forum/DASH-IF-Conformance),
 and is hosted by DASH-IF at
 [https://conformance.dashif.org](https://conformance.dashif.org).
+
+Issue: Proposed change PC-P12-04 (editors' proposal, not agreed): describe the validator as it is.
+A source review of the `development` branch at commit 59d220bc (2026-10-23) found:
+- The validator is organised in modules (Global, DVB, HbbTV, Low Latency, IOP, CMAF, CTA WAVE,
+    Dolby, WAVE HLS Interop). The user selects the modules; the profiles signalled in the MPD
+    do not select them.
+- Each test case is reported under a specification name, version and section, with a free-text
+    description, and the result is PASS, FAIL, WARN or SKIP. Reports are JSON, from the web
+    service or from the command line (`php artisan app:analyze-manifest`).
+- The DASH-IF IOP module cites IOP v4.3. The Low Latency module cites the change request
+    clause numbering. There is no IOP v5 context and no stable test-case identifier.
+- Segment checks analyse only the first Segments of each Representation.
+
+Issue: Defects found by running the validator were reported in the validator's repository
+(issues 786, 787 and 788). Until the IOP v5 parts are agreed, Part 12 describes the validator
+coverage of IOP v5 rules in the [[#conformance-catalogue|check catalogue]]. Part 12 does not
+assume coverage that the validator does not have.
 
 ## Reference Player: dash.js ## {#tools-dashjs}
 
@@ -261,6 +337,8 @@ workflow.
       <td>Segment parser and dash.js rendering/selection behavior checks.
 </table>
 
+Schema validity and IOP results are recorded separately for each example. `tests/mpd-schema-expectations.yaml` records whether an example is valid against the MPD schema of ISO/IEC 23009-1 (5th edition as baseline, 6th edition as an additional check), and `tests/mpd-expectations.yaml` records what its IOP v5 validator reports. A schema-valid MPD is not thereby IOP-conformant. An example that is rejected by its validator is not thereby schema-invalid. The `valid-*` examples of Parts 2, 3 and 4 are schema-valid in both editions and are accepted by their validators. The `invalid-*` examples break IOP rules on purpose. Where one of them is also schema-invalid, the schema errors are recorded as a defect of the example, not as part of the IOP result.
+
 The roll-up dashboard for this local validator-start coverage is maintained in
 `rag/reports/conformance-validator-start-dashboard.md`.
 
@@ -317,6 +395,14 @@ involve one or more community-review rounds.
       <td>0.6
       <td>Reconciliation
       <td>Added initial Part 7 video conformance mapping (6 features: adaptation set signalling, color space, H.264/AVC, H.265/HEVC, Codec Registry compliance, scan type). Added initial Part 8 audio conformance mapping (5 features: adaptation set signalling, HE-AACv2, E-AC-3/AC-4 AudioChannelConfiguration, MPEG-H 3D Audio, Codec Registry compliance).
+    <tr>
+      <td>0.7
+      <td>Proposal (not agreed)
+      <td>Editors' proposals PC-P12-01 to PC-P12-04: check classes and agreement status; check catalogue and statement identifiers; coverage of the Part 2, 3 and 4 candidate checks by the Conformance Validator (59d220bc), by agreement status, with candidate mappings separated from executed checks; description of the validator as reviewed. Proof of concept in `tools/conformance/`.
+    <tr>
+      <td>0.7.1
+      <td>Editorial (example fix)
+      <td>The <code>valid-*</code> example MPDs of Parts 2, 3 and 4 made schema-valid (5th and 6th edition): integer <code>AdaptationSet@id</code> and <code>ServiceDescription@id</code>, <code>UTCTiming</code> after <code>Period</code>, <code>MPD@publishTime</code> added to the live example. Validator outcomes unchanged. Note on schema validity versus IOP results added.
 </table>
 
 # Conformance Mapping # {#conformance-mapping}
@@ -324,6 +410,65 @@ involve one or more community-review rounds.
 ## Overview ## {#conformance-mapping-overview}
 
 This clause provides initial conformance mapping tables for each IOP v5 part, identifying test and validation expectations for the DASH-IF Conformance Validator, dash.js reference player, and DASH-IF Test Assets Database. These tables are starting points for issue creation and test-asset planning.
+
+Issue: Proposed change PC-P12-03 (editors' proposal, not agreed). The tables below describe the
+<b>expected</b> checks. Where a row says "the validator checks", read "the validator is expected to
+check". A comparison of the 304 candidate checks of Parts 2, 3 and 4 with the DASH-IF Conformance
+Validator (commit 59d220bc) gives the following coverage. A check is "partial" if a related check
+exists but is narrower, broader, gated on IOP v4.3 identifiers, or defective. It is "outside" if it
+needs a client or a person.
+
+<table class="data">
+  <caption>Coverage of the Part 2, 3 and 4 candidate checks by the DASH-IF Conformance Validator (59d220bc).</caption>
+  <thead>
+    <tr><th>Part<th>Checks<th>Covered<th>Partial<th>Missing<th>Outside automated validation
+  <tbody>
+    <tr><td>Part 2<td>106<td>3<td>36<td>40<td>27
+    <tr><td>Part 3<td>29<td>3<td>12<td>8<td>6
+    <tr><td>Part 4<td>169<td>25<td>20<td>44<td>80
+</table>
+
+Of the 92 missing checks, 32 are permissions ("may"). They need a vector that shows no false
+failure, not a positive check. The full mapping, with agreement status and the matching
+validator test cases, is in `docs/reconciliation/part12/check-catalogue.csv`.
+
+The same checks by agreement status of the requirement. Checks derived from the change request r8
+stay separate from published ones until its status is confirmed. Part 3 identifiers are provisional
+until registered; their basis is shown in brackets.
+
+<table class="data">
+  <caption>Coverage by agreement status (candidate mappings, from reading the validator source at 59d220bc).</caption>
+  <thead>
+    <tr><th>Agreement status<th>Checks<th>Covered<th>Partial<th>Missing<th>Outside automated validation
+  <tbody>
+    <tr><td>Published (IOP v4.3, Timing Model)<td>94<td>2<td>19<td>41<td>32
+    <tr><td>Change request r8 (status pending)<td>74<td>16<td>9<td>8<td>41
+    <tr><td>Proposed (editors' draft text)<td>107<td>10<td>28<td>35<td>34
+    <tr><td>Provisional (Part 3; basis published)<td>11<td>1<td>3<td>4<td>3
+    <tr><td>Provisional (Part 3; basis proposed)<td>18<td>2<td>9<td>4<td>3
+</table>
+
+A candidate mapping is not an executed check. The next table counts the checks for which a check
+actually ran on a test vector: a validator test case that produced PASS, FAIL or WARN (not SKIP), a
+finding code of the IOP v5 repository validators produced by a negative example in the test suite, or
+the proof of concept in `tools/conformance/`. Executed does not mean the result was correct: some
+executed validator test cases are affected by defects found in local runs.
+
+<table class="data">
+  <caption>Checks executed on test vectors (validator 59d220bc, IOP v5 repository validators, proof of concept), 2026-12-23.</caption>
+  <thead>
+    <tr><th>Agreement status<th>Checks<th>Mapped covered or partial<th>Validator executed<th>Repository validator executed<th>Proof of concept executed<th>Any executed
+  <tbody>
+    <tr><td>Published<td>94<td>21<td>16<td>24<td>0<td>31
+    <tr><td>Change request r8<td>74<td>25<td>25<td>8<td>0<td>26
+    <tr><td>Proposed<td>107<td>38<td>30<td>27<td>1<td>40
+    <tr><td>Provisional<td>29<td>15<td>5<td>13<td>6<td>18
+</table>
+
+Schematron assertions of the validator report a result only when they fail, so a passing assertion
+is not visible in a report; such rows count as executed only where a vector made them fail. The
+repository validator counts for Parts 3 and 4 use the negative examples of the Part 3 and Part 4
+drafts (pull requests 128 and 127).
 
 ## Initial Part 2 core CMAF and timing model conformance mapping ## {#tools-part2-timing-conformance}
 

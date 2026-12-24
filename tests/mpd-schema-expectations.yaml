@@ -57,6 +57,7 @@ files:
   specs/part02-core-cmaf/examples/valid-indexed.mpd: valid
   specs/part02-core-cmaf/examples/valid-low-latency-chunked.mpd: valid
   specs/part02-core-cmaf/examples/valid-static-explicit.mpd: valid
+  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
   specs/part03-on-demand/examples/invalid-on-demand.mpd:
     schema: invalid
     class: defect
@@ -128,6 +129,8 @@ files:
   specs/part04-live-low-latency/examples/valid-live.mpd: valid
   specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: valid
   specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: valid
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 ServiceDescription@id
+  specs/part04-live-low-latency/examples/valid-live.mpd: valid
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     schema: invalid
     class: intentional
