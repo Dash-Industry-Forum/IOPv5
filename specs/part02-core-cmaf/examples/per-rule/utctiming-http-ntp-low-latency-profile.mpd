@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule positive example 'utctiming-http-ntp-low-latency-profile' (#low-latency-service, #clock-sync): the MPD signals the Part 4 low-latency profile identifier, so it is a low-latency service and http-ntp is permitted. Expected: no findings. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic"
+     profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019,http://www.dashif.org/guidelines/low-latency-live-v5"
+     availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:00:30Z" minimumUpdatePeriod="PT2S"
+     timeShiftBufferDepth="PT60S" suggestedPresentationDelay="PT6S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" media="video/$Number$.m4s" initialization="video/init.mp4" duration="180000" startNumber="1"/>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-ntp:2014" value="https://time.example.com/ntp"/>
+</MPD>

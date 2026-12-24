@@ -25,9 +25,11 @@ from typing import Iterable
 REQUIREMENTS = {
     "P2_PROFILES_MISSING": ("P2-R004",),
     "P2_PROFILES_UNRECOGNIZED": (),
+    "P2_PROFILES_NOT_SUBSET": ("P2-R215",),  # experimental: interim rule of an open question
     "P2_PERIOD_MISSING": ("P2-R004",),
     "P2_PERIOD_ZERO_DURATION": ("P2-R010",),
     "P2_PERIOD_OVERLAP": (),  # Periods are consecutive (ISO/IEC 23009-1)
+    "P2_PERIOD_GAP": (),  # WARNING: an early terminated Period (IOP v4.3; permitted, like a signalled gap)
     "P2_STATIC_FIRST_PERIOD_START": ("P2-R012",),
     "P2_STATIC_LAST_PERIOD_DURATION": ("P2-R012",),
     "P2_STATIC_AVAILABILITY_ATTRIBUTE": ("P2-R170",),
@@ -46,6 +48,7 @@ REQUIREMENTS = {
     "P2_ADDRESSING_MODE_UNDEFINED": ("P2-R138", "P2-R184"),
     "P2_ADDRESSING_FEATURE_NOT_PERMITTED": ("P2-R185",),
     "P2_CONTENT_COMPONENT_PRESENT": ("P2-R205",),
+    "P2_PROFILE_MP2T": ("P2-R213",),
     "P2_SEGMENT_INFO_MIXED": ("P2-R186",),
     "P2_SEGMENT_TIMELINE_MULTIPLE": ("P2-R187",),
     "P2_ADDRESSING_MODE_MIXED": ("P2-R031",),
@@ -64,16 +67,20 @@ REQUIREMENTS = {
     "P2_TIMELINE_EMPTY": ("P2-R045",),
     "P2_TIMELINE_GAP": ("P2-R198",),  # WARNING: a gap signalled between S elements (permitted)
     "P2_TIMELINE_OVERLAP": ("P2-R160",),
-    "P2_GAP_FREE_VIOLATION": ("P2-R202", "P2-R203"),
-    "P2_TIMELINE_WITH_DURATION": (),  # Timing Model: SegmentTemplate@duration is not present
+    "P2_GAP_FREE_VIOLATION": ("P2-R202", "P2-R203", "P2-R210"),
+    "P2_TIMELINE_WITH_DURATION": ("P2-R212",),  # experimental: interim rule of an open question
+    "P2_TEMPLATE_NUMBER_AND_TIME": ("P2-R211",),  # experimental: interim rule of an open question
     "P2_S_N_PRESENT": ("P2-R142",),
     "P2_S_R_NEGATIVE_NOT_LAST": ("P2-R141",),
     "P2_EPTDELTA_WITH_TIMELINE": ("P2-R143",),
+    "P2_EPTDELTA_OUT_OF_RANGE": ("P2-R209",),
     "P2_INDEXED_BASEURL_MISSING": ("P2-R037",),
     "P2_INDEXED_INDEXRANGE_MISSING": ("P2-R038",),
+    "P2_INDEXED_INIT_RANGE_MISSING": ("P2-R040",),
     "P2_INDEXED_INIT_SOURCEURL": ("P2-R041",),
     "P2_UTCTIMING_MISSING_DYNAMIC": ("P2-R026",),
     "P2_UTCTIMING_SCHEME_INVALID": ("P2-R137", "P2-R159", "P2-R165"),
+    "P2_UTCTIMING_MISSING_STATIC_AST": ("P2-R214",),
     "P2_DYNAMIC_PUBLISHTIME_MISSING": (),
     "P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT": (),  # rule stated in Part 4 (P4-R182, Timing Model statement 53)
     "P2_PERIOD_CONNECTIVITY_CONFLICT": ("P2-R068",),
@@ -109,6 +116,7 @@ PERMITTED_UTC_SCHEMES = {
 }
 
 LOW_LATENCY_UTC_SCHEMES = {"urn:mpeg:dash:utc:http-ntp:2014"}  # low-latency services only (r8)
+LOW_LATENCY_PROFILE = "http://www.dashif.org/guidelines/low-latency-live-v5"  # Part 4 #ll-so-general
 
 PERIOD_CONNECTIVITY_SCHEME = "urn:mpeg:dash:period-connectivity:2015"
 PERIOD_CONTINUITY_SCHEME = "urn:mpeg:dash:period-continuity:2015"
@@ -121,6 +129,7 @@ TEMPLATE_VARIABLE = re.compile(r"\$(Time|Number)(%0\d+[diuxX])?\$")
 TIME_VARIABLE = re.compile(r"\$Time(%0\d+[diuxX])?\$")
 NUMBER_VARIABLE = re.compile(r"\$Number(%0\d+[diuxX])?\$")
 GAP_FREE_IDENTIFIER = "http://dashif.org/guidelines/gap-free-v5"
+MP2T_PROFILES = {"urn:mpeg:dash:profile:mp2t-main:2011", "urn:mpeg:dash:profile:mp2t-simple:2011"}  # profile-other-iso
 # xs:dateTime with a time zone indicator (Z or +hh:mm / -hh:mm)
 DATETIME_WITH_ZONE = re.compile(r"^-?\d{4,}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
 AVAILABILITY_ATTRIBUTES = ("availabilityTimeOffset", "availabilityTimeComplete")
@@ -234,9 +243,15 @@ def applying_elements(root: ET.Element, period: ET.Element, adaptation_set: ET.E
 
 
 def low_latency_service(root: ET.Element) -> bool:
-    """The MPD signals a Part 4 low-latency service (ServiceDescription with Latency at MPD or Period level)."""
-    return any(children(sd, "Latency") for level in [root, *children(root, "Period")]
-               for sd in children(level, "ServiceDescription"))
+    """A low-latency service as defined in Part 2 #low-latency-service (the same test as the Part 4 validator):
+    MPD@profiles has the Part 4 low-latency identifier, or a ServiceDescription of the MPD or of a Period has
+    a Latency element with @target."""
+    if LOW_LATENCY_PROFILE in re.split(r"[,\s]+", root.get("profiles") or ""):
+        return True
+    return any(latency.get("target") is not None
+               for level in [root, *children(root, "Period")]
+               for sd in children(level, "ServiceDescription")
+               for latency in children(sd, "Latency"))
 
 
 def ato_value(value: str | None) -> float | None:
@@ -307,19 +322,23 @@ def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
 
 
 def effective_availability(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
-                           rep: ET.Element) -> tuple[float, str]:
-    """Effective (@availabilityTimeOffset, @availabilityTimeComplete) of a Representation.
+                           rep: ET.Element) -> tuple[tuple[float, ...], str]:
+    """Effective (@availabilityTimeOffset per delivery path, @availabilityTimeComplete) of a Representation.
 
-    The offset is the value of the lowest segment information element that gives it plus the values
-    of the BaseURL elements that apply (the same reading as the Part 4 validator; under P2-R171 at
-    most one of them is present). The completeness is the value of the lowest element that gives
-    it, 'true' by default."""
+    A delivery path chooses one BaseURL on each level that has BaseURL elements (Part 2
+    #availability-time-offset). The offset of a path is the value of the lowest segment information
+    element that gives it plus the values of the BaseURL elements of the path (under P2-R171 at most
+    one of them is present). The offsets of all paths are returned sorted. The completeness is the
+    value of the lowest element that gives it, 'true' by default."""
     elements = applying_elements(root, period, adaptation_set, rep)
     info = [e for e in elements if local_name(e.tag) != "BaseURL" and e.get("availabilityTimeOffset") is not None]
-    ato = (ato_value(info[-1].get("availabilityTimeOffset")) or 0.0) if info else 0.0
+    base_ato = (ato_value(info[-1].get("availabilityTimeOffset")) or 0.0) if info else 0.0
+    paths = [base_ato]
     for level in (root, period, adaptation_set, rep):
-        for base in children(level, "BaseURL")[:1]:
-            ato += ato_value(base.get("availabilityTimeOffset")) or 0.0
+        bases = children(level, "BaseURL")
+        if bases:
+            paths = [p + (ato_value(b.get("availabilityTimeOffset")) or 0.0) for p in paths for b in bases]
+    ato = tuple(sorted(paths))
     atc = "true"
     for elem in elements:
         if elem.get("availabilityTimeComplete") is not None:
@@ -329,16 +348,16 @@ def effective_availability(root: ET.Element, period: ET.Element, adaptation_set:
 
 
 def check_availability_window(root: ET.Element, add) -> None:
-    """P2-R169: the same effective availability values for every Representation of an Adaptation Set."""
+    """P2-R169: for each delivery path, the same effective availability values for every Representation."""
     for p_idx, period in enumerate(children(root, "Period"), 1):
         for as_idx, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
             values = {effective_availability(root, period, adaptation_set, r)
                       for r in children(adaptation_set, "Representation")}
             if len(values) > 1:
-                shown = ", ".join(f"{ato:g} s/{atc}" for ato, atc in sorted(values))
+                shown = ", ".join("/".join(f"{a:g}" for a in ato) + f" s/{atc}" for ato, atc in sorted(values))
                 add("ERROR", "P2_AVAILABILITY_WINDOW_DIFFERS",
                     f"Period[{p_idx}]/AdaptationSet[{as_idx}]: @availabilityTimeOffset and @availabilityTimeComplete "
-                    f"shall have the same effective values for every Representation (found {shown}).")
+                    f"shall have, for each delivery path, the same effective values for every Representation (found {shown}).")
 
 
 def prft_offset(prft: ET.Element, timescale: int | None) -> float | None:
@@ -452,10 +471,13 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             features.append("Pattern element")
         if name in ("SegmentTemplate", "SegmentBase", "SegmentList", "S") and elem.get("k") is not None:
             features.append(f"{name}@k")
-        if name == "S" and elem.get("p") is not None:
-            features.append("S@p")
+        if name == "S":
+            features += [f"S@{a}" for a in ("p", "pE", "ssp") if elem.get(a) is not None]
+        if name in ("SegmentSequenceProperties", "FailoverContent"):
+            features.append(f"{name} element")
         if name == "SegmentTemplate":
-            features += [f"SegmentTemplate@{a}" for a in ("endNumber", "endSubNumber") if elem.get(a) is not None]
+            features += [f"SegmentTemplate@{a}" for a in ("endNumber", "endSubNumber", "tolerance")
+                         if elem.get(a) is not None]
             if "$SubNumber" in (elem.get("media") or ""):
                 features.append("$SubNumber$")
         for feature in features:
@@ -475,6 +497,26 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         add("ERROR", "P2_PROFILES_MISSING", "MPD@profiles shall be present.")
     elif "dash" not in profiles.lower() and "cmaf" not in profiles.lower():
         add("WARNING", "P2_PROFILES_UNRECOGNIZED", "MPD@profiles has no recognizable DASH or CMAF profile.")
+    mpd_profiles = set(re.split(r"[,\s]+", profiles or "")) - {""}
+    for p_idx, period in enumerate(children(root, "Period"), 1):
+        for as_idx, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
+            as_profiles = set(re.split(r"[,\s]+", adaptation_set.get("profiles") or "")) - {""}
+            if as_profiles - mpd_profiles:
+                add("WARNING", "P2_PROFILES_NOT_SUBSET",
+                    f"Period[{p_idx}]/AdaptationSet[{as_idx}]@profiles has identifiers not in MPD@profiles: "
+                    f"{', '.join(sorted(as_profiles - mpd_profiles))} (experimental check of an open question).")
+            parent = as_profiles if adaptation_set.get("profiles") is not None else mpd_profiles
+            for rep in children(adaptation_set, "Representation"):
+                rep_profiles = set(re.split(r"[,\s]+", rep.get("profiles") or "")) - {""}
+                if rep_profiles - parent:
+                    add("WARNING", "P2_PROFILES_NOT_SUBSET",
+                        f"Period[{p_idx}]/AdaptationSet[{as_idx}]/Representation[@id='{rep.get('id')}']@profiles has "
+                        f"identifiers not in the higher level: {', '.join(sorted(rep_profiles - parent))} "
+                        "(experimental check of an open question).")
+    for elem in [root, *descendants(root, "AdaptationSet"), *descendants(root, "Representation")]:
+        for ident in sorted(MP2T_PROFILES & set(re.split(r"[,\s]+", elem.get("profiles") or ""))):
+            add("ERROR", "P2_PROFILE_MP2T",
+                f"{local_name(elem.tag)}@profiles contains {ident}, an MPEG-2 TS based profile excluded from IOP v5.")
 
     # UTCTiming schemes (children of MPD, static or dynamic)
     permitted = PERMITTED_UTC_SCHEMES | (LOW_LATENCY_UTC_SCHEMES if low_latency_service(root) else set())
@@ -498,6 +540,9 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                 f"MPD@suggestedPresentationDelay ({spd}s) >= MPD@timeShiftBufferDepth ({tsb}s): the effective time shift "
                 "buffer would be empty (Part 4 #presentation-delay).")
     else:
+        if root.get("availabilityStartTime") is not None and not children(root, "UTCTiming"):
+            add("WARNING", "P2_UTCTIMING_MISSING_STATIC_AST",
+                "A static MPD with MPD@availabilityStartTime should contain at least one UTCTiming element.")
         if root.get("minimumUpdatePeriod") is not None:
             add("ERROR", "P2_STATIC_MUP_PRESENT", "MPD@minimumUpdatePeriod shall not be present in a static MPD.")
         for attr in DYNAMIC_ONLY:
@@ -543,7 +588,24 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         dur = parse_duration_seconds(periods[i].get("duration"))
         if starts[i + 1] < starts[i] or (dur is not None and starts[i] + dur > starts[i + 1] + 0.001):
             add("ERROR", "P2_PERIOD_OVERLAP", f"Period[{i + 1}] overlaps Period[{i + 2}].")
-    if mpd_duration is not None and starts[-1] is not None and id(periods[-1]) in period_duration:
+        elif dur is not None and periods[i + 1].get("start") and starts[i] + dur < starts[i + 1] - 0.001:
+            add("WARNING", "P2_PERIOD_GAP",
+                f"Period[{i + 1}] ends at {starts[i] + dur:g}s, before Period[{i + 2}]@start ({starts[i + 1]:g}s): "
+                "an early terminated Period.")
+            if gap_free:
+                add("ERROR", "P2_GAP_FREE_VIOLATION",
+                    f"Period[{i + 1}] is an early terminated Period in an MPD that declares the gap-free constraint set.")
+    last_derived = periods[-1].get("duration") is None and id(periods[-1]) in period_duration
+    if last_derived and period_duration[id(periods[-1])] <= 0:
+        derived = period_duration[id(periods[-1])]
+        if abs(derived) <= 0.001:
+            add("ERROR", "P2_PERIOD_ZERO_DURATION",
+                f"Period[{len(periods)}] has a duration of zero (MPD@mediaPresentationDuration equals its start).")
+        else:
+            add("ERROR", "P2_MPD_DURATION_MISMATCH",
+                f"MPD@mediaPresentationDuration ({mpd_duration:g}s) is before the start of the last Period "
+                f"({starts[-1]:g}s).")
+    elif mpd_duration is not None and starts[-1] is not None and id(periods[-1]) in period_duration:
         end = starts[-1] + period_duration[id(periods[-1])]
         if abs(end - mpd_duration) > 0.001:
             add("ERROR", "P2_MPD_DURATION_MISMATCH",
@@ -617,6 +679,10 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                 add("ERROR", "P2_INDEXED_BASEURL_MISSING", f"{label}: a Representation/BaseURL shall point to the CMAF track file.")
             if chain.attr("SegmentBase", "indexRange") is None:
                 add("ERROR", "P2_INDEXED_INDEXRANGE_MISSING", f"{label}: SegmentBase@indexRange shall be present.")
+            inits = [i for base in chain.first("SegmentBase") for i in children(base, "Initialization")]
+            if not inits or inits[-1].get("range") is None:
+                add("ERROR", "P2_INDEXED_INIT_RANGE_MISSING",
+                    f"{label}: SegmentBase/Initialization@range shall identify the byte range of the Initialization Segment.")
             for base in chain.first("SegmentBase"):
                 for init in children(base, "Initialization"):
                     if init.get("sourceURL") is not None:
@@ -626,6 +692,10 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         media = chain.attr("SegmentTemplate", "media")
         if not media:
             add("ERROR", "P2_SEGMENT_MEDIA_MISSING", f"{label}: SegmentTemplate@media shall be present.")
+        elif TIME_VARIABLE.search(media) and NUMBER_VARIABLE.search(media):
+            add("WARNING", "P2_TEMPLATE_NUMBER_AND_TIME",
+                f"{label}: SegmentTemplate@media should not contain both $Time$ and $Number$ "
+                "(experimental check of an open question).")
         elif not TEMPLATE_VARIABLE.search(media):
             add("ERROR", "P2_SEGMENT_TEMPLATE_VARIABLE_MISSING", f"{label}: SegmentTemplate@media shall contain $Time$ or $Number$.")
         initialization = chain.attr("SegmentTemplate", "initialization")
@@ -646,13 +716,21 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                 add("ERROR", "P2_SEGMENT_DURATION_EXCEEDS_MAX",
                     f"{label}: SegmentTemplate@duration ({int(duration) / scale:g}s) exceeds MPD@maxSegmentDuration "
                     f"({max_segment:g}s).")
+            ept = as_int(chain.attr("SegmentTemplate", "eptDelta"))
+            if ept is not None and validate_positive_int(duration) and (
+                    ept > 0 or ept <= -int(duration) or (pto or 0) + ept < 0):
+                add("ERROR", "P2_EPTDELTA_OUT_OF_RANGE",
+                    f"{label}: SegmentTemplate@eptDelta={ept} shall be greater than -@duration ({-int(duration)}) and "
+                    f"not greater than 0, and @presentationTimeOffset + @eptDelta ({(pto or 0) + ept}) shall not be "
+                    "negative.")
             if media and TIME_VARIABLE.search(media) and not NUMBER_VARIABLE.search(media):
                 add("WARNING", "P2_SIMPLE_TIME_ADDRESSING",
                     f"{label}: simple addressing should use $Number$ rather than $Time$.")
             continue
         if chain.attr("SegmentTemplate", "duration") is not None:
             add("WARNING", "P2_TIMELINE_WITH_DURATION",
-                f"{label}: SegmentTemplate@duration is present together with SegmentTimeline.")
+                f"{label}: SegmentTemplate@duration should not be present together with SegmentTimeline "
+                "(experimental check of an open question).")
         if chain.attr("SegmentTemplate", "eptDelta") is not None:
             add("ERROR", "P2_EPTDELTA_WITH_TIMELINE", f"{label}: SegmentTemplate@eptDelta shall not be present with SegmentTimeline.")
         timeline = [tl for t in chain.first("SegmentTemplate") for tl in children(t, "SegmentTimeline")][-1]
@@ -683,6 +761,11 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             if scale and max_segment is not None and d / scale > max_segment + 1e-9:
                 add("ERROR", "P2_SEGMENT_DURATION_EXCEEDS_MAX",
                     f"{label}: S[{i + 1}]@d ({d / scale:g}s) exceeds MPD@maxSegmentDuration ({max_segment:g}s).")
+            if (not is_dynamic and scale and id(period) in period_duration and r < 0 and d
+                    and ((t or 0) - (pto or 0)) / scale >= period_duration[id(period)]):
+                add("ERROR", "P2_UNNECESSARY_SEGMENT_REFERENCE",
+                    f"{label}: S[{i + 1}] with a negative @r starts at or after the Period end and references only "
+                    "Media Segments outside the Period.")
             if (not is_dynamic and scale and id(period) in period_duration and r >= 0):
                 first_start = ((t or 0) - (pto or 0)) / scale  # Media Segments of one S are consecutive
                 last_start = first_start + r * d / scale

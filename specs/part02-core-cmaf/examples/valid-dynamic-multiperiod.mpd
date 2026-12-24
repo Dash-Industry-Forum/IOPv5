@@ -2,7 +2,7 @@
 <!-- Part 2 example: dynamic multi-Period presentation with explicit addressing,
      UTCTiming and period connectivity (Period p1 continues Adaptation Sets of p0). -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
-     availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
+     availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:05:00Z" minimumUpdatePeriod="PT2S"
      timeShiftBufferDepth="PT60S" suggestedPresentationDelay="PT6S" minBufferTime="PT2S">
   <Period id="p0" start="PT0S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">

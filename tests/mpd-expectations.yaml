@@ -4,6 +4,9 @@
 validate_part2_core_cmaf_mpd.py:
   # Part 2/4 reconciliation: Part 4 examples of rules that both parts state or that Part 4 references
   # in Part 2 (docs/editor-candidate/p2-p4-consistency.md); the verdicts agree with validate_part4_live_mpd.py.
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd:
+    warnings:
+    - P2_UTCTIMING_MISSING_STATIC_AST
   specs/part04-live-low-latency/examples/valid-live.mpd: {}
   specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: {}
   specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: {}
@@ -44,7 +47,6 @@ validate_part2_core_cmaf_mpd.py:
     - P2_UTCTIMING_SCHEME_INVALID
   specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-http-ntp.mpd: {}
   specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-scheme.mpd: {}
-  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
   specs/part02-core-cmaf/examples/invalid-core-cmaf.mpd:
     errors:
     - P2_AS_TYPE_MISSING
@@ -65,10 +67,22 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/addressing-feature-end-number.mpd:
     errors:
     - P2_ADDRESSING_FEATURE_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-failover-content.mpd:
+    errors:
+    - P2_ADDRESSING_FEATURE_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-tolerance.mpd:
+    errors:
+    - P2_ADDRESSING_FEATURE_NOT_PERMITTED
   specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd:
     errors:
     - P2_ADDRESSING_MODE_MIXED
   specs/part02-core-cmaf/examples/per-rule/availability-chunked-minimal.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/availability-low-latency-baseurl.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/availability-path-differs.mpd:
+    errors:
+    - P2_AVAILABILITY_WINDOW_DIFFERS
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
   specs/part02-core-cmaf/examples/per-rule/availability-representation-level.mpd:
     warnings:
     - P2_AVAILABILITY_REPRESENTATION_LEVEL
@@ -115,6 +129,11 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/dynamic-first-period-negative-start.mpd:
     errors:
     - P2_DYNAMIC_FIRST_PERIOD_START
+  specs/part02-core-cmaf/examples/per-rule/gap-free-early-terminated-period.mpd:
+    errors:
+    - P2_GAP_FREE_VIOLATION
+    warnings:
+    - P2_PERIOD_GAP
   specs/part02-core-cmaf/examples/per-rule/gap-free-positive.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/gap-free-timeline-gap.mpd:
     errors:
@@ -130,6 +149,9 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/indexed-indexrange-missing.mpd:
     errors:
     - P2_INDEXED_INDEXRANGE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-range-missing.mpd:
+    errors:
+    - P2_INDEXED_INIT_RANGE_MISSING
   specs/part02-core-cmaf/examples/per-rule/indexed-initialization-sourceurl.mpd:
     errors:
     - P2_INDEXED_INIT_SOURCEURL
@@ -139,9 +161,18 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/init-template-variable.mpd:
     errors:
     - P2_INIT_TEMPLATE_VARIABLE
+  specs/part02-core-cmaf/examples/per-rule/last-period-duration-zero.mpd:
+    errors:
+    - P2_PERIOD_ZERO_DURATION
+  specs/part02-core-cmaf/examples/per-rule/last-period-mpd-duration-before-start.mpd:
+    errors:
+    - P2_MPD_DURATION_MISMATCH
   specs/part02-core-cmaf/examples/per-rule/mpd-duration-mismatch.mpd:
     errors:
     - P2_MPD_DURATION_MISMATCH
+  specs/part02-core-cmaf/examples/per-rule/period-early-terminated.mpd:
+    warnings:
+    - P2_PERIOD_GAP
   specs/part02-core-cmaf/examples/per-rule/period-overlap.mpd:
     errors:
     - P2_PERIOD_OVERLAP
@@ -173,6 +204,9 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/prft-wallclock-format.mpd:
     errors:
     - P2_PRFT_WALLCLOCK_FORMAT
+  specs/part02-core-cmaf/examples/per-rule/profile-mp2t.mpd:
+    errors:
+    - P2_PROFILE_MP2T
   specs/part02-core-cmaf/examples/per-rule/segment-duration-exceeds-max.mpd:
     errors:
     - P2_SEGMENT_DURATION_EXCEEDS_MAX
@@ -185,12 +219,26 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/segment-timeline-multiple.mpd:
     errors:
     - P2_SEGMENT_TIMELINE_MULTIPLE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-before-period.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative-start.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-positive.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
   specs/part02-core-cmaf/examples/per-rule/simple-time-addressing.mpd:
     warnings:
     - P2_SIMPLE_TIME_ADDRESSING
   specs/part02-core-cmaf/examples/per-rule/standalone-text-presentation-time-offset.mpd:
     errors:
     - P2_STANDALONE_TEXT_PTO_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-no-utctiming.mpd:
+    warnings:
+    - P2_UTCTIMING_MISSING_STATIC_AST
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-utctiming.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/static-availability-time-offset.mpd:
     warnings:
     - P2_STATIC_AVAILABILITY_ATTRIBUTE
@@ -204,6 +252,9 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/static-minimum-update-period.mpd:
     errors:
     - P2_STATIC_MUP_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/template-number-and-time.mpd:
+    warnings:
+    - P2_TEMPLATE_NUMBER_AND_TIME
   specs/part02-core-cmaf/examples/per-rule/template-variable-missing.mpd:
     errors:
     - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
@@ -211,6 +262,11 @@ validate_part2_core_cmaf_mpd.py:
     errors:
     - P2_EPTDELTA_WITH_TIMELINE
   specs/part02-core-cmaf/examples/per-rule/timeline-gap.mpd:
+    warnings:
+    - P2_TIMELINE_GAP
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-after-end.mpd:
+    errors:
+    - P2_UNNECESSARY_SEGMENT_REFERENCE
     warnings:
     - P2_TIMELINE_GAP
   specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-not-last.mpd:
@@ -237,6 +293,10 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/unnecessary-segment-reference.mpd:
     errors:
     - P2_UNNECESSARY_SEGMENT_REFERENCE
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-latency-without-target.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-low-latency-profile.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd:
     errors:
     - P2_UTCTIMING_SCHEME_INVALID
@@ -262,6 +322,9 @@ validate_part3_on_demand_mpd.py:
     errors:
     - P3_FIRST_PERIOD_START_NOT_ZERO
   specs/part03-on-demand/examples/per-rule/last-period-duration-from-mpd.mpd: {}
+  specs/part03-on-demand/examples/per-rule/last-period-duration-not-positive.mpd:
+    errors:
+    - P3_LAST_PERIOD_DURATION_NOT_POSITIVE
   specs/part03-on-demand/examples/per-rule/live-structure-time-shift-buffer-depth.mpd:
     warnings:
     - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
@@ -271,6 +334,11 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd:
     warnings:
     - P3_MIXED_IDENTIFIER_V43
+  specs/part03-on-demand/examples/per-rule/mixed-live-period-cmaf-profile.mpd: {}
+  specs/part03-on-demand/examples/per-rule/mixed-ondemand-period-isoff-profile.mpd:
+    errors:
+    - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
+    - P3_ONDEMAND_SUBSEGMENT_SAP
   specs/part03-on-demand/examples/per-rule/mixed-period-structures-differ.mpd:
     errors:
     - P3_MIXED_PERIOD_STRUCTURES_DIFFER
@@ -281,7 +349,7 @@ validate_part3_on_demand_mpd.py:
     errors:
     - P3_MIXED_PROFILE_MISSING
   specs/part03-on-demand/examples/per-rule/mixed-profile-not-in-mpd.mpd:
-    warnings:
+    errors:
     - P3_MIXED_PROFILE_NOT_IN_MPD
   specs/part03-on-demand/examples/per-rule/ondemand-index-range-missing.mpd:
     errors:
@@ -292,6 +360,9 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/per-rule/ondemand-not-indexed.mpd:
     errors:
     - P3_ONDEMAND_NOT_INDEXED
+  specs/part03-on-demand/examples/per-rule/ondemand-profile-not-in-mpd.mpd:
+    errors:
+    - P3_ONDEMAND_PROFILE_NOT_IN_MPD
   specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd:
     errors:
     - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
@@ -304,6 +375,9 @@ validate_part3_on_demand_mpd.py:
     - P3_PERIOD_PROFILES_NOT_IN_SCHEMA
     warnings:
     - P3_MIXED_IDENTIFIER_V43
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent-derived-start.mpd:
+    errors:
+    - P3_PERIOD_TIMING_INCONSISTENT
   specs/part03-on-demand/examples/per-rule/period-timing-inconsistent.mpd:
     errors:
     - P3_PERIOD_TIMING_INCONSISTENT

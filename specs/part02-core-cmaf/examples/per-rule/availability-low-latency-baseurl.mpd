@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule positive example 'availability-low-latency-baseurl' (#availability-time-offset, #segment-availability-general): a regular and a low-latency BaseURL on the Adaptation Set; @availabilityTimeOffset only on the low-latency BaseURL, so every Representation has the same effective value on each path. Expected: no findings. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:00:30Z" minimumUpdatePeriod="PT2S"
+     timeShiftBufferDepth="PT60S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <BaseURL>https://cdn.example.com/live/</BaseURL>
+      <BaseURL availabilityTimeOffset="1.5">https://ll.example.com/live/</BaseURL>
+      <SegmentTemplate timescale="90000" media="video/$Number$.m4s" initialization="video/init.mp4" duration="180000" startNumber="1"/>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+      <Representation id="v2" bandwidth="600000" codecs="avc1.4d401e" width="640" height="360"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/iso"/>
+</MPD>

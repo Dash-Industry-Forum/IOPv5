@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- P3-R039, review fix R23-04: the DASH-IF On-Demand Profile identifier is signalled on the Adaptation Set but not in MPD@profiles (IOP v4.3 2.4.2). Expected finding P3_ONDEMAND_PROFILE_NOT_IN_MPD. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011" mediaPresentationDuration="PT20S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT20S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" subsegmentAlignment="true" subsegmentStartsWithSAP="1" profiles="http://dashif.org/guidelines/dash-if-ondemand">
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720"><BaseURL>v.mp4</BaseURL><SegmentBase timescale="90000" indexRange="842-1645"><Initialization range="0-841"/></SegmentBase></Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

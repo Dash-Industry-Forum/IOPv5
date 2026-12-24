@@ -1,5 +1,5 @@
 <pre class=metadata>
-Revision: 0.3
+Revision: 0.4
 Date: 2026-12-24
 Title: DASH-IF IOP v5 Part 3: On-Demand Services
 Status: LD
@@ -11,7 +11,7 @@ Editor: Thomas Stockhammer, Qualcomm, https://www.linkedin.com/in/stockhammer/
 Abstract: Working draft of DASH-IF IOP v5 Part 3, covering requirements and recommendations for DASH on-demand services. Drafted from DASH-IF IOP v4.3 on-demand service text; Part 2 is the common reference, and this part states only the on-demand differences, including the DASH-IF On-Demand and mixed on-demand profiles and on-demand services converted from live services.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F29" target="_blank">Currently open Part 3 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+3%5D%3A+" target="_blank">File a new Part 3 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/29" target="_blank">Part 3 project</a>)
-!Document Status: <strong>Working Draft 0.3 (editor's candidate)</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Working Draft 0.4 (editor's candidate)</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
 !Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
 !Key Words: On-Demand, Static, DASH, CMAF, Segment Index, Indexed Self-Initializing Media Segment, Mixed On-Demand, Live to On-Demand

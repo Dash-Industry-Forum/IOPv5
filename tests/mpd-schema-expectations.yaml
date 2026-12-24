@@ -73,10 +73,37 @@ files:
   specs/part02-core-cmaf/examples/per-rule/timeline-s-n.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/timeline-time-exceeds-safe-integer.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/timeline-with-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-latency-without-target.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-low-latency-profile.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/utctiming-missing.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/utctiming-scheme-ntp.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/xsduration-month.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-positive.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-before-period.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/period-early-terminated.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/gap-free-early-terminated-period.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/last-period-duration-zero.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/last-period-mpd-duration-before-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-after-end.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-range-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/template-number-and-time.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-failover-content.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-tolerance.mpd:
+    schema: invalid
+    class: intentional
+    reason: "SegmentTemplate@tolerance exists only in the 6th-edition schema (2026); the example tests the IOP exclusion of the attribute"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 SegmentTemplate@tolerance
+    editions:
+      6th: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-low-latency-baseurl.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-path-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-utctiming.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-no-utctiming.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/profile-mp2t.mpd: valid
   specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
   specs/part02-core-cmaf/examples/valid-dynamic-multiperiod.mpd: valid
   specs/part02-core-cmaf/examples/valid-indexed.mpd: valid
@@ -113,6 +140,11 @@ files:
   specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd: valid
   specs/part03-on-demand/examples/per-rule/ondemand-subsegment-sap.mpd: valid
   specs/part03-on-demand/examples/per-rule/static-availability-start-time.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-ondemand-period-isoff-profile.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-live-period-cmaf-profile.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-profile-not-in-mpd.mpd: valid
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent-derived-start.mpd: valid
+  specs/part03-on-demand/examples/per-rule/last-period-duration-not-positive.mpd: valid
   specs/part03-on-demand/examples/valid-mixed-on-demand.mpd: valid
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid

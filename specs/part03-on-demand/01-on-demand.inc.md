@@ -199,13 +199,26 @@ static MPD is an on-demand service under this part, and the rules of Part 2 and 
 this part apply to it like to any other on-demand service. In particular:
 
 - <code><b>MPD</b>@availabilityStartTime</code> can be kept from the live MPD or set to a later
-    time ([[#common-mpd-requirements]]);
+    time ([[#common-mpd-requirements]]); an MPD that keeps it also keeps at least one
+    <b>UTCTiming</b> element, as Part 2 recommends for a static MPD with
+    <code><b>MPD</b>@availabilityStartTime</code>
+    ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync));
 - <code><b>MPD</b>@minimumUpdatePeriod</code> is not present, and <code><b>MPD</b>@timeShiftBufferDepth</code> is
     recommended not to be present ([[#common-mpd-requirements]]);
 - the addressing mode of the live service, simple or explicit addressing with the
-    same template identifiers, is kept, so that the Segment URLs do not change
+    same template identifiers, is normally kept, so that the Segment URLs do not change
     ([[#ondemand-live-profile-structures]]); the DASH-IF On-Demand Profile applies
-    only if the Representations are packaged again with indexed addressing;
+    only if the Representations are packaged again with indexed addressing. With
+    simple addressing, moving the Period start to the first presentation time to be
+    presented also sets `@eptDelta` and, with `$Number$`, `@startNumber`
+    ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-period-start)).
+    With simple addressing and `$Time$`, the URLs stay the same only if that time is a
+    segment start point of every such Representation, because the `$Time$` value is
+    `@presentationTimeOffset` plus a multiple of `@duration`; otherwise the
+    Representation is converted to explicit addressing
+    ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-to-explicit)),
+    whose `$Time$` values are the segment start points and therefore match the live URLs
+    when the live service used no `@eptDelta`;
 - gaps of the live service can remain as signalled gaps in the
     <b>SegmentTimeline</b>; the gap-free constraint set of Part 2 applies only if the
     MPD declares it
@@ -224,17 +237,23 @@ On-demand services <span class=modal-keyword>may</span> use on-demand DASH profi
 
 DASH-IF defines the DASH-IF On-Demand Profile, identified by
 `http://dashif.org/guidelines/dash-if-ondemand`. IOP v5 keeps this identifier with
-the meaning it has in IOP v4.3 [[DASHIF-IOP43]]. It is signalled in
-<code><b>MPD</b>@profiles</code>, or in the `@profiles` attribute of the Adaptation Sets or
-Representations to which it applies
+the meaning it has in IOP v4.3 [[DASHIF-IOP43]].
+
+Content that claims the DASH-IF On-Demand Profile <span class=modal-keyword>shall</span> signal its identifier in <code><b>MPD</b>@profiles</code>; the identifier <span class=modal-keyword>may</span> additionally be signalled in the `@profiles` attribute of the Adaptation Sets or Representations to which it applies.
+
+Note: Under the profile conformance rules of IOP v4.3 (clause 2.4.2), a profile is claimed
+only by <code><b>MPD</b>@profiles</code>; the Adaptation Sets and Representations whose
+`@profiles` does not include it are not part of the claim
 ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#multi-period-profile-signalling)).
+
 The following applies to content that signals the DASH-IF On-Demand Profile:
 
 - The service offering <span class=modal-keyword>shall</span> conform to the Extended ISO Base Media File Format On Demand profile of ISO/IEC 23009-1 [[!MPEGDASH]] (clause 8.9 in the edition cited by IOP v4.3; number unchecked).
 - Each Representation <span class=modal-keyword>shall</span> contain one Segment that complies with the Indexed Self-Initializing Media Segment format of ISO/IEC 23009-1 (clause 6.3.5.2 in the edition cited by IOP v4.3; number unchecked) and <span class=modal-keyword>shall</span> use indexed addressing as specified in [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing).
 - <code><b>SegmentBase</b>@indexRange</code> <span class=modal-keyword>shall</span> be present in the MPD.
 - The Segment <span class=modal-keyword>shall</span> contain a single Segment Index Box (`sidx`), which is the index segment of [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#index-segment-structure).
-- The Segment Index Box <span class=modal-keyword>shall</span> reference every subsegment (movie fragment) of the Segment, in order, so that the referenced subsegments follow each other without gaps up to the end of the Segment.
+- The Segment Index Box <span class=modal-keyword>shall</span> reference every subsegment of the Segment, in order, so that the referenced subsegments follow each other without gaps up to the end of the Segment.
+- Each subsegment <span class=modal-keyword>shall</span> consist of one CMAF Fragment (one movie fragment), as in IOP v4.3, which equates subsegments and movie fragments for this profile.
 - The fields of the Segment Index Box <span class=modal-keyword>shall</span> have the values that [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#index-segment-structure) recommends for all indexed addressing; in particular, `reference_type` is 0 for every reference, `starts_with_SAP` is 1, `SAP_type` is 1 or 2, and `SAP_delta_time` is 0.
 - <code><b>AdaptationSet</b>@subsegmentAlignment</code> <span class=modal-keyword>shall</span> be `true`.
 - <code><b>AdaptationSet</b>@subsegmentStartsWithSAP</code> <span class=modal-keyword>shall</span> be 1 or 2.
@@ -282,8 +301,12 @@ corrects this.
 
 Content that signals the DASH-IF On-Demand Profile <span class=modal-keyword>shall</span> provide the MPD information that [[#ondemand-profile-mpd]] lists as present. The byte range given by <code><b>SegmentBase</b>@indexRange</code> <span class=modal-keyword>shall</span> contain the complete Segment Index Box, so that a client can retrieve the Segment Index with one request.
 
-For multi-Period on-demand content, the start of every Period <span class=modal-keyword>shall</span> be determinable from the MPD: each Period after the first has a <code><b>Period</b>@start</code>, or the previous Period has a <code><b>Period</b>@duration</code>. Where the start of a Period is given both by its <code><b>Period</b>@start</code> and by the <code><b>Period</b>@start</code> and <code><b>Period</b>@duration</code> of the previous Period, the two values <span class=modal-keyword>shall</span> be equal. Adjacent Periods that are intended for continuous playout <span class=modal-keyword>should</span>
+For multi-Period on-demand content, the start of every Period <span class=modal-keyword>shall</span> be determinable from the MPD: each Period after the first has a <code><b>Period</b>@start</code>, or the previous Period has a <code><b>Period</b>@duration</code>. Where the start of a Period is given both by its <code><b>Period</b>@start</code> and by the start of the previous Period (explicit, or derived as for the first Period) plus the <code><b>Period</b>@duration</code> of the previous Period, the two values <span class=modal-keyword>shall</span> be equal. Adjacent Periods that are intended for continuous playout <span class=modal-keyword>should</span>
 follow the Good Multi-Period CMAF Content requirements of Part 2.
+
+Note: The rule excludes early terminated Periods
+([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#period-timing-general))
+from on-demand content; Part 4 uses them only in live services.
 
 See [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#good-multi-period)
 for Good Multi-Period CMAF Content, and
@@ -334,18 +357,25 @@ this identifier in <code><b>MPD</b>@profiles</code>.
 
 All Representations of one Period <span class=modal-keyword>shall</span> conform either to the live-profile Segment structures of [[#ondemand-live-profile-structures]] or to the DASH-IF On-Demand Profile of [[#ondemand-profile]].
 
-Each Adaptation Set <span class=modal-keyword>shall</span> signal, in its own `@profiles` attribute or in the `@profiles` attribute of each of its Representations, the identifier of the profile to which its Representations conform: an identifier of a live profile (for example `urn:mpeg:dash:profile:isoff-live:2011`) for live-profile Segment structures, or an identifier of an on-demand profile (`urn:mpeg:dash:profile:isoff-on-demand:2011` or `http://dashif.org/guidelines/dash-if-ondemand`) for the DASH-IF On-Demand Profile.
+Each Adaptation Set <span class=modal-keyword>shall</span> signal, in its own `@profiles` attribute or in the `@profiles` attribute of each of its Representations, the identifier of the profile to which its Representations conform: an identifier of a profile for live-profile Segment structures (for example `urn:mpeg:dash:profile:isoff-live:2011` or `urn:mpeg:dash:profile:cmaf:2019`), or an identifier of an on-demand profile (for example `http://dashif.org/guidelines/dash-if-ondemand` or `urn:mpeg:dash:profile:isoff-on-demand:2011`) for the DASH-IF On-Demand Profile.
 
-<code><b>MPD</b>@profiles</code> <span class=modal-keyword>should</span> also contain each identifier that is signalled on the Adaptation Sets and Representations.
+Note: Whatever on-demand identifier a Period signals, its Representations conform to the
+DASH-IF On-Demand Profile (the rule above), so validators apply the checks of
+[[#ondemand-profile]] to every Representation with indexed addressing in mixed on-demand
+content. `http://dashif.org/guidelines/dash-if-ondemand` states this conformance most
+precisely.
+
+<code><b>MPD</b>@profiles</code> <span class=modal-keyword>shall</span> also contain each identifier that is signalled on the Adaptation Sets and Representations.
 
 Note: IOP v4.3 asks for the profile signalling "in each Period", but the
 <b>Period</b> element has no `@profiles` attribute in any edition of the MPD schema
 [[!MPEGDASH]]. The signalling on the Adaptation Sets, which the schema allows,
 implements that requirement
 ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#multi-period-profile-signalling)).
-In ISO/IEC 23009-1, the `@profiles` value of an Adaptation Set or Representation is
-a subset of the value at the higher level (clause number unchecked), which the
-recommendation on <code><b>MPD</b>@profiles</code> follows.
+The rule on <code><b>MPD</b>@profiles</code> follows the profile conformance rules of IOP v4.3
+(clause 2.4.2), under which only <code><b>MPD</b>@profiles</code> claims a profile; ISO/IEC 23009-1
+is recalled to require the same through a subset relation of `@profiles` (not checked; see
+Part 2).
 
 IOP v4.3 spells the identifier `http://dashif.org/guidelines/dash-if-mixed` in its
 list of identifiers and `http://dashif.org/guidelines/dash-if-mixed-ondemand` in its
@@ -365,13 +395,16 @@ Revision 0.3 resolves the open topics of the earlier drafts of this part (the
 MPD information for live-profile Segment structures, the DASH-IF On-Demand Profile
 identifier, the `sidx` constraints, the mixed on-demand identifier and its
 signalling, the static MPD that results from a live service, and trick modes)
-according to the IOPv5 editor direction F of 2026-12-24. The following question
-remains open because the documents available to the editors do not settle it:
+according to the IOPv5 editor direction F of 2026-12-24; revision 0.4 corrects the
+defects found by an independent technical review
+(`docs/editor-candidate/review-fixes-p2-p3.md`). The following questions remain open
+because the documents available to the editors do not settle them:
 
 <table class="data">
   <caption>Part 3 open questions.</caption>
   <thead><tr><th>Topic<th>Question<th>Where<th>Interim rule
   <tbody>
+    <tr><td>Mixed identifier on the Adaptation Sets<td>Under the profile conformance rules of IOP v4.3 (clause 2.4.2), an Adaptation Set whose `@profiles` lists only a live or on-demand identifier is left out when conformance to `http://dashif.org/guidelines/dash-if-mixed` is checked. Should the `@profiles` of each Adaptation Set (or Representation) of mixed content also contain `http://dashif.org/guidelines/dash-if-mixed`?<td>[[#mixed-on-demand]]<td>No rule; the examples signal only the live or on-demand identifier on the Adaptation Sets, as IOP v4.3 3.10.4 describes.
     <tr><td>ISO/IEC 23009-1 clause numbers<td>The clause numbers of the Extended ISO Base Media File Format On Demand profile and of the Indexed Self-Initializing Media Segment, and the subset relation of `@profiles`, are taken from the edition cited by IOP v4.3; they need to be checked against the licensed text of the cited edition before publication.<td>[[#ondemand-profile]], [[#mixed-on-demand]]<td>Clause numbers are marked "number unchecked"; the reference stays on ISO/IEC 23009-1:2022.
 </table>
 
@@ -381,6 +414,7 @@ remains open because the documents available to the editors do not settle it:
   <caption>Part 3 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.4<td>2026-12-24<td>Corrections after an independent technical review (`docs/editor-candidate/review-fixes-p2-p3.md`): the DASH-IF On-Demand Profile identifier and the identifiers of mixed content are required in <code><b>MPD</b>@profiles</code> (IOP v4.3 2.4.2); each subsegment of the DASH-IF On-Demand Profile is one CMAF Fragment; the identifier lists of mixed content are examples and name `urn:mpeg:dash:profile:cmaf:2019`, and the DASH-IF On-Demand Profile checks apply to every indexed Period of mixed content; Period start consistency uses the derived start of the previous Period; conversion of live services with simple addressing and `$Time$`; UTCTiming kept with `@availabilityStartTime`.
     <tr><td>0.3<td>2026-12-24<td>Editor's candidate implementing IOPv5 editor direction F of 2026-12-24: the common MPD, Period timing, Segment information and client rules are references to Part 2 (static services, first and last Period timing, signalled gaps, segment time mapping); the duration of the last Period can be given by `MPD@mediaPresentationDuration`; the attributes of dynamic services are "should not" for all on-demand services and `MPD@availabilityStartTime` is permitted; the MPD information for live-profile Segment structures refers to Part 2; new clause on on-demand services converted from live services; the DASH-IF On-Demand Profile identifier is kept with the IOP v4.3 constraints (Extended On-Demand profile, `sidx` field values, subsegment alignment and SAP, MPD information table with `SegmentBase`); mixed on-demand content uses the identifier `http://dashif.org/guidelines/dash-if-mixed` with per-Adaptation-Set `@profiles` signalling; new informative clause on seeking and trick modes (trick modes in Part 11); DVB-DASH notes reduced to statements that need no verification.
     <tr><td>0.2<td>Reconciliation<td>Added static period coverage diagram and cross-reference to Part 2 necessary segment references; created images directory.
     <tr><td>0.1<td>Initial<td>Initial Bikeshed draft from DASH-IF IOP v4.3 on-demand services, aligned with Part 2.
