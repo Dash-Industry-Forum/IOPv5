@@ -1,10 +1,14 @@
-"""Tests of the Part 12 proof of concept (tools/conformance): statement registry and on-demand checks."""
+"""Tests of Part 12: statement catalogue (tools/conformance/part12_catalogue.py) and the proof of
+concept (tools/conformance): statement registry, on-demand Segment checks, result vocabulary."""
 from __future__ import annotations
 
+import copy
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,9 +16,10 @@ sys.path.insert(0, str(ROOT / "tools" / "conformance"))
 
 import check_ondemand_segments as chk  # noqa: E402
 import make_test_vectors as mk  # noqa: E402
+import part12_catalogue as pc  # noqa: E402
 
-AGREEMENT = ("agreed-published", "agreed-cr", "proposed", "plausibility")
-FIELDS = {"title", "requirements", "id_status", "agreement", "decision", "basis", "severity", "part12_row"}
+FIELDS = {"title", "requirements", "basis", "part12_row", "class", "direction", "severity", "state", "rev",
+          "refers_to"}
 
 
 class Registry(unittest.TestCase):
@@ -23,14 +28,18 @@ class Registry(unittest.TestCase):
             with self.subTest(sid):
                 self.assertRegex(sid, r"^P12-\d+-(SEG|XV|MPD)-\d\d$")
                 self.assertEqual(FIELDS, set(st) & FIELDS, "missing fields")
-                self.assertTrue(st["agreement"] in AGREEMENT or st["agreement"].startswith("provisional/"))
-                self.assertIn(st["severity"], ("error", "warning"))
+                self.assertIn(st["class"], pc.CLASSES)
+                self.assertIn(st["severity"], pc.SEVERITIES)
+                self.assertIn(st["state"], ("active", "retired"))
                 for rid in st["requirements"]:
                     self.assertRegex(rid, r"^P\d+-R\d{3}$")
+                if not st["requirements"]:
+                    self.assertEqual("experimental", st["class"], "no requirement: experimental only")
 
-    def test_every_statement_has_a_negative_vector(self):
+    def test_every_active_statement_has_a_negative_vector(self):
         covered = set().union(*mk.EXPECTED.values())
-        missing = set(chk.load_statements()) - covered - {"P12-3-XV-02"}  # plausibility only
+        active = {s for s, st in chk.load_statements().items() if st["state"] == "active"}
+        missing = active - covered - {"P12-3-XV-02"}  # plausibility only
         self.assertFalse(missing, f"statements without a negative vector: {sorted(missing)}")
 
 
@@ -48,22 +57,102 @@ class Vectors(unittest.TestCase):
         for name, mpd in self.paths.items():
             with self.subTest(name):
                 report = chk.run(mpd)
-                not_passing = {r["statement"] for r in report.results if r["outcome"] not in ("pass",)}
+                not_passing = {r["statement"] for r in report.results if r["outcome"] not in ("pass", "not-applicable")}
                 self.assertEqual(mk.EXPECTED[name], not_passing)
 
-    def test_unagreed_statements_never_report_errors(self):
+    def test_outcome_follows_class_and_severity(self):
         for mpd in self.paths.values():
             for r in chk.run(mpd).results:
-                if r["agreement"] != "agreed-published":
-                    self.assertNotEqual("fail", r["outcome"], r)
+                self.assertIn(r["outcome"], chk.OUTCOMES)
+                if r["class"] == "experimental":
+                    self.assertIn(r["outcome"], ("pass", "observation", "not-applicable"), r)
+                elif r["outcome"] not in ("pass", "not-applicable"):
+                    self.assertEqual({"error": "fail", "warning": "warn"}.get(r["severity"], "observation"),
+                                     r["outcome"], r)
+
+    def test_retired_statements_are_not_run(self):
+        retired = {s for s, st in chk.load_statements().items() if st["state"] == "retired"}
+        self.assertTrue(retired)
+        for mpd in self.paths.values():
+            self.assertFalse(retired & {r["statement"] for r in chk.run(mpd).results})
 
     def test_cli_exit_codes_and_json(self):
         out = Path(self.tmp.name) / "report.json"
-        self.assertEqual(0, chk.main([str(self.paths["two-sidx"]), "--json", str(out)]))
-        self.assertEqual(1, chk.main([str(self.paths["two-sidx"]), "--fail-on", "draft"]))
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(1, chk.main([str(self.paths["two-sidx"]), "--json", str(out)]))  # P2-R192 fails
+            self.assertEqual(0, chk.main([str(self.paths["hierarchical-reference"])]))  # warning only
+            self.assertEqual(1, chk.main([str(self.paths["hierarchical-reference"]), "--fail-on", "warning"]))
+            self.assertEqual(0, chk.main([str(self.paths["references-short"])]))  # experimental only
+            self.assertEqual(1, chk.main([str(self.paths["references-short"]), "--fail-on", "all"]))
+            self.assertEqual(1, chk.main([str(self.paths["references-short"]), "--fail-on", "draft"]))
         data = json.loads(out.read_text(encoding="utf-8"))
         self.assertEqual("iopv5-part12-poc", data["tool"])
-        self.assertTrue(all("agreement" in r and "requirements" in r for r in data["results"]))
+        self.assertTrue(all({"class", "rev", "requirements", "refers_to", "outcome"} <= set(r) for r in data["results"]))
+
+
+class Catalogue(unittest.TestCase):
+    """The catalogue is in sync with the inventories, the generated files are current (CI-style check)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = pc.read_csv(pc.CATALOGUE)
+        cls.req = pc.load_requirements()
+
+    def test_check_passes(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = pc.main(["check"])
+        self.assertEqual(0, rc, buf.getvalue())
+
+    def test_retired_requirements_have_retired_statements(self):
+        for r in self.rows:
+            if r["requirement_id"] and self.req[r["requirement_id"]].get("status") == "retired":
+                self.assertEqual("retired", r["statement_state"], r["proposed_statement_id"])
+
+    def test_every_active_requirement_has_a_statement(self):
+        have = {r["requirement_id"] for r in self.rows}
+        missing = [i for i, q in self.req.items() if q.get("status") != "retired" and i not in have]
+        self.assertFalse(missing)
+
+    def test_classes(self):
+        q = {"id": "P9-R001", "agreement": "editor-resolved", "source": {"id": "ed", "locator": "B/D-P2-07"}}
+        self.assertEqual(("editor-resolved", "", "B D-P2-07"), pc.classify(q))
+        q = {"id": "P9-R002", "agreement": "Editor-resolved under the IOPv5 editor directions", "source": {"id": "ed", "locator": "dir-E"},
+             "rationale": "D-T-04 option B"}
+        self.assertEqual("E D-T-04", pc.classify(q)[2])
+        self.assertEqual("agreed", pc.classify({"id": "x", "agreement": "Published DASH-IF guideline (Timing Model)"})[0])
+        self.assertEqual("experimental", pc.classify({"id": "x", "agreement": "open"})[0])
+        with self.assertRaises(ValueError):
+            pc.classify({"id": "x", "agreement": "something new"})
+        self.assertEqual("error", pc.severity_of(["should", "shall"]))
+        self.assertEqual("permission", pc.severity_of(["may"]))
+
+    def test_new_requirement_is_a_data_update(self):
+        """A new Part 3 requirement (as the Part 3 revision will deliver) gets the next free ID."""
+        req = copy.deepcopy(self.req)
+        req["P3-R999"] = {"id": "P3-R999", "_part": 3, "agreement": "editor-resolved", "anchor": "x", "clause": "1",
+                          "source": {"id": "ed", "locator": "F/D-P3-01"}, "keywords": ["shall"], "testability": "mpd",
+                          "text": "A rule.", "fingerprint": "abc", "tests": []}
+        rows, log = pc.sync(self.rows, req)
+        new = [r for r in rows if r["requirement_id"] == "P3-R999"]
+        self.assertEqual(1, len(new))
+        self.assertTrue(new[0]["proposed_statement_id"].startswith("P12-3-MPD-"))
+        self.assertEqual(("editor-resolved", "F D-P3-01", "error"),
+                         (new[0]["agreement_status"], new[0]["direction"], new[0]["severity"]))
+        self.assertFalse(pc.rule_check(rows))
+
+    def test_changed_requirement_bumps_the_revision_and_retirement_keeps_the_id(self):
+        req = copy.deepcopy(self.req)
+        rid = "P2-R013"
+        req[rid]["fingerprint"] = "changed"
+        rows, _ = pc.sync(self.rows, req)
+        old = next(r for r in self.rows if r["requirement_id"] == rid)
+        new = next(r for r in rows if r["requirement_id"] == rid)
+        self.assertEqual(int(old["statement_rev"]) + 1, int(new["statement_rev"]))
+        req[rid]["status"], req[rid]["retired_because"] = "retired", "test"
+        rows, _ = pc.sync(self.rows, req)
+        new = next(r for r in rows if r["requirement_id"] == rid)
+        self.assertEqual(("retired", old["proposed_statement_id"]), (new["statement_state"], new["proposed_statement_id"]))
 
 
 if __name__ == "__main__":

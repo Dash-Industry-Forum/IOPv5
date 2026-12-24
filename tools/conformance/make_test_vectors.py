@@ -95,11 +95,11 @@ MPD = """<?xml version="1.0" encoding="UTF-8"?>
 # vector -> statements that must not pass (all others that apply must pass)
 EXPECTED = {
     "valid": set(),
-    "two-sidx": {"P12-3-SEG-01", "P12-3-SEG-06"},
-    "hierarchical-reference": {"P12-3-SEG-02"},
-    "reference-id-differs": {"P12-3-SEG-03"},
-    "mdhd-timescale-differs": {"P12-3-SEG-04", "P12-2-XV-01"},
-    "sap-missing": {"P12-3-SEG-05"},
+    "two-sidx": {"P12-2-SEG-05", "P12-3-SEG-01", "P12-3-SEG-06"},
+    "hierarchical-reference": {"P12-2-SEG-06"},
+    "reference-id-differs": {"P12-2-SEG-06"},
+    "mdhd-timescale-differs": {"P12-2-SEG-06", "P12-2-XV-01"},
+    "sap-missing": {"P12-2-SEG-06"},
     "references-short": {"P12-3-SEG-06"},
     "index-range-short": {"P12-3-XV-01"},
     "segmentbase-timescale-missing": {"P12-2-XV-01"},

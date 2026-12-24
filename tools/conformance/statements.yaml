@@ -1,98 +1,69 @@
-# Statement registry of the Part 12 proof of concept (on-demand segment and cross checks).
+# Statements implemented by the Part 12 proof of concept (on-demand Segment and cross checks).
 #
-# One entry per check statement. A statement ID never changes meaning; a changed rule gets a new ID.
-#   id             P12-<part>-<class>-<nn>; class SEG (media segment), XV (MPD against segments)
-#   requirements   IOPv5 requirement IDs (draft inventories; see id_status), or [] if the rule has no
-#                  IOPv5 requirement yet
-#   id_status      where the requirement IDs are registered
-#   agreement      agreed-published | agreed-cr | proposed | provisional/<basis>; the same values as the
-#                  Part 12 check catalogue. agreed-cr (CR "Low-latency Modes for DASH" r8) stays separate
-#                  until its approval question (W0) is settled.
-#   decision       open Working Group decision the statement depends on, if any
+# This file gives the title and the basis of each check that check_ondemand_segments.py runs.
+# Everything else comes from the Part 12 statement catalogue,
+# docs/reconciliation/part12/check-catalogue.csv, which is the single registry of statement IDs:
+# conformance class (agreed / editor-resolved / experimental), editor direction, severity,
+# state (active / retired), statement revision and the part revision it refers to.
+# `tools/conformance/part12_catalogue.py check` fails if an ID below is not in the catalogue or
+# names other requirement IDs than the catalogue.
+#   requirements   IOP v5 requirement IDs the statement tests ([] if there is none)
 #   basis          the source text the check implements (no ISO/IEC text is quoted)
-#   severity       severity once the rule is agreed: error (shall) or warning (should)
-#   part12_row     row of the candidate check list
-# Until a statement is agreed, the tool reports its failures as "draft" findings, never as
-# conformance errors (see report.py).
+#   part12_row     row of the earlier candidate check list
+# Retired statements stay listed and are not run.
 statements:
+  P12-2-SEG-05:
+    title: The index segment consists of a single top-level sidx box
+    requirements: [P2-R192]
+    basis: Part 2 index segment structure (DASH-IF Timing Model, indexed addressing)
+    part12_row: "-"
+  P12-2-SEG-06:
+    title: sidx field values (reference_type 0, reference_ID = track_ID, timescale = mdhd, SAP 1 or 2 at delta 0)
+    requirements: [P2-R193]
+    basis: Part 2 index segment structure (DASH-IF Timing Model, indexed addressing)
+    part12_row: "-"
+  P12-2-XV-01:
+    title: SegmentBase@timescale equals the sidx and media header timescales
+    requirements: [P2-R039]
+    basis: Part 2 indexed addressing (editor direction A, D-P2-12); DASH-IF Timing Model
+    part12_row: P12-2.07
   P12-3-SEG-01:
     title: Exactly one top-level sidx box in the indexed self-initialising Segment
     requirements: [P3-R018]
-    id_status: registered in draft PR #128
-    agreement: provisional/proposed
-    decision: D-P3-04
     basis: IOP v4.3 3.10.3.2 ("Only a single sidx box shall be present")
-    severity: error
     part12_row: P12-3.04
   P12-3-SEG-02:
     title: sidx references only media (reference_type 0), as in IOP v4.3
     requirements: []
-    id_status: no IOPv5 requirement (v4.3 rule not carried over; D-P3-04)
-    agreement: provisional/v4.3-only
-    decision: D-P3-04
     basis: IOP v4.3 3.10.3.4.2 (sidx field values)
-    severity: error
     part12_row: P12-3.04
   P12-3-SEG-03:
     title: sidx reference_ID equals the track_ID of the media track
     requirements: []
-    id_status: no IOPv5 requirement (v4.3 rule not carried over; D-P3-04)
-    agreement: provisional/v4.3-only
-    decision: D-P3-04
     basis: IOP v4.3 3.10.3.4.2
-    severity: error
     part12_row: P12-3.04
   P12-3-SEG-04:
     title: sidx timescale equals the media header (mdhd) timescale
     requirements: []
-    id_status: no IOPv5 requirement (v4.3 rule not carried over; D-P3-04)
-    agreement: provisional/v4.3-only
-    decision: D-P3-04
     basis: IOP v4.3 3.10.3.4.2
-    severity: error
     part12_row: P12-3.04
   P12-3-SEG-05:
     title: Every subsegment starts with SAP type 1 or 2 and SAP_delta_time 0
     requirements: []
-    id_status: no IOPv5 requirement (v4.3 rule not carried over; D-P3-04)
-    agreement: provisional/v4.3-only
-    decision: D-P3-04
     basis: IOP v4.3 3.10.3.4.2 and Table 6 (@subsegmentStartsWithSAP 1 or 2)
-    severity: error
     part12_row: P12-3.04
   P12-3-SEG-06:
     title: The sidx references tile the rest of the Segment and each subsegment starts with moof
     requirements: [P3-R019, P3-R022]
-    id_status: registered in draft PR #128
-    agreement: provisional/proposed
-    decision: D-P3-04
     basis: IOP v4.3 3.10.3.2 and 3.10.3.6.1 (the Segment Index describes the subsegments)
-    severity: error
     part12_row: P12-3.04
   P12-3-XV-01:
     title: SegmentBase@indexRange is present and contains the complete sidx box
     requirements: [P3-R017, P3-R021]
-    id_status: registered in draft PR #128
-    agreement: provisional/proposed
-    decision: D-P3-01
     basis: IOP v4.3 3.10.3.2 ("the @indexRange attribute shall be present"), SegmentBase
-    severity: error
     part12_row: P12-3.04
   P12-3-XV-02:
     title: Initialization@range, if present, covers ftyp and moov and ends before the sidx
     requirements: []
-    id_status: no IOPv5 requirement (plausibility check)
-    agreement: plausibility
-    decision: null
-    basis: Indexed Self-Initializing Media Segment structure (P3-R016)
-    severity: warning
+    basis: Indexed Self-Initializing Media Segment structure (P3-R016); plausibility check
     part12_row: P12-3.04
-  P12-2-XV-01:
-    title: SegmentBase@timescale equals the sidx and media header timescales
-    requirements: [P2-R039]
-    id_status: registered in draft PR #125
-    agreement: proposed
-    decision: D-P2-07
-    basis: Part 2 draft (indexed addressing); DASH-IF Timing Model rows 111-112
-    severity: error
-    part12_row: P12-2.07
