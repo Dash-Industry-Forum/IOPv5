@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import base64
 import binascii
+import re
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
@@ -57,6 +58,23 @@ def parse_non_negative_number(value: str | None) -> float | None:
     if parsed < 0:
         return None
     return parsed
+
+
+XS_DURATION = re.compile(
+    r"^P(?:(?P<days>\d+(?:\.\d+)?)D)?"
+    r"(?:T(?:(?P<hours>\d+(?:\.\d+)?)H)?(?:(?P<minutes>\d+(?:\.\d+)?)M)?(?:(?P<seconds>\d+(?:\.\d+)?)S)?)?$"
+)
+
+
+def parse_duration_seconds(value: str | None) -> float | None:
+    """Seconds of an xs:duration without years or months (as Period@start and @duration use)."""
+    if value is None:
+        return None
+    match = XS_DURATION.match(value.strip())
+    if not match or value.strip() in ("P", "PT") or value.strip().endswith("T"):
+        return None
+    parts = {k: float(v or 0) for k, v in match.groupdict().items()}
+    return parts["days"] * 86400 + parts["hours"] * 3600 + parts["minutes"] * 60 + parts["seconds"]
 
 
 def event_payload_text(event: ET.Element) -> str:
@@ -189,8 +207,9 @@ def is_scte35_like_scheme(scheme: str | None) -> bool:
 
 
 def period_bounds(period: ET.Element) -> tuple[float | None, float | None]:
-    start = parse_non_negative_number(attr(period, "start"))
-    duration = parse_non_negative_number(attr(period, "duration"))
+    # Period@start and Period@duration are xs:duration in the MPD schema.
+    start = parse_duration_seconds(attr(period, "start"))
+    duration = parse_duration_seconds(attr(period, "duration"))
     if start is None:
         start = 0
     end = start + duration if duration is not None else None

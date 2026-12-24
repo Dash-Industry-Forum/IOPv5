@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011"
      xmlns:scte35="urn:scte:scte35:2014:xml+bin"
+     profiles="urn:mpeg:dash:profile:cmaf:2019"
      type="dynamic"
      minBufferTime="PT2S">
-  <Period id="p0" start="0" duration="120">
+  <Period id="p0" start="PT0S" duration="PT120S">
     <EventStream schemeIdUri="urn:scte:scte35:2014:xml+bin" timescale="1">
-      <Event presentationTime="30" duration="30" id="splice-1">
+      <Event presentationTime="30" duration="30" id="1">
         <scte35:Signal>
           <scte35:Binary>/DAhAAAAAAAAAP/wEAUAAAfPf+9/fgAg9YDAAAAAAAA/APOv</scte35:Binary>
         </scte35:Signal>

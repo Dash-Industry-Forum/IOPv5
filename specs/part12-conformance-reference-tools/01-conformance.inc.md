@@ -440,40 +440,70 @@ validator-start tool is `tools/validation/validate_part3_on_demand_mpd.py`.
 
 The following initial mapping identifies test and validation expectations for
 DASH-IF IOP v5 Part 4 live and low-latency service requirements. This table is a
-starting point for issue creation and test-asset planning.
+starting point for issue creation and test-asset planning; it does not by itself
+define new Part 4 requirements. The requirement identifiers are those of
+`docs/reconciliation/part04/requirements.yaml`.
 
 <table class="data">
   <caption>Initial Part 4 live service conformance mapping.</caption>
   <thead>
-    <tr><th>Part 4 feature<th>Primary validation target<th>Reference/test asset expectation
+    <tr><th>Part 4 feature<th>Candidate check<th>Requirements<th>Reference/test asset expectation
   <tbody>
     <tr>
-      <td>Dynamic service requirements (<code><b>MPD</b>@type</code>, `availabilityStartTime`, `publishTime`)
-      <td>The [=DASH-IF Conformance Validator=] checks that `MPD@type="dynamic"` presentations include <code><b>MPD</b>@availabilityStartTime</code> and <code><b>MPD</b>@publishTime</code>.
-      <td>Test assets (via [=livesim2=]) should include dynamic presentations with all mandatory attributes and negative cases with missing `availabilityStartTime` or `publishTime`.
+      <td>Dynamic service requirements (<code><b>MPD</b>@type</code>, `availabilityStartTime`, `publishTime`, `minimumUpdatePeriod`)
+      <td><code><b>MPD</b>@type</code> is `dynamic`; <code><b>MPD</b>@availabilityStartTime</code> and <code><b>MPD</b>@publishTime</code> are present; <code><b>MPD</b>@minimumUpdatePeriod</code> is present when the end of the presentation is not known; the first Period does not start before the zero point. Checkable from one MPD.
+      <td>P4-R004, P4-R014 to P4-R017
+      <td>Test assets (via [=livesim2=]) should include dynamic presentations with all mandatory attributes, and negative cases with each attribute missing.
     <tr>
       <td>MPD snapshot validity and content add/remove rules
-      <td>The validator checks that `minimumUpdatePeriod` is consistent with the segment timeline, that segment references are not added to non-last Periods, and that expired segment references are removed per the `EarliestRemovalPoint` algorithm.
+      <td>Successive MPD updates add Segment references only to the last Period, do not remove references before the `EarliestRemovalPoint`, remove expired references and Periods, and update <code><b>MPD</b>@publishTime</code>. Checking updates needs a sequence of MPDs.
+      <td>P4-R033, P4-R034, P4-R039 to P4-R049
       <td>[=livesim2=] test streams should exercise MPD update cycles including content addition, expiry removal, and end-of-live signalling.
     <tr>
       <td>Segment-based MPD update signalling (<b>InbandEventStream</b>)
-      <td>The validator checks that <b>InbandEventStream</b> is signalled for Adaptation Sets carrying MPD validity expiry events.
+      <td><b>InbandEventStream</b> with `urn:mpeg:dash:event:2012` is signalled for the Adaptation Sets or Representations that carry MPD validity expiration events; in a low-latency service such streams should be present and `@value` is `1`. Whether events are carried needs the Media Segments.
+      <td>P4-R057, P4-R058, P4-R087, P4-R088
       <td>Test assets should include segment-based MPD update streams with `urn:mpeg:dash:event:2012` events and corresponding <b>InbandEventStream</b> signalling.
     <tr>
-      <td>Clock synchronization (<b>UTCTiming</b> scheme restriction)
-      <td>The validator checks that only permitted <b>UTCTiming</b> schemes are used (`http-xsdate`, `http-iso`, `http-head`, `direct`) and that at least one is present in dynamic presentations.
-      <td>Test assets should cover each permitted scheme and a negative case with a non-permitted scheme.
+      <td>Clock synchronization (<b>UTCTiming</b>)
+      <td>A dynamic presentation should contain at least one <b>UTCTiming</b> element using a scheme of ISO/IEC 23009-1 (the live clause lists six schemes); a low-latency service shall contain one with a millisecond-accurate `http-xsdate`, `http-iso` or `http-ntp` scheme. The presence level and the set of schemes depend on the open Part 2 decision on clock synchronization; the check is not settled.
+      <td>P4-R063, P4-R064, P4-R083
+      <td>Test assets should cover each permitted scheme and a negative case with no <b>UTCTiming</b> element.
+    <tr>
+      <td>Low-latency service description
+      <td>When <code><b>MPD</b>@profiles</code> contains the low-latency profile: a <b>ServiceDescription</b> with a <b>Latency</b>@target is present; a <b>PlaybackRate</b> element has `@min` or `@max`; a <b>LeapSecondInformation</b> element should be present.
+      <td>P4-R075, P4-R077, P4-R081, P4-R084
+      <td>Test assets should include low-latency services with and without each element.
+    <tr>
+      <td>Low-latency Adaptation Sets and producer reference time
+      <td>Each media type has a Low-Latency Adaptation Set with a <b>ProducerReferenceTime</b> whose `@type` is `encoder` or `captured`, which contains a <b>UTCTiming</b> identical to one in the MPD, has `@wallClockTime`, and has `@presentationTime` equal to `@presentationTimeOffset` (or 0); the <b>UTCTiming</b> in the producer reference times is the same for all Low-Latency Adaptation Sets; the addressing uses `SegmentTemplate@duration` with `$Number$` or a SegmentTimeline. Whether the `prft` boxes match needs the Media Segments.
+      <td>P4-R089, P4-R091, P4-R094 to P4-R098, P4-R101
+      <td>Test assets should include low-latency services with Segment and Chunked Adaptation Sets, with `prft` boxes in the Segments.
+    <tr>
+      <td>Segment duration and resynchronization in low-latency services
+      <td>In a Low-Latency Segment Adaptation Set the Segment duration does not exceed 50% (should not exceed 30%) of the target latency. In a Low-Latency Chunked Adaptation Set with more than one Representation the maximum Segment duration is smaller than the target latency, unless the lowest-bandwidth Representation has a <b>Resync</b> element with `@type` 1 or 2, `@marker` true and `@dT` at most the target latency; a <b>Resync</b> element should be assigned to each Representation.
+      <td>P4-R107, P4-R112, P4-R117, P4-R118
+      <td>Test assets should include chunked streams with and without <b>Resync</b> signalling, and with Segment durations around the limits.
+    <tr>
+      <td>Availability time offset and completeness in low-latency services
+      <td>Not settled: the rules for `@availabilityTimeOffset` and `@availabilityTimeComplete` in Low-Latency Segment and Chunked Adaptation Sets depend on open decisions (Part 2 decision on `@availabilityTimeComplete`; Part 4 question on attributes at Representation level). Only the value of `@availabilityTimeOffset` is checked (a number or `INF`).
+      <td>P4-R020, P4-R106, P4-R142, P4-R143
+      <td>Test assets should include chunked streams with `@availabilityTimeOffset` on SegmentTemplate and BaseURL.
     <tr>
       <td>Live client joining and presentation delay
-      <td>[=dash.js=] exercises live-edge detection, `suggestedPresentationDelay` usage, and initial buffer fill before playout.
+      <td>Client behaviour, not checkable from an MPD: [=dash.js=] exercises live-edge detection, `suggestedPresentationDelay` usage, and initial buffer fill before playout.
+      <td>P4-R029 to P4-R031, P4-R069, P4-R144 to P4-R146
       <td>[=livesim2=] test streams should include presentations with and without `suggestedPresentationDelay`, covering normal join, late join, and seek-to-live-edge scenarios.
 </table>
 
-Issue: This Part 4 mapping is an initial source-level conformance inventory. It
-should be reconciled with actual DASH-IF Conformance Validator coverage, dash.js
-live-service sample coverage, and livesim2 test stream coverage before being
-treated as a complete conformance plan. The corresponding local validator-start
-tool is `tools/validation/validate_part4_live_mpd.py`.
+Issue: This Part 4 mapping is an initial source-level conformance inventory. The
+checks it lists are candidates: whether the [=DASH-IF Conformance Validator=]
+implements them has not been verified. The local validator-start tool
+`tools/validation/validate_part4_live_mpd.py` implements the checks that can be
+decided from a single MPD and names the requirement identifiers in each finding;
+it leaves the rules that depend on open decisions unchecked. Its examples, including
+one schema-valid negative example per rule, are in
+`specs/part04-live-low-latency/examples/`.
 
 ## Initial Part 7 video conformance mapping ## {#tools-part7-video-conformance}
 

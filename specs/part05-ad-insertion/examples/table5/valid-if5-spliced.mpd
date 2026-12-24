@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" xmlns:iop5test="urn:dashif:iop:v5:test"
      profiles="urn:mpeg:dash:profile:cmaf-extended:2019"
      type="dynamic"
      minimumUpdatePeriod="PT2S"
      minBufferTime="PT2S">
-  <Period id="main-before" start="PT0S" data-if5-role="main">
+  <Period id="main-before" start="PT0S" iop5test:if5-role="main">
     <AdaptationSet id="1" contentType="video">
       <Representation id="main-v1" bandwidth="1000000"/>
     </AdaptationSet>
   </Period>
-  <Period id="ad-1" start="PT60S" availabilityTimeOffset="4" data-if5-role="ad">
-    <BaseURL>https://example.com/ad/</BaseURL>
+  <Period id="ad-1" start="PT60S" iop5test:if5-role="ad">
+    <BaseURL availabilityTimeOffset="4">https://example.com/ad/</BaseURL>
     <AssetIdentifier schemeIdUri="http://dashif.org/guidelines/v5/asset-id" value="urn:example:ad:1"/>
     <AdaptationSet id="2" contentType="video">
       <Representation id="ad-v1" bandwidth="900000"/>
     </AdaptationSet>
   </Period>
-  <Period id="main-after" start="PT90S" data-if5-role="main">
+  <Period id="main-after" start="PT90S" iop5test:if5-role="main">
     <AdaptationSet id="3" contentType="video">
       <Representation id="main-v2" bandwidth="1000000"/>
     </AdaptationSet>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Per-rule negative for P4-R098: Representation v2 has @presentationTimeOffset 0, but the
+     ProducerReferenceTime of its Adaptation Set has @presentationTime 90000. --><MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:cmaf:2019,http://www.dashif.org/guidelines/low-latency-live-v5"
+     availabilityStartTime="2026-07-22T10:00:00Z" publishTime="2026-07-22T10:00:00Z"
+     minimumUpdatePeriod="PT30S" timeShiftBufferDepth="PT60S" minBufferTime="PT1S">
+  <ServiceDescription id="0">
+    <Latency target="3500" min="2500" max="6000"/>
+    <PlaybackRate min="0.96" max="1.04"/>
+  </ServiceDescription>
+  <Period id="p0" start="PT0S">
+    <BaseURL availabilityTimeOffset="1.5">https://cdn.example.com/live/</BaseURL>
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <InbandEventStream schemeIdUri="urn:mpeg:dash:event:2012" value="1"/>
+      <ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-07-22T10:00:01.000Z" presentationTime="90000">
+        <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/?iso&amp;ms"/>
+      </ProducerReferenceTime>
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" initialization="video/$RepresentationID$/init.mp4"/>
+      <Representation id="v1" bandwidth="2000000" codecs="avc1.4d401f" width="1280" height="720">
+        <Resync type="1" dT="45000" marker="true"/>
+        <SegmentTemplate presentationTimeOffset="90000" media="video/v1/$Number%05d$.m4s"/>
+      </Representation>
+      <Representation id="v2" bandwidth="800000" codecs="avc1.4d401f" width="640" height="360">
+        <Resync type="1" dT="45000" marker="true"/>
+        <SegmentTemplate presentationTimeOffset="0" media="video/v2/$Number%05d$.m4s"/>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en">
+      <InbandEventStream schemeIdUri="urn:mpeg:dash:event:2012" value="1"/>
+      <ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-07-22T10:00:00.000Z" presentationTime="0">
+        <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/?iso&amp;ms"/>
+      </ProducerReferenceTime>
+      <Resync type="1" dT="24000" marker="true"/>
+      <SegmentTemplate timescale="48000" media="audio/$Time$.m4s" initialization="audio/init.mp4">
+        <SegmentTimeline>
+          <S t="0" d="96000" r="-1"/>
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="a1" bandwidth="128000" codecs="mp4a.40.2" audioSamplingRate="48000"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/?iso&amp;ms"/>
+  <LeapSecondInformation availabilityStartLeapOffset="37"/>
+</MPD>

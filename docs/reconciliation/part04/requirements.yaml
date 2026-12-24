@@ -1,0 +1,4515 @@
+requirements:
+- id: P4-R001
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 45
+  anchor: live-overview
+  clause: '9.2'
+  heading: 'Overview: Dynamic and Live Media Presentations'
+  keywords:
+  - may
+  text: A DASH Media Presentation with MPD@type set to dynamic allows media to be made available over
+    time, and its availability may also be removed over time.
+  fingerprint: e3b0e2f0cbd0
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: '4.2'
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Overview sentence reworded from IOP v4.3 4.2; the "may" describes a property of dynamic presentations
+    and is not a requirement, so the keyword markup should be removed.
+- id: P4-R002
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 53
+  anchor: live-overview
+  clause: '9.2'
+  heading: 'Overview: Dynamic and Live Media Presentations'
+  keywords:
+  - may
+  text: 'Dynamic services may be used for different types of service:'
+  fingerprint: 95219a2027f4
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: '4.2'
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Introduces the list of service types, which are definitions (v4.3 4.2); the "may" is descriptive.
+- id: P4-R003
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 72
+  anchor: live-download-background
+  clause: 9.3.1
+  heading: Background and Assumptions
+  keywords:
+  - may
+  text: The dynamic segment download function is a key component of live services and may also be used
+    for scheduling a playout.
+  fingerprint: 6a5575b0909f
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.1
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Background sentence reworded from v4.3 4.3.1; the "may" is descriptive.
+- id: P4-R004
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 87
+  anchor: live-period-timing
+  clause: 9.3.2
+  heading: Period Timing
+  keywords:
+  - shall
+  text: The first Period shall start at or after the zero point of the MPD timeline (with a Period@start
+    value of 0 seconds or greater).
+  fingerprint: 885154248f03
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-period-dynamic
+  check_basis: guideline text compared
+  classification: migrated
+  topic: segment-timing
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_FIRST_PERIOD_START_NEGATIVE
+  disposition: replace
+  rationale: 'Same words as Part 2 #first-last-period-timing and Timing Model 21:90; replace by a reference
+    to Part 2 (Part 4 dependency table, row 17).'
+- id: P4-R005
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 89
+  anchor: live-period-timing
+  clause: 9.3.2
+  heading: Period Timing
+  keywords:
+  - may
+  text: The last Period may have a Period@duration, in which case it has a fixed duration.
+  fingerprint: 9bd12339b2d8
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-period-dynamic
+  check_basis: guideline text compared
+  classification: migrated
+  topic: segment-timing
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - part02
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: replace
+  rationale: 'Permission duplicated from Part 2 #first-last-period-timing (Timing Model 21:92); replace
+    by a reference to Part 2. The unlimited last Period described here conflicts with the NOW + MPD@minimumUpdatePeriod
+    derivation in P4-R017.'
+- id: P4-R006
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 110
+  anchor: live-timing-model
+  clause: 9.3.3
+  heading: Segment Availability Timing Model
+  keywords:
+  - shall
+  text: All Segments for all Representations in all Periods announced in an MPD shall be available no
+    later than their announced Segment Availability Start Time (SAST) at their derived URLs.
+  fingerprint: c529ba38432f
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.3.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: v4.3 4.3.3.1 bullet 1, reworded; it also restates the availability semantics of ISO/IEC 23009-1.
+    Testable by requesting Segments at their SAST.
+- id: P4-R007
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 113
+  anchor: live-timing-model
+  clause: 9.3.3
+  heading: Segment Availability Timing Model
+  keywords:
+  - shall
+  text: All such Segments shall remain available at least until their announced Segment Availability End
+    Time (SAET) at their derived URLs.
+  fingerprint: aa90926b25f9
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.3.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: v4.3 4.3.3.1 bullet 2, reworded. Testable by requesting Segments up to their SAET. Bullet
+    4 of v4.3 (delivery within MBT) is not carried and belongs in Part 2.
+- id: P4-R008
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 139
+  anchor: live-segment-derivation
+  clause: 9.3.4
+  heading: Segment Information Derivation
+  keywords:
+  - shall
+  text: MPD@type shall be dynamic;
+  fingerprint: ddf24683f7d0
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.2.2.3
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: editorial
+  rationale: v4.3 4.3.2.2.3 MPD information for a dynamic service without MPD updates. The rule only repeats
+    the definition of a dynamic presentation.
+- id: P4-R009
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 139
+  anchor: live-segment-derivation
+  clause: 9.3.4
+  heading: Segment Information Derivation
+  keywords:
+  - shall
+  - shall
+  text: MPD@mediaPresentationDuration shall be present, or the Period@duration of the last Period shall
+    be present;
+  fingerprint: 755c608ebde4
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.2.2.3
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts:
+  - tm#21-Timing#timing-mpd-mup
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: v4.3 4.3.2.2.3. Tension with the informative Timing Model list (#timing-mpd-mup), which names
+    an infinite sequence of segment references without MPD@minimumUpdatePeriod as a typical use; the home
+    of Timing Model rules depends on D-P2-08.
+- id: P4-R010
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 139
+  anchor: live-segment-derivation
+  clause: 9.3.4
+  heading: Segment Information Derivation
+  keywords:
+  - shall not
+  text: MPD@minimumUpdatePeriod shall not be present.
+  fingerprint: 83e8b31ec029
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.2.2.3
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: v4.3 4.3.2.2.3; under ISO/IEC 23009-1 the absence of MPD@minimumUpdatePeriod already means
+    the MPD is never updated. The following "It is recommended" sentence is not in the inventory because
+    it has no keyword.
+- id: P4-R011
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 153
+  anchor: live-segment-derivation
+  clause: 9.3.4
+  heading: Segment Information Derivation
+  keywords:
+  - may
+  text: The Period end time PEwc[i] is the start of the next Period (PSwc[i+1]); for the last Period it
+    derives from MPD@mediaPresentationDuration or the last Period@duration, and an MPD update may extend
+    it.
+  fingerprint: 4b3b14519e10
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.2.2.4
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: segment-timing
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Derivation text from v4.3 4.3.2.2.4 (including its note on MPD updates); the "may" describes
+    the effect of an MPD update and is not a requirement.
+- id: P4-R012
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 165
+  anchor: live-segment-derivation
+  clause: 9.3.4
+  heading: Segment Information Derivation
+  keywords:
+  - may
+  text: EPT may be estimated from the MPD (SAST minus announced segment duration) or determined accurately
+    from the Segment itself.
+  fingerprint: 897c072c130b
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.2.2.6
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: segment-timing
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: v4.3 4.3.2.2.6 describes how a client can estimate or determine EPT; descriptive text that
+    should be informative.
+- id: P4-R013
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 172
+  anchor: live-so-requirements
+  clause: 9.3.5
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  - shall
+  text: 'For dynamic service offerings, the MPD shall conform to DASH-IF IOP and shall at least contain
+    the mandatory information required by ISO/IEC 23009-1 for a dynamic Media Presentation:'
+  fingerprint: 28f1e4993b87
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.3.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: v4.3 4.3.3.1 (Table 8 replaced by the list below). Umbrella conformance to DASH-IF IOP; the
+    second "shall" restates the mandatory MPD information of ISO/IEC 23009-1.
+- id: P4-R014
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 176
+  anchor: live-so-requirements
+  clause: 9.3.5
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: MPD@type shall be set to dynamic.
+  fingerprint: a1bf87317c13
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.2.1
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_TYPE_NOT_DYNAMIC
+  disposition: editorial
+  rationale: v4.3 Table 8. Tautological inside a clause on dynamic service offerings.
+- id: P4-R015
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 177
+  anchor: live-so-requirements
+  clause: 9.3.5
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: MPD@availabilityStartTime shall be present and provides the wall-clock anchor for the Media Presentation
+    timeline.
+  fingerprint: db9a170476bf
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.2.1
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_AVAILABILITY_START_TIME_MISSING
+  disposition: keep
+  rationale: v4.3 Table 8 (mandatory); ISO/IEC 23009-1 requires MPD@availabilityStartTime for dynamic
+    MPDs (not checked).
+- id: P4-R016
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 179
+  anchor: live-so-requirements
+  clause: 9.3.5
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  - shall
+  text: MPD@publishTime shall be present and shall be updated whenever the MPD content changes, so that
+    clients can detect a changed MPD.
+  fingerprint: 36973c443106
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.5.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd-dynamic
+  tests:
+  - P4_PUBLISH_TIME_MISSING
+  disposition: keep
+  rationale: 'v4.3 4.5.2.2 requires MPD@publishTime; the update rule is in v4.3 4.4.3.1 and 4.5.2.2. The
+    second half duplicates Part 2 #mpd-updates. The v4.3 publish-time consistency rules (4.3.6) are missing.'
+- id: P4-R017
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 181
+  anchor: live-so-requirements
+  clause: 9.3.5
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: Where the presentation end time is not known in advance, MPD@minimumUpdatePeriod shall be present;
+    the Period end time of the last Period is then obtained as the sum of NOW and MPD@minimumUpdatePeriod.
+  fingerprint: 59e12f534004
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.4.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts:
+  - tm#21-Timing#timing-period-dynamic
+  - P4-R005
+  testability: mpd
+  tests:
+  - P4_MINIMUM_UPDATE_PERIOD_MISSING
+  disposition: wg
+  rationale: First half is v4.3 4.4.3.1 and testable. The derivation of the last Period end as NOW + MPD@minimumUpdatePeriod
+    (v4.3 4.4.2.2) conflicts with the unlimited last Period of Timing Model 21:92 and P4-R005; the WG
+    has to choose one model (D-P2-08).
+- id: P4-R018
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 185
+  anchor: live-so-requirements
+  clause: 9.3.5
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - may
+  text: Content may be offered as a single Period or as multiple Periods (for example for ad insertion
+    opportunities, program changes, or operational purposes).
+  fingerprint: 13cd82a94ad6
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.3.3
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: general
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-04
+  - D-P2-05
+  - D-P2-06
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Permission for multi-Period offerings (v4.3 4.3.3.3); the multi-Period rules it relies on
+    depend on D-P2-04 to D-P2-06 (dependency table row 9).
+- id: P4-R019
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 185
+  anchor: live-so-requirements
+  clause: 9.3.5
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - may
+  text: Segment information may be provided using SegmentTemplate with @duration, or using SegmentTemplate
+    with SegmentTimeline.
+  fingerprint: b1556aa5614f
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.2.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: segment-timing
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-07
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: v4.3 Table 8 (exactly one of SegmentTemplate@duration or SegmentTimeline). As worded it is
+    a permission, not a restriction; the addressing rules depend on D-P2-07.
+- id: P4-R020
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 198
+  anchor: availability-window
+  clause: 9.3.6
+  heading: Availability Window
+  keywords:
+  - shall not
+  text: Services shall not define MPD attributes that affect the availability window on the Representation
+    level.
+  fingerprint: e0497b513fbd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-availability
+  check_basis: guideline text compared
+  classification: restriction
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - P1
+  - D-P2-01
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: Timing Model 21:425, stricter than ISO/IEC 23009-1. r8 9.X.4.5 item 5 places @availabilityTimeOffset
+    and @availabilityTimeComplete on Representation level; P1 and D-P2-01 decide whether this rule gets
+    an exception.
+- id: P4-R021
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 229
+  anchor: availability-window
+  clause: 9.3.6
+  heading: Availability Window
+  keywords:
+  - may
+  text: Clients may at any point attempt to acquire any Media Segments that the MPD signals as available.
+  fingerprint: e218e247acdc
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-availability
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:452, same words.
+- id: P4-R022
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 229
+  anchor: availability-window
+  clause: 9.3.6
+  heading: Availability Window
+  keywords:
+  - shall not
+  text: Clients shall not attempt to acquire Media Segments that the MPD does not signal as available.
+  fingerprint: ab9ad13c1940
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-availability
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:452, same words.
+- id: P4-R023
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 233
+  anchor: availability-window
+  clause: 9.3.6
+  heading: Availability Window
+  keywords:
+  - should not
+  - should
+  text: To ensure robust behavior, clients should not assume that Media Segments described by the MPD
+    as available are available and should implement appropriate retry/fallback behavior.
+  fingerprint: ef246c01932c
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-availability
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:454, reworded. Replaces the v4.3 4.3.4.1 client rules; HTTP error handling
+    (v4.3 4.8.2) is not covered anywhere (P5).
+- id: P4-R024
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 254
+  anchor: time-shift-buffer
+  clause: 9.3.7
+  heading: Time Shift Buffer
+  keywords:
+  - may
+  text: '[#presentation-delay] - the service may define a delay that forbids the use of a section of the
+    time shift buffer.'
+  fingerprint: b3bbec51d11b
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-timeshift
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: List item pointing to the presentation delay clause; the "may" describes a service option
+    stated normatively in P4-R030.
+- id: P4-R025
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 267
+  anchor: time-shift-buffer
+  clause: 9.3.7
+  heading: Time Shift Buffer
+  keywords:
+  - may
+  text: Clients may present samples from Media Segments that overlap the time shift buffer, assuming no
+    other constraints forbid it.
+  fingerprint: 67eb43d74930
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-timeshift
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:476, reworded ("either in full or in part" omitted).
+- id: P4-R026
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 267
+  anchor: time-shift-buffer
+  clause: 9.3.7
+  heading: Time Shift Buffer
+  keywords:
+  - shall not
+  text: Clients shall not present samples from Media Segments that are entirely outside the time shift
+    buffer.
+  fingerprint: eaa2831ab25a
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-timeshift
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:476, same words.
+- id: P4-R027
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 271
+  anchor: time-shift-buffer
+  clause: 9.3.7
+  heading: Time Shift Buffer
+  keywords:
+  - shall
+  text: A dynamic presentation shall contain a Period that ends at or overlaps the end point of the time
+    shift buffer, except when reaching the end of live content.
+  fingerprint: 99d29e27e17f
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-timeshift
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:483. The Timing Model rule that the time shift buffer start may precede the
+    first Period (21:478) is missing (D-P2-08).
+- id: P4-R028
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 274
+  anchor: time-shift-buffer
+  clause: 9.3.7
+  heading: Time Shift Buffer
+  keywords:
+  - shall not
+  text: Clients shall not allow seeking into regions of the time shift buffer that are not covered by
+    Periods.
+  fingerprint: b36da8101cd5
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-timeshift
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:485; Part 4 omits "before or after the periods". The rule to constrain seeking
+    to the effective time shift buffer (21:512) is missing (D-P2-08).
+- id: P4-R029
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 295
+  anchor: presentation-delay
+  clause: 9.3.8
+  heading: Presentation Delay
+  keywords:
+  - shall
+  text: Clients shall calculate a suitable presentation delay to ensure that the Media Segments it schedules
+    for playback are available and that there is sufficient time to download them once they become available.
+  fingerprint: f8d988bcb22c
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-delay
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:495, same words; replaces v4.3 4.3.4.1.
+- id: P4-R030
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 302
+  anchor: presentation-delay
+  clause: 9.3.8
+  heading: Presentation Delay
+  keywords:
+  - may
+  text: Services may define the MPD@suggestedPresentationDelay attribute to provide a suggested presentation
+    delay.
+  fingerprint: cd0549023dc0
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-delay
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:499. The Timing Model constraint on the value of MPD@suggestedPresentationDelay
+    (21:505) is missing; its home depends on D-P2-08.
+- id: P4-R031
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 302
+  anchor: presentation-delay
+  clause: 9.3.8
+  heading: Presentation Delay
+  keywords:
+  - should
+  text: Clients should use MPD@suggestedPresentationDelay when provided by the MPD.
+  fingerprint: 8d1bacae5f66
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-delay
+  check_basis: guideline text compared
+  classification: migrated
+  topic: availability
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: replace
+  rationale: Timing Model 21:499 continues "ignoring any calculated value"; replace by the full Timing
+    Model wording, home depending on D-P2-08.
+- id: P4-R032
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 317
+  anchor: live-updates-preliminaries
+  clause: 9.4.1
+  heading: Preliminaries
+  keywords:
+  - may
+  text: To offer a live service with an unknown presentation end time using a single evolving MPD, the
+    service provider publishes an initial MPD prior to the presentation start so that clients may access
+    it in advance.
+  fingerprint: 4f25b3d703ca
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.4.3.1
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Reworded from v4.3 4.4.3.1 (and 4.4.1); the "may" is descriptive (clients are able to access
+    the MPD in advance).
+- id: P4-R033
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 329
+  anchor: live-updates-requirements
+  clause: 9.4.2
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: MPD@minimumUpdatePeriod shall be set to a value consistent with the rate at which the timeline
+    is extended and with any change lead time the service guarantees.
+  fingerprint: 7f4933e30f9f
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.4.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: replace
+  rationale: v4.3 4.4.3.2 is guidance without a keyword; the "shall" with "consistent with" is not testable.
+    Replace by Timing Model 21:553 ("Services SHOULD perform changes well in advance"), home depending
+    on D-P2-08.
+- id: P4-R034
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 332
+  anchor: live-updates-requirements
+  clause: 9.4.2
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: On each change, the service shall write a new MPD with an updated MPD@publishTime; clients detect
+    the change by comparing publish times.
+  fingerprint: f5caecdf858c
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.4.3.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: replace
+  rationale: 'Same rule as Part 2 #mpd-updates (publish time updated on every change), also v4.3 4.5.2.2;
+    replace by a reference to Part 2.'
+- id: P4-R035
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 334
+  anchor: live-updates-requirements
+  clause: 9.4.2
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - may
+  - should
+  text: MPD@minimumUpdatePeriod may be set to 0 to indicate that the client should revalidate the MPD
+    before requesting each Segment when the timeline is not predictable.
+  fingerprint: c77fc87c3235
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.4.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts:
+  - P4-R038
+  testability: client
+  tests: []
+  disposition: replace
+  rationale: 'v4.3 4.4.3.2. The client "should revalidate" is weaker than the Timing Model rule restated
+    in P4-R038 (21:568, "shall acquire a new MPD"); replace by a reference to #live-mpd-snapshot-validity.'
+- id: P4-R036
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 349
+  anchor: live-mpd-snapshot-validity
+  clause: 9.4.3
+  heading: MPD Snapshot Validity
+  keywords:
+  - shall
+  text: Clients shall process state changes that occur during the MPD validity duration.
+  fingerprint: b422ffab5612
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-mup
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:561, same words.
+- id: P4-R037
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 354
+  anchor: live-mpd-snapshot-validity
+  clause: 9.4.3
+  heading: MPD Snapshot Validity
+  keywords:
+  - shall
+  text: 'The presence or absence of MPD@minimumUpdatePeriod shall be used by DASH services to signal whether
+    and when the MPD might be updated:'
+  fingerprint: 63e9221e7b59
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-mup
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:565; it states the signalling semantics of MPD@minimumUpdatePeriod rather
+    than a checkable constraint.
+- id: P4-R038
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 361
+  anchor: live-mpd-snapshot-validity
+  clause: 9.4.3
+  heading: MPD Snapshot Validity
+  keywords:
+  - shall
+  text: In such a situation, the client shall acquire a new MPD whenever it wants to make new Media Segments
+    available.
+  fingerprint: 61128d2c1c90
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-mup
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:568, same words. P4-R035 gives a weaker "should" for the same case.
+- id: P4-R039
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 372
+  anchor: live-mpd-add-content
+  clause: 9.4.4
+  heading: Adding Content to the MPD
+  keywords:
+  - may
+  text: Additional Segment references may be added to the last Period.
+  fingerprint: d4b8102e3164
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-add-content
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: List of mechanisms that ISO/IEC 23009-1 allows (Timing Model 21:590); the "may" restates
+    DASH.
+- id: P4-R040
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 373
+  anchor: live-mpd-add-content
+  clause: 9.4.4
+  heading: Adding Content to the MPD
+  keywords:
+  - may
+  text: Additional Periods may be added to the end of the MPD.
+  fingerprint: 337ec505a1a5
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-add-content
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: As P4-R039. The Timing Model statement that an update may combine both mechanisms (21:592)
+    is not stated (D-P2-08).
+- id: P4-R041
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 375
+  anchor: live-mpd-add-content
+  clause: 9.4.4
+  heading: Adding Content to the MPD
+  keywords:
+  - shall not
+  text: Segment references shall not be added to any Period other than the last Period.
+  fingerprint: 4d499133ac6a
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-add-content
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:590, same words. Markup splits the keyword ("shall" marked, "not" outside);
+    fix in the editorial pass.
+- id: P4-R042
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 383
+  anchor: live-mpd-add-content
+  clause: 9.4.4
+  heading: Adding Content to the MPD
+  keywords:
+  - may
+  text: An MPD update that adds content may be combined with an MPD update that removes content.
+  fingerprint: 50f0cbcfc3cb
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-add-content
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:592 and 21:612, reworded.
+- id: P4-R043
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 392
+  anchor: live-mpd-remove-content
+  clause: 9.4.5
+  heading: Removing Content from the MPD
+  keywords:
+  - may
+  text: The last Period may change from unlimited duration to fixed duration.
+  fingerprint: d4e0cf882e90
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-remove-content
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Mechanism allowed by ISO/IEC 23009-1, listed as in the Timing Model.
+- id: P4-R044
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 393
+  anchor: live-mpd-remove-content
+  clause: 9.4.5
+  heading: Removing Content from the MPD
+  keywords:
+  - may
+  text: The duration of the last Period may be shortened.
+  fingerprint: fc87d88c7dfe
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-remove-content
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Mechanism allowed by ISO/IEC 23009-1, listed as in the Timing Model.
+- id: P4-R045
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 394
+  anchor: live-mpd-remove-content
+  clause: 9.4.5
+  heading: Removing Content from the MPD
+  keywords:
+  - may
+  text: One or more Periods may be removed entirely from the end of the MPD timeline.
+  fingerprint: 9702bd68b3f1
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-remove-content
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Mechanism allowed by ISO/IEC 23009-1, listed as in the Timing Model.
+- id: P4-R046
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 395
+  anchor: live-mpd-remove-content
+  clause: 9.4.5
+  heading: Removing Content from the MPD
+  keywords:
+  - may
+  text: Expired Periods and Segment references that no longer overlap the time shift buffer may be removed
+    from the start of the MPD timeline.
+  fingerprint: 1a41894663bf
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-remove-content
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Mechanism allowed by ISO/IEC 23009-1; P4-R048 and P4-R049 then make the removal of expired
+    content mandatory.
+- id: P4-R047
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 411
+  anchor: live-mpd-remove-content
+  clause: 9.4.5
+  heading: Removing Content from the MPD
+  keywords:
+  - shall not
+  text: An MPD update removing content shall not remove any Segment references to Media Segments with
+    a segment start point before or at EarliestRemovalPoint.
+  fingerprint: 2b8c5c5f6600
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-remove-content
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:628, same words. Markup splits the keyword ("shall" marked, "not" outside).
+- id: P4-R048
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 420
+  anchor: live-mpd-remove-content
+  clause: 9.4.5
+  heading: Removing Content from the MPD
+  keywords:
+  - shall
+  text: Explicitly defined Segment references (S elements) shall be removed when they have expired (i.e.
+    the segment end point has fallen out of the time shift buffer).
+  fingerprint: 24b0e29489ef
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-remove-content
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:639; stronger than v4.3, which only permitted the removal. The Timing Model
+    exception for repeating S elements (21:640) is missing (D-P2-08).
+- id: P4-R049
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 420
+  anchor: live-mpd-remove-content
+  clause: 9.4.5
+  heading: Removing Content from the MPD
+  keywords:
+  - shall
+  text: Periods with their end points before the time shift buffer shall be removed.
+  fingerprint: c26f2ae98e4d
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-remove-content
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:641, same words; stronger than v4.3.
+- id: P4-R050
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 426
+  anchor: live-mpd-end
+  clause: 9.4.6
+  heading: End of Live Content
+  keywords:
+  - shall
+  text: 'When an MPD is updated to a state that describes the final content of a live service, the service
+    shall:'
+  fingerprint: af9ffdace468
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-theend
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:649. v4.3 4.4.3.1 used MPD@mediaPresentationDuration instead of a fixed last
+    Period duration; both are valid alternatives.
+- id: P4-R051
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 436
+  anchor: live-mpd-end
+  clause: 9.4.6
+  heading: End of Live Content
+  keywords:
+  - should
+  text: Upon detecting the removal of MPD@minimumUpdatePeriod, clients should present a user experience
+    suitable for end of live content.
+  fingerprint: 0cd4989a65a0
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-theend
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:651, same words.
+- id: P4-R052
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 443
+  anchor: live-mpd-end
+  clause: 9.4.6
+  heading: End of Live Content
+  keywords:
+  - may
+  text: If the ending live service is to be converted to a static presentation for on-demand viewing,
+    the service may change MPD@type to static when MPD@minimumUpdatePeriod is removed or do so at a later
+    time.
+  fingerprint: 0376bdc71da2
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-theend
+  check_basis: guideline text compared
+  classification: migrated
+  topic: live-to-vod
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:655. The statement that the static presentation may stay on the same URL
+    (21:655) is missing (D-P2-08).
+- id: P4-R053
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 443
+  anchor: live-mpd-end
+  clause: 9.4.6
+  heading: End of Live Content
+  keywords:
+  - shall not
+  text: Clients shall not lose track of the playback position if a dynamic presentation becomes a static
+    presentation.
+  fingerprint: d9c7c58d2903
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-updates-theend
+  check_basis: guideline text compared
+  classification: migrated
+  topic: live-to-vod
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:659; stronger than v4.3 4.6.4. Markup splits the keyword ("shall" marked,
+    "not" outside).
+- id: P4-R054
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 454
+  anchor: live-mpd-refreshes
+  clause: 9.4.7
+  heading: MPD Refreshes
+  keywords:
+  - shall
+  text: 'Clients presenting dynamic presentations shall execute the following MPD refresh logic:'
+  fingerprint: 9e1c4eaec840
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-refreshes
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:667, same words; the list it introduces is mostly descriptive.
+- id: P4-R055
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 461
+  anchor: live-mpd-refreshes
+  clause: 9.4.7
+  heading: MPD Refreshes
+  keywords:
+  - may
+  text: The client may refresh the MPD at any point to obtain more Segment references or extend the MPD
+    validity duration.
+  fingerprint: 2c5af31fc537
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-mpd-refreshes
+  check_basis: guideline text compared
+  classification: migrated
+  topic: client
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Timing Model 21:671, extended with the purpose of the refresh.
+- id: P4-R056
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 468
+  anchor: live-mpd-refreshes
+  clause: 9.4.7
+  heading: MPD Refreshes
+  keywords:
+  - should
+  text: Clients using HTTP to perform MPD refreshes should use conditional GET requests as specified in
+    [RFC7232] to avoid unnecessary data transfers when the contents of the MPD do not change between refreshes.
+  fingerprint: 981a214dd2dd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#conditional-mpd-downloads
+  check_basis: guideline text compared
+  classification: migrated
+  topic: client
+  agreement: Published DASH-IF guideline (Timing Model); not agreed for IOP v5
+  depends_on:
+  - D-P2-12
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: editorial
+  rationale: Timing Model 21:681; the cited RFC 7232 is obsolete and replaced by RFC 9110. Dated references
+    depend on D-P2-12.
+- id: P4-R057
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 485
+  anchor: live-segment-based-requirements
+  clause: 9.5.2
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: The service shall carry inband events indicating MPD validity expiry (the urn:mpeg:dash:event:2012
+    scheme, or the applicable scheme of the current edition) so that clients learn when the current MPD
+    is no longer valid.
+  fingerprint: c2680487d507
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.5.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Condensed from v4.3 4.5.2.2; the triggers and the emsg payload rules of v4.3 are missing.
+    "the applicable scheme of the current edition" needs a concrete scheme identifier.
+- id: P4-R058
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 488
+  anchor: live-segment-based-requirements
+  clause: 9.5.2
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: The InbandEventStream element shall be signalled for the Adaptation Sets or Representations that
+    carry these events.
+  fingerprint: 17d7e4bdec8b
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.5.1.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: v4.3 4.5.1.1 required the InbandEventStream in all Representations of the audio (or video)
+    Adaptation Sets with @value 1 or 3; Part 4 is less specific.
+- id: P4-R059
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 490
+  anchor: live-segment-based-requirements
+  clause: 9.5.2
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - may
+  text: When segment-based updates are used, the client may extend the timeline based on Segment information
+    without reloading the MPD until an MPD validity expiry event indicates that a new MPD is required.
+  fingerprint: 71a1d31000b9
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.5.3.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: client
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: 'Only "may" of v4.3 4.5.3 carried; the client "shall" rules of 4.5.3 and the validity semantics
+    of Timing Model #timing-mpd-inband are missing (D-P2-08).'
+- id: P4-R060
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 505
+  anchor: live-sync-background
+  clause: 9.6.1
+  heading: Background
+  keywords:
+  - should
+  text: According to ISO/IEC 23009-1, in order to correctly access MPDs and Segments that become available
+    over time, DASH servers and clients should synchronize their clocks to a globally accurate time standard.
+  fingerprint: a89b827e8205
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.1
+  check_basis: guideline text compared
+  classification: restates-dash
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: Background carried from v4.3 4.7.1 that attributes the "should" to ISO/IEC 23009-1; should
+    become informative text.
+- id: P4-R061
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 513
+  anchor: live-sync-service
+  clause: 9.6.2
+  heading: Service Provider Requirements and Guidelines
+  keywords:
+  - shall
+  text: 'If the Media Presentation is dynamic, or if MPD@availabilityStartTime is present, the service
+    shall provide a Media Presentation as follows:'
+  fingerprint: 0e800180b802
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-02
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: Umbrella "shall" whose list items are "should"; the obligation level of the list depends
+    on D-P2-02 (UTCTiming shall or should).
+- id: P4-R062
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 516
+  anchor: live-sync-service
+  clause: 9.6.2
+  heading: Service Provider Requirements and Guidelines
+  keywords:
+  - should
+  text: The Segment availability times announced in the MPD should be generated from a device synchronized
+    to a globally accurate timing source, preferably using NTP.
+  fingerprint: 37a9b239c08b
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-02
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: v4.3 4.7.2; headend practice that cannot be checked from the MPD or the Segments.
+- id: P4-R063
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 519
+  anchor: live-sync-service
+  clause: 9.6.2
+  heading: Service Provider Requirements and Guidelines
+  keywords:
+  - should
+  text: 'The MPD should contain at least one UTCTiming element with @schemeIdUri set to one of the schemes
+    defined by ISO/IEC 23009-1, namely:'
+  fingerprint: 66feb7da1875
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-02
+  - D-P2-11
+  contradicts:
+  - tm#21-Timing#clock-sync
+  - part02#clock-sync
+  testability: mpd
+  tests:
+  - P4_UTC_TIMING_MISSING
+  disposition: wg
+  rationale: v4.3 4.7.2 "should" with six schemes. Timing Model 21:394 and Part 2 require at least one
+    UTCTiming ("shall") and Timing Model 21:402 restricts the schemes to four. D-P2-02 decides the keyword
+    and the scheme list.
+- id: P4-R064
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 527
+  anchor: live-sync-service
+  clause: 9.6.2
+  heading: Service Provider Requirements and Guidelines
+  keywords:
+  - shall
+  text: If the MPD does not contain any UTCTiming element, then the Segments shall be available no later
+    than the announced Segment availability time using a globally accurate timing source.
+  fingerprint: c640d501ef0d
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-02
+  contradicts:
+  - tm#21-Timing#clock-sync
+  - part02#clock-sync
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: Rule for MPDs without UTCTiming (v4.3 4.7.2). If D-P2-02 makes UTCTiming mandatory, the case
+    cannot occur and the sentence is deleted.
+- id: P4-R065
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 537
+  anchor: live-sync-client
+  clause: 9.6.3
+  heading: Client Requirements and Guidelines
+  keywords:
+  - should
+  text: 'If the Media Presentation is dynamic, or if MPD@availabilityStartTime is present, the client
+    should do the following:'
+  fingerprint: 3f6d8311b4ba
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.3
+  check_basis: guideline text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-02
+  contradicts:
+  - tm#21-Timing#clock-sync
+  - part02#clock-sync
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: v4.3 4.7.3 "should"; Timing Model 21:396 and Part 2 require clients to synchronize ("shall").
+    Depends on D-P2-02.
+- id: P4-R066
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 540
+  anchor: live-sync-client
+  clause: 9.6.3
+  heading: Client Requirements and Guidelines
+  keywords:
+  - should
+  text: If the MPD does not contain any UTCTiming element, the client should acquire an accurate wall-clock
+    time from its system.
+  fingerprint: 824ed44cf6f3
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.3
+  check_basis: guideline text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-02
+  contradicts:
+  - tm#21-Timing#clock-sync
+  - part02#clock-sync
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: Falling back to the system clock contradicts Timing Model 21:398 and Part 2 (no synchronization
+    method that is not listed in the MPD). Depends on D-P2-02.
+- id: P4-R067
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 540
+  anchor: live-sync-client
+  clause: 9.6.3
+  heading: Client Requirements and Guidelines
+  keywords:
+  - should
+  text: The anticipated inaccuracy of the timing source should be taken into account when requesting Segments
+    close to their availability-time boundaries.
+  fingerprint: 055abb6e1161
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.3
+  check_basis: guideline text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-02
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: Second sentence of the system-clock fallback item (v4.3 4.7.3); it survives only if that
+    fallback is kept under D-P2-02.
+- id: P4-R068
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 544
+  anchor: live-sync-client
+  clause: 9.6.3
+  heading: Client Requirements and Guidelines
+  keywords:
+  - should
+  text: If the MPD contains one or more UTCTiming elements, the client should use at least one of the
+    announced timing methods to synchronize its clock.
+  fingerprint: 456a6cc77e8a
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.7.3
+  check_basis: guideline text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on:
+  - D-P2-02
+  contradicts:
+  - tm#21-Timing#clock-sync
+  - part02#clock-sync
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: v4.3 4.7.3 "should", weaker than Timing Model 21:396 and Part 2 ("shall synchronize"). The
+    next sentence keeps a lowercase "must not" that the inventory does not record.
+- id: P4-R069
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 562
+  anchor: live-client-joining
+  clause: 9.7.2
+  heading: Joining, Initial Buffering and Playout
+  keywords:
+  - should
+  text: 'When joining a live service, the client should:'
+  fingerprint: 56918eaeff0b
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.3.4.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: client
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Reworded from v4.3 4.3.4.4 with the modals strengthened from "may" to "should"; the strengthening
+    has to be confirmed.
+- id: P4-R070
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 580
+  anchor: live-to-vod
+  clause: '9.8'
+  heading: Provisioning of Live Content in On-Demand Mode
+  keywords:
+  - may
+  text: A completed live service may be offered subsequently as an on-demand service.
+  fingerprint: 4e6e49cc4759
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.6.1
+  check_basis: guideline text compared
+  classification: unsupported
+  topic: live-to-vod
+  agreement: Published in IOP v4.3; not agreed for IOP v5
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Permission describing a service option (v4.3 4.6.1). The live-to-VoD rules of v4.3 4.6.2
+    and 4.6.3 are missing (Issue in the clause).
+- id: P4-R071
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 73
+  anchor: ll-definitions
+  clause: '10.3'
+  heading: Definitions
+  keywords:
+  - may
+  text: 'Target latency may be [=End-to-End Latency=] or [=Encoder-Display Latency=] as defined in [#ll-introduction].
+    :'
+  fingerprint: 99a1a987a307
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL026
+  check_basis: change request text compared
+  classification: unsupported
+  topic: latency
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Part of the definition of Low-Latency Service Offering (r8 9.X.3); the "may" is descriptive
+    and repeated in P4-R078.
+- id: P4-R072
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 97
+  anchor: ll-so-general
+  clause: 10.4.1
+  heading: General
+  keywords:
+  - should
+  text: A Media Presentation that follows a DASH-IF [=Low-Latency Service Offering=] according to this
+    specification should be signalled with the @profiles identifier http://www.dashif.org/guidelines/low-latency-live-v5.
+  fingerprint: 2fd5f1da16e7
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL029
+  check_basis: change request text compared
+  classification: migrated
+  topic: general
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.4.1. A Part 4 definition; a v5 identifier registry, if one is created, should list
+    it.
+- id: P4-R073
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 101
+  anchor: ll-so-general
+  clause: 10.4.1
+  heading: General
+  keywords:
+  - shall
+  text: If an MPD signals conformance to this profile, it shall follow the requirements and recommendations
+    of [#ll-so-requirements] and the referenced clauses.
+  fingerprint: aa206cc8feed
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL030
+  check_basis: change request text compared
+  classification: migrated
+  topic: general
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.4.1, reworded; conformance claim for the low-latency profile identifier.
+- id: P4-R074
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 104
+  anchor: ll-so-general
+  clause: 10.4.1
+  heading: General
+  keywords:
+  - may
+  text: This legacy offering does not conform to the DASH-IF [=Low-Latency Service Offering=] profile
+    but may be used in practice.
+  fingerprint: 4083a6e08247
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL031
+  check_basis: change request text compared
+  classification: unsupported
+  topic: legacy
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Identical to r8 9.X.4.1; the "may" describes practice, not a requirement.
+- id: P4-R075
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 114
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - shall
+  text: At least one ServiceDescription element shall be present.
+  fingerprint: dd1f04c9295f
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL032
+  check_basis: change request text compared
+  classification: restriction
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_SERVICE_DESCRIPTION_MISSING
+  disposition: keep
+  rationale: r8 9.X.4.2 item 1; ISO/IEC 23009-1 makes ServiceDescription optional.
+- id: P4-R076
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 115
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - may
+  text: One or several Scope elements may be present.
+  fingerprint: 5c67e448718c
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL033
+  check_basis: change request text compared
+  classification: restates-dash
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Identical to r8 9.X.4.2; permission that restates ISO/IEC 23009-1 Annex K.
+- id: P4-R077
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 120
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - shall
+  text: A Latency element shall be present including a @target attribute providing the service provider's
+    preferred presentation latency in milliseconds computed relative to the producer reference time.
+  fingerprint: 55774483c435
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL035
+  check_basis: change request text compared
+  classification: restriction
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_LATENCY_TARGET_MISSING
+  disposition: keep
+  rationale: r8 9.X.4.2 item 1 (also r8 Table 3, LL217). Presence of Latency@target is testable; its meaning
+    relative to the producer reference time relies on the latency computation of P2.
+- id: P4-R078
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 120
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - may
+  text: Target latency may be [=End-to-End Latency=] or [=Encoder-Display Latency=] as defined in [#ll-introduction],
+    depending on the type of the producer reference time.
+  fingerprint: 0a604443e9ed
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL036
+  check_basis: change request text compared
+  classification: unsupported
+  topic: latency
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: r8 9.X.4.2; descriptive "may", repeats P4-R071.
+- id: P4-R079
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 120
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - may
+  text: 'The Latency element may also contain one of the following parameters:'
+  fingerprint: 3f7307bb5449
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL037
+  check_basis: change request text compared
+  classification: migrated
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Identical to r8; "one of" @max and @min conflicts with r8 Table 3 and the example MPD, which
+    use both (defects.md).
+- id: P4-R080
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 132
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - may
+  text: A PlaybackRate element may be present to provide a permission on the boundaries for this service.
+  fingerprint: 3855f021faa7
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL038
+  check_basis: change request text compared
+  classification: migrated
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Identical to r8 9.X.4.2; r8 calls the same element PlaybackRate and PlaybackSpeed (defects.md).
+- id: P4-R081
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 132
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - shall
+  text: 'If present, it shall contain at least one of the following:'
+  fingerprint: aa16058c55a6
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL039
+  check_basis: change request text compared
+  classification: restriction
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_PLAYBACK_RATE_EMPTY
+  disposition: keep
+  rationale: r8 9.X.4.2; at least one of PlaybackRate@max and @min.
+- id: P4-R082
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 143
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - may
+  text: Other service description parameters may be present, for details refer to Annex K of ISO/IEC 23009-1.
+  fingerprint: 87f4434e156b
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL040
+  check_basis: change request text compared
+  classification: restates-dash
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: r8 9.X.4.2; permission that restates ISO/IEC 23009-1 Annex K.
+- id: P4-R083
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 145
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - shall
+  - shall
+  text: 'At least one UTCTiming element description shall be present with the value being millisecond
+    accurate and shall be restricted to @schemeIdUri set to one of the following:'
+  fingerprint: e24a18f9841f
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL041
+  check_basis: change request text compared
+  classification: restriction
+  topic: clock-sync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P7
+  - D-P2-02
+  contradicts:
+  - tm#21-Timing#clock-sync
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: r8 9.X.4.2 item 2. The three schemes include http-ntp, which Timing Model 21:402 excludes;
+    PC-P2-02 (not agreed) admits it for low latency only. P7 and D-P2-02 decide; "millisecond accurate"
+    cannot be checked from the MPD.
+- id: P4-R084
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 151
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - should
+  text: Low latency content should provide a LeapSecondInformation element providing correction for leap
+    seconds.
+  fingerprint: eaf1d4b6e667
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL042
+  check_basis: change request text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_LEAP_SECOND_INFORMATION_MISSING
+  disposition: wg
+  rationale: Identical to r8. Timing Model 21:415 requires leap second information in every dynamic MPD
+    that may cross a leap second ("shall"); scope and home depend on D-P2-08 (dependency table row 15).
+- id: P4-R085
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 151
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - should
+  text: When the timing of a future leap second becomes known, the LeapSecondInformation element should
+    be updated to include @nextLeapChangeTime and @nextAvailabilityStartLeapOffset attributes with sufficient
+    notice for players to receive the information before it is needed.
+  fingerprint: 4fb50a192dc4
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL043
+  check_basis: change request text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Identical to r8 9.X.4.2; depends on the leap second decision under D-P2-08.
+- id: P4-R086
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 151
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - should not
+  text: Such an update should not be made less than 24 hours after a previous leap second has occurred
+    to ensure that players have time to process the previous leap second.
+  fingerprint: f8bf29d356c0
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL044
+  check_basis: change request text compared
+  classification: migrated
+  topic: clock-sync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: keep
+  rationale: Identical to r8 9.X.4.2; depends on the leap second decision under D-P2-08.
+- id: P4-R087
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 159
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - should
+  text: Inband Event Streams carrying MPD validity expiration events as defined in [#live-segment-based]
+    should be present.
+  fingerprint: 1f09c3ad627d
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL045
+  check_basis: change request text compared
+  classification: migrated
+  topic: mpd-update
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_MPD_VALIDITY_EVENTS_MISSING
+  disposition: keep
+  rationale: 'r8 9.X.4.2; its reference to v4.3 clause 4.5 is now a link to #live-segment-based. Timing
+    Model 21:581 (services shall not require client support for in-band events) is missing in Part 4.'
+- id: P4-R088
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 159
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - shall
+  text: If used, @value shall be set to 1.
+  fingerprint: 9e91642d624e
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL046
+  check_basis: change request text compared
+  classification: restriction
+  topic: mpd-update
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_MPD_VALIDITY_EVENT_VALUE
+  disposition: keep
+  rationale: Identical to r8. v4.3 4.5.1.1 allowed @value 1 or 3 and the live clause does not constrain
+    it (C3 of the v4.3 gap assessment).
+- id: P4-R089
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 161
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - shall
+  text: For each media type at least one [=Low-Latency Adaptation Set=] shall be present as defined in
+    [#ll-adaptation-set].
+  fingerprint: 4d5d3d2ef22b
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL047
+  check_basis: change request text compared
+  classification: migrated
+  topic: general
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_ADAPTATION_SET_MISSING
+  disposition: keep
+  rationale: r8 9.X.4.2, reworded.
+- id: P4-R090
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 161
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - may
+  text: This includes that only [=Low-Latency Segment Adaptation Set=]s as defined in [#ll-segment-as]
+    or only [=Low-Latency Chunked Adaptation Set=]s as defined in [#ll-chunked-as] or a combination of
+    both may be present.
+  fingerprint: 1f60eb5e9293
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL048
+  check_basis: change request text compared
+  classification: unsupported
+  topic: general
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Clarifies P4-R089; the "may" does not add a rule.
+- id: P4-R091
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 166
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - shall
+  text: For each [=Low-Latency Adaptation Set=] in the entire Media Presentation, the UTCTiming elements
+    included in each one ProducerReferenceTime element shall be identical.
+  fingerprint: fc8fe88c62ae
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL049
+  check_basis: change request text compared
+  classification: restriction
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_PRFT_UTC_TIMING_DIFFERS
+  disposition: keep
+  rationale: Identical to r8. The wording "included in each one" is unclear. Whether the UTCTiming rule
+    of Part 2 covers ProducerReferenceTime is an open sub-question of D-P2-02 (dependency table row 7).
+- id: P4-R092
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 169
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - may
+  text: Event Message Streams may be used in low-latency media presentations.
+  fingerprint: 83405346894f
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL050
+  check_basis: change request text compared
+  classification: restates-dash
+  topic: general
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Identical to r8; permission that restates ISO/IEC 23009-1.
+- id: P4-R093
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 169
+  anchor: ll-so-requirements
+  clause: 10.4.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - should
+  text: If Inband Event Streams are present, then they should be carried in [=Low-Latency Segment Adaptation
+    Set=]s as defined in [#ll-segment-as], if present.
+  fingerprint: 9cb4929cf7f8
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL051
+  check_basis: change request text compared
+  classification: migrated
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P6
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.4.2, reworded; "if present" is ambiguous. Related to the emsg placement question P6.
+- id: P4-R094
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 187
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - shall
+  text: 'It shall include at least one ProducerReferenceTime element with the following constraints:'
+  fingerprint: 2c0e7cf98e12
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL054
+  check_basis: change request text compared
+  classification: restriction
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Identical to r8 9.X.4.3 (also r8 Table 3, LL219).
+- id: P4-R095
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 190
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - shall
+  text: shall be set either to encoder or captured.
+  fingerprint: 938a7442a22d
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL055
+  check_basis: change request text compared
+  classification: restriction
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_PRFT_TYPE_INVALID
+  disposition: keep
+  rationale: r8 9.X.4.3. The inventory sentence lacks its subject (ProducerReferenceTime@type), which
+    is in the list markup.
+- id: P4-R096
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 191
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - shall
+  text: A UTCTiming element that is identical to one present in the MPD shall be present and is used for
+    deriving the value of @wallclockTime.
+  fingerprint: 16bade1cb4c9
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL056
+  check_basis: change request text compared
+  classification: restriction
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_PRFT_UTC_TIMING_MISSING
+  disposition: keep
+  rationale: r8 9.X.4.3, reworded. The scope of the UTCTiming rule for ProducerReferenceTime is open under
+    D-P2-02 (dependency table row 7).
+- id: P4-R097
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 193
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - shall
+  text: shall be present and provide the value at the @presentationTime.
+  fingerprint: fc7752a3ad79
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL057
+  check_basis: change request text compared
+  classification: restates-dash
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P10
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_PRFT_WALL_CLOCK_TIME_MISSING
+  disposition: keep
+  rationale: Identical to r8. Subject (@wallClockTime) missing in the inventory text; the attribute is
+    spelled @wallclockTime in the draft.
+- id: P4-R098
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 195
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - shall
+  text: shall be the value of @presentationTimeOffset, if present, or 0 otherwise.
+  fingerprint: 43398507999a
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL058
+  check_basis: change request text compared
+  classification: restriction
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P2
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_PRFT_PRESENTATION_TIME
+  disposition: keep
+  rationale: r8 9.X.4.3. Subject (@presentationTime) missing in the inventory text. The presentation time
+    anchor of P2 depends on this value.
+- id: P4-R099
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 197
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - may
+  text: '@inband may be set to FALSE or TRUE.'
+  fingerprint: 48cd875728c5
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL059
+  check_basis: change request text compared
+  classification: restates-dash
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Identical to r8; trivial permission for an xs:boolean (values are lowercase in XML).
+- id: P4-R100
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 199
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - shall
+  text: A [=Low-Latency Adaptation Set=] shall be either a [=Low-Latency Segment Adaptation Set=] or a
+    [=Low-Latency Chunked Adaptation Set=].
+  fingerprint: e6560a30709f
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL061
+  check_basis: change request text compared
+  classification: migrated
+  topic: general
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.4.3, reworded.
+- id: P4-R101
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 201
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - shall
+  text: 'One of the two shall be present:'
+  fingerprint: a0a1494f4730
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL062
+  check_basis: change request text compared
+  classification: restriction
+  topic: segment-timing
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P3
+  - D-P2-07
+  contradicts:
+  - part02#explicit-addressing
+  testability: mpd
+  tests:
+  - P4_LL_ADDRESSING
+  disposition: wg
+  rationale: Restored from r8 9.X.4.3 item 3. "$Number$ and $Time$" requires both variables in one template,
+    which Part 2 ("Either the $Time$ or $Number$") does not allow; P3 asks to change "and" to "or". Mode
+    rules depend on D-P2-07.
+- id: P4-R102
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 207
+  anchor: ll-adaptation-set
+  clause: 10.4.3
+  heading: Low-Latency Adaptation Set
+  keywords:
+  - shall not
+  text: The segment duration shall not vary more than indicated in the MPD.
+  fingerprint: 5254f2c44f82
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL065
+  check_basis: change request text compared
+  classification: migrated
+  topic: segment-timing
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P4
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: wg
+  rationale: Weakened from r8 9.X.4.3 item 4, which refers to v4.3 4.11.3.7 (most likely 4.11.3.4). Without
+    that reference there is no measurable limit; Part 2 has only an advisement of 50 %.
+- id: P4-R103
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 216
+  anchor: ll-segment-as
+  clause: 10.4.4
+  heading: Low-Latency Segment Adaptation Set
+  keywords:
+  - shall
+  text: It shall conform to a [=Low-Latency Adaptation Set=].
+  fingerprint: eeac320ceac4
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL066
+  check_basis: change request text compared
+  classification: migrated
+  topic: general
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.4.4, reworded; it follows from the definition of a Low-Latency Segment Adaptation
+    Set.
+- id: P4-R104
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 217
+  anchor: ll-segment-as
+  clause: 10.4.4
+  heading: Low-Latency Segment Adaptation Set
+  keywords:
+  - should
+  text: Each Segment should include only a single movie fragment header (moof).
+  fingerprint: 1f1f94d638c6
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL067
+  check_basis: change request text compared
+  classification: migrated
+  topic: segment-timing
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Identical to r8 9.X.4.4.
+- id: P4-R105
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 217
+  anchor: ll-segment-as
+  clause: 10.4.4
+  heading: Low-Latency Segment Adaptation Set
+  keywords:
+  - may
+  - shall
+  text: If a Segment includes only a single moof, then it may carry an smds brand and shall signal this
+    by including the smds brand in @segmentProfiles.
+  fingerprint: 00bf6a9d70ee
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL068
+  check_basis: change request text compared
+  classification: migrated
+  topic: segment-timing
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.4.4, reworded; checks both the Segment brand and @segmentProfiles in the MPD.
+- id: P4-R106
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 220
+  anchor: ll-segment-as
+  clause: 10.4.4
+  heading: Low-Latency Segment Adaptation Set
+  keywords:
+  - shall
+  text: '@availabilityTimeComplete and @availabilityTimeOffset for all Representations shall be absent,
+    indicating that the Segments are completely available when requested.'
+  fingerprint: 7dc6e99af61f
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL069
+  check_basis: change request text compared
+  classification: restriction
+  topic: availability
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P11
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: r8 9.X.4.4 item 3 names @availabilityTimeComplete twice; the draft assumes @availabilityTimeOffset
+    is meant (P11). Consistent with all D-P2-01 options (dependency table row 4).
+- id: P4-R107
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 223
+  anchor: ll-segment-as
+  clause: 10.4.4
+  heading: Low-Latency Segment Adaptation Set
+  keywords:
+  - shall not
+  - should not
+  text: The Segment duration shall not exceed 50% of the target latency and should not exceed 30% of the
+    target latency.
+  fingerprint: 950c86a35965
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL070
+  check_basis: change request text compared
+  classification: restriction
+  topic: latency
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P8
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED
+  - P4_LL_SEGMENT_DURATION_TOO_LONG
+  disposition: keep
+  rationale: r8 9.X.4.4, reworded. Testable from the MPD (Segment duration against Latency@target); some
+    informative examples violate it (P8).
+- id: P4-R108
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 234
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - shall
+  text: It shall conform to a [=Low-Latency Adaptation Set=].
+  fingerprint: 6561babcc2e0
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL072
+  check_basis: change request text compared
+  classification: migrated
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.4.5, reworded; it follows from the definition of a Low-Latency Chunked Adaptation
+    Set.
+- id: P4-R109
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 235
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - shall
+  text: Each Adaptation Set shall conform to an Adaptation Set according to the DASH profile for CMAF
+    content as defined in MPEG DASH.
+  fingerprint: 68af60483347
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL073
+  check_basis: change request text compared
+  classification: restriction
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-08
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: wg
+  rationale: r8 9.X.4.5. Which CMAF requirement applies (container in Part 2 or media profiles) is D-P2-08
+    (dependency table row 14); the reference to the DASH profile for CMAF content is not checked.
+- id: P4-R110
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 237
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - shall
+  - may
+  - should
+  text: Each Segment shall conform to a CMAF Fragment but may — and typically should — contain more than
+    one CMAF chunk.
+  fingerprint: 9b9c4f32bc23
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL074
+  check_basis: change request text compared
+  classification: migrated
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Identical to r8. Three keywords in one sentence ("shall", "may", "should"); the CMAF Fragment
+    conformance is the testable part.
+- id: P4-R111
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 237
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - should
+  text: CMAF chunks should be generated such that the range of presentation times contained in any CMAF
+    chunk of the CMAF Track does not overlap with the range of presentation times in any other CMAF chunk
+    of the same CMAF Track.
+  fingerprint: 388e68417469
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL075
+  check_basis: change request text compared
+  classification: migrated
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.4.5 (also 9.X.6.2.2, LL167). The rule is "should" in r8 as well; P4-R120 makes it
+    "shall" for one option.
+- id: P4-R112
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 242
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - should
+  text: A Resync element should be assigned to each Representation (possibly defaulted) signalling the
+    properties of the Segments and the chunks used (chunk size, chunk duration, chunk properties).
+  fingerprint: 58f82543c23a
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL076
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-07
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_CHUNKED_RESYNC_MISSING
+  disposition: keep
+  rationale: r8 9.X.4.5 (also r8 Table 3, LL220). The Resync element is an ISO/IEC 23009-1:2020/Amd.1
+    feature not covered by the Part 2 addressing rules (D-P2-07, dependency table row 13).
+- id: P4-R113
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 245
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - shall
+  text: 'Any emsg box shall be placed as follows:'
+  fingerprint: 5bc4ebf5c21b
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL086
+  check_basis: change request text compared
+  classification: restriction
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P6
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: Restored from r8 9.X.4.5 item 6. The Part 10 draft places emsg boxes at the very beginning
+    of the Segment; P6 asks whether Part 10 gets an exception for low latency.
+- id: P4-R114
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 246
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - may
+  text: It may be placed in between any mdat and moof box or before the first moof box.
+  fingerprint: 494ce158bcef
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL087
+  check_basis: change request text compared
+  classification: migrated
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P6
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: Restored from r8 9.X.4.5 item 6; depends on P6 (emsg placement against Part 10).
+- id: P4-R115
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 248
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - shall
+  text: If not placed before the first moof box, an equivalent emsg with the same id value shall be present
+    before the first moof box of the next Segment.
+  fingerprint: 852ef3f3cf94
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL088
+  check_basis: change request text compared
+  classification: migrated
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P6
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: wg
+  rationale: Restored from r8 9.X.4.5 item 6; depends on P6 (emsg placement against Part 10).
+- id: P4-R116
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 250
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - should
+  text: 'One of the following should be applied for any Adaptation Set that contains more than one Representation:'
+  fingerprint: 3e102e34eb79
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL089
+  check_basis: change request text compared
+  classification: migrated
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5 item 7; a "should" that introduces options which themselves contain
+    "shall".
+- id: P4-R117
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 252
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - shall
+  - should
+  text: Hence, the maximum segment duration shall be smaller than the signaled target latency and should
+    be smaller than half of the signaled target latency, or
+  fingerprint: ff52fe21002e
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL090
+  check_basis: change request text compared
+  classification: restriction
+  topic: latency
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_CHUNKED_SEGMENT_DURATION
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5 item 7a. The "shall" sits inside an option of a "should" list, so
+    its force is unclear; testable from the MPD.
+- id: P4-R118
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 262
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - should
+  text: The @dT is set such that the value normalized by the @timescale of the Representation is at most
+    the signaled target latency and should be smaller than half of the signaled target latency.
+  fingerprint: edadbc782b15
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL093
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_CHUNKED_SEGMENT_DURATION
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5 item 7b. The bound "at most the signaled target latency" has no
+    keyword; only the half-latency recommendation is marked.
+- id: P4-R119
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 267
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - should
+  text: The @qualityRanking should be used for this Representation with an indication that quality is
+    worse than the one of all other Representations.
+  fingerprint: bc528967c06a
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL095
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5 item 7b.
+- id: P4-R120
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 273
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - shall
+  text: CMAF chunks shall be generated such that the range of presentation times contained in any CMAF
+    chunk of the CMAF Track do not overlap with the range of presentation times in any other CMAF chunk
+    of the same CMAF Track.
+  fingerprint: b60e6e66e82c
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL097
+  check_basis: change request text compared
+  classification: restriction
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5 item 7b; the only "shall" on non-overlapping chunks, which applies
+    to the Resync option only.
+- id: P4-R121
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 277
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - shall
+  text: CMAF chunks shall be aligned in decode and presentation time across all Representations.
+  fingerprint: d8b017d26984
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL098
+  check_basis: change request text compared
+  classification: restriction
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5 item 7b; applies to the Resync option only.
+- id: P4-R122
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 280
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - may
+  text: Additional Representations with higher values for @bandwidth may be present with Resync set as
+    above and permitting faster downswitching or faster random access.
+  fingerprint: '969612064776'
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL099
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5 note; permission.
+- id: P4-R123
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 280
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - may
+  text: In the latter case the @type value may be set also 3.
+  fingerprint: 0264fb824bc7
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL100
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5 note; permission.
+- id: P4-R124
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 280
+  anchor: ll-chunked-as
+  clause: 10.4.5
+  heading: Low-Latency Chunked Adaptation Set
+  keywords:
+  - should
+  text: The @qualityRanking should be used.
+  fingerprint: a1b26032e9f5
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL101
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.4.5; "should be used" does not say how.
+- id: P4-R125
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 308
+  anchor: ll-legacy
+  clause: 10.4.6
+  heading: Legacy Setup
+  keywords:
+  - may not
+  text: The ServiceDescription element may not be present.
+  fingerprint: 31739e4ef45a
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL104
+  check_basis: change request text compared
+  classification: unsupported
+  topic: legacy
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Identical to r8 9.X.4.6; "may not" means "might not" and is not a prohibition or permission.
+  status: retired
+  retired_because: 'Editorial: ''may not'' meant ''might not'' (the element can be absent in the legacy
+    setup); no requirement, keyword markup removed.'
+- id: P4-R126
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 308
+  anchor: ll-legacy
+  clause: 10.4.6
+  heading: Legacy Setup
+  keywords:
+  - may
+  - may
+  text: In particular, the target latency may be absent, but may be provided by external means (for example
+    by the application setting the value through an API).
+  fingerprint: fd603711b579
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL105
+  check_basis: change request text compared
+  classification: unsupported
+  topic: legacy
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: r8 9.X.4.6; describes legacy practice, not a requirement.
+- id: P4-R127
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 311
+  anchor: ll-legacy
+  clause: 10.4.6
+  heading: Legacy Setup
+  keywords:
+  - may not
+  text: The ProducerReferenceTime element may not be present.
+  fingerprint: 89e6920eda8c
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL106
+  check_basis: change request text compared
+  classification: unsupported
+  topic: legacy
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P2
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: r8 9.X.4.6; "may not" means "might not". The fallback anchor in the next sentence is part
+    of the P2 question.
+  status: retired
+  retired_because: 'Editorial: ''may not'' meant ''might not'' (the element can be absent in the legacy
+    setup); no requirement, keyword markup removed.'
+- id: P4-R128
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 315
+  anchor: ll-legacy
+  clause: 10.4.6
+  heading: Legacy Setup
+  keywords:
+  - may
+  text: The Segment durations for [=Low-Latency Segment Adaptation Set=]s may exceed the 50% target value.
+  fingerprint: 4766f69c25ab
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL107
+  check_basis: change request text compared
+  classification: unsupported
+  topic: legacy
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Identical to r8 9.X.4.6; describes legacy practice.
+- id: P4-R129
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 317
+  anchor: ll-legacy
+  clause: 10.4.6
+  heading: Legacy Setup
+  keywords:
+  - may not
+  text: The [=Low-Latency Chunked Adaptation Set=]s may not conform to an Adaptation Set according to
+    the DASH profile for CMAF content as defined in MPEG DASH.
+  fingerprint: 047388221b20
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL108
+  check_basis: change request text compared
+  classification: unsupported
+  topic: legacy
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Identical to r8 9.X.4.6; "may not" means "might not".
+  status: retired
+  retired_because: 'Editorial: ''may not'' meant ''might not'' (the element can be absent in the legacy
+    setup); no requirement, keyword markup removed.'
+- id: P4-R130
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 319
+  anchor: ll-legacy
+  clause: 10.4.6
+  heading: Legacy Setup
+  keywords:
+  - may not
+  text: The Resync element may not be present.
+  fingerprint: f1b68dfa33ba
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL109
+  check_basis: change request text compared
+  classification: unsupported
+  topic: legacy
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Identical to r8 9.X.4.6; "may not" means "might not".
+  status: retired
+  retired_because: 'Editorial: ''may not'' meant ''might not'' (the element can be absent in the legacy
+    setup); no requirement, keyword markup removed.'
+- id: P4-R131
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 342
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - shall
+  text: The client shall be able to consume content offered with the DASH-IF [=Low-Latency Service Offering=]
+    profile as defined in [#ll-so-requirements].
+  fingerprint: 48084856fbc0
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL111
+  check_basis: change request text compared
+  classification: migrated
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: r8 9.X.5, reworded.
+- id: P4-R132
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 347
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - may
+  text: Support for media segments that contain more than one pair of moof and mdat boxes, where each
+    moof/mdat pair may contain any number of ISO BMFF samples between 1 and the full segment duration
+    inclusive.
+  fingerprint: dab417bc4335
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL112
+  check_basis: change request text compared
+  classification: unsupported
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: editorial
+  rationale: r8 9.X.5 item 1; the requirement is the support stated in P4-R131, the "may" only describes
+    the Segment structure.
+- id: P4-R133
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 350
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - shall
+  text: In particular playing back [=Low-Latency Segment Adaptation Set=]s and [=Low-Latency Chunked Adaptation
+    Set=]s at the same time shall be supported.
+  fingerprint: ded40891508b
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL114
+  check_basis: change request text compared
+  classification: migrated
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 1.
+- id: P4-R134
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 358
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: The client should be able to consume legacy low-latency content as defined in [#ll-legacy].
+  fingerprint: a27802ae5a49
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL115
+  check_basis: change request text compared
+  classification: migrated
+  topic: legacy
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 2; the legacy setup is a list of possible deviations, so a test
+    needs defined legacy content.
+- id: P4-R135
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 361
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: The client should be able to consume DVB DASH low-latency content as defined in [#ll-dvb].
+  fingerprint: 3cb325f3fadd
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL116
+  check_basis: change request text compared
+  classification: migrated
+  topic: dvb
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-12
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 3; the DVB-DASH clause numbers have not been checked against
+    the current edition (D-P2-12).
+- id: P4-R136
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 374
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - shall
+  text: The client shall implement means to support the service description functionality (either in the
+    DASH client signaled through MPD or by the means of an API, precedence is implementation specific).
+  fingerprint: fe1c0622fe83
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL125
+  check_basis: change request text compared
+  classification: migrated
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 5; "precedence is implementation specific" limits testability.
+- id: P4-R137
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 378
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should not
+  text: A client when consuming in live mode, should not exceed the described max latency and, if it happens,
+    inform the application that this event happens.
+  fingerprint: 92039f4a610f
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL129
+  check_basis: change request text compared
+  classification: migrated
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P2
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 5b; measuring the latency needs the computation that P2 leaves
+    open.
+- id: P4-R138
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 378
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - may
+  text: Examples to maintain the latency may be to switch to lower available bitrates, drop certain media
+    components, or other means to maintain the latency, to the extreme to even terminate the service.
+  fingerprint: ad917f16cb61
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL130
+  check_basis: change request text compared
+  classification: unsupported
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Restored from r8 9.X.5; examples, not a requirement.
+- id: P4-R139
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 386
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - shall not
+  text: If the min latency is set, the client shall not fall below the described min latency.
+  fingerprint: 893dfd3a679e
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL131
+  check_basis: change request text compared
+  classification: migrated
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P2
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 5c; measuring the latency needs the computation that P2 leaves
+    open.
+- id: P4-R140
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 388
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  - should not
+  text: If the playback speed element is present, clients should use these tools to adapt to the target
+    latency but should not exceed the max/min playback rates.
+  fingerprint: 3daad32610f9
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL132
+  check_basis: change request text compared
+  classification: migrated
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 5d; "playback speed element" means PlaybackRate (defects.md).
+- id: P4-R141
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 388
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: DASH-IF low latency clients should implement the catch-up modes in clause 10.20.6 of the DVB-DASH
+    specification.
+  fingerprint: 2bfade19d77e
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL133
+  check_basis: change request text compared
+  classification: migrated
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-12
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5; DVB-DASH clause 10.20.6 not checked against the current edition (D-P2-12).
+- id: P4-R142
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 392
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - shall
+  - should
+  text: The client shall parse the @availabilityTimeOffset and should access Segments at adjusted segment
+    availability times (i.e., compensated by @availabilityTimeOffset).
+  fingerprint: ddd158778bfa
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL134
+  check_basis: change request text compared
+  classification: migrated
+  topic: availability
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-01
+  - P1
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 6. How several @availabilityTimeOffset values combine (sum or
+    deepest level) follows from D-P2-01 and P1 (dependency table row 2).
+- id: P4-R143
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 392
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - shall
+  - should
+  text: Clients shall parse the @availabilityTimeComplete, and if set to false, clients should request
+    the next segment after the last HTTP chunk of the previous Segment is received.
+  fingerprint: 2d17d2daed75
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL135
+  check_basis: change request text compared
+  classification: migrated
+  topic: availability
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-01
+  - P6
+  contradicts:
+  - tm#21-Timing#timing-nonos
+  - part02#forbidden-techniques
+  testability: client
+  tests: []
+  disposition: wg
+  rationale: Restored from r8 9.X.5 item 6. Timing Model 21:740 and Part 2 forbid @availabilityTimeComplete;
+    PC-P2-01 (not agreed) would allow false for Low-Latency Chunked Adaptation Sets. Depends on D-P2-01
+    and P6.
+- id: P4-R144
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 397
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: The Clients should implement an appropriate joining algorithm to support fast enough random access
+    and at the same time meet the latency constraints.
+  fingerprint: ebc387113f6b
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL136
+  check_basis: change request text compared
+  classification: migrated
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 7.
+- id: P4-R145
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 397
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: 'The following aspects should be considered:'
+  fingerprint: 1970b9cff4bf
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL137
+  check_basis: change request text compared
+  classification: unsupported
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Restored from r8; introduces a list of considerations.
+- id: P4-R146
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 400
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: If random access within Segments is signaled (see the item on Resynchronization Point information
+    below), then client should use such random access points in order to join within the joining time
+    as well as to keep the client in the target latency.
+  fingerprint: 237d1d6044b6
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL138
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 7a, reworded (cross-reference instead of item number).
+- id: P4-R147
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 407
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - may
+  text: Note that this may need a client that supports faster than real-time decoding.
+  fingerprint: 9a69d3a7ec95
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL140
+  check_basis: change request text compared
+  classification: unsupported
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Restored from r8; a note, the "may" is descriptive.
+- id: P4-R148
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 410
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - may
+  text: If the latency is too short and the client supports decelerated decoding, it may apply this to
+    reach the target latency.
+  fingerprint: 6db73c8cd0da
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL141
+  check_basis: change request text compared
+  classification: migrated
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 7b; permission.
+- id: P4-R149
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 414
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: The guidelines on joining a low latency stream in DVB DASH, clause 10.20.7, should be considered.
+  fingerprint: 5deb5fb20fa6
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL142
+  check_basis: change request text compared
+  classification: migrated
+  topic: dvb
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-12
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 7c; DVB-DASH clause 10.20.7 not checked against the current edition
+    (D-P2-12).
+- id: P4-R150
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 417
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: Clients should implement mechanisms to use Resynchronization Point information in operation.
+  fingerprint: 59ab82c77ca7
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL143
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 8.
+- id: P4-R151
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 419
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: If a Resync element is present, clients should support finding Resynchronization Points in Segments
+    using the functionality described in ISO/IEC 23009-1:2020/Amd.1, Annex A.12.3.
+  fingerprint: bd1756836fd2
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL144
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-12
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 8a; the annex numbers of ISO/IEC 23009-1:2020/Amd.1 have not
+    been checked (D-P2-12).
+- id: P4-R152
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 422
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: If the Resync element signals random access points within Segments, clients should use this information
+    in order to join a Representation such that both, access times and latency requirements are supported.
+  fingerprint: e7ebc8d0938e
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL145
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 8b.
+- id: P4-R153
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 426
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: If one or several Representations are available for which the client can downswitch or resynchronize
+    after losses or buffer underruns, the DASH client should implement means for early Resynchronization
+    in the Segment.
+  fingerprint: ad4bd3e71caa
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL146
+  check_basis: change request text compared
+  classification: migrated
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 8c.
+- id: P4-R154
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 429
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: Clients should implement an appropriate bandwidth estimation when requesting Segments that are
+    not yet complete at the time of request.
+  fingerprint: 66477c3e2905
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL147
+  check_basis: change request text compared
+  classification: migrated
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 9; "appropriate" is not defined.
+- id: P4-R155
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 429
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: Clients should use such an algorithm when requesting Segments of [=Low-Latency Chunked Adaptation
+    Set=]s.
+  fingerprint: 398f59162f68
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL148
+  check_basis: change request text compared
+  classification: migrated
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 9.
+- id: P4-R156
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 433
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: Clients should implement appropriate failover mechanisms to resume to the target latency.
+  fingerprint: 4fe0a136ad08
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL149
+  check_basis: change request text compared
+  classification: migrated
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P5
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: wg
+  rationale: Restored from r8 9.X.5 item 10; neither r8 nor the draft describes failover in the clause
+    it refers to, and robust operation of v4.3 4.8 is not migrated (P5).
+- id: P4-R157
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 435
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: Clients should implement the Buffer management and drift avoidance functions as defined in clause
+    10.20.8 of the DVB DASH specification.
+  fingerprint: 066c86704bef
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL150
+  check_basis: change request text compared
+  classification: migrated
+  topic: dvb
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - D-P2-12
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 11; DVB-DASH clause 10.20.8 not checked against the current edition
+    (D-P2-12).
+- id: P4-R158
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 437
+  anchor: ll-client
+  clause: '10.5'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: Clients should follow the Content Protection relevant recommendations and guidelines as provided
+    in Part 6.
+  fingerprint: 4df584130036
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL151
+  check_basis: change request text compared
+  classification: migrated
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: Restored from r8 9.X.5 item 12, reworded (Part 6 instead of clause 7).
+- id: P4-R159
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 462
+  anchor: ll-chunk-duration
+  clause: 10.6.2
+  heading: Encoding and CMAF Chunk Duration
+  keywords:
+  - should
+  text: For video, to make each chunk displayable without waiting for more data, it is important that
+    all B-frames which should be displayed before the P-frame are included in the chunk.
+  fingerprint: 317ac8e92d84
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL169
+  check_basis: change request text compared
+  classification: unsupported
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.2); the "should" belongs to a description of display order,
+    not to a requirement.
+- id: P4-R160
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 462
+  anchor: ll-chunk-duration
+  clause: 10.6.2
+  heading: Encoding and CMAF Chunk Duration
+  keywords:
+  - should
+  text: As an example, hierarchical B-frames with the display order I0 B1 B2 B3 P4 | B5 B6 B7 P8 | ...
+    have a decode (send) order I0 P4 B1 B2 B3 | P8 B6 B5 B7 | ...; the chunk should therefore be broken
+    after a multiple of 4–5 frames (160–200 ms for 25 Hz video).
+  fingerprint: e04247fa79ef
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL170
+  check_basis: change request text compared
+  classification: unsupported
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.2); recommendation wording in an informative example.
+- id: P4-R161
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 471
+  anchor: ll-chunk-duration
+  clause: 10.6.2
+  heading: Encoding and CMAF Chunk Duration
+  keywords:
+  - may
+  text: For audio, the bitrate is relatively low (e.g. a 200 ms audio chunk at 64 kbps is ~1.6 kB), which
+    may be too small to propagate through network or receiver buffers.
+  fingerprint: c62672e745d5
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL173
+  check_basis: change request text compared
+  classification: unsupported
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.2); descriptive "may".
+- id: P4-R162
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 471
+  anchor: ll-chunk-duration
+  clause: 10.6.2
+  heading: Encoding and CMAF Chunk Duration
+  keywords:
+  - may
+  text: It may therefore make sense to use longer chunks (e.g. 0.5 s for audio), or not apply chunking
+    for audio and instead run at a shorter Segment duration.
+  fingerprint: 80877d68efb8
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL174
+  check_basis: change request text compared
+  classification: unsupported
+  topic: chunked
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.2); descriptive "may".
+- id: P4-R163
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 486
+  anchor: ll-prft
+  clause: 10.6.3
+  heading: Producer Reference Time
+  keywords:
+  - may
+  text: The information may be provided inband as part of the Segments (in the prft box), in the MPD,
+    or both.
+  fingerprint: a757f47ee562
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL176
+  check_basis: change request text compared
+  classification: restates-dash
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on:
+  - P10
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.3); restates ISO/IEC 23009-1. The inband prft flag rules and
+    the WCA formula of r8 are not restored (P10).
+- id: P4-R164
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 500
+  anchor: ll-prft
+  clause: 10.6.3
+  heading: Producer Reference Time
+  keywords:
+  - may
+  text: Note that multiple producer reference time elements may be added, for example one to support measuring
+    End-to-End Latency (EEL) (@type="captured") and one to measure Encoding+Distribution Latency (EDL)
+    (@type="encoder").
+  fingerprint: 519eaf225968
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL182
+  check_basis: change request text compared
+  classification: unsupported
+  topic: prft
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.3); "Encoding+Distribution Latency" differs from the defined
+    "Encoder-Display Latency" (defects.md).
+- id: P4-R165
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 506
+  anchor: ll-service-description
+  clause: 10.6.4
+  heading: Service Description
+  keywords:
+  - may
+  text: However, leaving all decisions to the client may result in inconsistent behaviour across implementations.
+  fingerprint: 4ceeb470dca4
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL184
+  check_basis: change request text compared
+  classification: unsupported
+  topic: service-description
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.7); descriptive "may".
+- id: P4-R166
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 533
+  anchor: ll-resync
+  clause: 10.6.5
+  heading: Resynchronization Points
+  keywords:
+  - may
+  text: If unknown, parameter may be omitted.
+  fingerprint: 3756080222fe
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL198
+  check_basis: change request text compared
+  classification: unsupported
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.8, Resync for chunks, @dImax); the "may" belongs to a recommendation.
+- id: P4-R167
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 535
+  anchor: ll-resync
+  clause: 10.6.5
+  heading: Resynchronization Points
+  keywords:
+  - may
+  text: If unknown, parameter may be omitted.
+  fingerprint: b97fd0e26750
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL199
+  check_basis: change request text compared
+  classification: unsupported
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.8, Resync for chunks, @dImin); the "may" belongs to a recommendation.
+- id: P4-R168
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 542
+  anchor: ll-resync
+  clause: 10.6.5
+  heading: Resynchronization Points
+  keywords:
+  - may
+  text: If unknown, parameter may be omitted.
+  fingerprint: 90246fb94f5c
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL203
+  check_basis: change request text compared
+  classification: unsupported
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.8, Resync for random access, @dImax); the "may" belongs to
+    a recommendation.
+- id: P4-R169
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 544
+  anchor: ll-resync
+  clause: 10.6.5
+  heading: Resynchronization Points
+  keywords:
+  - may
+  text: If unknown, parameter may be omitted.
+  fingerprint: ccefac3b95f2
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL204
+  check_basis: change request text compared
+  classification: unsupported
+  topic: resync
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.2.8, Resync for random access, @dImin); the "may" belongs to
+    a recommendation.
+- id: P4-R170
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 1013
+  anchor: ll-packager
+  clause: 10.6.10
+  heading: MPD Generator and Packager Operation
+  keywords:
+  - may
+  text: The implementation is an example only; other approaches may be used.
+  fingerprint: 97a0db98d430
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL232
+  check_basis: change request text compared
+  classification: unsupported
+  topic: general
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.6.4.1); descriptive "may". The clause still uses the dropped Simple
+    Live and Main Live terms.
+- id: P4-R171
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 1041
+  anchor: ll-client-guidelines-general
+  clause: 10.7.1
+  heading: General
+  keywords:
+  - should
+  text: 'The following should be considered for a low-latency client implementation:'
+  fingerprint: 0caff7602295
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL252
+  check_basis: change request text compared
+  classification: unsupported
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.7.1.1); introduces a list of considerations.
+- id: P4-R172
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 1043
+  anchor: ll-client-guidelines-general
+  clause: 10.7.1
+  heading: General
+  keywords:
+  - should
+  text: It should be configurable regarding using the low-latency mode and which configuration to use
+    (e.g. how aggressive it is in latency maintenance).
+  fingerprint: cfaa99fce9dd
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL253
+  check_basis: change request text compared
+  classification: unsupported
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.7.1.1); implementation guidance.
+- id: P4-R173
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 1047
+  anchor: ll-client-guidelines-general
+  clause: 10.7.1
+  heading: General
+  keywords:
+  - should
+  text: Start-up operations should be considered to maintain latency and manage start-up delays; joining
+    needs to be done carefully (it is better to wait for the next RAP than to play out stale content).
+  fingerprint: f8ab4ce3aafd
+  source:
+    id: r8
+    document: DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)
+    locator: LL254
+  check_basis: change request text compared
+  classification: unsupported
+  topic: client
+  agreement: Agreed change request r8; not yet agreed as Part 4 text
+  depends_on: []
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: Informative clause (r8 9.X.7.1.1); implementation guidance.

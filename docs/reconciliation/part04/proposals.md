@@ -114,7 +114,7 @@ Questions: does the restriction to three schemes still hold? If yes, the example
 
 ## P8. Examples that contradict the rules
 
-These examples came into the draft later (commits 0c6b6eb and c8dd99c). They are not from r8. They were not changed. See `defects.md` for the list.
+These examples came into the draft later (commits 0c6b6eb and c8dd99c). They are not from r8. The editor has corrected them as a proposal (see `defects.md`, part B, for what was changed and how it was tested); the question below is whether the Working Group accepts the corrections.
 
 | r8 | Draft example text |
 |---|---|
