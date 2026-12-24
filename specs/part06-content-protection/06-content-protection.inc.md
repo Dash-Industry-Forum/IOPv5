@@ -2,7 +2,9 @@
   Part 6: Content Protection and Security.
   Annexes. The text of all parts of the document follows DASH-IF IOP-6 V5.1.0, published
   2025-12: https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf
-  Errors of the published text are kept; see docs/reconciliation/part06/defects.md.
+  Candidate 5.1.1-draft.1 corrects the editorial errata 1 to 13 of
+  docs/reconciliation/part06/defects.md (change list:
+  docs/editor-candidate/c10/errata-part06-changes.md); defect 14 is kept.
 -->
 
 <h2 class="no-num" id="XMLSchema">Annex A (normative): XML schema for DASH-IF MPD extensions</h2>
@@ -57,4 +59,14 @@ The namespace for the DASH-IF <b>`MPD`</b> extensions defined in this document i
       <td>2025-12-08
       <td>5.1.0
       <td>Publication of version 5.1.0
+    <tr>
+      <td>(candidate)
+      <td>5.1.1-draft.1
+      <td>Editorial corrections, no change to any requirement (candidate, not approved):
+        <ul>
+          <li>“DASH-IF” instead of “ETSI” in the notes on hyperlinks in clause 2,
+          <li>“clause 0” in 4.3 replaced by a link to 7.4,
+          <li>XML examples in 7.4, 7.5 and 10 made well-formed (space in a scheme URI, curly quotation marks, missing “&gt;”),
+          <li>spelling and typing errors in the executive summary, 4.2, 4.3, 7.3, 7.4, 8, 9.3, 11.2 and 11.7
+        </ul>
 </table>

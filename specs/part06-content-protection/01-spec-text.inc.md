@@ -1,5 +1,5 @@
 <h2 class="no-num" id="exec_summary">Executive summary</h2>
-Part 6 of DASH-IF IOP v5 provides guidelines for encrypted content delivered in MPEG CMAF format protected by MPEG CENC. As MPEG DASH is used as the delivery protocol, this part makes the links between signaling that is within content and within the MPD. In addition, to this, this part describes mechanisms for supporting key rotation. It defines the Enhanced Clear Key Content Protection (ECCP), a content protection mechanism for DASH content which provides greater protection than TLS delivery, token authentication or Clear Key used individually. It also defines the DASH-IF XML schema with elements related to content protection.
+Part 6 of DASH-IF IOP v5 provides guidelines for encrypted content delivered in MPEG CMAF format protected by MPEG CENC. As MPEG DASH is used as the delivery protocol, this part makes the links between signaling that is within content and within the MPD. In addition to this, this part describes mechanisms for supporting key rotation. It defines the Enhanced Clear Key Content Protection (ECCP), a content protection mechanism for DASH content which provides greater protection than TLS delivery, token authentication or Clear Key used individually. It also defines the DASH-IF XML schema with elements related to content protection.
 
 <h2 class="no-num" id="introduction">Introduction</h2>
 This document is Part 6 of a multipart set of documents, collectively called “IOP V5”. All the parts are:
@@ -36,7 +36,7 @@ References are either specific (identified by date of publication and/or edition
 
 Referenced documents which are not found to be publicly available in the expected location might be found at [https://docbox.etsi.org/Reference](https://docbox.etsi.org/Reference).
 
-NOTE: While any hyperlinks included in this clause were valid at the time of publication, ETSI cannot guarantee their long-term validity.
+NOTE: While any hyperlinks included in this clause were valid at the time of publication, DASH-IF cannot guarantee their long-term validity.
 
 The following referenced documents are necessary for the application of the present document.
 
@@ -54,7 +54,7 @@ The following referenced documents are necessary for the application of the pres
 ## Informative references ## {#informative-references}
 References are either specific (identified by date of publication and/or edition number or version number) or non-specific. For specific references, only the cited version applies. For non-specific references, the latest version of the referenced document (including any amendments) applies.
 
-NOTE: While any hyperlinks included in this clause were valid at the time of publication, ETSI cannot guarantee their long term validity.
+NOTE: While any hyperlinks included in this clause were valid at the time of publication, DASH-IF cannot guarantee their long term validity.
 
 The following referenced documents are not necessary for the application of the present document but they assist the user with regard to a particular subject area.
 
@@ -150,13 +150,13 @@ This document assumes that the media platform exposes its encrypted content play
 
 The media platform often implements at least one DRM system. Additional DRM system implementations can be included as libraries in the app.
 
-A DRM system is an implementation of content keys management. It is made of two main components: A license server for generating licenses and a DRM client for processing licenses and enforcing the associated policies. On some paltforms, the DRM client <span class=modal-keyword>may</span> handle the decryption of samples while on other platforms, decryption is handled by e.g. hardware elements the DRM client interacts with.
+A DRM system is an implementation of content keys management. It is made of two main components: A license server for generating licenses and a DRM client for processing licenses and enforcing the associated policies. On some platforms, the DRM client <span class=modal-keyword>may</span> handle the decryption of samples while on other platforms, decryption is handled by e.g. hardware elements the DRM client interacts with.
 
 ## Compliances and robustness rules ## {#Compliances}
 
 DRM systems define some rules, called compliance rules and robustness rules, that govern how they interact with the device and how they can be implemented. These two set of rules define many things among which are the output control rules and the different robustness levels which are typically used to differentiate implementations based on their resistance to attacks.
 
-There can be many different ouputs on a devices, from HDMI to IP connection and possibly analog output. For each output, there <span class=modal-keyword>may</span> be some protection mechanisms, HDCP for HDMI for example, and for every of this protection mechanism, the DRM system <span class=modal-keyword>may</span> or <span class=modal-keyword>may</span> not allow outputing content. There can be rules such as a minimum version for the protection mechanism, or if no protection mechanims exist, output <span class=modal-keyword>may</span> not be allowed. All these rules are defined per DRM. In order to properly select content that <span class=modal-keyword>may</span> be rendered, DASH allows announcing the expected output protection. See clause 0 for more details.
+There can be many different outputs on a device, from HDMI to IP connection and possibly analog output. For each output, there <span class=modal-keyword>may</span> be some protection mechanisms, HDCP for HDMI for example, and for every of this protection mechanism, the DRM system <span class=modal-keyword>may</span> or <span class=modal-keyword>may</span> not allow outputting content. There can be rules such as a minimum version for the protection mechanism, or if no protection mechanisms exist, output <span class=modal-keyword>may</span> not be allowed. All these rules are defined per DRM. In order to properly select content that <span class=modal-keyword>may</span> be rendered, DASH allows announcing the expected output protection. See clause [[#SignalingHDCP]] for more details.
 
 For the robustness rules, the set of robustness levels, their names and the constraints that apply are all specific to each DRM system. As an example, a hypothetical DRM system might define the following robustness levels:
 
@@ -429,7 +429,7 @@ The following is an example of a <b>`MPD`</b> that includes two representations 
 </MPD>
 ```
 
-As it can be seen from the above <b>`MPD`</b> example, the <b>`ContentProtection`</b> descriptor <span class=modal-keyword>may</span> be verbose depending on the DRM system. As an <b>`MPD`</b> <span class=modal-keyword>may</span> contain several adaptation sets that are accessed with the same DRM data, either in the same period of between periods, in order to reduce the size of the MDP, [[!MPEGDASH]] clause 5.8.4.1.4 defines a mechanism allowing to reference <b>`ContentProtection`</b> descriptor. The element having the reference <span class=modal-keyword>shall</span> copy data from the element that is the source as specified in [[!MPEGDASH]] clause 5.8.4.1.3. In addition, referencing <span class=modal-keyword>shall</span> be done only between <b>`ContentProtection`</b> descriptors with the same `@schemeIdUri` value.
+As it can be seen from the above <b>`MPD`</b> example, the <b>`ContentProtection`</b> descriptor <span class=modal-keyword>may</span> be verbose depending on the DRM system. As an <b>`MPD`</b> <span class=modal-keyword>may</span> contain several adaptation sets that are accessed with the same DRM data, either in the same period or between periods, in order to reduce the size of the MPD, [[!MPEGDASH]] clause 5.8.4.1.4 defines a mechanism allowing to reference <b>`ContentProtection`</b> descriptor. The element having the reference <span class=modal-keyword>shall</span> copy data from the element that is the source as specified in [[!MPEGDASH]] clause 5.8.4.1.3. In addition, referencing <span class=modal-keyword>shall</span> be done only between <b>`ContentProtection`</b> descriptors with the same `@schemeIdUri` value.
 
 The following is an example of a <b>`MPD`</b>, that extends the one shown above, by including an additional adaptation set for an audio representation. This adptation set shares the content keys with video representations up to SD format, hence the <b>`ContentProtection`</b> descriptors only reference those of the video adaptation set instead of repeating the complete data.
 
@@ -561,7 +561,7 @@ The <b>`ContentProtection`</b> descriptor provides the description of the DRM sy
 
 NOTE: It is very likely that the highest HDCP version is requested for the adaptation set containing the representations with the highest resolution.
 
-Below is a snippet of an <b>`MPD`</b> showing two adaptation sets with different required required HDCP version. A device consuming only the adaptation set with `@id="1"` <span class=modal-keyword>shall</span> enfoce HDCP 1.4 at minimum while a device consuming both adaptation sets <span class=modal-keyword>shall</span> enforce HDCP 2.3 at minimum.
+Below is a snippet of an <b>`MPD`</b> showing two adaptation sets with different required HDCP version. A device consuming only the adaptation set with `@id="1"` <span class=modal-keyword>shall</span> enforce HDCP 1.4 at minimum while a device consuming both adaptation sets <span class=modal-keyword>shall</span> enforce HDCP 2.3 at minimum.
 
 ```xml
 <AdaptationSet segmentAlignment="true" id="1" group="1" maxWidth="1920" maxHeight="1080"
@@ -590,7 +590,7 @@ Below is a snippet of an <b>`MPD`</b> showing two adaptation sets with different
 	<SupplementalProperty schemeIdUri="urn:mpeg:dash:adaptation-set-switching:2016" value="1"/>
 	<ContentProtection schemeIdUri="urn:mpeg:dash:mp4protection:2011" value="cenc"
 		cenc:default_KID="8b029e51-d56a-44bd-910f-d4b5fd90fba2"/>
-	<OutputProtection value="2.3" schemeIdUri=" urn:mpeg:dash:output-protection:hdcp:2020"/>
+	<OutputProtection value="2.3" schemeIdUri="urn:mpeg:dash:output-protection:hdcp:2020"/>
 	<ContentProtection value="MSPR 2.0" schemeIdUri="urn:uuid:9a04f079-9840-4286-ab92-e65be0885f95"
 		robustness="SL3000">
 …
@@ -628,10 +628,10 @@ The following is an example of a DRM system configuration with the content ID em
 	<cenc:pssh>
 		YmFzZTY0IGVuY29kZWQgY29udGVudHMgb2YgkXBzc2iSIGJveCB3aXRoIHRoaXMgU3lzdGVtSUQ=
 	</cenc:pssh>
-	<dashif:Authzurl authzType=”acquire-license-1.0”>
+	<dashif:Authzurl authzType="acquire-license-1.0">
 		https://example.com/tenants/5341/authorize?contentId=movie865343651
 	</dashif:Authzurl>
-	<dashif:Laurl licenseType=”license-1.0”>
+	<dashif:Laurl licenseType="license-1.0">
 		https://example.com/moviecatalog-license-api/movie865343651/AcquireLicense
 	</dashif:Laurl>
 </ContentProtection>
@@ -672,7 +672,7 @@ An example of a snippet with Clear Key <b>`ContentProtection`</b> descriptor usi
 
 W3C specifies that in order to activate Clear Key, the client <span class=modal-keyword>shall</span> provide Clear Key initialization data to the browser. The Clear Key initialization data consists of a listing of the `KIDs` required to decrypt the content. The <b>`ContentProtection`</b> descriptor for Clear Key <span class=modal-keyword>shall not</span> contain Clear Key initialization data. Instead, clients <span class=modal-keyword>shall</span> construct Clear Key initialization data at runtime, based on the default `KIDs` signaled in the <b>`MPD`</b> using <b>`ContentProtection`</b> descriptors with the `urn:mpeg:dash:mp4protection:2011` scheme.
 
-NOTE: W3C specifies in [[!CENCInit]] clause 3 that the source for the `KIDs` <span class=modal-keyword>shall</span> be the optional Common PSSH box, but because it is optional and not in the MDP, this document prefers using the <b>`ContentProtection`</b> descriptors with the `urn:mpeg:dash:mp4protection:2011 scheme`.
+NOTE: W3C specifies in [[!CENCInit]] clause 3 that the source for the `KIDs` <span class=modal-keyword>shall</span> be the optional Common PSSH box, but because it is optional and not in the MPD, this document prefers using the <b>`ContentProtection`</b> descriptors with the `urn:mpeg:dash:mp4protection:2011 scheme`.
 
 When requesting a Clear Key license to the license server, it is recommended to use a secure connection as described in clause [[#HTTPS]].
 
@@ -696,15 +696,15 @@ The user's level of access to content is governed by the issuance (or not) of li
 Changing the content key is possible on DASH period boundaries as the initialisation segment is updated (and therefore the `default_KID`), live DASH presentations <span class=modal-keyword>shall</span> create a new period in which content is encrypted with new content keys to force re-evaluation of user's access rights.
 
 ## In-band key rotation signalling ## {#KeyRotationInband}
-An alternative mechanism is to update the `KID` that is in the `moof/traf/sgpd` box in every DASH media segment. This overrides the `default_KID` value that is in the `moov/tenc` box. This allows not generating a new DASH period everytime the content key is changed. Periods make <b>`MPD`</b> verbose and as key rotation can theoritically happen on every segment in an extreme case, the <b>`MPD`</b> would then become too big.
+An alternative mechanism is to update the `KID` that is in the `moof/traf/sgpd` box in every DASH media segment. This overrides the `default_KID` value that is in the `moov/tenc` box. This allows not generating a new DASH period everytime the content key is changed. Periods make <b>`MPD`</b> verbose and as key rotation can theoretically happen on every segment in an extreme case, the <b>`MPD`</b> would then become too big.
 
 For supporting this mechanism:
 * The <b>`MPD`</b> has no `@cenc:default_KID` attribute in the <b>`ContentProtection`</b> descriptor defined at the <b>`AdaptationSet`</b> level and it has no child elements such as `PSSH` elements.
-* The initialisation segment <span class=modal-keyword>may</span> have one `PSSH` boxes per DRM allowing to access content and a `default_KID` value in the `tenc` box. Including the `PSSH` boxes is not recommended
+* The initialisation segment <span class=modal-keyword>may</span> have one `PSSH` box per DRM allowing to access content and a `default_KID` value in the `tenc` box. Including the `PSSH` boxes is not recommended
 
 - The media segments have one `PSSH` box per DRM allowing to access content and a `KID` value in a `sgpd` box with grouping_type ’`seig`’.
 
-Doing so, when the player parses the <b>`MPD`</b>, it cannot make a license request as `PSSH` elements are not present. If `PSSH` boxes are not included in the initialisation segment, it cannot also make a license request when parsing it. It can then make the license request when parsing the `sgpd` box and the `PSSH` boxes that are in the media segment, it extracts a `KID` for which the DRM client has no associated content key, it therefore makes a license request for acquiring the new content key. This avoids unnecessary license requests based on data not valid anymore in the <b>`MPD`</b> or the intialisation segment after a key rotation.
+Doing so, when the player parses the <b>`MPD`</b>, it cannot make a license request as `PSSH` elements are not present. If `PSSH` boxes are not included in the initialisation segment, it cannot also make a license request when parsing it. It can then make the license request when parsing the `sgpd` box and the `PSSH` boxes that are in the media segment, it extracts a `KID` for which the DRM client has no associated content key, it therefore makes a license request for acquiring the new content key. This avoids unnecessary license requests based on data not valid anymore in the <b>`MPD`</b> or the initialisation segment after a key rotation.
 
 The following is an example of a snippet of a <b>`MPD`</b>.
 
@@ -787,7 +787,7 @@ DASH also explicitly permits the use of HTTPS as a URI scheme and hence, HTTP ov
 One can also use HTTPS for retrieving other types of data carried with a <b>`MPD`</b> that are HTTP-URL based, such as, for example, DRM licenses specified within the <b>`ContentProtection`</b> descriptor:
 
 ```xml
-<ContentProtection schemeIdUri="urn:uuid:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value="DRMNAME version"
+<ContentProtection schemeIdUri="urn:uuid:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value="DRMNAME version">
 	<dashif:Laurl>https://MoviesSP.example.com/protect?license=kljklsdfiowek</dashif:Laurl>
 </ContentProtection>
 ```
@@ -805,7 +805,7 @@ The purpose of Enhanced Clear Key Content Protection (ECCP) is to define a conte
 ECCP is therefore a collective set of restrictions placed on content preparation, manifest preparation, license server behavior and segment authentication. These restrictions are defined below.
 
 ## Constraints on DASH content generation ## {#ECCPConstraintsDASH}
-Media segments <span class=modal-keyword>shall</span> be packaged in CMAF containers per DASH-IF IOP part 1 [[!DASHIF-IOPv5p1]] and part 2 [[!DASHIF-IOPv5p2]]. Additional contraints for encryption are defined in clause [[#CMAFConstraints]]. Content protection constraints for the <b>`MPD`</b> are defined in clause [[#MPDConstraints]].
+Media segments <span class=modal-keyword>shall</span> be packaged in CMAF containers per DASH-IF IOP part 1 [[!DASHIF-IOPv5p1]] and part 2 [[!DASHIF-IOPv5p2]]. Additional constraints for encryption are defined in clause [[#CMAFConstraints]]. Content protection constraints for the <b>`MPD`</b> are defined in clause [[#MPDConstraints]].
 
 ## Constraints on content protection ## {#ECCPConstraintsProtection}
 Implementation of W3C Clear Key content protection <span class=modal-keyword>shall</span> follow the requirements defined in clause [[#ClearKey]].
@@ -890,7 +890,7 @@ An example of a compliant manifest for content protected by ECCP is shown below:
 </MPD>
 ```
 
-As defined in [[!W3CEME]] clause 9.1.3 and clause 9.1.4, upon receiving this manifest, the DASH client would remove the ’-’ from the the `KID`, convert the Hex to base64, strip out any ‘==’ padding and then call the license server specified in the MPD <b>`Laurl`</b> with a HTTPS POST-based JSON request which would look like:
+As defined in [[!W3CEME]] clause 9.1.3 and clause 9.1.4, upon receiving this manifest, the DASH client would remove the ’-’ from the `KID`, convert the Hex to base64, strip out any ‘==’ padding and then call the license server specified in the MPD <b>`Laurl`</b> with a HTTPS POST-based JSON request which would look like:
 ```json
 {
 	"kids":["nrQFDeRLSAKTLifXUIPiZg"],

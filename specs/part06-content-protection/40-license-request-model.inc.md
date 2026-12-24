@@ -234,7 +234,7 @@ Note: Merely the fact that a problem record was returned does not mean that it n
 
 This chapter defines a set of standard problem types that <b>_should_</b> be used to indicate the nature of the failure. Implementations <b>_may_</b> extend this set with further problem types if the nature of the failure does not fit into the existing types.
 
-Issue: Let's come up with a good set of useful problem types we can define here, to reduce the set of problem types that <b>_must_</b> be defined in solution-specific scope.
+<!-- Reconciliation note N-3 resolved in Part 6 candidate 5.1.1-draft.1; disposition in docs/editor-candidate/c10/part06-reconciliation-notes.md. This file is not included in the build. -->
 
 ### Problem type: not authorized to access content ### {#CPS-lr-model-errortype-not-authorized}
 

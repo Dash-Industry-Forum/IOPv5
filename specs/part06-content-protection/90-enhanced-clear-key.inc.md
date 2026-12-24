@@ -6,11 +6,7 @@ Enhanced Clear Key Content Protection (ECCP) is a constrained use of Clear Key,
 HTTPS delivery, and access-control mechanisms intended to provide stronger
 practical protection than any of those mechanisms used individually.
 
-Issue: This section migrates published IOP v5.1.0 Part 6 clause 11 into the
-Bikeshed source. It preserves the published ECCP requirements as a
-`Draft/reconciliation` baseline. Final editorial review is still needed for
-cross-references, examples, and interaction with the newer DASH-IF interoperable
-license request model.
+<!-- Reconciliation note N-6 resolved in Part 6 candidate 5.1.1-draft.1; disposition in docs/editor-candidate/c10/part06-reconciliation-notes.md. This file is not included in the build. -->
 
 ## Background ## {#CPS-ECCP-background}
 

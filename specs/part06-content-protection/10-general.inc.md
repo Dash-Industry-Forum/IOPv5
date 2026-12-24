@@ -265,7 +265,7 @@ For [=DRM systems=] that require proof of authorization to be attached to the li
 
 Multiple `dashif:laurl` or `dashif:authzurl` elements under the same <b>ContentProtection</b> descriptor define sets of equivalent alternatives for the DASH client to choose from. A DASH client <b>_should_</b> select a random item from the set every time the value of such an element is used.
 
-Issue: The above paragraph on URL handling <b>_should_</b> be generalized to all sets of alternative URLs but there does not seem to be a suitable chapter in v4.3 If such a chapter is created in v5, we could replace the above paragraph with a reference to the general URL handling guidelines.
+<!-- Reconciliation note N-1 resolved in Part 6 candidate 5.1.1-draft.1; disposition in docs/editor-candidate/c10/part06-reconciliation-notes.md. This file is not included in the build. -->
 
 <div class="example">
 A <b>ContentProtection</b> descriptor that provides default [=DRM system configuration=] for a fictional [=DRM system=].
@@ -285,12 +285,7 @@ The presence of a [=DRM system=] specific <b>ContentProtection</b> descriptor is
 
 ### Signaling HDCP output control information ### {#CPS-mpd-hdcp-output-control}
 
-Issue: This section is a first reconciliation backfill for published IOP v5.1.0
-Part 6 clause 7.4, "Signaling HDCP output control information". The current
-Bikeshed source did not previously contain an explicit HDCP/output-control
-section. The normative details and XML examples still need to be checked against
-the published source text before this clause is marked fully reconciled in
-`rag/reports/reconcile-part06-content-protection.md`.
+<!-- Reconciliation note N-2 resolved in Part 6 candidate 5.1.1-draft.1; disposition in docs/editor-candidate/c10/part06-reconciliation-notes.md. This file is not included in the build. -->
 
 The <b>ContentProtection</b> descriptor provides the description of the [=DRM systems=]
 that allow access to encrypted content. DASH also defines an `OutputProtection`
