@@ -101,8 +101,8 @@ Presentations:
     the origin server can load the chunks as they are produced (CMAF chunked
     delivery).
 
-Issue: Redraw the source architecture figure as Mermaid/draw.io. Original at
-`Images/dashif-iop-v5-part4-draft-r1-img01.png` (pending triage).
+<!-- Editorial to-do: redraw the source architecture figure as Mermaid/draw.io. Original at
+`Images/dashif-iop-v5-part4-draft-r1-img01.png` (pending triage). -->
 
 ## Definitions ## {#ll-definitions}
 
@@ -691,8 +691,8 @@ The following is recommended:
 
 ### Fast Switching Adaptation Sets ### {#ll-fast-switching}
 
-Issue: Fast Switching Adaptation Set generation and signalling is for further
-study. Reconciliation against Low-Latency CR r8/r9 (see
+Note: Fast Switching Adaptation Set generation and signalling is not specified in
+this edition. Reconciliation against Low-Latency CR r8/r9 (see
 `rag/reports/reconcile-low-latency-r8-r9.md`) found no new normative construct:
 both CRs specify resynchronization via the existing <b>Resync</b> element (see
 [[#ll-resync]]) rather than a distinct "Addressable Resync Representation". The
@@ -727,13 +727,14 @@ is used.
 
 ### Service Configuration Parameters ### {#ll-config-params}
 
-Issue: Migrate configuration-parameter tables (Table 1–4 in the source) once
-tables are triaged. For [=Low-Latency Segment Adaptation Set=]s, the chunk
-duration is identical to the Segment Duration; the Segment Duration is at most 30%
-of the target latency. For [=Low-Latency Chunked Adaptation Set=]s with multiple
-Representations, if the Segment Duration is larger than 50% of the target
-latency, a Representation is added whose bitrate is identical to the lowest
-bitrate Representation and whose chunks create Resync Marker Points.
+<!-- Editorial to-do: migrate the configuration-parameter tables (Tables 1-4 of r8) once
+tables are triaged; r8 Table 3 "availabilityTimeComplete TRUE" is not carried (see #ll-r8-reconciliation). -->
+For [=Low-Latency Segment Adaptation Set=]s, the chunk duration is identical to
+the Segment Duration, which is at most 50% and preferably at most 30% of the
+target latency ([[#ll-segment-as]]). For [=Low-Latency Chunked Adaptation Set=]s
+with multiple Representations whose Segment Duration is not smaller than the
+target latency, a Representation is added whose bitrate is the lowest of the
+Adaptation Set and whose chunks create Resync Marker Points ([[#ll-chunked-as]]).
 
 #### Example: FFmpeg Configuration #### {#ll-ffmpeg-config}
 
@@ -1217,7 +1218,7 @@ Two backward-compatible reference profiles are described in the source:
 (using `$Time$` and <b>SegmentTimeline</b>). In both, each CMAF fragment generates one
 DASH segment and each CMAF chunk is offered as an HTTP chunk.
 
-Issue: A <b>Broadcast TV Profile</b> extension is explicitly deferred to a future
+Note: A <b>Broadcast TV Profile</b> extension (issue #88) is explicitly deferred to a future
 version in both Low-Latency CR r8 (clause 9.X.6.4.4) and r9; no
 normative text exists to migrate yet. Tracked as future work (see
 `rag/reports/reconcile-low-latency-r8-r9.md`).

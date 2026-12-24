@@ -1,5 +1,8 @@
 # Part 4: low-latency text compared with change request r8
 
+> **Status 2026-12-24 (editor's candidate 0.5):** the questions and contradictions on this page are resolved by the editor directions of 2026-12-24; see `docs/editor-candidate/part04-resolution-log.md` for each item, its resolution and the remaining open questions. This page is kept as the record of the analysis.
+
+
 Compared on 2026-12-21. Only the low-latency clause of Part 4 was compared. The general live clauses come from IOP v4.3 and were not part of this work.
 
 ## Result
