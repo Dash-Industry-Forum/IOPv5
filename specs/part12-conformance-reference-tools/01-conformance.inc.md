@@ -337,6 +337,8 @@ workflow.
       <td>Segment parser and dash.js rendering/selection behavior checks.
 </table>
 
+Schema validity and IOP results are recorded separately for each example. `tests/mpd-schema-expectations.yaml` records whether an example is valid against the MPD schema of ISO/IEC 23009-1 (5th edition as baseline, 6th edition as an additional check), and `tests/mpd-expectations.yaml` records what its IOP v5 validator reports. A schema-valid MPD is not thereby IOP-conformant. An example that is rejected by its validator is not thereby schema-invalid. The `valid-*` examples of Parts 2, 3 and 4 are schema-valid in both editions and are accepted by their validators. The `invalid-*` examples break IOP rules on purpose. Where one of them is also schema-invalid, the schema errors are recorded as a defect of the example, not as part of the IOP result.
+
 The roll-up dashboard for this local validator-start coverage is maintained in
 `rag/reports/conformance-validator-start-dashboard.md`.
 
@@ -397,6 +399,10 @@ involve one or more community-review rounds.
       <td>0.7
       <td>Proposal (not agreed)
       <td>Editors' proposals PC-P12-01 to PC-P12-04: check classes and agreement status; check catalogue and statement identifiers; coverage of the Part 2, 3 and 4 candidate checks by the Conformance Validator (59d220bc), by agreement status, with candidate mappings separated from executed checks; description of the validator as reviewed. Proof of concept in `tools/conformance/`.
+    <tr>
+      <td>0.7.1
+      <td>Editorial (example fix)
+      <td>The <code>valid-*</code> example MPDs of Parts 2, 3 and 4 made schema-valid (5th and 6th edition): integer <code>AdaptationSet@id</code> and <code>ServiceDescription@id</code>, <code>UTCTiming</code> after <code>Period</code>, <code>MPD@publishTime</code> added to the live example. Validator outcomes unchanged. Note on schema validity versus IOP results added.
 </table>
 
 # Conformance Mapping # {#conformance-mapping}

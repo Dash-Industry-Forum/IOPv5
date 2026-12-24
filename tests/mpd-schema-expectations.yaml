@@ -14,12 +14,7 @@ files:
     - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@duration
-  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd:
-    schema: invalid
-    class: defect
-    reason: "AdaptationSet@id='v1' is not xs:unsignedInt; AdaptationSet@id='a1' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
   specs/part03-on-demand/examples/invalid-on-demand.mpd:
     schema: invalid
     class: defect
@@ -28,12 +23,7 @@ files:
     - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@minBufferTime
     - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part03-on-demand/examples/valid-on-demand.mpd:
-    schema: invalid
-    class: defect
-    reason: "AdaptationSet@id='v1' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+  specs/part03-on-demand/examples/valid-on-demand.mpd: valid
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid
     class: defect
@@ -44,12 +34,7 @@ files:
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Latency@target
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@availabilityTimeOffset
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 ServiceDescription@id
-  specs/part04-live-low-latency/examples/valid-live.mpd:
-    schema: invalid
-    class: defect
-    reason: "UTCTiming is out of the order the schema requires"
-    errors:
-    - SCHEMAV_ELEMENT_CONTENT UTCTiming
+  specs/part04-live-low-latency/examples/valid-live.mpd: valid
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     schema: invalid
     class: defect
