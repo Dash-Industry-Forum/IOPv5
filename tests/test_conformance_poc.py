@@ -78,11 +78,11 @@ class Vectors(unittest.TestCase):
 
     def test_retired_statements_are_not_run(self):
         stm = chk.load_statements()
-        stm["P12-3-SEG-02"]["state"] = "retired"
+        stm["P12-3-SEG-10"]["state"] = "retired"
         report = chk.Report(stm, Path("x.mpd"))
-        report.add("P12-3-SEG-02", False, "here", "message")
-        report.add("P12-3-SEG-03", True, "here", "message")
-        self.assertEqual(["P12-3-SEG-03"], [r["statement"] for r in report.results])
+        report.add("P12-3-SEG-10", False, "here", "message")
+        report.add("P12-3-SEG-11", True, "here", "message")
+        self.assertEqual(["P12-3-SEG-11"], [r["statement"] for r in report.results])
 
     def test_cli_exit_codes_and_json(self):
         out = Path(self.tmp.name) / "report.json"
@@ -92,7 +92,7 @@ class Vectors(unittest.TestCase):
             self.assertEqual(1, chk.main([str(self.paths["hierarchical-reference"])]))
             outcomes = {r["statement"]: r["outcome"] for r in chk.run(self.paths["hierarchical-reference"]).results
                         if r["outcome"] != "pass"}
-            self.assertEqual({"P12-2-SEG-06": "warn", "P12-3-SEG-02": "fail"}, outcomes)
+            self.assertEqual({"P12-2-SEG-06": "warn", "P12-3-SEG-10": "fail"}, outcomes)
             self.assertEqual(1, chk.main([str(self.paths["references-short"])]))  # P3-R019 (agreed) fails
             self.assertEqual(0, chk.main([str(self.paths["valid"]), "--fail-on", "all"]))
         data = json.loads(out.read_text(encoding="utf-8"))
@@ -163,6 +163,39 @@ class Catalogue(unittest.TestCase):
         rows, _ = pc.sync(self.rows, req)
         new = next(r for r in rows if r["requirement_id"] == rid)
         self.assertEqual(("retired", old["proposed_statement_id"]), (new["statement_state"], new["proposed_statement_id"]))
+
+
+class Ledger(unittest.TestCase):
+    """R12-01: the committed identifier ledger catches what the current catalogue alone cannot."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = pc.read_csv(pc.CATALOGUE)
+        cls.req = pc.load_requirements()
+        cls.ledger = pc.read_csv(pc.LEDGER)
+
+    def problems(self, rows):
+        synced, _ = pc.sync(rows, self.req)
+        ledger, _ = pc.ledger_update(synced, self.ledger)
+        return pc.ledger_check(synced, ledger, self.req)
+
+    def test_current_catalogue_matches_the_ledger(self):
+        self.assertEqual([], self.problems(self.rows))
+
+    def test_repointed_id_fails(self):
+        rows = copy.deepcopy(self.rows)
+        next(r for r in rows if r["proposed_statement_id"] == "P12-2-MPD-02")["requirement_id"] = "P2-R014"
+        self.assertTrue(any("P12-2-MPD-02" in p and "repointed" in p for p in self.problems(rows)))
+
+    def test_deleted_top_id_fails(self):
+        rows = [r for r in self.rows if r["proposed_statement_id"] != "P12-4-SEG-08"]
+        self.assertTrue(any("P12-4-SEG-08" in p and "never deleted" in p for p in self.problems(rows)))
+
+    def test_reactivated_id_fails(self):
+        rows = copy.deepcopy(self.rows)
+        r = next(r for r in rows if r["proposed_statement_id"] == "P12-3-SEG-02")
+        r["statement_state"] = "active"
+        self.assertTrue(any("P12-3-SEG-02" in p and "stays retired" in p for p in self.problems(rows)))
 
 
 if __name__ == "__main__":

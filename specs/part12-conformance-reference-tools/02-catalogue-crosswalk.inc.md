@@ -12,13 +12,13 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
     <tr><th>Statements of<th>Agreed<th>Editor-resolved<th>Experimental<th>Retired<th>Total
   <tbody>
     <tr><td>Part 2<td>102<td>47<td>5<td>7<td>161
-    <tr><td>Part 3<td>21<td>7<td>1<td>13<td>42
+    <tr><td>Part 3<td>21<td>7<td>1<td>17<td>46
     <tr><td>Part 4<td>243<td>11<td>0<td>17<td>271
     <tr><td>Part 5<td>0<td>0<td>7<td>0<td>7
     <tr><td>Part 7<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 8<td>0<td>0<td>5<td>0<td>5
     <tr><td>Part 9<td>0<td>0<td>6<td>0<td>6
-    <tr><td><b>All</b><td>366<td>65<td>30<td>37<td>498
+    <tr><td><b>All</b><td>366<td>65<td>30<td>41<td>502
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-coverage">A.2 Coverage by the DASH-IF Conformance Software and dashcheck</h3>
@@ -252,14 +252,18 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-3-MPD-21<td>1<td>P3-R037<td>mpd<td>E F<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-3-MPD-22<td>1<td>P3-R039<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-SEG-01<td>2<td>P3-R018<td>segment<td>A<td>error<td>c+<td>c<td><td><td>
-    <tr><td>P12-3-SEG-02<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-03<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-04<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-05<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-3-SEG-02<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-10
+    <tr><td>P12-3-SEG-03<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-11
+    <tr><td>P12-3-SEG-04<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-12
+    <tr><td>P12-3-SEG-05<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-13
     <tr><td>P12-3-SEG-06<td>3<td>P3-R019<td>segment<td>A<td>error<td>p<td>p<td><td><td>
     <tr><td>P12-3-SEG-07<td>2<td>P3-R016<td>segment<td>A<td>error<td>p+<td>p+<td><td>CS#790<td>
     <tr><td>P12-3-SEG-08<td>1<td>P3-R030<td>segment<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-SEG-09<td>1<td>P3-R040<td>segment<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-3-SEG-10<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-3-SEG-11<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-3-SEG-12<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-3-SEG-13<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-XV-01<td>2<td>P3-R017 P3-R021<td>cross<td>A<td>error<td>c+<td>c+<td><td>CS#787<td>
     <tr><td>P12-3-XV-02<td>1<td>-<td>cross<td>X<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-3-XV-03<td>1<td>P3-R007<td>cross<td>X<td>error<td>m<td>m<td><td><td>retired

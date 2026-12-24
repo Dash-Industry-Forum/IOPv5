@@ -34,20 +34,40 @@ statements:
     part12_row: P12-3.04
   P12-3-SEG-02:
     title: sidx references only media (reference_type 0), as in IOP v4.3
-    requirements: [P3-R031]
+    requirements: []  # retired (R12-02); successor P12-3-SEG-10
     basis: Part 3 on-demand profile (P3-R031, Part 2 #index-segment-structure); IOP v4.3 3.10.3.4.2 (sidx field values)
     part12_row: P12-3.04
   P12-3-SEG-03:
     title: sidx reference_ID equals the track_ID of the media track
-    requirements: [P3-R031]
+    requirements: []  # retired (R12-02); successor P12-3-SEG-11
     basis: Part 3 on-demand profile (P3-R031, Part 2 #index-segment-structure); IOP v4.3 3.10.3.4.2
     part12_row: P12-3.04
   P12-3-SEG-04:
     title: sidx timescale equals the media header (mdhd) timescale
-    requirements: [P3-R031]
+    requirements: []  # retired (R12-02); successor P12-3-SEG-12
     basis: Part 3 on-demand profile (P3-R031, Part 2 #index-segment-structure); IOP v4.3 3.10.3.4.2
     part12_row: P12-3.04
   P12-3-SEG-05:
+    title: Every subsegment starts with SAP type 1 or 2 and SAP_delta_time 0
+    requirements: []  # retired (R12-02); successor P12-3-SEG-13
+    basis: Part 3 on-demand profile (P3-R031, Part 2 #index-segment-structure); IOP v4.3 3.10.3.4.2 and Table 6 (@subsegmentStartsWithSAP 1 or 2)
+    part12_row: P12-3.04
+  P12-3-SEG-10:
+    title: sidx references only media (reference_type 0), as in IOP v4.3
+    requirements: [P3-R031]
+    basis: Part 3 on-demand profile (P3-R031, Part 2 #index-segment-structure); IOP v4.3 3.10.3.4.2 (sidx field values)
+    part12_row: P12-3.04
+  P12-3-SEG-11:
+    title: sidx reference_ID equals the track_ID of the media track
+    requirements: [P3-R031]
+    basis: Part 3 on-demand profile (P3-R031, Part 2 #index-segment-structure); IOP v4.3 3.10.3.4.2
+    part12_row: P12-3.04
+  P12-3-SEG-12:
+    title: sidx timescale equals the media header (mdhd) timescale
+    requirements: [P3-R031]
+    basis: Part 3 on-demand profile (P3-R031, Part 2 #index-segment-structure); IOP v4.3 3.10.3.4.2
+    part12_row: P12-3.04
+  P12-3-SEG-13:
     title: Every subsegment starts with SAP type 1 or 2 and SAP_delta_time 0
     requirements: [P3-R031]
     basis: Part 3 on-demand profile (P3-R031, Part 2 #index-segment-structure); IOP v4.3 3.10.3.4.2 and Table 6 (@subsegmentStartsWithSAP 1 or 2)

@@ -43,6 +43,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 P12 = ROOT / "docs" / "reconciliation" / "part12"
 CATALOGUE = P12 / "check-catalogue.csv"
+LEDGER = P12 / "id-ledger.csv"
 C8 = P12 / "campaign8"
 ISSUES = P12 / "upstream-issues.csv"
 EDITIONS = P12 / "editions.csv"
@@ -330,6 +331,72 @@ def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]
     rows.sort(key=lambda r: (int(r["part"]), 0 if r["requirement_id"] else 1, rid_key(r["requirement_id"]),
                              sid_key(r["proposed_statement_id"])))
     return rows, log
+
+
+# --------------------------------------------------------------------------- identifier ledger
+
+LEDGER_COLUMNS = ["statement_id", "kind", "requirements", "state", "note"]
+
+
+def statement_sets(rows: list[dict]) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for r in rows:
+        s = out.setdefault(r["proposed_statement_id"], {"kind": r["check_class"], "state": r["statement_state"],
+                                                       "requirements": set()})
+        if r["requirement_id"]:
+            s["requirements"].add(r["requirement_id"])
+    return out
+
+
+def ledger_update(rows: list[dict], ledger: list[dict]) -> tuple[list[dict], list[str]]:
+    """The ledger is append-only: a new statement ID is added with its kind and requirement set; an
+    active statement that is retired is marked retired. Nothing else is ever changed by the tool."""
+    log, out = [], [dict(x) for x in ledger]
+    known = {x["statement_id"]: x for x in out}
+    for sid, s in sorted(statement_sets(rows).items(), key=lambda kv: sid_key(kv[0])):
+        x = known.get(sid)
+        if x is None:
+            out.append({"statement_id": sid, "kind": s["kind"], "requirements": " ".join(sorted(s["requirements"], key=rid_key)),
+                        "state": s["state"], "note": ""})
+            log.append(f"ledger: {sid} registered ({s['kind']}, {' '.join(sorted(s['requirements'])) or 'no requirement'})")
+        elif x["state"] == "active" and s["state"] == "retired":
+            x["state"] = "retired"
+            log.append(f"ledger: {sid} retired")
+    out.sort(key=lambda x: sid_key(x["statement_id"]))
+    return out, log
+
+
+def ledger_check(rows: list[dict], ledger: list[dict], req: dict[str, dict]) -> list[str]:
+    """R12-01: an ID is never deleted, never repointed to another requirement or kind, and never
+    brought back from retired to active. The only permitted change of a requirement set is the loss
+    of a requirement that was retired in its inventory."""
+    errs = []
+    cur = statement_sets(rows)
+    seen = set()
+    for x in ledger:
+        sid = x["statement_id"]
+        if sid in seen:
+            errs.append(f"id-ledger.csv: {sid} listed twice")
+        seen.add(sid)
+        s = cur.get(sid)
+        if s is None:
+            errs.append(f"{sid}: in the identifier ledger but not in the catalogue (statement IDs are never deleted)")
+            continue
+        if s["kind"] != x["kind"]:
+            errs.append(f"{sid}: kind {s['kind']} differs from the ledger ({x['kind']}); a new rule needs a new ID")
+        first = set(x["requirements"].split())
+        added = s["requirements"] - first
+        if added:
+            errs.append(f"{sid}: requirement(s) {' '.join(sorted(added))} not in its ledger set ({x['requirements'] or 'none'}); "
+                        "an ID is never repointed: give the rule a new statement ID")
+        lost = [rid for rid in first - s["requirements"] if (req.get(rid) or {}).get("status") != "retired"]
+        if lost:
+            errs.append(f"{sid}: requirement(s) {' '.join(sorted(lost))} of its ledger set dropped although still active")
+        if x["state"] == "retired" and s["state"] != "retired":
+            errs.append(f"{sid}: retired in the ledger but active in the catalogue (a retired ID stays retired)")
+    for sid in sorted(set(cur) - seen, key=sid_key):
+        errs.append(f"{sid}: not in the identifier ledger; run sync")
+    return errs
 
 
 # --------------------------------------------------------------------------- catalogue rules
@@ -817,11 +884,15 @@ def main(argv: list[str] | None = None) -> int:
     rows = read_csv(CATALOGUE)
     req = load_requirements()
     synced, log = sync(rows, req)
+    ledger = read_csv(LEDGER) if LEDGER.exists() else []
+    new_ledger, ledger_log = ledger_update(synced, ledger)
     if args.command == "sync":
-        for line in log:
+        for line in log + ledger_log:
             print(line)
         changed = write_if_changed(CATALOGUE, csv_text(synced, COLUMNS))
         print(f"{CATALOGUE.relative_to(ROOT)}: {'updated' if changed else 'unchanged'}")
+        changed = write_if_changed(LEDGER, csv_text(new_ledger, LEDGER_COLUMNS))
+        print(f"{LEDGER.relative_to(ROOT)}: {'updated' if changed else 'unchanged'}")
         return 0
     if args.command == "generate":
         for path, text in generated(synced).items():
@@ -832,6 +903,11 @@ def main(argv: list[str] | None = None) -> int:
         problems.append(f"{CATALOGUE.relative_to(ROOT)} is not in sync with the inventories; run sync: "
                         + "; ".join(log[:8]))
     problems += rule_check(synced)
+    if not LEDGER.exists():
+        problems.append(f"{LEDGER.relative_to(ROOT)} missing; run sync")
+    elif norm(LEDGER.read_text(encoding="utf-8")) != csv_text(new_ledger, LEDGER_COLUMNS):
+        problems.append(f"{LEDGER.relative_to(ROOT)} is not up to date; run sync: " + "; ".join(ledger_log[:8]))
+    problems += ledger_check(synced, new_ledger, req)
     for path, text in generated(synced).items():
         if not path.exists() or norm(path.read_text(encoding="utf-8")) != text:
             problems.append(f"{path.relative_to(ROOT)} is stale; run generate")
