@@ -63,6 +63,12 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/addressing-feature-end-number.mpd:
     errors:
     - P2_ADDRESSING_FEATURE_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-failover-content.mpd:
+    errors:
+    - P2_ADDRESSING_FEATURE_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-tolerance.mpd:
+    errors:
+    - P2_ADDRESSING_FEATURE_NOT_PERMITTED
   specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd:
     errors:
     - P2_ADDRESSING_MODE_MIXED
@@ -133,6 +139,9 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/indexed-indexrange-missing.mpd:
     errors:
     - P2_INDEXED_INDEXRANGE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-range-missing.mpd:
+    errors:
+    - P2_INDEXED_INIT_RANGE_MISSING
   specs/part02-core-cmaf/examples/per-rule/indexed-initialization-sourceurl.mpd:
     errors:
     - P2_INDEXED_INIT_SOURCEURL
@@ -226,6 +235,9 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/static-minimum-update-period.mpd:
     errors:
     - P2_STATIC_MUP_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/template-number-and-time.mpd:
+    warnings:
+    - P2_TEMPLATE_NUMBER_AND_TIME
   specs/part02-core-cmaf/examples/per-rule/template-variable-missing.mpd:
     errors:
     - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING

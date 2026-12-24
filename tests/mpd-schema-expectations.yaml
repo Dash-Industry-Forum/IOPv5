@@ -88,6 +88,17 @@ files:
   specs/part02-core-cmaf/examples/per-rule/last-period-duration-zero.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/last-period-mpd-duration-before-start.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-after-end.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-range-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/template-number-and-time.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-failover-content.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-tolerance.mpd:
+    schema: invalid
+    class: intentional
+    reason: "SegmentTemplate@tolerance exists only in the 6th-edition schema (2026); the example tests the IOP exclusion of the attribute"
+    errors:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 SegmentTemplate@tolerance
+    editions:
+      6th: valid
   specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
   specs/part02-core-cmaf/examples/valid-dynamic-multiperiod.mpd: valid
   specs/part02-core-cmaf/examples/valid-indexed.mpd: valid

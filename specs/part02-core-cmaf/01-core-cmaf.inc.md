@@ -928,12 +928,18 @@ expressed with explicit addressing.
 
 Later editions of ISO/IEC 23009-1 add segment addressing features that are not part
 of the addressing modes of this part: <code><b>SegmentTemplate</b>@endNumber</code>, the `@k` attribute on
-segment information and on `S` elements, <code><b>S</b>@p</code>, the <b>Pattern</b> element, and the
-`$SubNumber$` template identifier together with `@endSubNumber`, and `@pdDelta` [[!MPEGDASH]].
+segment information and on `S` elements, <code><b>S</b>@p</code>, <code><b>S</b>@pE</code>, <code><b>S</b>@ssp</code>,
+the <b>Pattern</b> and <b>SegmentSequenceProperties</b> elements, the `$SubNumber$` template
+identifier together with `@endSubNumber`, the `@tolerance` attribute of <b>SegmentTemplate</b>
+and <b>SegmentList</b>, the <b>FailoverContent</b> element, and `@pdDelta` [[!MPEGDASH]].
 
 These features <span class=modal-keyword>shall not</span> be used, unless another part of DASH-IF IOP v5 permits a feature for the services that it specifies.
 
-Note: At the time of this revision, Part 5 permits `@pdDelta` for ad insertion and
+Note: The list follows the MPD schemas of the 2022 and 2026 editions (MPEGGroup/DASHSchema);
+the edition in which each feature was added was not checked against the text of the
+standard. `@tolerance` (schema default 50) is excluded because the permitted inaccuracy of
+simple addressing is defined in [[#simple-addressing-inaccuracy]]. At the time of this
+revision, Part 5 permits `@pdDelta` for ad insertion and
 content replacement; no part permits the other features. A part that permits one of
 these features specifies the client behaviour required for it. `@pdDelta` is not the
 `@presentationDuration` attribute that [[#forbidden-techniques]] excludes.
@@ -964,20 +970,26 @@ The template identifiers of ISO/IEC 23009-1 that can be used in
 width format tag such as `%05d` [[!MPEGDASH]].
 
 This part requires at least one of `$Time$` and `$Number$` in
-<code><b>SegmentTemplate</b>@media</code> ([[#explicit-addressing]], [[#simple-addressing]]) and adds
-no rule on using both in one template; Part 4 requires `$Number$` or `$Time$` for
-low-latency Adaptation Sets and does not require the combination. Where both are used,
-the segment number and the segment start point substituted into the URL identify the
-same Media Segment.
+<code><b>SegmentTemplate</b>@media</code> ([[#explicit-addressing]], [[#simple-addressing]]);
+Part 4 requires `$Number$` or `$Time$` for low-latency Adaptation Sets and does not require
+the combination.
+
+<code><b>SegmentTemplate</b>@media</code> <span class=modal-keyword>should not</span> contain both `$Time$` and `$Number$`.
+
+If both are used, the segment number and the segment start point substituted into the URL
+identify the same Media Segment.
 
 Issue: Whether ISO/IEC 23009-1 permits `$Time$` and `$Number$` together in one
 <code><b>SegmentTemplate</b>@media</code> could not be checked against the text of the
-standard. The public DASH-IF texts do not settle it: the Timing Model and this part
-require "either" identifier, the segment list derivation of IOP v4.3 [[DASHIF-IOP43]]
-substitutes `$Number$` if present and `$Time$` otherwise, and the MPD schema and the
-schematron rules of the DASH-IF Conformance Software have no rule on the combination.
-Until it is confirmed, services that need the widest interoperability use one of the two
-identifiers.
+standard; an independent review recalls a sentence of earlier editions that permits only
+one of them, without certainty for the 2022 and later editions. The public DASH-IF texts
+differ: the Timing Model and this part require "either" identifier; the segment list
+derivation of IOP v4.3 [[DASHIF-IOP43]] substitutes `$Number$` if present and `$Time$`
+otherwise; the low-latency change request r8 (clause 9.X.4.3, item 3) literally asks for a
+SegmentTimeline "with `$Number$` and `$Time$`", which Part 4 reads as "or"; the MPD schema
+and the schematron rules of the DASH-IF Conformance Software have no rule on the
+combination. The recommendation above is an interim rule; conformance checks report the
+combination as an experimental warning.
 
 <code><b>SegmentTemplate</b>@initialization</code> <span class=modal-keyword>shall not</span> contain `$Time$` or `$Number$` [[!MPEGDASH]].
 
@@ -1112,7 +1124,13 @@ The value of `S@r` is nonnegative, except for the last `S` element, which <span 
 negative value, indicating that the repeated segment references continue up to a
 Media Segment that ends at or overlaps the Period end point [[!MPEGDASH]].
 
-The <code><b>SegmentTemplate</b>@duration</code> attribute is not present [[DASHIF-TIMING]].
+The <code><b>SegmentTemplate</b>@duration</code> attribute <span class=modal-keyword>should not</span> be present with explicit addressing [[DASHIF-TIMING]].
+
+Issue: The DASH-IF Timing Model states that <code><b>SegmentTemplate</b>@duration</code> "is not
+present" with a SegmentTimeline and cites ISO/IEC 23009-1 (clause 5.3.9.2, number
+unchecked); whether the standard forbids the combination could not be checked against its
+text. Until it is confirmed, the rule above is a recommendation and conformance checks
+report the combination as an experimental warning.
 
 The `S@n` attribute <span class=modal-keyword>shall not</span> be used: segment numbers form a continuous sequence
 starting with <code><b>SegmentTemplate</b>@startNumber</code>.
@@ -2073,7 +2091,8 @@ do not settle them:
   <thead><tr><th>Topic<th>Question<th>Where<th>Interim rule
   <tbody>
     <tr><td>Edit lists and producer reference time<td>Is the `media_time` of a `prft` box a time before or after the edit list of the track?<td>[[#producer-reference-time]]<td>Avoid timeline-shifting edit lists where producer reference times are used; conformance checks report both readings.
-    <tr><td>`$Time$` and `$Number$` in one template<td>Does ISO/IEC 23009-1 permit both identifiers in one <code><b>SegmentTemplate</b>@media</code>?<td>[[#template-variables]]<td>Neither this part nor Part 4 requires the combination; services that need the widest interoperability use one identifier.
+    <tr><td>`$Time$` and `$Number$` in one template<td>Does ISO/IEC 23009-1 permit both identifiers in one <code><b>SegmentTemplate</b>@media</code>? (The low-latency change request r8 names both; Part 4 reads it as "or".)<td>[[#template-variables]]<td>Should not be combined; experimental conformance warning.
+    <tr><td>`@duration` with a SegmentTimeline<td>Does ISO/IEC 23009-1 forbid <code><b>SegmentTemplate</b>@duration</code> when a <b>SegmentTimeline</b> is present, as the Timing Model states?<td>[[#explicit-addressing]]<td>Should not be present; experimental conformance warning.
     <tr><td>ISO/IEC 23009-1 clause numbers<td>The cited clause numbers come partly from earlier editions and are marked "number unchecked"; they need to be checked against the licensed text of the cited edition before publication. A move of all parts to the 2026 editions is done together for all parts (D-P2-12).<td>Throughout<td>References stay on ISO/IEC 23009-1:2022 and ISO/IEC 14496-12:2022.
 </table>
 

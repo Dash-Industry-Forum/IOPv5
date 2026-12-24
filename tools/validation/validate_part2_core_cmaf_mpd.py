@@ -66,13 +66,15 @@ REQUIREMENTS = {
     "P2_TIMELINE_GAP": ("P2-R198",),  # WARNING: a gap signalled between S elements (permitted)
     "P2_TIMELINE_OVERLAP": ("P2-R160",),
     "P2_GAP_FREE_VIOLATION": ("P2-R202", "P2-R203", "P2-R210"),
-    "P2_TIMELINE_WITH_DURATION": (),  # Timing Model: SegmentTemplate@duration is not present
+    "P2_TIMELINE_WITH_DURATION": ("P2-R212",),  # experimental: interim rule of an open question
+    "P2_TEMPLATE_NUMBER_AND_TIME": ("P2-R211",),  # experimental: interim rule of an open question
     "P2_S_N_PRESENT": ("P2-R142",),
     "P2_S_R_NEGATIVE_NOT_LAST": ("P2-R141",),
     "P2_EPTDELTA_WITH_TIMELINE": ("P2-R143",),
     "P2_EPTDELTA_OUT_OF_RANGE": ("P2-R209",),
     "P2_INDEXED_BASEURL_MISSING": ("P2-R037",),
     "P2_INDEXED_INDEXRANGE_MISSING": ("P2-R038",),
+    "P2_INDEXED_INIT_RANGE_MISSING": ("P2-R040",),
     "P2_INDEXED_INIT_SOURCEURL": ("P2-R041",),
     "P2_UTCTIMING_MISSING_DYNAMIC": ("P2-R026",),
     "P2_UTCTIMING_SCHEME_INVALID": ("P2-R137", "P2-R159", "P2-R165"),
@@ -461,10 +463,13 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             features.append("Pattern element")
         if name in ("SegmentTemplate", "SegmentBase", "SegmentList", "S") and elem.get("k") is not None:
             features.append(f"{name}@k")
-        if name == "S" and elem.get("p") is not None:
-            features.append("S@p")
+        if name == "S":
+            features += [f"S@{a}" for a in ("p", "pE", "ssp") if elem.get(a) is not None]
+        if name in ("SegmentSequenceProperties", "FailoverContent"):
+            features.append(f"{name} element")
         if name == "SegmentTemplate":
-            features += [f"SegmentTemplate@{a}" for a in ("endNumber", "endSubNumber") if elem.get(a) is not None]
+            features += [f"SegmentTemplate@{a}" for a in ("endNumber", "endSubNumber", "tolerance")
+                         if elem.get(a) is not None]
             if "$SubNumber" in (elem.get("media") or ""):
                 features.append("$SubNumber$")
         for feature in features:
@@ -643,6 +648,10 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                 add("ERROR", "P2_INDEXED_BASEURL_MISSING", f"{label}: a Representation/BaseURL shall point to the CMAF track file.")
             if chain.attr("SegmentBase", "indexRange") is None:
                 add("ERROR", "P2_INDEXED_INDEXRANGE_MISSING", f"{label}: SegmentBase@indexRange shall be present.")
+            inits = [i for base in chain.first("SegmentBase") for i in children(base, "Initialization")]
+            if not inits or inits[-1].get("range") is None:
+                add("ERROR", "P2_INDEXED_INIT_RANGE_MISSING",
+                    f"{label}: SegmentBase/Initialization@range shall identify the byte range of the Initialization Segment.")
             for base in chain.first("SegmentBase"):
                 for init in children(base, "Initialization"):
                     if init.get("sourceURL") is not None:
@@ -652,6 +661,10 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         media = chain.attr("SegmentTemplate", "media")
         if not media:
             add("ERROR", "P2_SEGMENT_MEDIA_MISSING", f"{label}: SegmentTemplate@media shall be present.")
+        elif TIME_VARIABLE.search(media) and NUMBER_VARIABLE.search(media):
+            add("WARNING", "P2_TEMPLATE_NUMBER_AND_TIME",
+                f"{label}: SegmentTemplate@media should not contain both $Time$ and $Number$ "
+                "(experimental check of an open question).")
         elif not TEMPLATE_VARIABLE.search(media):
             add("ERROR", "P2_SEGMENT_TEMPLATE_VARIABLE_MISSING", f"{label}: SegmentTemplate@media shall contain $Time$ or $Number$.")
         initialization = chain.attr("SegmentTemplate", "initialization")
@@ -685,7 +698,8 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             continue
         if chain.attr("SegmentTemplate", "duration") is not None:
             add("WARNING", "P2_TIMELINE_WITH_DURATION",
-                f"{label}: SegmentTemplate@duration is present together with SegmentTimeline.")
+                f"{label}: SegmentTemplate@duration should not be present together with SegmentTimeline "
+                "(experimental check of an open question).")
         if chain.attr("SegmentTemplate", "eptDelta") is not None:
             add("ERROR", "P2_EPTDELTA_WITH_TIMELINE", f"{label}: SegmentTemplate@eptDelta shall not be present with SegmentTimeline.")
         timeline = [tl for t in chain.first("SegmentTemplate") for tl in children(t, "SegmentTimeline")][-1]

@@ -6,11 +6,11 @@
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
       <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720">
         <BaseURL>video/v1.mp4</BaseURL>
-        <SegmentBase timescale="90000" indexRange="812-1023"><Initialization sourceURL="init.mp4"/></SegmentBase>
+        <SegmentBase timescale="90000" indexRange="812-1023"><Initialization sourceURL="init.mp4" range="0-811"/></SegmentBase>
       </Representation>
       <Representation id="v2" bandwidth="600000" codecs="avc1.4d401e" width="640" height="360">
         <BaseURL>video/v2.mp4</BaseURL>
-        <SegmentBase timescale="90000" indexRange="808-1019"/>
+        <SegmentBase timescale="90000" indexRange="808-1019"><Initialization range="0-807"/></SegmentBase>
       </Representation>
     </AdaptationSet>
   </Period>

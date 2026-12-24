@@ -44,7 +44,7 @@ P2-R036	tm#addressing-indexed	restriction	T7	media	keep	part03	-	Timing Model: n
 P2-R037	tm#addressing-indexed	migrated	T7	mpd	keep	part03	-	Timing Model; needs a validator check.
 P2-R038	tm#addressing-indexed	restriction	T7	mpd	keep	part03	-	Timing Model; needs a validator check.
 P2-R039	ed#A/D-P2-12	migrated	T7	media	keep	part03	-	Editor direction A (2026-12-24), D-P2-12 Q2: Media Header Box (mdhd) confirmed; the Timing Model names tkhd, which has no timescale (timing-model-differences).
-P2-R040	tm#addressing-indexed	migrated	T7	mpd	editorial	part03	-	Timing Model; RFC 7233 is obsoleted by RFC 9110 (editorial).
+P2-R040	tm#addressing-indexed	migrated	T7	mpd	editorial	part03	-	Timing Model; RFC 7233 is obsoleted by RFC 9110 (editorial). Validator P2_INDEXED_INIT_RANGE_MISSING (review fix R23-08).
 P2-R041	tm#addressing-indexed	restriction	T7	mpd	keep	part03	-	Timing Model restriction; needs a validator check.
 P2-R042	tm#addressing-explicit	migrated	T7	mpd	keep	-	-	Timing Model; validator only warns for @media and does not check @initialization.
 P2-R043	tm#addressing-explicit	migrated	T7	mpd	keep	-	-	Timing Model; needs a validator check.
@@ -215,3 +215,5 @@ P2-R207	v43	migrated	T3	client	keep	part04	-	Editor direction G (robustness and 
 P2-R208	v43	migrated	T3	client	keep	part04	-	Editor direction G (robustness and failure handling; IOP v4.3 restored), Part 2/4 reconciliation (2026-12-24): IOP v4.3 4.8.2.1 and A.7 (follow redirections; number unchecked).
 P2-R209	ed#B/R23-01	restriction	T7	mpd	keep	-	-	Editor direction B (2026-12-24), review fix R23-01: range of @eptDelta with simple addressing, derived from the coverage rule (necessary-references-static/dynamic), the rule against unnecessary segment references and the non-negative sample timeline; new relative to the Timing Model, which leaves the range open. Validator P2_EPTDELTA_OUT_OF_RANGE.
 P2-R210	ed#C/D-P2-03	restriction	T3	mpd	keep	part04	-	Editor direction C (2026-12-24), D-P2-03, review fix R23-02: the gap-free constraint set also excludes early terminated Periods (IOP v4.3; Part 4 #live-robust-encoder-failure), the only time span between Periods without media. Validator P2_GAP_FREE_VIOLATION (with warning P2_PERIOD_GAP).
+P2-R211	open#template-number-and-time	new-proposal	T7	mpd	keep	part04	-	Editor direction B (2026-12-24), review fix R23-13: interim recommendation of the open question on $Time$ and $Number$ in one template (ISO/IEC 23009-1 text not checked; r8 9.X.4.3 item 3 names both, Part 4 reads "or"). Experimental check P2_TEMPLATE_NUMBER_AND_TIME (warning).
+P2-R212	open#duration-with-timeline	migrated	T7	mpd	keep	-	-	Editor direction B (2026-12-24), review fix R23-16: the Timing Model states that SegmentTemplate@duration "is not present" with a SegmentTimeline (citing ISO/IEC 23009-1 5.3.9.2, unchecked); "should not" until the standard is checked (open question). Experimental check P2_TIMELINE_WITH_DURATION (warning).

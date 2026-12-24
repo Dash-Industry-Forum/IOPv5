@@ -24,10 +24,10 @@ below comes from an accepted proposal, from an editor direction, or from an edit
 | — by proposal PC-P2-05 (accepted, editor direction C) | 7 |
 | — by proposal PC-P2-06 (accepted, editor direction C) | 27 |
 | — by proposal PC-P2-08 (accepted, editor direction A) | 2 |
-| New records since the baseline | 74 |
-| — active, each from a proposal or an editor direction | 71 |
+| New records since the baseline | 76 |
+| — active, each from a proposal or an editor direction | 73 |
 | — retired again | 3 |
-| **Active requirements** (77 + 71) | **148** |
+| **Active requirements** (77 + 73) | **150** |
 | Retired identifiers now | 62 |
 
 The maturity report (`docs/reconciliation/maturity-parts-2-3-11-12-13.md`) counted 139 sentences in
@@ -54,7 +54,7 @@ extractor): P2-R134.
 | PC-P2-07 | — | P2-R138, P2-R139, P2-R140, P2-R141, P2-R142, P2-R143, P2-R144, P2-R145 |
 | PC-P2-08 | P2-R003, P2-R054 | — |
 | Editor direction A | P2-R005, P2-R007, P2-R029, P2-R051, P2-R116 | P2-R161, P2-R162, P2-R163, P2-R164, P2-R192, P2-R193, P2-R205 |
-| Editor direction B | P2-R188 | P2-R184, P2-R185, P2-R186, P2-R187, P2-R189, P2-R190, P2-R191, P2-R194, P2-R195, P2-R209 |
+| Editor direction B | P2-R188 | P2-R184, P2-R185, P2-R186, P2-R187, P2-R189, P2-R190, P2-R191, P2-R194, P2-R195, P2-R209, P2-R211, P2-R212 |
 | Editor direction C | P2-R158 | P2-R197, P2-R198, P2-R199, P2-R200, P2-R201, P2-R202, P2-R203, P2-R204, P2-R210 |
 | Editor direction D | P2-R132 | P2-R166, P2-R167, P2-R168, P2-R169, P2-R170, P2-R171, P2-R172, P2-R173, P2-R174, P2-R206 |
 | Editor direction E | — | P2-R175, P2-R176, P2-R177, P2-R178, P2-R179, P2-R180, P2-R181, P2-R182, P2-R183 |
@@ -292,3 +292,5 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R208 | active | v43 | Editor direction G (robustness and failure handling; IOP v4.3 restored), Part 2/4 reconciliation (2026-12-24): IOP v4.3  |
 | P2-R209 | active | ed | Editor direction B (2026-12-24), review fix R23-01: range of @eptDelta with simple addressing, derived from the coverage |
 | P2-R210 | active | ed | Editor direction C (2026-12-24), D-P2-03, review fix R23-02: the gap-free constraint set also excludes early terminated  |
+| P2-R211 | active | open | Editor direction B (2026-12-24), review fix R23-13: interim recommendation of the open question on $Time$ and $Number$ i |
+| P2-R212 | active | open | Editor direction B (2026-12-24), review fix R23-16: the Timing Model states that SegmentTemplate@duration "is not presen |
