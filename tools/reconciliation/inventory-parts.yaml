@@ -139,3 +139,33 @@ parts:
       sources cannot settle. Source r8 is the change request "Low-latency Modes for DASH" (r8), its
       locator the sentence identifier of requirements-r8.csv. The resolution record is
       docs/editor-candidate/part04-resolution-log.md.
+  part11:
+    title: Part 11
+    prefix: P11-R
+    specs:
+    - specs/part11-additional-technologies/11-additional-technologies.inc.md
+    inventory: docs/reconciliation/part11/requirements.yaml
+    matrix: docs/reconciliation/part11/traceability.md
+    annotations: tools/reconciliation/part11_annotations.tsv
+    validator: tools/validation/validate_part11_additional_mpd.py
+    validator_codes: P11_[A-Z0-9_]+
+    decisions: (?:D-P11-\d+|D-P2-\d+|OQ-\d+|dir-[A-H]|c10-B|#\d+)
+    sources:
+      v43: "DASH-IF IOP v4.3 (2018-11-15)"
+      ed: "IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative external specifications instead of restating them); locator: direction / Part 11 decision item"
+      open: "Interim rule for an open question (Part 11 open-issues)"
+      none: "No source found"
+    agreement:
+      v43: "agreed: published in IOP v4.3"
+      ed: "editor-resolved: Part 11 editor's candidate decision (D-P11-nn), to be confirmed by the editor"
+      open: "open"
+    check_basis:
+      v43: "guideline text compared"
+      ed: "editor direction applied; see docs/editor-candidate/part11-resolution-log.md"
+      open: "open question; see the Issue in the clause"
+    matrix_note: >-
+      Status (disposition) follows the source class: v43 is agreed (IOP v4.3 text carried
+      over with its meaning; locator = IOP v4.3 clause); ed is editor-resolved (a Part 11
+      decision D-P11-nn under editor direction A or the campaign 10 instruction B to refer to
+      external specifications; recorded in docs/editor-candidate/part11-resolution-log.md);
+      open marks an interim rule for an open question with an Issue in the clause.

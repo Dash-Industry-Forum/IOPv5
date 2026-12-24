@@ -442,7 +442,8 @@ a substitute for <code><b>MPD</b>@suggestedPresentationDelay</code>.
 Note: MPD updates by MPD Patch documents [[MPEGDASH]] are not covered by this
 edition. None of the sources of this Part ([[#live-sources]]) specifies their use,
 and no interoperability evidence was available; services that use MPD Patch also
-provide the complete MPD as specified in this clause.
+provide the complete MPD as specified in this clause
+([Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#mpd-patch)).
 
 ### Preliminaries ### {#live-updates-preliminaries}
 
@@ -545,6 +546,12 @@ apply to every MPD update of a dynamic Media Presentation [[DASHIF-TIMING]]
     shortening of `S` elements at the end of the MPD timeline that
     [[#live-mpd-remove-content]] permits is one of the changes that Part 2
     permits for explicit addressing.
+
+Note: Restarting a live presentation by publishing, at the same MPD URL, an MPD
+with a new <code><b>MPD</b>@availabilityStartTime</code> is an MPD update that the first
+constraint above does not permit; [[#live-robust-encoder-failure]] and
+[[#live-robust-redundancy]] give the means to use instead
+([Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#restart)).
 
 Clients <span class=modal-keyword>shall</span> use `@id` to track the identity of Periods, Adaptation Sets and
 Representations across MPD updates, instead of relying on the order of XML
@@ -1123,5 +1130,7 @@ Example MPDs for the conversion are provided in
 [[#live-to-vod-transition]]) and `examples/live2vod-scheduled-static.mpd` (the
 static MPD).
 
-Note: Trick modes for live services and consistent-delay live services of IOP
-v4.3 are not part of this edition.
+Note: Trick modes for live services, including Trick-Mode Adaptation Sets after the
+conversion to an on-demand service, are specified in
+[Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#trick-mode-live).
+Consistent-delay live services of IOP v4.3 are not part of this edition.
