@@ -206,13 +206,13 @@ def main() -> int:
     assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve(), released)
     problems = check(site)
     mentions = workspace_mentions(site)
-    if released is not None:                          # a release must not show them; a preview reports them
-        problems += mentions
-    elif mentions:
-        print("Workspace paths that must go before a release:\n" + "\n".join(f"  {m}" for m in mentions))
     print("\n".join(problems))
-    print(f"{len(list(site.rglob('*.html')))} pages in {site}; {len(problems)} broken link(s)")
-    return 1 if problems else 0
+    if mentions:
+        print(("Workspace paths, not allowed in a release:\n" if released is not None
+               else "Workspace paths that must go before a release:\n") + "\n".join(f"  {m}" for m in mentions))
+    print(f"{len(list(site.rglob('*.html')))} pages in {site}; {len(problems)} broken link(s); "
+          f"{len(mentions)} page(s) with workspace paths")
+    return 1 if problems or (released is not None and mentions) else 0
 
 
 if __name__ == "__main__":
