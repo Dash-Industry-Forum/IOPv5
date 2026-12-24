@@ -113,6 +113,11 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/dynamic-first-period-negative-start.mpd:
     errors:
     - P2_DYNAMIC_FIRST_PERIOD_START
+  specs/part02-core-cmaf/examples/per-rule/gap-free-early-terminated-period.mpd:
+    errors:
+    - P2_GAP_FREE_VIOLATION
+    warnings:
+    - P2_PERIOD_GAP
   specs/part02-core-cmaf/examples/per-rule/gap-free-positive.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/gap-free-timeline-gap.mpd:
     errors:
@@ -137,9 +142,18 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/init-template-variable.mpd:
     errors:
     - P2_INIT_TEMPLATE_VARIABLE
+  specs/part02-core-cmaf/examples/per-rule/last-period-duration-zero.mpd:
+    errors:
+    - P2_PERIOD_ZERO_DURATION
+  specs/part02-core-cmaf/examples/per-rule/last-period-mpd-duration-before-start.mpd:
+    errors:
+    - P2_MPD_DURATION_MISMATCH
   specs/part02-core-cmaf/examples/per-rule/mpd-duration-mismatch.mpd:
     errors:
     - P2_MPD_DURATION_MISMATCH
+  specs/part02-core-cmaf/examples/per-rule/period-early-terminated.mpd:
+    warnings:
+    - P2_PERIOD_GAP
   specs/part02-core-cmaf/examples/per-rule/period-overlap.mpd:
     errors:
     - P2_PERIOD_OVERLAP
@@ -183,6 +197,16 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/segment-timeline-multiple.mpd:
     errors:
     - P2_SEGMENT_TIMELINE_MULTIPLE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-before-period.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative-start.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-positive.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
   specs/part02-core-cmaf/examples/per-rule/simple-time-addressing.mpd:
     warnings:
     - P2_SIMPLE_TIME_ADDRESSING
@@ -209,6 +233,11 @@ validate_part2_core_cmaf_mpd.py:
     errors:
     - P2_EPTDELTA_WITH_TIMELINE
   specs/part02-core-cmaf/examples/per-rule/timeline-gap.mpd:
+    warnings:
+    - P2_TIMELINE_GAP
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-after-end.mpd:
+    errors:
+    - P2_UNNECESSARY_SEGMENT_REFERENCE
     warnings:
     - P2_TIMELINE_GAP
   specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-not-last.mpd:

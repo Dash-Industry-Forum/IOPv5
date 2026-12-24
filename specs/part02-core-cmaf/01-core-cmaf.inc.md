@@ -414,6 +414,15 @@ Period [[!MPEGDASH]]. The duration of a Period is specified either explicitly wi
 <code><b>Period</b>@duration</code> or implicitly by the start point of the next Period
 [[!MPEGDASH]].
 
+If the end of a Period, given by its start and its <code><b>Period</b>@duration</code>, is earlier
+than the <code><b>Period</b>@start</code> of the next Period, the Period is an <dfn export>early
+terminated Period</dfn> [[DASHIF-IOP43]]: the time span between the end of the Period and the
+start of the next Period belongs to no Period and has no media. Part 4 uses early terminated
+Periods when an encoder fails in a live service
+([Part 4, Encoder and segmenter failure](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-robust-encoder-failure)).
+Clients treat that time span like a signalled gap ([[#gap-client-behaviour]]). The end of a
+Period is never later than the start of the next Period, because Periods do not overlap.
+
 Periods are self-contained: a service <span class=modal-keyword>shall not</span> require a client to know the
 contents of another Period in order to correctly present a Period. Knowledge of
 the contents of different Periods <span class=modal-keyword>may</span> be used by a client to achieve seamless
@@ -591,7 +600,7 @@ In a dynamic presentation, the MPD <span class=modal-keyword>shall not</span> co
 
 Note: Simple addressing defines segment references only for the time span of the
 period, so it does not create unnecessary segment references in a static
-presentation.
+presentation, given the range of `@eptDelta` required in [[#simple-addressing]].
 
 ### Clock Drift ### {#no-clock-drift}
 
@@ -1114,8 +1123,17 @@ SegmentTimeline, and its presence only creates a possibility of conflicting data
 
 Updates to the MPD of a dynamic presentation <span class=modal-keyword>may</span> add `S` elements, remove expired `S`
 elements, increment <code><b>SegmentTemplate</b>@startNumber</code>, add `S@t` to the first `S`
-element or increase `S@r` of the last `S` element, but <span class=modal-keyword>shall not</span> otherwise modify
-existing `S` elements.
+element, increase `S@r` of the last `S` element, replace a negative `S@r` of the last `S`
+element by the non-negative value that describes the same Media Segments up to that point,
+and, where content is removed from the end of the presentation as permitted by
+[Part 4, Removing content from the MPD](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-mpd-remove-content),
+remove `S` elements or decrease `S@r` for the removed Media Segments, but <span class=modal-keyword>shall not</span>
+otherwise modify existing `S` elements.
+
+Note: Replacing a negative `S@r` by a non-negative value is needed to append an `S`
+element with another duration after an open-ended one. Part 4 permits the removal at the
+end only for Media Segments that start after the `EarliestRemovalPoint`, that is, that are
+not yet available to any client.
 
 A discontinuity between the end of one Media Segment and the `S@t` of the next `S`
 element signals a gap; gaps are permitted only as specified in [[#gap-handling]].
@@ -1184,6 +1202,16 @@ signal gaps.
 The `@eptDelta` attribute indicates the offset of the first Media Segment relative to
 the Period start point. The `@eptDelta` attribute <span class=modal-keyword>shall</span> be present if its
 value is not zero.
+
+The value of `@eptDelta` <span class=modal-keyword>shall</span> be greater than the negative of <code><b>SegmentTemplate</b>@duration</code> and not greater than 0, and the sum of `@presentationTimeOffset` and `@eptDelta` <span class=modal-keyword>shall not</span> be negative.
+
+Note: The first Media Segment then starts at or before the Period start point and ends
+after it. A positive `@eptDelta` would leave the start of the Period without a Media
+Segment, which simple addressing cannot signal as a gap ([[#signalled-gaps]]); a value of
+the negative of `@duration` or less would make the first segment reference an
+[=unnecessary segment reference=]; a negative sum would give the first Media Segment a
+negative start on the sample timeline, which no `S@t` can express
+([[#simple-to-explicit]]).
 
 Advisement: `@eptDelta` was added in the fourth edition of [[!MPEGDASH]]. Clients that
 do not support it can fail to begin or end the playback of Periods that use simple
@@ -1787,9 +1815,11 @@ gaps.
 ### Signalled Gaps ### {#signalled-gaps}
 
 A <dfn export>gap</dfn> is a time span within a Period for which a Representation has no
-segment reference. Periods are consecutive, so there are no gaps between Periods, and
-consecutive Media Segments contain consecutive media samples
-([[#segment-time-mapping]]), so a gap is always a gap in the segment references.
+segment reference. Periods follow each other on the MPD timeline; the only time span
+between two Periods that belongs to no Period is the one after an [=early terminated
+Period=] ([[#period-timing-general]]). Consecutive Media Segments contain consecutive media
+samples ([[#segment-time-mapping]]), so a gap within a Period is always a gap in the segment
+references.
 
 The segment references of a Representation <span class=modal-keyword>shall not</span> define overlapping Media Segments.
 
@@ -1844,6 +1874,8 @@ services whose Representations have no gaps. It is identified by the identifier
 An MPD that includes the identifier `http://dashif.org/guidelines/gap-free-v5` in <code><b>MPD</b>@profiles</code> <span class=modal-keyword>shall</span> conform to the gap-free constraint set.
 
 In an MPD that conforms to the gap-free constraint set, every Representation <span class=modal-keyword>shall</span> provide segment references for the entire time span of each Period that it is part of (in a dynamic presentation, for the time span required by [[#necessary-references-dynamic]]), without any gap.
+
+An MPD that conforms to the gap-free constraint set <span class=modal-keyword>shall not</span> contain an [=early terminated Period=].
 
 The other requirements of this part, including those on segment loss handling
 ([[#segment-loss-handling]]), apply unchanged. The constraint set corresponds to the

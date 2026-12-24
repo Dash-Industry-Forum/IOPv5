@@ -79,6 +79,15 @@ files:
   specs/part02-core-cmaf/examples/per-rule/utctiming-missing.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/utctiming-scheme-ntp.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/xsduration-month.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-positive.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-before-period.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/period-early-terminated.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/gap-free-early-terminated-period.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/last-period-duration-zero.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/last-period-mpd-duration-before-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-after-end.mpd: valid
   specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
   specs/part02-core-cmaf/examples/valid-dynamic-multiperiod.mpd: valid
   specs/part02-core-cmaf/examples/valid-indexed.mpd: valid

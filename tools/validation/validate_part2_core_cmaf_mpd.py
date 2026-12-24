@@ -28,6 +28,7 @@ REQUIREMENTS = {
     "P2_PERIOD_MISSING": ("P2-R004",),
     "P2_PERIOD_ZERO_DURATION": ("P2-R010",),
     "P2_PERIOD_OVERLAP": (),  # Periods are consecutive (ISO/IEC 23009-1)
+    "P2_PERIOD_GAP": (),  # WARNING: an early terminated Period (IOP v4.3; permitted, like a signalled gap)
     "P2_STATIC_FIRST_PERIOD_START": ("P2-R012",),
     "P2_STATIC_LAST_PERIOD_DURATION": ("P2-R012",),
     "P2_STATIC_AVAILABILITY_ATTRIBUTE": ("P2-R170",),
@@ -64,11 +65,12 @@ REQUIREMENTS = {
     "P2_TIMELINE_EMPTY": ("P2-R045",),
     "P2_TIMELINE_GAP": ("P2-R198",),  # WARNING: a gap signalled between S elements (permitted)
     "P2_TIMELINE_OVERLAP": ("P2-R160",),
-    "P2_GAP_FREE_VIOLATION": ("P2-R202", "P2-R203"),
+    "P2_GAP_FREE_VIOLATION": ("P2-R202", "P2-R203", "P2-R210"),
     "P2_TIMELINE_WITH_DURATION": (),  # Timing Model: SegmentTemplate@duration is not present
     "P2_S_N_PRESENT": ("P2-R142",),
     "P2_S_R_NEGATIVE_NOT_LAST": ("P2-R141",),
     "P2_EPTDELTA_WITH_TIMELINE": ("P2-R143",),
+    "P2_EPTDELTA_OUT_OF_RANGE": ("P2-R209",),
     "P2_INDEXED_BASEURL_MISSING": ("P2-R037",),
     "P2_INDEXED_INDEXRANGE_MISSING": ("P2-R038",),
     "P2_INDEXED_INIT_SOURCEURL": ("P2-R041",),
@@ -550,7 +552,24 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         dur = parse_duration_seconds(periods[i].get("duration"))
         if starts[i + 1] < starts[i] or (dur is not None and starts[i] + dur > starts[i + 1] + 0.001):
             add("ERROR", "P2_PERIOD_OVERLAP", f"Period[{i + 1}] overlaps Period[{i + 2}].")
-    if mpd_duration is not None and starts[-1] is not None and id(periods[-1]) in period_duration:
+        elif dur is not None and periods[i + 1].get("start") and starts[i] + dur < starts[i + 1] - 0.001:
+            add("WARNING", "P2_PERIOD_GAP",
+                f"Period[{i + 1}] ends at {starts[i] + dur:g}s, before Period[{i + 2}]@start ({starts[i + 1]:g}s): "
+                "an early terminated Period.")
+            if gap_free:
+                add("ERROR", "P2_GAP_FREE_VIOLATION",
+                    f"Period[{i + 1}] is an early terminated Period in an MPD that declares the gap-free constraint set.")
+    last_derived = periods[-1].get("duration") is None and id(periods[-1]) in period_duration
+    if last_derived and period_duration[id(periods[-1])] <= 0:
+        derived = period_duration[id(periods[-1])]
+        if abs(derived) <= 0.001:
+            add("ERROR", "P2_PERIOD_ZERO_DURATION",
+                f"Period[{len(periods)}] has a duration of zero (MPD@mediaPresentationDuration equals its start).")
+        else:
+            add("ERROR", "P2_MPD_DURATION_MISMATCH",
+                f"MPD@mediaPresentationDuration ({mpd_duration:g}s) is before the start of the last Period "
+                f"({starts[-1]:g}s).")
+    elif mpd_duration is not None and starts[-1] is not None and id(periods[-1]) in period_duration:
         end = starts[-1] + period_duration[id(periods[-1])]
         if abs(end - mpd_duration) > 0.001:
             add("ERROR", "P2_MPD_DURATION_MISMATCH",
@@ -653,6 +672,13 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                 add("ERROR", "P2_SEGMENT_DURATION_EXCEEDS_MAX",
                     f"{label}: SegmentTemplate@duration ({int(duration) / scale:g}s) exceeds MPD@maxSegmentDuration "
                     f"({max_segment:g}s).")
+            ept = as_int(chain.attr("SegmentTemplate", "eptDelta"))
+            if ept is not None and validate_positive_int(duration) and (
+                    ept > 0 or ept <= -int(duration) or (pto or 0) + ept < 0):
+                add("ERROR", "P2_EPTDELTA_OUT_OF_RANGE",
+                    f"{label}: SegmentTemplate@eptDelta={ept} shall be greater than -@duration ({-int(duration)}) and "
+                    f"not greater than 0, and @presentationTimeOffset + @eptDelta ({(pto or 0) + ept}) shall not be "
+                    "negative.")
             if media and TIME_VARIABLE.search(media) and not NUMBER_VARIABLE.search(media):
                 add("WARNING", "P2_SIMPLE_TIME_ADDRESSING",
                     f"{label}: simple addressing should use $Number$ rather than $Time$.")
@@ -690,6 +716,11 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             if scale and max_segment is not None and d / scale > max_segment + 1e-9:
                 add("ERROR", "P2_SEGMENT_DURATION_EXCEEDS_MAX",
                     f"{label}: S[{i + 1}]@d ({d / scale:g}s) exceeds MPD@maxSegmentDuration ({max_segment:g}s).")
+            if (not is_dynamic and scale and id(period) in period_duration and r < 0 and d
+                    and ((t or 0) - (pto or 0)) / scale >= period_duration[id(period)]):
+                add("ERROR", "P2_UNNECESSARY_SEGMENT_REFERENCE",
+                    f"{label}: S[{i + 1}] with a negative @r starts at or after the Period end and references only "
+                    "Media Segments outside the Period.")
             if (not is_dynamic and scale and id(period) in period_duration and r >= 0):
                 first_start = ((t or 0) - (pto or 0)) / scale  # Media Segments of one S are consecutive
                 last_start = first_start + r * d / scale
