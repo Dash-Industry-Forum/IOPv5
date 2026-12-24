@@ -15,7 +15,7 @@
     </AdaptationSet>
     <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en">
       <InbandEventStream schemeIdUri="urn:mpeg:dash:event:2012" value="1"/>
-      <ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-07-22T10:00:00.000Z" presentationTime="0">
+      <ProducerReferenceTime id="1" type="encoder" wallClockTime="2026-07-22T10:00:00.000Z" presentationTime="0">
         <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/?iso&amp;ms"/>
       </ProducerReferenceTime>
       <SegmentTemplate timescale="48000" duration="48000" startNumber="1" media="audio/$Number$.m4s" initialization="audio/init.mp4"/>

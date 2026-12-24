@@ -12,11 +12,16 @@ requirement name their basis instead (OTHER_BASIS): a constraint of the MPD sche
 SegmentTemplate and SegmentBase attributes are inherited from Period to Adaptation Set
 to Representation, the lower level winning, as in ISO/IEC 23009-1.
 
-Not checked yet, because they depend on open decisions: the UTCTiming rules (presence
-"should" in the live clause, "shall" in the low-latency clause, and the list of schemes;
-Part 2 decision D-P2-02) beyond the existing warning, @availabilityTimeComplete (D-P2-01),
-and @availabilityTimeOffset or @availabilityTimeComplete on Representation level (Part 4
-question P1).
+Editor's candidate 0.5 (2026-12-24): UTCTiming is mandatory (P4-R063, D-P2-02); the
+availability attributes have the same effective value for every Representation (P4-R020);
+ProducerReferenceTime may be on the Adaptation Set or on every Representation with the same
+mapping (P4-R094, D-T-01); ServiceDescription may be on MPD or Period level (P4-R249).
+
+The effective @availabilityTimeOffset of a Representation is computed here as the value of the
+segment information in effect (lowest level wins) plus the values of the BaseURL elements of the
+MPD, Period, Adaptation Set and Representation levels (the reading of the DASH-IF Timing Model).
+Part 2 is to state the rule (docs/editor-candidate/handoff-p4-to-p2.md, H-1); the comparison of
+P4-R020 does not depend on it, because it compares the signalled values level by level.
 
 The low-latency checks apply when MPD@profiles contains the low-latency profile
 identifier.
@@ -42,9 +47,23 @@ REQUIREMENTS = {
     "P4_AVAILABILITY_START_TIME_MISSING": ("P4-R015",),
     "P4_PUBLISH_TIME_MISSING": ("P4-R016",),
     "P4_MINIMUM_UPDATE_PERIOD_MISSING": ("P4-R017",),
-    "P4_FIRST_PERIOD_START_NEGATIVE": ("P4-R004",),
     "P4_UTC_TIMING_MISSING": ("P4-R063",),
-    "P4_LL_SERVICE_DESCRIPTION_MISSING": ("P4-R075",),
+    "P4_AVAILABILITY_WINDOW_DIFFERS": ("P4-R020",),
+    "P4_AVAILABILITY_ON_REPRESENTATION": ("P4-R020",),
+    "P4_SUGGESTED_PRESENTATION_DELAY_TOO_LARGE": ("P4-R182",),
+    "P4_ADAPTATION_SET_ID_MISSING": ("P4-R191",),
+    "P4_LL_SERVICE_DESCRIPTION_MISSING": ("P4-R075", "P4-R249"),
+    "P4_LL_SERVICE_DESCRIPTION_ON_PERIOD": ("P4-R250",),
+    "P4_LL_SERVICE_DESCRIPTION_ID_MISSING": ("P4-R250",),
+    "P4_LL_LATENCY_REFERENCE_UNKNOWN": ("P4-R251",),
+    "P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION": ("P4-R094",),
+    "P4_LL_PRFT_MAPPING_DIFFERS": ("P4-R094",),
+    "P4_LL_PRFT_MAPPING_CONFLICT": ("P4-R256",),
+    "P4_LL_PRFT_ID_NOT_UNIQUE": ("P4-R253",),
+    "P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT": ("P4-R254",),
+    "P4_LL_CHUNKED_ATO_INVALID": ("P4-R260",),
+    "P4_LL_CHUNKED_ATC_NOT_FALSE": ("P4-R261",),
+    "P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET": ("P4-R262",),
     "P4_LL_LATENCY_TARGET_MISSING": ("P4-R077",),
     "P4_LL_PLAYBACK_RATE_EMPTY": ("P4-R081",),
     "P4_LL_LEAP_SECOND_INFORMATION_MISSING": ("P4-R084",),
@@ -68,6 +87,7 @@ SCHEMA = "MPD schema"
 PLAUSIBILITY = "validator check, not a Part 4 requirement"
 OTHER_BASIS = {
     "P4_PERIOD_MISSING": SCHEMA,
+    "P4_FIRST_PERIOD_START_NEGATIVE": "Part 2 #first-last-period-timing (Part 4 refers to it)",
     "P4_AVAILABILITY_TIME_OFFSET_INVALID": SCHEMA,
     "P4_LATENCY_TARGET_INVALID": SCHEMA,
     "P4_ADAPTATION_SET_MISSING": PLAUSIBILITY,
@@ -75,6 +95,10 @@ OTHER_BASIS = {
     "P4_SEGMENT_TIMING_MISSING": PLAUSIBILITY,
 }
 
+DATE_TIME_TZ = re.compile(r"^-?\d{4,}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
+DURATION = re.compile(r"^P(?:(\d+(?:\.\d+)?)Y)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)D)?"
+                      r"(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$")
+PRFT_TOLERANCE = 0.002  # seconds; working value of decision D-T-03, not a Part 4 requirement
 NUMBER_ID = re.compile(r"\$Number(%0\d+d)?\$")
 TIME_ID = re.compile(r"\$Time(%0\d+d)?\$")
 
@@ -208,6 +232,62 @@ def is_chunked(root: ET.Element, period: ET.Element, adaptation_set: ET.Element)
                for e in scope)
 
 
+def seconds(value: str | None) -> float | None:
+    """An xs:duration without years and months in seconds."""
+    m = DURATION.match((value or "").strip())
+    if not m or m.group(1) or m.group(2):
+        return None
+    d, h, mi, sec = (float(x) if x else 0.0 for x in m.groups()[2:])
+    return ((d * 24 + h) * 60 + mi) * 60 + sec
+
+
+def availability_signalling(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
+                            representation: ET.Element | None) -> tuple:
+    """The availability attributes that apply to a Representation, level by level."""
+    out = []
+    for level in [root, *levels(period, adaptation_set, representation)]:
+        for name in (*SEGMENT_INFO, "BaseURL"):
+            for element in children(level, name)[:1]:
+                for attribute in ("availabilityTimeOffset", "availabilityTimeComplete"):
+                    if element.get(attribute) is not None:
+                        out.append((local_name(level.tag), name, attribute, element.get(attribute)))
+    return tuple(out)
+
+
+def effective_availability(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
+                           representation: ET.Element | None) -> tuple[float, str | None]:
+    """Effective @availabilityTimeOffset (segment information in effect plus BaseURL values) and
+    effective @availabilityTimeComplete (lowest level wins)."""
+    ato = number(template_value(period, adaptation_set, representation, "availabilityTimeOffset", SEGMENT_INFO)) or 0.0
+    atc = None
+    for level in [root, *levels(period, adaptation_set, representation)]:
+        for base in children(level, "BaseURL")[:1]:
+            ato += number(base.get("availabilityTimeOffset")) or 0.0
+            atc = base.get("availabilityTimeComplete", atc)
+        for name in SEGMENT_INFO:
+            for element in children(level, name):
+                atc = element.get("availabilityTimeComplete", atc)
+    return ato, atc
+
+
+def prft_offset(prft: ET.Element, timescale: float) -> float | None:
+    """Offset of a ProducerReferenceTime mapping in seconds: wall clock minus presentation time (D-T-03)."""
+    from datetime import datetime
+    text = (prft.get("wallClockTime") or "").strip()
+    presentation = number(prft.get("presentationTime"))
+    if not DATE_TIME_TZ.match(text) or presentation is None:
+        return None
+    text = text.replace("Z", "+00:00")
+    if "." in text:
+        head, rest = text.split(".", 1)
+        digits = "".join(ch for ch in rest if ch.isdigit())
+        text = head + "." + (digits[:6].ljust(6, "0")) + rest[len(digits):]
+    try:
+        return datetime.fromisoformat(text).timestamp() - presentation / timescale
+    except ValueError:
+        return None
+
+
 def is_negative_duration(value: str | None) -> bool:
     return bool(value) and value.strip().startswith("-")
 
@@ -218,10 +298,21 @@ def descriptor_key(element: ET.Element) -> tuple[str, str]:
 
 def validate_low_latency(root: ET.Element) -> list[Finding]:
     findings: list[Finding] = []
+    periods = children(root, "Period")
     descriptions = children(root, "ServiceDescription")
-    if not descriptions:
+    period_descriptions = [d for period in periods for d in children(period, "ServiceDescription")]
+    if not descriptions and (not periods or any(not children(period, "ServiceDescription") for period in periods)):
         findings.append(finding("ERROR", "P4_LL_SERVICE_DESCRIPTION_MISSING",
-                                "A low-latency MPD shall contain at least one ServiceDescription element."))
+                                "A low-latency MPD shall contain a ServiceDescription element on MPD level, "
+                                "or in every Period."))
+    elif not descriptions:
+        findings.append(finding("WARNING", "P4_LL_SERVICE_DESCRIPTION_ON_PERIOD",
+                                "The ServiceDescription should be a child of the MPD element."))
+    descriptions = descriptions + period_descriptions
+    for description in descriptions:
+        if description.get("id") is None:
+            findings.append(finding("WARNING", "P4_LL_SERVICE_DESCRIPTION_ID_MISSING",
+                                    "ServiceDescription@id should be present."))
     target_ms = None
     for description in descriptions:
         latencies = children(description, "Latency")
@@ -249,6 +340,18 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
             findings.append(finding("ERROR", "P4_LL_MPD_VALIDITY_EVENT_VALUE",
                                     f"InbandEventStream {MPD_VALIDITY_SCHEME}@value shall be 1, not {stream.get('value')!r}."))
 
+    all_prfts = descendants(root, "ProducerReferenceTime")
+    prft_ids = [p.get("id") for p in all_prfts]
+    for duplicate in sorted({i for i in prft_ids if i is not None and prft_ids.count(i) > 1}):
+        findings.append(finding("ERROR", "P4_LL_PRFT_ID_NOT_UNIQUE",
+                                f"ProducerReferenceTime@id {duplicate!r} shall be unique within the MPD."))
+    for description in descriptions:
+        for latency in children(description, "Latency"):
+            reference = latency.get("referenceId")
+            if reference is not None and reference not in prft_ids:
+                findings.append(finding("ERROR", "P4_LL_LATENCY_REFERENCE_UNKNOWN",
+                                        f"Latency@referenceId {reference!r} shall be the @id of a ProducerReferenceTime element."))
+
     mpd_clocks = {descriptor_key(u) for u in children(root, "UTCTiming")}
     prft_clocks: set[tuple[tuple[str, str], ...]] = set()
     media_types: dict[str, bool] = {}
@@ -256,10 +359,40 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
         for index, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
             label = f"Period {period.get('id') or '?'} AdaptationSet[{index}]"
             media = adaptation_set.get("contentType") or (adaptation_set.get("mimeType") or "").split("/")[0] or "?"
-            prfts = children(adaptation_set, "ProducerReferenceTime")
-            media_types[media] = media_types.get(media, False) or bool(prfts)
-            if not prfts:
+            representations = children(adaptation_set, "Representation")
+            as_prfts = children(adaptation_set, "ProducerReferenceTime")
+            rep_prfts = {id(r): children(r, "ProducerReferenceTime") for r in representations}
+            on_every = bool(representations) and all(rep_prfts[id(r)] for r in representations)
+            if not as_prfts and any(rep_prfts.values()) and not on_every:
+                findings.append(finding("ERROR", "P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION",
+                                        f"{label}: ProducerReferenceTime shall be on the Adaptation Set or on every "
+                                        f"Representation."))
+            is_ll = bool(as_prfts) or on_every
+            media_types[media] = media_types.get(media, False) or is_ll
+            if not is_ll:
                 continue  # not a Low-Latency Adaptation Set; R089 is checked per media type below
+            # D-T-01/01a: per @type, the mappings of all Representations agree, and agree with the Adaptation Set.
+            for prft_type in sorted({p.get("type") or "encoder" for p in as_prfts + sum(rep_prfts.values(), [])}):
+                as_offsets = []
+                for prft in as_prfts:
+                    if (prft.get("type") or "encoder") == prft_type:
+                        ts = number(template_value(period, adaptation_set, None, "timescale", SEGMENT_INFO)) or 1.0
+                        as_offsets.append(prft_offset(prft, ts))
+                rep_offsets = []
+                for r in representations:
+                    ts = number(template_value(period, adaptation_set, r, "timescale", SEGMENT_INFO)) or 1.0
+                    rep_offsets += [prft_offset(p, ts) for p in rep_prfts[id(r)] if (p.get("type") or "encoder") == prft_type]
+                rep_offsets = [o for o in rep_offsets if o is not None]
+                as_offsets = [o for o in as_offsets if o is not None]
+                if rep_offsets and max(rep_offsets) - min(rep_offsets) > PRFT_TOLERANCE and not as_prfts:
+                    findings.append(finding("ERROR", "P4_LL_PRFT_MAPPING_DIFFERS",
+                                            f"{label}: the Representation-level ProducerReferenceTime elements of @type "
+                                            f"{prft_type} shall describe the same mapping."))
+                if as_offsets and rep_offsets and max(abs(a - b) for a in as_offsets for b in rep_offsets) > PRFT_TOLERANCE:
+                    findings.append(finding("ERROR", "P4_LL_PRFT_MAPPING_CONFLICT",
+                                            f"{label}: Adaptation Set and Representation ProducerReferenceTime of @type "
+                                            f"{prft_type} shall describe the same mapping."))
+            prfts = as_prfts or sum(rep_prfts.values(), [])
             for prft in prfts:
                 prft_label = f"{label}/ProducerReferenceTime@id={prft.get('id')}"
                 if prft.get("type") not in (None, "encoder", "captured"):
@@ -274,15 +407,20 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
                 if prft.get("wallClockTime") is None:
                     findings.append(finding("ERROR", "P4_LL_PRFT_WALL_CLOCK_TIME_MISSING",
                                             f"{prft_label}@wallClockTime shall be present."))
+                elif not DATE_TIME_TZ.match(prft.get("wallClockTime").strip()):
+                    findings.append(finding("ERROR", "P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT",
+                                            f"{prft_label}@wallClockTime shall be an xs:dateTime with a time zone, "
+                                            f"not {prft.get('wallClockTime')!r}."))
+                owners = [r for r in representations if prft in rep_prfts[id(r)]] or representations_or_none(adaptation_set)
                 offsets = sorted({number(template_value(period, adaptation_set, r, "presentationTimeOffset",
                                                         ("SegmentTemplate", "SegmentBase", "SegmentList")) or "0")
-                                  for r in representations_or_none(adaptation_set)})
+                                  for r in owners})
                 # @presentationTime is required by the schema; its absence is a schema finding.
                 if prft.get("presentationTime") is not None and \
                         any(number(prft.get("presentationTime")) != pto for pto in offsets):
                     shown = ", ".join(f"{pto:g}" for pto in offsets if pto is not None)
-                    findings.append(finding("ERROR", "P4_LL_PRFT_PRESENTATION_TIME",
-                                            f"{prft_label}@presentationTime shall be @presentationTimeOffset ({shown}), "
+                    findings.append(finding("WARNING", "P4_LL_PRFT_PRESENTATION_TIME",
+                                            f"{prft_label}@presentationTime should be @presentationTimeOffset ({shown}), "
                                             f"not {prft.get('presentationTime')}."))
             if not addressing_ok(period, adaptation_set):
                 findings.append(finding("ERROR", "P4_LL_ADDRESSING",
@@ -301,7 +439,29 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
                     findings.append(finding("WARNING", "P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED",
                                             f"{label}: Segment duration {longest:g} s should not exceed 30% of the target latency ({target:g} s)."))
             else:
-                representations = children(adaptation_set, "Representation")
+                effective = [effective_availability(root, period, adaptation_set, r)
+                             for r in representations_or_none(adaptation_set)]
+                for ato, atc in effective:
+                    if not (0 < ato < longest) or longest - ato >= target:
+                        findings.append(finding("ERROR", "P4_LL_CHUNKED_ATO_INVALID",
+                                                f"{label}: the effective @availabilityTimeOffset {ato:g} s shall be greater than 0, "
+                                                f"smaller than the maximum Segment duration ({longest:g} s), and the maximum Segment "
+                                                f"duration minus it shall be smaller than the target latency ({target:g} s)."))
+                        break
+                for ato, atc in effective:
+                    if atc not in ("false", "0"):
+                        findings.append(finding("ERROR", "P4_LL_CHUNKED_ATC_NOT_FALSE",
+                                                f"{label}: the effective @availabilityTimeComplete shall be false, not {atc or 'absent'}."))
+                        break
+                signalled = [e for name in (*SEGMENT_INFO, "BaseURL")
+                             for e in children(root, name) + children(period, name) + descendants(adaptation_set, name)
+                             if e.get("availabilityTimeOffset") is not None or e.get("availabilityTimeComplete") is not None]
+                on_as = [e for e in children(adaptation_set, "SegmentTemplate")
+                         if e.get("availabilityTimeOffset") is not None and e.get("availabilityTimeComplete") is not None]
+                if not on_as or len(signalled) > 1:
+                    findings.append(finding("WARNING", "P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET",
+                                            f"{label}: @availabilityTimeOffset and @availabilityTimeComplete should be signalled "
+                                            f"once, on the SegmentTemplate of the Adaptation Set."))
                 if any(not descendants(r, "Resync") for r in representations) and not children(adaptation_set, "Resync"):
                     findings.append(finding("WARNING", "P4_LL_CHUNKED_RESYNC_MISSING",
                                             f"{label}: a Resync element should be assigned to each Representation."))
@@ -359,7 +519,13 @@ def validate_mpd(path: Path) -> list[Finding]:
                                 "(no MPD@mediaPresentationDuration and no @duration of the last Period)."))
 
     if not children(root, "UTCTiming"):
-        findings.append(finding("WARNING", "P4_UTC_TIMING_MISSING", "A live MPD should contain at least one UTCTiming element."))
+        findings.append(finding("ERROR", "P4_UTC_TIMING_MISSING", "A live MPD shall contain at least one UTCTiming element."))
+
+    spd, tsbd = seconds(root.get("suggestedPresentationDelay")), seconds(root.get("timeShiftBufferDepth"))
+    if spd is not None and tsbd is not None and spd >= tsbd:
+        findings.append(finding("ERROR", "P4_SUGGESTED_PRESENTATION_DELAY_TOO_LARGE",
+                                f"MPD@suggestedPresentationDelay ({spd:g} s) shall not result in an effective time shift "
+                                f"buffer of zero or negative duration (MPD@timeShiftBufferDepth {tsbd:g} s)."))
 
     if not periods:
         findings.append(finding("ERROR", "P4_PERIOD_MISSING", "At least one Period shall be present."))
@@ -374,6 +540,20 @@ def validate_mpd(path: Path) -> list[Finding]:
 
     for as_index, adaptation_set in enumerate(adaptation_sets, 1):
         label = f"AdaptationSet[{as_index}]"
+        if root.get("minimumUpdatePeriod") is not None and adaptation_set.get("id") is None:
+            findings.append(finding("ERROR", "P4_ADAPTATION_SET_ID_MISSING",
+                                    f"{label}: AdaptationSet@id shall be present in an MPD that is updated."))
+        period = period_of[id(adaptation_set)]
+        signalling = {availability_signalling(root, period, adaptation_set, r)
+                      for r in representations_or_none(adaptation_set)}
+        if len({effective_availability(root, period, adaptation_set, r)
+                for r in representations_or_none(adaptation_set)}) > 1:
+            findings.append(finding("ERROR", "P4_AVAILABILITY_WINDOW_DIFFERS",
+                                    f"{label}: @availabilityTimeOffset and @availabilityTimeComplete shall have the same "
+                                    f"effective value for every Representation."))
+        elif any(level == "Representation" for entry in signalling for (level, *_rest) in entry):
+            findings.append(finding("WARNING", "P4_AVAILABILITY_ON_REPRESENTATION",
+                                    f"{label}: the availability attributes should be signalled on Adaptation Set level or above."))
         if not adaptation_set.get("mimeType") and not adaptation_set.get("contentType"):
             findings.append(finding("WARNING", "P4_AS_TYPE_MISSING", f"{label} has neither @mimeType nor @contentType."))
         if not has_segment_timing(period_of[id(adaptation_set)], adaptation_set):
