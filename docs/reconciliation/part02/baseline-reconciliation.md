@@ -24,10 +24,10 @@ below comes from an accepted proposal, from an editor direction, or from an edit
 | — by proposal PC-P2-05 (accepted, editor direction C) | 7 |
 | — by proposal PC-P2-06 (accepted, editor direction C) | 27 |
 | — by proposal PC-P2-08 (accepted, editor direction A) | 2 |
-| New records since the baseline | 69 |
-| — active, each from a proposal or an editor direction | 66 |
+| New records since the baseline | 72 |
+| — active, each from a proposal or an editor direction | 69 |
 | — retired again | 3 |
-| **Active requirements** (77 + 66) | **143** |
+| **Active requirements** (77 + 69) | **146** |
 | Retired identifiers now | 62 |
 
 The maturity report (`docs/reconciliation/maturity-parts-2-3-11-12-13.md`) counted 139 sentences in
@@ -56,9 +56,10 @@ extractor): P2-R134.
 | Editor direction A | P2-R005, P2-R007, P2-R029, P2-R051, P2-R116 | P2-R161, P2-R162, P2-R163, P2-R164, P2-R192, P2-R193, P2-R205 |
 | Editor direction B | P2-R188 | P2-R184, P2-R185, P2-R186, P2-R187, P2-R189, P2-R190, P2-R191, P2-R194, P2-R195 |
 | Editor direction C | P2-R158 | P2-R197, P2-R198, P2-R199, P2-R200, P2-R201, P2-R202, P2-R203, P2-R204 |
-| Editor direction D | P2-R132 | P2-R166, P2-R167, P2-R168, P2-R169, P2-R170, P2-R171, P2-R172, P2-R173, P2-R174 |
+| Editor direction D | P2-R132 | P2-R166, P2-R167, P2-R168, P2-R169, P2-R170, P2-R171, P2-R172, P2-R173, P2-R174, P2-R206 |
 | Editor direction E | — | P2-R175, P2-R176, P2-R177, P2-R178, P2-R179, P2-R180, P2-R181, P2-R182, P2-R183 |
 | Editor direction F | — | P2-R196 |
+| Editor direction G | — | P2-R207, P2-R208 |
 
 ## Reclassification of the baseline sentences
 
@@ -249,14 +250,14 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R166 | active | tm | Editor direction D: Timing Model availability rule (client permission). |
 | P2-R167 | active | tm | Editor direction D: Timing Model availability rule. |
 | P2-R168 | active | tm | Editor direction D: Timing Model robustness rule. |
-| P2-R169 | active | tm | Editor direction D: Timing Model statement 41 (no availability attributes on Representation level); validator P2_AVAILAB |
+| P2-R169 | active | ed | Editor directions D and E, Part 2/4 reconciliation (2026-12-24): same effective values for every Representation of an Ad |
 | P2-R170 | active | ed | Editor direction D (2026-12-24): availability attributes have no use in a static MPD; validator P2_STATIC_AVAILABILITY_A |
 | P2-R171 | active | ed | Editor direction D (2026-12-24), issue #41 option (iii): one @availabilityTimeOffset per path, so the MPEG-DASH addition |
 | P2-R172 | active | ed | Editor direction D (2026-12-24), D-P2-01: @availabilityTimeComplete only together with @availabilityTimeOffset on the sa |
 | P2-R173 | active | ed | Editor direction D (2026-12-24), D-P2-01: false only with a positive finite effective offset (chunked availability). Val |
 | P2-R174 | active | ed | Editor direction D (2026-12-24): true is the MPEG-DASH default. Validator P2_AVAILABILITY_TIME_COMPLETE_TRUE (warning). |
-| P2-R175 | active | ed | Editor direction E (2026-12-24), D-T-01 option 1 (register I-3): AS level or every Representation with the same mapping. |
-| P2-R176 | active | ed | Editor direction E (2026-12-24), D-T-01a option C: no conflicting same-@type mappings. Validator P2_PRFT_MAPPING_DIFFERS |
+| P2-R175 | active | ed | Editor direction E (2026-12-24), D-T-01 option 1 (register I-3): AS level or every Representation with the same mapping; |
+| P2-R176 | active | ed | Editor direction E (2026-12-24), D-T-01a option C: no conflicting same-@type mappings; replaces Part 4 P4-R256 (retired) |
 | P2-R177 | active | ed | Editor direction E (2026-12-24), D-T-02 option B: at most one PRFT per @type and level, so the box linkage is unique. Va |
 | P2-R178 | active | ed | Editor direction E (2026-12-24), D-T-02: @id unique in the MPD (Conformance Software). Validator P2_PRFT_ID_DUPLICATE. |
 | P2-R179 | active | ed | Editor direction E (2026-12-24), D-T-06 option A: @wallClockTime as xs:dateTime with a time zone (UTC instant). Validato |
@@ -268,7 +269,7 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R185 | active | ed | Editor direction B (2026-12-24), open point of D-P2-07: later-edition features not used unless another part permits them |
 | P2-R186 | active | ed | Editor direction B (2026-12-24): one kind of segment information per Representation. Validator P2_SEGMENT_INFO_MIXED. |
 | P2-R187 | active | ed | Editor direction B (2026-12-24): one SegmentTimeline per Representation. Validator P2_SEGMENT_TIMELINE_MULTIPLE. |
-| P2-R188 | retired | ed | Retired: Part 4 uses $Time$ and $Number$ together (r8). |
+| P2-R188 | retired | ed | Retired: the rule on combining $Time$ and $Number$ is withdrawn; whether ISO/IEC 23009-1 permits both identifiers in one |
 | P2-R189 | active | dash | Editor direction B (2026-12-24): restates the ISO/IEC 23009-1 rule for @initialization templates (text not checked). Val |
 | P2-R190 | active | ed | Editor direction B (2026-12-24): $Time$ with simple addressing depends on @eptDelta (Timing Model) and on client roundin |
 | P2-R191 | active | dash | Editor direction B (2026-12-24): restates the meaning of MPD@maxSegmentDuration (text not checked). Validator P2_SEGMENT |
@@ -286,3 +287,6 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R203 | active | ed | Editor direction C (2026-12-24): the Timing Model coverage rule without the gap exception. Validator P2_GAP_FREE_VIOLATI |
 | P2-R204 | active | ed | Editor direction C (2026-12-24): missing media handled like a signalled gap after retry and BaseURL fallback (IOP v4.3 r |
 | P2-R205 | active | ed | Editor direction A (2026-12-24): ContentComponent exclusion stated once for all addressing modes (Part 13 review). Valid |
+| P2-R206 | active | ed | Editor directions D and E, Part 2/4 reconciliation (2026-12-24): Adaptation Set level or above recommended (Timing Model |
+| P2-R207 | active | v43 | Editor direction G (robustness and failure handling; IOP v4.3 restored), Part 2/4 reconciliation (2026-12-24): IOP v4.3  |
+| P2-R208 | active | v43 | Editor direction G (robustness and failure handling; IOP v4.3 restored), Part 2/4 reconciliation (2026-12-24): IOP v4.3  |
