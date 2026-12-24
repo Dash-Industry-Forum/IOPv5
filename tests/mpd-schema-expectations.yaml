@@ -57,28 +57,8 @@ files:
   specs/part02-core-cmaf/examples/valid-indexed.mpd: valid
   specs/part02-core-cmaf/examples/valid-low-latency-chunked.mpd: valid
   specs/part02-core-cmaf/examples/valid-static-explicit.mpd: valid
-  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
-  specs/part03-on-demand/examples/invalid-on-demand.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; MPD@minBufferTime missing; AdaptationSet@id='v1' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@minBufferTime
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part03-on-demand/examples/valid-on-demand.mpd:
-    schema: invalid
-    class: defect
-    reason: "AdaptationSet@id='v1' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd:
-    schema: invalid
-    class: defect
-    reason: "AdaptationSet@id='v1' is not xs:unsignedInt; AdaptationSet@id='a1' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
   specs/part03-on-demand/examples/invalid-on-demand.mpd: valid
+  specs/part03-on-demand/examples/valid-on-demand.mpd: valid
   specs/part03-on-demand/examples/per-rule/first-period-start-not-zero.mpd: valid
   specs/part03-on-demand/examples/per-rule/last-period-duration-missing.mpd: valid
   specs/part03-on-demand/examples/per-rule/live-structure-dynamic-attribute.mpd: valid
@@ -99,7 +79,6 @@ files:
   specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: valid
-  specs/part03-on-demand/examples/valid-on-demand.mpd: valid
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid
     class: intentional
@@ -129,8 +108,6 @@ files:
   specs/part04-live-low-latency/examples/valid-live.mpd: valid
   specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: valid
   specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: valid
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 ServiceDescription@id
-  specs/part04-live-low-latency/examples/valid-live.mpd: valid
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     schema: invalid
     class: intentional
