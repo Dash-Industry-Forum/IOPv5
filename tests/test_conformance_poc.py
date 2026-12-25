@@ -346,12 +346,13 @@ class MediaVectors(unittest.TestCase):
             d, ds = pc.sha256_bytes(mpd), pc.sha256_bytes(b"seg")
             (vec / "SHA256SUMS").write_text(f"{d}  v1/manifest.mpd\n{ds}  v1/s.m4s\n", encoding="utf-8")
             head = "id\tport\tpath\tseg\tmodules\ttype\tkind\tsha256\n"
-            (src / "tools" / "vectors-media.tsv").write_text(head + f'C10M__v1\t9010\tv1/manifest.mpd\t1\t"IOP MPD"\tstatic\tlive\t{d}\n',
+            (src / "tools" / "vectors-media.tsv").write_text(head + f'C10M__v1\t9010\tv1/manifest.mpd\t1\t"IOP MPD" "Low Latency MPD"\tstatic\tlive\t{d}\n',
                                                             encoding="utf-8")
             rows = pc.media_vectors(src, "c10")
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["vector_id"], "c10:C10M__v1")
             self.assertEqual(rows[0]["sha256"], d)
+            self.assertEqual(rows[0]["modules"], "IOP MPD; Low Latency MPD")  # shell-quoted run-list field
             self.assertEqual(rows[0]["media_sha256"], pc.sha256_bytes(f"{d}  v1/manifest.mpd\n{ds}  v1/s.m4s\n".encode()))
             (vec / "v1" / "manifest.mpd").write_bytes(b"<MPD changed/>\n")
             with self.assertRaises(SystemExit):

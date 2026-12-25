@@ -33,6 +33,7 @@ import csv
 import hashlib
 import io
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -1249,6 +1250,17 @@ MEDIA_VECTOR_COLUMNS = ["vector_id", "path", "segments", "modules", "repo_vector
                         "served_line_endings", "hash_basis", "media_sha256"]
 
 
+def tsv_rows(path: Path) -> list[dict]:
+    """Rows of a run list (tools/*.tsv). The fields are written for the shell (modules as "IOP MPD" "Low Latency MPD"),
+    so they are read without CSV quoting."""
+    return list(csv.DictReader(open(path, encoding="utf-8", newline=""), delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def module_list(field: str) -> str:
+    """The Conformance modules of a run-list field, as "IOP MPD; Low Latency MPD"."""
+    return "; ".join(shlex.split(field))
+
+
 def media_vectors(src: Path, tag: str) -> list[dict]:
     """Real-media vectors of a campaign (campaign 10 onward): tools/vectors-media.tsv of the validator-comparison
     folder, served from the campaign's vectors/ folder next to it (port 9010). The MPD SHA-256 is that of the file in
@@ -1265,7 +1277,7 @@ def media_vectors(src: Path, tag: str) -> list[dict]:
             d, f = line.split(None, 1)
             sums[f.strip()] = d
     out = []
-    for r in csv.DictReader(open(tsv, encoding="utf-8", newline=""), delimiter="\t"):
+    for r in tsv_rows(tsv):
         if r.get("port") != "9010":
             raise SystemExit(f"{r['id']}: media vectors are served on port 9010")
         listed = sums.get(r["path"])
@@ -1274,7 +1286,7 @@ def media_vectors(src: Path, tag: str) -> list[dict]:
         top = r["path"].split("/")[0] + "/"
         lines = "".join(f"{d}  {f}\n" for f, d in sorted(sums.items()) if f.startswith(top))
         out.append({"vector_id": f"{tag}:" + r["id"], "path": f"assets:{src.parent.name}/vectors/{r['path']}",
-                    "segments": r["seg"], "modules": r["modules"].strip('"'), "repo_vector_id": "", "sha256": listed,
+                    "segments": r["seg"], "modules": module_list(r["modules"]), "repo_vector_id": "", "sha256": listed,
                     "served_sha256": "", "served_line_endings": "", "media_sha256": sha256_bytes(lines.encode("utf-8")),
                     "hash_basis": "MPD bytes in the vectors folder (LF; dynamic MPDs: template before the router's "
                                   "placeholder substitution); media: SHA-256 of the folder's SHA256SUMS lines"})
@@ -1316,7 +1328,7 @@ def import_campaign(src: Path, campaign: int, commit: str) -> None:
                      "comparison_class": r.get("comparison_class", ""), "cause_class": r.get("cause_class", ""),
                      "upstream_issue": r.get("upstream_issue", "")})
     vec = media_vectors(src, tag)
-    for r in csv.DictReader(open(src / "tools" / "vectors.tsv", encoding="utf-8", newline=""), delimiter="\t"):
+    for r in tsv_rows(src / "tools" / "vectors.tsv"):
         if r.get("port") != "9003":
             raise SystemExit(f"{r['id']}: only repository vectors (port 9003) are supported for campaign {campaign}")
         blob = git_blob(commit, f"specs/{r['path']}")
@@ -1328,7 +1340,7 @@ def import_campaign(src: Path, campaign: int, commit: str) -> None:
         # One hash basis (R12-20): sha256 is the LF form (the git blob); the campaign's own value is kept
         # as served_sha256, with the line endings it was computed on.
         vec.append({"vector_id": f"{tag}:" + r["id"], "path": "specs/" + r["path"], "segments": r["seg"],
-                    "modules": r["modules"].strip('"'), "repo_vector_id": r.get("repo_vector_id", ""), "sha256": digest,
+                    "modules": module_list(r["modules"]), "repo_vector_id": r.get("repo_vector_id", ""), "sha256": digest,
                     "served_sha256": served, "served_line_endings": "" if not served else "LF" if served == digest else "CRLF",
                     "hash_basis": f"git blob at {commit} (LF)", "media_sha256": ""})
     vec.sort(key=lambda v: (v["path"].startswith("assets:"), v["vector_id"]))  # repository vectors first, as before
