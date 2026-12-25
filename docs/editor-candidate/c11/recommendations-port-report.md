@@ -114,7 +114,9 @@ OQ-10 (narrowed).
 
 `gates.sh` on the merge `bbebf74`: all 15 gates rc=0 (workflows, release_gate, restore, links,
 inventory_check, inventory_tests, part02_inventory, build, build_template, mpd, poc, schema, mcp,
-part12_catalogue, part13_inventory). They were run again on the head with this report (section 7).
+part12_catalogue, part13_inventory). They were run again on `857baf1` (the merge and this
+report) in a fresh throwaway worktree of that commit: all 15 rc=0, and the worktree stayed clean
+(`git status --ignored --short` in the working worktree shows only `__pycache__/` folders).
 
 ## 6. Clean merge into the integration branch
 
