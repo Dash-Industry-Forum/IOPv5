@@ -7,4 +7,8 @@
 # Example:
 #   part07-video:
 #     hdr-signalling: video-source-metadata-hdr
-{}
+part07-video:
+  # FR-05 (Campaign 12): the web edition's Annex A heading now follows the published 5.1.0 PDF,
+  # "Annex A (informative): Change History"; the added Document Status subclause was removed.
+  annex: change-history
+  document-status: change-history

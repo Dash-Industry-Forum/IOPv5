@@ -48,7 +48,7 @@ python tools/reconciliation/compare_published.py PUBLISHED.pdf OUT/partNN-name.h
 python tests/run_mpd_tests.py
 ```
 
-**Address of the IPR policy.** The PDFs of Parts 1, 5, 7, 8, 9 and 10 print `http://dashif.org/`, the PDF of Part 6 prints `https://www.dashif.org/`. The web editions use the HTTPS address in all parts. This is intentional, so that no part goes back to HTTP. It is line R002 in `requirements.csv` of the six parts.
+**Address of the IPR policy.** The PDFs of Parts 1, 5, 7, 8, 9 and 10 print `http://dashif.org/`, the PDF of Part 6 prints `https://www.dashif.org/`. Since `legal.ipr_address: published` in `publication/parts.yaml`, each web edition of a published version prints the address of its own PDF, so line R002 of `requirements.csv` is identical in all seven parts (comparison of Campaign 12). Documents that are not a web edition of a published version print the address in `specs/_boilerplate/ipr.inc.md`.
 
 **Structure.** The tool compares sentences, not the nesting of lists. On 2026-12-21 all lists were compared by their indent, and the printed numbers of all tables, figures and examples by a separate script.
 

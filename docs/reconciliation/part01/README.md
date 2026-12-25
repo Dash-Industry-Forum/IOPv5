@@ -5,7 +5,7 @@
 | Check | Result |
 |---|---|
 | Clauses | 41 compared by the tool, all 41 present with the same number |
-| Sentences with modal verbs | 46 compared by the tool: 45 identical, 1 changed (the address of the IPR policy, see the [guide](../README.md)), 0 missing |
+| Sentences with modal verbs | 46 compared by the tool: 46 identical, 0 changed, 0 missing (Campaign 12; the address of the IPR policy is the published one, see the [guide](../README.md)) |
 | All words, clauses 1 to 7, Annexes A and X | Same words in the same order, apart from the entries in `differences.md` |
 | Figures | 2 of 2, original vector drawings from the PDF |
 | Tables | 3 of 3, all cells |

@@ -483,29 +483,7 @@ If a <code><b>SubRepresentation</b></code> element is present and signals an LCE
 
 Clients that do not support this feature <span class=modal-keyword>should</span> ignore the <code><b>SubRepresentation</b></code> element in accordance with existing DASH processing rules.
 
-<h2 class="no-num" id="annex">Annex A (informative)</h2>
-<h3 class="no-num" id="document-status">Document Status</h3>
-This Bikeshed edition of Part 7 of version 5 of DASH-IF Interoperability Guidelines is based on the published version 5.1.0, which was authored in Google Docs.
-
-The following topics may be progressed in later versions of Part 7:
-
-<table class="data">
-  <caption>Part 7 open issues and topics to progress</caption>
-  <thead><tr><th>Topic<th>Status<th>Next action
-  <tbody>
-    <tr>
-      <td>New video codec description (VVC, AV1)
-      <td>Open
-      <td>
-    <tr>
-      <td>Dolby Vision
-      <td>Open
-      <td>
-</table>
-
-See [https://github.com/orgs/Dash-Industry-Forum/projects/33](https://github.com/orgs/Dash-Industry-Forum/projects/33) and [https://github.com/Dash-Industry-Forum/IOPv5/issues](https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aissue%20state%3Aopen%20%5BPart%207%5D) for a full list of open issues.
-
-<h3 class="no-num" id="change-history">Change History</h3>
+<h2 class="no-num" id="change-history">Annex A (informative): Change History</h2>
 
 <table class="data">
   <caption>Part 7 Video - Change History</caption>

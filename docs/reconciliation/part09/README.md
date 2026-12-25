@@ -1,6 +1,6 @@
 # Part 9 (Text): comparison with version 5.0.0
 
-**Result:** the text follows the published version 5.0.0 word for word, with the same clause order and clause numbers. Of 36 sentences with modal verbs, 35 are identical; the other one is the address of the IPR policy, see the [guide](../README.md). The editor has not yet confirmed the comparison.
+**Result:** the text follows the published version 5.0.0 word for word, with the same clause order and clause numbers. All 36 sentences with modal verbs are identical, including the address of the IPR policy (comparison of Campaign 12; see the [guide](../README.md)). The editor has not yet confirmed the comparison.
 
 | Source | |
 |---|---|

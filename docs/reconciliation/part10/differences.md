@@ -17,7 +17,7 @@ No sentence of clauses 1 to 11 was added, removed or changed. No error of the pu
 
 ## Shared front clauses
 
-IPR text, foreword and modal verbs come from `specs/_boilerplate/ipr.inc.md`. They have the published words, except for the address of the IPR policy (R002, see the [guide](../README.md)) and the corrected typing error "pe mitted".
+IPR text, foreword and modal verbs come from `specs/_boilerplate/ipr.inc.md`. They have the published words, except for the corrected typing error "pe mitted"; the address of the IPR policy (R002) is the published one since Campaign 12 (see the [guide](../README.md)).
 
 ## Numbers of tables and examples
 

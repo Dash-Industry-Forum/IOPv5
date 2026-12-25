@@ -4,7 +4,7 @@
 
 | Row | Clause | Difference | Class |
 |---|---|---|---|
-| R002 | IPR | Address of the IPR policy, see the [guide](../README.md) | Intentional |
+| R002 | IPR | Identical since Campaign 12: the web edition prints the published address, see the [guide](../README.md) | Resolved |
 | R020 | 5.3, `Accessibility` | `@schemIdUri` corrected to `@schemeIdUri`; "IOPS Only" to "IOPs only" | Correction, #117 |
 | R021 | 5.3, `Role` | `@schemIdUri` corrected to `@schemeIdUri` | Correction, #117 |
 | R024, R026 | 5.4.1 | The PDF breaks the URN over two lines | Form only |
@@ -27,6 +27,15 @@ An independent review of the changed sentences found these. They came from the c
 - 5.3, `Accessibility`: the CEA-608 scheme was listed as a value of the Role scheme. It is again the second of the "two schemes", at the same level as the Role scheme.
 - The numbers of Tables 1 to 6 had been replaced by "table below". The published numbers are back, as links.
 - Caption of Table 4: the word "field" was missing. Table 6 had an empty third column.
+
+## Annex A (Campaign 12)
+
+| Place | PDF | Web edition | Class |
+|---|---|---|---|
+| Annex A heading | "Annex A (informative): Change History" | Same heading. Until Campaign 12 the web edition had "Annex A (informative)" with two subclauses, an added "Document Status" (open topics) and "Change History". The added subclause was removed (FR-05) | Resolved |
+| Change history, first row | Template row "&lt;Month year&gt; &lt;#&gt; &lt;Changes made are listed in this cell&gt;" | Left out | Form only (template residue) |
+| Change history table | No caption | Caption "Part 7 Video - Change History" | Form only |
+| 6.3.2, after Table 5 | "Note that Media Capabilities API does not provide ..." | Bikeshed note: "Note: Media Capabilities API does not provide ..." | Form only |
 
 ## Kept as published
 
