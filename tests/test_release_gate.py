@@ -5,11 +5,14 @@
 GitHub is replaced by a small script, so nothing is sent and nothing can be published.
 """
 import copy
+import hashlib
+import io
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,8 +23,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "publication" / "tools"))
 import check_approvals  # noqa: E402
 import release_dry_run  # noqa: E402
+import restore_site  # noqa: E402
+sys.path.insert(0, str(ROOT / "tests"))
+import test_workflows  # noqa: E402
 
-GATE = yaml.safe_load((ROOT / ".github/workflows/release-site.yml").read_text(encoding="utf-8"))["jobs"]["gate"]["steps"][0]["run"]
+WORKFLOW = yaml.safe_load((ROOT / ".github/workflows/release-site.yml").read_text(encoding="utf-8"))
+GATE = WORKFLOW["jobs"]["gate"]["steps"][0]["run"]
+BUILD_STEPS = WORKFLOW["jobs"]["build"]["steps"]
+TAKE = next(s for s in BUILD_STEPS if s.get("name", "").startswith("Take the site as deployed now"))
 BASH = os.environ.get("BASH_EXE") or shutil.which("bash")
 FAKE_GH = """#!/usr/bin/env bash
 case "$2" in
@@ -130,6 +139,167 @@ class Approvals(unittest.TestCase):
 
     def test_every_document_is_listed(self):
         self.assertEqual(len(check_approvals.items()), 15)
+
+
+# Stands in for "gh release download NAME --repo R --pattern FILE --dir DIR": copies FILE from
+# the folder FAKE_RELEASES/NAME/, as if it were the asset of the GitHub release NAME.
+FAKE_RELEASE_GH = """#!/usr/bin/env bash
+[ "$1 $2" = "release download" ] || exit 9
+name=$3; shift 3
+while [ $# -gt 0 ]; do case "$1" in --pattern) file=$2; shift 2;; --dir) dir=$2; shift 2;; *) shift;; esac; done
+[ -f "$FAKE_RELEASES/$name/$file" ] || { echo "release not found" >&2; exit 1; }
+mkdir -p "$dir" && cp "$FAKE_RELEASES/$name/$file" "$dir/"
+"""
+SITE = {"index.html": b"<p>home", "part-7/5.1.0/index.html": b"<p>5.1.0", "part-7/5.1.0/a.pdf": b"%PDF"}
+
+
+def sums(files: dict) -> str:
+    return "".join(f"{hashlib.sha256(d).hexdigest()}  ./{n}\n" for n, d in sorted(files.items()))
+
+
+def tar(path: Path, files: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(path, "w:gz") as t:
+        for name, data in files.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            t.addfile(info, io.BytesIO(data))
+
+
+class LatestRollbackPoint(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old, restore_site.LISTS = restore_site.LISTS, Path(self.tmp.name)
+
+    def tearDown(self):
+        restore_site.LISTS = self.old
+        self.tmp.cleanup()
+
+    def lists(self, *names):
+        for n in names:
+            (restore_site.LISTS / f"{n}.sha256").write_text(sums(SITE), encoding="utf-8")
+
+    def test_first_release_has_none(self):
+        self.lists(restore_site.RECOVERY)
+        self.assertIsNone(restore_site.latest())     # the recovery archive is never the site a release builds on
+
+    def test_newest_approved_point(self):
+        self.lists(restore_site.RECOVERY, "site-2027-03-01", "site-2027-11-30", "site-2027-04-15")
+        (restore_site.LISTS / "site-2099-1-1.sha256").write_text("", encoding="utf-8")   # not a name of a rollback point
+        self.assertEqual(restore_site.latest(), "site-2027-11-30")
+
+
+@unittest.skipUnless(os.environ.get("CI") or BASH, "needs bash")
+class TakeTheDeployedSite(unittest.TestCase):
+    """The step of release-site.yml that takes the site as deployed now, run with a made-up repository."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.repo = self.dir / "repo"
+        (self.repo / "publication" / "tools").mkdir(parents=True)
+        (self.repo / "publication" / "rollback").mkdir()
+        shutil.copy2(ROOT / "publication" / "tools" / "restore_site.py", self.repo / "publication" / "tools")
+        (self.repo / "publication" / "rollback" / f"{restore_site.RECOVERY}.sha256").write_text(sums({"index.html": b"old"}), encoding="utf-8")
+        tar(self.dir / "releases" / restore_site.RECOVERY / f"{restore_site.RECOVERY}.tar.gz", {"index.html": b"old"})
+        self.bin = self.dir / "bin"
+        self.bin.mkdir()
+        for name, text in {"gh": FAKE_RELEASE_GH, "python": f'#!/usr/bin/env bash\nexec "{Path(sys.executable).as_posix()}" "$@"\n'}.items():
+            (self.bin / name).write_text(text, encoding="utf-8", newline="\n")
+            (self.bin / name).chmod(0o755)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def point(self, name: str, listed: dict, archived: dict | None = None) -> None:
+        (self.repo / "publication" / "rollback" / f"{name}.sha256").write_text(sums(listed), encoding="utf-8")
+        if archived is not None:
+            tar(self.dir / "releases" / name / f"{name}.tar.gz", archived)
+
+    def run_step(self) -> tuple[bool, str]:
+        summary = self.dir / "summary.md"
+        script = f'export PATH="$(cd "$FAKE_BIN" && pwd):$PATH"\n{TAKE["run"]}'
+        env = {**os.environ, "FAKE_BIN": str(self.bin), "FAKE_RELEASES": str(self.dir / "releases"),
+               "GITHUB_REPOSITORY": "o/r", "GITHUB_STEP_SUMMARY": str(summary), "GH_TOKEN": "x"}
+        res = subprocess.run([BASH, "-c", script], cwd=self.repo, env=env, capture_output=True, text=True, timeout=60)
+        return res.returncode == 0, res.stdout + res.stderr + (summary.read_text(encoding="utf-8") if summary.exists() else "")
+
+    def taken(self) -> dict:
+        folder = self.repo / "previous"
+        return {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file()} if folder.exists() else {}
+
+    def test_runs_only_for_a_release(self):
+        self.assertEqual(TAKE["if"], "inputs.restore == ''")
+
+    def test_first_release_takes_nothing(self):
+        passed, output = self.run_step()
+        self.assertTrue(passed, output)
+        self.assertIn("first release", output)
+        self.assertEqual(self.taken(), {})         # not the recovery archive
+
+    def test_latest_point_is_taken_and_checked(self):
+        self.point("site-2027-01-15", {"index.html": b"r1"}, {"index.html": b"r1"})
+        self.point("site-2027-03-01", SITE, SITE)
+        passed, output = self.run_step()
+        self.assertTrue(passed, output)
+        self.assertIn("site-2027-03-01, 3 files, every checksum matches", output)
+        self.assertEqual(self.taken(), SITE)
+
+    def test_changed_file_is_refused(self):
+        self.point("site-2027-03-01", SITE, {**SITE, "part-7/5.1.0/a.pdf": b"%PDF changed"})
+        passed, output = self.run_step()
+        self.assertFalse(passed)
+        self.assertIn("changed: part-7/5.1.0/a.pdf", output)
+        self.assertEqual(self.taken(), {})
+
+    def test_missing_or_extra_file_is_refused(self):
+        for archived, message in [({"index.html": SITE["index.html"]}, "missing: part-7/5.1.0/a.pdf"),
+                                  ({**SITE, "part-7/5.1.0/x.html": b"x"}, "not in the list: part-7/5.1.0/x.html")]:
+            with self.subTest(message):
+                shutil.rmtree(self.repo / "previous", ignore_errors=True)
+                self.point("site-2027-03-01", SITE, archived)
+                passed, output = self.run_step()
+                self.assertFalse(passed)
+                self.assertIn(message, output)
+                self.assertEqual(self.taken(), {})
+
+    def test_missing_archive_stops_the_release(self):
+        self.point("site-2027-03-01", SITE)                 # listed, but no GitHub release with the archive
+        passed, output = self.run_step()
+        self.assertFalse(passed)
+        self.assertIn("release not found", output)
+
+
+class WorkflowCarriesOverVersions(unittest.TestCase):
+    """tests/test_workflows.py finds a release-site.yml that would not protect the version folders."""
+
+    def problems(self, change) -> list[str]:
+        steps = copy.deepcopy(BUILD_STEPS)
+        change(steps)
+        return test_workflows.previous_problems(steps)
+
+    def test_present_workflow_passes(self):
+        self.assertEqual(test_workflows.previous_problems(BUILD_STEPS), [])
+
+    def test_broken_variants_are_found(self):
+        take = next(i for i, s in enumerate(BUILD_STEPS) if s is TAKE)
+        build = next(i for i, s in enumerate(BUILD_STEPS) if "assemble_site.py" in s.get("run", ""))
+
+        def edit(i, old, new):
+            return lambda steps: steps[i].__setitem__("run", steps[i]["run"].replace(old, new))
+        cases = {
+            "no step": (lambda steps: steps.pop(take), "not taken"),
+            "not checked": (edit(take, 'restore_site.py "previous-archive/$name.tar.gz" "$name" previous',
+                                 'tar -xzf "previous-archive/$name.tar.gz" -C previous'), "not checked against its list"),
+            "only on restore": (lambda steps: steps[take].__setitem__("if", "inputs.restore != ''"), "for every release"),
+            "after the assembly": (lambda steps: steps.insert(build + 1, steps.pop(take)), "after the assembly"),
+            "no --previous": (edit(build, ' "${previous[@]}"', ""), "(--previous)"),
+            "no guard": (edit(build, "[ -d previous ] ||", "true ||"), "was not taken"),
+        }
+        for name, (change, message) in cases.items():
+            with self.subTest(name):
+                found = self.problems(change)
+                self.assertTrue(any(message in p for p in found), (name, found))
 
 
 class DryRunHomePage(unittest.TestCase):
