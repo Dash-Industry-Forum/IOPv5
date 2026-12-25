@@ -197,6 +197,7 @@ validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION,WARNING,P12-4-MPD-51,1
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION,WARNING,P12-4-MPD-52,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R118
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF,WARNING,P12-4-MPD-52,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R118
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF,WARNING,P12-4-MPD-85,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R117
+validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_MULTI_PERIOD,WARNING,P12-4-MPD-88,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R284
 validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_UNKNOWN,ERROR,P12-4-MPD-74,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R251
 validate_part4_live_mpd.py,P4_LL_LATENCY_TARGET_MISSING,ERROR,P12-4-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R077
 validate_part4_live_mpd.py,P4_LL_LEAP_SECOND_INFORMATION_MISSING,WARNING,P12-4-MPD-62,2,agreed,error,error,full,approximate,warn,pass,the exception of P4-R208 (presentation not meant to remain accessible across a possible leap second) depends on the intent of the service
@@ -216,7 +217,7 @@ validate_part4_live_mpd.py,P4_LL_PRFT_WALL_CLOCK_TIME_MISSING,ERROR,P12-4-MPD-39
 validate_part4_live_mpd.py,P4_LL_SEGMENT_AVAILABILITY_PRESENT,ERROR,P12-4-MPD-45,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R106
 validate_part4_live_mpd.py,P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED,WARNING,P12-4-MPD-84,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R107
 validate_part4_live_mpd.py,P4_LL_SEGMENT_DURATION_TOO_LONG,ERROR,P12-4-MPD-46,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R107
-validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS,WARNING,P12-4-MPD-87,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R279
+validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS,WARNING,P12-4-MPD-87,2,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R279
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ID_MISSING,ERROR,P12-4-MPD-83,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R275
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-20,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R075
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-72,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R249

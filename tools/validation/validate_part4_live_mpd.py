@@ -49,6 +49,12 @@ element with @target; this test, shared with the Part 2 validator, decides wheth
 permitted. The Low-Latency Service Offering checks apply when MPD@profiles contains the
 low-latency profile identifier (Part 4 #ll-so-general); a low-latency service without it is a
 legacy offering (#ll-legacy).
+
+Campaign 12 (editor decision Q2, refined alternative B): an MPD-level Latency@referenceId in a
+multi-Period MPD is a warning (P4-R284) unless the mapping of the identified ProducerReferenceTime
+applies throughout, that is, every Period has ProducerReferenceTime elements of the same @type and
+all of them give the same offset between wall-clock time and the MPD timeline (within
+PRFT_TOLERANCE). A Period whose start cannot be derived counts as not shown to be continuous.
 """
 
 from __future__ import annotations
@@ -84,6 +90,7 @@ REQUIREMENTS = {
     "P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS": ("P4-R279",),
     "P4_LL_SERVICE_DESCRIPTION_ID_MISSING": ("P4-R275",),
     "P4_LL_LATENCY_REFERENCE_UNKNOWN": ("P4-R251",),
+    "P4_LL_LATENCY_REFERENCE_MULTI_PERIOD": ("P4-R284",),
     "P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION": ("P4-R094",),
     "P4_LL_PRFT_MAPPING_DIFFERS": ("P4-R094",),
     "P4_LL_CHUNKED_ATO_INVALID": ("P4-R260",),
@@ -432,6 +439,40 @@ def period_starts(periods: list[ET.Element]) -> list[float | None]:
     return out
 
 
+def prft_mpd_offsets(periods: list[ET.Element]) -> list[list[tuple[ET.Element, str, float | None]]]:
+    """Per Period: (ProducerReferenceTime, @type, wall-clock time minus MPD time in seconds or None),
+    for each Representation to which the element applies."""
+    out = []
+    for period, start in zip(periods, period_starts(periods)):
+        entries = []
+        for adaptation_set in children(period, "AdaptationSet"):
+            for r in representations_or_none(adaptation_set):
+                prfts = children(adaptation_set, "ProducerReferenceTime") + \
+                    (children(r, "ProducerReferenceTime") if r is not None else [])
+                ts = number(template_value(period, adaptation_set, r, "timescale", SEGMENT_INFO)) or 1.0
+                pto = number(template_value(period, adaptation_set, r, "presentationTimeOffset", SEGMENT_INFO)) or 0.0
+                for p in prfts:
+                    o = prft_offset(p, ts)
+                    entries.append((p, p.get("type") or "encoder",
+                                    None if o is None or start is None else o + pto / ts - start))
+        out.append(entries)
+    return out
+
+
+def mapping_throughout(periods: list[ET.Element], reference: str) -> bool:
+    """True if the mapping of the ProducerReferenceTime with @id `reference` applies in every Period."""
+    per_period = prft_mpd_offsets(periods)
+    own = [(t, v) for entries in per_period for p, t, v in entries if p.get("id") == reference]
+    if not own or own[0][1] is None:
+        return False
+    prft_type, value = own[0]
+    for entries in per_period:
+        same = [v for _, t, v in entries if t == prft_type]
+        if not same or any(v is None or abs(v - value) > PRFT_TOLERANCE for v in same):
+            return False
+    return True
+
+
 def current_period(root: ET.Element, periods: list[ET.Element]) -> ET.Element | None:
     """The Period that contains MPD@publishTime on the MPD timeline (None if it cannot be determined)."""
     published, anchor = timestamp(root.get("publishTime")), timestamp(root.get("availabilityStartTime"))
@@ -576,6 +617,17 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
             if reference is not None and reference not in prft_ids:
                 findings.append(finding("ERROR", "P4_LL_LATENCY_REFERENCE_UNKNOWN",
                                         f"Latency@referenceId {reference!r} shall be the @id of a ProducerReferenceTime element."))
+    if len(periods) > 1:
+        for description in children(root, "ServiceDescription"):
+            for latency in children(description, "Latency"):
+                reference = latency.get("referenceId")
+                if reference is not None and reference in prft_ids and not mapping_throughout(periods, reference):
+                    findings.append(finding("WARNING", "P4_LL_LATENCY_REFERENCE_MULTI_PERIOD",
+                                            f"MPD-level Latency@referenceId {reference!r} in an MPD with {len(periods)} "
+                                            f"Periods: it should not be present unless the mapping of the identified "
+                                            f"ProducerReferenceTime applies throughout the Media Presentation (not "
+                                            f"shown: a Period has no ProducerReferenceTime of the same @type with the "
+                                            f"same offset to the MPD timeline)."))
 
     mpd_clocks = {descriptor_key(u) for u in children(root, "UTCTiming")}
     prft_clocks: set[tuple[tuple[str, str], ...]] = set()

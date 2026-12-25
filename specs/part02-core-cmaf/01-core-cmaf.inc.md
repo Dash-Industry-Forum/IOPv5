@@ -869,18 +869,19 @@ The `media_time` of a `prft` box <span class=modal-keyword>shall not</span> be t
 Note: `media_time` is an unsigned field, so a `prft` box can refer only to a sample with a
 non-negative media time. A truncated value is detected by comparing `media_time` with the
 media time of the samples of the Media Segment (both readings of the edit list, see the
-Issue below).
+Note below).
 
 In a Representation that carries producer reference times, an edit list that shifts the presentation timeline relative to the media timeline <span class=modal-keyword>should not</span> be used; the earliest presentation time is instead set with the Track Fragment Decode Time Box (`tfdt`) and composition offsets.
 
-Issue: Whether the `media_time` of a `prft` box is a time on the media timeline of the
-track (before the edit list is applied) or on the presentation timeline (after the
-edit list) is not settled by the public text of ISO/IEC 14496-12 and ISO/IEC 23009-1
-that was available to the editors. Packagers in the field use both readings, so the
-offsets computed with the two formulae above differ by the edit-list shift when an
-edit list is present. Until the intended reading is confirmed by MPEG, the
-recommendation above avoids the case, and conformance checks report both readings
-instead of failing on a difference of the size of the edit-list shift.
+Note: ISO verification pending (V-20): whether the `media_time` of a `prft` box is a
+time on the media timeline of the track (before the edit list is applied) or on the
+presentation timeline (after the edit list) is not settled by the text of ISO/IEC
+14496-12 and ISO/IEC 23009-1 available to the editors (clause to be verified);
+interim treatment: packagers in the field use both readings, so the offsets computed
+with the two formulae above differ by the edit-list shift when an edit list is
+present; until the reading is confirmed, the recommendation above avoids the case, and
+conformance checks report both readings instead of failing on a difference of the size
+of the edit-list shift.
 
 ## DASH Representation Structures and Signalling ## {#representation-structures}
 

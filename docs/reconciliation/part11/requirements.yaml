@@ -428,29 +428,42 @@ requirements:
   keywords:
   - should
   text: If a live service is converted to an on-demand service ([Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod)),
-    its Trick-Mode Adaptation Sets should be offered with one Segment per Period and indexed addressing
-    ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing)).
-  fingerprint: 9ad9b1038cae
+    trick-mode Representations that are repackaged for the on-demand service should be offered with one
+    Segment per Period and indexed addressing ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing)).
+  fingerprint: a9f1d2b4b8b8
   source:
-    id: v43
-    document: DASH-IF IOP v4.3 (2018-11-15)
-    locator: 4.10.4
-  check_basis: guideline text compared
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: A/FR-01
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
   classification: migrated
   topic: trick-mode-live
-  agreement: 'agreed: published in IOP v4.3'
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
+    editor'
   depends_on:
   - D-P11-02
   - part02
   contradicts: []
   testability: mpd
   tests: []
-  disposition: agreed
-  rationale: IOP v4.3 4.10.4 ("single Indexed Media Segment per Period"), expressed with the Part 2 term
-    indexed addressing; Part 2 permits different addressing modes per Adaptation Set (Note).
+  disposition: editor-resolved
+  rationale: 'Original source v43#4.10.4. Editor-resolved (direction A; campaign 12, FR-01): the scope
+    to repackaged trick-mode Representations is an editor decision. IOP v4.3 4.10.4 ("single Indexed Media
+    Segment per Period"), expressed with the Part 2 term indexed addressing; Part 2 permits different
+    addressing modes per Adaptation Set (Note). Campaign 12 (FR-01): scoped to trick-mode Representations
+    that are repackaged for the on-demand service; a trick-mode Representation whose live Segments are
+    reused keeps the live addressing (Part 4 P4-R230).'
+  history:
+  - change: 'Campaign 12: FR-01, scoped to repackaged trick-mode Representations'
+    previous_text: If a live service is converted to an on-demand service ([Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod)),
+      its Trick-Mode Adaptation Sets should be offered with one Segment per Period and indexed addressing
+      ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing)).
+    previous_fingerprint: 9ad9b1038cae
 - id: P11-R017
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 265
+  line: 270
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -477,7 +490,7 @@ requirements:
     no check.
 - id: P11-R018
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 267
+  line: 272
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -504,7 +517,7 @@ requirements:
     permission, no check.
 - id: P11-R019
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 269
+  line: 274
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -545,7 +558,7 @@ requirements:
     previous_fingerprint: 2ea157301628
 - id: P11-R020
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 271
+  line: 276
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -574,7 +587,7 @@ requirements:
     integers: a zero count defines no tile; recorded in D-P11-05. Validator error for another form.'
 - id: P11-R021
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 273
+  line: 278
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -603,7 +616,7 @@ requirements:
     MPD part (@mimeType image/jpeg or image/png) is checked; the image format needs the Segments.
 - id: P11-R022
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 275
+  line: 280
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -634,7 +647,7 @@ requirements:
     addressing with $Number$; SegmentTimeline and $Time$ excluded as in v4.3. Validator error.
 - id: P11-R023
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 277
+  line: 282
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -667,7 +680,7 @@ requirements:
     no @initialization and dash.js requests no Initialization Segment for thumbnails. Validator error.'
 - id: P11-R024
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 284
+  line: 289
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -694,7 +707,7 @@ requirements:
     is introduced with "shall be used"). Validator error when either is missing.
 - id: P11-R025
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 285
+  line: 290
   anchor: thumbnail-tile-signalling
   clause: 4.3.2
   heading: Thumbnail Tile Adaptation Sets
@@ -720,7 +733,7 @@ requirements:
     the Segments.
 - id: P11-R026
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 300
+  line: 305
   anchor: thumbnail-timing
   clause: 4.3.3
   heading: Tile and Thumbnail Timing
@@ -756,7 +769,7 @@ requirements:
     1 and no @presentationTimeOffset. Not checked by the MPD validator (definition).'
 - id: P11-R027
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 304
+  line: 309
   anchor: thumbnail-timing
   clause: 4.3.3
   heading: Tile and Thumbnail Timing
@@ -783,7 +796,7 @@ requirements:
     top row"); "shall" because it defines the layout. Needs the image.
 - id: P11-R028
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 313
+  line: 318
   anchor: thumbnail-timing
   clause: 4.3.3
   heading: Tile and Thumbnail Timing
@@ -811,7 +824,7 @@ requirements:
     pixel, e.g. black). Permissions.
 - id: P11-R029
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 416
+  line: 421
   anchor: mpd-patch
   clause: 4.5.2
   heading: MPD Patch
@@ -841,7 +854,7 @@ requirements:
     Not checked: whether the complete MPD is offered is not visible in one MPD.'
 - id: P11-R030
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 437
+  line: 442
   anchor: cmcd
   clause: 4.5.3
   heading: Common Media Client Data
@@ -871,7 +884,7 @@ requirements:
     CTA-5004, without restating it. Edition of CTA-5004 to cite: verification task. Client behaviour.'
 - id: P11-R031
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 452
+  line: 457
   anchor: content-steering
   clause: 4.5.4
   heading: Content Steering
@@ -902,7 +915,7 @@ requirements:
     proposed to Part 12 (experimental); no local check.'
 - id: P11-R032
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 454
+  line: 459
   anchor: content-steering
   clause: 4.5.4
   heading: Content Steering
@@ -932,7 +945,7 @@ requirements:
     ETSI TS 103 998 V1.1.1 clause 7 (text compared).'
 - id: P11-R033
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 472
+  line: 477
   anchor: url-parameters
   clause: 4.5.5
   heading: URL Query and Header Parameters

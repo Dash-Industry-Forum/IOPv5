@@ -160,7 +160,7 @@ recommendations:
     <span class=modal-keyword>shall</span> contain one. The <b>ServiceDescription</b> <span class=modal-keyword>should</span> be a child of the <b>MPD</b>
     element. `ServiceDescription@id` <span class=modal-keyword>shall</span> be present; the MPD schema of the 6th
     edition of [[!MPEGDASH]] requires it (in the 5th edition schema it is optional).
-    At each level, at most one <b>ServiceDescription</b> element without a <b>Scope</b> element <span class=modal-keyword>should</span> be present, and at most one with a given <b>Scope</b>.
+    At each level, that is, among the children of the <b>MPD</b> element and among the children of each <b>Period</b> element, at most one <b>ServiceDescription</b> element without a <b>Scope</b> element <span class=modal-keyword>should</span> be present, and at most one for each distinct <b>Scope</b>.
 - One or several <b>Scope</b> elements <span class=modal-keyword>may</span> be present. The <b>Scope</b> element specifies
     the scope of the service description element. If present, the service
     description only targets DASH clients within the scope of this descriptor.
@@ -182,7 +182,31 @@ recommendations:
     If present, `Latency@referenceId` <span class=modal-keyword>shall</span> be the `@id` of a
     <b>ProducerReferenceTime</b> element of the MPD. If <b>ProducerReferenceTime</b>
     elements with different `@type` values are present, `Latency@referenceId`
-    <span class=modal-keyword>should</span> be present.
+    <span class=modal-keyword>should</span> be present, except where the following recommendation applies.
+    In a Media Presentation with more than one Period, `Latency@referenceId`
+    <span class=modal-keyword>should not</span> be present in a <b>ServiceDescription</b> that is a child of the
+    <b>MPD</b> element, unless the time mapping of the <b>ProducerReferenceTime</b> element
+    that it identifies applies throughout the Media Presentation.
+
+    Note: `ProducerReferenceTime@id` is unique within the MPD
+    ([Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time)),
+    so an MPD-level `Latency@referenceId` identifies an element of one Period only. Its time
+    mapping applies throughout the Media Presentation if, in every Period, the
+    <b>ProducerReferenceTime</b> elements of the same `@type` that apply to the
+    Representations relate wall-clock time to the MPD timeline in the same way, for
+    example when the Periods are continuous and the producer clock is not reset. Where
+    `Latency@referenceId` is omitted, the client uses the applicable
+    <b>ProducerReferenceTime</b> element of the current Period ([[#ll-client]]). A
+    <b>ServiceDescription</b> of a Period can identify a <b>ProducerReferenceTime</b>
+    element of that Period.
+
+    Note: ISO verification pending (V-24): ISO/IEC 23009-1 (clause to be verified) is
+    taken to leave the selection of the <b>ProducerReferenceTime</b> element, and of its
+    `@type`, to the client when `Latency@referenceId` is absent, and to give no rule for
+    an MPD-level `Latency@referenceId` in a Media Presentation with more than one Period;
+    interim treatment: the two recommendations above are IOP recommendations
+    (editor-resolved), an MPD-level `Latency@referenceId` in a multi-Period MPD is reported
+    as a warning only, and the Part 12 statement is experimental.
 - A <b>PlaybackRate</b> element <span class=modal-keyword>may</span> be present to provide a permission on the
     boundaries for this service. If present, it <span class=modal-keyword>shall</span> contain at least one of the
     following:
@@ -233,6 +257,12 @@ recommendations:
     Adaptation Set=]s as defined in [[#ll-segment-as]], if present.
 - Where seamless presentation across a Period boundary is intended, the <b>ServiceDescription</b> parameters (`Latency`, `PlaybackRate`) that apply on both sides of the boundary <span class=modal-keyword>should</span> be the same [[DVBDASH]] (clause 11.18.3).
 
+    This does not prevent an intended change of the latency or of other service
+    parameters at a Period boundary: the service signals the new values in a
+    <b>ServiceDescription</b> of the new Period, and clients can apply them from the start
+    of that Period ([[#ll-client]]), subject to the precedence between the MPD level and
+    the Period level noted there.
+
 Note: The scope <span class=modal-keyword>may</span>, for example, be used to offer content to clients on
 different network conditions for which the expectation of the target latency is
 different. DASH-IF does not define a scope description at this stage; it focuses
@@ -270,11 +300,14 @@ A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
 
 The segment duration <span class=modal-keyword>shall not</span> vary more than permitted for the addressing mode by [Part 2, Simple addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing) and [Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing). These limits are specified in [Part 2, Simple addressing inaccuracy](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing-inaccuracy) and [Part 2, Segment durations](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-durations).
 
-Issue: Whether the media time of a `prft` box refers to the media timeline before
-or after the edit list of the track is open; see the Issue in
-[Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time).
-Packagers in the field use both readings. The Part 2 recommendation against edit lists
-that shift the timeline avoids the case; conformance checks report both readings.
+Note: ISO verification pending (V-20): whether the `media_time` of a `prft` box is a
+time on the media timeline of the track, before the edit list is applied, or on the
+presentation timeline, after it, is not settled by the text available to the editors
+(ISO/IEC 14496-12, clause to be verified); interim treatment: packagers in the field use
+both readings, the recommendation of
+[Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time)
+against edit lists that shift the timeline avoids the case, and conformance checks report
+both readings instead of failing.
 
 #### Linkage of ProducerReferenceTime and `prft` Boxes #### {#ll-prft-linkage}
 
@@ -285,15 +318,19 @@ Representation, and the `flags` of the box correspond to `@type`. The
 correspondence is that of [[DASHIF-LL-R8]] (clauses 9.X.6.2.3 and 9.X.6.3.2):
 `flags` equal to 0, the time at which the sample was input to the encoder, for
 `encoder`, and `flags` equal to 24 (the flag values 8 and 16 both set), the
-capture time, for `captured`. The definition of the flag values in [[ISOBMFF]]
-was not checked. Other `flags` values, for example 1, 2 and 4, which
+capture time, for `captured`. Other `flags` values, for example 1, 2 and 4, which
 implementations define or write for the encoder output time and for the times at
-which the movie fragment is finalized or written, correspond to neither `encoder`
-nor `captured`. No `flags` value is specified for `application`.
+which the movie fragment is finalized or written, are not assigned to `encoder` or
+`captured` by [[DASHIF-LL-R8]]; this Part does not declare them invalid. No `flags`
+value is specified for `application`.
 
-Issue: Whether ISO/IEC 14496-12 and ISO/IEC 23009-1 define a correspondence between `prft`
-`flags` and `@type`, in particular for `application`, is not confirmed. Conformance checks
-accept 0 for `encoder` and 24 for `captured`, and report other values for information only.
+Note: ISO verification pending (V-10): the correspondence above, `flags` 0 for `encoder`
+and 24 for `captured`, is taken from [[DASHIF-LL-R8]] and assumed to agree with the
+semantics of the `flags` of the Producer Reference Time Box in [[ISOBMFF]] (clause to be
+verified), which may also give a value for `application` and a meaning to other values;
+interim treatment: the r8 correspondence is applied and is not normative beyond r8,
+conformance checks accept 0 for `encoder` and 24 for `captured` and report other values
+for information only, and no value is specified for `application`.
 
 The offsets of an element and of a `prft` box, the criterion for the same mapping
 (within the duration of one sample), the requirement that both describe the same
@@ -393,7 +430,7 @@ recommendations:
     can be used to request the Segments. The effective values follow the
     rules of [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset).
 
-The bound on the effective `@availabilityTimeOffset` refers to the maximum Segment duration. For a Segment that is shorter than the effective `@availabilityTimeOffset`, for example the last Segment of a Period, the adjusted Segment availability start time computed with the effective `@availabilityTimeOffset` is earlier than the start of the Segment's media. A client <span class=modal-keyword>should not</span> request such a Segment before the wall-clock time that corresponds to its earliest presentation time, that is, it applies the effective `@availabilityTimeOffset` to a Segment only up to the duration of that Segment.
+The bound on the effective `@availabilityTimeOffset` refers to the maximum Segment duration. The Segment availability start time without adjustment of a Media Segment is the effective availability start time plus the segment end point of the Media Segment on the MPD timeline, and its adjusted Segment availability start time is that time minus the effective `@availabilityTimeOffset` ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)). For a Segment whose duration is shorter than the effective `@availabilityTimeOffset`, for example the last Segment of a Period, the adjusted Segment availability start time is earlier than the Segment availability start time without adjustment minus the Segment duration, which is the wall-clock time that corresponds to the start of the Segment on the MPD timeline. A client <span class=modal-keyword>should not</span> request such a Segment before its Segment availability start time without adjustment minus its duration, that is, it applies the effective `@availabilityTimeOffset` to a Segment only up to the duration of that Segment. This limits when the client requests the Segment; it does not change the Segment availability times of [[!MPEGDASH]] and Part 2.
 
 Note: The origin can still receive earlier requests from clients that do not apply this limit; it
 then holds them until the media is produced. Services can avoid this by an effective
@@ -487,6 +524,13 @@ consuming legacy low-latency content are also provided.
         is its `@presentationTime`; and TS is the `@timescale` of the
         Representation. If `@inband` is `true`, the client <span class=modal-keyword>should</span> use the `prft`
         boxes of the Segments to re-verify the mapping ([[#ll-prft-linkage]]).
+        The client <span class=modal-keyword>should</span> use the <b>ProducerReferenceTime</b> element identified by `Latency@referenceId` of the applicable <b>ServiceDescription</b> if that element is in the current Period, and otherwise, in particular when `Latency@referenceId` is absent, the <b>ProducerReferenceTime</b> element of the current Period that applies to the Representation, with the `@type` of the identified element or, without `Latency@referenceId`, with the `@type` that the client selects ([[#ll-so-requirements]]).
+
+        Note: ISO verification pending (V-24): ISO/IEC 23009-1 (clause to be verified) is
+        taken to let the client select the <b>ProducerReferenceTime</b> element, and its
+        `@type`, when `Latency@referenceId` is absent; interim treatment: the selection
+        above is an IOP recommendation (editor-resolved), and the Part 12 statement is
+        experimental.
     - Otherwise (legacy content, [[#ll-legacy]]): WCA is the Period start in
         wall-clock time, i.e. the sum of the
         [effective availability start time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#dynamic-services)
@@ -500,7 +544,7 @@ consuming legacy low-latency content are also provided.
     `@presentationTime` of 1000, a `@wallClockTime` of 20:15:00 and a sample
     with presentation time 4740 presented at 20:18:10.5, PL = 190.5 s −
     (4740 − 1000)/20 s = 190.5 s − 187 s = 3.5 s.
-- At a Period boundary, the client <span class=modal-keyword>should</span> continue latency control without resetting its playback position, using the WCA and PTA of the new Period as specified above. A client is not required to respond to a change of the latency parameters of the <b>ServiceDescription</b> during the presentation of a Period [[DVBDASH]] (clause 10.20.4); it <span class=modal-keyword>may</span> apply the parameters that apply to the new Period from its start.
+- At a Period boundary, the client <span class=modal-keyword>should</span> continue latency control without resetting its playback position, using the WCA and PTA of the new Period as specified above. If the producer time mappings of the two Periods are not continuous, the presentation latency computed with the anchors of the new Period can differ from that before the boundary although the playback position is unchanged; the client then returns to the target latency by its latency control ([[#ll-latency-control]]). A client is not required to respond to a change of the latency parameters of the <b>ServiceDescription</b> during the presentation of a Period [[DVBDASH]] (clause 10.20.4); it <span class=modal-keyword>may</span> apply the parameters that apply to the new Period from its start.
 - The client <span class=modal-keyword>shall</span> implement means to support the service description functionality
     (either in the DASH client signaled through MPD or by the means of an API,
     precedence is implementation specific). The parameter interpretation is as
@@ -513,6 +557,13 @@ consuming legacy low-latency content are also provided.
         specification [[DVBDASH]].
     - A <b>ServiceDescription</b> whose <b>Scope</b> the client does not recognize is
         ignored ([[#ll-so-requirements]]). A <b>ServiceDescription</b> that is a child of the <b>MPD</b> element applies to the whole Media Presentation, and one that is a child of a <b>Period</b> element applies to that Period only [[DVBDASH]] (clause 10.20.3); the precedence between the two levels is that of [[!MPEGDASH]] (clause to be verified). Deployed clients differ in how they resolve the two levels, so a service that needs a defined behaviour uses the MPD level only.
+
+        Note: ISO verification pending (V-11): the precedence between a
+        <b>ServiceDescription</b> of the MPD and one of the current Period is taken to be
+        given by ISO/IEC 23009-1, in the table that DVB-DASH clause 10.20.3 cites as its
+        Table 4 (clause to be verified); interim treatment: this Part states no precedence
+        rule, a service that needs a defined behaviour uses the MPD level only, and the
+        multiplicity check `P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS` stays a warning.
     - If the max latency is set, the service provider indicates the maximum
         presentation latency in milliseconds. This value indicates a content
         provider's desire for the content not to be presented if the latency exceeds
@@ -649,7 +700,8 @@ If the Representations carry `prft` boxes, a packager can derive the
 <b>ProducerReferenceTime</b> element from them. A `prft` box with `flags` equal
 to 0 expresses the time at which the sample entered the encoder (`@type`
 `encoder`); a `prft` box with `flags` equal to 24 (8 and 16 set) expresses the
-capture time (`@type` `captured`). To signal the element at the
+capture time (`@type` `captured`), as in [[DASHIF-LL-R8]] (the ISO verification of
+the `flags` semantics is pending, see [[#ll-prft-linkage]]). To signal the element at the
 `@presentationTimeOffset` (PTO) of the Representation, the packager:
 
 - takes the wall-clock time WC and the presentation time PT of one `prft` box;
@@ -1292,6 +1344,11 @@ the target latency of the service description:
     Segment, and informs the application.
 - Playback rate changes are applied gradually so that they are not perceived,
     as described for DVB-DASH clients in clause 10.20.6 of [[DVBDASH]].
+- At a Period boundary, the client keeps its playback position and computes the
+    latency with the anchors of the new Period ([[#ll-client]]). If the producer time
+    mapping changes at the boundary, or the <b>ServiceDescription</b> that applies to
+    the new Period has another target, the latency control above brings the latency to
+    the target that applies to the new Period.
 
 ### Failover ### {#ll-failover}
 

@@ -599,6 +599,10 @@ validate_part4_live_mpd.py:
   specs/part04-live-low-latency/examples/per-rule/ll-service-description-ambiguous.mpd:
     warnings:
     - P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-multi-period.mpd:
+    warnings:
+    - P4_LL_LATENCY_REFERENCE_MULTI_PERIOD
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-multi-period-continuous.mpd: {}
   specs/part04-live-low-latency/examples/per-rule/ll-service-description-id-missing.mpd:
     errors:
     - P4_LL_SERVICE_DESCRIPTION_ID_MISSING

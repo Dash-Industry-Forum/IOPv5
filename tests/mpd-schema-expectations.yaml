@@ -212,6 +212,8 @@ files:
   specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-without-target.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/live-end-published-late.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-service-description-ambiguous.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-multi-period.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-multi-period-continuous.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-service-description-id-missing.mpd:
     schema: valid
     editions:

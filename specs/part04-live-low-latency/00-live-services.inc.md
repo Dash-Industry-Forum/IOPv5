@@ -272,6 +272,13 @@ Media Presentation:
 - <code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>shall</span> be present and provides the wall-clock anchor
     for the Media Presentation timeline.
 - The first Period <span class=modal-keyword>shall</span> have a <code><b>Period</b>@start</code> attribute [[DASHIF-IOP43]] (clause 4.3.2.1, Table 8; clause 4.4.2.1, Table 13).
+
+    Note: ISO verification pending (V-23): whether ISO/IEC 23009-1 itself requires
+    <code><b>Period</b>@start</code> on the first Period of a dynamic MPD, or permits its
+    absence (an early available Period, clause to be verified), is not confirmed;
+    interim treatment: the requirement applies as a DASH-IF requirement taken from IOP
+    v4.3 (agreed) whatever the outcome, and it is recorded as an additional IOP
+    constraint if ISO/IEC 23009-1 does not require it.
 - <code><b>MPD</b>@publishTime</code> <span class=modal-keyword>shall</span> be present. It is updated whenever the MPD
     content changes, as required by
     [Part 2, MPD updates](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#mpd-updates), so that clients can
@@ -416,7 +423,14 @@ delay. Clients <span class=modal-keyword>should</span> use <code><b>MPD</b>@sugg
 When <code><b>MPD</b>@suggestedPresentationDelay</code> is used, the client ignores any presentation
 delay that it calculated itself.
 
-A client that plays a [=Low-Latency Service Offering=] in low-latency mode at the live edge, with a <b>ServiceDescription</b> that applies and contains `Latency@target`, <span class=modal-keyword>should</span> determine its playback position from `Latency@target` as specified in [[#ll-client]], and <span class=modal-keyword>should not</span> use <code><b>MPD</b>@suggestedPresentationDelay</code> for that purpose. In all other cases, for example after a seek away from the live edge or when the client does not play in low-latency mode, the rules on <code><b>MPD</b>@suggestedPresentationDelay</code> above apply [[DVBDASH]] (clauses 10.9.2 and 10.20.1).
+A client that plays a [=Low-Latency Service Offering=] in low-latency mode at the live edge, with a <b>ServiceDescription</b> that applies and contains `Latency@target`, <span class=modal-keyword>should</span> use `Latency@target` as the target of its latency control as specified in [[#ll-client]], and <span class=modal-keyword>should not</span> use <code><b>MPD</b>@suggestedPresentationDelay</code> for that purpose. In all other cases, for example after a seek away from the live edge or when the client does not play in low-latency mode, the rules on <code><b>MPD</b>@suggestedPresentationDelay</code> above apply [[DVBDASH]] (clauses 10.9.2 and 10.20.1).
+
+Note: In low-latency operation at the live edge, `Latency@target` is the target of
+the latency control and not necessarily the initial playback position: the client can
+join at a position that its joining algorithm selects, for example the start of a
+Segment or a Resynchronization Point ([[#ll-client]]), and then converge to the target
+latency ([[#ll-latency-control]]). In regular live operation, the presentation delay
+determines the playback position relative to the live edge from the start of playback.
 
 Note: A service that signals both values can make the two modes consistent by setting <code><b>MPD</b>@suggestedPresentationDelay</code> to a value that results in approximately the presentation latency given by `Latency@target`.
 
@@ -539,7 +553,17 @@ apply to every MPD update of a dynamic Media Presentation [[DASHIF-TIMING]]
 - A Representation of an existing Period <span class=modal-keyword>shall</span> keep functionally equivalent
     attributes and elements and functionally identical Segments with the same
     indices as the Representation with the same `@id` in the previous MPD
-    (IOP v4.3 clause 4.4.3.3, which restates ISO/IEC 23009-1 [[DASHIF-IOP43]]).
+    (IOP v4.3 clause 4.4.3.3, which restates ISO/IEC 23009-1 [[DASHIF-IOP43]]),
+    except for the addition of an <b>InbandEventStream</b> element permitted below.
+- An MPD update <span class=modal-keyword>may</span> add an <b>InbandEventStream</b> element to an Adaptation Set or a Representation of an existing Period, to request that clients start processing the corresponding inband `emsg` boxes, as permitted by [Part 10, MPD update constraints](https://dashif.org/Guidelines/iop-v5/part10-events.html#inband-mpd-update).
+    The Segments, which carry the `emsg` boxes, do not change.
+
+    Note: ISO verification pending (V-21): whether the MPD update constraints of
+    ISO/IEC 23009-1 (clause to be verified) permit the addition of an
+    <b>InbandEventStream</b> element to an existing Period is not confirmed; interim
+    treatment: this Part follows the published Part 10, the addition is not a violation
+    of the preceding constraint, and any other change of the attributes and elements of
+    an existing Representation remains excluded.
 - Changes of the Segment references of an existing Period, including changes of
     the <b>SegmentTimeline</b>, <span class=modal-keyword>shall</span> follow
     [Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing) and
@@ -991,8 +1015,14 @@ When a live service is offered on demand, the following applies:
     the Segments, including any gaps of the live service, even if the live
     service used <code><b>SegmentTemplate</b>@duration</code>. The accurate timing can require
     parsing the Segments (at least up to the `tfdt` box).
-- The same template variables (`$Number$` or `$Time$`) as in the live service
+- For a Representation whose live Segments are reused, the same template variables (`$Number$` or `$Time$`) as in the live service
     <span class=modal-keyword>shall</span> be used, so that the Segment URLs remain the same.
+    A Representation that is repackaged for the on-demand service, for example a
+    trick-mode Representation with one Segment per Period and indexed addressing
+    ([Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#trick-mode-live-to-vod)),
+    does not reuse the live Segments; this requirement and the preceding recommendation
+    on the <b>SegmentTimeline</b> do not apply to it, and its addressing follows the
+    rules for the addressing mode it uses.
 - <b>InbandEventStream</b> elements for MPD validity expiration events <span class=modal-keyword>should not</span>
     be present in the static MPD. The `emsg` boxes are not removed from the
     Segments, since this would change the cached Segments; clients ignore them
@@ -1099,16 +1129,15 @@ the same rules as other MPD updates of a dynamic presentation
 ([[#live-mpd-update-constraints]]) [[DASHIF-TIMING]]. The modifications of step 3
 are made after clients are expected to have stopped processing MPD updates
 [[DASHIF-LIVE2VOD]] [[DASHIF-IOP43]] (clause 4.6.4); they are not subject to [[#live-mpd-update-constraints]].
-Whether ISO/IEC 23009-1 subjects this last update to its MPD update constraints
-could not be checked (see the Issue below).
 
-Issue: The DASH-IF Timing Model applies the MPD update constraints to the content
-changes made together with a change of <code><b>MPD</b>@type</code> to `static`; the live2vod feature
-permits all on-demand modifications after the grace period. IOP v4.3 (clause 4.6.4)
-also permits the on-demand modifications together with the change of
-<code><b>MPD</b>@type</code>. Whether ISO/IEC 23009-1 subjects the update that makes the MPD
-static to its MPD update constraints (clause to be verified) is open; it matters only for
-clients that still process MPD updates after the grace period.
+Note: ISO verification pending (V-22): whether ISO/IEC 23009-1 subjects the MPD update
+that makes the MPD static to its MPD update constraints (clause to be verified) is not
+confirmed; the DASH-IF Timing Model applies the constraints to content changes made
+together with a change of <code><b>MPD</b>@type</code> to `static`, whereas the live2vod
+feature permits all on-demand modifications after the grace period and IOP v4.3
+(clause 4.6.4) permits them together with the change of <code><b>MPD</b>@type</code>;
+interim treatment: the rules above apply, and the question matters only for clients
+that still process MPD updates after the grace period.
 
 ### Client Behaviour ### {#live-to-vod-client}
 
@@ -1139,4 +1168,7 @@ static MPD).
 Note: Trick modes for live services, including Trick-Mode Adaptation Sets after the
 conversion to an on-demand service, are specified in
 [Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#trick-mode-live).
+Trick-mode Representations whose live Segments are reused keep their live addressing
+([[#live-to-vod-offering]]); repackaged trick-mode Representations use the addressing
+that Part 11 recommends.
 Consistent-delay live services of IOP v4.3 are not part of this edition.

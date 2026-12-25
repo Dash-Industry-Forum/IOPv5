@@ -429,7 +429,7 @@ requirements:
     MPDs (not checked). Status agreed: unchanged in substance from the source (v43).'
 - id: P4-R016
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 275
+  line: 282
   anchor: live-so-requirements
   clause: 4.4.6
   heading: Service Offering Requirements and Guidelines
@@ -463,7 +463,7 @@ requirements:
     previous_fingerprint: 36973c443106
 - id: P4-R017
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 279
+  line: 286
   anchor: live-so-requirements
   clause: 4.4.6
   heading: Service Offering Requirements and Guidelines
@@ -505,7 +505,7 @@ requirements:
     previous_fingerprint: 59e12f534004
 - id: P4-R018
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 284
+  line: 291
   anchor: live-so-requirements
   clause: 4.4.6
   heading: Service Offering Requirements and Guidelines
@@ -535,7 +535,7 @@ requirements:
     the source (v43) (editorial correction only).'
 - id: P4-R019
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 284
+  line: 291
   anchor: live-so-requirements
   clause: 4.4.6
   heading: Service Offering Requirements and Guidelines
@@ -563,7 +563,7 @@ requirements:
     in substance from the source (v43).'
 - id: P4-R020
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 307
+  line: 314
   anchor: availability-window
   clause: 4.4.7
   heading: Availability Window
@@ -715,7 +715,7 @@ requirements:
     availability (P2 #segment-availability-general); Part 4 #availability-window now references Part 2'
 - id: P4-R024
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 356
+  line: 363
   anchor: time-shift-buffer
   clause: 4.4.8
   heading: Time Shift Buffer
@@ -742,7 +742,7 @@ requirements:
     correction only).'
 - id: P4-R025
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 369
+  line: 376
   anchor: time-shift-buffer
   clause: 4.4.8
   heading: Time Shift Buffer
@@ -768,7 +768,7 @@ requirements:
     in substance from the source (tm).'
 - id: P4-R026
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 369
+  line: 376
   anchor: time-shift-buffer
   clause: 4.4.8
   heading: Time Shift Buffer
@@ -793,7 +793,7 @@ requirements:
   rationale: 'Timing Model 21:476, same words. Status agreed: unchanged in substance from the source (tm).'
 - id: P4-R027
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 377
+  line: 384
   anchor: time-shift-buffer
   clause: 4.4.8
   heading: Time Shift Buffer
@@ -820,7 +820,7 @@ requirements:
     (tm).'
 - id: P4-R028
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 382
+  line: 389
   anchor: time-shift-buffer
   clause: 4.4.8
   heading: Time Shift Buffer
@@ -847,7 +847,7 @@ requirements:
     from the source (tm).'
 - id: P4-R029
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 405
+  line: 412
   anchor: presentation-delay
   clause: 4.4.9
   heading: Presentation Delay
@@ -873,7 +873,7 @@ requirements:
     from the source (tm).'
 - id: P4-R030
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 412
+  line: 419
   anchor: presentation-delay
   clause: 4.4.9
   heading: Presentation Delay
@@ -901,7 +901,7 @@ requirements:
     (tm).'
 - id: P4-R031
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 412
+  line: 419
   anchor: presentation-delay
   clause: 4.4.9
   heading: Presentation Delay
@@ -930,7 +930,7 @@ requirements:
     ''replace'').'
 - id: P4-R032
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 451
+  line: 465
   anchor: live-updates-preliminaries
   clause: 4.5.1
   heading: Preliminaries
@@ -1024,7 +1024,7 @@ requirements:
     presence rule.'
 - id: P4-R035
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 473
+  line: 487
   anchor: live-updates-requirements
   clause: 4.5.2
   heading: Service Offering Requirements and Guidelines
@@ -1062,7 +1062,7 @@ requirements:
     previous_fingerprint: c77fc87c3235
 - id: P4-R036
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 498
+  line: 512
   anchor: live-mpd-snapshot-validity
   clause: 4.5.3
   heading: MPD Snapshot Validity
@@ -1086,7 +1086,7 @@ requirements:
   rationale: 'Timing Model 21:561, same words. Status agreed: unchanged in substance from the source (tm).'
 - id: P4-R037
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 503
+  line: 517
   anchor: live-mpd-snapshot-validity
   clause: 4.5.3
   heading: MPD Snapshot Validity
@@ -1112,7 +1112,7 @@ requirements:
     than a checkable constraint. Status agreed: unchanged in substance from the source (tm).'
 - id: P4-R038
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 510
+  line: 524
   anchor: live-mpd-snapshot-validity
   clause: 4.5.3
   heading: MPD Snapshot Validity
@@ -1138,7 +1138,7 @@ requirements:
     agreed: unchanged in substance from the source (tm).'
 - id: P4-R039
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 569
+  line: 593
   anchor: live-mpd-add-content
   clause: 4.5.5
   heading: Adding Content to the MPD
@@ -1163,7 +1163,7 @@ requirements:
     DASH. Status agreed: unchanged in substance from the source (tm) (editorial correction only).'
 - id: P4-R040
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 570
+  line: 594
   anchor: live-mpd-add-content
   clause: 4.5.5
   heading: Adding Content to the MPD
@@ -1189,7 +1189,7 @@ requirements:
     only).'
 - id: P4-R041
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 572
+  line: 596
   anchor: live-mpd-add-content
   clause: 4.5.5
   heading: Adding Content to the MPD
@@ -1214,7 +1214,7 @@ requirements:
     fix in the editorial pass. Status agreed: unchanged in substance from the source (tm).'
 - id: P4-R042
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 580
+  line: 604
   anchor: live-mpd-add-content
   clause: 4.5.5
   heading: Adding Content to the MPD
@@ -1239,7 +1239,7 @@ requirements:
     source (tm).'
 - id: P4-R043
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 597
+  line: 621
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -1264,7 +1264,7 @@ requirements:
     in substance from the source (tm) (editorial correction only).'
 - id: P4-R044
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 598
+  line: 622
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -1289,7 +1289,7 @@ requirements:
     in substance from the source (tm) (editorial correction only).'
 - id: P4-R045
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 599
+  line: 623
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -1314,7 +1314,7 @@ requirements:
     in substance from the source (tm) (editorial correction only).'
 - id: P4-R046
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 600
+  line: 624
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -1341,7 +1341,7 @@ requirements:
     only).'
 - id: P4-R047
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 618
+  line: 642
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -1375,7 +1375,7 @@ requirements:
     previous_fingerprint: 2b8c5c5f6600
 - id: P4-R048
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 637
+  line: 661
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -1403,7 +1403,7 @@ requirements:
     from the source (tm).'
 - id: P4-R049
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 637
+  line: 661
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -1428,7 +1428,7 @@ requirements:
     from the source (tm).'
 - id: P4-R050
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 645
+  line: 669
   anchor: live-mpd-end
   clause: 4.5.7
   heading: End of Live Content
@@ -1455,7 +1455,7 @@ requirements:
     source (tm).'
 - id: P4-R051
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 657
+  line: 681
   anchor: live-mpd-end
   clause: 4.5.7
   heading: End of Live Content
@@ -1480,7 +1480,7 @@ requirements:
   rationale: 'Timing Model 21:651, same words. Status agreed: unchanged in substance from the source (tm).'
 - id: P4-R052
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 664
+  line: 688
   anchor: live-mpd-end
   clause: 4.5.7
   heading: End of Live Content
@@ -1508,7 +1508,7 @@ requirements:
     (21:655) is missing (D-P2-08). Status agreed: unchanged in substance from the source (tm).'
 - id: P4-R053
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 664
+  line: 688
   anchor: live-mpd-end
   clause: 4.5.7
   heading: End of Live Content
@@ -1534,7 +1534,7 @@ requirements:
     "not" outside). Status agreed: unchanged in substance from the source (tm).'
 - id: P4-R054
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 707
+  line: 731
   anchor: live-mpd-refreshes
   clause: 4.5.9
   heading: MPD Refreshes
@@ -1559,7 +1559,7 @@ requirements:
     unchanged in substance from the source (tm).'
 - id: P4-R055
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 714
+  line: 738
   anchor: live-mpd-refreshes
   clause: 4.5.9
   heading: MPD Refreshes
@@ -1585,7 +1585,7 @@ requirements:
     in substance from the source (tm).'
 - id: P4-R056
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 721
+  line: 745
   anchor: live-mpd-refreshes
   clause: 4.5.9
   heading: MPD Refreshes
@@ -1620,7 +1620,7 @@ requirements:
     previous_fingerprint: 981a214dd2dd
 - id: P4-R057
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 738
+  line: 762
   anchor: live-segment-based-requirements
   clause: 4.6.2
   heading: Service Offering Requirements and Guidelines
@@ -1648,7 +1648,7 @@ requirements:
     unchanged in substance from the source (v43).'
 - id: P4-R058
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 741
+  line: 765
   anchor: live-segment-based-requirements
   clause: 4.6.2
   heading: Service Offering Requirements and Guidelines
@@ -1675,7 +1675,7 @@ requirements:
     from the source (v43).'
 - id: P4-R059
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 743
+  line: 767
   anchor: live-segment-based-requirements
   clause: 4.6.2
   heading: Service Offering Requirements and Guidelines
@@ -1703,7 +1703,7 @@ requirements:
     the source (v43).'
 - id: P4-R060
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 758
+  line: 782
   anchor: live-sync-background
   clause: 4.7.1
   heading: Background
@@ -1729,7 +1729,7 @@ requirements:
     become informative text. Status agreed: unchanged in substance from the source (v43).'
 - id: P4-R061
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 766
+  line: 790
   anchor: live-sync-service
   clause: 4.7.2
   heading: Service Provider Requirements and Guidelines
@@ -1758,7 +1758,7 @@ requirements:
     contains the Part 2 ''shall'' for UTCTiming (P4-R063) and the v4.3 4.7.2 time server rule (P4-R207).'
 - id: P4-R062
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 769
+  line: 793
   anchor: live-sync-service
   clause: 4.7.2
   heading: Service Provider Requirements and Guidelines
@@ -1785,7 +1785,7 @@ requirements:
     agreed: unchanged in substance from the source (v43).'
 - id: P4-R063
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 772
+  line: 796
   anchor: live-sync-service
   clause: 4.7.2
   heading: Service Provider Requirements and Guidelines
@@ -1872,7 +1872,7 @@ requirements:
     Part 2 #clock-sync); the rule for MPDs without UTCTiming no longer applies.'
 - id: P4-R065
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 799
+  line: 823
   anchor: live-sync-client
   clause: 4.7.3
   heading: Client Requirements and Guidelines
@@ -1903,7 +1903,7 @@ requirements:
     synchronize'' is in Part 2 #clock-sync, the list items here are live-specific.'
 - id: P4-R066
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 802
+  line: 826
   anchor: live-sync-client
   clause: 4.7.3
   heading: Client Requirements and Guidelines
@@ -1944,7 +1944,7 @@ requirements:
     previous_fingerprint: 824ed44cf6f3
 - id: P4-R067
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 802
+  line: 826
   anchor: live-sync-client
   clause: 4.7.3
   heading: Client Requirements and Guidelines
@@ -1972,7 +1972,7 @@ requirements:
     fallback is kept under D-P2-02. Resolution 2026-12-24: v4.3 4.7.3; kept with the rewritten P4-R066.'
 - id: P4-R068
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 808
+  line: 832
   anchor: live-sync-client
   clause: 4.7.3
   heading: Client Requirements and Guidelines
@@ -2014,7 +2014,7 @@ requirements:
     previous_fingerprint: 456a6cc77e8a
 - id: P4-R069
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 839
+  line: 863
   anchor: live-client-joining
   clause: 4.8.2
   heading: Joining, Initial Buffering and Playout
@@ -2039,7 +2039,7 @@ requirements:
     has to be confirmed. Status agreed: unchanged in substance from the source (v43).'
 - id: P4-R070
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 938
+  line: 962
   anchor: live-to-vod
   clause: '4.10'
   heading: Provisioning of Live Content in On-Demand Mode
@@ -2065,7 +2065,7 @@ requirements:
     (v43) (editorial correction only).'
 - id: P4-R071
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 109
+  line: 108
   anchor: ll-definitions
   clause: '5.4'
   heading: Definitions
@@ -2093,7 +2093,7 @@ requirements:
     only).'
 - id: P4-R072
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 133
+  line: 132
   anchor: ll-so-general
   clause: 5.5.1
   heading: General
@@ -2120,7 +2120,7 @@ requirements:
     it. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R073
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 139
+  line: 138
   anchor: ll-so-general
   clause: 5.5.1
   heading: General
@@ -2147,7 +2147,7 @@ requirements:
     unchanged in substance from the source (r8).'
 - id: P4-R074
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 149
+  line: 148
   anchor: ll-so-general
   clause: 5.5.1
   heading: General
@@ -2174,7 +2174,7 @@ requirements:
     unchanged in substance from the source (r8) (editorial correction only).'
 - id: P4-R075
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 159
+  line: 158
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2201,7 +2201,7 @@ requirements:
     in substance from the source (r8).'
 - id: P4-R076
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 165
+  line: 164
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2227,7 +2227,7 @@ requirements:
     unchanged in substance from the source (r8).'
 - id: P4-R077
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 170
+  line: 169
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2256,7 +2256,7 @@ requirements:
     unchanged in substance from the source (r8).'
 - id: P4-R078
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 170
+  line: 169
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2283,7 +2283,7 @@ requirements:
     the source (r8) (editorial correction only).'
 - id: P4-R079
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 170
+  line: 169
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2317,7 +2317,7 @@ requirements:
     previous_fingerprint: 3f7307bb5449
 - id: P4-R080
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 187
+  line: 210
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2343,7 +2343,7 @@ requirements:
     Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R081
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 187
+  line: 210
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2370,7 +2370,7 @@ requirements:
     from the source (r8).'
 - id: P4-R082
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 198
+  line: 221
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2396,7 +2396,7 @@ requirements:
     substance from the source (r8) (editorial correction only).'
 - id: P4-R083
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 200
+  line: 223
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2471,7 +2471,7 @@ requirements:
     #ll-so-requirements now references #live-sync-service'
 - id: P4-R085
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 210
+  line: 233
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2500,7 +2500,7 @@ requirements:
     unchanged in substance from the source (r8).'
 - id: P4-R086
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 210
+  line: 233
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2528,7 +2528,7 @@ requirements:
     unchanged in substance from the source (r8).'
 - id: P4-R087
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 218
+  line: 241
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2557,7 +2557,7 @@ requirements:
     Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R088
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 218
+  line: 241
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2587,7 +2587,7 @@ requirements:
     the scheme for information (INFO): the codes of ISO/IEC 23009-1 were not checked (open question).'
 - id: P4-R089
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 224
+  line: 247
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2616,7 +2616,7 @@ requirements:
     also derives the media type from ContentComponent, Representation@mimeType and @codecs.'
 - id: P4-R090
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 224
+  line: 247
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2644,7 +2644,7 @@ requirements:
     from the source (r8) (editorial correction only).'
 - id: P4-R091
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 229
+  line: 252
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2674,7 +2674,7 @@ requirements:
     Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R092
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 232
+  line: 255
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2700,7 +2700,7 @@ requirements:
     from the source (r8) (editorial correction only).'
 - id: P4-R093
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 232
+  line: 255
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -2728,7 +2728,7 @@ requirements:
     P6. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R094
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 251
+  line: 280
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -2776,7 +2776,7 @@ requirements:
     previous_fingerprint: aed8b5b20c22
 - id: P4-R095
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 256
+  line: 285
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -2803,7 +2803,7 @@ requirements:
     is in the list markup. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R096
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 257
+  line: 286
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -2832,7 +2832,7 @@ requirements:
     under D-P2-02 (dependency table row 7). Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R097
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 259
+  line: 288
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -2904,7 +2904,7 @@ requirements:
     now reference Part 2'
 - id: P4-R099
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 262
+  line: 291
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -2931,7 +2931,7 @@ requirements:
     2026-12-24: r8 9.X.4.3; xs:boolean values written in lower case (editorial).'
 - id: P4-R100
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 264
+  line: 293
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -2957,7 +2957,7 @@ requirements:
   rationale: 'r8 9.X.4.3, reworded. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R101
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 266
+  line: 295
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -2991,7 +2991,7 @@ requirements:
     ''$Number$ and $Time$'' corrected to ''or'' (P3; r8 elsewhere and Part 2 addressing). Checked by P4_LL_ADDRESSING.'
 - id: P4-R102
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 272
+  line: 301
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -3029,7 +3029,7 @@ requirements:
     previous_fingerprint: 5254f2c44f82
 - id: P4-R103
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 315
+  line: 351
   anchor: ll-segment-as
   clause: 5.5.4
   heading: Low-Latency Segment Adaptation Set
@@ -3055,7 +3055,7 @@ requirements:
     Set. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R104
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 316
+  line: 352
   anchor: ll-segment-as
   clause: 5.5.4
   heading: Low-Latency Segment Adaptation Set
@@ -3080,7 +3080,7 @@ requirements:
   rationale: 'Identical to r8 9.X.4.4. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R105
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 316
+  line: 352
   anchor: ll-segment-as
   clause: 5.5.4
   heading: Low-Latency Segment Adaptation Set
@@ -3108,7 +3108,7 @@ requirements:
     agreed: unchanged in substance from the source (r8).'
 - id: P4-R106
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 319
+  line: 355
   anchor: ll-segment-as
   clause: 5.5.4
   heading: Low-Latency Segment Adaptation Set
@@ -3143,7 +3143,7 @@ requirements:
     false.'
 - id: P4-R107
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 322
+  line: 358
   anchor: ll-segment-as
   clause: 5.5.4
   heading: Low-Latency Segment Adaptation Set
@@ -3174,7 +3174,7 @@ requirements:
     informative examples violate it (P8). Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R108
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 333
+  line: 369
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3200,7 +3200,7 @@ requirements:
     Set. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R109
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 334
+  line: 370
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3231,7 +3231,7 @@ requirements:
     with media-specific constraints).'
 - id: P4-R110
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 336
+  line: 372
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3260,7 +3260,7 @@ requirements:
     conformance is the testable part. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R111
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 336
+  line: 372
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3288,7 +3288,7 @@ requirements:
     "shall" for one option. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R112
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 341
+  line: 377
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3318,7 +3318,7 @@ requirements:
     unchanged in substance from the source (r8).'
 - id: P4-R113
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 344
+  line: 380
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3348,7 +3348,7 @@ requirements:
     the Part 10 draft rule (emsg at the start) is a general rule to which this is the low-latency case.'
 - id: P4-R114
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 345
+  line: 381
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3376,7 +3376,7 @@ requirements:
     2026-12-24: P6: kept, see P4-R113.'
 - id: P4-R115
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 347
+  line: 383
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3405,7 +3405,7 @@ requirements:
     2026-12-24: P6: kept, see P4-R113.'
 - id: P4-R116
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 349
+  line: 385
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3431,7 +3431,7 @@ requirements:
     "shall". Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R117
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 351
+  line: 387
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3465,7 +3465,7 @@ requirements:
     (WARNING).'
 - id: P4-R118
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 361
+  line: 397
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3497,7 +3497,7 @@ requirements:
     (WARNING).'
 - id: P4-R119
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 366
+  line: 402
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3524,7 +3524,7 @@ requirements:
     (r8).'
 - id: P4-R120
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 372
+  line: 408
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3552,7 +3552,7 @@ requirements:
     to the Resync option only. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R121
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 376
+  line: 412
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3578,7 +3578,7 @@ requirements:
     in substance from the source (r8).'
 - id: P4-R122
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 379
+  line: 415
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3605,7 +3605,7 @@ requirements:
     source (r8).'
 - id: P4-R123
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 379
+  line: 415
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3631,7 +3631,7 @@ requirements:
     source (r8).'
 - id: P4-R124
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 379
+  line: 415
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -3686,7 +3686,7 @@ requirements:
     setup); no requirement, keyword markup removed.'
 - id: P4-R126
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 421
+  line: 457
   anchor: ll-legacy
   clause: 5.5.6
   heading: Legacy Setup
@@ -3745,7 +3745,7 @@ requirements:
     setup); no requirement, keyword markup removed.'
 - id: P4-R128
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 428
+  line: 464
   anchor: ll-legacy
   clause: 5.5.6
   heading: Legacy Setup
@@ -3830,7 +3830,7 @@ requirements:
     setup); no requirement, keyword markup removed.'
 - id: P4-R131
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 455
+  line: 491
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -3856,7 +3856,7 @@ requirements:
   rationale: 'r8 9.X.5, reworded. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R132
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 460
+  line: 496
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -3885,7 +3885,7 @@ requirements:
     only).'
 - id: P4-R133
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 463
+  line: 499
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -3911,7 +3911,7 @@ requirements:
   rationale: 'Restored from r8 9.X.5 item 1. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R134
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 471
+  line: 507
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -3937,7 +3937,7 @@ requirements:
     needs defined legacy content. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R135
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 474
+  line: 510
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -3964,7 +3964,7 @@ requirements:
     the current edition (D-P2-12). Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R136
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 505
+  line: 548
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -3991,7 +3991,7 @@ requirements:
     Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R137
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 517
+  line: 567
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4019,7 +4019,7 @@ requirements:
     open. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R138
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 517
+  line: 567
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4046,7 +4046,7 @@ requirements:
     from the source (r8) (editorial correction only).'
 - id: P4-R139
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 525
+  line: 575
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4073,7 +4073,7 @@ requirements:
     open. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R140
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 527
+  line: 577
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4101,7 +4101,7 @@ requirements:
     Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R141
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 527
+  line: 577
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4129,7 +4129,7 @@ requirements:
     (D-P2-12). Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R142
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 531
+  line: 581
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4160,7 +4160,7 @@ requirements:
     from the source (r8).'
 - id: P4-R143
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 531
+  line: 581
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4197,7 +4197,7 @@ requirements:
     handoff H-1/H-2); the client rule of r8 is kept.'
 - id: P4-R144
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 536
+  line: 586
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4223,7 +4223,7 @@ requirements:
   rationale: 'Restored from r8 9.X.5 item 7. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R145
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 536
+  line: 586
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4249,7 +4249,7 @@ requirements:
     from the source (r8) (editorial correction only).'
 - id: P4-R146
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 539
+  line: 589
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4277,7 +4277,7 @@ requirements:
     agreed: unchanged in substance from the source (r8).'
 - id: P4-R147
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 546
+  line: 596
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4303,7 +4303,7 @@ requirements:
     from the source (r8) (editorial correction only).'
 - id: P4-R148
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 549
+  line: 599
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4330,7 +4330,7 @@ requirements:
     source (r8).'
 - id: P4-R149
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 553
+  line: 603
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4357,7 +4357,7 @@ requirements:
     edition (D-P2-12). Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R150
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 556
+  line: 606
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4382,7 +4382,7 @@ requirements:
   rationale: 'Restored from r8 9.X.5 item 8. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R151
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 558
+  line: 608
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4410,7 +4410,7 @@ requirements:
     been checked (D-P2-12). Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R152
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 561
+  line: 611
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4436,7 +4436,7 @@ requirements:
   rationale: 'Restored from r8 9.X.5 item 8b. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R153
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 565
+  line: 615
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4463,7 +4463,7 @@ requirements:
   rationale: 'Restored from r8 9.X.5 item 8c. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R154
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 568
+  line: 618
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4490,7 +4490,7 @@ requirements:
     substance from the source (r8).'
 - id: P4-R155
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 568
+  line: 618
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4516,7 +4516,7 @@ requirements:
   rationale: 'Restored from r8 9.X.5 item 9. Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R156
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 572
+  line: 622
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4546,7 +4546,7 @@ requirements:
     the reference now resolves.'
 - id: P4-R157
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 574
+  line: 624
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4574,7 +4574,7 @@ requirements:
     edition (D-P2-12). Status agreed: unchanged in substance from the source (r8).'
 - id: P4-R158
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 576
+  line: 626
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -4601,7 +4601,7 @@ requirements:
     in substance from the source (r8).'
 - id: P4-R159
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 607
+  line: 657
   anchor: ll-chunk-duration
   clause: 5.7.2
   heading: Encoding and CMAF Chunk Duration
@@ -4629,7 +4629,7 @@ requirements:
     only).'
 - id: P4-R160
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 607
+  line: 657
   anchor: ll-chunk-duration
   clause: 5.7.2
   heading: Encoding and CMAF Chunk Duration
@@ -4657,7 +4657,7 @@ requirements:
     agreed: unchanged in substance from the source (r8) (editorial correction only).'
 - id: P4-R161
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 616
+  line: 666
   anchor: ll-chunk-duration
   clause: 5.7.2
   heading: Encoding and CMAF Chunk Duration
@@ -4684,7 +4684,7 @@ requirements:
     from the source (r8) (editorial correction only).'
 - id: P4-R162
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 616
+  line: 666
   anchor: ll-chunk-duration
   clause: 5.7.2
   heading: Encoding and CMAF Chunk Duration
@@ -4711,7 +4711,7 @@ requirements:
     from the source (r8) (editorial correction only).'
 - id: P4-R163
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 631
+  line: 681
   anchor: ll-prft
   clause: 5.7.3
   heading: Producer Reference Time
@@ -4740,7 +4740,7 @@ requirements:
     (r8) (editorial correction only).'
 - id: P4-R164
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 645
+  line: 695
   anchor: ll-prft
   clause: 5.7.3
   heading: Producer Reference Time
@@ -4776,7 +4776,7 @@ requirements:
     previous_fingerprint: 519eaf225968
 - id: P4-R165
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 668
+  line: 719
   anchor: ll-service-description
   clause: 5.7.4
   heading: Service Description
@@ -4802,7 +4802,7 @@ requirements:
     from the source (r8) (editorial correction only).'
 - id: P4-R166
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 695
+  line: 746
   anchor: ll-resync
   clause: 5.7.5
   heading: Resynchronization Points
@@ -4828,7 +4828,7 @@ requirements:
     Status agreed: unchanged in substance from the source (r8) (editorial correction only).'
 - id: P4-R167
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 697
+  line: 748
   anchor: ll-resync
   clause: 5.7.5
   heading: Resynchronization Points
@@ -4854,7 +4854,7 @@ requirements:
     Status agreed: unchanged in substance from the source (r8) (editorial correction only).'
 - id: P4-R168
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 704
+  line: 755
   anchor: ll-resync
   clause: 5.7.5
   heading: Resynchronization Points
@@ -4881,7 +4881,7 @@ requirements:
     only).'
 - id: P4-R169
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 706
+  line: 757
   anchor: ll-resync
   clause: 5.7.5
   heading: Resynchronization Points
@@ -4908,7 +4908,7 @@ requirements:
     only).'
 - id: P4-R170
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 1238
+  line: 1288
   anchor: ll-packager
   clause: 5.7.10
   heading: MPD Generator and Packager Operation
@@ -4935,7 +4935,7 @@ requirements:
     correction only).'
 - id: P4-R171
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 1265
+  line: 1315
   anchor: ll-client-guidelines-general
   clause: 5.8.1
   heading: General
@@ -4961,7 +4961,7 @@ requirements:
     in substance from the source (r8) (editorial correction only).'
 - id: P4-R172
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 1267
+  line: 1317
   anchor: ll-client-guidelines-general
   clause: 5.8.1
   heading: General
@@ -4988,7 +4988,7 @@ requirements:
     substance from the source (r8) (editorial correction only).'
 - id: P4-R173
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 1271
+  line: 1321
   anchor: ll-client-guidelines-general
   clause: 5.8.1
   heading: General
@@ -5188,7 +5188,7 @@ requirements:
   rationale: v4.3 4.3.2.2 'it is recommended' now marked as 'should' (editorial).
 - id: P4-R180
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 373
+  line: 380
   anchor: time-shift-buffer
   clause: 4.4.8
   heading: Time Shift Buffer
@@ -5215,7 +5215,7 @@ requirements:
   rationale: Timing Model 21:478 (coverage row 47).
 - id: P4-R181
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 377
+  line: 384
   anchor: time-shift-buffer
   clause: 4.4.8
   heading: Time Shift Buffer
@@ -5242,7 +5242,7 @@ requirements:
   rationale: Timing Model 21:483 end-of-live exception (coverage row 48).
 - id: P4-R182
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 423
+  line: 437
   anchor: presentation-delay
   clause: 4.4.9
   heading: Presentation Delay
@@ -5270,7 +5270,7 @@ requirements:
   rationale: Timing Model 21:505 (coverage row 53). Checked by P4_SUGGESTED_PRESENTATION_DELAY_TOO_LARGE.
 - id: P4-R183
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 423
+  line: 437
   anchor: presentation-delay
   clause: 4.4.9
   heading: Presentation Delay
@@ -5297,7 +5297,7 @@ requirements:
   rationale: 'Timing Model 21:512 (coverage row 54); covers issue #50.'
 - id: P4-R184
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 423
+  line: 437
   anchor: presentation-delay
   clause: 4.4.9
   heading: Presentation Delay
@@ -5324,7 +5324,7 @@ requirements:
   rationale: Timing Model 21:512 (coverage row 55).
 - id: P4-R185
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 476
+  line: 490
   anchor: live-updates-requirements
   clause: 4.5.2
   heading: Service Offering Requirements and Guidelines
@@ -5351,7 +5351,7 @@ requirements:
   rationale: Timing Model 21:553 (coverage row 65).
 - id: P4-R186
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 516
+  line: 530
   anchor: live-mpd-snapshot-validity
   clause: 4.5.3
   heading: MPD Snapshot Validity
@@ -5378,7 +5378,7 @@ requirements:
   rationale: Timing Model 21:575 (coverage row 69).
 - id: P4-R187
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 516
+  line: 530
   anchor: live-mpd-snapshot-validity
   clause: 4.5.3
   heading: MPD Snapshot Validity
@@ -5405,7 +5405,7 @@ requirements:
   rationale: Timing Model 21:581 (coverage row 70).
 - id: P4-R188
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 529
+  line: 543
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -5431,7 +5431,7 @@ requirements:
   rationale: Timing Model 21:539 (coverage row 56); needs two MPD snapshots.
 - id: P4-R189
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 532
+  line: 546
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -5457,7 +5457,7 @@ requirements:
   rationale: Timing Model 21:541 (row 57); Period@id from v4.3 4.4.3.3 and the DVB-DASH list.
 - id: P4-R190
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 533
+  line: 547
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -5484,7 +5484,7 @@ requirements:
   rationale: Timing Model 21:542 (row 58).
 - id: P4-R191
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 535
+  line: 549
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -5511,7 +5511,7 @@ requirements:
   rationale: Timing Model 21:543 (row 59). Checked by P4_ADAPTATION_SET_ID_MISSING.
 - id: P4-R192
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 536
+  line: 550
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -5540,7 +5540,7 @@ requirements:
   rationale: Timing Model 21:544-547 (rows 60-63) combined.
 - id: P4-R193
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 543
+  line: 567
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -5569,7 +5569,7 @@ requirements:
     v4.3 4.4.3.4/4.5.2.2.'
 - id: P4-R194
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 557
+  line: 581
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -5596,7 +5596,7 @@ requirements:
   rationale: Timing Model 21:551 (row 64).
 - id: P4-R195
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 580
+  line: 604
   anchor: live-mpd-add-content
   clause: 4.5.5
   heading: Adding Content to the MPD
@@ -5622,7 +5622,7 @@ requirements:
   rationale: Timing Model 21:592 (row 72).
 - id: P4-R196
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 586
+  line: 610
   anchor: live-mpd-add-content
   clause: 4.5.5
   heading: Adding Content to the MPD
@@ -5649,7 +5649,7 @@ requirements:
   rationale: Timing Model 21:601 (row 74).
 - id: P4-R197
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 603
+  line: 627
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -5675,7 +5675,7 @@ requirements:
   rationale: Timing Model 21:612 (row 75).
 - id: P4-R198
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 629
+  line: 653
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -5704,7 +5704,7 @@ requirements:
   rationale: Timing Model 21:635 (row 78).
 - id: P4-R199
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 637
+  line: 661
   anchor: live-mpd-remove-content
   clause: 4.5.6
   heading: Removing Content from the MPD
@@ -5730,7 +5730,7 @@ requirements:
   rationale: Timing Model 21:640 (row 80).
 - id: P4-R200
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 672
+  line: 696
   anchor: live-mpd-end
   clause: 4.5.7
   heading: End of Live Content
@@ -5758,7 +5758,7 @@ requirements:
   rationale: Timing Model 21:661 (row 87).
 - id: P4-R201
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 678
+  line: 702
   anchor: live-mpd-last-segment
   clause: 4.5.8
   heading: Signalling the Last Segment
@@ -5785,7 +5785,7 @@ requirements:
   rationale: 'Issue #86: the MPD update is the preferred means to signal the last Segment.'
 - id: P4-R202
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 678
+  line: 702
   anchor: live-mpd-last-segment
   clause: 4.5.8
   heading: Signalling the Last Segment
@@ -5813,7 +5813,7 @@ requirements:
     to the MPD end (#86).
 - id: P4-R203
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 687
+  line: 711
   anchor: live-mpd-last-segment
   clause: 4.5.8
   heading: Signalling the Last Segment
@@ -5840,7 +5840,7 @@ requirements:
   rationale: v4.3 4.4.3.5.
 - id: P4-R204
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 687
+  line: 711
   anchor: live-mpd-last-segment
   clause: 4.5.8
   heading: Signalling the Last Segment
@@ -5867,7 +5867,7 @@ requirements:
   rationale: v4.3 4.4.3.5.
 - id: P4-R205
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 696
+  line: 720
   anchor: live-mpd-last-segment
   clause: 4.5.8
   heading: Signalling the Last Segment
@@ -5895,7 +5895,7 @@ requirements:
   rationale: 'Issues #86/#87: refresh the MPD before treating a 404 after the end as an error.'
 - id: P4-R206
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 696
+  line: 720
   anchor: live-mpd-last-segment
   clause: 4.5.8
   heading: Signalling the Last Segment
@@ -5922,7 +5922,7 @@ requirements:
   rationale: v4.3 4.4.3.5 client search for lmsg (wording generalized from the last two Segments).
 - id: P4-R207
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 779
+  line: 803
   anchor: live-sync-service
   clause: 4.7.2
   heading: Service Provider Requirements and Guidelines
@@ -5949,7 +5949,7 @@ requirements:
   rationale: v4.3 4.7.2 time server accessibility and source.
 - id: P4-R208
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 789
+  line: 813
   anchor: live-sync-service
   clause: 4.7.2
   heading: Service Provider Requirements and Guidelines
@@ -5987,7 +5987,7 @@ requirements:
     previous_fingerprint: 6be4df2be532
 - id: P4-R209
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 808
+  line: 832
   anchor: live-sync-client
   clause: 4.7.3
   heading: Client Requirements and Guidelines
@@ -6013,7 +6013,7 @@ requirements:
   rationale: v4.3 4.7.3 'shall not request before SAST'; the draft wrote an unmarked 'must not'.
 - id: P4-R210
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 814
+  line: 838
   anchor: live-sync-client
   clause: 4.7.3
   heading: Client Requirements and Guidelines
@@ -6039,7 +6039,7 @@ requirements:
   rationale: v4.3 4.7.3 time zones.
 - id: P4-R211
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 816
+  line: 840
   anchor: live-sync-client
   clause: 4.7.3
   heading: Client Requirements and Guidelines
@@ -6066,7 +6066,7 @@ requirements:
   rationale: v4.3 4.7.3 query frequency and accuracy.
 - id: P4-R212
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 819
+  line: 843
   anchor: live-sync-client
   clause: 4.7.3
   heading: Client Requirements and Guidelines
@@ -6092,7 +6092,7 @@ requirements:
   rationale: v4.3 4.7.3 recovery.
 - id: P4-R213
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 866
+  line: 890
   anchor: live-robust-general
   clause: 4.9.1
   heading: General
@@ -6121,7 +6121,7 @@ requirements:
   rationale: 'v4.3 4.8.7/4.8.8 restated for the restored clauses (P5 option a, #87).'
 - id: P4-R214
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 874
+  line: 898
   anchor: live-robust-http
   clause: 4.9.2
   heading: HTTP Errors in Live Services
@@ -6150,7 +6150,7 @@ requirements:
   rationale: v4.3 4.8.2 live reactions to 4xx.
 - id: P4-R215
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 879
+  line: 903
   anchor: live-robust-http
   clause: 4.9.2
   heading: HTTP Errors in Live Services
@@ -6177,7 +6177,7 @@ requirements:
   rationale: v4.3 4.8.2 reaction to 5xx.
 - id: P4-R216
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 880
+  line: 904
   anchor: live-robust-http
   clause: 4.9.2
   heading: HTTP Errors in Live Services
@@ -6205,7 +6205,7 @@ requirements:
   rationale: v4.3 4.8.2 alternative BaseURL.
 - id: P4-R217
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 882
+  line: 906
   anchor: live-robust-http
   clause: 4.9.2
   heading: HTTP Errors in Live Services
@@ -6232,7 +6232,7 @@ requirements:
   rationale: v4.3 4.8.2 repeated MPD errors.
 - id: P4-R218
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 887
+  line: 911
   anchor: live-robust-segment-unavailability
   clause: 4.9.3
   heading: Segment Unavailability
@@ -6259,7 +6259,7 @@ requirements:
   rationale: v4.3 4.8.5 plain 404.
 - id: P4-R219
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 887
+  line: 911
   anchor: live-robust-segment-unavailability
   clause: 4.9.3
   heading: Segment Unavailability
@@ -6300,7 +6300,7 @@ requirements:
     previous_fingerprint: f93d1b4128b6
 - id: P4-R220
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 895
+  line: 919
   anchor: live-robust-encoder-failure
   clause: 4.9.4
   heading: Encoder and Segmenter Failure
@@ -6330,7 +6330,7 @@ requirements:
     gaps permitted per direction C, not in the gap-free set.
 - id: P4-R221
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 914
+  line: 938
   anchor: live-robust-encoder-failure
   clause: 4.9.4
   heading: Encoder and Segmenter Failure
@@ -6357,7 +6357,7 @@ requirements:
   rationale: v4.3 4.8.4 encoder clock drift.
 - id: P4-R222
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 914
+  line: 938
   anchor: live-robust-encoder-failure
   clause: 4.9.4
   heading: Encoder and Segmenter Failure
@@ -6385,7 +6385,7 @@ requirements:
   rationale: v4.3 4.8.4 Period-continuous additions and producer reference time.
 - id: P4-R223
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 922
+  line: 946
   anchor: live-robust-redundancy
   clause: 4.9.5
   heading: Redundant Encoders and Origins
@@ -6412,7 +6412,7 @@ requirements:
   rationale: v4.3 4.8.6 order of preference for redundancy.
 - id: P4-R224
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 945
+  line: 969
   anchor: live-to-vod
   clause: '4.10'
   heading: Provisioning of Live Content in On-Demand Mode
@@ -6441,7 +6441,7 @@ requirements:
     Part 4 owns the transition, Part 3 the static MPD).'
 - id: P4-R225
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 975
+  line: 999
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6466,7 +6466,7 @@ requirements:
   rationale: 'live2vod: reuse Segments and URLs.'
 - id: P4-R226
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 977
+  line: 1001
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6493,7 +6493,7 @@ requirements:
   rationale: 'live2vod: MPD@availabilityStartTime handling (consistent with D-P3-03).'
 - id: P4-R227
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 977
+  line: 1001
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6520,7 +6520,7 @@ requirements:
     on the static example only through schema; Part 3 handoff.'
 - id: P4-R228
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 982
+  line: 1006
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6545,7 +6545,7 @@ requirements:
   rationale: 'live2vod: Period structure.'
 - id: P4-R229
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 990
+  line: 1014
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6571,33 +6571,42 @@ requirements:
   rationale: 'live2vod: accurate SegmentTimeline in the static MPD.'
 - id: P4-R230
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 994
+  line: 1018
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
   keywords:
   - shall
-  text: The same template variables ($Number$ or $Time$) as in the live service shall be used, so that
-    the Segment URLs remain the same.
-  fingerprint: 3b30e4b8202b
+  text: For a Representation whose live Segments are reused, the same template variables ($Number$ or
+    $Time$) as in the live service shall be used, so that the Segment URLs remain the same.
+  fingerprint: 727f6a5ee7a2
   source:
-    id: l2v
-    document: DASH-IF feature Conversion of Live Services to VoD (live2vod, commit 5618939; https://dashif.org/DASH-IF-IOP/live2vod/)
-    locator: live2vod_content-offering-common-aspects
-  check_basis: guideline text compared
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-C/FR-01
+  check_basis: editor direction applied
   classification: migrated
   topic: live-to-vod
-  agreement: Pre-published DASH-IF feature (live2vod)
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
   depends_on:
   - dir-C
   contradicts: []
   testability: mpd-dynamic
   tests: []
-  disposition: agreed
-  rationale: 'live2vod: same templating mode.'
+  disposition: editor-resolved
+  rationale: 'Original source l2v#live2vod_content-offering-common-aspects. Editor-resolved (campaign
+    12, FR-01): the scope to reused Segments is an editor decision, so the class follows it. live2vod:
+    same templating mode. Campaign 12 (FR-01): scoped to Representations whose live Segments are reused,
+    the case the live2vod rule addresses (same URLs); a Representation repackaged for the on-demand service,
+    for example a trick-mode Representation with indexed addressing (Part 11 P11-R016), is outside it.'
+  history:
+  - change: 'Campaign 12: editor decisions implemented (Q2, 2.9, 2.10, 2.12, FR-01, FR-02)'
+    previous_text: The same template variables ($Number$ or $Time$) as in the live service shall be used,
+      so that the Segment URLs remain the same.
+    previous_fingerprint: 3b30e4b8202b
 - id: P4-R231
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 996
+  line: 1026
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6623,7 +6632,7 @@ requirements:
   rationale: 'live2vod: no MPD validity InbandEventStream in the static MPD.'
 - id: P4-R232
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1015
+  line: 1045
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6665,7 +6674,7 @@ requirements:
     previous_fingerprint: bf12b01198a5
 - id: P4-R233
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1023
+  line: 1053
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6691,7 +6700,7 @@ requirements:
   rationale: 'live2vod: middle Period durations.'
 - id: P4-R234
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1025
+  line: 1055
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6722,7 +6731,7 @@ requirements:
     previous_fingerprint: 4a5797dd4a6f
 - id: P4-R235
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1029
+  line: 1059
   anchor: live-to-vod-offering
   clause: 4.10.2
   heading: Content Offering
@@ -6748,7 +6757,7 @@ requirements:
   rationale: 'live2vod: signalling alternatives.'
 - id: P4-R236
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1055
+  line: 1085
   anchor: live-to-vod-scheduled
   clause: 4.10.3
   heading: Scheduled and Bounded Live Service
@@ -6775,7 +6784,7 @@ requirements:
   rationale: 'live2vod: scheduled and bounded service setup.'
 - id: P4-R237
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1065
+  line: 1095
   anchor: live-to-vod-scheduled
   clause: 4.10.3
   heading: Scheduled and Bounded Live Service
@@ -6801,7 +6810,7 @@ requirements:
   rationale: 'live2vod: order of the changes.'
 - id: P4-R238
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1070
+  line: 1100
   anchor: live-to-vod-transition
   clause: 4.10.4
   heading: Transition at the Same MPD URL
@@ -6828,7 +6837,7 @@ requirements:
   rationale: 'live2vod: new MPD URL in general; Timing Model note on expired content.'
 - id: P4-R239
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1079
+  line: 1109
   anchor: live-to-vod-transition
   clause: 4.10.4
   heading: Transition at the Same MPD URL
@@ -6854,7 +6863,7 @@ requirements:
   rationale: 'live2vod: first action at the end of live (v4.3 4.4.3.1).'
 - id: P4-R240
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1084
+  line: 1114
   anchor: live-to-vod-transition
   clause: 4.10.4
   heading: Transition at the Same MPD URL
@@ -6899,7 +6908,7 @@ requirements:
     previous_fingerprint: c8e26b5cb7d0
 - id: P4-R241
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1091
+  line: 1121
   anchor: live-to-vod-transition
   clause: 4.10.4
   heading: Transition at the Same MPD URL
@@ -6927,7 +6936,7 @@ requirements:
   rationale: live2vod grace period (MUP + maxSegmentDuration) made a 'should not' before the grace period.
 - id: P4-R242
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1091
+  line: 1121
   anchor: live-to-vod-transition
   clause: 4.10.4
   heading: Transition at the Same MPD URL
@@ -6956,7 +6965,7 @@ requirements:
     ISO/IEC 23009-1 subjects it to its update constraints is open (Issue in #live-to-vod-transition).'
 - id: P4-R243
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1117
+  line: 1146
   anchor: live-to-vod-client
   clause: 4.10.5
   heading: Client Behaviour
@@ -6982,7 +6991,7 @@ requirements:
   rationale: 'live2vod gap handling, referred to Part 2 #gap-handling (direction C client behaviour).'
 - id: P4-R244
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1120
+  line: 1149
   anchor: live-to-vod-client
   clause: 4.10.5
   heading: Client Behaviour
@@ -7007,7 +7016,7 @@ requirements:
   rationale: 'live2vod: ignore emsg without InbandEventStream.'
 - id: P4-R245
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1122
+  line: 1151
   anchor: live-to-vod-client
   clause: 4.10.5
   heading: Client Behaviour
@@ -7033,7 +7042,7 @@ requirements:
   rationale: 'live2vod: static start position.'
 - id: P4-R246
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1125
+  line: 1154
   anchor: live-to-vod-client
   clause: 4.10.5
   heading: Client Behaviour
@@ -7059,7 +7068,7 @@ requirements:
   rationale: 'live2vod: dynamic start position.'
 - id: P4-R247
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1125
+  line: 1154
   anchor: live-to-vod-client
   clause: 4.10.5
   heading: Client Behaviour
@@ -7085,7 +7094,7 @@ requirements:
   rationale: 'live2vod: joining after the end.'
 - id: P4-R248
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 1125
+  line: 1154
   anchor: live-to-vod-client
   clause: 4.10.5
   heading: Client Behaviour
@@ -7111,7 +7120,7 @@ requirements:
   rationale: 'live2vod: support the type change.'
 - id: P4-R249
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 159
+  line: 158
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -7140,7 +7149,7 @@ requirements:
     only MPD level. Checked by P4_LL_SERVICE_DESCRIPTION_MISSING.'
 - id: P4-R250
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 159
+  line: 158
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -7173,7 +7182,7 @@ requirements:
     previous_fingerprint: 64956da146fc
 - id: P4-R251
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 183
+  line: 182
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -7200,15 +7209,15 @@ requirements:
   rationale: 'D-T-02: Latency@referenceId resolves to a ProducerReferenceTime@id. Checked by P4_LL_LATENCY_REFERENCE_UNKNOWN.'
 - id: P4-R252
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 183
+  line: 182
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
   keywords:
   - should
   text: If ProducerReferenceTime elements with different @type values are present, Latency@referenceId
-    should be present.
-  fingerprint: 682957bbc97c
+    should be present, except where the following recommendation applies.
+  fingerprint: 8fc367157285
   source:
     id: ed
     document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
@@ -7224,7 +7233,14 @@ requirements:
   testability: mpd
   tests: []
   disposition: editor-resolved
-  rationale: 'D-T-02: referenceId selects between encoder and captured mappings.'
+  rationale: 'D-T-02: referenceId selects between encoder and captured mappings. Campaign 12 (Q2, refined
+    alternative B): does not apply where P4-R284 recommends omitting an MPD-level Latency@referenceId
+    in a multi-Period MPD, so the two recommendations do not contradict.'
+  history:
+  - change: 'Campaign 12: editor decisions implemented (Q2, 2.9, 2.10, 2.12, FR-01, FR-02)'
+    previous_text: If ProducerReferenceTime elements with different @type values are present, Latency@referenceId
+      should be present.
+    previous_fingerprint: 682957bbc97c
 - id: P4-R253
   file: specs/part04-live-low-latency/02-low-latency.inc.md
   line: 240
@@ -7260,7 +7276,7 @@ requirements:
     now reference Part 2'
 - id: P4-R254
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 261
+  line: 290
   anchor: ll-adaptation-set
   clause: 5.5.3
   heading: Low-Latency Adaptation Set
@@ -7400,7 +7416,7 @@ requirements:
     now reference Part 2'
 - id: P4-R258
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 304
+  line: 340
   anchor: ll-prft-linkage
   clause: 5.5.3.1
   heading: Linkage of ProducerReferenceTime and `prft` Boxes
@@ -7471,7 +7487,7 @@ requirements:
     now reference Part 2'
 - id: P4-R260
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 384
+  line: 420
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -7513,7 +7529,7 @@ requirements:
     previous_fingerprint: c3456d2705e9
 - id: P4-R261
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 390
+  line: 426
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -7549,7 +7565,7 @@ requirements:
     previous_fingerprint: 042129085d7d
 - id: P4-R262
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 391
+  line: 427
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
@@ -7590,7 +7606,7 @@ requirements:
     previous_fingerprint: 8fdd4703570d
 - id: P4-R263
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 482
+  line: 518
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -7618,7 +7634,7 @@ requirements:
   rationale: r8 9.X.5 item 4.
 - id: P4-R264
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 485
+  line: 521
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -7648,7 +7664,7 @@ requirements:
     legacy anchors of LL122/LL123 kept.'
 - id: P4-R265
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 485
+  line: 521
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -7676,7 +7692,7 @@ requirements:
   rationale: r8 9.X.5 item 4.a.v.
 - id: P4-R266
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 509
+  line: 552
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -7704,7 +7720,7 @@ requirements:
   rationale: r8 9.X.5 item 5a (500 ms tolerance).
 - id: P4-R267
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 509
+  line: 552
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -7763,7 +7779,7 @@ requirements:
     is an open question, the Scope rule is kept without keyword.'
 - id: P4-R269
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 789
+  line: 813
   anchor: live-sync-service
   clause: 4.7.2
   heading: Service Provider Requirements and Guidelines
@@ -7790,7 +7806,7 @@ requirements:
     2/4 reconciliation 2026-12-24. Status agreed: unchanged in substance from the source (tm).'
 - id: P4-R270
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 463
+  line: 477
   anchor: live-updates-requirements
   clause: 4.5.2
   heading: Service Offering Requirements and Guidelines
@@ -7819,7 +7835,7 @@ requirements:
     from the source (v43).'
 - id: P4-R271
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 466
+  line: 480
   anchor: live-updates-requirements
   clause: 4.5.2
   heading: Service Offering Requirements and Guidelines
@@ -7847,7 +7863,7 @@ requirements:
     MPD snapshots. Status agreed: unchanged in substance from the source (v43).'
 - id: P4-R272
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 531
+  line: 545
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -7874,7 +7890,7 @@ requirements:
     in substance from the source (v43).'
 - id: P4-R273
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 539
+  line: 553
   anchor: live-mpd-update-constraints
   clause: 4.5.4
   heading: Constraints on MPD Updates
@@ -7882,8 +7898,9 @@ requirements:
   - shall
   text: A Representation of an existing Period shall keep functionally equivalent attributes and elements
     and functionally identical Segments with the same indices as the Representation with the same @id
-    in the previous MPD (IOP v4.3 clause 4.4.3.3, which restates ISO/IEC 23009-1 [DASHIF-IOP43]).
-  fingerprint: f5a987e27e3d
+    in the previous MPD (IOP v4.3 clause 4.4.3.3, which restates ISO/IEC 23009-1 [DASHIF-IOP43]), except
+    for the addition of an InbandEventStream element permitted below.
+  fingerprint: 1ae21507a220
   source:
     id: v43
     document: DASH-IF IOP v4.3 (2018-11-15)
@@ -7901,10 +7918,18 @@ requirements:
   rationale: 'IOP v4.3 4.4.3.3 (restating ISO/IEC 23009-1 5.4, clause number unchecked): Representations
     with the same @id keep functionally equivalent attributes and functionally identical Segments; restored
     for R4-06. Needs two MPD snapshots and the Segments. Status agreed: unchanged in substance from the
-    source (v43).'
+    source (v43). Campaign 12 (FR-02): exception for the addition of an InbandEventStream element (P4-R283),
+    aligned with published Part 10 #inband-mpd-update; ISO scope pending (V-21). Status agreed: unchanged
+    in substance otherwise.'
+  history:
+  - change: 'Campaign 12: editor decisions implemented (Q2, 2.9, 2.10, 2.12, FR-01, FR-02)'
+    previous_text: A Representation of an existing Period shall keep functionally equivalent attributes
+      and elements and functionally identical Segments with the same indices as the Representation with
+      the same @id in the previous MPD (IOP v4.3 clause 4.4.3.3, which restates ISO/IEC 23009-1 [DASHIF-IOP43]).
+    previous_fingerprint: f5a987e27e3d
 - id: P4-R274
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 772
+  line: 796
   anchor: live-sync-service
   clause: 4.7.2
   heading: Service Provider Requirements and Guidelines
@@ -7933,7 +7958,7 @@ requirements:
     unchanged in substance from the source (v43).'
 - id: P4-R275
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 159
+  line: 158
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -7993,7 +8018,7 @@ requirements:
     for it is commented out. Check P4_FIRST_PERIOD_START_MISSING (error).'
 - id: P4-R277
   file: specs/part04-live-low-latency/00-live-services.inc.md
-  line: 419
+  line: 426
   anchor: presentation-delay
   clause: 4.4.9
   heading: Presentation Delay
@@ -8001,10 +8026,10 @@ requirements:
   - should
   - should not
   text: A client that plays a [=Low-Latency Service Offering=] in low-latency mode at the live edge, with
-    a ServiceDescription that applies and contains Latency@target, should determine its playback position
-    from Latency@target as specified in [#ll-client], and should not use MPD@suggestedPresentationDelay
+    a ServiceDescription that applies and contains Latency@target, should use Latency@target as the target
+    of its latency control as specified in [#ll-client], and should not use MPD@suggestedPresentationDelay
     for that purpose.
-  fingerprint: d1c76b9ad2c6
+  fingerprint: b6bd764b8e51
   source:
     id: ed
     document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
@@ -8023,19 +8048,27 @@ requirements:
     clients implement DVB-DASH 10.20.4) and DVB-DASH TS 103 285 V1.4.1 10.9.2 and 10.20.1: in low-latency
     mode at the live edge the client follows Latency@target, otherwise MPD@suggestedPresentationDelay.
     Matches dash.js (Latency@target before SPD); Shaka converges to the target by rate control. Client
-    test, experimental (Part 12 class override).'
+    test, experimental (Part 12 class override). Campaign 12 (2.10 as refined): Latency@target is the
+    target of latency control, not necessarily the initial playback position (Note).'
+  history:
+  - change: 'Campaign 12: editor decisions implemented (Q2, 2.9, 2.10, 2.12, FR-01, FR-02)'
+    previous_text: A client that plays a [=Low-Latency Service Offering=] in low-latency mode at the live
+      edge, with a ServiceDescription that applies and contains Latency@target, should determine its playback
+      position from Latency@target as specified in [#ll-client], and should not use MPD@suggestedPresentationDelay
+      for that purpose.
+    previous_fingerprint: d1c76b9ad2c6
 - id: P4-R278
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 397
+  line: 433
   anchor: ll-chunked-as
   clause: 5.5.5
   heading: Low-Latency Chunked Adaptation Set
   keywords:
   - should not
-  text: A client should not request such a Segment before the wall-clock time that corresponds to its
-    earliest presentation time, that is, it applies the effective @availabilityTimeOffset to a Segment
+  text: A client should not request such a Segment before its Segment availability start time without
+    adjustment minus its duration, that is, it applies the effective @availabilityTimeOffset to a Segment
     only up to the duration of that Segment.
-  fingerprint: f47341a1906c
+  fingerprint: 4634c61a847c
   source:
     id: ed
     document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
@@ -8050,22 +8083,31 @@ requirements:
   testability: client
   tests: []
   disposition: editor-resolved
-  rationale: Campaign 11 recommendation 2.12 (OQ-11, T-14). P4-R260 (r8 9.X.4.2 item 5a) keeps the effective
+  rationale: 'Campaign 11 recommendation 2.12 (OQ-11, T-14). P4-R260 (r8 9.X.4.2 item 5a) keeps the effective
     ATO below the maximum Segment duration, so only a Segment shorter than the ATO can be announced before
     its media exists. Client limit as GPAC applies it (ATO clamped to the Segment duration) and consistent
     with DVB-DASH TS 103 285 V1.4.1 4.2.9 (ATO shall not exceed the Segment duration). Client test, experimental
-    (Part 12 class override).
+    (Part 12 class override). Campaign 12 (2.12 as refined): worded on the Segment availability start
+    time without adjustment and the adjusted Segment availability start time of Part 2; a request limit,
+    no other timing model.'
+  history:
+  - change: 'Campaign 12: editor decisions implemented (Q2, 2.9, 2.10, 2.12, FR-01, FR-02)'
+    previous_text: A client should not request such a Segment before the wall-clock time that corresponds
+      to its earliest presentation time, that is, it applies the effective @availabilityTimeOffset to
+      a Segment only up to the duration of that Segment.
+    previous_fingerprint: f47341a1906c
 - id: P4-R279
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 159
+  line: 158
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
   keywords:
   - should
-  text: At each level, at most one ServiceDescription element without a Scope element should be present,
-    and at most one with a given Scope.
-  fingerprint: c41d604df2e1
+  text: At each level, that is, among the children of the MPD element and among the children of each Period
+    element, at most one ServiceDescription element without a Scope element should be present, and at
+    most one for each distinct Scope.
+  fingerprint: fac410e7ead0
   source:
     id: ed
     document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
@@ -8085,10 +8127,17 @@ requirements:
     MPD-level ServiceDescription applies to the whole presentation, Period-level to that Period; behaviour
     is undefined when several ServiceDescription elements without Scope (or with the same Scope) are present
     at one level. dash.js uses the last, Shaka the first. Checked by P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS
-    (warning). Part 12 class override experimental until conformance evidence exists.'
+    (warning). Part 12 class override experimental until conformance evidence exists. Campaign 12 (2.9
+    as refined): the levels are named (MPD element, each Period element), one per distinct Scope; precedence
+    pending (V-11).'
+  history:
+  - change: 'Campaign 12: editor decisions implemented (Q2, 2.9, 2.10, 2.12, FR-01, FR-02)'
+    previous_text: At each level, at most one ServiceDescription element without a Scope element should
+      be present, and at most one with a given Scope.
+    previous_fingerprint: c41d604df2e1
 - id: P4-R280
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 235
+  line: 258
   anchor: ll-so-requirements
   clause: 5.5.2
   heading: General Service Offering Requirements and Recommendations
@@ -8117,7 +8166,7 @@ requirements:
     exists.'
 - id: P4-R281
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 504
+  line: 547
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -8145,7 +8194,7 @@ requirements:
     transitions. Client test, experimental (Part 12 class override).
 - id: P4-R282
   file: specs/part04-live-low-latency/02-low-latency.inc.md
-  line: 504
+  line: 547
   anchor: ll-client
   clause: '5.6'
   heading: Low-Latency Client
@@ -8172,3 +8221,99 @@ requirements:
   rationale: 'Campaign 11 recommendation 2.14 (OQ-13, T-16). DVB-DASH TS 103 285 V1.4.1 10.20.4: clients
     need not respond to a ServiceDescription change within a Period; the client may apply the new Period''s
     parameters from its start. Client test, experimental (Part 12 class override).'
+- id: P4-R283
+  file: specs/part04-live-low-latency/00-live-services.inc.md
+  line: 558
+  anchor: live-mpd-update-constraints
+  clause: 4.5.4
+  heading: Constraints on MPD Updates
+  keywords:
+  - may
+  text: An MPD update may add an InbandEventStream element to an Adaptation Set or a Representation of
+    an existing Period, to request that clients start processing the corresponding inband emsg boxes,
+    as permitted by [Part 10, MPD update constraints](https://dashif.org/Guidelines/iop-v5/part10-events.html#inband-mpd-update).
+  fingerprint: 4be374c6a54b
+  source:
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-G/FR-02
+  check_basis: editor direction applied
+  classification: new-proposal
+  topic: mpd-update
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
+  depends_on:
+  - P4-R273
+  - P10
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: editor-resolved
+  rationale: 'Campaign 12 (FR-02, approved resolution a): an MPD update may add an InbandEventStream element
+    to an existing Period, as published Part 10 #inband-mpd-update permits; exception to P4-R273. Whether
+    the ISO/IEC 23009-1 MPD update constraints permit it is pending (V-21). Needs two MPD snapshots.'
+- id: P4-R284
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 182
+  anchor: ll-so-requirements
+  clause: 5.5.2
+  heading: General Service Offering Requirements and Recommendations
+  keywords:
+  - should not
+  text: In a Media Presentation with more than one Period, Latency@referenceId should not be present in
+    a ServiceDescription that is a child of the MPD element, unless the time mapping of the ProducerReferenceTime
+    element that it identifies applies throughout the Media Presentation.
+  fingerprint: d8c845726a28
+  source:
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-E/OQ-08
+  check_basis: editor direction applied
+  classification: new-proposal
+  topic: service-description
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
+  depends_on:
+  - P4-R251
+  - P4-R252
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P4_LL_LATENCY_REFERENCE_MULTI_PERIOD
+  disposition: editor-resolved
+  rationale: 'Campaign 12 (Q2, refined alternative B; OQ-08 item 3, T-11): an MPD-level Latency@referenceId
+    should be omitted in a multi-Period MPD unless the mapping of the identified ProducerReferenceTime
+    applies throughout (ProducerReferenceTime@id is unique in the MPD, P2-R178). Checked by P4_LL_LATENCY_REFERENCE_MULTI_PERIOD
+    (warning). ISO semantics pending (V-24); Part 12 class override experimental.'
+- id: P4-R285
+  file: specs/part04-live-low-latency/02-low-latency.inc.md
+  line: 521
+  anchor: ll-client
+  clause: '5.6'
+  heading: Low-Latency Client
+  keywords:
+  - should
+  text: The client should use the ProducerReferenceTime element identified by Latency@referenceId of the
+    applicable ServiceDescription if that element is in the current Period, and otherwise, in particular
+    when Latency@referenceId is absent, the ProducerReferenceTime element of the current Period that applies
+    to the Representation, with the @type of the identified element or, without Latency@referenceId, with
+    the @type that the client selects ([#ll-so-requirements]).
+  fingerprint: f0c3d79fd3c5
+  source:
+    id: ed
+    document: IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)
+    locator: dir-E/OQ-08
+  check_basis: editor direction applied
+  classification: new-proposal
+  topic: latency
+  agreement: Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement
+  depends_on:
+  - P4-R284
+  - P4-R281
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: editor-resolved
+  rationale: 'Campaign 12 (Q2, refined alternative B): without an applicable Latency@referenceId the client
+    uses the ProducerReferenceTime of the current Period that applies to the Representation, of the referenced
+    or of its selected @type. ISO selection semantics pending (V-24). Client test, experimental (Part
+    12 class override).'
