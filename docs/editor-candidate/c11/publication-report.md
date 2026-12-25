@@ -62,7 +62,7 @@
 
 - PR-18 (Mermaid from a CDN): fixed. Mermaid 10.9.3 browser build stored in `publication/template/vendor/` (MIT, npm integrity checked, SHA-256 list tested); copied next to pages with diagrams (Parts 4 and 12). The licences of the libraries bundled in the browser build need DASH-IF confirmation.
 - PR-12: title fixed; duplication of the reference list remains.
-- `release-site.yml` never run: dry run only (below). It does not pass `--previous` yet; needed from the second release (readiness item 13).
+- `release-site.yml` never run: dry run only (below). It does not pass `--previous` yet; needed from the second release (readiness item 13). **Update (closure):** done by the release stream (`campaign11/release-archive`, 446e1cd): the workflow takes the newest rollback point, checks it and passes it as `--previous`; see `release-simulation-report.md`.
 - Open by decision: PR-05 (P-03), PR-06/PR-23 (P-04), PR-14 (P-07), PR-15 (P-06), PR-16/PR-17 (P-08). Open by source change: PR-07, PR-08, PR-09, PR-10, PR-22.
 
 ## Build, assembly, dry run (scratchpad `c11/publication/`)
@@ -108,6 +108,6 @@ Update, Campaign 11 closure (`campaign11/content`, from dc8c258): PR-08 is resol
 ## Open items
 
 - P-03, P-04, P-06, P-07, P-08, P-11 and architecture decisions 3, 4 (see readiness).
-- `release-site.yml`: download the latest rollback point and pass `--previous` (before the second release).
+- `release-site.yml`: download the latest rollback point and pass `--previous` (before the second release). Done in 446e1cd (closure).
 - DASH-IF confirmation of the third-party licences bundled in Mermaid's browser build.
 - Visual check of the Part 10 PDF cover for the designation.
