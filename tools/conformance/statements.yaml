@@ -1,6 +1,8 @@
-# Statements implemented by the Part 12 proof of concept (on-demand Segment and cross checks).
+# Statements implemented by the Part 12 proof of concept (on-demand Segment and cross checks,
+# check_ondemand_segments.py) and by the reference checks of template-addressed Segments
+# (check_template_segments.py, campaign 11).
 #
-# This file gives the title and the basis of each check that check_ondemand_segments.py runs.
+# This file gives the title and the basis of each check that the two checkers run.
 # Everything else comes from the Part 12 statement catalogue,
 # docs/reconciliation/part12/check-catalogue.csv, which is the single registry of statement IDs:
 # conformance class (agreed / editor-resolved / experimental), editor direction, severity,
@@ -87,3 +89,73 @@ statements:
     requirements: []
     basis: Indexed Self-Initializing Media Segment structure (P3-R016); plausibility check
     part12_row: P12-3.04
+  P12-2-XV-25:
+    title: "prft wall-clock times agree with the ProducerReferenceTime mapping within one sample duration"
+    requirements: [P2-R180]
+    basis: "Part 2 producer reference time (editor direction E, D-T-03)"
+    part12_row: "-"
+  P12-2-SEG-03:
+    title: "prft version 1 wherever the media time is 2^32 or larger (no truncated media_time)"
+    requirements: [P2-R182]
+    basis: "Part 2 producer reference time (editor direction E, D-T-07)"
+    part12_row: "-"
+  P12-2-SEG-04:
+    title: "No edit list that shifts the presentation timeline in a Representation that carries prft"
+    requirements: [P2-R183]
+    basis: "Part 2 producer reference time (P2-R183 is open)"
+    part12_row: "-"
+  P12-4-XV-43:
+    title: "ProducerReferenceTime@inband true: every Segment carries a prft box"
+    requirements: [P4-R258]
+    basis: "Part 4 low-latency producer reference time (editor direction E, D-T-02)"
+    part12_row: "-"
+  P12-4-XV-36:
+    title: "@segmentProfiles with lmsg: the last Segment of the Period carries the lmsg brand"
+    requirements: [P4-R204]
+    basis: "IOP v4.3 (last Segment signalling), Part 4"
+    part12_row: "-"
+  P12-4-MPD-61:
+    title: "A last Segment with the lmsg brand: @segmentProfiles of the Representation includes lmsg"
+    requirements: [P4-R203]
+    basis: "IOP v4.3 (last Segment signalling), Part 4"
+    part12_row: "-"
+  P12-2-XV-05:
+    title: "@segmentAlignment true: the Segments with the same number start at the same time in every Representation"
+    requirements: [P2-R030]
+    basis: "IOP v4.3 (switching), Part 2"
+    part12_row: "-"
+  P12-2-XV-10:
+    title: "The MPD signals no switching (here: Segment alignment) that the media does not support"
+    requirements: [P2-R055]
+    basis: "Part 2 (editor direction A)"
+    part12_row: "-"
+  P12-4-XV-37:
+    title: "A converted (live-to-VoD) MPD uses the template variable of the live MPD (same Segment URLs)"
+    requirements: [P4-R230]
+    basis: "DASH-IF Live-to-VoD; Part 4"
+    part12_row: "-"
+  P12-11-XV-01:
+    title: "Trick-mode Segments start at Segment boundaries of the Main Adaptation Set"
+    requirements: [P11-R005]
+    basis: "IOP v4.3 3.2.9; Part 11"
+    part12_row: "-"
+  P12-11-XV-02:
+    title: "@codingDependency false exactly when every trick-mode sample is a sync sample"
+    requirements: [P11-R007]
+    basis: "IOP v4.3 3.2.9; Part 11"
+    part12_row: "-"
+  P12-11-MPD-09:
+    title: "Each Thumbnail Tile is a JPEG or PNG image of the signalled @mimeType (magic bytes)"
+    requirements: [P11-R021]
+    basis: "IOP v4.3 6.2.6; Part 11"
+    part12_row: "-"
+  P12-11-MPD-12:
+    title: "Each Thumbnail Tile has the pixel size @width x @height"
+    requirements: [P11-R024]
+    basis: "IOP v4.3 6.2.6; Part 11"
+    part12_row: "-"
+  P12-11-XV-06:
+    title: "@bandwidth x tduration is at least the largest Thumbnail Tile size in bits"
+    requirements: [P11-R025]
+    basis: "IOP v4.3 6.2.6; Part 11"
+    part12_row: "-"

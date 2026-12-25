@@ -287,7 +287,7 @@ cannot go stale; the crosswalk gives the editions of each statement (column `edi
 The tools apply their own editions, which differ from the IOP v5 baseline:
 
 <table class="data">
-  <caption>Edition baselines of the tools (campaigns 8 to 10).</caption>
+  <caption>Edition baselines of the tools (campaigns 8 to 11).</caption>
   <thead>
     <tr><th>Tool<th>MPD schema<th>DASH-IF rules<th>CMAF
   <tbody>
@@ -319,7 +319,7 @@ campaign vector with the same content as a repository or proof-of-concept vector
     <tr><td>Repository examples<td>`repo:<path below specs/>`, for example `repo:part02-core-cmaf/examples/per-rule/addressing-mode-mixed`<td>the MPD<td>the validator codes of `tests/mpd-expectations.yaml`: negative for the statements of these codes (never for a permission or informative statement); positive for a statement that its validator checks in full when the vector is the accepted counterpart of a negative vector of the statement (same folder and rule name)
     <tr><td>Proof of concept<td>`poc:<name>`<td>the generated MPD and its Segment (bytes)<td>the outcome of every statement that does not pass (`tools/conformance/make_test_vectors.py`); negative and positive links follow from a run of the checker
     <tr><td>Campaign <i>N</i><td>`c<N>:<key>`, the key of the validator comparison of campaign <i>N</i><td>the MPD<td>per comparison row: the finding must be reported (negative) or must not be reported (positive)
-    <tr><td>Real-media vectors (campaign 10)<td>`c10:C10M__<name>`<td>the MPD, and the media files (SHA-256 of the vector folder's lines in its `SHA256SUMS`)<td>the design of the vector: each negative vector changes exactly one property of a conforming vector and names the statements it violates (`negative_for`); conforming vectors name the statements they meet (`positive_for`)
+    <tr><td>Real-media vectors (campaigns 10 and 11)<td>`c10:C10M__<name>`, `c11:C11M__<name>`<td>the MPD, and the media files (SHA-256 of the vector folder's lines in its `SHA256SUMS`)<td>the design of the vector: each negative vector changes exactly one property of a conforming vector and names the statements it violates (`negative_for`); conforming vectors name the statements they meet (`positive_for`)
 </table>
 
 The real-media vectors are generated from free synthetic content (FFmpeg test pictures and a
@@ -331,7 +331,16 @@ cover on-demand indexing (SegmentBase, `sidx`), live addressing with `$Number$` 
 `$Time$`/SegmentTimeline (static and dynamic), Segment timing (`tfdt` continuity, drift,
 `@maxSegmentDuration`, SAP), multi-Period timing, live-to-VoD conversion, chunked low latency with
 `prft` and edit lists. Dynamic vectors are served with an `availabilityStartTime` relative to the
-first request and Segments that become available over time.
+first request and Segments that become available over time. Campaign 11 adds Part 11 Thumbnail
+Tile Adaptation Sets (JPEG and PNG tiles; MIME type, pixel size and `@bandwidth` defects),
+Trick-Mode Adaptation Sets (an all-IDR Representation at a reduced frame rate; time alignment,
+`@codingDependency` and live Segment duration defects) and a timed metadata track with the
+Part 10 signalling (no Part 12 statement; run as evidence). The second revision of the generator
+removes the `lmsg` brand that the packager writes into the last Segment of every live packaging
+(it hid the defect of the vector without `lmsg`) and shifts both video Representations of the
+drift vectors, so that each negative vector again differs from a conforming one in one property.
+The third revision sets `MPD@maxSegmentDuration` of the thumbnail vectors to the tile duration
+(10 s or 20 s), which the earlier `PT2.1S` did not cover.
 
 A link to a retired statement is carried to the statements that replace it. A vector of a
 cross check that needs more than one input (for example two successive MPDs, `P12-4-XV-44`)
@@ -370,6 +379,21 @@ Executable checks are available from three kinds of backend:
     is not available gives not-run, an index that cannot be read gives inconclusive, for every
     statement concerned. It reads class, severity and state from the catalogue and reports in
     the vocabulary of [[#result-vocabulary]].
+- **Reference checks of template-addressed Segments** (`tools/conformance/check_template_segments.py`).
+    Segment and cross checks that neither external validator performed in campaigns 10 and 11
+    (Annex A and the conformance development backlog): `prft` against the ProducerReferenceTime
+    mapping within one sample duration (`P12-2-XV-25`), no truncated `prft` media time
+    (`P12-2-SEG-03`), no edit list with `prft` (`P12-2-SEG-04`, experimental), `prft` in every
+    Segment when `@inband` is true (`P12-4-XV-43`), the `lmsg` brand of the last Segment and
+    its signalling (`P12-4-XV-36`, `P12-4-MPD-61`), Segment alignment (`P12-2-XV-05`,
+    `P12-2-XV-10`), the template variable of a converted live-to-VoD MPD against its live MPD
+    (`P12-4-XV-37`), trick-mode time alignment and `@codingDependency` (`P12-11-XV-01`,
+    `P12-11-XV-02`), and the format, pixel size and `@bandwidth` of Thumbnail Tiles
+    (`P12-11-MPD-09`, `P12-11-MPD-12`, `P12-11-XV-06`). It reads the Segments named by the
+    SegmentTemplate from the local file system and reports in the vocabulary of
+    [[#result-vocabulary]], like the proof of concept. Its detection does not depend on the
+    class of a statement. Earliest presentation times are taken from `tfdt` and the composition
+    offsets (edit lists are not applied), and the alignment tolerance is one sample duration.
 - **External validators**: the [=DASH-IF Conformance Validator=] and [=dashcheck=], through the
     [[#tool-crosswalk|crosswalk]].
 
@@ -383,8 +407,9 @@ depends on the input:
     use a bound of 2 ms, which is shorter than the sample duration of common audio and video
     formats (for example 8.3 ms at 120 frames per second, 21.3 ms for AAC at 48 kHz); a difference within it is a pass, a difference beyond it is reported as warn,
     since it may still be within one sample.
-- A cross check with the Media Segments (`P12-2-XV-25`, P2-R180; not yet implemented) can use
-    the sample duration of the reference track and reports fail beyond it.
+- A cross check with the Media Segments (`P12-2-XV-25`, P2-R180;
+    `tools/conformance/check_template_segments.py`) uses the duration of the first sample of the
+    fragment that the `prft` box precedes and reports fail beyond it.
 
 The Part 4 validator checks some producer reference time rules on the basis of Part 2. Its
 codes count for the Part 2 statements: `P4_LL_PRFT_ID_NOT_UNIQUE` for `P12-2-MPD-66`
@@ -428,8 +453,8 @@ records, separately for the DASH-IF Conformance Software and for dashcheck:
 - **Basis** (`campaign`, `campaign_basis`): the campaign and the statement revision its data
     refer to.
 
-The crosswalk uses the latest campaign snapshot (today campaign 10, run on the 221 repository
-examples of commit 4ff3942, at the MPD level, and on 40 real-media vectors, with Segment checks;
+The crosswalk uses the latest campaign snapshot (today campaign 11, run on the 242 repository
+examples of commit 0aa71d4, at the MPD level, and on 52 real-media vectors, with Segment checks;
 `docs/reconciliation/part12/campaigns.csv`). The evidence of a
 campaign counts only for a statement whose revision is the revision at the campaign's commit.
 A statement added or revised after that commit is <i>not assessed at the current revision</i>
@@ -687,7 +712,7 @@ and is hosted by DASH-IF at
 [https://conformance.dashif.org](https://conformance.dashif.org).
 
 A source review of the `development` branch at commit 59d220bc (2026-10-23), and the runs of
-campaigns 8 to 10 (2026-12-23 to 2026-12-25, same commit; campaign 10 with real media), found:
+campaigns 8 to 11 (2026-12-23 to 2026-12-25, same commit; campaigns 10 and 11 with real media), found:
 - The validator is organised in modules (Global, DVB, HbbTV, Low Latency, IOP, CMAF, CTA WAVE,
     Dolby, WAVE HLS Interop). The user selects the modules; the profiles signalled in the MPD
     do not select them.
@@ -703,6 +728,11 @@ campaigns 8 to 10 (2026-12-23 to 2026-12-25, same commit; campaign 10 with real 
     `baseMediaDecodeTime` sum (#772), the `trun` sample count (#773 and a related defect for
     several fragments per Segment), and an edit list required without composition offsets.
     Of the 27 negative real-media vectors of campaign 10 it detected 2 (both on the `sidx`).
+- It has four Schematron assertions on the Thumbnail Tile descriptor (tile value with an `x`,
+    `@bandwidth`, `@width` and `@height` present) and no other Part 11 check. With Segment checks
+    enabled it writes no report at all for an MPD with a Thumbnail Tile Adaptation Set: the CMAF
+    Segment module stops on the JPEG or PNG tiles (campaign 11; the same MPD without the tiles is
+    analysed). None of the six negative Part 11 media vectors was detected.
 - Known deviations from IOP v5: the On-Demand check tests `SegmentTemplate@indexRange` instead
     of `SegmentBase@indexRange` (#787, P3-R017); the mixed on-demand check and the Schematron
     rules test `Period@profiles`, which no schema edition defines, instead of the Adaptation
@@ -730,6 +760,11 @@ parser. On the real-media vectors of campaign 10 it reported no false finding on
 vectors (apart from the recommended Resync element, which these vectors omit) and detected 13 of
 the 27 negative vectors, including the `tfdt`, drift, SAP and `@maxSegmentDuration` defects;
 neither tool detected the `prft`, `lmsg`, Segment alignment and live-to-VoD conversion defects.
+Campaign 11 confirmed these results on the corrected vectors. The dashcheck thumbnail rule runs only for
+MPDs with a DASH-IF IOP v4 profile identifier, so it does not check IOP v5 MPDs, which signal the
+ISO and CMAF identifiers; image Segments are not checked, and no trick-mode rule exists. The
+Segment and cross checks that neither tool performs are detected by the repository reference
+checks ([[#executable-checks]]) and listed with priorities in the conformance development backlog.
 
 ## Reference Player: dash.js ## {#tools-dashjs}
 

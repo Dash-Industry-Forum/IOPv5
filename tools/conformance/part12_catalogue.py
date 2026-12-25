@@ -1270,6 +1270,15 @@ def module_list(field: str) -> str:
     return "; ".join(shlex.split(field))
 
 
+def assets_rel(src: Path) -> str:
+    """Path of a campaign folder below the owner's assets root: from the nearest ancestor named campaign<N> (campaign 10:
+    campaign10/validator-comparison; campaign 11, a stream folder: campaign11/validation/validator-comparison)."""
+    for p in (src, *src.parents):
+        if re.fullmatch(r"campaign\d+", p.name):
+            return src.relative_to(p.parent).as_posix()
+    return src.name
+
+
 def media_vectors(src: Path, tag: str) -> list[dict]:
     """Real-media vectors of a campaign (campaign 10 onward): tools/vectors-media.tsv of the validator-comparison
     folder, served from the campaign's vectors/ folder next to it (port 9010). The MPD SHA-256 is that of the file in
@@ -1294,7 +1303,7 @@ def media_vectors(src: Path, tag: str) -> list[dict]:
             raise SystemExit(f"{r['id']}: MPD SHA-256 differs between tools/vectors-media.tsv, the file and vectors/SHA256SUMS")
         top = r["path"].split("/")[0] + "/"
         lines = "".join(f"{d}  {f}\n" for f, d in sorted(sums.items()) if f.startswith(top))
-        out.append({"vector_id": f"{tag}:" + r["id"], "path": f"assets:{src.parent.name}/vectors/{r['path']}",
+        out.append({"vector_id": f"{tag}:" + r["id"], "path": f"assets:{assets_rel(src.parent)}/vectors/{r['path']}",
                     "segments": r["seg"], "modules": module_list(r["modules"]), "repo_vector_id": "", "sha256": listed,
                     "served_sha256": "", "served_line_endings": "", "media_sha256": sha256_bytes(lines.encode("utf-8")),
                     "hash_basis": "MPD bytes in the vectors folder (LF; dynamic MPDs: template before the router's "
@@ -1360,7 +1369,7 @@ def import_campaign(src: Path, campaign: int, commit: str) -> None:
                                                        else [c for c in MEDIA_VECTOR_COLUMNS if c != "media_sha256"]))
     write_if_changed(out_dir / "provenance.csv", csv_text(prov, list(prov[0])))
     register_campaign(campaign, commit, "development 59d220b", "3904445", f"statement revisions of the catalogue at {commit}",
-                      f"campaign{campaign}/validator-comparison (owner's assets)")
+                      f"{assets_rel(src)} (owner's assets)")
     print(f"campaign {campaign} snapshot ({out_dir.relative_to(ROOT)}): {len(cov)} coverage rows, {len(comp)} comparison "
           f"rows, {len(vec)} vectors (commit {commit})")
 
