@@ -268,5 +268,95 @@ class Ledger(unittest.TestCase):
         self.assertTrue(any("P12-3-SEG-02" in p and "stays retired" in p for p in self.problems(rows)))
 
 
+class MediaVectors(unittest.TestCase):
+    """Campaign 10: box edits of the real-media vector generator and the import of media vectors (R12-20 hash basis)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "tools" / "conformance" / "media_vectors"))
+        import make_media_vectors as mmv  # noqa: E402
+        cls.m = mmv
+
+    def segment(self, bmdt=1000, samples=3):
+        m = self.m
+        import struct
+        tfhd = m.mkfull(b"tfhd", 0, 0x020000, struct.pack(">I", 1))
+        tfdt = m.mkfull(b"tfdt", 0, 0, struct.pack(">I", bmdt))
+        # data_offset + sample_duration present
+        trun_body = struct.pack(">Ii", samples, 0) + b"".join(struct.pack(">I", 512) for _ in range(samples))
+        trun = m.mkfull(b"trun", 0, 0x101, trun_body)
+        traf = m.mkbox(b"traf", tfhd + tfdt + trun)
+        moof = m.mkbox(b"moof", m.mkfull(b"mfhd", 0, 0, struct.pack(">I", 1)) + traf)
+        mdat = m.mkbox(b"mdat", b"x" * 10)
+        # trun data_offset: from the moof start to the first byte of the mdat payload
+        d = bytearray(moof + mdat)
+        tro = m.find(bytes(d), ["moof", "traf", "trun"])[0][0]
+        struct.pack_into(">i", d, tro + 16, len(moof) + 8)
+        return m.mkbox(b"styp", b"msdhcmfc") + bytes(d)
+
+    def test_tfdt_upgrade_keeps_data_offset(self):
+        import struct
+        m = self.m
+        seg = self.segment()
+        out = m.set_tfdt(seg, lambda x: x + 2 ** 33)
+        self.assertEqual(m.tfdts(out), [1000 + 2 ** 33])
+        mo, ms, _ = m.find(out, ["moof"])[0]
+        tro = m.find(out, ["moof", "traf", "trun"])[0][0]
+        self.assertEqual(struct.unpack_from(">i", out, tro + 16)[0], ms + 8)  # still points at the mdat payload
+        self.assertEqual(out[mo + ms + 8:mo + ms + 18], b"x" * 10)
+        self.assertEqual(m.sample_total(out), 3 * 512)
+
+    def test_prft_and_styp(self):
+        import struct
+        m = self.m
+        seg = m.add_prft(self.segment(), 12800, version=0, truncate=True)
+        po_, ps, _ = m.find(seg, ["prft"])[0]
+        self.assertEqual(seg[po_ + 8], 0)
+        self.assertEqual(struct.unpack_from(">I", seg, po_ + 24)[0], 1000)
+        seg = m.set_styp(seg, add=[b"lmsg"])
+        self.assertIn(b"lmsg", seg[:24])
+        self.assertNotIn(b"lmsg", m.set_styp(seg, remove=[b"lmsg"])[:24])
+
+    def test_edit_list_insert_and_remove(self):
+        m = self.m
+        mdia = m.mkbox(b"mdia", b"")
+        init = m.mkbox(b"ftyp", b"iso6\0\0\0\0") + m.mkbox(b"moov", m.mkbox(b"trak", m.mkfull(b"tkhd", 0, 7, bytes(80)) + mdia))
+        with_elst = m.add_elst(init, 1024)
+        self.assertEqual(len(m.find(with_elst, ["moov", "trak", "edts", "elst"])), 1)
+        self.assertEqual(m.remove_edts(with_elst), init)
+
+    def test_vector_table_names_catalogue_statements(self):
+        ids = {r["proposed_statement_id"] for r in pc.read_csv(pc.CATALOGUE) if r["statement_state"] == "active"}
+        for vid, (kind, desc, defect, neg, pos) in self.m.VECTORS.items():
+            self.assertIn(kind, ("ondemand", "live", "ll"))
+            self.assertTrue(neg or pos, vid)
+            self.assertEqual(bool(defect), bool(neg), f"{vid}: a negative vector documents its one defect")
+            for s in (neg + " " + pos).split():
+                self.assertIn(s, ids, f"{vid}: {s} is not an active statement")
+
+    def test_media_vector_import_checks_hashes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            src, vec = base / "validator-comparison", base / "vectors"
+            (src / "tools").mkdir(parents=True)
+            (vec / "v1").mkdir(parents=True)
+            mpd = b"<MPD/>\n"
+            (vec / "v1" / "manifest.mpd").write_bytes(mpd)
+            (vec / "v1" / "s.m4s").write_bytes(b"seg")
+            d, ds = pc.sha256_bytes(mpd), pc.sha256_bytes(b"seg")
+            (vec / "SHA256SUMS").write_text(f"{d}  v1/manifest.mpd\n{ds}  v1/s.m4s\n", encoding="utf-8")
+            head = "id\tport\tpath\tseg\tmodules\ttype\tkind\tsha256\n"
+            (src / "tools" / "vectors-media.tsv").write_text(head + f'C10M__v1\t9010\tv1/manifest.mpd\t1\t"IOP MPD"\tstatic\tlive\t{d}\n',
+                                                            encoding="utf-8")
+            rows = pc.media_vectors(src, "c10")
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["vector_id"], "c10:C10M__v1")
+            self.assertEqual(rows[0]["sha256"], d)
+            self.assertEqual(rows[0]["media_sha256"], pc.sha256_bytes(f"{d}  v1/manifest.mpd\n{ds}  v1/s.m4s\n".encode()))
+            (vec / "v1" / "manifest.mpd").write_bytes(b"<MPD changed/>\n")
+            with self.assertRaises(SystemExit):
+                pc.media_vectors(src, "c10")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -16,9 +16,9 @@ Output (OUTDIR):
   SHA256SUMS                                    SHA-256 of every file below OUTDIR except itself
 
 Dynamic MPDs contain the placeholders @@AST-<seconds>@@ and @@NOW@@; the campaign 10 HTTP router replaces them
-at request time with the current time minus <seconds> and the current time (xs:dateTime, UTC), so that the
-fixed set of Segments is always inside the availability window. The router also answers /utc with the time
-(urn:mpeg:dash:utc:http-iso:2014). Box edits use only public box syntax; no ISO text is reproduced.
+at request time with T0 minus <seconds> and the current time (xs:dateTime, UTC); T0 is the time of the first
+request of the MPD in a validator run. The router answers a Segment request before the Segment's availability
+start time with 404, as a live origin does, and answers /utc with the time (urn:mpeg:dash:utc:http-iso:2014). Box edits use only public box syntax; no ISO text is reproduced.
 
 Tools: ffmpeg and MP4Box on PATH (or FFMPEG / MP4BOX). Standard library only.
 """
@@ -86,8 +86,8 @@ VECTORS = {
                           "", "P12-4-XV-26 P12-4-XV-27 P12-4-XV-03"),
     "live-time-tfdt-jump": ("live", "explicit addressing; tfdt of Segment 3 of v1 is 0.2 s later than its S@t",
                             "media: tfdt +2560 in v1 Segment 3", "P12-2-XV-23", ""),
-    "live-number-drift-ok": ("live", "simple addressing; every Segment of v1 starts 0.4 s late (tfdt +5120 throughout), within 50 %",
-                             "media: tfdt +5120 in every v1 Segment (no discontinuity)", "", "P12-2-XV-26 P12-2-XV-27 P12-2-XV-23"),
+    "live-number-drift-ok": ("live", "simple addressing; every Segment of v1 starts 0.4 s late (tfdt +5120 throughout), within 50 % (a permitted deviation, not a defect)",
+                             "", "", "P12-2-XV-26 P12-2-XV-27 P12-2-XV-23"),
     "live-number-drift-bad": ("live", "simple addressing; every Segment of v1 starts 1.2 s late (tfdt +15360 throughout), over 50 %",
                               "media: tfdt +15360 in every v1 Segment", "P12-2-XV-27", ""),
     "live-number-msd-short": ("live", "MPD@maxSegmentDuration PT1S while the Segments last 2 s",
@@ -188,6 +188,13 @@ def package(dst: Path, inputs: list[tuple[Path, str, str]], profile: str, frag_m
     for d in dst.iterdir():  # MP4Box names the init segment of the template "<RepresentationID>/.mp4"
         if d.is_dir() and (d / ".mp4").exists():
             (d / ".mp4").rename(d / "init.mp4")
+    for f in list(dst.rglob("*.mp4")):  # init segments and on-demand files: no wall-clock times (reproducible bytes)
+        f.write_bytes(zero_times(f.read_bytes()))
+    if (dst / "a1" / "init.mp4").exists():
+        # the AAC encoder delay edit list of the audio track is removed, so that the earliest presentation time of
+        # every audio Segment equals its tfdt and the SegmentTimeline can be written from the tfdt values
+        f = dst / "a1" / "init.mp4"
+        f.write_bytes(remove_edts(f.read_bytes()))
     return dst
 
 
@@ -326,6 +333,17 @@ def add_elst(init: bytes, media_time: int, mvhd_duration: int = 0) -> bytes:
     return bytes(d)
 
 
+def zero_times(data: bytes) -> bytes:
+    """Set creation_time and modification_time of mvhd, tkhd and mdhd to 0: MP4Box writes the packaging time there,
+    which would make every run produce different bytes."""
+    d = bytearray(data)
+    for path in (["moov", "mvhd"], ["moov", "trak", "tkhd"], ["moov", "trak", "mdia", "mdhd"]):
+        for o, s, h in find(data, path):
+            n = 8 if d[o + h] == 1 else 4
+            d[o + h + 4:o + h + 4 + 2 * n] = bytes(2 * n)
+    return bytes(d)
+
+
 def remove_edts(init: bytes) -> bytes:
     """Remove the edts box of the first trak (the AAC encoder delay edit list of the audio track)."""
     d = bytearray(init)
@@ -420,10 +438,11 @@ def sample_total(seg: bytes) -> int:
 
 def video_as(template: str, reps=VREPS, as_attrs: str = 'segmentAlignment="true" startWithSAP="1"', rep_extra: dict | None = None,
              as_children: str = "", as_id: int = 1) -> str:
-    reps_x = "".join(f'      <Representation id="{r}" bandwidth="{bw}" codecs="{c}" width="{w}" height="{h}"'
+    reps_x = "".join(f'      <Representation id="{r}" bandwidth="{bw}" codecs="{c}" width="{w}" height="{h}" sar="1:1"'
                      f'{(rep_extra or {}).get(r, ("", ""))[0]}>{(rep_extra or {}).get(r, ("", ""))[1]}</Representation>\n'
                      for r, c, w, h, bw in reps)
-    return (f'    <AdaptationSet id="{as_id}" contentType="video" mimeType="video/mp4" frameRate="25" par="16:9" {as_attrs}>\n'
+    mx = f'maxWidth="{max(r[2] for r in reps)}" maxHeight="{max(r[3] for r in reps)}"'
+    return (f'    <AdaptationSet id="{as_id}" contentType="video" mimeType="video/mp4" frameRate="25" par="16:9" {mx} {as_attrs}>\n'
             f'{as_children}      {template}\n{reps_x}    </AdaptationSet>\n')
 
 
@@ -488,7 +507,10 @@ def build_all(out: Path) -> dict[str, str]:
     def static_live_attrs(extra: str = "") -> str:
         return f'type="static" mediaPresentationDuration="PT{DUR_S}S" minBufferTime="PT2S" maxSegmentDuration="PT2.1S"{extra}'
 
-    def dyn_attrs(extra: str = "", back: float = DUR_S + 0.5) -> str:
+    def dyn_attrs(extra: str = "", back: float = 16) -> str:
+        # AST = T0 - 16 s, T0 being the first MPD request of the run (router): Segments 1 to 8 are available then
+        # (also with the 1.5 s offset of the low-latency vectors), 9 and 10 within the next 4 s, and no Segment
+        # beyond the last file becomes available within 5.5 s
         return (f'type="dynamic" availabilityStartTime="@@AST-{back}@@" publishTime="@@NOW@@" minimumUpdatePeriod="PT2S" '
                 f'timeShiftBufferDepth="PT30S" suggestedPresentationDelay="PT4S" minBufferTime="PT2S" maxSegmentDuration="PT2.1S"{extra}')
 
@@ -501,12 +523,13 @@ def build_all(out: Path) -> dict[str, str]:
         def rep(rid, codecs, w, h, bw):
             ir, init = ranges[rid]
             ts = (ts_override or {}).get(rid, VTS)
-            return (f'      <Representation id="{rid}" bandwidth="{bw}" codecs="{codecs}" width="{w}" height="{h}">'
+            return (f'      <Representation id="{rid}" bandwidth="{bw}" codecs="{codecs}" width="{w}" height="{h}" sar="1:1">'
                     f'<BaseURL>{files[rid]}</BaseURL><SegmentBase timescale="{ts}" indexRange="{ir}">'
                     f'<Initialization range="{init}"/></SegmentBase></Representation>\n')
         vids = [r for r in VREPS if r[0] in files]
         body = (f'  <Period id="p0" duration="PT{DUR_S}S">\n'
-                '    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" frameRate="25" par="16:9" '
+                f'    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" frameRate="25" par="16:9" '
+                f'maxWidth="{max(r[2] for r in vids)}" maxHeight="{max(r[3] for r in vids)}" '
                 'subsegmentAlignment="true" subsegmentStartsWithSAP="1">\n' + "".join(rep(*r) for r in vids) + '    </AdaptationSet>\n')
         if "a1" in files:
             ir, init = ranges["a1"]
@@ -616,9 +639,9 @@ def build_all(out: Path) -> dict[str, str]:
     shutil.copytree(mis / "v2", folder / "v2")
     v1t = f'<SegmentTemplate timescale="{VTS}" duration="{2 * VTS}" startNumber="1" initialization="$RepresentationID$/init.mp4" media="$RepresentationID$/$Number$.m4s"/>'
     v2t = f'<SegmentTemplate timescale="{VTS}" duration="{int(2.4 * VTS)}" startNumber="1" initialization="$RepresentationID$/init.mp4" media="$RepresentationID$/$Number$.m4s"/>'
-    va = ('    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" frameRate="25" par="16:9" segmentAlignment="true" startWithSAP="1">\n'
-          f'      <Representation id="v1" bandwidth="210000" codecs="avc1.4D400D" width="320" height="180">{v1t}</Representation>\n'
-          f'      <Representation id="v2" bandwidth="420000" codecs="avc1.4D401E" width="640" height="360">{v2t}</Representation>\n'
+    va = ('    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" frameRate="25" par="16:9" maxWidth="640" maxHeight="360" segmentAlignment="true" startWithSAP="1">\n'
+          f'      <Representation id="v1" bandwidth="210000" codecs="avc1.4D400D" width="320" height="180" sar="1:1">{v1t}</Representation>\n'
+          f'      <Representation id="v2" bandwidth="420000" codecs="avc1.4D401E" width="640" height="360" sar="1:1">{v2t}</Representation>\n'
           '    </AdaptationSet>\n')
     write("live-misaligned", mpd(static_live_attrs().replace("PT2.1S", "PT2.5S"),
                                  f'  <Period id="p0" start="PT0S">\n{va}{audio_as(tpl_number(ATS))}  </Period>\n  {UTC}\n', PROF_LIVE))
@@ -706,9 +729,8 @@ def build_all(out: Path) -> dict[str, str]:
                 shift = VTS if (vid == "ll-prft-mismatch" and rid == "v1" and k == DEFECT_SEG) else 0
                 edit(p, lambda s, ts=ts, ver=ver, shift=shift: add_prft(
                     s, ts, version=ver, media_shift=shift, truncate=ver == 0, wall_shift_s=BIG_S if big else 0))
-        # no Representation that carries prft has an edit list (P2-R183), except the defect of ll-elst-prft: the
-        # AAC encoder delay edit list of the audio track is removed
-        edit(folder / "a1" / "init.mp4", remove_edts)
+        # no Representation that carries prft has an edit list (P2-R183), except the defect of ll-elst-prft (the audio
+        # edit list is already removed by package())
         if vid == "ll-elst-prft":
             edit(folder / "v1" / "init.mp4", lambda s: add_elst(s, 1024))
         ato = "0" if vid == "ll-ato-zero-atc-false" else "1.5"
@@ -718,7 +740,8 @@ def build_all(out: Path) -> dict[str, str]:
         wall = (W0).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
         def prt(i: int, pt: int) -> str:
-            return (f'      <ProducerReferenceTime id="{i}" type="encoder"{inband} wallClockTime="{wall}" presentationTime="{pt}">'
+            return ('      <InbandEventStream schemeIdUri="urn:mpeg:dash:event:2012" value="1"/>\n'
+                    f'      <ProducerReferenceTime id="{i}" type="encoder"{inband} wallClockTime="{wall}" presentationTime="{pt}">'
                     f'{UTC}</ProducerReferenceTime>\n')
         vt = tpl_number(VTS, llx, pto=vpto)
         at = tpl_number(ATS, llx, pto=apto)
