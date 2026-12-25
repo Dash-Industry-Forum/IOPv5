@@ -392,13 +392,11 @@ recommendations:
     can be used to request the Segments. The effective values follow the
     rules of [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset).
 
-Note: The bound on the effective `@availabilityTimeOffset` refers to the maximum
-Segment duration. For a Segment that is shorter than the effective
-`@availabilityTimeOffset`, for example the last Segment of a Period, the adjusted
-Segment availability start time is earlier than the start of the Segment's media,
-so the origin has to accept and hold requests for media that is not yet produced.
-Services can avoid this by an effective `@availabilityTimeOffset` smaller than
-the duration of every Segment.
+The bound on the effective `@availabilityTimeOffset` refers to the maximum Segment duration. For a Segment that is shorter than the effective `@availabilityTimeOffset`, for example the last Segment of a Period, the adjusted Segment availability start time computed with the effective `@availabilityTimeOffset` is earlier than the start of the Segment's media. A client <span class=modal-keyword>should not</span> request such a Segment before the wall-clock time that corresponds to its earliest presentation time, that is, it applies the effective `@availabilityTimeOffset` to a Segment only up to the duration of that Segment.
+
+Note: The origin can still receive earlier requests from clients that do not apply this limit; it
+then holds them until the media is produced. Services can avoid this by an effective
+`@availabilityTimeOffset` smaller than the duration of every Segment.
 
 Note: The second option permits downswitching within Segments and Resynchronization
 within Segments. For details on content generation, refer to [[#ll-resync]].
