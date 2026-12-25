@@ -12,3 +12,6 @@ specs/part13-feature-inventory/02-inventory-tables.inc.md text eol=lf
 docs/reconciliation/part11/requirements.yaml text eol=lf
 docs/reconciliation/part11/traceability.md text eol=lf
 tools/conformance/media_vectors/vectors-index.csv text eol=lf
+docs/editor-candidate/c10/feature-coverage-matrix.csv text eol=lf
+docs/editor-candidate/c10/feature-coverage-matrix.md text eol=lf
+specs/part13-feature-inventory/04-coverage-matrix.inc.md text eol=lf
