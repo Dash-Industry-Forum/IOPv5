@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Validate DASH-IF IOP v5 Part 3 (On-Demand Services) MPD signalling.
 
-Checks one MPD against the Part 3 text (revision 0.4, editor direction F and the review fixes of
-docs/editor-candidate/review-fixes-p2-p3.md). Rules that
+Checks one MPD against the Part 3 text (revision 0.5, editor direction F, the review fixes of
+docs/editor-candidate/review-fixes-p2-p3.md and the Campaign 12 editor decisions). Rules that
 need the Segments (the `sidx` rules P3-R018, P3-R019, P3-R021, P3-R030, P3-R031) or a
 client (P3-R026, P3-R029, P3-R038) are not checked here; the Part 12 segment checks
 cover the `sidx` rules. The severity follows the keyword of the requirement: ERROR for
@@ -29,7 +29,12 @@ Representation is the @profiles of the lowest level that has the attribute
 The checks of the DASH-IF On-Demand Profile (P3-R016, P3-R017, P3-R020, P3-R032,
 P3-R033) apply to Representations whose profile contains its identifier and, in mixed
 on-demand content, to every Representation with indexed addressing, whatever on-demand
-identifier it signals (P3-R035). The identifier is required in MPD@profiles (P3-R039, outside
+identifier it signals (P3-R035). They include the IOP v4.3 clause 3.2.4 presence rules for video
+and audio Adaptation Sets (P3-R042, Campaign 12 question Q1), except the @lang rule for an audio
+Adaptation Set referenced by a Preselection (Part 8). Thumbnail Tile Adaptation Sets of Part 11
+(@contentType image with the thumbnail_tile EssentialProperty) are excluded from the checks of the
+DASH-IF On-Demand Profile and from the same-structure rule of mixed Periods (P3-R043, FR-04).
+The identifier is required in MPD@profiles (P3-R039, outside
 mixed content; P3-R036 in mixed content). The checks of
 mixed on-demand content (P3-R028, P3-R035 to P3-R037) apply when MPD@profiles contains
 http://dashif.org/guidelines/dash-if-mixed or the IOP v4.3 spelling
@@ -54,6 +59,8 @@ LIVE_PROFILES = {"urn:mpeg:dash:profile:isoff-live:2011", "urn:mpeg:dash:profile
 ONDEMAND_PROFILES = {"urn:mpeg:dash:profile:isoff-on-demand:2011", "urn:mpeg:dash:profile:isoff-ext-on-demand:2014",
                      DASHIF_ONDEMAND}
 SEGMENT_INFO = ("SegmentTemplate", "SegmentList", "SegmentBase")
+THUMBNAIL_TILE_SCHEME = "http://dashif.org/guidelines/thumbnail_tile"
+PRESELECTION_SCHEME = "urn:mpeg:dash:preselection:2016"
 TOLERANCE = 0.001  # seconds
 
 # Finding code -> Part 3 requirement identifiers it checks.
@@ -68,6 +75,7 @@ REQUIREMENTS = {
     "P3_ONDEMAND_MPD_INFORMATION_MISSING": ("P3-R020",),
     "P3_ONDEMAND_SUBSEGMENT_ALIGNMENT": ("P3-R032", "P3-R020"),
     "P3_ONDEMAND_SUBSEGMENT_SAP": ("P3-R033", "P3-R020"),
+    "P3_ONDEMAND_PRESENCE_RULES": ("P3-R042",),
     "P3_PERIOD_TIMING_NOT_EXPLICIT": ("P3-R023",),
     "P3_PERIOD_TIMING_INCONSISTENT": ("P3-R034",),
     "P3_MIXED_PERIOD_STRUCTURES_DIFFER": ("P3-R035",),
@@ -199,6 +207,70 @@ def signalled_kinds(profiles: set[str]) -> set[str]:
     return ({"live"} if profiles & LIVE_PROFILES else set()) | ({"on-demand"} if profiles & ONDEMAND_PROFILES else set())
 
 
+def is_thumbnail_tile_set(adaptation_set: ET.Element) -> bool:
+    """A Thumbnail Tile Adaptation Set of Part 11: @contentType image and the thumbnail_tile descriptor
+    on the Adaptation Set or on its Representations (Part 3 #ondemand-thumbnails, P3-R043)."""
+    if adaptation_set.get("contentType") != "image":
+        return False
+    holders = [adaptation_set] + children(adaptation_set, "Representation")
+    return any(d.get("schemeIdUri") == THUMBNAIL_TILE_SCHEME
+               for h in holders for d in children(h, "EssentialProperty"))
+
+
+def media_type(adaptation_set: ET.Element) -> str | None:
+    """video or audio, from @contentType or @mimeType of the Adaptation Set or of its Representations."""
+    if adaptation_set.get("contentType") in ("video", "audio"):
+        return adaptation_set.get("contentType")
+    mimes = [e.get("mimeType") for e in [adaptation_set] + children(adaptation_set, "Representation") if e.get("mimeType")]
+    for kind in ("video", "audio"):
+        if mimes and all(m.startswith(kind + "/") for m in mimes):
+            return kind
+    return None
+
+
+def referenced_by_preselection(period: ET.Element, adaptation_set: ET.Element) -> bool:
+    """An audio Adaptation Set referenced by a Preselection: Part 8 makes its @lang optional."""
+    if any(d.get("schemeIdUri") == PRESELECTION_SCHEME
+           for name in ("EssentialProperty", "SupplementalProperty") for d in children(adaptation_set, name)):
+        return True
+    as_id = adaptation_set.get("id")
+    return as_id is not None and any(as_id in (p.get("preselectionComponents") or "").split()
+                                     for p in children(period, "Preselection"))
+
+
+def presence_rule_gaps(period: ET.Element, adaptation_set: ET.Element) -> list[str]:
+    """The IOP v4.3 clause 3.2.4 presence rules that an Adaptation Set does not meet (P3-R042)."""
+    kind = media_type(adaptation_set)
+    reps = children(adaptation_set, "Representation")
+    gaps: list[str] = []
+    if kind == "video":
+        for wide, narrow in (("maxWidth", "width"), ("maxHeight", "height"), ("maxFrameRate", "frameRate")):
+            if adaptation_set.get(wide) is None and adaptation_set.get(narrow) is None:
+                gaps.append(f"AdaptationSet@{wide} (or @{narrow})")
+        if adaptation_set.get("par") is None:
+            gaps.append("AdaptationSet@par")
+        for rep in reps:
+            rid = rep.get("id", "?")
+            for name in ("width", "height", "frameRate"):
+                if rep.get(name) is None and adaptation_set.get(name) is None:
+                    gaps.append(f"Representation[{rid}]@{name}")
+            if rep.get("sar") is None:
+                gaps.append(f"Representation[{rid}]@sar")
+        for element in [adaptation_set] + reps:
+            if element.get("scanType") not in (None, "progressive"):
+                gaps.append(f"@scanType progressive or absent (found {element.get('scanType')})")
+    elif kind == "audio":
+        if adaptation_set.get("lang") is None and not referenced_by_preselection(period, adaptation_set):
+            gaps.append("AdaptationSet@lang")
+        for rep in reps:
+            rid = rep.get("id", "?")
+            if rep.get("audioSamplingRate") is None and adaptation_set.get("audioSamplingRate") is None:
+                gaps.append(f"Representation[{rid}]@audioSamplingRate")
+            if not children(rep, "AudioChannelConfiguration") and not children(adaptation_set, "AudioChannelConfiguration"):
+                gaps.append(f"Representation[{rid}]/AudioChannelConfiguration")
+    return gaps
+
+
 def validate_mpd(path: Path) -> list[Finding]:
     findings: list[Finding] = []
 
@@ -264,6 +336,8 @@ def validate_mpd(path: Path) -> list[Finding]:
             add("WARNING", "P3_SEGMENT_ADDRESSING_MISSING", f"{label}: no SegmentTemplate, SegmentList, SegmentBase or BaseURL.")
         if DASHIF_ONDEMAND not in profiles and not (mixed and kind == "SegmentBase"):
             continue
+        if is_thumbnail_tile_set(levels[2]):
+            continue  # Part 11 addressing instead of indexed addressing (P3-R043, #ondemand-thumbnails)
         if kind not in (None, "SegmentBase"):
             add("ERROR", "P3_ONDEMAND_NOT_INDEXED",
                 f"{label}: the DASH-IF On-Demand Profile needs one Indexed Self-Initializing Media Segment "
@@ -288,6 +362,11 @@ def validate_mpd(path: Path) -> list[Finding]:
             continue
         checked_sets.add(id(adaptation_set))
         set_label = label.rsplit("/", 1)[0]
+        gaps = presence_rule_gaps(levels[1], adaptation_set)
+        if gaps:
+            add("ERROR", "P3_ONDEMAND_PRESENCE_RULES",
+                f"{set_label}: the IOP v4.3 clause 3.2.4 presence rules of the DASH-IF On-Demand Profile are not met: "
+                f"{', '.join(gaps)}.")
         if adaptation_set.get("subsegmentAlignment") != "true":
             add("ERROR", "P3_ONDEMAND_SUBSEGMENT_ALIGNMENT",
                 f"{set_label}: AdaptationSet@subsegmentAlignment shall be true "
@@ -335,7 +414,8 @@ def validate_mpd(path: Path) -> list[Finding]:
                 label = f"Period[{p_index}]/AdaptationSet[{a_index}]"
                 reps = children(adaptation_set, "Representation")
                 structures = {structure_kind(addressing([period, adaptation_set, rep])[0]) for rep in reps} - {None}
-                kinds |= structures
+                if not is_thumbnail_tile_set(adaptation_set):  # excluded from the same-structure rule (P3-R043)
+                    kinds |= structures
                 if adaptation_set.get("profiles") is not None:
                     signalled = signalled_kinds(split_profiles(adaptation_set.get("profiles")))
                 else:  # signalled on each Representation

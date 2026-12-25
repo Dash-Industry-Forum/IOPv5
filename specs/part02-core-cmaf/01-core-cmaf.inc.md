@@ -268,8 +268,13 @@ The following are exceptions to the use of CMAF-compliant media tracks:
     not CMAF Segments. The timing and addressing rules of this part apply to such
     Adaptation Sets as far as they are applicable to Segments without media samples;
     Part 11 specifies the remaining constraints. In a Thumbnail Tile Adaptation Set of
-    Part 11, `@timescale` <span class=modal-keyword>may</span> be absent, in which case the Segment duration is
-    given in seconds, and `@codecs` <span class=modal-keyword>may</span> be absent [[DASHIF-IOP43]] (clause 6.2.6).
+    Part 11, `@timescale` <span class=modal-keyword>may</span> be absent from all levels of the segment information that apply to a Representation, in which case the Segment duration is given in seconds, and `@codecs` <span class=modal-keyword>may</span> be absent from the Adaptation Set and its Representations [[DASHIF-IOP43]] (clause 6.2.6).
+    These permissions concern only the absence of the attributes: a `@timescale` given at a
+    higher level applies to the Representation as inherited segment information
+    ([[#segment-information-inheritance]]), and its absence at a lower level does not
+    override it. The constraints of this part and of Parts 7 to 9 that concern CMAF tracks,
+    such as the sample timeline, the Initialization Segment, the CMAF brands and the codec
+    and media profile signalling, do not apply to image Segments.
 5. <b>Chunked Adaptation Sets outside the DASH profile for CMAF content</b>
     (`cmaf-chunked-delivery`). Part 4 specifies where Low-Latency Adaptation Sets are
     required to conform to the DASH profile for CMAF content of [[!MPEGDASH]] and
@@ -1020,19 +1025,23 @@ SegmentTimeline ([Part 4, Low-latency Adaptation Sets](https://dashif.org/Guidel
 If both are used, the segment number and the segment start point substituted into the URL
 identify the same Media Segment.
 
-Issue: Whether ISO/IEC 23009-1 permits `$Time$` and `$Number$` together in one
-<code><b>SegmentTemplate</b>@media</code> could not be checked against the text of the
-standard; an independent review recalls a sentence of earlier editions that permits only
-one of them, without certainty for the 2022 and later editions. The public DASH-IF texts
-differ: the Timing Model and this part require "either" identifier; the segment list
-derivation of IOP v4.3 [[DASHIF-IOP43]] substitutes `$Number$` if present and `$Time$`
-otherwise; the low-latency change request r8 (clause 9.X.4.3, item 3) literally asks for a
-SegmentTimeline "with `$Number$` and `$Time$`", which Part 4 reads as "or"; the MPD schema
-and the schematron rules of the DASH-IF Conformance Software have no rule on the
-combination. The recommendation above is an interim rule; conformance checks report the
-combination as an experimental warning.
+Note: ISO verification pending (V-08): whether ISO/IEC 23009-1 permits `$Time$` and `$Number$`
+together in one <code><b>SegmentTemplate</b>@media</code> has not been checked against the
+standard (an independent review recalls a sentence of earlier editions that permits only one
+of them). Until it is, the recommendation above is an interim rule and conformance checks
+report the combination as an experimental warning. The public DASH-IF texts differ: the Timing
+Model and this part require "either" identifier; the segment list derivation of IOP v4.3
+[[DASHIF-IOP43]] substitutes `$Number$` if present and `$Time$` otherwise; the low-latency
+change request r8 (clause 9.X.4.3, item 3) literally asks for a SegmentTimeline "with
+`$Number$` and `$Time$`", which Part 4 reads as "or"; the MPD schema and the schematron rules
+of the DASH-IF Conformance Software have no rule on the combination.
 
 <code><b>SegmentTemplate</b>@initialization</code> <span class=modal-keyword>shall not</span> contain `$Time$` or `$Number$` [[!MPEGDASH]].
+
+Note: ISO verification pending (V-01): the rule restates ISO/IEC 23009-1 (the Initialization
+Segment template contains neither identifier); the specific claim has not been checked against
+the cited edition. Until it is, the rule stays an agreed restatement, and its check is a
+publication gate.
 
 Representations that use simple addressing <span class=modal-keyword>should</span> use `$Number$` rather than `$Time$` in <code><b>SegmentTemplate</b>@media</code>.
 
@@ -1050,6 +1059,11 @@ can deviate as specified in [[#simple-addressing-inaccuracy]]. With indexed
 addressing, the durations are given by the index segment.
 
 If <code><b>MPD</b>@maxSegmentDuration</code> is present, the duration of every Media Segment of the Media Presentation, as signalled in the MPD or in the index segment, <span class=modal-keyword>shall not</span> exceed it [[!MPEGDASH]].
+
+Note: ISO verification pending (V-01): the rule restates the ISO/IEC 23009-1 semantics of
+<code><b>MPD</b>@maxSegmentDuration</code>; the specific claim has not been checked against the
+cited edition. Until it is, the rule stays an agreed restatement, and its check is a
+publication gate.
 
 #### Indexed Addressing (SegmentBase) #### {#indexed-addressing}
 
@@ -1165,10 +1179,15 @@ The value of `S@r` is nonnegative, except for the last `S` element, which <span 
 negative value, indicating that the repeated segment references continue up to a
 Media Segment that ends at or overlaps the Period end point [[!MPEGDASH]].
 
-The <code><b>SegmentTemplate</b>@duration</code> attribute <span class=modal-keyword>shall not</span> be present with explicit addressing [[DASHIF-TIMING]].
+The <code><b>SegmentTemplate</b>@duration</code> attribute <span class=modal-keyword>should not</span> be present with explicit addressing [[DASHIF-TIMING]].
 
-Note: The DASH-IF Timing Model states that `@duration` is not present with a SegmentTimeline and
-attributes the rule to ISO/IEC 23009-1 (clause number to be verified). The DASH-IF Conformance
+Note: ISO verification pending (V-08): the DASH-IF Timing Model states in its definition of
+explicit addressing that `@duration` is not present with a SegmentTimeline and attributes the
+rule to ISO/IEC 23009-1 (clause number to be verified); whether the standard prohibits the
+combination has not been checked. Until it is, the rule is a recommendation and conformance
+checks report the combination as an experimental warning. If ISO/IEC 23009-1 prohibits the
+combination, the rule becomes a requirement restating it; if it does not, a stronger rule
+would be an additional IOP constraint, which needs an editor decision. The DASH-IF Conformance
 Software and dashcheck reject the combination. Clients that meet it use the SegmentTimeline.
 
 The `S@n` attribute <span class=modal-keyword>shall not</span> be used: segment numbers form a continuous sequence
@@ -1761,11 +1780,14 @@ Note: Under the profile conformance rules of IOP v4.3 (clause 2.4.2) [[DASHIF-IO
 MPD conforms to a profile only if the profile is in <code><b>MPD</b>@profiles</code>; for the
 check, every Adaptation Set and Representation whose `@profiles`, given or inherited from the
 higher level, does not include the profile is removed. An identifier signalled only on an
-Adaptation Set therefore claims nothing. Whether ISO/IEC 23009-1 also requires the `@profiles`
-value of an Adaptation Set or Representation to be a subset of the value at the higher level,
-which would make such an MPD non-conforming, could not be checked against the text of the
-standard; until it is, the rule above is a recommendation and conformance checks report a
-violation as an experimental warning.
+Adaptation Set therefore claims nothing.
+
+Note: ISO verification pending (V-09): whether ISO/IEC 23009-1 requires the `@profiles` value of
+an Adaptation Set or Representation to be a subset of the value at the higher level, which
+would make an MPD that lists an identifier only at a lower level non-conforming, and how
+`@profiles` is inherited between the levels, have not been checked against the standard. Until
+they are, the rule above is a recommendation and conformance checks report a violation as an
+experimental warning.
 
 Note: The <b>Period</b> element has no `@profiles` attribute in any edition of the MPD
 schema [[!MPEGDASH]]. Signalling that differs between Periods is therefore expressed
@@ -1807,11 +1829,21 @@ For static services:
 - dynamic-service-only attributes such as <code><b>MPD</b>@timeShiftBufferDepth</code> and
     <code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword>should not</span> be present.
 
+Note: ISO verification pending (V-01): the first two items restate ISO/IEC 23009-1 (a static
+Media Presentation has `MPD@type` `static`, and its duration is determinable from the MPD); the
+specific claims have not been checked against the cited edition. Until they are, the items stay
+agreed restatements, and their check is a publication gate.
+
 Client implementations <span class=modal-keyword>shall</span> ignore dynamic-only timing information if it is
 erroneously present in a static service unless a referenced profile specifies
 otherwise.
 
 <code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>may</span> be present in a static MPD; if it is present, all Media Segments are available from that time [[!MPEGDASH]].
+
+Note: ISO verification pending (V-01): the permission and the availability of all Media Segments
+from <code><b>MPD</b>@availabilityStartTime</code> restate ISO/IEC 23009-1; the specific claim has
+not been checked against the cited edition. Until it is, the rule stays an agreed restatement,
+and its check is a publication gate.
 
 Note: A static MPD can result from the conversion of a live service, and the rules
 of this part apply to it like to any static MPD: the first Period starts at 0 with
@@ -2131,36 +2163,17 @@ All units expressed in MPD fields of datatype `xs:duration` <span class=modal-ke
 MPD fields having datatype `xs:duration` <span class=modal-keyword>shall not</span> use the year and month units and <span class=modal-keyword>should</span> be expressed as a count of seconds, without using any of the larger units.
 
 
-# Open Issues and Work Items # {#open-issues}
-
-<!-- Publication (campaign 10, publication-review PR-10): this clause is a drafting aid and is removed before WG review; its open items are tracked in docs/editor-candidate/OPEN-QUESTIONS.md. -->
-
-Revision 0.3 resolves the proposals PC-P2-01 to PC-P2-08 and the decision items
-D-P2-01 to D-P2-12 according to the editor directions of 2026-12-24; revision 0.4
-reconciles it with Part 4; revision 0.5 corrects the defects found by an independent
-technical review (`docs/editor-candidate/review-fixes-p2-p3.md`). The following questions remain open because the applicable specifications available to the editors
-do not settle them:
-
-<table class="data">
-  <caption>Part 2 open questions.</caption>
-  <thead><tr><th>Topic<th>Question<th>Where<th>Interim rule
-  <tbody>
-    <tr><td>Edit lists and producer reference time<td>Is the `media_time` of a `prft` box a time before or after the edit list of the track?<td>[[#producer-reference-time]]<td>Avoid timeline-shifting edit lists where producer reference times are used; conformance checks report both readings.
-    <tr><td>`$Time$` and `$Number$` in one template<td>Does ISO/IEC 23009-1 permit both identifiers in one <code><b>SegmentTemplate</b>@media</code>? (The low-latency change request r8 names both; Part 4 reads it as "or".)<td>[[#template-variables]]<td>Should not be combined; experimental conformance warning.
-    <tr><td>Subset rule of `@profiles`<td>Does ISO/IEC 23009-1 require every identifier in the `@profiles` of an Adaptation Set or Representation to appear also at the higher level (MPD, Adaptation Set)?<td>[[#multi-period-profile-signalling]]<td>Should; experimental conformance warning. IOP v4.3 already requires the identifier of a claimed profile in <code><b>MPD</b>@profiles</code>.
-    <tr><td>ISO/IEC 23009-1 clause numbers<td>The cited clause numbers come partly from earlier editions and are marked "number unchecked"; they need to be checked against the licensed text of the cited edition before publication. A move of all parts to the 2026 editions is done together for all parts (D-P2-12).<td>Throughout<td>References stay on ISO/IEC 23009-1:2022 and ISO/IEC 14496-12:2022.
-</table>
-
 # Change History # {#change-history}
 
 <table class="data">
   <caption>Part 2 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.6<td>2026-12-25<td>Campaign 12: editor decisions implemented (instruction blocks A to E of the IOPv5 editor, recorded in the decision register): in a Thumbnail Tile Adaptation Set, the permission to omit `@timescale` and `@codecs` covers all levels of the segment information, an inherited `@timescale` still applies, and the CMAF track constraints do not apply to image Segments (recommendation 2.3); <code><b>SegmentTemplate</b>@duration</code> with explicit addressing stays "should not" with an experimental check until the ISO/IEC 23009-1 text is checked, and the Note separates an ISO-derived requirement from an additional IOP constraint (recommendation 2.6, V-08); notes "ISO verification pending" on `$Time$` with `$Number$` (V-08), on the `@profiles` subset and inheritance (V-09) and on the five restatements P2-R111, P2-R112, P2-R189, P2-R191 and P2-R197 (V-01), the Issue on `$Time$` with `$Number$` replaced by its note; the Issue on edit lists and producer reference time replaced by a note "ISO verification pending (V-20)", without a requirement change (live stream); the drafting clause "Open Issues and Work Items" removed, its questions kept in the open-questions register of the editor's candidate.
     <tr><td>0.5 (campaign 11)<td>2026-12-25<td>Recommendations of the campaign 11 editor review package (`docs/editor-candidate/c11/EDITOR-REVIEW-PACKAGE.md`, category 2), to apply on the editor's acceptance; the revision number changes when the candidate goes to WG review: <code><b>SegmentTemplate</b>@duration</code> shall not be present with explicit addressing (DASH-IF Timing Model; OQ-03); in a Thumbnail Tile Adaptation Set, `@timescale` and `@codecs` may be absent (IOP v4.3 clause 6.2.6; OQ-21).
     <tr><td>0.5<td>2026-12-24<td>Corrections after an independent technical review (`docs/editor-candidate/review-fixes-p2-p3.md`): definition of a low-latency service used by Parts 2 and 4; range of `@eptDelta` with simple addressing; early terminated Periods, excluded by the gap-free constraint set; Segment availability end time; availability window, effective `@availabilityTimeOffset` and the same-value rule per delivery path; low-latency BaseURL on the Adaptation Set level or above; element-level `@timeShiftBufferDepth` left to Part 4; MPD updates may replace a negative `S@r` and remove content at the end as Part 4 permits; testable `prft` `media_time` rule; profile identifiers in <code><b>MPD</b>@profiles</code> (IOP v4.3 2.4.2) and a recommendation for the `@profiles` subset relation; later-edition addressing features completed from the 2022 and 2026 schemas; recommendations against `$Time$` with `$Number$` and against `@duration` with a SegmentTimeline (open questions); UTCTiming recommended for a static MPD with `@availabilityStartTime`; MPEG-2 TS profile identifiers excluded; the DASH-IF On-Demand Profile identifier named among the identifiers Part 3 specifies.
     <tr><td>0.4<td>2026-12-24<td>Reconciliation with Part 4 revision 0.5 (`docs/editor-candidate/p2-p4-consistency.md`): availability attributes may be given in every Representation with the same effective values (Adaptation Set level recommended), listed as a difference from the Timing Model; general handling of HTTP responses and redirections (IOP v4.3 4.8.2.1); links to the Part 4 time shift buffer, MPD validity, chunked Adaptation Set and robustness clauses; a static MPD with `@availabilityStartTime` and UTCTiming; open question on `$Time$` and `$Number$` in one template; same-URL transition of live presentations listed as a difference from the Timing Model.
-    <tr><td>0.3<td>2026-12-24<td>Editor's candidate implementing the IOPv5 editor directions A to H of 2026-12-24: incorporation of the DASH-IF Timing Model with a list of deliberate differences; exceptions to the use of CMAF; segment lists, later-edition addressing features, inheritance, template variables, segment durations, unnecessary segment references, index segment structure and simple addressing inaccuracy; signalled gaps, client behaviour for gaps and missing media, and the gap-free constraint set; segment availability, `@availabilityTimeOffset` and `@availabilityTimeComplete`; producer reference time; static MPDs from the conversion of live services; removal of the decodability rule at Period boundaries. All proposal Issues resolved; two open questions remain ([[#open-issues]]).
+    <tr><td>0.3<td>2026-12-24<td>Editor's candidate implementing the IOPv5 editor directions A to H of 2026-12-24: incorporation of the DASH-IF Timing Model with a list of deliberate differences; exceptions to the use of CMAF; segment lists, later-edition addressing features, inheritance, template variables, segment durations, unnecessary segment references, index segment structure and simple addressing inaccuracy; signalled gaps, client behaviour for gaps and missing media, and the gap-free constraint set; segment availability, `@availabilityTimeOffset` and `@availabilityTimeComplete`; producer reference time; static MPDs from the conversion of live services; removal of the decodability rule at Period boundaries. All proposal Issues resolved; two open questions remain (clause "Open Issues and Work Items", removed in revision 0.6).
     <tr><td>0.2<td>2026-12-23<td>Reconciled the requirements with the DASH-IF Timing Model, IOP v4.3 and the low-latency change request r8, with an inventory of stable requirement identifiers (`docs/reconciliation/part02/requirements.yaml`). Editorial corrections: RFC 9110 byte ranges, image text alternatives and keyword markup. Corrections that change the text's meaning: Media Header Box instead of Track Header Box and 2<sup>53</sup> − 1 instead of 2<sup>53</sup>. Proposed changes PC-P2-01 to PC-P2-08 for Working Group decision, each marked by an Issue.
     <tr><td>0.1<td>Initial<td>Consolidated initial Bikeshed draft from the Part 2 working draft and carried-over v4.3 timing/on-demand/multi-period basics; added explicit open issues.
 </table>

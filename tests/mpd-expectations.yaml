@@ -308,7 +308,7 @@ validate_part2_core_cmaf_mpd.py:
     errors:
     - P2_TIME_VALUE_EXCEEDS_JS_MAX
   specs/part02-core-cmaf/examples/per-rule/timeline-with-duration.mpd:
-    errors:
+    warnings:
     - P2_TIMELINE_WITH_DURATION
   specs/part02-core-cmaf/examples/per-rule/unnecessary-segment-reference.mpd:
     errors:
@@ -339,6 +339,7 @@ validate_part2_core_cmaf_mpd.py:
   # #cmaf-exceptions item 4, IOP v4.3 6.2.6; OQ-21). In thumbnail-descriptor-partial.mpd the
   # Representation without the descriptor is not a Thumbnail Tile Representation, so it is still checked.
   specs/part11-additional-technologies/examples/valid-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: {}
   specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd:
     errors:
     - P2_CODECS_MISSING
@@ -401,6 +402,12 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/per-rule/ondemand-profile-not-in-mpd.mpd:
     errors:
     - P3_ONDEMAND_PROFILE_NOT_IN_MPD
+  # Campaign 12, question Q1: the IOP v4.3 clause 3.2.4 presence rules of the DASH-IF On-Demand Profile
+  # (P3-R042), with the Part 8 exception for audio Adaptation Sets referenced by a Preselection.
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-rules.mpd:
+    errors:
+    - P3_ONDEMAND_PRESENCE_RULES
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-preselection.mpd: {}
   specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd:
     errors:
     - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
@@ -436,6 +443,9 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/valid-mixed-on-demand.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: {}
+  # FR-04: a Thumbnail Tile Adaptation Set in DASH-IF On-Demand Profile content keeps the Part 11
+  # addressing (P3-R043, #ondemand-thumbnails).
+  specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand.mpd: {}
   specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
   # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
@@ -825,5 +835,6 @@ validate_part11_additional_mpd.py:
     errors:
     - P11_TRICKMODE_VALUE_MISSING
   specs/part11-additional-technologies/examples/valid-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: {}
   specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
   specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: {}

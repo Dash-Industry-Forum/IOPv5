@@ -535,8 +535,8 @@ requirements:
   check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
   classification: restriction
   topic: thumbnail
-  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
-    editor'
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
   depends_on:
   - D-P11-05
   contradicts: []
@@ -665,8 +665,8 @@ requirements:
   check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
   classification: new-proposal
   topic: thumbnail
-  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
-    editor'
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
   depends_on:
   - D-P11-05
   - part02
@@ -753,8 +753,8 @@ requirements:
   check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
   classification: restriction
   topic: thumbnail
-  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
-    editor'
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
   depends_on:
   - D-P11-04
   - part02
@@ -872,8 +872,8 @@ requirements:
   check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
   classification: reference
   topic: by-reference
-  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
-    editor'
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
   depends_on:
   - D-P11-09
   contradicts: []
@@ -902,8 +902,8 @@ requirements:
   check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
   classification: reference
   topic: by-reference
-  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
-    editor'
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
   depends_on:
   - D-P11-10
   contradicts: []
@@ -933,8 +933,8 @@ requirements:
   check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
   classification: reference
   topic: by-reference
-  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
-    editor'
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
   depends_on:
   - D-P11-10
   contradicts: []
@@ -963,8 +963,8 @@ requirements:
   check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
   classification: reference
   topic: by-reference
-  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
-    editor'
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
   depends_on:
   - D-P11-11
   - '#30'

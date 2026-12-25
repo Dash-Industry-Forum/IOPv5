@@ -293,7 +293,7 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R209 | active | ed | Editor direction B (2026-12-24), review fix R23-01: range of @eptDelta with simple addressing, derived from the coverage |
 | P2-R210 | active | ed | Editor direction C (2026-12-24), D-P2-03, review fix R23-02: the gap-free constraint set also excludes early terminated  |
 | P2-R211 | active | open | Editor direction B (2026-12-24), review fix R23-13: interim recommendation of the open question on $Time$ and $Number$ i |
-| P2-R212 | active | tm | Editor direction B (2026-12-24), review fix R23-16; campaign 11 recommendation 2.6 (OQ-03, T-07): the Timing Model state |
+| P2-R212 | active | tm | Editor direction B (2026-12-24), review fix R23-16; campaign 11 recommendation 2.6 (OQ-03, T-07) as refined by the Campa |
 | P2-R213 | active | ed | Editor direction A (2026-12-24), Part 13 exclusion profile-other-iso made testable for the MPEG-2 TS based profiles (ide |
 | P2-R214 | active | v43 | Editor direction E (2026-12-24), Part 13 coverage refresh (with R4-08): IOP v4.3 4.7.2 recommends a UTCTiming element wh |
 | P2-R215 | active | open | Editor direction F (2026-12-24), review fix R23-04: interim recommendation for the subset relation of @profiles recalled |

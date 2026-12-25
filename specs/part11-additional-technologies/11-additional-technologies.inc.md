@@ -1,6 +1,6 @@
 <!--
   Part 11: Additional Functionalities.
-  Revision 0.2 (editor's candidate, 2026-12-24). Sources: DASH-IF IOP v4.3 clauses
+  Revision 0.3 (editor's candidate, 2026-12-25; Campaign 12 editor decisions). Sources: DASH-IF IOP v4.3 clauses
   3.2.9, 3.2.14, 3.9.5.2, 4.10 and 6.2.6 (trick modes, thumbnail tiles); published
   IOP v5 Part 10 (timed metadata tracks); ETSI TS 103 998 V1.1.1 (Content Steering);
   CTA-5004 (CMCD); the MPD schemas and examples of MPEGGroup/DASHSchema (element
@@ -300,6 +300,14 @@ Note: Some clients also recognize the scheme `http://dashif.org/thumbnail_tile`,
 which is not specified by DASH-IF; content uses
 `http://dashif.org/guidelines/thumbnail_tile`.
 
+Note: In on-demand content that signals the DASH-IF On-Demand Profile, a Thumbnail Tile
+Adaptation Set keeps the addressing specified here; Part 3 excludes it from the indexed
+addressing constraints of that profile
+([Part 3](https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#ondemand-thumbnails)).
+Thumbnail Tiles are image files, not CMAF tracks: the constraints of
+[Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#cmaf-exceptions) and of
+Parts 7 to 9 on CMAF media tracks do not apply to them.
+
 ### Tile and Thumbnail Timing ### {#thumbnail-timing}
 
 The time span of each Thumbnail Tile on the MPD timeline <span class=modal-keyword>shall</span> be that of the Media Segment with the same number under simple addressing as specified in [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing): the tile numbered <code><b>SegmentTemplate</b>@startNumber</code> starts at the Period start plus `@eptDelta` (if present), and each following tile starts *tduration* later.
@@ -416,19 +424,17 @@ constraints that every MPD update meets, are specified in
 an MPD obtained by applying a patch is an MPD update to which these constraints
 apply.
 
-IOP v5 does not profile MPD Patch in this edition.
+IOP v5 does not profile MPD Patch in this edition. This is not a prohibition: a service can
+offer MPD Patch documents as specified in ISO/IEC 23009-1, under the condition below.
 
 A service that offers MPD Patch documents <span class=modal-keyword>shall</span> also offer the complete MPD as specified in [Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-mpd-updates), so that clients that do not use the patch documents can play the service.
 
-Issue: Should IOP v5 profile MPD Patch? The DASH-IF feature draft *MPD Patch*
-(revision 0.1, not published) recommends it for explicit addressing with long
-<b>SegmentTimeline</b> elements, recommends a short `PatchLocation@ttl` (for
-example 60 seconds), lets the server answer a patch request made before a newer
-`MPD@publishTime` exists as for a Segment requested before its availability
-(404 or 425), and asks clients to retry or to fall back to the complete MPD after a
-4xx response. It reports support in dash.js and in the DASH-IF live simulator
-(livesim2). These provisions are not agreed DASH-IF text; whether they become IOP v5
-requirements is a question for the DASH-IF IOP Task Force.
+Note: MPD Patch is specified by reference to ISO/IEC 23009-1 only. The DASH-IF feature draft
+*MPD Patch* (revision 0.1, not published) contains further provisions, for example on the
+use with explicit addressing, on `PatchLocation@ttl` and on the answer to a patch request
+made before a newer `MPD@publishTime` exists; they are not agreed DASH-IF text and are not
+part of this edition. Whether a later edition profiles MPD Patch is recorded as an open
+question of the editor's candidate (OQ-15); the requirement above is its interim rule.
 
 ### Common Media Client Data ### {#cmcd}
 
@@ -441,7 +447,7 @@ the scheme `urn:mpeg:dash:cta-5004:2023`.
 
 A client that sends Common Media Client Data <span class=modal-keyword>shall</span> format and transmit it as specified in CTA-5004 [[!CTA5004]].
 
-Note: CTA-5004 has later revisions; the edition to cite is a verification task of
+Note: CTA-5004 has later revisions; the edition to cite is verification task V-13 of
 this editor's candidate.
 
 ### Content Steering ### {#content-steering}
@@ -494,12 +500,12 @@ no rule. Part 4 refers to an MPD anchor as one way to select the start time of a
 presentation converted from a live service
 ([Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod-client)).
 
-Issue: For a dynamic MPD with <code><b>Period</b>@start</code>, it is not clear
-whether the time of `#t=` is counted from `MPD@availabilityStartTime` or from the
-start of the Period, and how a client treats a time in a gap between Periods
-(IOP v5 issue #77, from DASH-IF-IOP issue 416). The answer depends on the
-ISO/IEC 23009-1 definition of the anchor, which needs to be checked against the
-licensed text and possibly clarified by MPEG.
+Note: ISO verification pending (V-14): for a dynamic MPD with
+<code><b>Period</b>@start</code>, and for a time in a gap between Periods, the reference
+point of the time of `#t=` (`MPD@availabilityStartTime` or the start of the Period) depends on
+the ISO/IEC 23009-1 definition of the anchor, which has not been checked against the standard
+(IOP v5 issue #77, from DASH-IF-IOP issue 416). Until it is, IOP v5 adds no rule; the question
+is a candidate for the MPEG clarification package.
 
 ### Restarting a Presentation ### {#restart}
 
@@ -532,32 +538,13 @@ documentation identifies:
 - the checks expected from validators, recorded in the Part 12 catalogue; and
 - the expected behaviour of the reference client.
 
-# Open Issues and Work Items # {#open-issues}
-
-<!-- Publication (campaign 10, publication-review PR-10): this clause is a drafting aid and is removed before WG review; its open items are tracked in docs/editor-candidate/OPEN-QUESTIONS.md. -->
-
-Revision 0.2 completes the trick-mode and thumbnail clauses from IOP v4.3 and
-states the treatment of the other functionalities of this part. The resolutions are
-recorded in `docs/editor-candidate/part11-resolution-log.md`. The following
-questions remain open:
-
-<table class="data">
-  <caption>Part 11 open questions.</caption>
-  <thead><tr><th>Topic<th>Question<th>Where<th>Interim rule
-  <tbody>
-    <tr><td>Content type of timed metadata<td>Part 10 requires `@contentType` `meta`, which the MPD schemas do not allow.<td>[[#specific-metadata-tracks]]<td>Part 10 unchanged; no rule here.
-    <tr><td>MPD Patch<td>Should IOP v5 profile MPD Patch with the provisions of the DASH-IF feature draft?<td>[[#mpd-patch]]<td>Not profiled; the complete MPD is also offered (open).
-    <tr><td>MPD anchors<td>Reference point of `#t=` for a dynamic MPD with <code><b>Period</b>@start</code>.<td>[[#mpd-anchors]]<td>As in ISO/IEC 23009-1; no rule.
-    <tr><td>References<td>Edition of CTA-5004 to cite; clause of ISO/IEC 23009-1 for MPD anchors and for the flexible insertion of URL parameters.<td>[[#cmcd]], [[#mpd-anchors]], [[#url-parameters]]<td>Undated or unnumbered; verification task.
-    <tr><td>Conformance mapping<td>Part 12 catalogue entries for the Part 11 checks.<td>Part 12<td>Proposed in the editor's candidate.
-</table>
-
 # Change History # {#change-history}
 
 <table class="data">
   <caption>Part 11 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.3<td>2026-12-25<td>Campaign 12: editor decisions implemented (instruction blocks A to E of the IOPv5 editor, recorded in the decision register): the thumbnail signalling, tile timing and absence of an Initialization Segment, and the treatment of CMCD, Content Steering and URL parameters, confirmed as editor-resolved requirements (recommendation 2.1, block B1); MPD Patch specified by reference to ISO/IEC 23009-1 only, with the statement that not profiling it is not a prohibition and the Issue replaced by a Note (recommendation 2.2); a Note on Thumbnail Tile Adaptation Sets in on-demand content (FR-04) and on the CMAF track constraints that do not apply to image Segments (recommendation 2.3); trick modes after conversion to on-demand: P11-R016 covers only repackaged trick-mode Representations and is editor-resolved (FR-01, live stream); the Issue on MPD anchors replaced by a note "ISO verification pending" (V-14); the drafting clause "Open Issues and Work Items" removed, its questions kept in the open-questions register of the editor's candidate.
     <tr><td>0.2<td>2026-12-24<td>Editor's candidate: trick modes from IOP v4.3 3.2.9 and 4.10 (Trick-Mode Adaptation Sets, client behaviour, live services, conversion to on-demand); thumbnail tiles from IOP v4.3 6.2.6, with the tile timing of Part 2 simple addressing, `$Number$` addressing and no Initialization Segment; metadata tracks left to Part 10; MPD Patch, CMCD, Content Steering, URL query and header parameters, MPD anchors and restart specified by reference to ISO/IEC 23009-1, CTA-5004, ETSI TS 103 998 and Part 4; registration and documentation process; requirement inventory, validator and examples.
     <tr><td>0.1<td>Initial<td>Created initial Bikeshed/Markdown shell for Part 11.
 </table>

@@ -84,3 +84,15 @@ Status: **resolved** (closed with traceability), **open** (kept in `#open-issues
 No other Part 3 question remains open: every item above is settled by IOP v4.3, the Part 2
 and Part 4 editor's candidates, the live2vod guideline and the implementation evidence of the
 Period@profiles investigation.
+
+## Campaign 12: editor decisions (revision 0.5)
+
+The IOPv5 editor's Campaign 12 instruction (blocks A to E, 2026-12-25) settles the remaining
+Part 3 questions. Report: `docs/editor-candidate/c12/profiles-report.md`.
+
+| Item | Decision | Implementation |
+|---|---|---|
+| Q1 (OQ-06, T-09) | Alternative B: the DASH-IF On-Demand Profile identifier keeps its IOP v4.3 meaning, with the 3.10.3 constraints and the 3.2.4 presence rules, unless a media-specific part specifies otherwise | `#ondemand-profile` sentence and new P3-R042; subclause `#ondemand-presence-rules`; Part 8 `@lang` for Adaptation Sets referenced by a Preselection is the exception; check P3_ONDEMAND_PRESENCE_RULES; P12-3-MPD-24 |
+| FR-04 | Thumbnail Tile Adaptation Sets in on-demand content: a normative exception | New P3-R043 (may) and subclause `#ondemand-thumbnails`; validator exclusion; example `valid-on-demand-thumbnails.mpd`; P12-3-MPD-25 |
+| 2.7 (OQ-05) | Accepted, subject to the profile inheritance and subset semantics (Q4) | P3-R041 unchanged; notes "ISO verification pending (V-09)" in `#mixed-on-demand` |
+| 2.32 | Drafting clause removed at the review milestone | `#open-issues` removed; its row (clause numbers) is verification task V-01, with a note in `#ondemand-profile` |
