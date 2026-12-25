@@ -132,7 +132,9 @@ Presentations:
 
 A Media Presentation that follows a DASH-IF [=Low-Latency Service Offering=]
 according to this specification <span class=modal-keyword>should</span> be signalled with the `@profiles`
-identifier `http://www.dashif.org/guidelines/low-latency-live-v5`.
+identifier `http://www.dashif.org/guidelines/low-latency-live-v5`. The identifier
+is used exactly as written in [[DASHIF-LL-R8]], including `www.`; it is compared as a
+string, and no variant without `www.` is defined.
 
 If an MPD signals conformance to this profile, it <span class=modal-keyword>shall</span> follow the requirements
 and recommendations of [[#ll-so-requirements]] and the referenced clauses.
