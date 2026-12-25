@@ -43,7 +43,8 @@ parts:
   - {number: 9, folder: part09-text, title: "Text", status: Unconfirmed Web Edition, template: true,
      summary: "Subtitles and captions.",
      published: {version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part9-v5.0.0.pdf", sha256: 038d25eefdf6a2988d1308d80c9f711e7ed09c8eb060df588638641ced0237ba}}
-  # Maintenance candidate 5.0.1-draft.2 of the published 5.0.0 (branch maintenance/part10-5.0.1-candidate). Status and
+  # Technical correction candidate 5.x-tc-draft.1 (branch maintenance/part10-technical-contenttype, on top of the editorial
+  # candidate 5.0.1-draft.2 of maintenance/part10-5.0.1-candidate; version to be decided by the editor). Status and
   # Revision mark the build as a draft on the cover and on every page; the published 5.0.0 entry is unchanged.
   - {number: 10, folder: part10-events, title: "Events and Timed Metadata", status: Working Draft, template: true, numbering: clause,
      summary: "MPD events, inband events and timed metadata tracks.",
