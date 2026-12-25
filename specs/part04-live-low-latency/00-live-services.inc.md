@@ -416,10 +416,9 @@ delay. Clients <span class=modal-keyword>should</span> use <code><b>MPD</b>@sugg
 When <code><b>MPD</b>@suggestedPresentationDelay</code> is used, the client ignores any presentation
 delay that it calculated itself.
 
-Issue: A low-latency client also plays close to the target latency of a
-<b>ServiceDescription</b> ([[#ll-client]]). When both <code><b>MPD</b>@suggestedPresentationDelay</code>
-and `Latency@target` are present with values that lead to different
-presentation times, this Part does not specify which one the client follows.
+A client that plays a [=Low-Latency Service Offering=] in low-latency mode at the live edge, with a <b>ServiceDescription</b> that applies and contains `Latency@target`, <span class=modal-keyword>should</span> determine its playback position from `Latency@target` as specified in [[#ll-client]], and <span class=modal-keyword>should not</span> use <code><b>MPD</b>@suggestedPresentationDelay</code> for that purpose. In all other cases, for example after a seek away from the live edge or when the client does not play in low-latency mode, the rules on <code><b>MPD</b>@suggestedPresentationDelay</code> above apply [[DVBDASH]] (clauses 10.9.2 and 10.20.1).
+
+Note: A service that signals both values can make the two modes consistent by setting <code><b>MPD</b>@suggestedPresentationDelay</code> to a value that results in approximately the presentation latency given by `Latency@target`.
 
 The effective time shift buffer is the time span from the start of the time
 shift buffer to `now - PresentationDelay`. Services <span class=modal-keyword>shall not</span> define a value for

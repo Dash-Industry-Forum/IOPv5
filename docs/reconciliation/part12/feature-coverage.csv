@@ -9,7 +9,7 @@ mpd-media-presentation-duration,constrained,P2#first-last-period-timing,yes,P12-
 mpd-minimum-update-period,constrained,P4#live-mpd-snapshot-validity,yes,P12-2-MPD-32 P12-4-CLI-09 P12-4-CLI-12 P12-4-MAN-41 P12-4-MPD-09 P12-4-XV-05 P12-4-XV-18 P12-4-XV-44 P12-4-XV-45,,
 mpd-min-buffer-time,supported,P2#bandwidth-signalling,yes,,,"used as ISO/IEC 23009-1 defines it; Part 2 (#bandwidth-signalling) adds no requirement, only an informative note"
 mpd-time-shift-buffer-depth,constrained,P4#time-shift-buffer,yes,P12-2-MPD-33 P12-4-MPD-12,,
-mpd-suggested-presentation-delay,constrained,P4#presentation-delay,yes,P12-2-MPD-33 P12-4-CLI-07 P12-4-CLI-08 P12-4-CLI-46 P12-4-CLI-47 P12-4-MPD-14 P12-4-MPD-59,,
+mpd-suggested-presentation-delay,constrained,P4#presentation-delay,yes,P12-2-MPD-33 P12-4-CLI-07 P12-4-CLI-08 P12-4-CLI-46 P12-4-CLI-47 P12-4-CLI-76 P12-4-MPD-14 P12-4-MPD-59,,
 mpd-max-segment-duration,constrained,P2#segment-durations,yes,P12-2-MPD-75,,
 mpd-program-information,constrained,P5#ad-if2-content-preparation,no,,,
 mpd-metrics,not addressed,none,no,,,
@@ -109,7 +109,7 @@ low-latency-live,constrained,P4#ll-service-offering,yes,P12-2-MPD-53 P12-4-MAN-1
 ll-segment-adaptation-set,constrained,P4#ll-segment-as,yes,P12-4-MPD-44 P12-4-MPD-45 P12-4-MPD-46 P12-4-MPD-84 P12-4-SEG-01 P12-4-XV-24,,
 cmaf-chunked-delivery,constrained,P4#ll-chunked-as,yes,P12-4-MAN-23 P12-4-MAN-24 P12-4-MAN-25 P12-4-MAN-26 P12-4-MPD-47 P12-4-MPD-48 P12-4-MPD-49 P12-4-MPD-50 P12-4-MPD-51 P12-4-MPD-52 P12-4-MPD-53 P12-4-MPD-54 P12-4-MPD-55 P12-4-MPD-56 P12-4-MPD-79 P12-4-MPD-80 P12-4-MPD-81 P12-4-MPD-85 P12-4-SEG-02 P12-4-SEG-03 P12-4-SEG-04 P12-4-SEG-05 P12-4-SEG-06 P12-4-SEG-07 P12-4-SEG-09 P12-4-XV-25,,
 service-description,constrained,P4#ll-so-requirements,yes,P12-4-CLI-28 P12-4-MAN-29 P12-4-MPD-20 P12-4-MPD-21 P12-4-MPD-25 P12-4-MPD-26 P12-4-MPD-72 P12-4-MPD-73 P12-4-MPD-83,,
-service-description-latency,constrained,P4#ll-so-requirements,yes,P12-4-CLI-23 P12-4-CLI-25 P12-4-CLI-26 P12-4-CLI-27 P12-4-CLI-29 P12-4-CLI-30 P12-4-CLI-31 P12-4-CLI-32 P12-4-CLI-35 P12-4-CLI-36 P12-4-CLI-37 P12-4-CLI-40 P12-4-CLI-42 P12-4-CLI-67 P12-4-CLI-70 P12-4-CLI-71 P12-4-MAN-14 P12-4-MAN-16 P12-4-MAN-19 P12-4-MAN-21 P12-4-MPD-22 P12-4-MPD-23 P12-4-MPD-31 P12-4-MPD-32 P12-4-MPD-33 P12-4-MPD-34 P12-4-MPD-35 P12-4-MPD-74 P12-4-MPD-75,,
+service-description-latency,constrained,P4#ll-so-requirements,yes,P12-4-CLI-23 P12-4-CLI-25 P12-4-CLI-26 P12-4-CLI-27 P12-4-CLI-29 P12-4-CLI-30 P12-4-CLI-31 P12-4-CLI-32 P12-4-CLI-35 P12-4-CLI-36 P12-4-CLI-37 P12-4-CLI-40 P12-4-CLI-42 P12-4-CLI-67 P12-4-CLI-70 P12-4-CLI-71 P12-4-CLI-76 P12-4-MAN-14 P12-4-MAN-16 P12-4-MAN-19 P12-4-MAN-21 P12-4-MPD-22 P12-4-MPD-23 P12-4-MPD-31 P12-4-MPD-32 P12-4-MPD-33 P12-4-MPD-34 P12-4-MPD-35 P12-4-MPD-74 P12-4-MPD-75,,
 playback-rate,constrained,P4#ll-so-requirements,yes,P12-4-CLI-31 P12-4-MPD-24 P12-4-MPD-25,,
 operating-quality,supported,P4#ll-so-requirements,yes,P12-4-MPD-26,,
 playback-restrictions,not addressed,none,no,,,

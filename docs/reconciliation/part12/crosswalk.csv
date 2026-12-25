@@ -284,6 +284,7 @@ P12-4-CLI-72,1,retired,4,P4-R268,client,editor-resolved,G,warning,Part 4 0.7,IOP
 P12-4-CLI-73,1,active,4,P4-R269,client,agreed,,error,Part 4 0.7,IOP5-P4 TM,,,outside,,,no,no,outside,,no,no,outside,,,,,10,"campaign 10, revision 1",0,0,,
 P12-4-CLI-74,1,active,4,P4-R142,client,agreed,,warning,Part 4 0.7,IOP5-P4 LL-r8,,,outside,,,no,no,outside,,no,no,outside,,,,,10,"campaign 10, revision 1",0,0,,
 P12-4-CLI-75,1,active,4,P4-R143,client,agreed,,warning,Part 4 0.7,IOP5-P4 LL-r8,,,outside,,,no,no,outside,,no,no,outside,,,,,10,"campaign 10, revision 1",0,0,,chunked-transfer
+P12-4-CLI-76,1,active,4,P4-R277,client,experimental,E OQ-09,warning,Part 4 0.7,IOP5-P4,,,outside,,,,,outside,,,,outside,,,,,,added after campaign 10: not assessed,0,0,,
 P12-4-MAN-01,1,active,4,P4-R001,manual,experimental,,permission,Part 4 0.7,IOP5-P4 IOP43,,,outside,,,no,no,outside,,no,no,outside,,,,,10,"campaign 10, revision 1",0,0,,
 P12-4-MAN-02,1,active,4,P4-R002,manual,experimental,,permission,Part 4 0.7,IOP5-P4 IOP43,,,outside,,,no,no,outside,,no,no,outside,,,,,10,"campaign 10, revision 1",0,0,,
 P12-4-MAN-03,1,active,4,P4-R003,manual,experimental,,permission,Part 4 0.7,IOP5-P4 IOP43,,,outside,,,no,no,outside,,no,no,outside,,,,,10,"campaign 10, revision 1",0,0,,dynamic-mpd-live
