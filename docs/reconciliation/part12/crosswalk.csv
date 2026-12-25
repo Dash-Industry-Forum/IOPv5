@@ -490,7 +490,7 @@ P12-4-XV-39,1,active,4,P4-R239,cross,agreed,,warning,Part 4 0.8,IOP5-P4 L2V,,,ou
 P12-4-XV-40,2,active,4,P4-R240,cross,editor-resolved,C,permission,Part 4 0.8,IOP5-P4 L2V,,,outside,,,no,no,partial,MPD-UPDATE-REP MPD-UPDATE-SEGMENTS,no,no,dashcheck-only,,,,,11,"campaign 11, revision 2",0,0,,,
 P12-4-XV-41,1,retired,4,P4-R255,cross,editor-resolved,E D-T-04 D-T-03,error,Part 4 0.8,IOP5-P4,,,not-assessed,,,,,not-assessed,,,,not-assessed,,,,,,added after campaign 11: not assessed,0,0,P12-2-XV-25,,
 P12-4-XV-42,1,retired,4,P4-R257,cross,experimental,E D-T-05,warning,Part 4 0.8,IOP5-P4,,,not-assessed,,,,,not-assessed,,,,not-assessed,,,,,,added after campaign 11: not assessed,0,0,P12-2-SEG-04,,
-P12-4-XV-43,3,active,4,P4-R258,cross,experimental,,error,Part 4 0.8,IOP5-P4,,,not-assessed,,,,,not-assessed,,,,not-assessed,,,,,,campaign 11 assessed revision 2; statement now at revision 3: not assessed at the current revision,0,0,,,V-20
+P12-4-XV-43,4,active,4,P4-R258,cross,editor-resolved,E D-T-02,error,Part 4 0.8,IOP5-P4,,,not-assessed,,,,,not-assessed,,,,not-assessed,,,,,,campaign 11 assessed revision 2; statement now at revision 4: not assessed at the current revision,0,0,,,
 P12-4-XV-44,1,active,4,P4-R270,cross,agreed,,error,Part 4 0.8,IOP5-P4 IOP43,,,outside,,,no,no,missing,,no,no,neither,,,,,11,"campaign 11, revision 1",1,0,,,
 P12-4-XV-45,1,active,4,P4-R271,cross,agreed,,error,Part 4 0.8,IOP5-P4 IOP43,,,outside,,,no,no,missing,,no,no,neither,,,,,11,"campaign 11, revision 1",0,0,,,
 P12-4-XV-46,1,active,4,P4-R272,cross,agreed,,error,Part 4 0.8,IOP5-P4 IOP43,,,missing,,,no,no,covered,MPD-UPDATE-ID,no,no,dashcheck-only,,,,,11,"campaign 11, revision 1",0,0,,,

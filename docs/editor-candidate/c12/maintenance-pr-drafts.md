@@ -1,5 +1,7 @@
 # Maintenance candidates: pull-request drafts
 
+Opened as draft PRs on 2026-12-26: #132 (Part 1), #133 (Part 5), #134 (Part 6), #135 (Part 7), #136 (Part 10 editorial), #137 (Part 10 technical, 5.1.0-draft.1 at 328111b).
+
 Campaign 12, stream "fidelity". Prepared for the coordinator, who pushes the branches and opens the
 candidate PRs (this stream does not push). One PR per branch, **as a draft**. Do not merge any of them:
 merging maintenance releases into `main` and publishing new editions need separate approval (Block E6).
@@ -178,7 +180,7 @@ Technical correction of DASH-IF IOP Part 10 (published 5.0.0), stacked on the ed
 Change list: `docs/editor-candidate/c12/part10-technical-contenttype.md`.
 
 **For the editor**
-1. **Version:** 5.0.1 or 5.1.0. `docs/publication/architecture.md`: PATCH = editorial, MINOR = technical, so the recommendation is **5.1.0**. The branch uses the neutral label `5.x-tc-draft.1` until the decision.
+1. **Version: 5.1.0** (candidate label `5.1.0-draft.1`). The versioning rule of `docs/publication/architecture.md` (PATCH = editorial corrections, MINOR = technical changes) settles it; the provisional label `5.x-tc-draft.1` was replaced in 328111b.
 2. Optional informative client note proposed in Campaign 11 together with option A ("clients identify timed metadata Adaptation Sets by the `urn:dashif:events:metadataconfiguration:2022` descriptor and `@codecs`"): not added, because the approved alternative names only the requirement and the examples.
 3. The ISO/IEC 23009-1 normative clause on `@contentType` is still to be verified (V-35); the evidence is the MPD schema.
 
