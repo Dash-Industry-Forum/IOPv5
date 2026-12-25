@@ -286,7 +286,7 @@ def navigation(data: dict, doc: dict) -> str:
         else f"<li>{link(d['folder'] + '.html', d['title'])}" for d in parts)
     css_class, name = state(doc)
     return (f'<nav class="iop-nav {css_class}" aria-label="IOPv5">{link("index.html", "IOPv5 home")}'
-            f"<details><summary>All parts</summary><ol>{items}</ol></details>{links}"
+            f'<details><summary>All parts</summary><ol>{items}</ol></details><a class=iop-contents href="#toc">Contents</a>{links}'
             f'<span class=end><b class=iop-pill>{name}</b><span id=iop-pdf hidden></span>'
             f'<a href="index.html#{anchor(doc)}">Versions</a></span></nav>')
 
