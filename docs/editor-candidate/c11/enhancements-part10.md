@@ -7,6 +7,11 @@ Defect numbers refer to `docs/reconciliation/part10/defects.md`.
 
 ## A. Technical erratum: `@contentType="meta"` (ENH-P10-1, formerly E-P10-1)
 
+**Decided (Campaign 12, editor decision Q3): option A, `contentType="application"`, as a separately approved
+technical correction of Part 10, not as an editorial erratum.** It is prepared on the branch
+`maintenance/part10-technical-contenttype` (on top of this candidate), not in 5.0.1-draft.2. Whether it ships
+with 5.0.1 or as 5.1.0 is for the editor (`docs/publication/architecture.md`: PATCH editorial, MINOR technical).
+
 **Where.** 9.2.5 MPD signalling, item 5 (`#timed-metadata-signalling`), and Examples 9-1 and 9-2.
 
 **Problem.** Item 5 requires "The `@contentType` attribute set to ”meta”", and both examples write

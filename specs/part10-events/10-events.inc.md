@@ -2,7 +2,7 @@
   Part 10: Events and Timed Metadata.
   Bikeshed edition of DASH-IF IOP-10 v5.0.0, published 2023-01-26:
   https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part10-v5.0.0.pdf
-  The words are those of the published document. Candidate 5.0.1-draft.1 corrects the
+  The words are those of the published document. Candidate 5.0.1-draft.1 (unchanged in draft.2) corrects the
   editorial errata listed in docs/editor-candidate/c11/errata-part10-changes.md; the other
   known errors are kept. Differences, errors and the text of the earlier draft are in
   docs/reconciliation/part10/.
@@ -628,5 +628,6 @@ These event schemes are cataloged at [https://dashif.org/identifiers/event_schem
         <li>“clause” added before an ISO/IEC 23009-1 clause number in 6.1; field names in Table 6-2; CDATA syntax in 7.1 and 7.2.8,
         <li>typing, spelling and grammar errors in 1, 4, 6.1, 6.2.1, 6.2.3.1, 6.2.6, 7.1, 7.2.4.2, 7.2.6, 7.2.10, 9.2.1, 9.2.2 and 10
       </ul></td></tr>
+    <tr><td>(candidate)</td><td>5.0.1-draft.2</td><td>As 5.0.1-draft.1. The editorial corrections are approved by the editor (Campaign 12). No text change. The <code>@contentType</code> value of timed metadata Adaptation Sets (9.2.5) is a technical correction and is not part of this editorial candidate</td></tr>
   </tbody>
 </table>

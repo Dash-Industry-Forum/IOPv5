@@ -40,3 +40,13 @@ Branch maintenance/part10-5.0.1-candidate, based on 87e50e9 (published-baseline 
 | E-P10-33 | 10, first paragraph | grammar (agreement) | `[Table 10-1](#table-dash-events) show the DASH events` | `[Table 10-1](#table-dash-events) shows the DASH events` | Subject-verb agreement; the 'shall' is unchanged. | Published PDF p.18; Part 10 defects, language list. |
 | E-P10-34 | 10, Table 10-1, caption | spelling | `<caption>DASH events supportd by the DASH client</caption>` | `<caption>DASH events supported by the DASH client</caption>` | Spelling. | Published PDF p.18. |
 | E-P10-35 | 10, Table 10-1, header | spelling | `<th>Refenrece in MPEG-DASH [[!MPEGDASH]]</th>` | `<th>Reference in MPEG-DASH [[!MPEGDASH]]</th>` | Spelling. | Published PDF p.18. |
+
+## Campaign 12: editor confirmations (candidate 5.0.1-draft.2)
+
+The editor approved the editorial correction items of the five maintenance candidates (Campaign 12,
+Block C), subject to final fidelity and consistency verification. Rows E-P10-2 to E-P10-35 (34 rows)
+are unchanged. The `@contentType` correction (editor decision Q3, option A) is a distinct technical
+correction: it is not in this candidate; it is on `maintenance/part10-technical-contenttype`.
+
+Metadata of 5.0.1-draft.2: Revision 5.0.1-draft.2 and catalogue status Working Draft on this branch, so the
+cover, title and running header of every page mark the build as a draft; Document Status line; change-history row.
