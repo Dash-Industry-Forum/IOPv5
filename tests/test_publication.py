@@ -293,6 +293,18 @@ class Archive(unittest.TestCase):
             with self.assertRaises(assemble_site.Immutable):
                 self.site("third", previous=first)
 
+    def test_release_folder_has_one_pdf(self):
+        # The page of a release offers the published PDF of the catalogue, not a print of the release job.
+        (self.dist / "part07-video.pdf").write_bytes(b"PDF printed by the release job")
+        page = (self.dist / "part07-video.html").read_text(encoding="utf-8")
+        (self.dist / "part07-video.html").write_text(page + '<span id="iop-pdf"><a href="part07-video.pdf">PDF</a></span>', encoding="utf-8")
+        with Catalogue(set_part7(status="Published")):
+            out = self.site("first", self.pdfs("pdfs"))
+        folder = out / "part-7/5.1.0"
+        self.assertEqual(sorted(p.name for p in folder.glob("*.pdf")), ["DASH-IF-IOP-Part-7-v5.1.0-Video.pdf"])
+        self.assertIn('<span id="iop-pdf"><a href="DASH-IF-IOP-Part-7-v5.1.0-Video.pdf">PDF</a>', (folder / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(assemble_site.check(out), [])
+
     def test_web_edition_over_a_pdf_version_is_refused(self):
         first = self.site("first", self.pdfs("pdfs"))
         with Catalogue(set_part7(status="Published")):

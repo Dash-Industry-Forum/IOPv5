@@ -152,6 +152,24 @@ def copy_resources(source: str, dist: Path, folder: Path) -> None:
         shutil.copy2(template.VENDOR / template.MERMAID, folder / template.MERMAID)
 
 
+def one_pdf(doc: dict, where: Path) -> None:
+    """A version folder holds one PDF: the published file of the catalogue (its SHA-256 is in parts.yaml).
+
+    The web edition of a release offers the PDF that make_pdf.py printed next to the page. In the
+    version folder the page links to the published file instead, and the print of the release job
+    is left out: it was made later than the approved PDF (another build date and source commit), and
+    nobody approved it.
+    """
+    name = doc["published"]["url"].rsplit("/", 1)[1]
+    printed = where / f"{doc['folder']}.pdf"
+    if not (where / name).is_file() or not printed.is_file():
+        return
+    page = where / "index.html"
+    text = page.read_text(encoding="utf-8")
+    write(page, text.replace(f'<span id="iop-pdf"><a href="{printed.name}">', f'<span id="iop-pdf"><a href="{html.escape(name)}">', 1))
+    printed.unlink()
+
+
 def content_id(doc: dict) -> dict[str, str]:
     """What a release of doc is made from: the Git ids of its sources and of the shared items."""
     items = [f"specs/{doc['folder']}", "specs/_boilerplate", "publication/parts.yaml", "publication/template"]
@@ -240,6 +258,8 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
                 raise SystemExit(f"{name} is not in {pdfs}")
             if not (release and str(item["version"]) == template.version(doc)):
                 write(folder_v / "index.html", version_page(doc, item, pdf))
+        if release:
+            one_pdf(doc, where)
         write(here / "latest.js", latest_script(doc))
         write(here / "versions/index.html", history_page(doc, web))
         latest = f"{doc['published']['version']}/" if "published" in doc else "draft/"
