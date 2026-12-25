@@ -2,8 +2,10 @@
   Part 10: Events and Timed Metadata.
   Bikeshed edition of DASH-IF IOP-10 v5.0.0, published 2023-01-26:
   https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part10-v5.0.0.pdf
-  The words are those of the published document, with its errors. Differences, errors and
-  the text of the earlier draft are in docs/reconciliation/part10/.
+  The words are those of the published document. Candidate 5.0.1-draft.1 corrects the
+  editorial errata listed in docs/editor-candidate/c11/errata-part10-changes.md; the other
+  known errors are kept. Differences, errors and the text of the earlier draft are in
+  docs/reconciliation/part10/.
 -->
 
 <h2 class="no-num" id="exec_summary">Executive summary</h2>
@@ -21,7 +23,7 @@ This document is Part 10 of a multipart set of documents, collectively called �
 5. Ad insertion and content replacement
 6. Content protection
 7. Video
-8. Audio (this document)
+8. Audio
 9. Text
 10. Events and timed metadata (this document)
 11. Additional functionalities
@@ -31,7 +33,7 @@ This document is Part 10 of a multipart set of documents, collectively called �
 
 The scope of this part is the timing and processing of the DASH event and timed metadata track timing as well as the corresponding DASH client-Application API for these events and metadata.
 
-The DASH standard includes MPD events to include in DASH manifest. It also enables including inband events to be carried with the media segments. Finally, it allows the streaming of metadata tracks. All three functionalities <span class=modal-keyword>may</span> be used to deliver application-related events to the Application. Since these data are timed sensitive, the DASH client must receive this data and pass it to Application such that the application can use them on time.
+The DASH standard includes MPD events to include in DASH manifest. It also enables including inband events to be carried with the media segments. Finally, it allows the streaming of metadata tracks. All three functionalities <span class=modal-keyword>may</span> be used to deliver application-related events to the Application. Since these data are time-sensitive, the DASH client must receive this data and pass it to Application such that the application can use them on time.
 
 This part draws the timing model for DASH events and timed metadata tracks based on the MPEG DASH specification. Based on this timing model, this document also includes a client processing model for these data. This part also includes an API for dispatching events and timed metadata information to the Application. Finally, authoring guidelines and best practices are provided for content/service providers on how to use DASH events and timed metadata to deliver application-specific sparse data through the DASH client.
 
@@ -43,19 +45,19 @@ References are either specific (identified by date of publication and/or edition
 
 The following referenced documents are necessary for the application of the present document.
 
-1. ISO/IEC 23009-1 "Information technology - Dynamic adaptive streaming over HTTP (DASH) - Part 1: Media presentation description and segment formats, 5th Edition" [[!MPEGDASH]]
+1. ISO/IEC 23009-1 "Information technology - Dynamic adaptive streaming over HTTP (DASH) - Part 1: Media presentation description and segment formats", 5th Edition [[!MPEGDASH]]
 
 2. ISO/IEC 14496-12 “Information technology -- Coding of audio-visual objects -- Part 12: ISO base media file format” [[!ISOBMFF]]
 
 3. ISO/IEC 23000-19 “Information technology — Multimedia application format (MPEG-A) — Part 19 Common media application format (CMAF) for segmented media” [[!MPEGCMAF]]
 
-4. ISO/IEC 23001-18 “Information technology — Multimedia application format (MPEG-B) — Part 18 Event message track format for the ISO base media file format [[!MPEGB18]]
+4. ISO/IEC 23001-18 “Information technology — Multimedia application format (MPEG-B) — Part 18 Event message track format for the ISO base media file format” [[!MPEGB18]]
 
 ## Informative references ## {#informative-references}
 
 References are either specific (identified by date of publication and/or edition number or version number) or non-specific. For specific references, only the cited version applies. For non-specific references, the latest version of the referenced document (including any amendments) applies.
 
-NOTE: While any hyperlinks included in this clause were valid at the time of publication, ETSI cannot guarantee their long-term validity.
+NOTE: While any hyperlinks included in this clause were valid at the time of publication, DASH-IF cannot guarantee their long-term validity.
 
 The following referenced documents are not necessary for the application of the present document, but they assist the user with regard to a particular subject area.
 
@@ -86,15 +88,15 @@ For the purposes of the present document, the following abbreviations apply:
 : <dfn export>DASH-IF</dfn>
 :: DASH Industry Forum
 : <dfn export>HTTP</dfn>
-:: HyperText Transport Protocol
+:: HyperText Transfer Protocol
 : <dfn export>ISO</dfn>
-:: International Standards Organization
+:: International Organization for Standardization
 : <dfn export>LAT</dfn>
 :: Latest Arrival Time
 : <dfn export>MPD</dfn>
 :: Media Presentation Description
 : <dfn export>MPEG</dfn>
-:: Moving Pictures Experts Group
+:: Moving Picture Experts Group
 : <dfn export>SCTE</dfn>
 :: Society of Cable Telecommunications Engineers
 
@@ -102,7 +104,7 @@ For the purposes of the present document, the following abbreviations apply:
 
 This part describes the DASH events and timed metadata track timing and processing model. It describes the timing models of MPD and inband events as well as the timing model of the timed metadata tracks. This part also outlines the DASH player’s reference architecture for processing the DASH events as well as timed metadata tracks, the possible dispatch modes and the information carried to the Application. Finally, it defines the reference API for the Application to subscribe to the events and/or metadata tracks as well as the API for dispatching event instances and metadata samples.
 
-A server/application provider <span class=modal-keyword>should</span> consider the information provided in this section for building interactive application as the timing and processing model of the events and metadata impact the usability and capabilities of application build using these features.
+A server/application provider <span class=modal-keyword>should</span> consider the information provided in this section for building interactive applications as the timing and processing model of the events and metadata impact the usability and capabilities of applications built using these features.
 
 # Client processing for DASH Event streams and timed metadata tracks # {#client-processing}
 
@@ -118,7 +120,7 @@ Inband events are signalled in media segments using the <code>DASHEventMessageBo
 
 Presence of Inband events <span class=modal-keyword>should</span> be signalled using an <code><b>InbandEventStream</b></code> element in the Media Presentation Description (MPD).
 
-Inband Events signalled by DASHEventMessagesBoxes with a <code>scheme_id_uri</code> and value announced in the MPD by a corresponding <code><b>InbandEventStream</b></code> element <span class=modal-keyword>may</span> be ignored by a DASH client.
+Inband Events signalled by DASHEventMessageBoxes with a <code>scheme_id_uri</code> and value announced in the MPD by a corresponding <code><b>InbandEventStream</b></code> element <span class=modal-keyword>may</span> be ignored by a DASH client.
 
 [Table 6-1](#table-inbandeventstream) details constraints of attributes in the InbandEventStream Element.
 
@@ -148,9 +150,9 @@ Inband Events signalled by DASHEventMessagesBoxes with a <code>scheme_id_uri</co
   </tbody>
 </table>
 
-NOTE: Since MPEG-DASH 5<sup>th</sup> edition, <code><b>InbandEventStream</b></code> <span class=modal-keyword>shall not</span> carry the <code><b>InbandEventStream</b>@presentationTimeOffset</code> attribute, instead the <code><b>SegmentTemplate</b></code>/<code><b>SegmentBase</b>@presentationTimeOffset</code> associated to the media representation carrying the event message box is applied for calculating the correct event start time. In other words, it is assumed the media segments and the <code>DASHEventMessageBox</code> carried in them use the same presentation time offset (after taking into account a possibly different in timescale.)
+NOTE: Since MPEG-DASH 5<sup>th</sup> edition, <code><b>InbandEventStream</b></code> <span class=modal-keyword>shall not</span> carry the <code><b>InbandEventStream</b>@presentationTimeOffset</code> attribute, instead the <code><b>SegmentTemplate</b></code>/<code><b>SegmentBase</b>@presentationTimeOffset</code> associated to the media representation carrying the event message box is applied for calculating the correct event start time. In other words, it is assumed the media segments and the <code>DASHEventMessageBox</code> carried in them use the same presentation time offset (after taking into account a possibly different timescale.)
 
-Each Inband event is defined by the following parameters in the MPEG-DASH [[!MPEGDASH]] <code>DASHEventMessageBox</code> 5.10.3.3, shown in [Table 6-2](#table-emsg-fields).
+Each Inband event is defined by the following parameters in the MPEG-DASH [[!MPEGDASH]] <code>DASHEventMessageBox</code> (clause 5.10.3.3), shown in [Table 6-2](#table-emsg-fields).
 
 <table class="data" id="table-emsg-fields">
   <caption>Recommended usage of fields in the DASHEventMessageBoxes</caption>
@@ -184,9 +186,9 @@ Each Inband event is defined by the following parameters in the MPEG-DASH [[!MPE
         <p class="note">NOTE: the <code><b>InbandEventStream</b></code> element, since the 5<sup>th</sup> edition of MPEG-DASH no longer carries the <code>@presentationTimeOffset</code></p></td>
     </tr>
     <tr>
-      <td><code>emsg. presentation_time_delta</code></td>
+      <td><code>emsg.presentation_time_delta</code></td>
       <td>unsigned int 32</td>
-      <td><span class=modal-keyword>Shall</span> be set to the relative time offset of event start time in the scale of <code>timescale</code>. <code>Presentation_time_delta</code> is relative to the segment’s earliest presentation time.</td>
+      <td><span class=modal-keyword>Shall</span> be set to the relative time offset of event start time in the scale of <code>timescale</code>. <code>presentation_time_delta</code> is relative to the segment’s earliest presentation time.</td>
     </tr>
     <tr>
       <td><code>emsg.event_duration</code></td>
@@ -233,7 +235,7 @@ Therefore, the recommendations for on-receive dispatch and on-start dispatch are
   <li>The on-start dispatch mode is recommended in the following cases:
     <ol type="a">
       <li>The on-start dispatch mode is used for events that typically do not have any “state” and convey a “change of state” instead. In this case, an event instance doesn’t have an active interval. It is a toggle switch that <span class=modal-keyword>may</span> cause a change of state. In this case, the event instance carries the duration in which the event can be conveyed to the application.</li>
-      <li>The on-start dispatch mode is used whenever exposing the event instance at the start time of the event instance is beneficial to the application logic. An example of this could be a message or popup to be present during the specific start time, or the common case of monitoring viewer events when viewing an ad break. In the last example, when reaching the media time corresponding to the event, the application <span class=modal-keyword>may</span> trigger a callback to a server or tracker and the triggering of the event. Therefore, the on-start mode is required to match event time the to actual presentation time and dispatch time accurately.</li>
+      <li>The on-start dispatch mode is used whenever exposing the event instance at the start time of the event instance is beneficial to the application logic. An example of this could be a message or popup to be present during the specific start time, or the common case of monitoring viewer events when viewing an ad break. In the last example, when reaching the media time corresponding to the event, the application <span class=modal-keyword>may</span> trigger a callback to a server or tracker and the triggering of the event. Therefore, the on-start mode is required to match the event time to the actual presentation time and dispatch time accurately.</li>
     </ol>
   </li>
 </ol>
@@ -266,7 +268,7 @@ Inband events from a previous Period that continue into the next Period <span cl
 
 As part of the event scheme definition, the event scheme owner <span class=modal-keyword>should</span> define and publish the minimum in-advance offset to insert a <code>DASHEventMessageBox</code> relative to the intended event start time, such that the DASH client has enough time to dispatch and the Application has enough time to process the event and take the required operations before the event’s start time. In this case, all inserted <code>DASHEventMessageBox</code>(es) <span class=modal-keyword>shall</span> be conforming to this offset.
 
-If such in-advance offset is not defined, it is recommended that <code>DASHEventMessageBox</code>(es) are inserted at least 4 seconds before the corresponding media presentation time of the event’s start time. For example, in the case of 2-second segments, the event is repeated in 2 segments prior to and the segment during which the event is starting. This practice avoids “missing” any events by the DASH client while enables the processing that <span class=modal-keyword>may</span> be required to activate the event by the application.
+If such in-advance offset is not defined, it is recommended that <code>DASHEventMessageBox</code>(es) are inserted at least 4 seconds before the corresponding media presentation time of the event’s start time. For example, in the case of 2-second segments, the event is repeated in 2 segments prior to and the segment during which the event is starting. This practice avoids “missing” any events by the DASH client while enabling the processing that <span class=modal-keyword>may</span> be required to activate the event by the application.
 
 #### Early insertion of InbandEventStream Element #### {#inbandeventstream-early-insertion}
 
@@ -300,7 +302,7 @@ Following recommendations and constraints apply with regard to efficiency and de
 
 1. Only inband events relevant to the application <span class=modal-keyword>should</span> be included.
 2. Inband events <span class=modal-keyword>should</span> be identical for different users.
-3. An MPD update <span class=modal-keyword>may</span> add or remove an event scheme, thus only event schemes relevant for a given timespan <span class=modal-keyword>should</span> to be signalled.
+3. An MPD update <span class=modal-keyword>may</span> add or remove an event scheme, thus only event schemes relevant for a given timespan <span class=modal-keyword>should</span> be signalled.
 
 ## Common use-cases ## {#inband-use-cases}
 
@@ -321,7 +323,7 @@ The MPD events, defined in the EventStream Element of MPEG-DASH [[!MPEGDASH]] cl
       <li>The optional <code>@timescale</code> <span class=modal-keyword>should</span> be set, otherwise it is inferred to be 1.</li>
       <li><code>@schemeIdUri</code> <span class=modal-keyword>shall</span> be set to indicate the externally defined scheme, this scheme <span class=modal-keyword>may</span> be defined by an external organization.</li>
       <li>The <code>@value</code> attribute is optional and can be used to signal a sub-scheme or URI relating to the <code>@schemeIdUri</code></li>
-      <li>The dispatch mode is defined by the scheme owner as part of the event scheme 13haracteristics, the default is on-receive. The dispatchmode used by a DASH client is determined by the subscription of the client/player to an <code>@schemeIdUri</code>.</li>
+      <li>The dispatch mode is defined by the scheme owner as part of the event scheme characteristics, the default is on-receive. The dispatch mode used by a DASH client is determined by the subscription of the client/player to an <code>@schemeIdUri</code>.</li>
       <li>The <code>@presentationTimeOffset</code> can be used to indicate the presentation time offset associated with the <code><b>Period</b>@start</code> time of the Period enclosing the EventStream element, if not present it defaults to 0</li>
     </ol>
   </li>
@@ -366,7 +368,7 @@ The MPD events, defined in the EventStream Element of MPEG-DASH [[!MPEGDASH]] cl
       <li>The <code>@presentationTime</code> signals the start time of the Event on the media presentation timeline based on the <code><b>EventStream</b>@timescale</code> and <code><b>EventStream</b>@presentationTimeOffset</code> attributes</li>
       <li>The <code>@id</code> attribute is a unique identifier, it can be used to detect duplicates</li>
       <li>The <code>@contentEncoding</code> <span class=modal-keyword>may</span> be present, and if present and set to <code>base64</code> can be used to indicate that the data in the value space of the element is base64 encoded binary data. This is useful for encoding binary data that <span class=modal-keyword>may</span> include characters that would break the xml utf-8 schema</li>
-      <li>Data in the value space of the Event element needs to be character escaped in case characters occur that <span class=modal-keyword>may</span> break the schema, an alternative way to do that is to use the <code>&lt;!CDATA</code> escaping mechanism available in XML</li>
+      <li>Data in the value space of the Event element needs to be character escaped in case characters occur that <span class=modal-keyword>may</span> break the schema, an alternative way to do that is to use the <code>&lt;![CDATA[ ... ]]&gt;</code> escaping mechanism available in XML</li>
       <li>The timing of events is relative to the Period’s start time adjusted for <code><b>EventStream</b>@presentationTimeOffset</code>.</li>
       <li>Event Elements of <code><b>EventStream</b></code> Elements <span class=modal-keyword>may</span> be updated (added/removed) by an update to the MPD.</li>
       <li>The value space of the Event element is recommended to be used for carriage of event’s payload rather than the use of <code>@messageData</code>.</li>
@@ -395,7 +397,7 @@ The DASH client dispatches any event instances without <code>@id</code>, since i
 
 Events in the same Period <span class=modal-keyword>should not</span> be repeated. Since the player sees all events of a Period, there is no benefit for repeating events in that Period.
 
-#### Repeating the event cross Period #### {#mpd-events-repeating-cross-period}
+#### Repeating the event across Periods #### {#mpd-events-repeating-cross-period}
 
 Events of the previous Period that continue into the next Period (i.e. are still active) <span class=modal-keyword>should</span> be repeated at the next Period. The next Period <span class=modal-keyword>should</span> include a corresponding EventStream and Event elements. The EventStream element of an event continuation <span class=modal-keyword>should</span> include an <code>@presentationTimeOffset</code> attribute.
 
@@ -408,11 +410,11 @@ The considerations are as follows:
 
 ### Announcement and removal of Events in the MPD ### {#mpd-events-announcement-removal}
 
-The event scheme owner <span class=modal-keyword>should</span> define and publish the minimum in-advance offset insert an Event from the event start time, such that the DASH client has enough time to dispatch and the application has enough time to process the event and take the required operations before event’s start time.
+The event scheme owner <span class=modal-keyword>should</span> define and publish the minimum in-advance offset to insert an Event from the event start time, such that the DASH client has enough time to dispatch and the application has enough time to process the event and take the required operations before event’s start time.
 
 In case this offset is not defined, it is recommended to publish Events in the MPD at least 4 seconds before their target corresponding presentation time, or as early as possible.
 
-In case the <code><b>MPD</b>@type</code>=<code>"dynamic"</code> the offset is relative to the <code><b>MPD</b>@publishTime</code>. An MPD Event targeting a media time corresponding to a wall clocktime ‘W’ <span class=modal-keyword>should</span> be available in a manifest with <code><b>MPD</b>@publishTime</code> ‘W- the advance offset’ or earlier. For the case when <code><b>MPD</b>@type</code> = <code>"static"</code> this restriction does not hold , as all MPD events will be available upon first download of the MPD.
+In case the <code><b>MPD</b>@type</code>=<code>"dynamic"</code> the offset is relative to the <code><b>MPD</b>@publishTime</code>. An MPD Event targeting a media time corresponding to a wall-clock time ‘W’ <span class=modal-keyword>should</span> be available in a manifest with <code><b>MPD</b>@publishTime</code> ‘W- the advance offset’ or earlier. For the case when <code><b>MPD</b>@type</code> = <code>"static"</code> this restriction does not hold, as all MPD events will be available upon first download of the MPD.
 
 MPD Events <span class=modal-keyword>may</span> be removed from an <code><b>EventStream</b></code> element in the MPD, when segments overlapping the event active duration are no longer available. Events with indefinite duration <span class=modal-keyword>may</span> be removed at any MPD update.
 
@@ -424,7 +426,7 @@ NOTE: If use of larger size metadata is required including them by reference or 
 
 ### Event payload character coding constraints ### {#mpd-events-character-coding}
 
-Restrictions apply when inserting characters in the value space of an Event. Events containing a payload that can break the XML encoding syntax of an MPD, e.g., unescaped characters <code>"&lt;>,/ tab, newline …"</code>, <span class=modal-keyword>should</span> either use <code>!CDATA</code> or use the <code>@contentEncoding</code> set to <code>base64</code> and apply a base64 encoding to the message data or value of the MPD event before setting it in the value or <code>message_data</code> fields of the MPD.
+Restrictions apply when inserting characters in the value space of an Event. Events containing a payload that can break the XML encoding syntax of an MPD, e.g., unescaped characters <code>"&lt;>,/ tab, newline …"</code>, <span class=modal-keyword>should</span> either use <code>&lt;![CDATA[ ... ]]&gt;</code> or use the <code>@contentEncoding</code> set to <code>base64</code> and apply a base64 encoding to the message data or value of the MPD event before setting it in the value or <code>message_data</code> fields of the MPD.
 
 Event schemes that embed XML directly in the Event element must signal the namespace of this introduced XML schema.
 
@@ -448,12 +450,12 @@ In an MPD update, the following attributes <span class=modal-keyword>should not<
   <li><code><b>Event</b>@duration</code></li>
 </ol>
 
-### MPD Event Efficiency and Deployment recommendations. ### {#mpd-events-efficiency}
+### MPD Event Efficiency and Deployment recommendations ### {#mpd-events-efficiency}
 
 The following recommendations apply to enable efficient MPD Event usage:
 
 <ol>
-  <li>MPD Events <span class=modal-keyword>should</span> only have limited impact of the size of the MPD.</li>
+  <li>MPD Events <span class=modal-keyword>should</span> only have limited impact on the size of the MPD.</li>
   <li>To achieve the above and limit the size of the MPD one or more of the following techniques are recommended:
     <ol type="a">
       <li>Use a smaller <code>@timeShiftBufferDepth</code>, thereby reducing the number of Periods in the MPD update</li>
@@ -461,7 +463,7 @@ The following recommendations apply to enable efficient MPD Event usage:
       <li>Use of MPD patching in MPD update</li>
     </ol>
   </li>
-  <li>Since MPD events are included in the MPD, the frequency of updating the MPD depends on the frequency of generating new MPD events. Therefore, MPD events are not suited for high-frequency events when the minimum update period is high; inband events or time metadata tracks <span class=modal-keyword>should</span> be used instead in that case or a smaller minimum update period must be used.</li>
+  <li>Since MPD events are included in the MPD, the frequency of updating the MPD depends on the frequency of generating new MPD events. Therefore, MPD events are not suited for high-frequency events when the minimum update period is high; inband events or timed metadata tracks <span class=modal-keyword>should</span> be used instead in that case or a smaller minimum update period must be used.</li>
 </ol>
 
 ## Common use-cases ## {#mpd-events-use-cases}
@@ -487,7 +489,7 @@ Metadata Representations are delivered in a similar fashion as media segments.
 
 ### Dispatch mode selection ### {#timed-metadata-dispatch-mode}
 
-The default dispatch mode for timed metadata representations is on-start, i.e. on at the presentation time of the metadata samples. However, in-advance fetching and buffering of metadata samples in tracks, and dispatching them using on-receive dispatch mode is possible for the client.
+The default dispatch mode for timed metadata representations is on-start, i.e. at the presentation time of the metadata samples. However, in-advance fetching and buffering of metadata samples in tracks, and dispatching them using on-receive dispatch mode is possible for the client.
 
 ### Metadata sample timing considerations ### {#timed-metadata-timing}
 
@@ -495,7 +497,7 @@ All samples are sync-samples, thus no knowledge of prior samples is required.
 
 Timed metadata track used in a Representation <span class=modal-keyword>may</span> use an edit list and/or composition time offsets.
 
-Timed metadata track representation timing is relative the <code><b>Period</b>@start</code> adjusted with the <code><b>SegmentBase</b>@presentationTimeOffset</code> or <code><b>SegmentTemplate</b>@presentationTimeOffset</code>.
+Timed metadata track representation timing is relative to the <code><b>Period</b>@start</code> adjusted with the <code><b>SegmentBase</b>@presentationTimeOffset</code> or <code><b>SegmentTemplate</b>@presentationTimeOffset</code>.
 
 ### Payload considerations ### {#timed-metadata-payload}
 
@@ -594,11 +596,11 @@ As mentioned, timed metadata tracks are beneficial for frequent metadata (e.g. p
 
 # Support of DASH events # {#dash-events-support}
 
-[Table 10-1](#table-dash-events) show the DASH events [[!MPEGDASH]] which <span class=modal-keyword>shall</span> be supported by the client.
+[Table 10-1](#table-dash-events) shows the DASH events [[!MPEGDASH]] which <span class=modal-keyword>shall</span> be supported by the client.
 
 <table class="data" id="table-dash-events">
-  <caption>DASH events supportd by the DASH client</caption>
-  <thead><tr><th>Event scheme</th><th>Refenrece in MPEG-DASH [[!MPEGDASH]]</th><th>Dispatch mode</th></tr></thead>
+  <caption>DASH events supported by the DASH client</caption>
+  <thead><tr><th>Event scheme</th><th>Reference in MPEG-DASH [[!MPEGDASH]]</th><th>Dispatch mode</th></tr></thead>
   <tbody>
     <tr><td><code>urn:mpeg:dash:event:2012</code></td><td>5.10.4</td><td>on-receive</td></tr>
     <tr><td><code>urn:mpeg:dash:event:callback:2015</code></td><td>5.10.4.5</td><td>on-start</td></tr>
@@ -618,5 +620,13 @@ These event schemes are cataloged at [https://dashif.org/identifiers/event_schem
     <tr><td>2022-05</td><td>0.9</td><td>Initial version for community review</td></tr>
     <tr><td>2022-12</td><td>0.91</td><td>Submitted for final approval and publication</td></tr>
     <tr><td>2023-01</td><td>5.0.0</td><td>Published version on January 26, 2023</td></tr>
+    <tr><td>(candidate)</td><td>5.0.1-draft.1</td><td>Editorial corrections, no change to any requirement (candidate, not approved):
+      <ul>
+        <li>“DASH-IF” instead of “ETSI” in the note on hyperlinks in 2.2; quotation marks of references [1] and [4] in 2.1,
+        <li>Introduction: Part 8 no longer marked as “this document”,
+        <li>names of HTTP, ISO and MPEG in 3.3,
+        <li>“clause” added before an ISO/IEC 23009-1 clause number in 6.1; field names in Table 6-2; CDATA syntax in 7.1 and 7.2.8,
+        <li>typing, spelling and grammar errors in 1, 4, 6.1, 6.2.1, 6.2.3.1, 6.2.6, 7.1, 7.2.4.2, 7.2.6, 7.2.10, 9.2.1, 9.2.2 and 10
+      </ul></td></tr>
   </tbody>
 </table>
