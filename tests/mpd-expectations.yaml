@@ -454,6 +454,9 @@ validate_part4_live_mpd.py:
     warnings:
     - P4_AS_TYPE_MISSING
     - P4_SEGMENT_TIMING_MISSING
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-missing.mpd:
+    errors:
+    - P4_FIRST_PERIOD_START_MISSING
   specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd:
     errors:
     - P4_FIRST_PERIOD_START_NEGATIVE

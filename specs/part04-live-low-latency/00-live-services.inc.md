@@ -271,6 +271,7 @@ Media Presentation:
 - <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be set to `dynamic`.
 - <code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>shall</span> be present and provides the wall-clock anchor
     for the Media Presentation timeline.
+- The first Period <span class=modal-keyword>shall</span> have a <code><b>Period</b>@start</code> attribute [[DASHIF-IOP43]] (clause 4.3.2.1, Table 8; clause 4.4.2.1, Table 13).
 - <code><b>MPD</b>@publishTime</code> <span class=modal-keyword>shall</span> be present. It is updated whenever the MPD
     content changes, as required by
     [Part 2, MPD updates](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#mpd-updates), so that clients can
@@ -290,7 +291,8 @@ Note: A dynamic Media Presentation that is never updated and has no known end
 `@duration` of the last Period) is permitted by the Timing Model
 [[DASHIF-TIMING]] but is not supported by this Part: as in IOP v4.3 (clause
 4.4.2.1, Table 13) [[DASHIF-IOP43]], a dynamic MPD without a known end has
-<code><b>MPD</b>@minimumUpdatePeriod</code>.
+<code><b>MPD</b>@minimumUpdatePeriod</code>. A first Period without <code><b>Period</b>@start</code> (an early available Period in the sense of
+ISO/IEC 23009-1) is therefore not used in a live service; clients differ in how they treat it.
 
 ### Availability Window ### {#availability-window}
 

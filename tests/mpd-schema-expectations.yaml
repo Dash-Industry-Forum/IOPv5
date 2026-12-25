@@ -173,6 +173,7 @@ files:
   specs/part04-live-low-latency/examples/live2vod-scheduled-dynamic.mpd: valid
   specs/part04-live-low-latency/examples/live2vod-scheduled-ended.mpd: valid
   specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-missing.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-adaptation-set-missing.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-addressing.mpd: valid

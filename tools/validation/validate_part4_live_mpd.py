@@ -72,6 +72,7 @@ REQUIREMENTS = {
     "P4_AVAILABILITY_START_TIME_MISSING": ("P4-R015",),
     "P4_PUBLISH_TIME_MISSING": ("P4-R016",),
     "P4_MINIMUM_UPDATE_PERIOD_MISSING": ("P4-R017",),
+    "P4_FIRST_PERIOD_START_MISSING": ("P4-R276",),
     "P4_UTC_TIMING_MISSING": ("P4-R063",),
     "P4_UTC_TIMING_SCHEME_NOT_PERMITTED": ("P4-R063",),
     "P4_LIVE_EDGE_TIMELINE": ("P4-R175",),
@@ -795,6 +796,9 @@ def validate_mpd(path: Path) -> list[Finding]:
     elif is_negative_duration(periods[0].get("start")):
         findings.append(finding("ERROR", "P4_FIRST_PERIOD_START_NEGATIVE",
                                 "The first Period shall start at or after the zero point of the MPD timeline."))
+    elif root.get("type") == "dynamic" and periods[0].get("start") is None:
+        findings.append(finding("ERROR", "P4_FIRST_PERIOD_START_MISSING",
+                                "The first Period of a dynamic MPD shall have a Period@start attribute (IOP v4.3 Tables 8 and 13)."))
 
     adaptation_sets = descendants(root, "AdaptationSet")
     period_of = {id(a): period for period in periods for a in children(period, "AdaptationSet")}
