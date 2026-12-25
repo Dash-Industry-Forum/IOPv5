@@ -12,7 +12,7 @@ The framework itself is specified in Part 12, clause "Conformance framework"
 | `editions.csv` | curated, IOP v5 rows generated | the specification editions a statement can refer to, and the editions each tool applies; the revisions of the IOP v5 parts are taken from their `.bs` files (R12-18) |
 | `upstream-issues.csv` | curated | issues filed against the DASH-IF Conformance Software and dashcheck, with the defects, requirements or statements they concern |
 | `campaigns.csv` | written by the import commands | one row per campaign snapshot: folder, vector prefix, commit, tool versions, statement revisions and the SHA-256 of the snapshot files (verified by `check`) |
-| `campaign8/`, `campaign9/`, `campaign10/` | snapshot | the validator comparison of each campaign (coverage, comparison rows, vectors with SHA-256, provenance), imported from the owner's assets; `campaign8-p12-ids.csv` (statement IDs with the abbreviations of the campaign 8 rows expanded, R12-12) and `campaign8-lf-sha256.csv` (LF hash basis, R12-20) belong to `campaign8/` |
+| `campaign8/` to `campaign11/` | snapshot | the validator comparison of each campaign (coverage, comparison rows, vectors with SHA-256, provenance), imported from the owner's assets; `campaign8-p12-ids.csv` (statement IDs with the abbreviations of the campaign 8 rows expanded, R12-12) and `campaign8-lf-sha256.csv` (LF hash basis, R12-20) belong to `campaign8/` |
 | `checks.csv` | generated | one row per (validator, finding code, statement): severities, mapping (full, part, related), method (exact, approximate) and the outcome Part 12 gives to a finding and to no finding |
 | `crosswalk.csv` | generated | per statement: class, severity, Conformance Software and dashcheck mapping, execution, verification, agreement, issues |
 | `vectors.csv` | generated | test vector registry: stable vector ID, SHA-256 (LF basis; the served hash and line endings are kept for campaign vectors), expected result, statements it is negative or positive for, same content as another vector |
@@ -28,6 +28,7 @@ python tools/conformance/part12_catalogue.py check      # CI-style: fails if any
 python tools/conformance/part12_catalogue.py import-campaign8 <assets>/campaign8/validator-comparison
 python tools/conformance/part12_catalogue.py import-campaign <assets>/campaign9/validator-comparison --campaign 9 --commit c8ea0a8
 python tools/conformance/part12_catalogue.py import-campaign <assets>/campaign10/validator-comparison --campaign 10 --commit 4ff3942
+python tools/conformance/part12_catalogue.py import-campaign <assets>/campaign11/validation/validator-comparison --campaign 11 --commit 0aa71d4
 ```
 
 `check` also runs in `tests/test_conformance_poc.py` and as its own CI step in `.github/workflows/build.yml`.
@@ -36,7 +37,7 @@ the source files against its `SHA256SUMS`). `import-campaign` needs `--campaign 
 (the commit whose files the campaign served); it expects the campaign 8 file layout (`SHA256SUMS`,
 `coverage-both.csv`, `comparison-results.csv`, `tools/vectors.tsv`), writes `campaign<N>/` with vector IDs
 `c<N>:...`, hashes repository vectors from the git blob at `--commit`, takes the statement revisions from the
-catalogue at `--commit` and registers the snapshot in `campaigns.csv`. Earlier snapshots are not changed. Real-media vectors (campaign 10 and later) are read from `tools/vectors-media.tsv` (port 9010); their MPD SHA-256 is checked against the file and the `SHA256SUMS` of the sibling `vectors/` folder, and `media_sha256` is the SHA-256 of that folder's `SHA256SUMS` lines for the vector. It stops
+catalogue at `--commit` and registers the snapshot in `campaigns.csv`. Earlier snapshots are not changed. Real-media vectors (campaign 10 and later) are read from `tools/vectors-media.tsv` (port 9010); their MPD SHA-256 is checked against the file and the `SHA256SUMS` of the sibling `vectors/` folder, and `media_sha256` is the SHA-256 of that folder's `SHA256SUMS` lines for the vector; their `assets:` path is relative to the owner's assets root from the `campaign<N>` folder (campaign 11 keeps each stream in its own subfolder). It stops
 with a list of the missing files if the folder has another layout.
 
 ## Catalogue columns
@@ -88,7 +89,7 @@ silently. A part without an inventory (Parts 5, 7, 8 and 9 today) has only exper
 
 ## Campaign data
 
-The crosswalk uses the latest snapshot of `campaigns.csv` (today campaign 10, run on commit 4ff3942: 221 repository MPDs at the MPD level and 40 real-media vectors with Segment checks; every active statement is assessed at its current revision). Its evidence
+The crosswalk uses the latest snapshot of `campaigns.csv` (today campaign 11, run on commit 0aa71d4: 242 repository MPDs at the MPD level and 52 real-media vectors with Segment checks, generator revision 3 of commit a7d9f2b; every active statement is assessed at its current revision). Its evidence
 counts only for a statement whose revision is the one the campaign assessed (the catalogue at the campaign's commit);
 a statement added or revised since then is "not assessed at the current revision" (crosswalk column
 `campaign_basis`, R12-19). A mapping is a claim from reading the tool source and is never counted as executed; see
