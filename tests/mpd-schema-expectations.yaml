@@ -132,6 +132,7 @@ files:
   specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-missing.mpd: valid
   specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd: valid
   specs/part03-on-demand/examples/per-rule/mixed-period-structures-differ.mpd: valid
   specs/part03-on-demand/examples/per-rule/mixed-profile-mismatch.mpd: valid
@@ -172,6 +173,7 @@ files:
   specs/part04-live-low-latency/examples/live2vod-scheduled-dynamic.mpd: valid
   specs/part04-live-low-latency/examples/live2vod-scheduled-ended.mpd: valid
   specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-missing.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-adaptation-set-missing.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-addressing.mpd: valid
@@ -209,6 +211,7 @@ files:
   specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-target.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-without-target.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/live-end-published-late.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-ambiguous.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-service-description-id-missing.mpd:
     schema: valid
     editions:

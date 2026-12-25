@@ -131,7 +131,9 @@ Presentations:
 
 A Media Presentation that follows a DASH-IF [=Low-Latency Service Offering=]
 according to this specification <span class=modal-keyword>should</span> be signalled with the `@profiles`
-identifier `http://www.dashif.org/guidelines/low-latency-live-v5`.
+identifier `http://www.dashif.org/guidelines/low-latency-live-v5`. The identifier
+is used exactly as written in [[DASHIF-LL-R8]], including `www.`; it is compared as a
+string, and no variant without `www.` is defined.
 
 If an MPD signals conformance to this profile, it <span class=modal-keyword>shall</span> follow the requirements
 and recommendations of [[#ll-so-requirements]] and the referenced clauses.
@@ -158,6 +160,7 @@ recommendations:
     <span class=modal-keyword>shall</span> contain one. The <b>ServiceDescription</b> <span class=modal-keyword>should</span> be a child of the <b>MPD</b>
     element. `ServiceDescription@id` <span class=modal-keyword>shall</span> be present; the MPD schema of the 6th
     edition of [[!MPEGDASH]] requires it (in the 5th edition schema it is optional).
+    At each level, at most one <b>ServiceDescription</b> element without a <b>Scope</b> element <span class=modal-keyword>should</span> be present, and at most one with a given <b>Scope</b>.
 - One or several <b>Scope</b> elements <span class=modal-keyword>may</span> be present. The <b>Scope</b> element specifies
     the scope of the service description element. If present, the service
     description only targets DASH clients within the scope of this descriptor.
@@ -228,6 +231,7 @@ recommendations:
 - Event Message Streams <span class=modal-keyword>may</span> be used in low-latency media presentations. If Inband
     Event Streams are present, then they <span class=modal-keyword>should</span> be carried in [=Low-Latency Segment
     Adaptation Set=]s as defined in [[#ll-segment-as]], if present.
+- Where seamless presentation across a Period boundary is intended, the <b>ServiceDescription</b> parameters (`Latency`, `PlaybackRate`) that apply on both sides of the boundary <span class=modal-keyword>should</span> be the same [[DVBDASH]] (clause 11.18.3).
 
 Note: The scope <span class=modal-keyword>may</span>, for example, be used to offer content to clients on
 different network conditions for which the expectation of the target latency is
@@ -278,16 +282,18 @@ A <b>ProducerReferenceTime</b> element and a `prft` box describe the same time
 mapping when the `prft` box is carried in a Segment of a Representation to which
 the element applies, the `reference_track_ID` of the box is the track of that
 Representation, and the `flags` of the box correspond to `@type`. The
-correspondence used in this edition is taken from implementations, not from the
-text of [[ISOBMFF]] or [[MPEGDASH]], which was not checked: `flags` equal to 0
-or 1 for `encoder` (FFmpeg and GPAC write 0 for the encoder input time; the
-mp4ff library defines 1 as the encoder output time) and `flags` equal to 24 for
-`captured` (the value FFmpeg writes by default for the capture time).
+correspondence is that of [[DASHIF-LL-R8]] (clauses 9.X.6.2.3 and 9.X.6.3.2):
+`flags` equal to 0, the time at which the sample was input to the encoder, for
+`encoder`, and `flags` equal to 24 (the flag values 8 and 16 both set), the
+capture time, for `captured`. The definition of the flag values in [[ISOBMFF]]
+was not checked. Other `flags` values, for example 1, 2 and 4, which
+implementations define or write for the encoder output time and for the times at
+which the movie fragment is finalized or written, correspond to neither `encoder`
+nor `captured`. No `flags` value is specified for `application`.
 
-Issue: The ISO/IEC 14496-12 meaning of the `prft` `flags` values, and therefore
-which values correspond to `@type` `encoder` and `captured`, is not confirmed.
-Conformance checks accept 0 and 1 for `encoder` and 24 for `captured` and report
-other combinations for information only.
+Issue: Whether ISO/IEC 14496-12 and ISO/IEC 23009-1 define a correspondence between `prft`
+`flags` and `@type`, in particular for `application`, is not confirmed. Conformance checks
+accept 0 for `encoder` and 24 for `captured`, and report other values for information only.
 
 The offsets of an element and of a `prft` box, the criterion for the same mapping
 (within the duration of one sample), the requirement that both describe the same
@@ -387,13 +393,11 @@ recommendations:
     can be used to request the Segments. The effective values follow the
     rules of [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset).
 
-Note: The bound on the effective `@availabilityTimeOffset` refers to the maximum
-Segment duration. For a Segment that is shorter than the effective
-`@availabilityTimeOffset`, for example the last Segment of a Period, the adjusted
-Segment availability start time is earlier than the start of the Segment's media,
-so the origin has to accept and hold requests for media that is not yet produced.
-Services can avoid this by an effective `@availabilityTimeOffset` smaller than
-the duration of every Segment.
+The bound on the effective `@availabilityTimeOffset` refers to the maximum Segment duration. For a Segment that is shorter than the effective `@availabilityTimeOffset`, for example the last Segment of a Period, the adjusted Segment availability start time computed with the effective `@availabilityTimeOffset` is earlier than the start of the Segment's media. A client <span class=modal-keyword>should not</span> request such a Segment before the wall-clock time that corresponds to its earliest presentation time, that is, it applies the effective `@availabilityTimeOffset` to a Segment only up to the duration of that Segment.
+
+Note: The origin can still receive earlier requests from clients that do not apply this limit; it
+then holds them until the media is produced. Services can avoid this by an effective
+`@availabilityTimeOffset` smaller than the duration of every Segment.
 
 Note: The second option permits downswitching within Segments and Resynchronization
 within Segments. For details on content generation, refer to [[#ll-resync]].
@@ -496,6 +500,7 @@ consuming legacy low-latency content are also provided.
     `@presentationTime` of 1000, a `@wallClockTime` of 20:15:00 and a sample
     with presentation time 4740 presented at 20:18:10.5, PL = 190.5 s −
     (4740 − 1000)/20 s = 190.5 s − 187 s = 3.5 s.
+- At a Period boundary, the client <span class=modal-keyword>should</span> continue latency control without resetting its playback position, using the WCA and PTA of the new Period as specified above. A client is not required to respond to a change of the latency parameters of the <b>ServiceDescription</b> during the presentation of a Period [[DVBDASH]] (clause 10.20.4); it <span class=modal-keyword>may</span> apply the parameters that apply to the new Period from its start.
 - The client <span class=modal-keyword>shall</span> implement means to support the service description functionality
     (either in the DASH client signaled through MPD or by the means of an API,
     precedence is implementation specific). The parameter interpretation is as
@@ -507,9 +512,7 @@ consuming legacy low-latency content are also provided.
         presentation time target and constraints of clause 10.20.4 of the DVB-DASH
         specification [[DVBDASH]].
     - A <b>ServiceDescription</b> whose <b>Scope</b> the client does not recognize is
-        ignored ([[#ll-so-requirements]]). Which <b>ServiceDescription</b> applies when
-        both the MPD and the current Period contain one is not specified in this
-        edition; a service that needs a defined behaviour uses the MPD level only.
+        ignored ([[#ll-so-requirements]]). A <b>ServiceDescription</b> that is a child of the <b>MPD</b> element applies to the whole Media Presentation, and one that is a child of a <b>Period</b> element applies to that Period only [[DVBDASH]] (clause 10.20.3); the precedence between the two levels is that of [[!MPEGDASH]] (clause to be verified). Deployed clients differ in how they resolve the two levels, so a service that needs a defined behaviour uses the MPD level only.
     - If the max latency is set, the service provider indicates the maximum
         presentation latency in milliseconds. This value indicates a content
         provider's desire for the content not to be presented if the latency exceeds

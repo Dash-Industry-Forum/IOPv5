@@ -72,6 +72,7 @@ REQUIREMENTS = {
     "P4_AVAILABILITY_START_TIME_MISSING": ("P4-R015",),
     "P4_PUBLISH_TIME_MISSING": ("P4-R016",),
     "P4_MINIMUM_UPDATE_PERIOD_MISSING": ("P4-R017",),
+    "P4_FIRST_PERIOD_START_MISSING": ("P4-R276",),
     "P4_UTC_TIMING_MISSING": ("P4-R063",),
     "P4_UTC_TIMING_SCHEME_NOT_PERMITTED": ("P4-R063",),
     "P4_LIVE_EDGE_TIMELINE": ("P4-R175",),
@@ -80,6 +81,7 @@ REQUIREMENTS = {
     "P4_ADAPTATION_SET_ID_MISSING": ("P4-R191",),
     "P4_LL_SERVICE_DESCRIPTION_MISSING": ("P4-R075", "P4-R249"),
     "P4_LL_SERVICE_DESCRIPTION_ON_PERIOD": ("P4-R250",),
+    "P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS": ("P4-R279",),
     "P4_LL_SERVICE_DESCRIPTION_ID_MISSING": ("P4-R275",),
     "P4_LL_LATENCY_REFERENCE_UNKNOWN": ("P4-R251",),
     "P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION": ("P4-R094",),
@@ -507,6 +509,17 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
     elif not descriptions:
         findings.append(finding("WARNING", "P4_LL_SERVICE_DESCRIPTION_ON_PERIOD",
                                 "The ServiceDescription should be a child of the MPD element."))
+    for level, label in [(root, "MPD")] + [(p, f"Period[{i}]") for i, p in enumerate(periods, 1)]:
+        scopes: dict[tuple, int] = {}
+        for description in children(level, "ServiceDescription"):
+            key = tuple(sorted((s.get("schemeIdUri", ""), s.get("value", "")) for s in children(description, "Scope")))
+            scopes[key] = scopes.get(key, 0) + 1
+        for key, count in scopes.items():
+            if count > 1:
+                findings.append(finding("WARNING", "P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS",
+                                        f"{label}: {count} ServiceDescription elements "
+                                        + ("without a Scope element" if not key else "with the same Scope")
+                                        + "; at most one should be present (DVB-DASH 10.20.3: behaviour undefined)."))
     descriptions = descriptions + period_descriptions
     for description in descriptions:
         if description.get("id") is None:
@@ -795,6 +808,9 @@ def validate_mpd(path: Path) -> list[Finding]:
     elif is_negative_duration(periods[0].get("start")):
         findings.append(finding("ERROR", "P4_FIRST_PERIOD_START_NEGATIVE",
                                 "The first Period shall start at or after the zero point of the MPD timeline."))
+    elif root.get("type") == "dynamic" and periods[0].get("start") is None:
+        findings.append(finding("ERROR", "P4_FIRST_PERIOD_START_MISSING",
+                                "The first Period of a dynamic MPD shall have a Period@start attribute (IOP v4.3 Tables 8 and 13)."))
 
     adaptation_sets = descendants(root, "AdaptationSet")
     period_of = {id(a): period for period in periods for a in children(period, "AdaptationSet")}

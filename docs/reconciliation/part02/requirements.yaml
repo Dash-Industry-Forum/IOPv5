@@ -88,7 +88,7 @@ requirements:
   retired_because: 'Proposal PC-P2-08 (D-P2-08): goal statement made informative.'
 - id: P2-R004
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 312
+  line: 314
   anchor: dashif-media-presentation
   clause: '6.1'
   heading: DASH-IF Media Presentation
@@ -146,7 +146,7 @@ requirements:
     elsewhere carry the requirement'
 - id: P2-R006
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 321
+  line: 323
   anchor: mpd
   clause: '6.2'
   heading: Media Presentation Description
@@ -199,7 +199,7 @@ requirements:
     elsewhere carry the requirement'
 - id: P2-R008
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 436
+  line: 438
   anchor: period-timing-general
   clause: 6.3.4.1
   heading: General
@@ -226,7 +226,7 @@ requirements:
   rationale: Timing Model principle "periods are self-contained"; basis for decodability of each Period.
 - id: P2-R009
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 436
+  line: 438
   anchor: period-timing-general
   clause: 6.3.4.1
   heading: General
@@ -253,7 +253,7 @@ requirements:
   rationale: Timing Model; permission for clients.
 - id: P2-R010
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 451
+  line: 453
   anchor: period-timing-general
   clause: 6.3.4.1
   heading: General
@@ -278,7 +278,7 @@ requirements:
   rationale: Timing Model; MPD check P2_PERIOD_ZERO_DURATION.
 - id: P2-R011
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 451
+  line: 453
   anchor: period-timing-general
   clause: 6.3.4.1
   heading: General
@@ -302,7 +302,7 @@ requirements:
   rationale: Timing Model; client test needed (Part 12).
 - id: P2-R012
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 457
+  line: 459
   anchor: first-last-period-timing
   clause: 6.3.4.2
   heading: First and Last Period Timing
@@ -343,7 +343,7 @@ requirements:
     previous_fingerprint: 0483f409dece
 - id: P2-R013
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 463
+  line: 465
   anchor: first-last-period-timing
   clause: 6.3.4.2
   heading: First and Last Period Timing
@@ -370,7 +370,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R014
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 463
+  line: 465
   anchor: first-last-period-timing
   clause: 6.3.4.2
   heading: First and Last Period Timing
@@ -395,7 +395,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R015
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 470
+  line: 472
   anchor: first-last-period-timing
   clause: 6.3.4.2
   heading: First and Last Period Timing
@@ -419,7 +419,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R016
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 470
+  line: 472
   anchor: first-last-period-timing
   clause: 6.3.4.2
   heading: First and Last Period Timing
@@ -445,7 +445,7 @@ requirements:
   rationale: Timing Model; checkable when all Period durations are known.
 - id: P2-R017
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 470
+  line: 472
   anchor: first-last-period-timing
   clause: 6.3.4.2
   heading: First and Last Period Timing
@@ -480,7 +480,7 @@ requirements:
     previous_fingerprint: 3ae682eda8d5
 - id: P2-R018
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 509
+  line: 511
   anchor: timing-sampletimeline
   clause: 6.3.5.2
   heading: Sample Timeline
@@ -504,7 +504,7 @@ requirements:
   rationale: Timing Model (CMAF switching set alignment); checkable on segments.
 - id: P2-R019
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 509
+  line: 511
   anchor: timing-sampletimeline
   clause: 6.3.5.2
   heading: Sample Timeline
@@ -528,7 +528,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R020
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 522
+  line: 524
   anchor: timing-sampletimeline
   clause: 6.3.5.2
   heading: Sample Timeline
@@ -555,7 +555,7 @@ requirements:
   rationale: 'Timing Model restriction: @timescale mandatory (DASH default is 1). Validator P2_TIMESCALE_MISSING.'
 - id: P2-R021
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 529
+  line: 531
   anchor: timing-sampletimeline
   clause: 6.3.5.2
   heading: Sample Timeline
@@ -579,7 +579,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R022
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 573
+  line: 575
   anchor: necessary-references-static
   clause: 6.3.6.2
   heading: Necessary Segment References in Static Presentations
@@ -613,7 +613,7 @@ requirements:
     previous_fingerprint: 93526993d93b
 - id: P2-R023
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 582
+  line: 584
   anchor: necessary-references-dynamic
   clause: 6.3.6.3
   heading: Necessary Segment References in Dynamic Presentations
@@ -648,7 +648,7 @@ requirements:
     previous_fingerprint: d0a8b1facd7b
 - id: P2-R024
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 628
+  line: 630
   anchor: clock-drift-general
   clause: 6.3.7.1
   heading: General
@@ -673,7 +673,7 @@ requirements:
   rationale: Timing Model; testable over a long live run.
 - id: P2-R025
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 634
+  line: 636
   anchor: clock-drift-workarounds
   clause: 6.3.7.2
   heading: Workarounds for Clock Drift
@@ -699,7 +699,7 @@ requirements:
   rationale: Timing Model (wording adapted).
 - id: P2-R026
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 650
+  line: 652
   anchor: clock-sync
   clause: 6.3.8
   heading: Clock Synchronization
@@ -728,7 +728,7 @@ requirements:
     (Timing Model, r8); Part 4 aligns (handoff-p2-to-p4).'
 - id: P2-R027
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 663
+  line: 665
   anchor: clock-sync
   clause: 6.3.8
   heading: Clock Synchronization
@@ -765,7 +765,7 @@ requirements:
     previous_fingerprint: efe6edc7b4a1
 - id: P2-R028
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 665
+  line: 667
   anchor: clock-sync
   clause: 6.3.8
   heading: Clock Synchronization
@@ -825,7 +825,7 @@ requirements:
     elsewhere carry the requirement'
 - id: P2-R030
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 893
+  line: 895
   anchor: representation-general
   clause: 6.4.1
   heading: General
@@ -853,7 +853,7 @@ requirements:
   rationale: v4.3 Adaptation Set principle (wording not matched); media parts define switching.
 - id: P2-R031
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 919
+  line: 921
   anchor: segment-information-general
   clause: 6.4.2.1
   heading: General
@@ -878,7 +878,7 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R032
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 919
+  line: 921
   anchor: segment-information-general
   clause: 6.4.2.1
   heading: General
@@ -902,7 +902,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R033
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 924
+  line: 926
   anchor: segment-information-general
   clause: 6.4.2.1
   heading: General
@@ -927,7 +927,7 @@ requirements:
     B.
 - id: P2-R034
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 929
+  line: 931
   anchor: segment-information-general
   clause: 6.4.2.1
   heading: General
@@ -952,7 +952,7 @@ requirements:
   rationale: Timing Model.
 - id: P2-R035
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 943
+  line: 945
   anchor: segment-information-general
   clause: 6.4.2.1
   heading: General
@@ -979,7 +979,7 @@ requirements:
   rationale: Restates DASH; schema validation.
 - id: P2-R036
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1068
+  line: 1070
   anchor: indexed-addressing
   clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
@@ -1005,7 +1005,7 @@ requirements:
   rationale: 'Timing Model: no multiplexed Representations.'
 - id: P2-R037
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1071
+  line: 1073
   anchor: indexed-addressing
   clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
@@ -1032,7 +1032,7 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R038
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1074
+  line: 1076
   anchor: indexed-addressing
   clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
@@ -1058,7 +1058,7 @@ requirements:
   rationale: Timing Model; needs a validator check.
 - id: P2-R039
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1079
+  line: 1081
   anchor: indexed-addressing
   clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
@@ -1094,7 +1094,7 @@ requirements:
     previous_fingerprint: b578ae098b6c
 - id: P2-R040
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1084
+  line: 1086
   anchor: indexed-addressing
   clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
@@ -1122,7 +1122,7 @@ requirements:
     (review fix R23-08).
 - id: P2-R041
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1084
+  line: 1086
   anchor: indexed-addressing
   clause: 6.4.2.7
   heading: Indexed Addressing (SegmentBase)
@@ -1148,7 +1148,7 @@ requirements:
   rationale: Timing Model restriction; needs a validator check.
 - id: P2-R042
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1140
+  line: 1142
   anchor: explicit-addressing
   clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -1179,7 +1179,7 @@ requirements:
     previous_fingerprint: b4c80684091c
 - id: P2-R043
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1140
+  line: 1142
   anchor: explicit-addressing
   clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -1211,7 +1211,7 @@ requirements:
     previous_fingerprint: 9ea8d8d32d32
 - id: P2-R044
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1144
+  line: 1146
   anchor: explicit-addressing
   clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -1243,7 +1243,7 @@ requirements:
     previous_fingerprint: c4b8962c53b8
 - id: P2-R045
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1152
+  line: 1154
   anchor: explicit-addressing
   clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -3848,7 +3848,7 @@ requirements:
   rationale: Timing Model; validator checks only some attributes.
 - id: P2-R137
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 652
+  line: 654
   anchor: clock-sync
   clause: 6.3.8
   heading: Clock Synchronization
@@ -3880,7 +3880,7 @@ requirements:
     previous_fingerprint: 61d9e2f67bfd
 - id: P2-R138
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 913
+  line: 915
   anchor: segment-information-general
   clause: 6.4.2.1
   heading: General
@@ -3906,7 +3906,7 @@ requirements:
     into the draft (D-P2-07).
 - id: P2-R139
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 913
+  line: 915
   anchor: segment-information-general
   clause: 6.4.2.1
   heading: General
@@ -3930,7 +3930,7 @@ requirements:
   rationale: PC-P2-07 accepted by editor direction B (2026-12-24). Timing Model (D-P2-07).
 - id: P2-R140
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 919
+  line: 921
   anchor: segment-information-general
   clause: 6.4.2.1
   heading: General
@@ -3957,7 +3957,7 @@ requirements:
     Periods with the connectivity descriptor.
 - id: P2-R141
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1161
+  line: 1163
   anchor: explicit-addressing
   clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
@@ -4473,7 +4473,7 @@ requirements:
     D-P2-05, PC-P2-05)'
 - id: P2-R159
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 659
+  line: 661
   anchor: clock-sync
   clause: 6.3.8
   heading: Clock Synchronization
@@ -4534,7 +4534,7 @@ requirements:
     previous_fingerprint: 6eceb7d8d34f
 - id: P2-R161
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 511
+  line: 513
   anchor: timing-sampletimeline
   clause: 6.3.5.2
   heading: Sample Timeline
@@ -4560,7 +4560,7 @@ requirements:
     is started).'
 - id: P2-R162
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 558
+  line: 560
   anchor: timing-segment-references-general
   clause: 6.3.6.1
   heading: General
@@ -4587,7 +4587,7 @@ requirements:
     exception.'
 - id: P2-R163
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 600
+  line: 602
   anchor: unnecessary-segment-references
   clause: 6.3.6.4
   heading: Unnecessary Segment References
@@ -4614,7 +4614,7 @@ requirements:
     for static explicit addressing.'
 - id: P2-R164
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 602
+  line: 604
   anchor: unnecessary-segment-references
   clause: 6.3.6.4
   heading: Unnecessary Segment References
@@ -4640,7 +4640,7 @@ requirements:
   rationale: 'Editor direction A: Timing Model statement 19; removal constraints in Part 4.'
 - id: P2-R165
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 669
+  line: 671
   anchor: clock-sync
   clause: 6.3.8
   heading: Clock Synchronization
@@ -4668,7 +4668,7 @@ requirements:
     (open point of PC-P2-02 closed; Part 13 review). Validator P2_UTCTIMING_SCHEME_INVALID.'
 - id: P2-R166
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 736
+  line: 738
   anchor: segment-availability-general
   clause: 6.3.9.1
   heading: General
@@ -4693,7 +4693,7 @@ requirements:
   rationale: 'Editor direction D: Timing Model availability rule (client permission).'
 - id: P2-R167
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 736
+  line: 738
   anchor: segment-availability-general
   clause: 6.3.9.1
   heading: General
@@ -4718,7 +4718,7 @@ requirements:
   rationale: 'Editor direction D: Timing Model availability rule.'
 - id: P2-R168
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 738
+  line: 740
   anchor: segment-availability-general
   clause: 6.3.9.1
   heading: General
@@ -4746,7 +4746,7 @@ requirements:
   rationale: 'Editor direction D: Timing Model robustness rule.'
 - id: P2-R169
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 740
+  line: 742
   anchor: segment-availability-general
   clause: 6.3.9.1
   heading: General
@@ -4790,7 +4790,7 @@ requirements:
     previous_fingerprint: c9c4d27cda3d
 - id: P2-R170
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 756
+  line: 758
   anchor: segment-availability-general
   clause: 6.3.9.1
   heading: General
@@ -4818,7 +4818,7 @@ requirements:
     P2_STATIC_AVAILABILITY_ATTRIBUTE (warning).'
 - id: P2-R171
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 773
+  line: 775
   anchor: availability-time-offset
   clause: 6.3.9.2
   heading: Availability Time Offset
@@ -4847,7 +4847,7 @@ requirements:
     sums, dash.js takes the deepest level. Validator P2_AVAILABILITY_TIME_OFFSET_MULTIPLE.'
 - id: P2-R172
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 797
+  line: 799
   anchor: availability-time-complete
   clause: 6.3.9.3
   heading: Availability Time Complete
@@ -4874,7 +4874,7 @@ requirements:
     on the same element (r8 9.X.4.5 item 5 places both on the chunked Adaptation Set). Validator P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE.'
 - id: P2-R173
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 799
+  line: 801
   anchor: availability-time-complete
   clause: 6.3.9.3
   heading: Availability Time Complete
@@ -4902,7 +4902,7 @@ requirements:
     (chunked availability). Validator P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE.'
 - id: P2-R174
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 801
+  line: 803
   anchor: availability-time-complete
   clause: 6.3.9.3
   heading: Availability Time Complete
@@ -4928,7 +4928,7 @@ requirements:
     (warning).'
 - id: P2-R175
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 819
+  line: 821
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -4959,7 +4959,7 @@ requirements:
     is agreed).'
 - id: P2-R176
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 821
+  line: 823
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -4987,7 +4987,7 @@ requirements:
     Part 4 P4-R256 (retired). Validator P2_PRFT_MAPPING_DIFFERS (warning, 2 ms working tolerance).'
 - id: P2-R177
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 823
+  line: 825
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -5015,7 +5015,7 @@ requirements:
     so the box linkage is unique. Validator P2_PRFT_TYPE_DUPLICATE.'
 - id: P2-R178
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 825
+  line: 827
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -5042,7 +5042,7 @@ requirements:
     P2_PRFT_ID_DUPLICATE.'
 - id: P2-R179
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 827
+  line: 829
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -5070,7 +5070,7 @@ requirements:
     zone (UTC instant). Validator P2_PRFT_WALLCLOCK_FORMAT.'
 - id: P2-R180
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 853
+  line: 855
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -5097,7 +5097,7 @@ requirements:
     consistent within one sample duration (cross check, Part 12).'
 - id: P2-R181
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 859
+  line: 861
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -5125,7 +5125,7 @@ requirements:
     replaces the proposed Part 4 shall (P4-R098). Validator P2_PRFT_PRESENTATION_TIME_NOT_PTO (warning).'
 - id: P2-R182
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 865
+  line: 867
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -5161,7 +5161,7 @@ requirements:
     previous_fingerprint: d2bc10edaf62
 - id: P2-R183
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 872
+  line: 874
   anchor: producer-reference-time
   clause: 6.3.10
   heading: Producer Reference Time
@@ -5190,7 +5190,7 @@ requirements:
     readings.'
 - id: P2-R184
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 958
+  line: 960
   anchor: segment-list
   clause: 6.4.2.2
   heading: Segment Lists
@@ -5216,7 +5216,7 @@ requirements:
     modes; DVB-DASH excludes Period.SegmentList); Part 13 review. Validator P2_ADDRESSING_MODE_UNDEFINED.'
 - id: P2-R185
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 974
+  line: 976
   anchor: segment-addressing-features
   clause: 6.4.2.3
   heading: Segment Addressing Features of Later Editions
@@ -5245,7 +5245,7 @@ requirements:
     P2_ADDRESSING_FEATURE_NOT_PERMITTED.'
 - id: P2-R186
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 992
+  line: 994
   anchor: segment-information-inheritance
   clause: 6.4.2.4
   heading: Inheritance of Segment Information
@@ -5272,7 +5272,7 @@ requirements:
     P2_SEGMENT_INFO_MIXED.'
 - id: P2-R187
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 994
+  line: 996
   anchor: segment-information-inheritance
   clause: 6.4.2.4
   heading: Inheritance of Segment Information
@@ -5327,7 +5327,7 @@ requirements:
     r8 reconciliation item 4 reads "or").'
 - id: P2-R189
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1032
+  line: 1034
   anchor: template-variables
   clause: 6.4.2.5
   heading: Template Variables
@@ -5353,7 +5353,7 @@ requirements:
     (text not checked). Validator P2_INIT_TEMPLATE_VARIABLE.'
 - id: P2-R190
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1034
+  line: 1036
   anchor: template-variables
   clause: 6.4.2.5
   heading: Template Variables
@@ -5379,7 +5379,7 @@ requirements:
     Model) and on client rounding. Validator P2_SIMPLE_TIME_ADDRESSING (warning).'
 - id: P2-R191
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1049
+  line: 1051
   anchor: segment-durations
   clause: 6.4.2.6
   heading: Segment Durations
@@ -5406,7 +5406,7 @@ requirements:
     checked). Validator P2_SEGMENT_DURATION_EXCEEDS_MAX.'
 - id: P2-R192
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1100
+  line: 1102
   anchor: index-segment-structure
   clause: 6.4.2.7.1
   heading: Structure of the Index Segment
@@ -5431,7 +5431,7 @@ requirements:
   rationale: 'Editor direction A: Timing Model statement 111 (single sidx).'
 - id: P2-R193
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1102
+  line: 1104
   anchor: index-segment-structure
   clause: 6.4.2.7.1
   heading: Structure of the Index Segment
@@ -5759,7 +5759,7 @@ requirements:
     and BaseURL fallback (IOP v4.3 robustness).'
 - id: P2-R205
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 286
+  line: 288
   anchor: cmaf-exceptions
   clause: '5.3'
   heading: Exceptions to the Use of CMAF
@@ -5785,7 +5785,7 @@ requirements:
     modes (Part 13 review). Validator P2_CONTENT_COMPONENT_PRESENT.'
 - id: P2-R206
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 742
+  line: 744
   anchor: segment-availability-general
   clause: 6.3.9.1
   heading: General
@@ -5927,7 +5927,7 @@ requirements:
     span between Periods without media. Validator P2_GAP_FREE_VIOLATION (with warning P2_PERIOD_GAP).'
 - id: P2-R211
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1015
+  line: 1017
   anchor: template-variables
   clause: 6.4.2.5
   heading: Template Variables
@@ -5955,34 +5955,41 @@ requirements:
     both, Part 4 reads "or"). Experimental check P2_TEMPLATE_NUMBER_AND_TIME (warning).'
 - id: P2-R212
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 1165
+  line: 1167
   anchor: explicit-addressing
   clause: 6.4.2.8
   heading: Explicit Addressing (SegmentTemplate with SegmentTimeline)
   keywords:
-  - should not
-  text: The SegmentTemplate@duration attribute should not be present with explicit addressing [DASHIF-TIMING].
-  fingerprint: eb23bc7c5765
+  - shall not
+  text: The SegmentTemplate@duration attribute shall not be present with explicit addressing [DASHIF-TIMING].
+  fingerprint: 27bc3ea30be5
   source:
-    id: open
-    document: Interim rule for an open question (Part 2 open-issues)
-    locator: duration-with-timeline
-  check_basis: open question; see the Issue in the clause
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: addressing-explicit
+  check_basis: guideline text compared
   classification: migrated
   topic: T7
-  agreement: open
+  agreement: 'agreed: published DASH-IF guideline, incorporated by editor direction A'
   depends_on: []
   contradicts: []
   testability: mpd
   tests:
   - P2_TIMELINE_WITH_DURATION
   disposition: keep
-  rationale: 'Editor direction B (2026-12-24), review fix R23-16: the Timing Model states that SegmentTemplate@duration
-    "is not present" with a SegmentTimeline (citing ISO/IEC 23009-1 5.3.9.2, unchecked); "should not"
-    until the standard is checked (open question). Experimental check P2_TIMELINE_WITH_DURATION (warning).'
+  rationale: 'Editor direction B (2026-12-24), review fix R23-16; campaign 11 recommendation 2.6 (OQ-03,
+    T-07): the Timing Model states in its normative definition of explicit addressing that SegmentTemplate@duration
+    "is not present" with a SegmentTimeline (citing ISO/IEC 23009-1 5.3.9.2, clause number to be verified,
+    V-08); "shall not", agreed on the Timing Model. The DASH-IF Conformance Software and dashcheck report
+    the combination as an error. Check P2_TIMELINE_WITH_DURATION (error).'
+  history:
+  - change: 'Campaign 11 recommendation 2.6 (OQ-03): should not -> shall not (Timing Model)'
+    previous_text: The SegmentTemplate@duration attribute should not be present with explicit addressing
+      [DASHIF-TIMING].
+    previous_fingerprint: eb23bc7c5765
 - id: P2-R213
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 293
+  line: 295
   anchor: cmaf-exceptions
   clause: '5.3'
   heading: Exceptions to the Use of CMAF
@@ -6012,7 +6019,7 @@ requirements:
     and profile-dashif-legacy stay informative. Validator P2_PROFILE_MP2T.
 - id: P2-R214
   file: specs/part02-core-cmaf/01-core-cmaf.inc.md
-  line: 671
+  line: 673
   anchor: clock-sync
   clause: 6.3.8
   heading: Clock Synchronization
@@ -6071,3 +6078,34 @@ requirements:
   rationale: 'Editor direction F (2026-12-24), review fix R23-04: interim recommendation for the subset
     relation of @profiles recalled from ISO/IEC 23009-1 (text not checked; open question). Experimental
     check P2_PROFILES_NOT_SUBSET (warning).'
+- id: P2-R216
+  file: specs/part02-core-cmaf/01-core-cmaf.inc.md
+  line: 266
+  anchor: cmaf-exceptions
+  clause: '5.3'
+  heading: Exceptions to the Use of CMAF
+  keywords:
+  - may
+  - may
+  text: In a Thumbnail Tile Adaptation Set of Part 11, @timescale may be absent, in which case the Segment
+    duration is given in seconds, and @codecs may be absent [DASHIF-IOP43] (clause 6.2.6).
+  fingerprint: 596705470d22
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: T8
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part11
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'IOP v4.3 6.2.6: the tile duration is in the timescale of @timescale "if present, otherwise
+    in seconds", and the thumbnail example has neither @timescale nor @codecs; Part 11 keeps this (D-P11-05).
+    Editor direction A (exceptions to the use of CMAF listed explicitly in cmaf-exceptions): campaign
+    11 recommendation 2.3 (OQ-21, T-04). The Part 2 validator exempts Thumbnail Tile Representations from
+    P2_CODECS_MISSING and P2_TIMESCALE_MISSING; no finding code of its own.'

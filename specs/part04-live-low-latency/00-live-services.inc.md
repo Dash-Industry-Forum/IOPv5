@@ -271,6 +271,7 @@ Media Presentation:
 - <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be set to `dynamic`.
 - <code><b>MPD</b>@availabilityStartTime</code> <span class=modal-keyword>shall</span> be present and provides the wall-clock anchor
     for the Media Presentation timeline.
+- The first Period <span class=modal-keyword>shall</span> have a <code><b>Period</b>@start</code> attribute [[DASHIF-IOP43]] (clause 4.3.2.1, Table 8; clause 4.4.2.1, Table 13).
 - <code><b>MPD</b>@publishTime</code> <span class=modal-keyword>shall</span> be present. It is updated whenever the MPD
     content changes, as required by
     [Part 2, MPD updates](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#mpd-updates), so that clients can
@@ -290,7 +291,8 @@ Note: A dynamic Media Presentation that is never updated and has no known end
 `@duration` of the last Period) is permitted by the Timing Model
 [[DASHIF-TIMING]] but is not supported by this Part: as in IOP v4.3 (clause
 4.4.2.1, Table 13) [[DASHIF-IOP43]], a dynamic MPD without a known end has
-<code><b>MPD</b>@minimumUpdatePeriod</code>.
+<code><b>MPD</b>@minimumUpdatePeriod</code>. A first Period without <code><b>Period</b>@start</code> (an early available Period in the sense of
+ISO/IEC 23009-1) is therefore not used in a live service; clients differ in how they treat it.
 
 ### Availability Window ### {#availability-window}
 
@@ -414,10 +416,9 @@ delay. Clients <span class=modal-keyword>should</span> use <code><b>MPD</b>@sugg
 When <code><b>MPD</b>@suggestedPresentationDelay</code> is used, the client ignores any presentation
 delay that it calculated itself.
 
-Issue: A low-latency client also plays close to the target latency of a
-<b>ServiceDescription</b> ([[#ll-client]]). When both <code><b>MPD</b>@suggestedPresentationDelay</code>
-and `Latency@target` are present with values that lead to different
-presentation times, this Part does not specify which one the client follows.
+A client that plays a [=Low-Latency Service Offering=] in low-latency mode at the live edge, with a <b>ServiceDescription</b> that applies and contains `Latency@target`, <span class=modal-keyword>should</span> determine its playback position from `Latency@target` as specified in [[#ll-client]], and <span class=modal-keyword>should not</span> use <code><b>MPD</b>@suggestedPresentationDelay</code> for that purpose. In all other cases, for example after a seek away from the live edge or when the client does not play in low-latency mode, the rules on <code><b>MPD</b>@suggestedPresentationDelay</code> above apply [[DVBDASH]] (clauses 10.9.2 and 10.20.1).
+
+Note: A service that signals both values can make the two modes consistent by setting <code><b>MPD</b>@suggestedPresentationDelay</code> to a value that results in approximately the presentation latency given by `Latency@target`.
 
 The effective time shift buffer is the time span from the start of the time
 shift buffer to `now - PresentationDelay`. Services <span class=modal-keyword>shall not</span> define a value for
@@ -1097,15 +1098,17 @@ Content changes made together with the change of <code><b>MPD</b>@type</code> in
 the same rules as other MPD updates of a dynamic presentation
 ([[#live-mpd-update-constraints]]) [[DASHIF-TIMING]]. The modifications of step 3
 are made after clients are expected to have stopped processing MPD updates
-[[DASHIF-LIVE2VOD]]; they are not subject to [[#live-mpd-update-constraints]].
+[[DASHIF-LIVE2VOD]] [[DASHIF-IOP43]] (clause 4.6.4); they are not subject to [[#live-mpd-update-constraints]].
 Whether ISO/IEC 23009-1 subjects this last update to its MPD update constraints
 could not be checked (see the Issue below).
 
 Issue: The DASH-IF Timing Model applies the MPD update constraints to the content
 changes made together with a change of <code><b>MPD</b>@type</code> to `static`; the live2vod feature
-permits all on-demand modifications after the grace period. Whether the update
-constraints of ISO/IEC 23009-1 apply to the update that makes the MPD static is
-open.
+permits all on-demand modifications after the grace period. IOP v4.3 (clause 4.6.4)
+also permits the on-demand modifications together with the change of
+<code><b>MPD</b>@type</code>. Whether ISO/IEC 23009-1 subjects the update that makes the MPD
+static to its MPD update constraints (clause to be verified) is open; it matters only for
+clients that still process MPD updates after the grace period.
 
 ### Client Behaviour ### {#live-to-vod-client}
 
