@@ -156,7 +156,7 @@ class SeriesAndTitles(unittest.TestCase):
     """Editor decision D1: the series is "DASH-IF Interoperability Guidelines, Version 5" (IOPv5); a
     reproduction of a published edition keeps the series name and title printed in its PDF."""
     SERIES = "DASH-IF Interoperability Guidelines, Version 5"
-    HISTORICAL = "DASH-IF Interoperability Points"
+    HISTORICAL = "DASH-IF Interoperability Points;"
 
     def test_series_name(self):
         self.assertEqual(REAL["series"], self.SERIES)

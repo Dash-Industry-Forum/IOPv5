@@ -117,7 +117,7 @@ def title(doc: dict, item: dict | None = None) -> str:
 
 def series(data: dict, item: dict | None = None) -> str:
     """Series name: "DASH-IF Interoperability Guidelines, Version 5"; of a published version, the
-    series name printed in its PDF ("DASH-IF Interoperability Points")."""
+    series name printed in its PDF, exactly as printed ("DASH-IF Interoperability Points;")."""
     return str((item or {}).get("series") or data["series"])
 
 
