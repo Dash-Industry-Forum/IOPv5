@@ -12,14 +12,14 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
     <tr><th>Statements of<th>Agreed<th>Editor-resolved<th>Experimental<th>Retired<th>Total
   <tbody>
     <tr><td>Part 2<td>101<td>51<td>4<td>7<td>163
-    <tr><td>Part 3<td>18<td>10<td>1<td>17<td>46
+    <tr><td>Part 3<td>18<td>11<td>1<td>17<td>47
     <tr><td>Part 4<td>207<td>25<td>27<td>17<td>276
     <tr><td>Part 5<td>0<td>0<td>7<td>0<td>7
     <tr><td>Part 7<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 8<td>0<td>0<td>5<td>0<td>5
     <tr><td>Part 9<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 11<td>25<td>7<td>1<td>0<td>33
-    <tr><td><b>All</b><td>351<td>93<td>57<td>41<td>542
+    <tr><td><b>All</b><td>351<td>94<td>57<td>41<td>543
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-coverage">A.2 Coverage by the DASH-IF Conformance Software and dashcheck</h3>
@@ -32,9 +32,9 @@ A tool covers a statement here when its campaign 10 mapping is <i>covered</i> or
     <tr><th>Class<th>Statements<th>Both tools<th>Conformance Software only<th>dashcheck only<th>Neither<th>Outside automated validation<th>Not assessed<th>Conformance executed<th>dashcheck executed<th>Verified by a tool
   <tbody>
     <tr><td>agreed<td>351<td>94<td>5<td>16<td>83<td>134<td>19<td>74<td>96<td>14
-    <tr><td>editor-resolved<td>93<td>24<td>4<td>14<td>27<td>20<td>4<td>22<td>33<td>6
+    <tr><td>editor-resolved<td>94<td>24<td>4<td>14<td>27<td>20<td>5<td>22<td>33<td>6
     <tr><td>experimental<td>57<td>18<td>0<td>3<td>4<td>32<td>0<td>7<td>20<td>1
-    <tr><td><b>All active</b><td>501<td>136<td>9<td>33<td>114<td>186<td>23<td>103<td>149<td>21
+    <tr><td><b>All active</b><td>502<td>136<td>9<td>33<td>114<td>186<td>24<td>103<td>149<td>21
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-vectors">A.3 Test vectors</h3>
@@ -44,7 +44,7 @@ A tool covers a statement here when its campaign 10 mapping is <i>covered</i> or
   <thead>
     <tr><th>Set<th>Vectors<th>Source
   <tbody>
-    <tr><td>repo<td>290<td>example MPDs of the repository with expected validator codes
+    <tr><td>repo<td>291<td>example MPDs of the repository with expected validator codes
     <tr><td>poc<td>12<td>synthetic on-demand vectors of the proof of concept
     <tr><td>c8<td>118<td>campaign 8 validator comparison vectors (commit 4263a03)
     <tr><td>c9<td>179<td>campaign 9 validator comparison vectors (commit c8ea0a8)
@@ -256,6 +256,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-3-MPD-20<td>2<td>P3-R036<td>mpd<td>A<td>error<td>p+*<td>c+<td>251 agree, 1 disagree, 261<td><td>
     <tr><td>P12-3-MPD-21<td>1<td>P3-R037<td>mpd<td>E F<td>warning<td>m<td>m<td><td><td>
     <tr><td>P12-3-MPD-22<td>1<td>P3-R039<td>mpd<td>A<td>error<td>p+<td>p+<td>251 agree, 1 disagree, 261<td><td>
+    <tr><td>P12-3-MPD-23<td>1<td>P3-R041<td>mpd<td>E F<td>error<td>n<td>n<td><td><td>
     <tr><td>P12-3-SEG-01<td>2<td>P3-R018<td>segment<td>A<td>error<td>c+*<td>c+*<td>11 agree, 0 disagree, 11<td><td>
     <tr><td>P12-3-SEG-02<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-10
     <tr><td>P12-3-SEG-03<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-11

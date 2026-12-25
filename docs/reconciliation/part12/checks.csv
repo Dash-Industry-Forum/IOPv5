@@ -151,6 +151,7 @@ validate_part3_on_demand_mpd.py,P3_FIRST_PERIOD_START_NOT_ZERO,ERROR,P12-2-MPD-0
 validate_part3_on_demand_mpd.py,P3_LAST_PERIOD_DURATION_NOT_POSITIVE,ERROR,P12-2-MPD-02,1,agreed,error,error,related,exact,inconclusive,inconclusive,"derived last Period duration not positive: P2-R010 or P2-R016, the code does not say which (R12-14)"
 validate_part3_on_demand_mpd.py,P3_LAST_PERIOD_DURATION_NOT_POSITIVE,ERROR,P12-2-MPD-07,1,agreed,error,error,related,exact,inconclusive,inconclusive,"derived last Period duration not positive: P2-R010 or P2-R016, the code does not say which (R12-14)"
 validate_part3_on_demand_mpd.py,P3_MINIMUM_UPDATE_PERIOD_PRESENT,ERROR,P12-3-MPD-01,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R002
+validate_part3_on_demand_mpd.py,P3_MIXED_IDENTIFIER_MISSING,ERROR,P12-3-MPD-23,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R041
 validate_part3_on_demand_mpd.py,P3_MIXED_IDENTIFIER_V43,WARNING,P12-3-MPD-21,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P3-R037
 validate_part3_on_demand_mpd.py,P3_MIXED_PERIOD_STRUCTURES_DIFFER,ERROR,P12-3-MPD-19,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R035
 validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISMATCH,ERROR,P12-3-MPD-15,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R028

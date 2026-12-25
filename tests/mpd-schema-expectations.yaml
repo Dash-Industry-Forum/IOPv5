@@ -132,6 +132,7 @@ files:
   specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-missing.mpd: valid
   specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd: valid
   specs/part03-on-demand/examples/per-rule/mixed-period-structures-differ.mpd: valid
   specs/part03-on-demand/examples/per-rule/mixed-profile-mismatch.mpd: valid

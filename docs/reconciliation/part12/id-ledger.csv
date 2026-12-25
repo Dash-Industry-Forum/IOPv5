@@ -191,6 +191,7 @@ P12-3-MPD-19,mpd,P3-R035,active,
 P12-3-MPD-20,mpd,P3-R036,active,
 P12-3-MPD-21,mpd,P3-R037,active,
 P12-3-MPD-22,mpd,P3-R039,active,
+P12-3-MPD-23,mpd,P3-R041,active,
 P12-3-SEG-01,segment,P3-R018,active,
 P12-3-SEG-02,segment,,retired,retired in 9fe123a without requirement; reactivation of 573df2b reverted (R12-02)
 P12-3-SEG-03,segment,,retired,retired in 9fe123a without requirement; reactivation of 573df2b reverted (R12-02)

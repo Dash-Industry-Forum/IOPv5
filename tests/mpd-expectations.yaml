@@ -366,6 +366,9 @@ validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/per-rule/minimum-update-period-present.mpd:
     errors:
     - P3_MINIMUM_UPDATE_PERIOD_PRESENT
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-missing.mpd:
+    errors:
+    - P3_MIXED_IDENTIFIER_MISSING
   specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd:
     warnings:
     - P3_MIXED_IDENTIFIER_V43

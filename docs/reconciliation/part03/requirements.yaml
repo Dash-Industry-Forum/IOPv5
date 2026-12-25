@@ -886,7 +886,7 @@ requirements:
     previous_fingerprint: d4681618cea8
 - id: P3-R029
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 387
+  line: 392
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1092,7 +1092,7 @@ requirements:
   rationale: 'IOP v4.3 3.10.4: all Representations of a Period conform to a live or to an on-demand profile.'
 - id: P3-R036
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 370
+  line: 375
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1128,7 +1128,7 @@ requirements:
     previous_fingerprint: 9723bc1dc922
 - id: P3-R037
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 382
+  line: 387
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1157,7 +1157,7 @@ requirements:
     should not be signalled.'
 - id: P3-R038
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 382
+  line: 387
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1243,3 +1243,34 @@ requirements:
     and movie fragments for the DASH-IF On-Demand Profile (reference_count = number of movie fragments);
     stated explicitly because Part 2 lets a Media Segment hold several CMAF Fragments. Segment check (Part
     12).'
+- id: P3-R041
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 362
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - shall
+  text: The same @profiles attribute shall also contain http://dashif.org/guidelines/dash-if-mixed.
+  fingerprint: f2394f941206
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/OQ-05
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: new-proposal
+  topic: mixed
+  agreement: editor-resolved
+  depends_on:
+  - P3-R028
+  - P3-R036
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_MIXED_IDENTIFIER_MISSING
+  disposition: keep
+  rationale: 'Editor direction F (per-Adaptation-Set signalling, D-P3-02) combined with the IOP v4.3 2.4.2
+    procedure that P3-R036 and P3-R039 cite: campaign 11 recommendation 2.7 (OQ-05 option A, T-08). Without
+    the mixed identifier in the @profiles that carries the structure identifier, every Adaptation Set
+    is removed from the profile-specific MPD of dash-if-mixed. Check P3_MIXED_IDENTIFIER_MISSING (error);
+    the v4.3 spelling is accepted there and reported by P3_MIXED_IDENTIFIER_V43.'
