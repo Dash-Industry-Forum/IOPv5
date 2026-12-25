@@ -41,6 +41,10 @@ Commit 34dbd83 (proposal) on this branch; commit 69c0860 on `campaign11/part01-n
 - `campaign11/part01-next`: `parts.yaml` Part 1 status Working Draft, `version: 5.1.0-draft.1`, `published` 5.0.0 unchanged; change history row; `!Document Status`. Build: cover, banner and every PDF page show "Development candidate — not a DASH-IF publication"; `check_pdf.py` 0 differences; `check_anchors.py` 90 of 90 kept; `tests/test_publication.py` 36 tests OK.
 - Template limitation: one catalogue entry gives one build per part, so the unconfirmed web edition of 5.0.0 and the 5.1.0 candidate cannot be built from the same branch (same arrangement as the errata candidates). The 5.0.0 entry, PDF archive and version history stay intact.
 
+## Gates
+
+`gates.sh` on the head of `campaign11/content` (05b4b77, the commit before this line was added; this commit changes only this report): all 15 gates rc=0 (workflows, release_gate, restore, links, inventory_check, inventory_tests, part02_inventory, build, build_template, mpd, poc, schema, mcp, part12_catalogue, part13_inventory). `campaign11/part01-next`: `tests/test_publication.py` OK, Part 1 template build and PDF as above.
+
 ## Hand-offs
 
 - `rag/tools/extract_images.py` still writes manifests to `specs/<part>/Images/`; a rerun for the Part 4 draft would put the manifest back (noted in `provenance.md`).
