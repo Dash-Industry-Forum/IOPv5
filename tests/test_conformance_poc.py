@@ -155,6 +155,12 @@ class Catalogue(unittest.TestCase):
         self.assertEqual("E D-T-04", pc.classify(q)[2])
         self.assertEqual("agreed", pc.classify({"id": "x", "agreement": "Published DASH-IF guideline (Timing Model)"})[0])
         self.assertEqual("experimental", pc.classify({"id": "x", "agreement": "open"})[0])
+        # FR-03: the class follows the status of the part (Part 4 `disposition`), not the agreement of the source
+        q = {"id": "P9-R003", "agreement": "Published DASH-IF IOP v4.3 (agreed DASH-IF text)", "disposition": "editor-resolved",
+             "source": {"id": "v43", "locator": "4.7.2"}, "depends_on": ["dir-E", "D-P2-02"], "rationale": "umbrella shall"}
+        self.assertEqual(("editor-resolved", "", "E D-P2-02"), pc.classify(q))
+        q["disposition"] = "agreed"
+        self.assertEqual("agreed", pc.classify(q)[0])
         with self.assertRaises(ValueError):
             pc.classify({"id": "x", "agreement": "something new"})
         self.assertEqual("error", pc.severity_of(["should", "shall"]))

@@ -183,6 +183,12 @@ def classify(r: dict) -> tuple[str, str, str]:
     src = r.get("source") or {}
     if a.startswith("editor-resolved"):
         return "editor-resolved", "", direction_of(r)
+    # FR-03 (campaign 12): the class follows the status of the requirement in its part. Part 4 and Part 11
+    # record that status in `disposition` (agreed, editor-resolved, open); `agreement` names the source and
+    # its agreement. A requirement whose source text is agreed but that the part resolved by an editor
+    # direction is editor-resolved, not agreed.
+    if str(r.get("disposition") or "").strip().lower() == "editor-resolved":
+        return "editor-resolved", "", direction_of(r)
     if a == "open":
         return "experimental", "tests an open item of the part", ""
     if a.startswith("not agreed"):
@@ -218,6 +224,19 @@ def direction_of(r: dict) -> str:
                 break
     for t in texts:
         for reg in REGISTER.findall(t):
+            if reg not in regs:
+                regs.append(reg)
+    # FR-03 (campaign 12): Part 4 records the directions of a requirement in depends_on (dir-A to dir-H).
+    # They are read only when the source, the rationale and the history name no direction, so that the
+    # direction of every other editor-resolved requirement stays as it was.
+    if not d:
+        deps = [str(x) for x in r.get("depends_on") or []]
+        for x in deps:
+            m = re.fullmatch(r"dir-([A-H])", x)
+            if m:
+                d = m.group(1)
+                break
+        for reg in REGISTER.findall(" ".join(deps)):
             if reg not in regs:
                 regs.append(reg)
     if not d:
@@ -311,6 +330,10 @@ def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]
             continue
         kept.append(r)
     rows = kept
+    by_sid_rows: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        by_sid_rows[r["proposed_statement_id"]].append(r)
+    class_bumped: dict[str, bool] = {}
     for r in rows:
         for c in COLUMNS:
             r.setdefault(c, "")
@@ -349,6 +372,18 @@ def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]
             raise ValueError(f"{sid}: class_override may only be 'experimental'")
         if cls != r["agreement_status"]:
             log.append(f"{sid}: class {r['agreement_status'] or '-'} -> {cls}")
+            # A class change of an existing active statement is a new statement revision (FR-03): its
+            # outcomes are reported under the new class from that revision on.
+            if r["agreement_status"] and r["statement_state"] == "active" and not class_bumped.get(sid):
+                prev = r["agreement_status"]
+                for x in by_sid_rows[sid]:
+                    x["statement_rev"] = str(int(x["statement_rev"] or "1") + 1)
+                    # The note of the earlier revision is kept (revision history), the new one appended.
+                    note = (f"rev {x['statement_rev']}: class {prev} -> {cls}: "
+                            + (reason or "the class follows the status of the requirement in its part"))
+                    x["revision_note"] = f"{x['revision_note']}; {note}" if x["revision_note"] else note
+                class_bumped[sid] = True
+                log.append(f"{sid} rev {r['statement_rev']}: class changed")
         r["agreement_status"], r["direction"] = cls, direction
         if not r["class_override"]:
             r["class_reason"] = reason
