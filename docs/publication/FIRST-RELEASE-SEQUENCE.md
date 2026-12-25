@@ -22,7 +22,7 @@ Roles: **editor** (the IOP v5 editor), **part editor** (the editor of one part),
 | # | Step | Who acts | Approval needed |
 |---|---|---|---|
 | 7 | Merge the integration branch into `main` through a pull request whose `build` check passed on its final head. Do not merge old branches (`safety.md`) | Editor opens; reviewer approves | Editor's approval to merge; pull request review; `build` green on the final head |
-| 8 | Remove the remaining `rag/` paths from the visible text of any part that is to be released (Parts 4, 12, 13 today; `assemble_site.py` stops a release that shows one) | Part editors | Pull request review |
+| 8 | Check that no part to be released shows a `rag/` path in its visible text (none does since Campaign 11 removed them from Parts 4, 12 and 13; `assemble_site.py` stops a release that shows one) | Part editors | Pull request review |
 | 9 | Set the statuses in `parts.yaml` (`Published` for confirmed web editions, `Unconfirmed Web Edition` otherwise, `Working Draft` for drafts). Then add the entries of `approvals.yaml` with the ids from `check_approvals.py --list` on that commit, for each released document and for `specs/_boilerplate` and `publication/parts.yaml`. `check_approvals.py` must name exactly the documents of step 5 | Release manager | Pull request review; each entry names the decision of steps 2, 5 or 6 |
 
 ## C. Rehearsal
