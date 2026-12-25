@@ -205,7 +205,12 @@ A client that accesses a Trick-Mode Adaptation Set of a live service <span class
 
 ### Trick Modes after Conversion to On-Demand ### {#trick-mode-live-to-vod}
 
-If a live service is converted to an on-demand service ([Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod)), its Trick-Mode Adaptation Sets <span class=modal-keyword>should</span> be offered with one Segment per Period and indexed addressing ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing)).
+If a live service is converted to an on-demand service ([Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod)), trick-mode Representations that are repackaged for the on-demand service <span class=modal-keyword>should</span> be offered with one Segment per Period and indexed addressing ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing)).
+
+A trick-mode Representation whose live Segments are reused for the on-demand service
+keeps the template addressing of the live service, as Part 4 requires
+([Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod-offering));
+the recommendation above does not apply to it.
 
 Note: Part 2 permits different addressing modes in different Adaptation Sets of a
 Period, but requires the same addressing mode for Period-connected Representations
