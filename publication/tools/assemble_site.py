@@ -1,20 +1,35 @@
 """Assemble the complete IOP v5 site locally: drafts, published versions, history, redirects.
 
     python publication/tools/build_all.py --template --out dist
-    python publication/tools/assemble_site.py dist SITE [--pdfs FOLDER] [--only FILE]
+    python publication/tools/assemble_site.py dist SITE [--pdfs FOLDER] [--only FILE] [--previous OLD]
 
 This only writes files; it does not publish anything. A Pages deployment always
 replaces the whole site, so the whole site is made here and every internal link is
 checked. FOLDER holds copies of the published PDFs under their original file names.
 Without it, the version pages link to the PDFs' present addresses.
 
+Addresses (docs/publication/architecture.md, "Addresses"), base https://dashif.org/IOPv5/:
+
+    part-N/            forwards to the latest published version (or to draft/ if there is none)
+    part-N/<version>/  one published version, never changed once it is on the site
+    part-N/draft/      the development candidate or unconfirmed web edition, if released
+    part-N/versions/   the version archive of the part, from the catalogue in parts.yaml
+    part-N/latest.js   the only file of a part that names its latest version; the pages of older
+                       versions use it to show that they are superseded, so they need not change
+
 --only FILE: a release. FILE lists the folders whose web edition is released, as written by
 check_approvals.py --released. Of the other documents a published part keeps its PDF pages,
 and a draft is left out; links to them go to the published version or to the home page.
+
+--previous OLD: the site as it is deployed now (for example the unpacked rollback point of the
+last release). Version folders are immutable: every part-N/<version>/ of OLD is copied unchanged,
+and the assembly stops if this release would put other content there (another PDF, or a release
+of the same version from changed sources), or if the catalogue no longer lists a version of OLD.
 """
 from __future__ import annotations
 
 import argparse
+import filecmp
 import html
 import json
 import re
@@ -29,18 +44,20 @@ OLD_ADDRESS = template.OLD_ADDRESS                         # used in links betwe
 WORKSPACE = re.compile(r"(?<![\w.-])rag/[\w./-]*")             # paths of the authoring workspace, not DASH-IF content
 OLD_PREVIEW = "previews/tstockhammer-rag-workflow"
 REF = re.compile(r'(\s(?:href|src)=)(?:"([^"]*)"|([^\s">]+))')
-STYLE = """body{font:1rem/1.5 system-ui,sans-serif;color:#1b1f24;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
-a{color:#0b57d0}h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2}table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid #d0d7de}
-.old{background:#fff8e1;border:1px solid #d9a400;padding:.6rem .9rem}"""
+STYLE = f"""body{{font:1rem/1.5 {template.FONT};color:#1b1f24;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}}
+a{{color:#0b57d0}}h1{{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2}}table{{border-collapse:collapse;width:100%}}
+th,td{{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid #d0d7de}}
+.old{{background:#fff8e1;border:1px solid #d9a400;padding:.6rem .9rem}}"""
+RELEASE = "release.json"                                   # in a version folder made from HTML: what it was made from
+SUPERSEDED = template.SUPERSEDED
 
 
 address = template.address
+versions = template.versions
 
 
-def versions(doc: dict) -> list[dict]:
-    """Published versions, newest first."""
-    return ([doc["published"]] if "published" in doc else []) + doc.get("earlier", [])
+class Immutable(Exception):
+    """A release would change a version folder that is already on the site."""
 
 
 def page(title: str, body: str, head: str = "") -> str:
@@ -58,37 +75,49 @@ def forward(target: str, title: str, clause: str | None = None) -> str:
     GitHub Pages cannot send HTTP redirects. Without JavaScript the reader gets a link.
     """
     return page(title, f'<p>This document has moved: <a href="{target}">{html.escape(title)}</a></p>',
-                f'<link rel="canonical" href="{target}">\n'
+                f'<link rel="canonical" href="{target}">\n<meta name="robots" content="noindex">\n'
                 f"<script>location.replace((location.hash ? {json.dumps(clause or target)} : {json.dumps(target)}) + location.hash)</script>\n")
 
 
 def version_page(doc: dict, item: dict, pdf: str) -> str:
-    name, newest = html.escape(template.label(doc)), versions(doc)[0]["version"]
-    notice = "" if item["version"] == newest else (
-        f'<p class="old"><strong>Superseded.</strong> The latest published version is '
-        f'<a href="../{newest}/">V{newest}</a>.</p>')
+    """The page of a version published as PDF only. It does not change when a newer version appears."""
+    name = html.escape(template.label(doc))
     return page(f"{template.label(doc)}, V{item['version']}",
-                f"<p><a href=\"../../\">IOP v5 home</a></p><h1>{name}</h1>{notice}"
+                f'<p><a href="../../">IOP v5 home</a></p><h1>{name}</h1><p class="old" id="iop-latest" hidden></p>'
                 f"<p>Version {item['version']}, published {item['date']}</p>"
                 f'<p><a href="{html.escape(pdf)}">Read the specification (PDF)</a></p>'
-                f'<p><a href="../versions/">All versions of this part</a></p>')
+                f'<p><a href="../versions/">All versions of this part</a></p>',
+                SUPERSEDED).replace(
+                    '<html lang="en">', f'<html lang="en" data-version="{html.escape(str(item["version"]))}">', 1)
+
+
+def latest_script(doc: dict) -> str:
+    newest = versions(doc)[0]["version"] if versions(doc) else ""
+    return f"window.IOP_LATEST = {json.dumps(str(newest))};\n"
 
 
 def history_page(doc: dict, with_draft: bool = True) -> str:
     rows = "".join(f'<tr><td><a href="../{v["version"]}/">V{v["version"]}</a><td>{v["date"]}'
                    f'<td>{"Published" if i == 0 else "Superseded"}' for i, v in enumerate(versions(doc)))
-    if with_draft:
+    if with_draft and template.kind(doc) != "release":
         draft = template.version(doc)
-        rows += f'<tr><td><a href="../draft/">{draft}</a><td><td>{doc["status"]}'
+        rows += f'<tr><td><a href="../draft/">{draft}</a><td><td>{doc["status"]}, not a DASH-IF publication'
     return page(f"{template.label(doc)}: versions",
                 f'<p><a href="../../">IOP v5 home</a></p><h1>{html.escape(template.label(doc))}: versions</h1>'
+                f"<p>Each published version keeps its address for good. Cite a version with its address, for example "
+                f"<code>https://dashif.org/IOPv5/{address(doc)}/&lt;version&gt;/#clause</code>.</p>"
                 f"<table><tr><th>Version<th>Date<th>Status{rows}</table>")
+
+
+def web_folder(doc: dict) -> str:
+    """Folder of the web edition of doc on the site: part-7/5.1.0/ for a release, part-7/draft/ otherwise."""
+    return f"{address(doc)}/{template.folder_name(doc)}/"
 
 
 def target(doc: dict, released: set[str] | None) -> str:
     """Where a link to the web edition of doc goes: the web edition, the published PDF pages, or home."""
     if released is None or doc["folder"] in released:
-        return f"{address(doc)}/draft/"
+        return web_folder(doc)
     return f"{address(doc)}/" if "published" in doc else f"#{template.anchor(doc)}"
 
 
@@ -99,7 +128,7 @@ def rewrite(text: str, up: str, docs: list[dict], released: set[str] | None = No
         if released is not None and doc["folder"] not in released:
             # Not released: the clause is not on the site, so the link goes to the document as a whole.
             text = re.sub(rf'href="{re.escape(doc["folder"])}\.html(?:#[^"]*)?"', f'href="{up}{target(doc, released)}"', text)
-        text = text.replace(f'href="{doc["folder"]}.html', f'href="{up}{address(doc)}/draft/')
+        text = text.replace(f'href="{doc["folder"]}.html', f'href="{up}{web_folder(doc)}')
         text = text.replace(f'href="index.html#{template.anchor(doc)}"', f'href="{up}{address(doc)}/versions/"')
         for item in versions(doc):
             text = text.replace(f'href="{html.escape(item["url"])}"', f'href="{up}{address(doc)}/{item["version"]}/"')
@@ -112,8 +141,68 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | None = None) -> None:
-    """released: folders whose web edition goes on the site; None = all (a preview)."""
+def copy_resources(source: str, dist: Path, folder: Path) -> None:
+    """Images and other files that the page uses, from the build into the folder of the page."""
+    for _, quoted, bare in REF.findall(source):
+        name = unquote(html.unescape(quoted or bare)).split("#")[0]
+        if name and not re.match(r"\w+:|/|\.\.", name) and not name.endswith(".html") and (dist / name).is_file():
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(dist / name, folder / name)
+    if template.has_diagrams(source):
+        shutil.copy2(template.VENDOR / template.MERMAID, folder / template.MERMAID)
+
+
+def content_id(doc: dict) -> dict[str, str]:
+    """What a release of doc is made from: the Git ids of its sources and of the shared items."""
+    items = [f"specs/{doc['folder']}", "specs/_boilerplate", "publication/parts.yaml", "publication/template"]
+    return {i: template.git("rev-parse", f"HEAD:{i}") for i in items}
+
+
+def same_tree(a: Path, b: Path) -> bool:
+    files_a = sorted(p.relative_to(a).as_posix() for p in a.rglob("*") if p.is_file())
+    files_b = sorted(p.relative_to(b).as_posix() for p in b.rglob("*") if p.is_file())
+    return files_a == files_b and all(filecmp.cmp(a / f, b / f, shallow=False) for f in files_a)
+
+
+def keep_versions(site: Path, previous: Path, docs: list[dict]) -> list[str]:
+    """Version folders are immutable: copy those of the previous site, and refuse to change them.
+
+    Returns notes on what was kept; raises Immutable if this release would change a version folder.
+    """
+    notes, problems = [], []
+    listed = {(address(d), str(v["version"])) for d in docs for v in versions(d)}
+    for old in sorted(p for p in previous.glob("*/*") if p.is_dir() and template.SEMVER.fullmatch(p.name)):
+        key = (old.parent.name, old.name)
+        new = site / key[0] / key[1]
+        if key not in listed:
+            problems.append(f"{key[0]}/{key[1]}/ is on the site, but parts.yaml no longer lists version {key[1]}")
+            continue
+        made = new / RELEASE
+        if made.is_file() and (old / RELEASE).is_file():
+            # A release of this version from HTML: allowed again only from exactly the same sources.
+            if json.loads(made.read_text(encoding="utf-8"))["sources"] != json.loads((old / RELEASE).read_text(encoding="utf-8"))["sources"]:
+                problems.append(f"{key[0]}/{key[1]}/ is published already; changed sources need a new version number")
+        elif made.is_file():
+            problems.append(f"{key[0]}/{key[1]}/ is published already as PDF; it cannot be replaced by a new web edition")
+        else:
+            for pdf in new.glob("*.pdf") if new.is_dir() else []:
+                if (old / pdf.name).is_file() and not filecmp.cmp(pdf, old / pdf.name, shallow=False):
+                    problems.append(f"{key[0]}/{key[1]}/{pdf.name} differs from the published file")
+        if new.exists() and not same_tree(new, old):
+            notes.append(f"{key[0]}/{key[1]}/ kept as it is on the site")
+        shutil.rmtree(new, ignore_errors=True)
+        shutil.copytree(old, new)
+    if problems:
+        raise Immutable("\n".join(problems))
+    return notes
+
+
+def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | None = None,
+             previous: Path | None = None) -> list[str]:
+    """released: folders whose web edition goes on the site; None = all (a preview).
+
+    Returns notes; raises Immutable if a version folder of the previous site would change.
+    """
     data = template.catalogue()
     docs = data["parts"] + data["companions"]
     write(site / "index.html", rewrite((dist / "index.html").read_text(encoding="utf-8"), "./", docs, released))
@@ -127,29 +216,40 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
             write(site / f"{folder}.html", forward(f"./#{template.anchor(doc)}", data["series"]))
             write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../#{template.anchor(doc)}", data["series"]))
             continue
+        release = web and template.kind(doc) == "release"
         if web:
             source = (dist / f"{folder}.html").read_text(encoding="utf-8")
-            write(here / "draft/index.html", rewrite(source, "../../", docs, released))
-            for _, quoted, bare in REF.findall(source):
-                name = unquote(html.unescape(quoted or bare)).split("#")[0]
-                if name and not re.match(r"\w+:|/|\.\.", name) and not name.endswith(".html") and (dist / name).is_file():
-                    (here / "draft" / name).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(dist / name, here / "draft" / name)
+            where = here / template.folder_name(doc)
+            write(where / "index.html", rewrite(source, "../../", docs, released))
+            copy_resources(source, dist, where)
+            if release:
+                write(where / RELEASE, json.dumps({"document": folder, "version": template.version(doc),
+                                                   "commit": template.git("rev-parse", "HEAD"),
+                                                   "sources": content_id(doc)}, indent=1) + "\n")
         for item in versions(doc):
             pdf, name = item["url"], item["url"].rsplit("/", 1)[1]
-            if pdfs:
-                (here / item["version"]).mkdir(parents=True, exist_ok=True)
-                shutil.copy2(pdfs / name, here / item["version"] / name)
+            folder_v = here / str(item["version"])
+            folder_v.mkdir(parents=True, exist_ok=True)
+            if pdfs and (pdfs / name).is_file():
+                shutil.copy2(pdfs / name, folder_v / name)
                 pdf = name
-            write(here / item["version"] / "index.html", version_page(doc, item, pdf))
+            elif release and str(item["version"]) == template.version(doc) and (dist / f"{folder}.pdf").is_file():
+                shutil.copy2(dist / f"{folder}.pdf", folder_v / name)   # the PDF made from this release
+                pdf = name
+            elif pdfs:
+                raise SystemExit(f"{name} is not in {pdfs}")
+            if not (release and str(item["version"]) == template.version(doc)):
+                write(folder_v / "index.html", version_page(doc, item, pdf))
+        write(here / "latest.js", latest_script(doc))
         write(here / "versions/index.html", history_page(doc, web))
         latest = f"{doc['published']['version']}/" if "published" in doc else "draft/"
-        clause = "draft/" if web else latest
+        clause = template.folder_name(doc) + "/" if web else latest
         write(here / "index.html", forward(latest, template.label(doc), clause))
         # Addresses in use before this structure existed.
         write(site / f"{folder}.html", forward(f"{address(doc)}/", template.label(doc), f"{address(doc)}/{clause}"))
         write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../{address(doc)}/{clause}", template.label(doc)))
     write(site / OLD_PREVIEW / "index.html", forward("../../", data["series"]))
+    return keep_versions(site, previous, docs) if previous else []
 
 
 def check(site: Path) -> list[str]:
@@ -192,6 +292,7 @@ def main() -> int:
     ap.add_argument("site", type=Path, help="new folder for the assembled site")
     ap.add_argument("--pdfs", type=Path, help="folder with the published PDFs")
     ap.add_argument("--only", type=Path, help="file with the released folders (a release); default: all (a preview)")
+    ap.add_argument("--previous", type=Path, help="the site as deployed now; its version folders are kept unchanged")
     args = ap.parse_args()
     site = args.site.resolve()
     if site.exists() and any(site.iterdir()):
@@ -203,7 +304,13 @@ def main() -> int:
         if unknown or not released:
             print(f"--only: unknown or no folders: {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
-    assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve(), released)
+    try:
+        notes = assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve(), released,
+                         args.previous and args.previous.resolve())
+    except Immutable as stop:
+        print(f"Published versions cannot change:\n{stop}", file=sys.stderr)
+        return 1
+    print("\n".join(notes))
     problems = check(site)
     mentions = workspace_mentions(site)
     print("\n".join(problems))

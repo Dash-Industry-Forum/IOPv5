@@ -1,0 +1,338 @@
+"""Tests of the publication architecture (docs/publication/architecture.md). No build, no network.
+
+    python tests/test_publication.py
+
+- versions: each part has its own version line; development candidates are 5.x.y-draft.N;
+- identity: drafts, errata candidates and unconfirmed web editions are marked as not being a
+  DASH-IF publication and are not indexed; a release is not marked;
+- legal notices: both variants of parts.yaml "legal", default the wording of the published PDFs;
+- stable clause links: check_anchors.py finds removed anchors and accepts moved ones;
+- version archives: a release cannot change a version folder that is on the site;
+- separation: the publication tools name no path of the RAG or research material, and the
+  template loads nothing from another server.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "publication" / "tools"))
+import assemble_site  # noqa: E402
+import check_anchors  # noqa: E402
+import check_pdf  # noqa: E402
+import template  # noqa: E402
+
+REAL = template.catalogue()
+
+
+def doc(data: dict, folder: str) -> dict:
+    return next(d for d in data["parts"] + data["companions"] if d["folder"] == folder)
+
+
+class Catalogue:
+    """Use a changed copy of parts.yaml inside a with block."""
+
+    def __init__(self, change=None):
+        self.data = copy.deepcopy(REAL)
+        if change:
+            change(self.data)
+
+    def __enter__(self):
+        self.saved = template.catalogue
+        template.catalogue = lambda: self.data
+        return self.data
+
+    def __exit__(self, *_):
+        template.catalogue = self.saved
+
+
+def set_part7(**fields):
+    def change(data):
+        doc(data, "part07-video").update(fields)
+    return change
+
+
+class Versions(unittest.TestCase):
+    def test_draft_of_a_part_never_published(self):
+        for d in REAL["parts"]:
+            if "published" not in d:
+                revision = template.bs_metadata(d["folder"])["Revision"][0]
+                self.assertRegex(revision, r"^0\.\d+$", d["folder"])
+                self.assertEqual(template.version(d), f"5.0.0-draft.{int(revision.split('.')[1])}")
+                self.assertEqual(template.kind(d), "candidate")
+
+    def test_web_edition_keeps_the_published_version(self):
+        part7 = doc(REAL, "part07-video")
+        self.assertEqual(template.version(part7), str(part7["published"]["version"]))
+        self.assertEqual(template.kind(part7), "web-edition")
+        self.assertEqual(template.canonical(REAL, part7), "https://dashif.org/IOPv5/part-7/draft/")
+
+    def test_errata_candidate(self):
+        with Catalogue(set_part7(version="5.1.1-draft.1", status="Working Draft")) as data:
+            part7 = doc(data, "part07-video")
+            self.assertEqual(template.kind(part7), "candidate")
+            self.assertEqual(template.identity(data, part7, "2026-12-25"), "DASH-IF IOP-7 V5.1.1-draft.1 (2026-12-25)")
+
+    def test_release(self):
+        with Catalogue(set_part7(status="Published")) as data:
+            part7 = doc(data, "part07-video")
+            self.assertEqual(template.kind(part7), "release")
+            self.assertEqual(template.canonical(data, part7), "https://dashif.org/IOPv5/part-7/5.1.0/")
+
+    def test_every_version_is_semver(self):
+        for d in REAL["parts"]:
+            for item in template.versions(d):
+                self.assertRegex(str(item["version"]), template.SEMVER)
+            self.assertRegex(template.version(d), template.SEMVER)
+
+    def test_base_address(self):
+        self.assertEqual(REAL["site"], "https://dashif.org/IOPv5/")
+        for d in REAL["parts"]:
+            self.assertEqual(template.permanent(REAL, d), f"https://dashif.org/IOPv5/part-{d['number']}/")
+
+
+class Identity(unittest.TestCase):
+    MARK = "not a DASH-IF publication"
+
+    def header(self, change=None) -> str:
+        with Catalogue(change):
+            return template.header("part07-video")
+
+    def test_candidate_is_marked_and_not_indexed(self):
+        page = self.header(set_part7(version="5.1.1-draft.1", status="Working Draft"))
+        self.assertIn("Development candidate — not a DASH-IF publication", page)
+        self.assertIn('name="robots" content="noindex, nofollow"', page)
+        self.assertRegex(page, r'@bottom-left \{ content: "Development candidate')   # the foot of every printed page
+        self.assertIn('name="iop-kind" content="candidate"', page)
+
+    def test_draft_part_is_marked(self):
+        with Catalogue():
+            page = template.header("part02-core-cmaf")
+        self.assertIn("Development candidate — not a DASH-IF publication", page)
+        self.assertIn("noindex", page)
+
+    def test_web_edition_is_marked(self):
+        page = self.header()
+        self.assertIn(self.MARK, page)
+        self.assertIn("noindex", page)
+
+    def test_release_is_not_marked(self):
+        page = self.header(set_part7(status="Published"))
+        self.assertNotIn(self.MARK, page)
+        self.assertNotIn("noindex", page)
+        self.assertNotRegex(page, r'@bottom-left \{ content: "[^"]')
+        self.assertIn('src="../latest.js"', page)              # says so when a newer version exists
+
+    def test_one_font_stack(self):
+        css = (template.TEMPLATE / "iop.css").read_text(encoding="utf-8")
+        self.assertIn(f"--iop-font: {template.FONT};", css)
+        self.assertIn(template.FONT, template.landing([]))
+        self.assertIn(template.FONT, assemble_site.STYLE)
+
+    def test_pdf_facts_are_read_in_either_attribute_order(self):
+        page = ('<title>T  x</title><meta content="DASH-IF IOP-7 V5.1.0 (2026-11)" name="iop-identity">'
+                '<meta name="iop-status" content="Published">')
+        self.assertEqual(check_pdf.facts(page), {"identity": "DASH-IF IOP-7 V5.1.0 (2026-11)", "status": "Published", "title": "T x"})
+
+
+class Legal(unittest.TestCase):
+    SHARED = (template.BOILERPLATE / "ipr.inc.md").read_text(encoding="utf-8")
+
+    def test_default_is_the_published_wording(self):
+        self.assertEqual(template.legal(REAL), {"ipr_address": "published", "cover_notice": "published"})
+        part7, part6, part2 = (doc(REAL, f) for f in ("part07-video", "part06-content-protection", "part02-core-cmaf"))
+        self.assertEqual(template.ipr_address(REAL, part7), "http://dashif.org/")
+        self.assertEqual(template.ipr_address(REAL, part6), "https://www.dashif.org/")
+        self.assertIsNone(template.ipr_address(REAL, part2))
+        text = template.ipr(self.SHARED, "http://dashif.org/")
+        self.assertIn("IPR Policy can be obtained at [http://dashif.org/](http://dashif.org/)", text)
+        self.assertEqual(len(text.split("https://www.dashif.org/")), len(self.SHARED.split("https://www.dashif.org/")) - 2)
+
+    def test_cover_notice_of_the_published_pdf(self):
+        notice = template.cover_notice(REAL, doc(REAL, "part07-video"))
+        for words in ("3855 SW 153rd Dr.", "Important notice", "http://www.dashif.org/guidelines"):
+            self.assertIn(words, notice)
+        self.assertEqual(template.designation(REAL, doc(REAL, "part07-video")), "TECHNICAL SPECIFICATION")
+        self.assertEqual(template.designation(REAL, doc(REAL, "part10-events")), "")
+        self.assertEqual(template.cover_notice(REAL, doc(REAL, "part02-core-cmaf")), "")
+        self.assertEqual(template.designation(REAL, doc(REAL, "part02-core-cmaf")), "")
+
+    def test_other_variant(self):
+        with Catalogue(lambda d: d.update(legal={"ipr_address": "harmonised", "cover_notice": "none"})) as data:
+            part7 = doc(data, "part07-video")
+            self.assertIsNone(template.ipr_address(data, part7))
+            self.assertEqual(template.cover_notice(data, part7), "")
+            self.assertEqual(template.designation(data, part7), "")
+            self.assertEqual(template.ipr(self.SHARED, None).count("https://www.dashif.org/"), self.SHARED.count("https://www.dashif.org/"))
+
+    def test_unknown_variant_is_refused(self):
+        with self.assertRaises(ValueError):
+            template.legal({"legal": {"ipr_address": "something else"}})
+
+
+class Anchors(unittest.TestCase):
+    OLD = '<h2 id="scope">S</h2><h3 id="hdr">H</h3><dfn id="term-x">x</dfn><table id="tab-1"></table><h3 id="ref-for-x">r</h3>'
+
+    def test_stable_anchors_only(self):
+        self.assertEqual(check_anchors.anchors(self.OLD), {"scope", "hdr", "term-x", "tab-1"})
+
+    def test_removed_anchor_is_found(self):
+        new = '<h2 id="scope">S</h2><h3 id="hdr-new">H</h3><dfn id="term-x">x</dfn><table id="tab-1"></table>'
+        self.assertEqual(check_anchors.removed(check_anchors.anchors(self.OLD), new, {}), (["hdr"], []))
+
+    def test_moved_or_kept_anchor_is_accepted(self):
+        new = '<h2 id="scope">S</h2><h3 id="hdr-new">H</h3><dfn id="term-x">x</dfn><table id="tab-1"></table>'
+        self.assertEqual(check_anchors.removed(check_anchors.anchors(self.OLD), new, {"hdr": "hdr-new"}), ([], []))
+        kept = new + '<span id="hdr"></span>'
+        self.assertEqual(check_anchors.removed(check_anchors.anchors(self.OLD), kept, {}), ([], []))
+
+    def test_move_to_nowhere_is_found(self):
+        new = '<h2 id="scope">S</h2><dfn id="term-x">x</dfn><table id="tab-1"></table>'
+        self.assertEqual(check_anchors.removed(check_anchors.anchors(self.OLD), new, {"hdr": "gone"}), ([], ["hdr -> gone"]))
+
+    def test_baselines_exist_for_published_parts(self):
+        for d in REAL["parts"]:
+            baseline = check_anchors.BASELINES / f"{d['folder']}.txt"
+            self.assertEqual(baseline.is_file(), "published" in d, d["folder"])
+
+    def test_moved_map_is_written_into_the_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            saved = template.PUBLICATION
+            (Path(folder) / "anchors").mkdir()
+            (Path(folder) / "anchors" / "moved.yaml").write_text("part07-video: {old-id: new-id}\n", encoding="utf-8")
+            template.PUBLICATION = Path(folder)
+            try:
+                self.assertEqual(template.moved_anchors("part07-video"), {"old-id": "new-id"})
+            finally:
+                template.PUBLICATION = saved
+
+
+class Archive(unittest.TestCase):
+    """assemble_site.py with --previous: version folders never change."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.dist = self.tmp / "dist"
+        self.dist.mkdir()
+        (self.dist / "index.html").write_text(template.landing(["part07-video"], "Not released yet", release=True), encoding="utf-8")
+        shutil.copy2(template.TEMPLATE / template.LOGO, self.dist / template.LOGO)
+        (self.dist / "part07-video.html").write_text('<meta content="x" name="iop-identity"><h2 id="scope">Part 7</h2>', encoding="utf-8")
+        self.released = {"part07-video"}
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def pdfs(self, name: str, changed: str = "") -> Path:
+        folder = self.tmp / name
+        folder.mkdir()
+        for d in REAL["parts"]:
+            for item in template.versions(d):
+                file = item["url"].rsplit("/", 1)[1]
+                (folder / file).write_bytes(f"PDF {file}{changed if file.startswith('DASH-IF-IOP-Part-7') else ''}".encode())
+        return folder
+
+    def site(self, name: str, pdfs: Path | None = None, previous: Path | None = None) -> Path:
+        out = self.tmp / name
+        assemble_site.assemble(self.dist, out, pdfs, self.released, previous)
+        return out
+
+    def test_unchanged_release_keeps_the_archive(self):
+        pdfs = self.pdfs("pdfs")
+        first = self.site("first", pdfs)
+        second = self.site("second", pdfs, previous=first)
+        for folder in [p for p in first.glob("*/*") if template.SEMVER.fullmatch(p.name)]:
+            self.assertTrue(assemble_site.same_tree(folder, second / folder.relative_to(first)), folder)
+        self.assertEqual(assemble_site.check(second), [])
+
+    def test_version_page_does_not_name_the_latest_version(self):
+        first = self.site("first", self.pdfs("pdfs"))
+        old = (first / "part-7/5.0.0/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("5.1.0", old)                        # the notice comes from latest.js
+        self.assertIn('"5.1.0"', (first / "part-7/latest.js").read_text(encoding="utf-8"))
+
+    def test_changed_pdf_is_refused(self):
+        first = self.site("first", self.pdfs("pdfs"))
+        with self.assertRaises(assemble_site.Immutable):
+            self.site("second", self.pdfs("pdfs2", changed=" changed"), previous=first)
+
+    def test_version_missing_from_the_catalogue_is_refused(self):
+        first = self.site("first", self.pdfs("pdfs"))
+        shutil.copytree(first / "part-7/5.1.0", first / "part-7/5.9.9")
+        with self.assertRaises(assemble_site.Immutable):
+            self.site("second", self.pdfs("pdfs2"), previous=first)
+
+    def test_release_goes_to_its_version_folder(self):
+        with Catalogue(set_part7(status="Published")):
+            first = self.site("first")
+            self.assertFalse((first / "part-7/draft").exists())
+            self.assertIn("iop-identity", (first / "part-7/5.1.0/index.html").read_text(encoding="utf-8"))
+            made = json.loads((first / "part-7/5.1.0/release.json").read_text(encoding="utf-8"))
+            self.assertEqual(made["version"], "5.1.0")
+            # The same sources again: allowed, and the folder stays as it was.
+            self.site("second", previous=first)
+            # Other sources for the same version: refused.
+            made["sources"]["specs/part07-video"] = "0" * 40
+            (first / "part-7/5.1.0/release.json").write_text(json.dumps(made), encoding="utf-8")
+            with self.assertRaises(assemble_site.Immutable):
+                self.site("third", previous=first)
+
+    def test_web_edition_over_a_pdf_version_is_refused(self):
+        first = self.site("first", self.pdfs("pdfs"))
+        with Catalogue(set_part7(status="Published")):
+            with self.assertRaises(assemble_site.Immutable):
+                self.site("second", previous=first)
+
+
+class Separation(unittest.TestCase):
+    PATHS = re.compile(r"""["'](?:\./)?(?:rag|archive|research|dist-validation|rag-authoring-starter)[/\\]|_assets""")
+
+    def test_tools_name_no_rag_or_research_path(self):
+        found = []
+        for py in sorted((ROOT / "publication" / "tools").glob("*.py")):
+            if py.name == "check_independence.py":                 # the check names what it forbids
+                continue
+            for n, line in enumerate(py.read_text(encoding="utf-8").splitlines(), 1):
+                if self.PATHS.search(line):
+                    found.append(f"{py.name}:{n}: {line.strip()}")
+        self.assertEqual(found, [])
+
+    def test_sources_include_nothing_from_rag(self):
+        include = re.compile(r"""^\s*path\s*:\s*\S*(?:rag|archive)/|<pre\s+class=include[^>]*\b(?:rag|archive)/""", re.M | re.I)
+        found = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "specs").rglob("*"))
+                 if p.suffix in (".bs", ".md") and include.search(p.read_text(encoding="utf-8", errors="replace"))]
+        self.assertEqual(found, [])
+
+    def test_template_loads_nothing_from_another_server(self):
+        for path in (template.TEMPLATE / "iop.js", template.TEMPLATE / "iop.css", ROOT / "publication/tools/template.py"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?:import\(|src=|url\()\s*['\"]?https?://", path.name)
+        self.assertNotIn("cdn.", template.MERMAID)
+
+    def test_independence_check_knows_what_is_forbidden(self):
+        import check_independence as ci
+        out = ROOT / "scratch-out"
+        self.assertFalse(ci.forbidden(str(ROOT / "specs/part07-video/part07-video.bs"), out))
+        self.assertFalse(ci.forbidden(str(ROOT / "publication/parts.yaml"), out))
+        self.assertFalse(ci.forbidden(str(out / "part07-video.html"), out))
+        for path in ("rag/reports/x.md", "archive/x.pdf", "dist-validation/x", "docs/editor-candidate/x.md", "tools/x.py"):
+            self.assertTrue(ci.forbidden(str(ROOT / path), out), path)
+        self.assertTrue(ci.forbidden(str(ROOT.parent / "_assets" / "iopv5" / "x.pdf"), out))
+
+    def test_vendored_files_match_their_checksums(self):
+        sums = (template.VENDOR / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+        listed = dict(reversed(line.split("  ")) for line in sums if line.strip())
+        self.assertIn(template.MERMAID, listed)
+        for name, digest in listed.items():
+            self.assertEqual(hashlib.sha256((template.VENDOR / name).read_bytes()).hexdigest(), digest, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

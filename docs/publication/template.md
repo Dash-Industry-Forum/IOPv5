@@ -20,6 +20,10 @@ Without `--template` the build is the same as before. With it, the parts marked 
 | `publication/tools/template.py` | Makes the cover, navigation and home page |
 | `publication/template/iop.js` | Contents panel: collapse, change the width, remember both |
 | `publication/tools/make_pdf.py` | Makes the PDF with Chrome, with page numbers in the contents list |
+| `publication/tools/check_pdf.py` | Checks that a PDF shows the same title, identity, version, status, date and marking as its page |
+| `publication/tools/check_anchors.py` | Checks that a candidate keeps the anchors of the latest published version |
+| `publication/template/vendor/` | Mermaid 10.9.3 (MIT), stored in the repository with its licence and checksums |
+| `specs/_boilerplate/cover-notice.html` | The designation and notice of the published PDFs, word for word |
 
 The template does not change any file in `specs/`.
 
@@ -34,6 +38,19 @@ The template does not change any file in `specs/`.
 - **PDF:** A4 cover page, contents list with page numbers, bookmarks, running header with document number, version, status and date. Tables with seven or more columns are printed on landscape pages. `make_pdf.py` stops if Chrome had to scale the pages down because something is wider than the page.
 - **Links between parts:** the sources write them as `https://dashif.org/Guidelines/iop-v5/<folder>.html#clause`, an address that does not exist. The template build turns them into links to the neighbouring file, `assemble_site.py` into site addresses, and `make_pdf.py` into the permanent address `https://dashif.org/IOPv5/part-N/#clause` (the `site` line of `parts.yaml`). Authors keep writing the old form until the sources are changed in one step.
 - **Canonical address:** the permanent address of the draft, `https://dashif.org/IOPv5/part-N/draft/`, in place of the `URL` line of the `.bs` file.
+- **Development candidates and releases:** every build that is not a release (drafts, errata candidates, versions under review, unconfirmed web editions) has a banner at the top of the page, a line in the cover status box and, in the PDF, a line in the foot of every page: "Development candidate — not a DASH-IF publication" (or "Unconfirmed web edition — not a DASH-IF publication; the published PDF is the specification"). It also carries `noindex`. A release (status Published, version of the latest published version) has none of this, and its canonical address is the version folder. See [architecture](architecture.md), "Status and version".
+- **Identity in the page:** `<meta name="iop-identity">`, `iop-version`, `iop-status`, `iop-date`, `iop-kind` and `iop-canonical` give the identity of the build to tools; `check_pdf.py` compares them with the PDF.
+- **Legal notices:** the IPR, foreword and modal-verb text comes only from `specs/_boilerplate/ipr.inc.md`; the cover notice only from `specs/_boilerplate/cover-notice.html`. Nothing is written in the template. `legal` in `parts.yaml` selects one of two variants for the two open questions P-06 and P-07:
+
+  | Setting | `published` (default) | other value |
+  |---|---|---|
+  | `ipr_address` | A web edition prints the IPR policy address of its published PDF (`ipr` of the version in `parts.yaml`: `http://dashif.org/` for Parts 1, 5, 7, 8, 9, 10; `https://www.dashif.org/` for Part 6). Drafts print the address of the shared text | `harmonised`: every document prints the address of the shared text, `https://www.dashif.org/` |
+  | `cover_notice` | A web edition shows the designation of its PDF on the cover ("TECHNICAL SPECIFICATION"; not found in the text of the Part 10 PDF, so not shown there), and the postal address and the "Important notice" after the cover; in print they are on page 2, as in the published PDFs. Drafts show none | `none`: no document shows them |
+
+  Only the address in the sentence "… IPR Policy can be obtained at …" changes; the build stops if that sentence is not found.
+- **Typography:** one font stack, `Arial, Helvetica, "Liberation Sans", sans-serif`, for the page, the PDF, the home page and the version pages; code in `Consolas, "Liberation Mono", Menlo, monospace`. Heading sizes on screen 1.5, 1.25, 1.1 and 1 em, in print 14, 12, 11 and 10 pt; body 10 pt in print; tables 8.5 pt in print; code 8 pt in print.
+- **Generated reference list:** titled "Normative References" and "Informative References", as in clause 2 of the published parts (Bikeshed writes "Non-Normative References"; the build renames it, the anchor `#informative` stays).
+- **Diagrams:** Mermaid is a file next to the page (`mermaid-10.9.3.min.js`, copied by the build only where a page has a diagram). Pages and PDFs need no network.
 - **No formula script:** MathJax is gone. No part contains formulas, and it could mistake `$Number$` for one.
 
 ## Style rules
@@ -71,9 +88,13 @@ One part at a time:
 - Clause order (findings of campaign 10, `docs/editor-candidate/c10/publication-review.md`): Part 4 has Change History as clause 5 between two clauses both called "Live Services"; Part 12 has no References clause; Parts 2, 3 and 11 have "Open Issues and Work Items" as a numbered clause; Part 13, a companion, has no Scope, References or Terms clause.
 - Paths of the authoring workspace (`rag/...`) in the visible text of Parts 4, 12 and 13. A release of these parts stops until they are gone.
 
+## HTML and PDF from one source
+
+There is one source and one build. `build_all.py --template` turns the Bikeshed source into the HTML page; `make_pdf.py` prints exactly that page with Chrome (after turning links to other parts into permanent addresses and adding page numbers to the contents list). It reads nothing else, so HTML and PDF cannot come from different sources. `check_pdf.py`, which `make_pdf.py` runs after each PDF and `build.yml` runs over the whole build, fails unless the PDF shows the same title, identity line, version, status and date as the page, and the "not a DASH-IF publication" mark exactly when the page has it.
+
 ## Known limits
 
-- Mermaid 10.9.3 comes from a public server (CDN), so flow charts are missing offline. It should be stored in the repository before the first release. The logo already is.
 - Tall flow charts have small text in print and on phones. Redrawing them left to right would help.
 - `make_pdf.py` was tested on Windows with Chrome, not on Linux. Landscape pages for wide tables need Chrome 85 or later (CSS named pages).
-- The generated reference lists at the end are titled "Normative References" and "Non-Normative References" by Bikeshed, while clause 2 of the published parts says "Normative references" and "Informative references".
+- The generated reference lists repeat clause 2 (publication-review PR-12): the duplication remains; only the title was aligned.
+- Mermaid's browser build bundles libraries with their own licences; see `publication/template/vendor/README.md`.

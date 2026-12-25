@@ -1,7 +1,7 @@
 """Rehearse a release on the local disk, as release-site.yml would make it. Nothing is published.
 
     python publication/tools/release_dry_run.py OUT --approve part07-video [--approve FOLDER ...]
-                                                [--pdfs FOLDER] [--no-pdf]
+                                                [--pdfs FOLDER] [--no-pdf] [--previous SITE]
 
 The named documents are treated as approved with their present content, together with the
 shared items (specs/_boilerplate, publication/parts.yaml); publication/approvals.yaml is not
@@ -10,11 +10,15 @@ read or changed. Then, in OUT:
 1. released.txt from the same decision as check_approvals.py;
 2. dist/: the released documents built with the template, and their PDFs (unless --no-pdf);
 3. site/: the assembled site, with the published PDFs from FOLDER (each checked against its
-   SHA-256 in parts.yaml) or, without --pdfs, with links to their present addresses;
+   SHA-256 in parts.yaml) or, without --pdfs, with links to their present addresses. With
+   --previous SITE (the site as deployed now, for example the site/ of an earlier rehearsal or
+   the unpacked rollback point of the last release) every version folder of SITE is kept
+   unchanged, and the rehearsal stops if the release would change one (assemble_site.py);
 4. SHA256SUMS: the checksum list, as the run attaches it for the reviewer;
 5. a rollback point made from SHA256SUMS and the site, packed and unpacked again with
    restore_site.py, as docs/publication/rollback.md describes after a release.
 
+Each PDF is checked against the page it was made from (check_pdf.py, inside make_pdf.py).
 The rehearsal fails if a document other than the approved ones is shown as a web edition,
 if the home page shows data of an unreleased draft, if a link is broken, if a page shows a
 path of the authoring workspace, or if the rollback point does not give back the same site.
@@ -56,6 +60,7 @@ def main() -> int:
     ap.add_argument("--approve", action="append", required=True, metavar="FOLDER", help="specs/ folder to treat as approved")
     ap.add_argument("--pdfs", type=Path, help="folder with the published PDFs under their original names")
     ap.add_argument("--no-pdf", action="store_true", help="do not make PDFs of the released documents")
+    ap.add_argument("--previous", type=Path, help="the site as deployed now; its version folders must not change")
     args = ap.parse_args()
     out = args.out.resolve()
     if out.exists() and any(out.iterdir()):
@@ -105,14 +110,21 @@ def main() -> int:
             print("Published PDFs missing or changed: " + ", ".join(bad), file=sys.stderr)
             return 1
     run(str(TOOLS / "assemble_site.py"), str(dist), str(site), "--only", str(released_file),
-        *(["--pdfs", str(args.pdfs.resolve())] if args.pdfs else []))
+        *(["--pdfs", str(args.pdfs.resolve())] if args.pdfs else []),
+        *(["--previous", str(args.previous.resolve())] if args.previous else []))
 
     # 4. Nothing unreleased on the site.
     problems = []
-    drafts = sorted(p.parent.name for p in site.glob("*/draft"))
-    expected = sorted(template.address(template.document(f)) for f in folders)
-    if drafts != expected:
-        problems.append(f"web editions on the site: {drafts}; approved: {expected}")
+    # A web edition is a page made from the template (it has the meta iop-identity), at draft/ or,
+    # for a release, at its version folder. Version folders kept from --previous are not new.
+    kept = {p.relative_to(args.previous.resolve()).as_posix() for p in args.previous.resolve().glob("*/*")} if args.previous else set()
+    shown = sorted(p.parent.relative_to(site).as_posix() for p in site.glob("*/*/index.html")
+                   if 'name="iop-identity"' in p.read_text(encoding="utf-8") and p.parent.relative_to(site).as_posix() not in kept)
+    expected = sorted(f"{template.address(template.document(f))}/{template.folder_name(template.document(f))}"
+                      for f in folders)
+    expected = [e for e in expected if e not in kept]
+    if shown != expected:
+        problems.append(f"web editions on the site: {shown}; approved: {expected}")
     home = (site / "index.html").read_text(encoding="utf-8")
     for doc in docs:
         if doc["folder"] not in folders and "published" not in doc:

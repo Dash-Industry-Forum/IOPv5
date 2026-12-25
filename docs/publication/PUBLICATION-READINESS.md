@@ -1,0 +1,84 @@
+# Publication readiness
+
+State of the permanent IOP v5 publication at `https://dashif.org/IOPv5/`, after campaign 11 (branch `campaign11/publication`, from c76865f). Nothing here is deployed: no workflow was started, nothing was pushed. The evidence of the build is in `docs/editor-candidate/c11/publication-report.md`.
+
+Editor decision of 2026-12-25, recorded in [architecture](architecture.md): the permanent base address is `https://dashif.org/IOPv5/`, and each part is versioned on its own (P-01; P-02 as far as independent versioning goes).
+
+Status words: **done, tested** (implemented, and a test or check in CI fails if it breaks); **prepared** (implemented and rehearsed locally, but it takes effect only with a release); **blocked by** (waits for the named decision; no text was invented).
+
+## Checklist
+
+| # | Requirement | Status | How it is met | Test or check |
+|---|---|---|---|---|
+| 1 | Base address `https://dashif.org/IOPv5/` everywhere | Done, tested | `site` in `parts.yaml` is the only place; canonical addresses (`/part-N/draft/` or `/part-N/<version>/`), links between parts in the PDFs, links from PDFs to versions and to the published PDFs (`/part-N/<version>/`), and the version pages derive from it. The built HTML and PDFs contain no other base of this site and no `Guidelines/iop-v5` address (searched in the campaign 11 build). `https://dashif.org/guidelines/iop-v5/` remains, as the DASH-IF website page, in the home page footer only | `tests/test_publication.py` `Versions.test_base_address`; search of the build (report) |
+| 2 | Independent versioning per part | Done, tested | Each part has its own version line. Published: `5.x.y`. Development candidates: `5.x.y-draft.N`; Parts 2, 3, 4, 11 and 12 show `5.0.0-draft.N` with N from their `Revision` 0.N; an errata candidate sets `version` in `parts.yaml`. Addresses: `/IOPv5/part-N/` (latest published), `/IOPv5/part-N/<version>/` (immutable archive), `/IOPv5/part-N/draft/` (development candidate), `/IOPv5/part-N/versions/` (archive index). The catalogue (`published`, `earlier`) drives the cover, the home page, the version pages and the archive index. Earlier published PDFs keep their present addresses; the old site addresses forward with the `#clause` | `test_publication.py` `Versions`, `Archive`; `release_dry_run.py` |
+| 3 | Consistent document identity | Done, tested; two legal questions **blocked by P-06, P-07**; series name and two titles **blocked by P-03, P-04** | Cover: series, part, title, identity line, version, status with its explanation, date, editors, feedback, publisher, source commit. One font stack and one set of heading, table and code sizes for HTML, print, home and version pages. Legal text only from `specs/_boilerplate/` (IPR, foreword, modal verbs; and `cover-notice.html`, the notice of the published PDFs word for word). `legal` in `parts.yaml` switches between the two variants; the default is the wording of the published PDFs | `test_publication.py` `Identity`, `Legal` |
+| 4 | HTML and PDF from the same Bikeshed source | Done, tested | `make_pdf.py` prints the built HTML page itself; nothing else is read. `check_pdf.py` (run by `make_pdf.py` after each PDF, and by `build.yml`) compares title, identity line, version, status, date and the "not a DASH-IF publication" mark | `check_pdf.py`: 13 of 13 in the campaign 11 build |
+| 5 | Published editions distinct from development candidates | Done, tested | Drafts, errata candidates, versions under review: "Development candidate — not a DASH-IF publication"; unconfirmed web editions: "Unconfirmed web edition — not a DASH-IF publication; the published PDF is the specification". Banner on the page, line in the cover status box, line in the foot of every PDF page, `noindex, nofollow`, status pill. A release (status Published) has none of them; its folder is `/part-N/<version>/`. The home page lists "Published specifications" and "Development candidates" separately | `test_publication.py` `Identity`; `check_pdf.py` |
+| 6 | Stable clause links and version archives | Done, tested; **prepared** in `release-site.yml` | `check_anchors.py` compares a candidate with the anchors of the latest published version (`publication/anchors/<folder>.txt`, 7 published parts) and lists removed anchors; each needs the old id kept or an entry in `publication/anchors/moved.yaml`, which the page follows. `assemble_site.py --previous` keeps every version folder of the deployed site byte for byte and refuses to change one. Still to do before the second release: `release-site.yml` must download the latest rollback point and pass it as `--previous` (the first release has no earlier version folders) | `test_publication.py` `Anchors`, `Archive`; `check_anchors.py` in `build.yml` and `release-site.yml` |
+| 7 | Separation from RAG and research material | Done, tested | Boundary documented in [architecture](architecture.md): the build reads only `specs/` and `publication/` (and Git). `check_independence.py` records every file opened by the build, Bikeshed included; static checks in `test_publication.py`; `assemble_site.py` stops a release whose pages show a `rag/` path. PR #130's `test_build_independence.py` is not on this branch; it complements these checks | `check_independence.py` (13 of 13 documents in campaign 11; Parts 2 and 7 in `build.yml`); `test_publication.py` `Separation` |
+| 8 | Remaining blockers of `c10/publication-review.md` | See below | Mermaid is stored in the repository (PR-18, fixed); the generated reference list is titled "Informative References" (PR-12, title fixed; duplication remains). The others need a decision or a change of a part | — |
+
+## Open items that block the first release
+
+| Item | Kind | Blocked by | What is ready |
+|---|---|---|---|
+| IPR policy address in the legal notice (PR-15) | Legal | P-06, DASH-IF | Both variants; default: the address of each published PDF |
+| Designation, postal address and "Important notice" on web editions and new versions (PR-14) | Legal | P-07, DASH-IF | Both variants; default: as in each published PDF, on web editions only. The designation was not found in the text of the Part 10 PDF and is not shown there (to be verified on the PDF itself) |
+| Series name (PR-05) | Publication | P-03 | One value in `parts.yaml` |
+| Titles of Parts 5 and 6 (PR-06, PR-23) | Publication | P-04 | Catalogue titles |
+| Repository protection: branch rule, administrator bypass, second reviewer (`safety.md`) | Process | P-11 | `release-site.yml` gate checks what the API shows |
+| Who approves and who deploys; which drafts may be public | Process | Architecture decisions 3 and 4 | `approvals.yaml` and `check_approvals.py` |
+| `rag/` paths in the visible text of Parts 4, 12 and 13 (PR-08) | Source change | Part streams | `assemble_site.py` stops their release |
+| Clause order of Parts 4 and 12, numbered "Open Issues" clauses of Parts 2, 3, 11 (PR-07, PR-09, PR-10) | Source change | Part streams, P-09 | — |
+| Licence notice of the libraries bundled in Mermaid's browser build | Legal | DASH-IF confirmation | MIT licence of Mermaid and the list in `publication/template/vendor/README.md` |
+| `release-site.yml` has never run (it runs only from `main`) | Process | Merge to `main` (approval) | `release_dry_run.py` rehearses it; `test_release_gate.py` tests its gate |
+| Old layout still built in CI (PR-16, PR-17) | Publication | P-08 | Retire it after P-03 and P-04 |
+
+Not blocking: PR-13 (reference keys differ between parts), PR-19 (code values may break inside a token in narrow columns), PR-11 (status of the companion, P-10).
+
+## First release: step by step
+
+The first release replaces the August 2026 preview at `https://dashif.org/IOPv5/` with the permanent site. Each step names who does it. Nothing happens without the approvals of steps 1 to 3.
+
+**Approvals (before anything is merged)**
+
+1. The editor takes the open publication decisions P-03, P-04 and P-08, and DASH-IF answers P-06 and P-07. If DASH-IF chooses the other variant, change `legal` in `parts.yaml`; nothing else changes.
+2. The repository settings of `safety.md` are made (P-11): environment `github-pages` with two required reviewers, "Prevent self-review", no administrator bypass, deployment from `main` only. Release starter and approvers are named.
+3. DASH-IF decides which documents the first release contains: for example the web editions of the published parts whose editors confirm them (status `Published` or `Unconfirmed Web Edition`), and the drafts it agrees to show.
+
+**Preparation (pull requests to `main`, after the approval to merge)**
+
+4. The integration branch is merged into `main` through a pull request whose `build` check passed on its final head.
+5. The confirmed parts get their status in `parts.yaml`. The entries of `approvals.yaml` are added with the ids of `check_approvals.py --list`, for each released document and for `specs/_boilerplate` and `publication/parts.yaml`. Merged.
+
+**Dry run**
+
+6. On the head of `main`, with a clean working tree:
+
+   ```bash
+   python publication/tools/fetch_published.py published
+   python publication/tools/release_dry_run.py REHEARSAL --approve <folder> [...] --pdfs published
+   python publication/tools/check_approvals.py      # must name the same documents
+   ```
+
+   The rehearsal builds the documents and their PDFs, checks each PDF against its page, checks the published PDFs against their checksums, assembles the site, checks every link, refuses unreleased content and workspace paths, writes `SHA256SUMS` and proves the rollback point. Reviewers open `REHEARSAL/site/` locally.
+
+**Release**
+
+7. The release starter starts "Release the public site" on `main` with the full commit id and `publish`. The gate checks branch, commit and environment protection.
+8. The release approver (another person) reads the summary and `released.txt`, compares the `checksums` artifact with `REHEARSAL/SHA256SUMS` (same documents; the build date in the covers differs), and approves the deployment.
+
+**Verification**
+
+9. Compare the live site with `SHA256SUMS` (read-only GET requests; the loop is in [release checklist](release-checklist.md), step 10).
+10. Open `/IOPv5/`, `/IOPv5/part-7/`, `/IOPv5/part-7/5.1.0/`, `/IOPv5/part-7/versions/`, a draft (banner and "not a DASH-IF publication" visible), an old address with a clause (`/IOPv5/part07-video.html#scope`) and an old preview address (`/IOPv5/previews/tstockhammer-rag-workflow/part07-video.html`).
+11. Make the rollback point `site-<date>` from `SHA256SUMS` and the site ([rollback](rollback.md)). The release is finished when it exists. Write the anchor baselines of released versions with `check_anchors.py --update`.
+
+**Rollback**
+
+12. If the live site differs from `SHA256SUMS`, shows a document that was not approved, lacks a published version page or PDF, or loses the `#clause` of a forwarding page: start the workflow with `restore` set to the previous rollback point (for the first release: `site-2026-08-13`, the recovery archive of the August preview), with a starter and an approver. Then correct and release again. A published version is never changed in place; a correction is a new PATCH version.
+
+**Before the second release**
+
+13. Change `release-site.yml` so that it downloads the latest rollback point and passes it to `assemble_site.py` as `--previous`, so that version folders are carried over and protected on the live path too. Until then the protection exists in the rehearsal (`release_dry_run.py --previous`).
