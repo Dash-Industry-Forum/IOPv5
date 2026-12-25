@@ -1006,7 +1006,7 @@ The ad content is spliced into the main content following what is documented in 
   <tbody>
     <tr><td><code><b>MPD</b></code><td><td>Provides the requirements for content that is combined between main content and ad content. Any not specified value is identical to what is provided in ISO/IEC 23009-1 ([[!MPEGDASH]], clause 5.3.1).
     <tr><td style="padding-left:2.2em"><code><b>ServiceDescription</b></code><td><td>
-    <tr><td style="padding-left:3.7em"><code><b>Latency</b>@target</code><td>O<td>Target Latency is provided
+    <tr><td style="padding-left:3.7em"><code><b>Latency</b>@target</code><td>0<td>Target Latency is provided
     <tr><td style="padding-left:2.2em"><code>@profiles</code><td>M<td>Set to <code>"urn:mpeg:dash:profile:cmaf-extended:2019"</code> or <code>"urn:mpeg:dash:profile:cmaf:2019"</code><br>
       The proxy can change to <code>"urn:mpeg:dash:profile:cmaf-extended:2019"</code> if it cannot exactly condition the ads to the Period durations.
     <tr><td style="padding-left:2.2em"><code>@minimumUpdatePeriod</code><td><td>Is adjusted accordingly to the operation. For details see clause [[#ad-if5-mpd-proxy-guidelines]].
@@ -1245,7 +1245,7 @@ Change History</h2>
     <tr><td>2021-11-30<td>5.0.0<td>Version published as part 5 v5.0.0
     <tr><td>(candidate)<td>5.0.1-draft.1<td>Editorial corrections, no change to any requirement (candidate, not approved):
       <ul>
-        <li>Table 5: <code>@availabilityTimeOffset</code> shown under <b>BaseURL</b>; broken references (“clause 0”, field error text) replaced by a link to 5.7.3; “remote slate content Period” in the ad content Period and “Ad content Period” in the last main content Period corrected; <b>AssetIdentifier</b>; “O” for optional at <code>Latency@target</code>,
+        <li>Table 5: <code>@availabilityTimeOffset</code> shown under <b>BaseURL</b>; broken references (“clause 0”, field error text) replaced by a link to 5.7.3; “remote slate content Period” in the ad content Period and “Ad content Period” in the last main content Period corrected; <b>AssetIdentifier</b>,
         <li>field error text in Table 1 removed; “clause 0” in 5.7.1 linked to 5.7.3,
         <li>figure and table numbers in 5.1.2 and 5.5.2; ISO/IEC 23009-1 in 5.2; <code>@minimumUpdatePeriod</code> in 5.4,
         <li>reference data: ISO/IEC 13818-1, EIDR, ANSI, SMPTE name
