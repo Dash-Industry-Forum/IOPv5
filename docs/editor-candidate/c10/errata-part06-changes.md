@@ -25,3 +25,16 @@ Branch maintenance/part06-5.1.1-candidate, based on 87e50e9. Each row is an edit
 | E-P6-19 | 10, example | XML not well-formed (missing >) | `value="DRMNAME version"<br>	<dashif:Laurl>` | `value="DRMNAME version"><br>	<dashif:Laurl>` | The start tag of ContentProtection is not closed. | Part 6 defect 11. |
 | E-P6-20 | 11.2 | spelling | `Additional contraints for encryption` | `Additional constraints for encryption` | Spelling. | Part 6 defect 12. |
 | E-P6-21 | 11.7 | repeated word | `from the the `KID`` | `from the `KID`` | Repeated word. | Part 6 defect 13. |
+
+## Campaign 12: editor confirmations (candidate 5.1.1-draft.2)
+
+The editor approved the editorial correction items of the five maintenance candidates (Campaign 12,
+Block C), subject to final fidelity and consistency verification, and confirmed the publication date of
+version 5.1.0. Rows E-P6-1 to E-P6-21 are unchanged. Added:
+
+| ID | Location | Kind | Old text | New text | Justification | Source evidence |
+|---|---|---|---|---|---|---|
+| E-P6-22 | `publication/parts.yaml`, Part 6, `published.date` (cover line "Latest published version") | catalogue date | `date: 2025-12-09` | `date: 2025-12-08` | The change history of the document (Annex B) dates the publication of 5.1.0 2025-12-08; the editor confirmed this date (Campaign 12, Block C). The cover designation "(2025-12)" and the PDF are unchanged | Part 6 defect 14; Annex B of the published 5.1.0 PDF |
+
+Metadata of 5.1.1-draft.2: Revision 5.1.1-draft.2 and catalogue status Working Draft on this branch, so the
+cover, title and running header of every page mark the build as a draft; Document Status line; change-history row.

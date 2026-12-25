@@ -28,9 +28,12 @@ parts:
   - {number: 5, folder: part05-ad-insertion, title: "Ad Insertion and Content Replacement", status: Unconfirmed Web Edition, template: true,
      summary: "Server-side and server-guided ad insertion for CMAF content delivered with DASH.",
      published: {version: 5.0.0, date: 2021-11-29, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part5-v5.0.0.pdf", sha256: 9b121f10b4e2ccb5898cd218f693f33d2cfe144f325a2cb89d2418799d7cd7fa}}
-  - {number: 6, folder: part06-content-protection, title: "Content Protection and Security", status: Unconfirmed Web Edition, template: true,
+  # Maintenance candidate 5.1.1-draft.2 of the published 5.1.0 (branch maintenance/part06-5.1.1-candidate). Status and
+  # Revision mark the build as a draft on the cover and on every page. Published date of 5.1.0: 2025-12-08, as in the
+  # change history of the document (editor confirmation, Campaign 12); address and SHA-256 unchanged.
+  - {number: 6, folder: part06-content-protection, title: "Content Protection and Security", status: Working Draft, template: true,
      summary: "Common encryption, key rotation, enhanced clear key and the content protection schema.",
-     published: {version: 5.1.0, date: 2025-12-09, url: "https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf", sha256: a2dd9f0280c926981d21018c52374459da4b2a47aac82b59446930dcd685ba38},
+     published: {version: 5.1.0, date: 2025-12-08, url: "https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf", sha256: a2dd9f0280c926981d21018c52374459da4b2a47aac82b59446930dcd685ba38},
      earlier: [{version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part6-v5.0.0.pdf", sha256: b2b3e95963474329e279412632ee30a8ace1e45827f22fc0e1bd0abcd922a2ca}]}
   - {number: 7, folder: part07-video, title: "Video", status: Unconfirmed Web Edition, template: true,
      summary: "CMAF media profiles and DASH signalling for video.",
