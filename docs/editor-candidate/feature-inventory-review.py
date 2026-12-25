@@ -997,28 +997,18 @@ VERDICTS = {
     'future': 'future enhancement',
 }
 
-# Requirement sentences of Parts 2 to 4 whose text does not name the feature (for example "If used,
-# @value shall be set to 1"), assigned by hand.
-EXTRA_REQ = {
-    'P2-R127': ['missing-content-segments', 'segment-gaps'], 'P2-R162': ['sample-timeline', 'simple-addressing'],
-    'P4-R081': ['playback-rate'], 'P4-R088': ['segment-based-mpd-updates'], 'P4-R101': ['template-variables', 'low-latency-live'],
-    'P4-R170': ['chunked-transfer'], 'P4-R062': ['utc-timing'],
-    'P11-R031': ['base-url-service-location'],
+# Requirement sentences whose text does not name the feature (for example "If used, @value shall be
+# set to 1"), assigned by hand. Prefer the feature_ids column of the Part 12 catalogue; this table is
+# kept for requirements without a Part 12 statement.
+EXTRA_REQ: dict[str, list[str]] = {
+    # Campaign 10: the hand assignments were moved into the feature_ids column of
+    # docs/reconciliation/part12/check-catalogue.csv (rows of the requirements concerned).
 }
 
-# Part 12 statements without a requirement and without feature_ids (the feature-level statements of
-# Parts 5, 7, 8 and 9, and P12-3-XV-02), assigned by hand; proposed as feature_ids to Part 12 (handoff).
-P12_FEATURES = {
-    'P12-3-XV-02': ['indexed-addressing', 'profile-dashif-ondemand'],
-    'P12-5-CLI-01': ['ad-url-parameters', 'period-xlink'], 'P12-5-CLI-02': ['ad-insertion-ssai'], 'P12-5-CLI-03': ['ad-insertion-ssai'],
-    'P12-5-MPD-01': ['mpd-events', 'external-event-schemes'], 'P12-5-MPD-02': ['profile-dashif-ad-content'],
-    'P12-5-MPD-03': ['ad-insertion-ssai'], 'P12-5-MPD-04': ['dash-event-schemes'],
-    'P12-7-MPD-01': ['mime-codecs'], 'P12-7-MPD-02': ['frame-packing', 'hdr-metadata'], 'P12-7-MPD-03': ['cmaf-video-profiles'],
-    'P12-7-MPD-04': ['trick-mode-attributes'], 'P12-7-XV-01': ['cmaf-video-profiles'], 'P12-7-XV-02': ['cmaf-video-profiles'],
-    'P12-8-MPD-01': ['lang', 'audio-channel-configuration'], 'P12-8-MPD-02': ['audio-aac'],
-    'P12-8-MPD-03': ['audio-dolby', 'audio-channel-configuration'], 'P12-8-MPD-04': ['mime-codecs'], 'P12-8-XV-01': ['audio-mpegh'],
-    'P12-9-CLI-01': ['role', 'accessibility'], 'P12-9-MPD-01': ['text-imsc1', 'text-webvtt'], 'P12-9-MPD-02': ['text-cea608'],
-    'P12-9-SEG-01': ['text-imsc1'], 'P12-9-XV-01': ['text-imsc1', 'text-webvtt'], 'P12-9-XV-02': ['text-imsc1'],
+# Part 12 statements whose features are assigned by hand. Prefer the feature_ids column of the Part 12
+# catalogue (the campaign 9 and 10 assignments of Parts 3, 5, 7, 8 and 9 are there).
+P12_FEATURES: dict[str, list[str]] = {
+    # Campaign 10: moved into the feature_ids column of docs/reconciliation/part12/check-catalogue.csv.
 }
 
 
@@ -1322,7 +1312,9 @@ def analyse():
         for row in rows:
             stm.setdefault(row['proposed_statement_id'], (row['proposed_statement_id'], row['coverage'], row['agreement_status']))
             codes.update(row['validator_code'].split())
-        f['_reqs'] = reqs
+        # Inventory order (part, then number), also for requirements bound through feature_ids.
+        order = {rid: i for i, rid in enumerate(req)}
+        f['_reqs'] = reqs = sorted(set(reqs), key=lambda rid: order[rid])
         f['_stm'] = sorted(stm.values(), key=lambda s: sid_key(s[0]))
         f['_codes'] = sorted(codes)
         home = within(parse_ref(f['owner'])) if f['owner'] else set()
