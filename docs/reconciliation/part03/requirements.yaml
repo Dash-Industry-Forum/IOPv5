@@ -811,7 +811,7 @@ requirements:
   rationale: IOP v4.3 3.10.3.6.1; client permission.
 - id: P3-R027
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 350
+  line: 352
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -836,7 +836,7 @@ requirements:
   rationale: IOP v4.3 3.10.4; permission, no check.
 - id: P3-R028
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 360
+  line: 362
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -886,7 +886,7 @@ requirements:
     previous_fingerprint: d4681618cea8
 - id: P3-R029
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 385
+  line: 387
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1064,7 +1064,7 @@ requirements:
     previous_fingerprint: 6628f14237f5
 - id: P3-R035
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 358
+  line: 360
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1092,7 +1092,7 @@ requirements:
   rationale: 'IOP v4.3 3.10.4: all Representations of a Period conform to a live or to an on-demand profile.'
 - id: P3-R036
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 368
+  line: 370
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1128,7 +1128,7 @@ requirements:
     previous_fingerprint: 9723bc1dc922
 - id: P3-R037
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 380
+  line: 382
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1157,7 +1157,7 @@ requirements:
     should not be signalled.'
 - id: P3-R038
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 380
+  line: 382
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content

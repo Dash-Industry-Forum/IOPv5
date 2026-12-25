@@ -223,6 +223,19 @@ def is_standalone_text(chain: "Chain", adaptation_set: ET.Element, rep: ET.Eleme
             and not chain.first("SegmentList") and chain.attr("SegmentBase", "indexRange") is None)
 
 
+THUMBNAIL_TILE_SCHEME = "http://dashif.org/guidelines/thumbnail_tile"
+
+
+def is_thumbnail_tile(adaptation_set: ET.Element, rep: ET.Element) -> bool:
+    """A Representation of a Thumbnail Tile Adaptation Set (Part 11 #terms: @contentType image and the
+    thumbnail_tile EssentialProperty). Its Segments are image files, not CMAF Segments (Part 2
+    #cmaf-exceptions item 4), and it has no Initialization Segment (Part 11 P11-R023)."""
+    if adaptation_set.get("contentType") != "image":
+        return False
+    return any(d.get("schemeIdUri") == THUMBNAIL_TILE_SCHEME
+               for e in (adaptation_set, rep) for d in children(e, "EssentialProperty"))
+
+
 def representations(root: ET.Element):
     for p_idx, period in enumerate(children(root, "Period"), 1):
         for as_idx, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
@@ -700,7 +713,9 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         elif not TEMPLATE_VARIABLE.search(media):
             add("ERROR", "P2_SEGMENT_TEMPLATE_VARIABLE_MISSING", f"{label}: SegmentTemplate@media shall contain $Time$ or $Number$.")
         initialization = chain.attr("SegmentTemplate", "initialization")
-        if not initialization:
+        if not initialization and is_thumbnail_tile(adaptation_set, rep):
+            pass  # image Segments without an Initialization Segment (P2 #cmaf-exceptions item 4; P11-R023)
+        elif not initialization:
             add("ERROR", "P2_SEGMENT_INIT_MISSING", f"{label}: SegmentTemplate@initialization shall be present.")
         elif TEMPLATE_VARIABLE.search(initialization):
             add("ERROR", "P2_INIT_TEMPLATE_VARIABLE",

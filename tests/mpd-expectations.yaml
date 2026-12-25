@@ -334,6 +334,18 @@ validate_part2_core_cmaf_mpd.py:
   specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
   specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: {}
   specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: {}
+  # Part 11 thumbnail examples: a Thumbnail Tile Representation needs no SegmentTemplate@initialization
+  # (P2 #cmaf-exceptions item 4, P11-R023). @codecs and @timescale of image Adaptation Sets are still
+  # required by this validator: open question OQ-19 (OPEN-QUESTIONS.md); change these entries with it.
+  specs/part11-additional-technologies/examples/valid-thumbnails.mpd:
+    errors:
+    - P2_CODECS_MISSING
+    - P2_TIMESCALE_MISSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd:
+    errors:
+    - P2_CODECS_MISSING
+    - P2_SEGMENT_INIT_MISSING
+    - P2_TIMESCALE_MISSING
 validate_part3_on_demand_mpd.py:
   specs/part03-on-demand/examples/invalid-on-demand.mpd:
     errors:
@@ -611,6 +623,7 @@ validate_part4_live_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd:
     errors:
     - P4_UTC_TIMING_SCHEME_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-low-latency-profile.mpd: {}
   # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
   specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
 validate_part5_scte35_events.py:

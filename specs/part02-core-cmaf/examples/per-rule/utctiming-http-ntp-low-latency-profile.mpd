@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Part 2 per-rule positive example 'utctiming-http-ntp-low-latency-profile' (#low-latency-service, #clock-sync): the MPD signals the Part 4 low-latency profile identifier, so it is a low-latency service and http-ntp is permitted. Expected: no findings. -->
+<!-- Part 2 per-rule positive example 'utctiming-http-ntp-low-latency-profile' (#low-latency-service, #clock-sync): the MPD signals the Part 4 low-latency profile identifier, so it is a low-latency service and http-ntp is permitted. It is a complete low-latency MPD (ServiceDescription, ProducerReferenceTime, MPD validity events, LeapSecondInformation; Part 4 #ll-so-requirements), so the Part 4 validator accepts it as well. Expected: no findings. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic"
      profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019,http://www.dashif.org/guidelines/low-latency-live-v5"
      availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:00:30Z" minimumUpdatePeriod="PT2S"
-     timeShiftBufferDepth="PT60S" suggestedPresentationDelay="PT6S" minBufferTime="PT2S">
+     timeShiftBufferDepth="PT60S" minBufferTime="PT2S">
+  <ServiceDescription id="0">
+    <Latency target="4000" min="3000" max="6000"/>
+    <PlaybackRate min="0.96" max="1.04"/>
+  </ServiceDescription>
   <Period id="p0" start="PT0S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
-      <SegmentTemplate timescale="90000" media="video/$Number$.m4s" initialization="video/init.mp4" duration="180000" startNumber="1"/>
+      <InbandEventStream schemeIdUri="urn:mpeg:dash:event:2012" value="1"/>
+      <ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-01-01T00:00:00.000Z" presentationTime="0">
+        <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-ntp:2014" value="https://time.example.com/ntp"/>
+      </ProducerReferenceTime>
+      <SegmentTemplate timescale="90000" media="video/$Number$.m4s" initialization="video/init.mp4" duration="90000" startNumber="1"/>
       <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
     </AdaptationSet>
   </Period>
   <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-ntp:2014" value="https://time.example.com/ntp"/>
+  <LeapSecondInformation availabilityStartLeapOffset="37"/>
 </MPD>
