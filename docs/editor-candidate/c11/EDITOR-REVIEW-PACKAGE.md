@@ -14,7 +14,7 @@ is `https://dashif.org/IOPv5/`, and each part is versioned independently.
 
 | Section | What it contains | What you do |
 |---|---|---|
-| 1 | Routine editorial and tool corrections (category 1) | Nothing. Those in the candidate parts and the tools are applied on `campaign11/decisions`; those in published parts go to the errata stream |
+| 1 | Routine editorial and tool corrections (category 1) | Nothing. Those in the candidate parts and the tools are applied on `campaign11/decisions`; those in published parts are in the five errata candidates (approval in Q9) |
 | 2 | Technical and publication decisions with a clear, evidence-supported recommendation (category 2) | Accept them en bloc with the statement at the end of section 2, or name the items you take out. All of them are implemented on branch `campaign11/recommendations`, so accepting is one merge |
 | 3 | 11 questions that need your personal decision (category 3) | Answer each one. Each gives the issue, the alternatives, a recommendation and what changes |
 | 4 | Mapping of every old ID to its category and question | Check that nothing is lost |
@@ -33,7 +33,7 @@ No normative meaning changes. Each is supported by the cited source.
 |---|---|---|---|---|---|
 | 1.1 | T-28 | Add, after "`Period@start` may be used instead": "When `Period@start` is used, the `Period@start` of each Period after the first is its *PeriodStart* in the live MPD minus τ0, as follows from the durations above." The sentence has no keyword; it states what the required durations already imply (the first Period starts at 0 and lasts *PeriodStart*(second) − τ0) | Part 4 `#live-to-vod-offering`; change-history row 0.7.1 | The corrected Period-duration rules P4-R232 to P4-R234 (derivation in the errata stream's live2vod folder, E-L2V-1); errata report handoff 2 | `campaign11/decisions` f33e194. Requirement inventory unchanged (254 sentences) |
 | 1.2 | R-07 | The release rehearsal compared a status string anywhere on the home page, so Part 13 (released, "Working Draft 0.4") made the unreleased Part 3 (also "Working Draft 0.4") fail. The check now reads the table row of each unreleased draft and fails if that row shows its version or links to its page, or if the row is missing | `publication/tools/release_dry_run.py`; test `tests/test_release_gate.py` class `DryRunHomePage` (4 cases) | The false positive recorded in `c10/consolidation-report.md`; the row structure of `publication/tools/template.py` `landing()` (`<tr id=ANCHOR>`) | `campaign11/decisions` d4b2b7a |
-| 1.3 | R-01 (corrections) | The mechanical corrections of the four errata candidates: Part 1 5.0.1-draft.1 (19 change rows), Part 5 5.0.1-draft.1 (19 rows, 23 edits), Part 6 5.1.1-draft.1 (21 rows, 22 edits), Part 7 5.1.1-draft.2 (E-P7-1). Typing errors, wrong cross-references and citations, field error text ("Error! Reference source not found."), numbering, mistyped identifiers, template residue | Published Parts 1, 5, 6, 7: **not edited here**. Branches `maintenance/part01-5.0.1-candidate`, `maintenance/part05-5.0.1-candidate`, `maintenance/part06-5.1.1-candidate`, `maintenance/part07-5.1.1-candidate`; old and new text in each branch's `c10/errata-partNN-changes.md` | The published PDFs; IOP v4.3 Table 1 (E-P1-1); the Part 1 reference list (E-P1-4); the Part 5 clause structure (E-P5-1) | Errata stream. Publishing them needs your approval: question Q9 |
+| 1.3 | R-01 (corrections) | The mechanical corrections of the five errata candidates, 105 change rows in all: Part 1 5.0.1-draft.1 (19 rows), Part 5 5.0.1-draft.1 (18 rows), Part 6 5.1.1-draft.1 (21 rows), Part 7 5.1.1-draft.2 (13 rows), Part 10 5.0.1-draft.1 (34 rows). Typing errors, wrong cross-references and citations, field error text ("Error! Reference source not found."), numbering, mistyped identifiers, template residue. Two former items are not editorial and are out of the candidates: E-P5-9 (now ENH-P5-11) and E-P10-1 (now ENH-P10-1); both are in Q9 and Q3 | Published Parts 1, 5, 6, 7, 10: **not edited here**. Branches `maintenance/part01-5.0.1-candidate` (6fd2feb), `maintenance/part05-5.0.1-candidate` (e52aac2), `maintenance/part06-5.1.1-candidate` (5f6969d), `maintenance/part07-5.1.1-candidate` (57239b1), `maintenance/part10-5.0.1-candidate` (62f2fa5); previous and proposed wording of every row in the consolidated errata review `c11/ERRATA-REVIEW.md` (branch `campaign11/errata-review`, 6ec71ed) | The published PDFs and web editions; IOP v4.3 Table 1 (E-P1-1); the Part 1 reference list (E-P1-4); the Part 5 clause structure (E-P5-1) | Errata stream. Publishing them needs your approval: question Q9 |
 | 1.4 | R-02 (files) | Move the four Part 6 draft source files that the build does not include (they hold the six old Issue boxes N-1 to N-6, whose dispositions are recorded) out of `specs/part06-content-protection/` | Published Part 6 folder: **not edited here** | `c10/errata-report.md` Part 6; `part06-reconciliation-notes.md` | Errata stream (Part 6 maintenance branch). The date of defect 14 is in question Q9 |
 
 ## 2. Decisions with a clear, evidence-supported recommendation (category 2)
@@ -52,7 +52,7 @@ record.
 | 2.4 | T-05 | Keep the class rule for the 2026-schema checks (CMCD, Content Steering): editor-resolved, as applied. | Class rule of Part 12; no local validator check exists for them | No change |
 | 2.5 | T-06 | Keep the four Part 11 plausibility codes without a Part 12 statement, as for Parts 2 to 4. | Same treatment as the plausibility codes of Parts 2 to 4 (`docs/reconciliation/part12/code-links.csv`) | No change |
 | 2.6 | T-07 | OQ-03: P2-R212 becomes "`SegmentTemplate@duration` shall not be present with explicit addressing", class agreed, with the Note of OQ-03. | DASH-IF Timing Model (agreed DASH-IF text) states the absence in its normative definition of explicit addressing; the Conformance Software and dashcheck both report an error; Shaka uses the timeline | Part 2 text and inventory; P2_TIMELINE_WITH_DURATION becomes an ERROR; P12-2-MPD-86 becomes normative (agreed, error): content that got an observation now fails. The ISO clause is added after V-08 (Q4) |
-| 2.7 | T-08 | OQ-05 option A: the `@profiles` that carries the structure identifier of each Adaptation Set of mixed on-demand content also contains `http://dashif.org/guidelines/dash-if-mixed`. | IOP v4.3 2.4.2 (the profile-specific MPD procedure that P3-R036 and P3-R039 cite) otherwise removes every Adaptation Set from the mixed check; per-Adaptation-Set signalling is itself new in IOP v5 (direction F) | P3-R028 extended (editor-resolved), Note added, first row of P3 `#open-issues` removed; Part 3 mixed examples updated; new validator code P3_MIXED_IDENTIFIER_MISSING (error) and per-rule example; P12-3-MPD-15 revised |
+| 2.7 | T-08 | OQ-05 option A: the `@profiles` that carries the structure identifier of each Adaptation Set of mixed on-demand content also contains `http://dashif.org/guidelines/dash-if-mixed`. | IOP v4.3 2.4.2 (the profile-specific MPD procedure that P3-R036 and P3-R039 cite) otherwise removes every Adaptation Set from the mixed check; per-Adaptation-Set signalling is itself new in IOP v5 (direction F) | new sentence P3-R041 after P3-R028 (editor-resolved; the inventory binds it as a requirement of its own), Note added, first row of P3 `#open-issues` removed; Part 3 mixed examples updated; new validator code P3_MIXED_IDENTIFIER_MISSING (error) and per-rule example; new statement P12-3-MPD-23 |
 | 2.8 | T-10 | OQ-07: the `prft` correspondence is that of r8: flags 0 for `encoder`, 24 for `captured`; 1 is no longer counted as `encoder`; the Issue is narrowed to `application`. | CR r8 9.X.6.2.3 and 9.X.6.3.2 (agreed); FFmpeg, mp4ff and dash.js agree on 0 and 24; no examined packager writes 1 | Part 4 `#ll-prft-linkage` text and Issue; P4-R258 wording unchanged ("corresponding flags" now means 0 or 24); no validator reads `prft` flags today. V-10 stays (Q4) |
 | 2.9 | T-11 (items 1, 2) | OQ-08: say which level a ServiceDescription applies to (MPD: whole presentation; Period: that Period; precedence per ISO/IEC 23009-1, clause to be verified), and recommend at most one ServiceDescription without Scope, and at most one per Scope, at each level. | DVB-DASH TS 103 285 V1.4.1 10.20.3 (both statements, and "behaviour is undefined" for several); dash.js takes the last, Shaka the first | Part 4 `#ll-client` sentence (informative apart from the reference); new P4 "should" (editor-resolved) with validator code P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS (warning) and a per-rule example; Part 12 statement experimental (class override) until conformance evidence exists. Item 3 is question Q2 |
 | 2.10 | T-12 | OQ-09: in low-latency mode at the live edge the client follows `Latency@target`; otherwise `MPD@suggestedPresentationDelay`. | r8 9.X.5 points to DVB 10.20.4; DVB 10.9.2 and 10.20.1; dash.js precedence; Shaka converges to the target | Part 4 `#presentation-delay`: Issue replaced by a "should"/"should not" (editor-resolved) and a Note; Part 12 client statement, experimental |
@@ -153,22 +153,36 @@ version of a published part), or **nothing**.
   warning for an MPD-level `Latency@referenceId` in a multi-Period MPD; an experimental Part 12
   statement; the low-latency examples have one Period and are not affected. Blocks nothing.
 
-### Q3. Which `@contentType` for timed metadata Adaptation Sets in Part 10? (T-03, E-P10-1)
+### Q3. Which `@contentType` for timed metadata Adaptation Sets in Part 10? (T-03, ENH-P10-1, formerly E-P10-1)
 
-- **Issue.** Part 10 v5.0.0 clause 9 (item 5) and its examples 9-1 and 9-2 require
-  `@contentType="meta"`. The value is not in the `@contentType` enumeration of the 2022 and 2026
-  MPD schemas (text, image, audio, video, application, font), so a conforming Part 10 MPD fails
-  schema validation.
-- **Alternatives.** (a) Erratum: `application`. (b) Erratum: no `@contentType` (clients identify
-  the track by `@mimeType` and `@codecs`). (c) Leave Part 10 as published and correct it in its
-  next version. (d) Ask MPEG first whether `meta` is intended for ISO/IEC 23009-1.
-- **Recommendation.** (c) together with (d): changing a required value changes what content and
-  clients do, so it is not a mechanical erratum; ask the question to MPEG with M-1 (Q10), and let
-  the Part 10 editor choose (a) or (b) in the next version. Part 11 keeps its Issue in
-  `#specific-metadata-tracks` meanwhile.
-- **Consequences.** (c): no Part 10 erratum now, so the "errata (Part 10)" blocker goes away;
-  E-P10-1 stays recorded. (a) or (b) as an erratum: a Part 10 maintenance branch (none exists
-  yet), with schema validation of its examples. Blocks errata only if you choose (a) or (b).
+- **Issue.** Part 10 v5.0.0 clause 9.2.5 (item 5) and its Examples 9-1 and 9-2 require
+  `@contentType="meta"`. In the MPD schemas of ISO/IEC 23009-1 (the 2022 edition that Part 10
+  cites, and the later schema files) `@contentType` is an enumeration of `text`, `image`,
+  `audio`, `video`, `application` and `font`, so an MPD that follows item 5 fails schema
+  validation. Any correction changes a value that packagers write and validators and clients
+  check, so it is a technical erratum, not an editorial one; the errata stream took it out of
+  the Part 10 editorial candidate.
+- **Alternatives** (exact wording in `c11/enhancements-part10.md` section A on branch
+  `maintenance/part10-5.0.1-candidate`, 62f2fa5):
+  (A) item 5 "The `@contentType` attribute set to "application"", examples
+  `contentType="application"`;
+  (B) item 5 "The `@contentType` attribute, if present, set to "application"", `contentType`
+  removed from the examples;
+  (C) keep `meta` and ask MPEG to add it to the enumeration.
+- **Recommendation.** A, as a technical erratum approved separately from the editorial Part 10
+  candidate, with the informative note "Clients identify timed metadata Adaptation Sets by the
+  `urn:dashif:events:metadataconfiguration:2022` descriptor and `@codecs`", and the MPEG question
+  asked in any case (with M-1, Q10). `application` matches the `@mimeType` `application/mp4` of
+  item 4 and is the only value that makes conforming content schema-valid now; B makes the
+  attribute optional, so no client can rely on it for timed metadata, and C leaves every conforming MPD invalid
+  until a new schema exists. This replaces the earlier recommendation of this package (leave the
+  text to the next version), because the errata stream has now prepared the exact wording.
+- **Consequences.** A or B: a separate technical erratum on the Part 10 maintenance branch (item 5,
+  both examples, and the wrong opening quotation mark of `”meta”`), with schema validation of the examples;
+  content made to 5.0.0 with `meta` has to be regenerated to conform, and clients that look for
+  `meta` should also accept `application`. Part 11 `#specific-metadata-tracks` then cites the
+  corrected value instead of its Issue. C: no Part 10 change now; the Part 11 Issue stays. Blocks
+  errata (Part 10 technical erratum) only; the editorial Part 10 candidate (Q9) does not depend on it.
 
 ### Q4. The checks that need the licensed ISO text (T-19, and the V tasks behind T-10, T-11, T-18)
 
@@ -250,20 +264,42 @@ version of a published part), or **nothing**.
 - **Consequences.** Nothing until the Parts 2 and 4 release; then one change of the Timing Model
   repository (notice), later the forwarding page. Blocks nothing in IOP v5.
 
-### Q9. Approve the four errata candidates (R-01, R-02)
+### Q9. Approve the five errata candidates (R-01, R-02, ENH-P5-11)
 
-- **Issue.** Four errata candidates contain only mechanical corrections (section 1.3): Part 1
-  5.0.1-draft.1, Part 5 5.0.1-draft.1, Part 6 5.1.1-draft.1, Part 7 5.1.1-draft.2. Two points
-  are yours: (1) whether to approve them as they are, or first add the remaining language defects
-  of Parts 1 and 5 as a draft.2; (2) Part 6 defect 14: the change history of the published 5.1.0
-  PDF says 2025-12-08, while `publication/parts.yaml` says 2025-12-09 (the PDF file was made on
-  2025-12-09). Which is the publication date?
-- **Alternatives.** Approve now; approve with a draft.2; hold.
-- **Recommendation.** Approve the mechanical candidates as they are and put the language defects
-  into the next versions; give the date of Part 6 5.1.0 (the PDF change history, 2025-12-08, is the
-  document's own statement).
-- **Consequences.** After approval, the errata stream sets the status and the release of each
-  erratum follows the release procedure (Q7). Blocks errata.
+- **Issue.** Five errata candidates contain only mechanical corrections (section 1.3), 105 change
+  rows in all, each shown with previous and proposed wording, rationale and source in the
+  consolidated errata review `c11/ERRATA-REVIEW.md` (branch `campaign11/errata-review`, 6ec71ed):
+  Part 1 5.0.1-draft.1 (19), Part 5 5.0.1-draft.1 (18), Part 6 5.1.1-draft.1 (21), Part 7
+  5.1.1-draft.2 (13), Part 10 5.0.1-draft.1 (34). The points that are yours:
+  1. Approve each candidate as a whole, or first add the remaining language defects of Parts 1
+     and 5 as a draft.2.
+  2. Confirm two items kept in the candidates: E-P5-1 (Part 5 Table 5: `@availabilityTimeOffset`
+     moved under BaseURL, because Period has no such attribute in the MPD schema and 5.7.3 of the
+     same document places it on BaseURL; the "M" then applies to `BaseURL@availabilityTimeOffset`),
+     and E-P7-d1.9 and E-P7-d1.10 (Part 7 6.3.1 and 6.3.2: the old "clause 5.5.2" linked to 5.4.2,
+     HDR video source metadata, as issue #111 proposes, while the hdr-dmi row E-P7-d1.6 links the
+     same old number to 5.4.3; 6.3.2 speaks of "SDR and HDR" parameters, which could also mean 5.4
+     as a whole).
+  3. ENH-P5-11, moved out of the Part 5 candidate as not purely editorial: in Part 5 5.7.2 Table 5
+     the Use value of `Latency@target` is "0", and the description says "Target Latency is
+     provided". "O" (optional) is the evident intent, but in the same column "0" means "shall be
+     absent" for elements, so the correction chooses between absent, optional and mandatory.
+  4. Part 6 defect 14: the change history of the published 5.1.0 PDF says 2025-12-08, while
+     `publication/parts.yaml` says 2025-12-09 (the PDF file was made on 2025-12-09). Which is the
+     publication date?
+- **Alternatives.** For 1: approve now; approve with a draft.2 of Parts 1 and 5; hold. For 2:
+  confirm, or name another target (for E-P7-d1.10: 5.4). For 3: "O" as a technical erratum of
+  Part 5; "O" in the next version of Part 5; "M". For 4: 2025-12-08 or 2025-12-09.
+- **Recommendation.** 1: approve the five candidates as they are, and put the remaining language
+  defects into the next versions. 2: confirm both (E-P5-1 follows the document's own 5.7.3;
+  5.4.2 is the subject of both sentences). 3: "O" in the next version of Part 5, not as an erratum
+  now: it chooses the strength of a requirement, which the errata candidates exclude (an
+  erratum that changes "0" now would be a technical erratum like Q3). 4: 2025-12-08, the document's own statement; correct
+  `publication/parts.yaml`.
+- **Consequences.** After approval the errata stream sets the status and each erratum is
+  released by the release procedure (Q7), one part at a time. E-P1-5 (Part 1) needs no text
+  change; the errata stream aligns the wording of `enhancements-part01.md` with OPEN-QUESTIONS
+  section 6. The Part 10 technical erratum (Q3) is a separate decision. Blocks errata.
 
 ### Q10. External filings and coordination: one approval (F-01 to F-05, R-03, T-17 item 2)
 
@@ -318,7 +354,7 @@ Nothing has been filed. Each item below needs your approval; the drafts exist.
 | T-15 | 2 | 2.13 | F-04 | 3 | Q10 |
 | T-16 | 2 | 2.14 | F-05 | 3 | Q10 |
 | T-17 | 2 + 3 | 2.15 (items 1, 4); Q10 (registry submission) | F-06 | 2 | 2.34 |
-| T-18 | 2 | 2.16 (policy); Q4 (the check) | R-01 | 1 + 3 | 1.3 (corrections); Q9 (approval) |
+| T-18 | 2 | 2.16 (policy); Q4 (the check) | R-01 | 1 + 3 | 1.3 (corrections); Q9 (approval, E-P5-1, E-P7-d1.9/10, ENH-P5-11) |
 | T-19 | 3 | Q4 | R-02 | 1 + 3 | 1.4 (draft files); Q9 (date) |
 | T-20 | 2 | 2.17 | R-03 | 3 | Q10 |
 | T-21 | 2 | 2.18 | R-04 | 2 | 2.35 (bump in Q11) |
