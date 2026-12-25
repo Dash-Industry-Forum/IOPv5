@@ -675,7 +675,7 @@ the [=dash.js=] reference player. An implementor of a DASH client is encouraged
 to use the relevant test assets for testing. As a necessary condition, test
 assets must pass DASH-IF conformance validation.
 
-Note: The relationships between the tools are shown in Figure 1.
+Note: The relationships between the tools are shown in the following figure.
 
 <figure class="diagram" style="max-width:100%;overflow-x:auto;">
 <pre class=mermaid>
