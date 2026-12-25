@@ -50,7 +50,7 @@ parts:
      summary: "MPD events, inband events and timed metadata tracks.",
      published: {version: 5.0.0, date: 2023-01-26, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part10-v5.0.0.pdf", sha256: b3b2f7d90b0cfe2f3ea4473b5de9c7fbcf0f8b4b3d9bc6eaef9622935a7fd873}}
   - {number: 11, folder: part11-additional-technologies, title: "Additional Functionalities", status: Working Draft, template: true,
-     summary: "Thumbnails, query and token mechanisms, metadata tracks."}
+     summary: "Trick modes and thumbnails; MPD Patch, CMCD, Content Steering, URL parameters and MPD anchors by reference."}
   - {number: 12, folder: part12-conformance-reference-tools, title: "Conformance and Reference Tools", status: Working Draft, template: true,
      summary: "Conformance software, the dash.js reference client, live simulator and test assets."}
 

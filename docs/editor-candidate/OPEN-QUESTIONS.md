@@ -50,6 +50,8 @@ corresponding parts.
 | OQ-16 | Where do `#t=` media fragments and restart belong (#77, #82)? | no text | DASH-IF IOP TF |
 | OQ-17 | Does Part 11 cover query and token mechanisms, and how are metadata tracks split with Part 10? | no text | Part 1 editor, DASH-IF IOP TF |
 | OQ-18 | May a requirement that restates ISO/IEC 23009-1 be classed `agreed` without checking the ISO text? | classed agreed, check basis recorded | DASH-IF IOP TF |
+| OQ-21 | Do the Part 2 `@codecs` and `@timescale` rules apply to image (thumbnail) Adaptation Sets? | Part 11: `@timescale` may be absent; Part 2 validator still requires both | Part 2 and Part 11 editors |
+| OQ-22 | Part 2 coverage gaps from the Part 13 0.4 review (bitstream switching, `ExtendedBandwidth`, xlink, switching-set alignment) | no text | Part 2 editor, DASH-IF IOP TF |
 
 ## 1. Technical questions about DASH semantics
 
@@ -297,6 +299,13 @@ corresponding parts.
   are not mentioned.
 - **Who can answer.** DASH-IF IOP TF.
 - **Affected.** Part 4; Part 13 records `mpd-patching`, `cmcd`, `content-steering`, `varsub`.
+- **Campaign 10 status (Part 11 revision 0.2).** CMCD (CTA-5004, P11-R030), Content Steering
+  (ETSI TS 103 998 V1.1.1, P11-R031, P11-R032) and variable substitution with query and header
+  parameters (ISO/IEC 23009-1 flexible insertion of URL parameters, P11-R033) are specified by
+  reference: editor-resolved, to be confirmed by the editor (D-P11-09 to D-P11-11). **MPD Patch
+  remains open**: specified by ISO/IEC 23009-1 and not profiled; the interim rule (the complete
+  MPD is also offered) is P11-R029, class open, with an Issue in Part 11 `#mpd-patch` on the
+  provisions of the DASH-IF draft (D-P11-08). Part 12 statement P12-11-MAN-07 (experimental).
 
 ### OQ-16 Media fragments and restart
 
@@ -308,6 +317,13 @@ corresponding parts.
 - **Who can answer.** DASH-IF IOP TF (editors of Parts 2 and 11).
 - **Affected.** P3 `#seeking-trick-modes`; Part 11 `#trick-mode`; `handoff-p3.md` (Part 2 item 4,
   Part 11 item 1).
+- **Campaign 10 status (Part 11 revision 0.2).** Trick-mode ownership settled: Part 11 owns
+  trick-mode signalling and client behaviour (D-P11-01). Restart settled: a new
+  `MPD@availabilityStartTime` at the same URL is not permitted by Part 4
+  `#live-mpd-update-constraints`; Part 11 `#restart` points there (D-P11-13). **`#t=` remains
+  open**: Part 11 `#mpd-anchors` points to the ISO/IEC 23009-1 MPD anchors; the reference point of
+  `t` for a dynamic MPD with `Period@start` (DASH-IF-IOP issue 416) is an Issue and a candidate MPEG
+  question (D-P11-12).
 
 ### OQ-17 Scope of Part 11
 
@@ -317,6 +333,46 @@ corresponding parts.
 - **Who can answer.** The Part 1 editor; DASH-IF IOP TF.
 - **Affected.** Part 1 `#part-11-additional` (E-P1-5); Part 11 `#scope`,
   `#specific-metadata-tracks`; Part 13 records `request-params`, `timed-metadata`.
+- **Campaign 10 status (Part 11 revision 0.2).** Query and token mechanisms settled by reference:
+  Part 11 `#url-parameters` (P11-R033; application token APIs out of scope), which closes E-P1-5
+  (D-P11-11). Metadata split settled: Part 10 specifies timed metadata tracks, Part 11 adds no
+  rule (D-P11-07). **New question**: Part 10 requires `@contentType="meta"`, which the 2022 and
+  2026 MPD schemas do not allow (Issue in Part 11 `#specific-metadata-tracks`; erratum candidate
+  E-P10-1; candidate MPEG question).
+
+### OQ-21 `@codecs` and `@timescale` of image Adaptation Sets
+
+- **Question.** Part 2 `#cmaf-exceptions` item 4 applies the timing and addressing rules of Part 2
+  to image Segments "as far as they are applicable". Do the `@timescale` rule of
+  `#timing-sampletimeline` (P2-R020, P2-R039) and the codec signalling of Part 2 apply to a
+  Thumbnail Tile Adaptation Set?
+- **Why open.** IOP v4.3 6.2.6 and Part 11 give the tile duration "in seconds" when `@timescale` is
+  absent, so they expect it to be absent at times; neither says anything on `@codecs` for image
+  Representations. dashcheck exempts image Representations from `@codecs`.
+- **Interim rule.** Part 11 keeps IOP v4.3 (`@timescale` may be absent). The Part 2 validator
+  exempts Thumbnail Tile Representations from `SegmentTemplate@initialization` only (Part 11
+  P11-R023) and still reports P2_CODECS_MISSING and P2_TIMESCALE_MISSING for them
+  (`tests/mpd-expectations.yaml`).
+- **Who can answer.** The Part 2 and Part 11 editors.
+- **Affected.** P2 `#cmaf-exceptions`, `#timing-sampletimeline`; Part 11
+  `#thumbnail-tile-signalling`; `tools/validation/validate_part2_core_cmaf_mpd.py`.
+
+### OQ-22 Part 2 coverage gaps from the Part 13 review
+
+- **Question.** The Part 13 0.4 review (`c10/feature-coverage-report.md`, section 5) found Part 2
+  topics without IOP v5 text: (a) the alignment and SAP signalling of CMAF switching sets is not
+  stated once; (b) no general xlink rules; (c) IOP v4.3 3.2.10 permits bitstream switching
+  Adaptation Sets with constraints, IOP v5 has no text (`period-bitstream-switching`, future);
+  (d) `ExtendedBandwidth` interacts with the `@bandwidth` rule (`extended-bandwidth`, future).
+- **Interim rule.** No text; Part 13 assigns (c) and (d) to the next Part 2 revision.
+- **Who can answer.** Part 2 editor; DASH-IF IOP TF.
+- **Affected.** P2 `#mapping-considerations`, `#bandwidth-signalling`; Part 13 records
+  `switching-signalling`, `period-xlink`, `period-bitstream-switching`, `extended-bandwidth`.
+
+Related items of published parts from the same review, for the next editions: Part 5 marks the
+ad content identifier "may be annotated" in one place and "should contain" in another
+(P5 `#ad-if4d-ad-content-storage`); Part 6 has no rule on MPD- and Period-level ContentProtection
+placement (Adaptation Set `@ref`/`@refId` is permitted).
 
 ## 3. Conformance framework questions (Part 12)
 
@@ -379,6 +435,8 @@ Part 12 revision 0.9; OQ-19 and OQ-20 are settled there (section 4).
 | V-09 | (Campaign 10) Read the semantics of the common attribute `@profiles` (cited by dashcheck as 5.3.7): is the subset relation a "shall"? (OQ-04) | IOPv5 editor with the licensed text | P2 `#multi-period-profile-signalling` |
 | V-10 | (Campaign 10) Read the ProducerReferenceTimeBox clause of ISO/IEC 14496-12 (cited by r8 as 8.16.5): `flags` values and their meaning (OQ-07) | IOPv5 editor with the licensed text | P4 `#ll-prft-linkage` |
 | V-11 | (Campaign 10) Read the table that DVB-DASH TS 103 285 V1.4.1 10.20.3 cites as "Table 4 of ISO/IEC 23009-1": does it give the precedence of MPD- and Period-level ServiceDescription? (OQ-08) | IOPv5 editor with the licensed text | P4 `#ll-client` |
+| V-12 | (Campaign 10, S-1) Read the ISO/IEC 23009-1 (6th edition) text on an element-level `@timeShiftBufferDepth` smaller than `MPD@timeShiftBufferDepth` (dashcheck rule MPD-SEGBASE-TSBD cites 5.3.9.2; clause to be verified). If the text states the constraint, the Part 4 positive example `time-shift-buffer-same.mpd` is a vector defect; otherwise the dashcheck finding becomes a tool-defect draft | IOPv5 editor with the licensed text | P4 `#availability-window` (P4-R020); `c10/validator-defects-draft.md` |
+| V-13 | (Campaign 10, Parts 11 and 13) Confirm the CTA-5004 edition to cite (V-P11-1); the ISO/IEC 23009-1 clause or annex numbers of the MPD anchors, the flexible insertion of URL parameters, MPD Patch and `AdaptationSet@group` (V-P11-2); the semantics of `PatchLocation@ttl` (V-P11-3); the DVB-DASH clause on MPD size limits (`mpd-size-limits`) | IOPv5 editor with the licensed texts | Part 11 `#by-reference-general`; `part11-resolution-log.md`; Part 13 `#feature-assignments` |
 
 ## 6. Errata candidates for published documents (not questions)
 
@@ -388,18 +446,20 @@ below are the ones raised by the IOPv5 integration, or the ones that the integra
 
 | ID | Document | Erratum candidate | Source |
 |---|---|---|---|
-| E-P1-1 | Part 1 v5.0.0, Annex A | The row of `http://dashif.org/guidelines/dash-if-main` shows "Error! Reference source not found." instead of the name of the interoperability point | Part 1 defects D2; `handoff-p3.md` |
+| E-P1-1 | Part 1 v5.0.0, Annex A | **In candidate** (branch `maintenance/part01-5.0.1-candidate`, 5.0.1-draft.1). The row of `http://dashif.org/guidelines/dash-if-main` shows "Error! Reference source not found." instead of the name of the interoperability point | Part 1 defects D2; `handoff-p3.md` |
 | E-P1-2 | Part 1, Annex A | The rows of `dash-if-ondemand` and `dash-if-mixed` give version 4.3 only. Add that IOP v5 Part 3 keeps both with their v4.3 meaning. Optional: note the v4.3 3.10.4 spelling `dash-if-mixed-ondemand`, which Part 3 treats as equivalent for clients (P3-R038) | `handoff-p3.md` |
 | E-P1-3 | Part 1, Annex A | The low-latency identifier of Part 4 is not listed (after OQ-14) | `handoff-p13.md`; `feature-inventory-review.md` 3.2 |
-| E-P1-4 | Part 1, 5.3 | "For details, refer to DASH-IF IOP Part 10 [13]": [13] is Part 6 | Part 1 defects D1; `handoff-p13.md` Part 1 item 5 |
-| E-P1-5 | Part 1, `#part-11-additional` | It claims that Part 11 covers query and token mechanisms (after OQ-17) | `handoff-p13.md` Part 1 item 3 |
-| E-P5-1 | Part 5 v5.0.0, Table 5 | `@availabilityTimeOffset` is indented as a Period attribute but belongs to `BaseURL`. The table also has a "slate" copy-and-paste error and broken references ("clause 0", "Error! Reference source not found.") | Part 4 decision package §4; Part 5 defects D1 to D3 |
-| E-P7-1 | Part 7 v5.1.0, `#cmaf-media-profiles` | It lists no CMAF video media profile and points to the non-CMAF video profiles of IOP v4.3, which Part 2 excludes. The matching Part 2 sentence in `#cmaf-exceptions` ("Part 7 defines only CMAF video media profiles") is reworded together with it | `feature-inventory-review.md` 3.3; `handoff-p13.md` Part 2 item 2, Part 7 item 1 |
+| E-P1-4 | Part 1, 5.3 | **In candidate** (branch `maintenance/part01-5.0.1-candidate`). "For details, refer to DASH-IF IOP Part 10 [13]": [13] is Part 6 | Part 1 defects D1; `handoff-p13.md` Part 1 item 5 |
+| E-P1-5 | Part 1, `#part-11-additional` | **Closed by Part 11**: Part 11 revision 0.2 covers query and token mechanisms as URL parameters (P11 `#url-parameters`, P11-R033; D-P11-11), so the Part 1 statement is correct and no erratum is needed. Adding trick modes to the Part 1 description of Part 11 is an enhancement (ENH-P1-3). Earlier text: it claims that Part 11 covers query and token mechanisms (after OQ-17) | `handoff-p13.md` Part 1 item 3 |
+| E-P5-1 | Part 5 v5.0.0, Table 5 | **In candidate** (branch `maintenance/part05-5.0.1-candidate`, 5.0.1-draft.1). `@availabilityTimeOffset` is indented as a Period attribute but belongs to `BaseURL`. The table also has a "slate" copy-and-paste error and broken references ("clause 0", "Error! Reference source not found.") | Part 4 decision package §4; Part 5 defects D1 to D3 |
+| E-P7-1 | Part 7 v5.1.0, `#cmaf-media-profiles` | **In candidate** (branch `maintenance/part07-5.1.1-candidate`, 5.1.1-draft.2); the Part 2 sentence is reworded on the integration branch ("Part 7 does not include them"). It lists no CMAF video media profile and points to the non-CMAF video profiles of IOP v4.3, which Part 2 excludes. The matching Part 2 sentence in `#cmaf-exceptions` ("Part 7 defines only CMAF video media profiles") is reworded together with it | `feature-inventory-review.md` 3.3; `handoff-p13.md` Part 2 item 2, Part 7 item 1 |
 | E-P7-2 | Part 7 | "subclause 5.1" and "subclause 5.2" do not name the document | `handoff-p13.md` Part 7 item 2 |
 | E-P9-0 | Part 9 v5.0.0 | The integration raised no new erratum: the stand-alone text conflict is resolved in Part 2 (D-P2-09). The 20 recorded defects of the published text stay as listed, for example ISO/IEC 23009-1 cited as [1], which is Part 2 | Part 9 defects 1 to 20 |
-| E-L2V-1 | DASH-IF live2vod (`specs/live2vod/` at 5618939), Period timing of the on-demand MPD | The duration and start rules subtract media times (*T0*, *T1*) from MPD-timeline Period starts. This is correct only if PTO/timescale equals the Period start: the example gives 3690 s instead of 90 s. Proposed correction: *τ0* = *PeriodStart*(*P0*) + (*T0* − *PTO0*)/*TS*, *τ1* = *PeriodStart*(*P1*) + (*T1* − *PTO1*)/*TS*, PTO of the first on-demand Period = *T0*. Editorial: the last-Period rule repeats the first-Period rule, and *P1* is "not earlier than *P1*" (intended: *P0*) | Review R4-07; `handoff-fix4.md` §1; applied in P4 `#live-to-vod-offering` (P4-R232, P4-R234) |
-| E-TM-1 | DASH-IF Timing Model (6202416) | The media timescale is in the Media Header Box (`mdhd`), not the Track Header Box (`tkhd`). The largest time value is 2^53 − 1. Both are listed in P2 `#timing-model-differences` | D-P2-12 Q2; `timing-model-migration.md` |
+| E-L2V-1 | DASH-IF live2vod (`specs/live2vod/` at 5618939), Period timing of the on-demand MPD | **Prepared, not filed** (derivation, patch and check script in the owner's assets, campaign 10 errata folder `live2vod/`; filing in the DASH-IF-IOP repository needs approval). The duration and start rules subtract media times (*T0*, *T1*) from MPD-timeline Period starts. This is correct only if PTO/timescale equals the Period start: the example gives 3690 s instead of 90 s. Proposed correction: *τ0* = *PeriodStart*(*P0*) + (*T0* − *PTO0*)/*TS*, *τ1* = *PeriodStart*(*P1*) + (*T1* − *PTO1*)/*TS*, PTO of the first on-demand Period = *T0*. Editorial: the last-Period rule repeats the first-Period rule, and *P1* is "not earlier than *P1*" (intended: *P0*) | Review R4-07; `handoff-fix4.md` §1; applied in P4 `#live-to-vod-offering` (P4-R232, P4-R234) |
+| E-TM-1 | DASH-IF Timing Model (6202416) | **Prepared, not filed** (patch in the owner's assets, campaign 10 errata folder `timing-model/`; filing in Guidelines-TimingModel needs approval). The media timescale is in the Media Header Box (`mdhd`), not the Track Header Box (`tkhd`). The largest time value is 2^53 − 1. Both are listed in P2 `#timing-model-differences` | D-P2-12 Q2; `timing-model-migration.md` |
 | E-V43-1 | DASH-IF IOP v4.3 | The MPD validity event scheme is written `urn:mpeg:dash:event:2014` in two places; the scheme is `:2012`. For the record only, because v4.3 is superseded | Discussion package 3.F |
+| E-V43-2 | DASH-IF IOP v4.3, 6.2.6 | The thumbnail example gives the thumbnail size as "256 vertical and 180 horizontal"; with `@width` 6400, `@height` 180 and 25x1 tiles a thumbnail is 256 wide and 180 high (width and height interchanged). Corrected in the Part 11 example, with a Note. For the record only | `part11-resolution-log.md` D-P11-06 |
+| E-P10-1 | Part 10 v5.0.0, clause 9 (MPD signalling, item 5) and examples 9-1, 9-2 | `@contentType="meta"` is not a value of the `@contentType` enumeration of the 2022 and 2026 MPD schemas (text, image, audio, video, application, font). The correction (for example `application`, or no `@contentType`) is for the Part 10 editor, possibly with an MPEG question | `part11-resolution-log.md` D-P11-07; Part 11 `#specific-metadata-tracks` Issue |
 
 The numbering errors of r8 (robustness cited as "clause 4.4", and "4.11.3.7") are not errata of a
 published guideline. Part 4 resolves them in `#ll-r8-reconciliation`.
@@ -433,6 +493,9 @@ collaboration proposal (DASH-IF-Conformance#794, dashcheck#26) is pending.
 | T-19 | FFmpeg (movenc) | A negative `prft` version 1 `media_time` is written as an unsigned value (2^64 − 1024) (campaign 8 O-11) | not filed |
 | T-20 | GPAC | A 64-bit ProducerReferenceTime `@presentationTime` is truncated when the MPD is rewritten (campaign 8 O-15) | not filed |
 | T-21 | Conformance Software | (Campaign 10) The Schematron `@profiles` subset rules (l. 404, 434, 444) use `contains()` on the whole string, so they accept non-subsets that are substrings and reject valid subsets listed in another order | not filed |
+| T-22 | Conformance Software | (Campaign 10, C10-CS-1) CMAF 7.3.3.3 "each subsegment referenced in the `sidx` shall be a single fragment" tests only the reference type, so a subsegment of two movie fragments passes (`SegmentIndex.php`, 59d220b; vector `od-subseg-two-fragments`) | not filed (draft in `c10/validator-defects-draft.md`) |
+| T-23 | dashcheck | (Campaign 10, C10-DC-1) MPD-LL-CHUNKED reports "without @availabilityTimeOffset" when `@availabilityTimeOffset="0"` is present (message only; vector `ll-ato-zero-atc-false`) | not filed (draft in `c10/validator-defects-draft.md`) |
+| T-24 | dashcheck | (Campaign 10, C10-DC-2) No finding when every Segment of a static Representation lies after the end of its Period (live-to-VoD conversion without `@presentationTimeOffset`; vector `l2v-pto-missing`) | not filed (draft in `c10/validator-defects-draft.md`) |
 
 Not defects: the dash.js "union" and Shaka "override" readings of Adaptation Set and
 Representation PRFT (settled for content by P2-R176). Also not defects: livesim2 reusing PRFT

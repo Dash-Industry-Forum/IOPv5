@@ -294,8 +294,8 @@ The following are not exceptions but are excluded from DASH-IF IOP v5:
 
     The other profiles of ISO/IEC 23009-1 are not excluded by an identifier rule; content
     that signals them also conforms to the requirements of this part.
-- <b>Non-CMAF video profiles of IOP v4.3</b> (`cmaf-video-profiles`); Part 7 defines
-    only CMAF video media profiles. This is a statement about the scope of Part 7, which
+- <b>Non-CMAF video profiles of IOP v4.3</b> (`cmaf-video-profiles`); Part 7 does not
+    include them. This is a statement about the scope of Part 7, which
     specifies the video requirements; this part adds no rule.
 - <b>Identifiers of earlier DASH-IF interoperability points</b>
     (`profile-dashif-legacy`), which Part 1 (Annex A) lists for reference; they are not
@@ -1009,8 +1009,8 @@ width format tag such as `%05d` [[!MPEGDASH]].
 
 This part requires at least one of `$Time$` and `$Number$` in
 <code><b>SegmentTemplate</b>@media</code> ([[#explicit-addressing]], [[#simple-addressing]]);
-Part 4 requires `$Number$` or `$Time$` for low-latency Adaptation Sets and does not require
-the combination.
+Part 4 requires `$Number$` for low-latency Adaptation Sets with simple addressing, and `$Number$` or `$Time$` with a
+SegmentTimeline ([Part 4, Low-latency Adaptation Sets](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#ll-adaptation-set)); it does not require the combination.
 
 <code><b>SegmentTemplate</b>@media</code> <span class=modal-keyword>should not</span> contain both `$Time$` and `$Number$`.
 
