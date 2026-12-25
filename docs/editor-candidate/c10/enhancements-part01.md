@@ -10,7 +10,7 @@ of Part 1 (5.1.0 or later). Nothing here is approved.
 |---|---|---|---|---|
 | ENH-P1-1 (E-P1-2) | Annex A, rows `dash-if-ondemand`, `dash-if-mixed` | Add that IOP v5 Part 3 keeps both identifiers with their IOP v4.3 meaning; optionally note the v4.3 3.10.4 spelling `dash-if-mixed-ondemand` that Part 3 treats as equivalent for clients (P3-R038) | Adds information about a later part (Part 3 editor's candidate, not published) | With the Part 3 publication. Proposed note below Table A.1: "IOP v5 Part 3 keeps `http://dashif.org/guidelines/dash-if-ondemand` and `http://dashif.org/guidelines/dash-if-mixed` with the meaning they have in IOP v4.3." |
 | ENH-P1-2 (E-P1-3) | Annex A | List the low-latency identifier of Part 4 (and, if adopted, the gap-free constraint-set identifier of Part 2) | New identifier rows; depends on OQ-14 (registration, `www.` spelling) | After OQ-14 is answered by the Part 1 editor / IOP TF |
-| ENH-P1-3 (E-P1-5) | 5.4.11 `#part-11-additional` | The list says Part 11 covers "Query and Token Mechanisms" (issue #30); the Part 11 draft does not | Changes the described scope of another part; the Part 11 scope is being defined in parallel (Campaign 10 Part 11 stream, OQ-17). The candidate leaves the published list unchanged ("among others" already makes it non-exhaustive) | Pending the Part 11 stream. Scope-neutral wording, if Part 11 drops the topic: "Part 11 includes additional functionalities relevant for interoperability, for example thumbnail tracks and metadata tracks." |
+| ENH-P1-3 (E-P1-5) | 5.4.11 `#part-11-additional` | The list says Part 11 covers "Query and Token Mechanisms" (issue #30) | Settled by Part 11 revision 0.2: it covers query and token mechanisms as URL parameters (P11 `#url-parameters`, P11-R033; D-P11-11), so the published sentence is correct and no erratum is needed. Adding trick modes to the Part 1 description of Part 11 would change the described scope | Closed as an erratum (E-P1-5). The trick-mode addition stays an enhancement for the next Part 1 version |
 | ENH-P1-4 (D3) | Annex A, first paragraph | "the IOPs in Table A.1 and Extensions in A.2": there is no Table A.2 | Two possible corrections with different content: restore the extensions table of IOP v4.3 (Table 2) or delete the reference. Editor choice | Editor. If deletion: "This Annex defines the IOPs from previous versions of DASH-IF IOP in Table A.1. The version of the Implementation Guidelines in which each IOP was added is also provided in the table." |
 | ENH-P1-5 (D5) | 6, last sentence | "Interoperability Points defined in earlier versions than v4.3": Annex A also lists two v4.3 points | Changes a statement of fact; trivial but not a typing error | "... defined in earlier versions, up to and including v4.3, ..." |
 | ENH-P1-6 (D19) | 2.1, 5.5.1 | RFC 7230 to 7234 and RFC 5246 are obsoleted or updated (successor RFCs to be verified, e.g. RFC 9110 to 9112 for HTTP) | Changes normative references, technical | Next version of Part 1, see `docs/reconciliation/part01/proposals.md` section B |
@@ -23,6 +23,6 @@ of Part 1 (5.1.0 or later). Nothing here is approved.
 
 ## B. Pending other streams
 
-- E-P1-5 depends on the Part 11 scope (OQ-17). If the Part 11 stream confirms that query and
-  token mechanisms stay out of Part 11, ENH-P1-3 can become an erratum of 5.0.1 (the published
-  sentence would then be wrong about a published part); until then it is not.
+- E-P1-5 is closed (Campaign 11): Part 11 revision 0.2 covers query and token mechanisms as URL
+  parameters (P11-R033), so the published Part 1 sentence is correct and ENH-P1-3 is only the
+  trick-mode enhancement. See `OPEN-QUESTIONS.md` section 6 on the integration branch.
