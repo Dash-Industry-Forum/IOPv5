@@ -1028,6 +1028,9 @@ for all Adaptation Sets.
 - The durations are preferably signalled by <code><b>Period</b>@duration</code> without
     <code><b>Period</b>@start</code>; <code><b>Period</b>@start</code> <span class=modal-keyword>may</span> be used instead, and the duration of
     the last Period <span class=modal-keyword>may</span> be signalled by <code><b>MPD</b>@mediaPresentationDuration</code>.
+    When <code><b>Period</b>@start</code> is used, the <code><b>Period</b>@start</code> of each Period after the
+    first is its *PeriodStart* in the live MPD minus <em>τ<sub>0</sub></em>, as follows from the
+    durations above.
 
 Example: A live Period <em>P<sub>0</sub></em> starts at 3600 s on the MPD
 timeline with a `@presentationTimeOffset` of 0 and a `@timescale` of 90000, the

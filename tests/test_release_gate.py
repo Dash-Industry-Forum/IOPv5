@@ -19,6 +19,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "publication" / "tools"))
 import check_approvals  # noqa: E402
+import release_dry_run  # noqa: E402
 
 GATE = yaml.safe_load((ROOT / ".github/workflows/release-site.yml").read_text(encoding="utf-8"))["jobs"]["gate"]["steps"][0]["run"]
 BASH = os.environ.get("BASH_EXE") or shutil.which("bash")
@@ -129,6 +130,39 @@ class Approvals(unittest.TestCase):
 
     def test_every_document_is_listed(self):
         self.assertEqual(len(check_approvals.items()), 15)
+
+
+class DryRunHomePage(unittest.TestCase):
+    """R-07: the rehearsal compares the row of each unreleased draft, not a status string anywhere on the page."""
+    p3 = {"folder": "part03-on-demand", "number": 3, "status": "Working Draft", "version": "0.4"}
+    p13 = {"folder": "part13-feature-inventory", "status": "Working Draft", "version": "0.4"}
+
+    @staticmethod
+    def home(p3_row: str) -> str:
+        return ("<table><tbody>"
+                f"<tr id=part-3><td class=no>3<th scope=row>On-Demand{p3_row}<td data-l=Changed><td data-l=Published>None yet"
+                '<tr id=part13-feature-inventory><td class=no><th scope=row><a href="part13-feature-inventory.html">Feature Inventory</a>'
+                '<td data-l=State><span class="pill draft">Working Draft 0.4</span><td data-l=Changed>25 December 2026</table>')
+
+    def check(self, p3_row: str) -> list[str]:
+        return release_dry_run.home_problems(self.home(p3_row), [self.p3, self.p13], ["part13-feature-inventory"])
+
+    def test_same_status_string_of_a_released_document_passes(self):
+        self.assertEqual(self.check('<td data-l=State><span class="pill draft">Working Draft</span>'), [])
+
+    def test_version_of_the_unreleased_draft_is_found(self):
+        found = self.check('<td data-l=State><span class="pill draft">Working Draft 0.4</span>')
+        self.assertEqual(len(found), 1)
+        self.assertIn("'Working Draft 0.4' of the unreleased part03-on-demand", found[0])
+
+    def test_link_to_the_unreleased_draft_is_found(self):
+        found = self.check('<td data-l=State><a href="part03-on-demand.html">x</a>')
+        self.assertEqual(found, ["the home page links to the unreleased part03-on-demand"])
+
+    def test_missing_row_is_found(self):
+        home = self.home("").replace("<tr id=part-3>", "<tr>")
+        found = release_dry_run.home_problems(home, [self.p3, self.p13], ["part13-feature-inventory"])
+        self.assertEqual(found, ["the home page has no row for the unreleased part03-on-demand"])
 
 
 if __name__ == "__main__":

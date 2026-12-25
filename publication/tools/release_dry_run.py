@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -52,6 +53,34 @@ def checksums(site: Path) -> str:
     """The list in the format of the run's checksums artifact: digest, two spaces, ./path, sorted."""
     files = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
     return "".join(f"{hashlib.sha256((site / f).read_bytes()).hexdigest()}  ./{f}\n" for f in files)
+
+
+def home_row(home: str, doc: dict) -> str | None:
+    """The row of doc in the home page table (from <tr id=ANCHOR> to the next row or the end of the table)."""
+    m = re.search(rf"<tr id=\"?{re.escape(template.anchor(doc))}\"?[ >].*?(?=<tr[ >]|</table>)", home, re.S)
+    return m.group(0) if m else None
+
+
+def home_problems(home: str, docs: list[dict], folders: list[str]) -> list[str]:
+    """The home page must not show the version or the source of a draft that is not released.
+
+    Each document is checked in its own row: two documents may have the same status and
+    version string (for example Part 3 and Part 13, both "Working Draft 0.4"), and the row of
+    a released one must not count against the other."""
+    problems = []
+    for doc in docs:
+        if doc["folder"] in folders or "published" in doc:
+            continue
+        row = home_row(home, doc)
+        if row is None:
+            problems.append(f"the home page has no row for the unreleased {doc['folder']}")
+            continue
+        shown = f"{doc['status']} {template.version(doc)}"
+        if shown in row:
+            problems.append(f"the home page shows {shown!r} of the unreleased {doc['folder']}")
+        if f'href="{doc["folder"]}.html' in row or f'{template.address(doc)}/draft/' in row:
+            problems.append(f"the home page links to the unreleased {doc['folder']}")
+    return problems
 
 
 def main() -> int:
@@ -125,12 +154,7 @@ def main() -> int:
     expected = [e for e in expected if e not in kept]
     if shown != expected:
         problems.append(f"web editions on the site: {shown}; approved: {expected}")
-    home = (site / "index.html").read_text(encoding="utf-8")
-    for doc in docs:
-        if doc["folder"] not in folders and "published" not in doc:
-            shown = f"{doc['status']} {template.version(doc)}"
-            if shown in home:
-                problems.append(f"the home page shows {shown!r} of the unreleased {doc['folder']}")
+    problems += home_problems((site / "index.html").read_text(encoding="utf-8"), docs, folders)
     if problems:
         print("The rehearsal failed:\n" + "\n".join(f"  {p}" for p in problems), file=sys.stderr)
         return 1
