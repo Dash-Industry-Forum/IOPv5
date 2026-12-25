@@ -41,7 +41,8 @@ class Registry(unittest.TestCase):
     def test_every_active_statement_has_a_negative_vector(self):
         covered = {s for e in mk.EXPECTED.values() for s, o in e.items() if o in ("fail", "warn", "observation")}
         active = {s for s, st in chk.load_statements().items() if st["state"] == "active"}
-        missing = active - covered - {"P12-3-XV-02"}  # plausibility only
+        # the statements of check_template_segments.py have their negative vectors in TemplateSegments (synthetic Segments)
+        missing = active - covered - {"P12-3-XV-02"} - TemplateSegments.NEGATIVE  # P12-3-XV-02: plausibility only
         self.assertFalse(missing, f"statements without a negative vector: {sorted(missing)}")
 
 
@@ -388,6 +389,183 @@ class MediaVectors(unittest.TestCase):
             (vec / "v1" / "manifest.mpd").write_bytes(b"<MPD changed/>\n")
             with self.assertRaises(SystemExit):
                 pc.media_vectors(src, "c10")
+
+
+class TemplateSegments(unittest.TestCase):
+    """Campaign 11: reference checks of template-addressed Segments (check_template_segments.py) for the defects that
+    neither external validator detected (CONFORMANCE-BACKLOG.md). Each test writes a small service to a temporary
+    folder: an Initialization Segment (mdhd timescale, trex) and Media Segments built with the box helpers of the
+    real-media generator."""
+
+    TS = 1000
+    # statements for which a test below builds a negative case (fail, warn or observation)
+    NEGATIVE = {"P12-2-XV-25", "P12-2-SEG-03", "P12-2-SEG-04", "P12-4-XV-43", "P12-4-XV-36", "P12-4-MPD-61", "P12-2-XV-05",
+                "P12-2-XV-10", "P12-4-XV-37", "P12-11-XV-01", "P12-11-XV-02", "P12-11-MPD-09", "P12-11-MPD-12", "P12-11-XV-06"}
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "tools" / "conformance" / "media_vectors"))
+        import make_media_vectors as mmv  # noqa: E402
+        import check_template_segments as cts  # noqa: E402
+        cls.m, cls.c = mmv, cts
+
+    def init(self):
+        import struct
+        m = self.m
+        mdhd = m.mkfull(b"mdhd", 0, 0, struct.pack(">IIIIHH", 0, 0, self.TS, 0, 0x55C4, 0))
+        trex = m.mkfull(b"trex", 0, 0, struct.pack(">IIIII", 1, 1, 40, 0, 0))
+        return m.mkbox(b"ftyp", b"cmfc\0\0\0\0cmfc") + m.mkbox(b"moov", m.mkbox(b"trak", m.mkbox(b"mdia", mdhd))
+                                                               + m.mkbox(b"mvex", trex))
+
+    def segment(self, start, n=50, dur=40, brands=b"msdhmsix", nonsync=False, prft=None):
+        """One fragment of n samples of dur ticks from tfdt start; first sample sync, the others sync unless nonsync;
+        prft = (version, wall-clock seconds since 1970, media_time) is placed before the moof."""
+        import struct
+        m = self.m
+        flags = 0x00010000 if nonsync else 0
+        tfhd = m.mkfull(b"tfhd", 0, 0x020000 | 0x20, struct.pack(">II", 1, flags))
+        tfdt = m.mkfull(b"tfdt", 1, 0, struct.pack(">Q", start))
+        trun = m.mkfull(b"trun", 0, 0x305, struct.pack(">IiI", n, 0, 0) + b"".join(struct.pack(">II", dur, 1) for _ in range(n)))
+        moof = m.mkbox(b"moof", m.mkfull(b"mfhd", 0, 0, struct.pack(">I", 1)) + m.mkbox(b"traf", tfhd + tfdt + trun))
+        out = m.mkbox(b"styp", b"msdh\0\0\0\0" + brands)
+        if prft:
+            ver, wall, mt = prft
+            ntp = int((wall + 2208988800) * 2 ** 32)
+            out += m.mkfull(b"prft", ver, 0, struct.pack(">IQ", 1, ntp) + (struct.pack(">Q", mt) if ver else struct.pack(">I", mt % 2 ** 32)))
+        return out + moof + m.mkbox(b"mdat", b"x" * n)
+
+    def service(self, tmp, reps, extra_as="", as_attrs='segmentAlignment="true"', mpd_attrs='type="static" mediaPresentationDuration="PT6S"',
+                more=""):
+        """reps: {rid: [segment bytes]} written as rid/init.mp4 and rid/<k>.m4s (2 s Segments); returns the MPD path."""
+        d = Path(tmp)
+        for rid, segs in reps.items():
+            (d / rid).mkdir(parents=True, exist_ok=True)
+            (d / rid / "init.mp4").write_bytes(self.init())
+            for k, s in enumerate(segs, 1):
+                (d / rid / f"{k}.m4s").write_bytes(s)
+        body = "".join(f'<Representation id="{r}" bandwidth="1000"{extra_as.get(r, "") if isinstance(extra_as, dict) else ""}/>'
+                       for r in reps)
+        mpd = (f'<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" profiles="urn:mpeg:dash:profile:isoff-live:2011" {mpd_attrs}>'
+               f'<Period id="p" start="PT0S"><AdaptationSet id="1" contentType="video" mimeType="video/mp4" {as_attrs}>'
+               f'{more}<SegmentTemplate timescale="{self.TS}" duration="2000" startNumber="1" '
+               f'initialization="$RepresentationID$/init.mp4" media="$RepresentationID$/$Number$.m4s"/>{body}</AdaptationSet>'
+               '</Period></MPD>')
+        (d / "manifest.mpd").write_text(mpd, encoding="utf-8")
+        return d / "manifest.mpd"
+
+    def outcomes(self, mpd, sid, live=None):
+        return sorted({r["outcome"] for r in self.c.run(mpd, live).results if r["statement"] == sid})
+
+    def test_prft_mapping_and_truncation(self):
+        prt = ('<ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-12-25T00:00:00Z" presentationTime="0">'
+               '<UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="http://example.com/utc"/></ProducerReferenceTime>')
+        w0 = 1798156800  # 2026-12-25T00:00:00Z
+        for shift, want in ((0, ["pass"]), (1000, ["fail"])):
+            with tempfile.TemporaryDirectory() as tmp:
+                segs = [self.segment(k * 2000, prft=(1, w0 + 2 * k, k * 2000 + (shift if k == 1 else 0))) for k in range(3)]
+                mpd = self.service(tmp, {"v": segs}, more=prt)
+                self.assertEqual(self.outcomes(mpd, "P12-2-XV-25"), want, shift)
+        big = 2 ** 32 + 1000
+        with tempfile.TemporaryDirectory() as tmp:
+            segs = [self.segment(big + k * 2000, prft=(0, w0, big + k * 2000)) for k in range(3)]
+            mpd = self.service(tmp, {"v": segs}, more=prt.replace('presentationTime="0"', f'presentationTime="{big}"'))
+            self.assertEqual(self.outcomes(mpd, "P12-2-SEG-03"), ["fail"])
+
+    def test_edit_list_with_prft(self):
+        prt = ('<ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-12-25T00:00:00Z" presentationTime="0">'
+               '<UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="http://example.com/utc"/></ProducerReferenceTime>')
+        w0 = 1798156800
+        for shift, want in ((0, ["pass"]), (80, ["observation"])):  # P2-R183 is open: the statement is experimental
+            with tempfile.TemporaryDirectory() as tmp:
+                mpd = self.service(tmp, {"v": [self.segment(k * 2000, prft=(1, w0 + 2 * k, k * 2000)) for k in range(3)]}, more=prt)
+                if shift:
+                    init = mpd.parent / "v" / "init.mp4"
+                    data = init.read_bytes()
+                    # add_elst needs a trak with an mdia box: the synthetic init has both
+                    init.write_bytes(self.m.add_elst(data, shift))
+                self.assertEqual(self.outcomes(mpd, "P12-2-SEG-04"), want, shift)
+
+    def test_inband_prft_missing(self):
+        prt = ('<ProducerReferenceTime id="0" type="encoder" inband="true" wallClockTime="2026-12-25T00:00:00Z" presentationTime="0">'
+               '<UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="http://example.com/utc"/></ProducerReferenceTime>')
+        with tempfile.TemporaryDirectory() as tmp:
+            mpd = self.service(tmp, {"v": [self.segment(k * 2000) for k in range(3)]}, more=prt)
+            self.assertEqual(self.outcomes(mpd, "P12-4-XV-43"), ["fail"])
+
+    def test_lmsg(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            segs = [self.segment(k * 2000) for k in range(3)]
+            mpd = self.service(tmp, {"v": segs}, extra_as={"v": ' segmentProfiles="lmsg"'})
+            self.assertEqual(self.outcomes(mpd, "P12-4-XV-36"), ["fail"])
+        with tempfile.TemporaryDirectory() as tmp:
+            segs = [self.segment(k * 2000, brands=b"msdhmsix" + (b"lmsg" if k == 2 else b"")) for k in range(3)]
+            mpd = self.service(tmp, {"v": segs})
+            self.assertEqual(self.outcomes(mpd, "P12-4-MPD-61"), ["warn"])
+            mpd = self.service(tmp, {"v": segs}, extra_as={"v": ' segmentProfiles="lmsg"'})
+            self.assertEqual(self.outcomes(mpd, "P12-4-XV-36"), ["pass"])
+            self.assertEqual(self.outcomes(mpd, "P12-4-MPD-61"), ["pass"])
+
+    def test_segment_alignment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mpd = self.service(tmp, {"a": [self.segment(k * 2000) for k in range(3)],
+                                     "b": [self.segment(k * 2000 + (400 if k else 0)) for k in range(3)]})
+            self.assertEqual(self.outcomes(mpd, "P12-2-XV-05"), ["warn"])
+            self.assertEqual(self.outcomes(mpd, "P12-2-XV-10"), ["fail"])
+        with tempfile.TemporaryDirectory() as tmp:
+            mpd = self.service(tmp, {"a": [self.segment(k * 2000) for k in range(3)], "b": [self.segment(k * 2000) for k in range(3)]})
+            self.assertEqual(self.outcomes(mpd, "P12-2-XV-05"), ["pass"])
+
+    def test_trick_mode_alignment_and_coding_dependency(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            mpd = self.service(tmp, {"v": [self.segment(k * 2000) for k in range(3)]})
+            for shift, dep, nonsync in ((0, "false", False), (400, "false", False), (0, "true", False), (0, "false", True)):
+                (d / "t").mkdir(exist_ok=True)
+                (d / "t" / "init.mp4").write_bytes(self.init())
+                for k in range(3):
+                    (d / "t" / f"{k + 1}.m4s").write_bytes(self.segment(k * 2000 + shift, n=10, dur=200, nonsync=nonsync))
+                text = mpd.read_text(encoding="utf-8").split("</Period>")[0]
+                trick = ('<AdaptationSet id="2" contentType="video" mimeType="video/mp4">'
+                         '<EssentialProperty schemeIdUri="http://dashif.org/guidelines/trickmode" value="1"/>'
+                         f'<SegmentTemplate timescale="{self.TS}" duration="2000" startNumber="1" initialization="$RepresentationID$/init.mp4" '
+                         f'media="$RepresentationID$/$Number$.m4s"/><Representation id="t" bandwidth="1000" codingDependency="{dep}"/></AdaptationSet>')
+                m2 = d / "trick.mpd"
+                m2.write_text(text + trick + "</Period></MPD>", encoding="utf-8")
+                xv01, xv02 = self.outcomes(m2, "P12-11-XV-01"), self.outcomes(m2, "P12-11-XV-02")
+                self.assertEqual(xv01, ["fail"] if shift else ["pass"], (shift, dep, nonsync))
+                self.assertEqual(xv02, ["pass"] if (dep == "false") != nonsync else ["warn"], (shift, dep, nonsync))
+
+    def test_thumbnail_tiles(self):
+        import struct
+        png = b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII", 13, b"IHDR", 1600, 180) + bytes(5) + bytes(1000)
+        jpeg = b"\xff\xd8\xff\xe0" + struct.pack(">H", 4) + b"JF" + b"\xff\xc0" + struct.pack(">HBHH", 11, 8, 180, 1600) + bytes(1000)
+        cases = (("image/jpeg", jpeg, "1600", "2000", {"P12-11-MPD-09": ["pass"], "P12-11-MPD-12": ["pass"], "P12-11-XV-06": ["pass"]}),
+                 ("image/jpeg", png, "1600", "2000", {"P12-11-MPD-09": ["fail"]}),
+                 ("image/png", png, "1280", "2000", {"P12-11-MPD-12": ["fail"]}),
+                 ("image/jpeg", jpeg, "1600", "100", {"P12-11-XV-06": ["fail"]}))
+        for mime, tile, width, bw, want in cases:
+            with tempfile.TemporaryDirectory() as tmp:
+                d = Path(tmp)
+                (d / "th").mkdir()
+                for k in (1, 2):
+                    (d / "th" / f"tile{k}.img").write_bytes(tile)
+                (d / "m.mpd").write_text(
+                    '<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" profiles="urn:mpeg:dash:profile:isoff-live:2011" type="static" '
+                    'mediaPresentationDuration="PT20S"><Period id="p" start="PT0S">'
+                    f'<AdaptationSet id="3" contentType="image" mimeType="{mime}"><Representation id="th" bandwidth="{bw}" width="{width}" height="180">'
+                    '<EssentialProperty schemeIdUri="http://dashif.org/guidelines/thumbnail_tile" value="5x1"/>'
+                    '<SegmentTemplate media="$RepresentationID$/tile$Number$.img" duration="10" startNumber="1"/>'
+                    '</Representation></AdaptationSet></Period></MPD>', encoding="utf-8")
+                for sid, out in want.items():
+                    self.assertEqual(self.outcomes(d / "m.mpd", sid), out, (mime, width, bw, sid))
+
+    def test_live_to_vod_template_variable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mpd = self.service(tmp, {"v": [self.segment(k * 2000) for k in range(3)]})
+            live = Path(tmp) / "live.mpd"
+            live.write_text(mpd.read_text(encoding="utf-8").replace("$Number$", "$Time$"), encoding="utf-8")
+            self.assertEqual(self.outcomes(mpd, "P12-4-XV-37", live), ["fail"])
+            self.assertEqual(self.outcomes(mpd, "P12-4-XV-37", mpd), ["pass"])
 
 
 if __name__ == "__main__":

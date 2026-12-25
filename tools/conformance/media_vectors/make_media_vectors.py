@@ -95,10 +95,10 @@ VECTORS = {
                           "", "P12-4-XV-26 P12-4-XV-27 P12-4-XV-03"),
     "live-time-tfdt-jump": ("live", "explicit addressing; tfdt of Segment 3 of v1 is 0.2 s later than its S@t",
                             "media: tfdt +2560 in v1 Segment 3", "P12-2-XV-23", ""),
-    "live-number-drift-ok": ("live", "simple addressing; every Segment of v1 starts 0.4 s late (tfdt +5120 throughout), within 50 % (a permitted deviation, not a defect)",
+    "live-number-drift-ok": ("live", "simple addressing; every video Segment starts 0.4 s late (tfdt +5120 throughout), within 50 % (a permitted deviation, not a defect)",
                              "", "", "P12-2-XV-26 P12-2-XV-27 P12-2-XV-23"),
-    "live-number-drift-bad": ("live", "simple addressing; every Segment of v1 starts 1.2 s late (tfdt +15360 throughout), over 50 %",
-                              "media: tfdt +15360 in every v1 Segment", "P12-2-XV-27", ""),
+    "live-number-drift-bad": ("live", "simple addressing; every video Segment starts 1.2 s late (tfdt +15360 throughout), over 50 %",
+                              "media: tfdt +15360 in every video Segment", "P12-2-XV-27", ""),
     "live-number-msd-short": ("live", "MPD@maxSegmentDuration PT1S while the Segments last 2 s",
                               "MPD: maxSegmentDuration PT1S", "P12-2-MPD-75", ""),
     "live-number-not-sap": ("live", "Segment 3 of v1 starts with a sample flagged as non-sync (startWithSAP 1)",
@@ -235,6 +235,13 @@ def package(dst: Path, inputs: list[tuple[Path, str, str]], profile: str, frag_m
             (d / ".mp4").rename(d / "init.mp4")
     for f in list(dst.rglob("*.mp4")):  # init segments and on-demand files: no wall-clock times (reproducible bytes)
         f.write_bytes(zero_times(f.read_bytes()))
+    for f in list(dst.rglob("*.m4s")):
+        # campaign 11 (V-2): MP4Box marks the last Segment of every live packaging with the lmsg brand; without
+        # @segmentProfiles lmsg that is the defect of live-lmsg-unsignalled (P4-R203), and it hid the defect of
+        # live-lmsg-missing. The brand is removed here and added only where a vector needs it.
+        data = f.read_bytes()
+        if find(data, ["styp"]):
+            f.write_bytes(set_styp(data, remove=[b"lmsg"]))
     if (dst / "a1" / "init.mp4").exists():
         # the AAC encoder delay edit list of the audio track is removed, so that the earliest presentation time of
         # every audio Segment equals its tfdt and the SegmentTimeline can be written from the tfdt values
@@ -751,9 +758,12 @@ def build_all(out: Path) -> dict[str, str]:
             write(vid, mpd(static_live_attrs(), f'  <Period id="p0" start="PT0S">\n{video_as(vt)}{audio_as(at)}  </Period>\n  {UTC}\n', PROF_LIVE))
             continue
         if vid in ("live-number-drift-ok", "live-number-drift-bad"):
+            # campaign 11 (V-3): the drift is applied to both video Representations, so that the Segments stay aligned
+            # (@segmentAlignment true) and the vector keeps one property (campaign 10 shifted v1 only)
             shift = 5120 if vid.endswith("ok") else 15360
-            for k in range(1, N_SEG + 1):
-                edit(folder / "v1" / f"{k}.m4s", lambda s: set_tfdt(s, lambda x: x + shift))
+            for rid in ("v1", "v2"):
+                for k in range(1, N_SEG + 1):
+                    edit(folder / rid / f"{k}.m4s", lambda s: set_tfdt(s, lambda x: x + shift))
         if vid == "live-number-not-sap":
             edit(folder / "v1" / f"{DEFECT_SEG}.m4s", set_first_sample_non_sync)
         write(vid, live_static(vid, folder, mode, msd="PT1S" if vid == "live-number-msd-short" else "PT2.1S"))
