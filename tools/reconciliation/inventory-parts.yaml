@@ -100,6 +100,7 @@ parts:
     - specs/part04-live-low-latency/01-part04.inc.md
     - specs/part04-live-low-latency/00-live-services.inc.md
     - specs/part04-live-low-latency/02-low-latency.inc.md
+    - specs/part04-live-low-latency/03-change-history.inc.md
     inventory: docs/reconciliation/part04/requirements.yaml
     matrix: docs/reconciliation/part04/traceability.md
     annotations: tools/reconciliation/part04_annotations.tsv

@@ -36,6 +36,27 @@ Use the label `Part 12` or the title prefix `[Part 12]:` to associate the issue
 with this part. For issues related to other parts, use the corresponding label
 or prefix (e.g. `[Part 2]:`, `[Part 4]:`).
 
+# References # {#doc-references}
+
+The following referenced documents are necessary for the application of this part:
+
+- ISO/IEC 23009-1, *Dynamic adaptive streaming over HTTP (DASH) — Part 1: Media
+    presentation description and segment formats* [[!MPEGDASH]].
+- The DASH-IF IOP v5 parts whose requirements the statements of this part check: Parts 2,
+    3, 4 and 11 (requirement inventories) and the feature-level statements of Parts 5, 7, 8
+    and 9.
+
+The following documents are cited for information. The editions to which the statements
+refer are listed in [[#edition-model]].
+
+- ISO/IEC 23000-19, *Common media application format (CMAF) for segmented media*.
+- DASH-IF, *Guidelines for Implementation: DASH-IF Interoperability Points*, version 4.3.
+- DASH-IF, *DASH-IF Implementation Guidelines: The DASH Timing Model*.
+- DASH-IF, *Change Request: Low-latency Modes for DASH*, revision r8.
+- DASH-IF, *DASH-IF Implementation Guidelines: Conversion of Live Services to VoD*.
+- The DASH-IF Conformance Software, dashcheck, [=dash.js=] and [=livesim2=], described in
+    [[#tools]].
+
 # Terms and Definitions # {#terms}
 
 : <dfn>DASH-IF Conformance Validator</dfn>
@@ -804,42 +825,39 @@ workflow.
 <table class="data">
   <caption>Local validator-start coverage for active migration parts.</caption>
   <thead>
-    <tr><th>Part<th>Validator-start tool<th>Fixture root<th>Planning/report reference<th>Runtime dependency
+    <tr><th>Part<th>Validator-start tool<th>Fixture root<th>Runtime dependency
   <tbody>
     <tr>
       <td>Part 2 Core CMAF
       <td>`tools/validation/validate_part2_core_cmaf_mpd.py`
       <td>`specs/part02-core-cmaf/examples/`
-      <td>`rag/reports/part02-core-cmaf-conformance-plan.md`
       <td>Segment parser for CMAF brands, chunks, and switching constraints.
     <tr>
       <td>Part 3 On-Demand
       <td>`tools/validation/validate_part3_on_demand_mpd.py`
       <td>`specs/part03-on-demand/examples/`
-      <td>`rag/reports/part03-on-demand-conformance-plan.md`
       <td>dash.js seek and random-access playback checks.
     <tr>
       <td>Part 4 Live and Low-Latency
       <td>`tools/validation/validate_part4_live_mpd.py`
       <td>`specs/part04-live-low-latency/examples/`
-      <td>`rag/reports/part04-live-low-latency-conformance-plan.md`
       <td>livesim2 deterministic live streams and dash.js live-edge behavior checks.
     <tr>
       <td>Part 5 Ad Insertion
       <td>`tools/validation/validate_part5_scte35_events.py`; `tools/validation/validate_part5_ad_content_mpd.py`; `tools/validation/validate_part5_if5_spliced_mpd.py`
       <td>`specs/part05-ad-insertion/examples/`
-      <td>`rag/reports/part05-f0010-test-vector-inventory.md`; `rag/reports/part05-f0010-next-implementation-batch.md`
       <td>dash.js playback, livesim2 SGAI, and Part 6 EME/DRM coverage.
     <tr>
       <td>Part 9 Text
       <td>`tools/validation/validate_part9_text_mpd.py`
       <td>`specs/part09-text/examples/`
-      <td>`rag/reports/part09-f0009-test-vector-inventory.md`
       <td>Segment parser and dash.js rendering/selection behavior checks.
+    <tr>
+      <td>Part 11 Additional Technologies
+      <td>`tools/validation/validate_part11_additional_mpd.py`
+      <td>`specs/part11-additional-technologies/examples/`
+      <td>Segment parser for the format and pixel size of thumbnail tiles; client checks of trick-mode selection.
 </table>
-
-The roll-up dashboard for this local validator-start coverage is maintained in
-`rag/reports/conformance-validator-start-dashboard.md`.
 
 ## Issue Tracking and Coordination ## {#tools-github}
 
@@ -1200,8 +1218,7 @@ define new Part 9 requirements.
 Note: This Part 9 mapping is a planning overview. It
 should be reconciled with actual DASH-IF Conformance Validator coverage, dash.js
 sample coverage, and the DASH-IF Test Assets Database before being treated as a
-complete conformance plan. The corresponding issue-ready coverage index is
-maintained in `rag/reports/part09-f0009-issue-index.md`.
+complete conformance plan.
 
 ## Initial Part 5 ad-insertion conformance mapping ## {#tools-part5-ad-insertion-conformance}
 
@@ -1258,12 +1275,10 @@ SGAI/sample coverage, livesim2 SGAI support, and the DASH-IF Test Assets
 Database before being treated as a complete conformance plan.
 
 M1 synchronization note: execution has started for the Part 5 / F-0010 visual
-review and validator-start work package. The current M1 checklist is tracked in
-`rag/reports/part05-f0010-m1-visual-validator-start.md`.
+review and validator-start work package.
 
 Initial local validator tools, fixtures, and the explicit fixture inventory are
-now available for the first three Part 5 validator buckets. The inventory is
-maintained at `rag/reports/part05-f0010-test-vector-inventory.md`:
+now available for the first three Part 5 validator buckets:
 
 <table class="data">
   <caption>Initial Part 5 validator tool and fixture inventory.</caption>
@@ -1296,56 +1311,3 @@ Remaining Part 5 conformance synchronization items include:
 - add IF-7 SGAI/livesim2/dash.js checks,
 - add IF-8 tracking sample checks,
 - add IF-9 clear/encrypted playback checks.
-
-# Change History # {#change-history}
-
-<table class="data">
-  <caption>Part 12 change history.</caption>
-  <thead>
-    <tr><th>Version<th>Date<th>Change
-  <tbody>
-    <tr>
-      <td>0.1
-      <td>Initial
-      <td>Migrated from the Part 12 draft; reference-tool sections updated to current dash.js and the second-generation livesim2 (CMAF Ingest, SGAI, stateless URL parameters).
-    <tr>
-      <td>0.2
-      <td>Reconciliation
-      <td>Added initial Part 9 text-track conformance mapping for CMAF text profiles, text/video Adaptation Set signalling, CTA 608/708, IMSC1, chunks/gaps, and client selection.
-    <tr>
-      <td>0.3
-      <td>Reconciliation
-      <td>Added initial Part 5 ad-insertion conformance mapping covering IF-3 through IF-9 validator, dash.js, livesim2, and test-asset expectations.
-    <tr>
-      <td>0.4
-      <td>Reconciliation
-      <td>Added initial Part 2 core CMAF and timing model conformance mapping (10 features: Period timing, segment addressing, clock sync, availability window, MPD updates, period connectivity, timing constraints, forbidden techniques, segment loss, stand-alone text). Added initial Part 4 live service conformance mapping (5 features: dynamic service requirements, MPD snapshot validity, segment-based updates, UTCTiming, live client joining).
-    <tr>
-      <td>0.5
-      <td>Reconciliation
-      <td>Added initial Part 3 on-demand service conformance mapping (6 features: static presentation requirements, determinable duration, full period coverage, on-demand profile, wall-clock-independent availability, multi-Period on-demand).
-    <tr>
-      <td>0.6
-      <td>Reconciliation
-      <td>Added initial Part 7 video conformance mapping (6 features: adaptation set signalling, color space, H.264/AVC, H.265/HEVC, Codec Registry compliance, scan type). Added initial Part 8 audio conformance mapping (5 features: adaptation set signalling, HE-AACv2, E-AC-3/AC-4 AudioChannelConfiguration, MPEG-H 3D Audio, Codec Registry compliance).
-    <tr>
-      <td>0.7
-      <td>Proposal (not agreed)
-      <td>Editors' proposals PC-P12-01 to PC-P12-04: check classes and agreement status; check catalogue and statement identifiers; coverage of the Part 2, 3 and 4 candidate checks by the Conformance Validator (59d220bc), by agreement status, with candidate mappings separated from executed checks; description of the validator as reviewed. Proof of concept in `tools/conformance/`.
-    <tr>
-      <td>0.7.1
-      <td>Editorial (example fix)
-      <td>The <code>valid-*</code> example MPDs of Parts 2, 3 and 4 made schema-valid (5th and 6th edition): integer <code>AdaptationSet@id</code> and <code>ServiceDescription@id</code>, <code>UTCTiming</code> after <code>Period</code>, <code>MPD@publishTime</code> added to the live example. Validator outcomes unchanged. Note on schema validity versus IOP results added.
-    <tr>
-      <td>0.8
-      <td>Editor's candidate (direction H)
-      <td>Clause 3, conformance framework: statement model with stable IDs and revisions, conformance classes (agreed, editor-resolved, experimental), severity, specification editions, test vectors with SHA-256, executable checks, crosswalk to the DASH-IF Conformance Software and dashcheck, result vocabulary, reporting, maintenance. Replaces the proposals PC-P12-01 to PC-P12-04. Statement catalogue updated to Part 2 0.3, Part 3 0.3 and Part 4 0.5 (new, retired and changed requirement IDs); feature-level statements for Parts 5, 7, 8 and 9; dashcheck added to the tools; mapping tables updated to the editor's candidates. Annex A generated from the catalogue and the campaign 8 data. Followed by the Part 2 0.4 and Part 4 0.6 reconciliation: retired Part 4 IDs replaced by their Part 2 statements; producer reference time comparison settled by Part 2 (MPD-only checks warn beyond a 2 ms bound); `@availabilityTimeOffset` checks normative under P2-R171; LeapSecondInformation check gap recorded.
-    <tr>
-      <td>0.9
-      <td>Editor's candidate (direction H; review fixes)
-      <td>Independent review of Part 12 (R12-01 to R12-25) applied. Identifier ledger and the rule that a retired statement stays retired (P12-3-SEG-02 to -05 retired; P3-R031 checked by the new P12-3-SEG-10 to -13). Classes: agreed text changed in substance by an editor direction is editor-resolved (22 requirements of Parts 2, 3 and 4 reclassified through their annotations); informative Part 4 sentences with keyword markup and statements on the open item D-T-05 are experimental. Severity per check, and statements that mix shall and should split. Part 12 maps tool findings to outcomes (check table, mapping full, part or related; approximate methods give warn; every validator code linked; Part 5 and Part 9 validators linked to their feature-level statements). Verdict "incomplete" for reports with normative statements not run or inconclusive; report contents defined (catalogue revision, input SHA-256, editions, summary per class). Proof of concept: on-demand profile gating, not-run and inconclusive outcomes, three new vectors. One hash basis for vectors; positive vectors registered. Per-campaign snapshots; tool crosswalk on campaign 9 (commit c8ea0a8), with campaign evidence used only for statements whose revision has not changed. Edition rows generated from the parts (Part 2 0.5, Part 3 0.4, Part 4 0.7); feature traces for the statements of Parts 5, 7, 8 and 9.
-    <tr>
-      <td>0.10
-      <td>Editor's candidate (direction H; campaign 10)
-      <td>Conformance Software mapping of the 136 statements that campaign 9 left unassessed (code reading of 59d220b). Real-media test vectors (40: 13 conforming, 27 with one documented defect each) for on-demand indexing, live addressing, Segment timing, multi-Period, live-to-VoD conversion, low latency with prft and edit lists, from a byte-deterministic generator; registered with the SHA-256 of their MPD and media. Campaign 10 (221 repository MPDs of 4ff3942 and the media vectors, Conformance Software 59d220b, dashcheck 3904445) imported: every active statement assessed at its current revision. Tool descriptions updated with the Segment-level evidence. No statement changed.
-</table>

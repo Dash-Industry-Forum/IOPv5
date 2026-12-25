@@ -707,8 +707,7 @@ The following is recommended:
 ### Fast Switching Adaptation Sets ### {#ll-fast-switching}
 
 Note: Fast Switching Adaptation Set generation and signalling is not specified in
-this edition. Reconciliation against Low-Latency CR r8/r9 (see
-`rag/reports/reconcile-low-latency-r8-r9.md`) found no new normative construct:
+this edition. Reconciliation against Low-Latency CR r8/r9 found no new normative construct:
 both CRs specify resynchronization via the existing <b>Resync</b> element (see
 [[#ll-resync]]) rather than a distinct "Addressable Resync Representation". The
 ARR concept is retained only as a forward-looking term pending MPEG-DASH.
@@ -1253,8 +1252,7 @@ DASH segment and each CMAF chunk is offered as an HTTP chunk.
 
 Note: A <b>Broadcast TV Profile</b> extension (issue #88) is explicitly deferred to a future
 version in both Low-Latency CR r8 (clause 9.X.6.4.4) and r9; no
-normative text exists to migrate yet. Tracked as future work (see
-`rag/reports/reconcile-low-latency-r8-r9.md`).
+normative text exists to migrate yet. Tracked as future work.
 
 ## Client Implementation Guidelines (Informative) ## {#ll-client-guidelines}
 

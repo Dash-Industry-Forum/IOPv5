@@ -45,3 +45,7 @@ path: 01-conformance.inc.md
 <pre class=include>
 path: 02-catalogue-crosswalk.inc.md
 </pre>
+
+<pre class=include>
+path: 03-change-history.inc.md
+</pre>

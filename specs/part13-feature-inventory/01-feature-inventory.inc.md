@@ -1,3 +1,35 @@
+# Scope # {#scope}
+
+This document is an informative companion to DASH-IF IOP v5. It lists the DASH features
+that IOP v5 addresses, gives for each feature its support status, the part or external
+specification that is authoritative for it and the related requirements and conformance
+statements, and records the inconsistencies found between the parts. It specifies no
+requirement.
+
+# References # {#doc-references}
+
+This document specifies no requirement and therefore has no normative references. It
+cites for information:
+
+- ISO/IEC 23009-1, *Dynamic adaptive streaming over HTTP (DASH) — Part 1: Media
+    presentation description and segment formats*, and the MPD schemas of its editions
+    ([[#dash-core-feature-timeline]]).
+- DASH-IF IOP v5 Parts 1 to 12 ([[#iopv5-parts]]).
+- The DASH-IF-IOP extension specifications listed in [[#dash-if-iop-extensions]] and the
+    external specifications named in the assignments ([[#feature-assignments]]).
+- The DASH-IF reference tools listed in [[#reference-tools]].
+
+# Terms and Definitions # {#terms}
+
+- **Feature**: a named interoperability capability, as described in [[#feature-model]].
+- **Owning part** (home): the clause of an IOP v5 part that is authoritative for a feature
+    ([[#record-fields]]).
+- **Assignment**: part, external specification, not supported or future enhancement
+    ([[#feature-assignments]]).
+- **Coverage verdict**: the strength of the coverage of a feature by requirements and
+    Part 12 statements ([[#coverage-matrix]]).
+- **Pn#anchor**: the clause with the anchor *anchor* in IOP v5 Part *n*.
+
 # Introduction # {#introduction}
 
 This part is informative. It answers one question that no other part answers: which
@@ -61,7 +93,7 @@ Each record of [[#feature-inventory]] has these fields:
 
 <dl>
   <dt>Feature ID</dt>
-  <dd>A stable identifier. Identifiers of the earlier seed are kept where the feature is the same (for example <code>dynamic-mpd-live</code>, <code>utc-timing</code>, <code>cmaf-chunked-delivery</code>); the seed <code>rag/features/feature-inventory.yaml</code> uses the record identifiers and lists replaced seed identifiers as <code>previous_ids</code>. Each record has the anchor <code>feature-</code> followed by its identifier.</dd>
+  <dd>A stable identifier. Identifiers of the earlier seed are kept where the feature is the same (for example <code>dynamic-mpd-live</code>, <code>utc-timing</code>, <code>cmaf-chunked-delivery</code>); the earlier seed inventory uses the record identifiers and lists replaced seed identifiers as <code>previous_ids</code>. Each record has the anchor <code>feature-</code> followed by its identifier.</dd>
 
   <dt>Status</dt>
   <dd>The IOP v5 support status, see [[#support-status]].</dd>

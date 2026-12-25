@@ -529,6 +529,8 @@ documentation identifies:
 
 # Open Issues and Work Items # {#open-issues}
 
+<!-- Publication (campaign 10, publication-review PR-10): this clause is a drafting aid and is removed before WG review; its open items are tracked in docs/editor-candidate/OPEN-QUESTIONS.md. -->
+
 Revision 0.2 completes the trick-mode and thumbnail clauses from IOP v4.3 and
 states the treatment of the other functionalities of this part. The resolutions are
 recorded in `docs/editor-candidate/part11-resolution-log.md`. The following

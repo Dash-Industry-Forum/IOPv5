@@ -96,3 +96,7 @@ path: 00-live-services.inc.md
 <pre class=include>
 path: 02-low-latency.inc.md
 </pre>
+
+<pre class=include>
+path: 03-change-history.inc.md
+</pre>

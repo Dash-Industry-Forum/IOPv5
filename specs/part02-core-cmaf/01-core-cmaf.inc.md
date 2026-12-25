@@ -2132,6 +2132,8 @@ MPD fields having datatype `xs:duration` <span class=modal-keyword>shall not</sp
 
 # Open Issues and Work Items # {#open-issues}
 
+<!-- Publication (campaign 10, publication-review PR-10): this clause is a drafting aid and is removed before WG review; its open items are tracked in docs/editor-candidate/OPEN-QUESTIONS.md. -->
+
 Revision 0.3 resolves the proposals PC-P2-01 to PC-P2-08 and the decision items
 D-P2-01 to D-P2-12 according to the editor directions of 2026-12-24; revision 0.4
 reconciles it with Part 4; revision 0.5 corrects the defects found by an independent

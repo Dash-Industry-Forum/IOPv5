@@ -1,0 +1,52 @@
+<h2 class="no-num" id="change-history">Annex B (informative): Change History</h2>
+
+<table class="data">
+  <caption>Part 12 change history.</caption>
+  <thead>
+    <tr><th>Version<th>Date<th>Change
+  <tbody>
+    <tr>
+      <td>0.1
+      <td>Initial
+      <td>Migrated from the Part 12 draft; reference-tool sections updated to current dash.js and the second-generation livesim2 (CMAF Ingest, SGAI, stateless URL parameters).
+    <tr>
+      <td>0.2
+      <td>Reconciliation
+      <td>Added initial Part 9 text-track conformance mapping for CMAF text profiles, text/video Adaptation Set signalling, CTA 608/708, IMSC1, chunks/gaps, and client selection.
+    <tr>
+      <td>0.3
+      <td>Reconciliation
+      <td>Added initial Part 5 ad-insertion conformance mapping covering IF-3 through IF-9 validator, dash.js, livesim2, and test-asset expectations.
+    <tr>
+      <td>0.4
+      <td>Reconciliation
+      <td>Added initial Part 2 core CMAF and timing model conformance mapping (10 features: Period timing, segment addressing, clock sync, availability window, MPD updates, period connectivity, timing constraints, forbidden techniques, segment loss, stand-alone text). Added initial Part 4 live service conformance mapping (5 features: dynamic service requirements, MPD snapshot validity, segment-based updates, UTCTiming, live client joining).
+    <tr>
+      <td>0.5
+      <td>Reconciliation
+      <td>Added initial Part 3 on-demand service conformance mapping (6 features: static presentation requirements, determinable duration, full period coverage, on-demand profile, wall-clock-independent availability, multi-Period on-demand).
+    <tr>
+      <td>0.6
+      <td>Reconciliation
+      <td>Added initial Part 7 video conformance mapping (6 features: adaptation set signalling, color space, H.264/AVC, H.265/HEVC, Codec Registry compliance, scan type). Added initial Part 8 audio conformance mapping (5 features: adaptation set signalling, HE-AACv2, E-AC-3/AC-4 AudioChannelConfiguration, MPEG-H 3D Audio, Codec Registry compliance).
+    <tr>
+      <td>0.7
+      <td>Proposal (not agreed)
+      <td>Editors' proposals PC-P12-01 to PC-P12-04: check classes and agreement status; check catalogue and statement identifiers; coverage of the Part 2, 3 and 4 candidate checks by the Conformance Validator (59d220bc), by agreement status, with candidate mappings separated from executed checks; description of the validator as reviewed. Proof of concept in `tools/conformance/`.
+    <tr>
+      <td>0.7.1
+      <td>Editorial (example fix)
+      <td>The <code>valid-*</code> example MPDs of Parts 2, 3 and 4 made schema-valid (5th and 6th edition): integer <code>AdaptationSet@id</code> and <code>ServiceDescription@id</code>, <code>UTCTiming</code> after <code>Period</code>, <code>MPD@publishTime</code> added to the live example. Validator outcomes unchanged. Note on schema validity versus IOP results added.
+    <tr>
+      <td>0.8
+      <td>Editor's candidate (direction H)
+      <td>Clause 3, conformance framework: statement model with stable IDs and revisions, conformance classes (agreed, editor-resolved, experimental), severity, specification editions, test vectors with SHA-256, executable checks, crosswalk to the DASH-IF Conformance Software and dashcheck, result vocabulary, reporting, maintenance. Replaces the proposals PC-P12-01 to PC-P12-04. Statement catalogue updated to Part 2 0.3, Part 3 0.3 and Part 4 0.5 (new, retired and changed requirement IDs); feature-level statements for Parts 5, 7, 8 and 9; dashcheck added to the tools; mapping tables updated to the editor's candidates. Annex A generated from the catalogue and the campaign 8 data. Followed by the Part 2 0.4 and Part 4 0.6 reconciliation: retired Part 4 IDs replaced by their Part 2 statements; producer reference time comparison settled by Part 2 (MPD-only checks warn beyond a 2 ms bound); `@availabilityTimeOffset` checks normative under P2-R171; LeapSecondInformation check gap recorded.
+    <tr>
+      <td>0.9
+      <td>Editor's candidate (direction H; review fixes)
+      <td>Independent review of Part 12 (R12-01 to R12-25) applied. Identifier ledger and the rule that a retired statement stays retired (P12-3-SEG-02 to -05 retired; P3-R031 checked by the new P12-3-SEG-10 to -13). Classes: agreed text changed in substance by an editor direction is editor-resolved (22 requirements of Parts 2, 3 and 4 reclassified through their annotations); informative Part 4 sentences with keyword markup and statements on the open item D-T-05 are experimental. Severity per check, and statements that mix shall and should split. Part 12 maps tool findings to outcomes (check table, mapping full, part or related; approximate methods give warn; every validator code linked; Part 5 and Part 9 validators linked to their feature-level statements). Verdict "incomplete" for reports with normative statements not run or inconclusive; report contents defined (catalogue revision, input SHA-256, editions, summary per class). Proof of concept: on-demand profile gating, not-run and inconclusive outcomes, three new vectors. One hash basis for vectors; positive vectors registered. Per-campaign snapshots; tool crosswalk on campaign 9 (commit c8ea0a8), with campaign evidence used only for statements whose revision has not changed. Edition rows generated from the parts (Part 2 0.5, Part 3 0.4, Part 4 0.7); feature traces for the statements of Parts 5, 7, 8 and 9.
+    <tr>
+      <td>0.10
+      <td>Editor's candidate (direction H; campaign 10)
+      <td>Conformance Software mapping of the 136 statements that campaign 9 left unassessed (code reading of 59d220b). Real-media test vectors (40: 13 conforming, 27 with one documented defect each) for on-demand indexing, live addressing, Segment timing, multi-Period, live-to-VoD conversion, low latency with prft and edit lists, from a byte-deterministic generator; registered with the SHA-256 of their MPD and media. Campaign 10 (221 repository MPDs of 4ff3942 and the media vectors, Conformance Software 59d220b, dashcheck 3904445) imported: every active statement assessed at its current revision. Tool descriptions updated with the Segment-level evidence. Consolidation of campaign 10: 33 statements P12-11-* for the requirements of Part 11 revision 0.2 (25 agreed, 7 editor-resolved, 1 experimental), validator codes of Part 11 linked or excluded with a reason; References clause added; workspace paths removed from the visible text; Annex A designated informative; Change History moved to Annex B.
+</table>

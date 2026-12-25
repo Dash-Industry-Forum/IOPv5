@@ -393,6 +393,8 @@ every Period.
 
 # Open Issues and Work Items # {#open-issues}
 
+<!-- Publication (campaign 10, publication-review PR-10): this clause is a drafting aid and is removed before WG review; its open items are tracked in docs/editor-candidate/OPEN-QUESTIONS.md. -->
+
 Revision 0.3 resolves the open topics of the earlier drafts of this part (the
 MPD information for live-profile Segment structures, the DASH-IF On-Demand Profile
 identifier, the `sidx` constraints, the mixed on-demand identifier and its
