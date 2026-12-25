@@ -18,6 +18,7 @@ main table.data { font-size: .95em; }
 
 /* Not a DASH-IF publication: drafts, errata candidates, unconfirmed web editions (template.BANNER) */
 .iop-banner { margin: 0; padding: .45em 1em; font-size: .9rem; text-align: center; color: #fff; background: #9a3412; }
+.iop-banner a { color: #fff; text-decoration: underline; font-weight: 600; }   /* links in the banner (for example the latest version) on the dark background */
 .iop-mark { font-weight: bold; color: #9a3412; text-transform: uppercase; letter-spacing: .02em; }
 .iop-legal { margin: 0 0 2em; font-size: .9em; color: var(--iop-muted); }
 .iop-legal p { margin: 0 0 .75em; }
