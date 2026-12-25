@@ -32,7 +32,9 @@ parts:
      summary: "Common encryption, key rotation, enhanced clear key and the content protection schema.",
      published: {version: 5.1.0, date: 2025-12-09, url: "https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf", sha256: a2dd9f0280c926981d21018c52374459da4b2a47aac82b59446930dcd685ba38},
      earlier: [{version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part6-v5.0.0.pdf", sha256: b2b3e95963474329e279412632ee30a8ace1e45827f22fc0e1bd0abcd922a2ca}]}
-  - {number: 7, folder: part07-video, title: "Video", status: Unconfirmed Web Edition, template: true,
+  # Maintenance candidate 5.1.1-draft.3 of the published 5.1.0 (branch maintenance/part07-5.1.1-candidate). Status and
+  # Revision mark the build as a draft on the cover and on every page; the published 5.1.0 entry is unchanged.
+  - {number: 7, folder: part07-video, title: "Video", status: Working Draft, template: true,
      summary: "CMAF media profiles and DASH signalling for video.",
      published: {version: 5.1.0, date: 2026-11-24, url: "https://github.com/user-attachments/files/35342815/DASH-IF-IOP-Part-7-v5.1.0-Video.pdf", sha256: 196c6fd6edaac7567b95d576159ef058da5009541374e17f19fd0c82039fd66f},
      earlier: [{version: 5.0.0, date: 2022-05-31, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part7-v5.0.0.pdf", sha256: 4357a81bea5c54b07b076f72e5e6953a91307bb80ffff48851c4e84aeacc0524}]}
