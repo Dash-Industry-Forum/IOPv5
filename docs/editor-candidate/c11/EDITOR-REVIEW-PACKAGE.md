@@ -1,5 +1,7 @@
 # Campaign 11: editor review package (the 55 Campaign 10 decisions, consolidated)
 
+> For the decisions, use the self-contained [`EDITOR-DECISIONS-FINAL.md`](EDITOR-DECISIONS-FINAL.md) (2026-12-25); this package remains the record.
+
 Stream "decisions", branch `campaign11/decisions`, based on the integration head c76865f.
 Input: [`c10/EDITOR-DECISIONS.md`](../c10/EDITOR-DECISIONS.md) (55 decisions T-01 to T-31,
 P-01 to P-11, F-01 to F-06, R-01 to R-07) and the files it cites. Paths are relative to
