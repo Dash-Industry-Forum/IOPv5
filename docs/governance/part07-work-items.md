@@ -38,3 +38,17 @@ These corrections would give version 5.1.1.
 ## Existing issues to review
 
 Issue #92 (HEVC levels for 4K and HD) and issues #45 and #64 (VVC, duplicates of each other) assume that Part 7 defines requirements for specific codecs. Version 5.1.0 does not. The Working Group could close them or move them to the codec registry.
+
+## Open topics formerly listed in the web edition (FR-05)
+
+The web edition had an extra subclause "Document Status" in Annex A with the table "Part 7 open issues and
+topics to progress". The published 5.1.0 PDF has no such subclause, so it was removed from the web edition
+and from this candidate (editor decision FR-05, Campaign 12). The topics stay open here and in the issue tracker:
+
+| Topic (as listed in the removed table) | Status | Issue |
+|---|---|---|
+| New video codec description: VVC | Open | [#45](https://github.com/Dash-Industry-Forum/IOPv5/issues/45) (open; #64 is a closed duplicate) |
+| New video codec description: AV1 | Open | No issue yet. To be filed by the editor if the topic is kept |
+| Dolby Vision | Open | [#47](https://github.com/Dash-Industry-Forum/IOPv5/issues/47) (open; #66 is a closed duplicate) |
+
+Issues #111 to #117 are editorial points of the published text and do not cover these topics.
