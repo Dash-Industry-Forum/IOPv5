@@ -340,6 +340,16 @@ class Archive(unittest.TestCase):
             self.assertEqual(made["version"], "5.1.0")
             # The same sources again: allowed, and the folder stays as it was.
             self.site("second", previous=first)
+            # The same text with another catalogue or template (every later release changes parts.yaml): allowed,
+            # and the folder on the site is kept byte for byte.
+            kept = (first / "part-7/5.1.0/release.json").read_text(encoding="utf-8")
+            other = json.loads(kept)
+            other["sources"]["publication/parts.yaml"] = "1" * 40
+            other["sources"]["publication/template"] = "2" * 40
+            (first / "part-7/5.1.0/release.json").write_text(json.dumps(other), encoding="utf-8")
+            fourth = self.site("fourth", previous=first)
+            self.assertTrue(assemble_site.same_tree(first / "part-7/5.1.0", fourth / "part-7/5.1.0"))
+            (first / "part-7/5.1.0/release.json").write_text(kept, encoding="utf-8")
             # Other sources for the same version: refused.
             made["sources"]["specs/part07-video"] = "0" * 40
             (first / "part-7/5.1.0/release.json").write_text(json.dumps(made), encoding="utf-8")

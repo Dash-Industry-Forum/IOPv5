@@ -117,7 +117,11 @@ def main() -> int:
         print(__doc__, file=sys.stderr)
         return 2
     archive, name, site = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
-    want, got = expected(name), members(archive)
+    want = expected(name)
+    if not archive.is_file():
+        print(f"No archive {archive} of the rollback point {name}. Nothing was unpacked.")
+        return 1
+    got = members(archive)
     found = problems(want, got)
     if found:
         print("The archive is not the listed site. Nothing was unpacked.\n" + "\n".join(f"  {p}" for p in found))

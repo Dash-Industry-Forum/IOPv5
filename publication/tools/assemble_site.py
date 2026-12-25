@@ -195,6 +195,11 @@ def content_id(doc: dict) -> dict[str, str]:
     return {i: template.git("rev-parse", f"HEAD:{i}") for i in items}
 
 
+def text_of(sources: dict[str, str]) -> dict[str, str]:
+    """The Git ids of the text of a release (specs/<part>, specs/_boilerplate) out of its release.json sources."""
+    return {k: v for k, v in sources.items() if k.startswith("specs/")}
+
+
 def same_tree(a: Path, b: Path) -> bool:
     files_a = sorted(p.relative_to(a).as_posix() for p in a.rglob("*") if p.is_file())
     files_b = sorted(p.relative_to(b).as_posix() for p in b.rglob("*") if p.is_file())
@@ -216,8 +221,11 @@ def keep_versions(site: Path, previous: Path, docs: list[dict]) -> list[str]:
             continue
         made = new / RELEASE
         if made.is_file() and (old / RELEASE).is_file():
-            # A release of this version from HTML: allowed again only from exactly the same sources.
-            if json.loads(made.read_text(encoding="utf-8"))["sources"] != json.loads((old / RELEASE).read_text(encoding="utf-8"))["sources"]:
+            # A release of this version from HTML: allowed again only from exactly the same text (the sources
+            # of the part and the shared text). The catalogue and the template change with every release; the
+            # folder on the site is kept as it is anyway (found in the campaign 12 rehearsal: an approval of a
+            # released part that stayed in approvals.yaml stopped every later release).
+            if text_of(json.loads(made.read_text(encoding="utf-8"))["sources"]) != text_of(json.loads((old / RELEASE).read_text(encoding="utf-8"))["sources"]):
                 problems.append(f"{key[0]}/{key[1]}/ is published already; changed sources need a new version number")
         elif made.is_file():
             problems.append(f"{key[0]}/{key[1]}/ is published already as PDF; it cannot be replaced by a new web edition")
