@@ -6,10 +6,10 @@ Compared: the published PDF, pages 4 to 17, and the HTML built with `--template`
 
 | No. | Place | Difference | Class |
 |---|---|---|---|
-| 1 | IPR | Taken from the shared file `specs/_boilerplate/ipr.inc.md`. **The last paragraph of the published disclaimer is missing there**: "Note that technologies included in this document and for which no test and conformance material is provided, are only published as candidate technologies, and may be removed if no test material is provided before releasing a new version of this guidelines document. For the availability of test material, please check https://www.dashif.org." The shared file has a note about IPR declarations instead, which is not in the PDF | Open: lost in the shared file, needs a decision for all parts |
+| 1 | IPR | Taken from the shared file `specs/_boilerplate/ipr.inc.md`. The last paragraph of the published disclaimer ("Note that technologies included in this document and for which no test and conformance material is provided, are only published as candidate technologies, ...") was missing there when this record was made; it was restored in commit 16c6ea5 ("Restore the published IPR text, foreword and modal verbs clause"), and the comparison of campaign 11 finds the sentence identical | Resolved (16c6ea5) |
 | 2 | IPR | Commas, "permitted" for "pe mitted", "third-party rules", `https://` | Editorial, shared file |
-| 3 | Modal verbs terminology | Shared file, too. "clause 3.2 of the ETSI Drafting Rules" is only "the ETSI Drafting Rules", without the link; "deliverables" is "DASH-IF deliverables" | Open: shared file |
-| 4 | Foreword | Comes after "Modal verbs terminology", because the shared file contains that clause. In the PDF it comes before | Editorial |
+| 3 | Modal verbs terminology | Shared file, too. The record said "the ETSI Drafting Rules" without "clause 3.2" and "DASH-IF deliverables"; the shared file now has the published wording ("clause 3.2 of the ETSI Drafting Rules", "deliverables"), restored in 16c6ea5 | Resolved (16c6ea5) |
+| 4 | Foreword | The record said the Foreword came after "Modal verbs terminology". Since 16c6ea5 the shared file has the published order: Foreword, then Modal verbs terminology | Resolved (16c6ea5) |
 | 5 | 5.2 | The table has the caption "Reference points of the DASH-based distribution architecture". The PDF has none (D4) | Editorial |
 | 6 | Annex A | The table is Table 2, because numbers are generated. The PDF calls it "Table 1" (D4) | Editorial |
 | 7 | Annex X | The table has a caption. Three empty rows are left out | Editorial |
