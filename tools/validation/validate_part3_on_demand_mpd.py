@@ -72,6 +72,7 @@ REQUIREMENTS = {
     "P3_PERIOD_TIMING_INCONSISTENT": ("P3-R034",),
     "P3_MIXED_PERIOD_STRUCTURES_DIFFER": ("P3-R035",),
     "P3_MIXED_PROFILE_MISSING": ("P3-R028",),
+    "P3_MIXED_IDENTIFIER_MISSING": ("P3-R041",),
     "P3_MIXED_PROFILE_MISMATCH": ("P3-R028", "P3-R035"),
     "P3_MIXED_PROFILE_NOT_IN_MPD": ("P3-R036",),
     "P3_ONDEMAND_PROFILE_NOT_IN_MPD": ("P3-R039",),
@@ -351,6 +352,13 @@ def validate_mpd(path: Path) -> list[Finding]:
                     add("ERROR", "P3_MIXED_PROFILE_MISMATCH",
                         f"{label}: signals {'/'.join(sorted(signalled))} profile, but its Representations use "
                         f"{'/'.join(sorted(structures))} Segment structures.")
+                # The @profiles that carries the structure identifier also lists the mixed identifier (P3-R041,
+                # IOP v4.3 2.4.2); the v4.3 spelling counts here and is reported by P3_MIXED_IDENTIFIER_V43.
+                carriers = ([split_profiles(adaptation_set.get("profiles"))] if adaptation_set.get("profiles") is not None
+                            else [split_profiles(rep.get("profiles")) for rep in reps if rep.get("profiles") is not None])
+                if signalled and any(not (c & {DASHIF_MIXED, DASHIF_MIXED_V43}) for c in carriers):
+                    add("ERROR", "P3_MIXED_IDENTIFIER_MISSING",
+                        f"{label}: the @profiles that signals the structure identifier does not also contain {DASHIF_MIXED}.")
                 if used - mpd_profiles:
                     add("ERROR", "P3_MIXED_PROFILE_NOT_IN_MPD",
                         f"{label}: identifiers not in MPD@profiles: {', '.join(sorted(used - mpd_profiles))}.")

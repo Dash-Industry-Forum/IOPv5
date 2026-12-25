@@ -68,7 +68,7 @@ REQUIREMENTS = {
     "P2_TIMELINE_GAP": ("P2-R198",),  # WARNING: a gap signalled between S elements (permitted)
     "P2_TIMELINE_OVERLAP": ("P2-R160",),
     "P2_GAP_FREE_VIOLATION": ("P2-R202", "P2-R203", "P2-R210"),
-    "P2_TIMELINE_WITH_DURATION": ("P2-R212",),  # experimental: interim rule of an open question
+    "P2_TIMELINE_WITH_DURATION": ("P2-R212",),
     "P2_TEMPLATE_NUMBER_AND_TIME": ("P2-R211",),  # experimental: interim rule of an open question
     "P2_S_N_PRESENT": ("P2-R142",),
     "P2_S_R_NEGATIVE_NOT_LAST": ("P2-R141",),
@@ -229,7 +229,8 @@ THUMBNAIL_TILE_SCHEME = "http://dashif.org/guidelines/thumbnail_tile"
 def is_thumbnail_tile(adaptation_set: ET.Element, rep: ET.Element) -> bool:
     """A Representation of a Thumbnail Tile Adaptation Set (Part 11 #terms: @contentType image and the
     thumbnail_tile EssentialProperty). Its Segments are image files, not CMAF Segments (Part 2
-    #cmaf-exceptions item 4), and it has no Initialization Segment (Part 11 P11-R023)."""
+    #cmaf-exceptions item 4), it has no Initialization Segment (Part 11 P11-R023), and @timescale
+    and @codecs may be absent (Part 2 #cmaf-exceptions item 4, IOP v4.3 6.2.6)."""
     if adaptation_set.get("contentType") != "image":
         return False
     return any(d.get("schemeIdUri") == THUMBNAIL_TILE_SCHEME
@@ -648,7 +649,8 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         for rep in reps:
             rep_label = f"{label}/Representation[@id='{rep.get('id', '?')}']"
             text = is_standalone_text(Chain(period, adaptation_set, rep), adaptation_set, rep)
-            if not rep.get("codecs") and not adaptation_set.get("codecs") and not text:
+            thumbnail = is_thumbnail_tile(adaptation_set, rep)  # @codecs may be absent (P2 #cmaf-exceptions item 4)
+            if not rep.get("codecs") and not adaptation_set.get("codecs") and not text and not thumbnail:
                 add("ERROR", "P2_CODECS_MISSING", f"{rep_label} shall provide codec signalling.")
             if not validate_positive_int(rep.get("bandwidth")):
                 add("ERROR", "P2_BANDWIDTH_INVALID", f"{rep_label}@bandwidth shall be a positive integer.")
@@ -678,7 +680,9 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             continue
         element = "SegmentBase" if mode == "indexed" else "SegmentTemplate"
         timescale = chain.attr(element, "timescale")
-        if timescale is None:
+        if timescale is None and is_thumbnail_tile(adaptation_set, rep):
+            pass  # Segment duration in seconds (P2 #cmaf-exceptions item 4, IOP v4.3 6.2.6)
+        elif timescale is None:
             add("ERROR", "P2_TIMESCALE_MISSING", f"{label}: {element}@timescale shall be present.")
         elif not validate_positive_int(timescale):
             add("ERROR", "P2_SEGMENT_TIMESCALE_INVALID", f"{label}: {element}@timescale shall be a positive integer.")
@@ -744,9 +748,8 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                     f"{label}: simple addressing should use $Number$ rather than $Time$.")
             continue
         if chain.attr("SegmentTemplate", "duration") is not None:
-            add("WARNING", "P2_TIMELINE_WITH_DURATION",
-                f"{label}: SegmentTemplate@duration should not be present together with SegmentTimeline "
-                "(experimental check of an open question).")
+            add("ERROR", "P2_TIMELINE_WITH_DURATION",
+                f"{label}: SegmentTemplate@duration shall not be present together with SegmentTimeline.")
         if chain.attr("SegmentTemplate", "eptDelta") is not None:
             add("ERROR", "P2_EPTDELTA_WITH_TIMELINE", f"{label}: SegmentTemplate@eptDelta shall not be present with SegmentTimeline.")
         timeline = [tl for t in chain.first("SegmentTemplate") for tl in children(t, "SegmentTimeline")][-1]
