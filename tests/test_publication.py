@@ -164,8 +164,9 @@ class SeriesAndTitles(unittest.TestCase):
     def test_every_published_version_names_its_pdf_series_and_title(self):
         for d in REAL["parts"]:
             for item in template.versions(d):
-                self.assertEqual(item.get("series"), self.HISTORICAL, (d["folder"], item["version"]))
-                self.assertTrue(item.get("title"), (d["folder"], item["version"]))
+                self.assertTrue(item.get("series") and item.get("title"), (d["folder"], item["version"]))
+                if str(item["date"]) < "2027":                     # every version published before the decision
+                    self.assertEqual(item["series"], self.HISTORICAL, (d["folder"], item["version"]))
         self.assertEqual(doc(REAL, "part05-ad-insertion")["published"]["title"], "Ad Insertion in DASH")
         self.assertEqual(doc(REAL, "part06-content-protection")["published"]["title"], "Content Protection")
 

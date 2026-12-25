@@ -21,7 +21,8 @@
 #              series, title: the series name and the title printed on the cover of that PDF. A web edition
 #              of the version and its version page show them (editor decision D1, 2026-12-25): the series
 #              of IOP v5 is "DASH-IF Interoperability Guidelines, Version 5" (IOPv5, "series" below), but a
-#              reproduction of a published edition keeps its historical series name and title.
+#              reproduction of a published edition keeps its historical series name and title. A version
+#              published from now on names the series of its PDF too, normally the series name above.
 #              date: the publication date. Part 6 5.1.0: 2025-12-08, as its own change history says
 #              (editor decision Q8.4, 2026-12-25; the PDF file was made on 2025-12-09).
 #   numbering  clause = tables and figures are numbered by clause, as in the published version (Table 6-1).
