@@ -14,15 +14,15 @@ is `https://dashif.org/IOPv5/`, and each part is versioned independently.
 
 | Section | What it contains | What you do |
 |---|---|---|
-| 1 | Routine editorial and tool corrections (category 1) | Nothing. Those in the candidate parts and the tools are applied on `campaign11/decisions`; those in published parts are in the five errata candidates (approval in Q9) |
+| 1 | Routine editorial and tool corrections (category 1) | Nothing. Those in the candidate parts and the tools are applied on `campaign11/decisions`; those in published parts are in the five errata candidates (approval in Q8) |
 | 2 | Technical and publication decisions with a clear, evidence-supported recommendation (category 2) | Accept them en bloc with the statement at the end of section 2, or name the items you take out. All of them are implemented on branch `campaign11/recommendations`, so accepting is one merge |
-| 3 | 11 questions that need your personal decision (category 3) | Answer each one. Each gives the issue, the alternatives, a recommendation and what changes |
+| 3 | 10 questions that need your personal decision (category 3) | Answer each one. Each gives the issue, the alternatives, a recommendation and what changes |
 | 4 | Mapping of every old ID to its category and question | Check that nothing is lost |
 
-**Counts.** 55 decisions: 4 in category 1, 36 in category 2 and 15 in category 3, merged into
-11 questions. Four are split, and counted under their main category: R-01 and R-02 (corrections in
-category 1, the approval and the Part 6 date in Q9), T-11 (items 1 and 2 in category 2, item 3 in
-Q2) and T-17 (items 1 and 4 in category 2, the registry submission in Q10). Section 4 lists all
+**Counts.** 55 decisions: 4 in category 1, 38 in category 2 and 13 in category 3, merged into
+10 questions. Four are split, and counted under their main category: R-01 and R-02 (corrections in
+category 1, the approval and the Part 6 date in Q8), T-11 (items 1 and 2 in category 2, item 3 in
+Q2) and T-17 (items 1 and 4 in category 2, the registry submission in Q9). Section 4 lists all
 55.
 
 ## 1. Routine editorial and tool corrections (category 1)
@@ -33,8 +33,8 @@ No normative meaning changes. Each is supported by the cited source.
 |---|---|---|---|---|---|
 | 1.1 | T-28 | Add, after "`Period@start` may be used instead": "When `Period@start` is used, the `Period@start` of each Period after the first is its *PeriodStart* in the live MPD minus τ0, as follows from the durations above." The sentence has no keyword; it states what the required durations already imply (the first Period starts at 0 and lasts *PeriodStart*(second) − τ0) | Part 4 `#live-to-vod-offering`; change-history row 0.7.1 | The corrected Period-duration rules P4-R232 to P4-R234 (derivation in the errata stream's live2vod folder, E-L2V-1); errata report handoff 2 | `campaign11/decisions` f33e194. Requirement inventory unchanged (254 sentences) |
 | 1.2 | R-07 | The release rehearsal compared a status string anywhere on the home page, so Part 13 (released, "Working Draft 0.4") made the unreleased Part 3 (also "Working Draft 0.4") fail. The check now reads the table row of each unreleased draft and fails if that row shows its version or links to its page, or if the row is missing | `publication/tools/release_dry_run.py`; test `tests/test_release_gate.py` class `DryRunHomePage` (4 cases) | The false positive recorded in `c10/consolidation-report.md`; the row structure of `publication/tools/template.py` `landing()` (`<tr id=ANCHOR>`) | `campaign11/decisions` d4b2b7a |
-| 1.3 | R-01 (corrections) | The mechanical corrections of the five errata candidates, 105 change rows in all: Part 1 5.0.1-draft.1 (19 rows), Part 5 5.0.1-draft.1 (18 rows), Part 6 5.1.1-draft.1 (21 rows), Part 7 5.1.1-draft.2 (13 rows), Part 10 5.0.1-draft.1 (34 rows). Typing errors, wrong cross-references and citations, field error text ("Error! Reference source not found."), numbering, mistyped identifiers, template residue. Two former items are not editorial and are out of the candidates: E-P5-9 (now ENH-P5-11) and E-P10-1 (now ENH-P10-1); both are in Q9 and Q3 | Published Parts 1, 5, 6, 7, 10: **not edited here**. Branches `maintenance/part01-5.0.1-candidate` (6fd2feb), `maintenance/part05-5.0.1-candidate` (e52aac2), `maintenance/part06-5.1.1-candidate` (5f6969d), `maintenance/part07-5.1.1-candidate` (57239b1), `maintenance/part10-5.0.1-candidate` (62f2fa5); previous and proposed wording of every row in the consolidated errata review `c11/ERRATA-REVIEW.md` (branch `campaign11/errata-review`, 6ec71ed) | The published PDFs and web editions; IOP v4.3 Table 1 (E-P1-1); the Part 1 reference list (E-P1-4); the Part 5 clause structure (E-P5-1) | Errata stream. Publishing them needs your approval: question Q9 |
-| 1.4 | R-02 (files) | Move the four Part 6 draft source files that the build does not include (they hold the six old Issue boxes N-1 to N-6, whose dispositions are recorded) out of `specs/part06-content-protection/` | Published Part 6 folder: **not edited here** | `c10/errata-report.md` Part 6; `part06-reconciliation-notes.md` | Errata stream (Part 6 maintenance branch). The date of defect 14 is in question Q9 |
+| 1.3 | R-01 (corrections) | The mechanical corrections of the five errata candidates, 105 change rows in all: Part 1 5.0.1-draft.1 (19 rows), Part 5 5.0.1-draft.1 (18 rows), Part 6 5.1.1-draft.1 (21 rows), Part 7 5.1.1-draft.2 (13 rows), Part 10 5.0.1-draft.1 (34 rows). Typing errors, wrong cross-references and citations, field error text ("Error! Reference source not found."), numbering, mistyped identifiers, template residue. Two former items are not editorial and are out of the candidates: E-P5-9 (now ENH-P5-11) and E-P10-1 (now ENH-P10-1); both are in Q8 and Q3 | Published Parts 1, 5, 6, 7, 10: **not edited here**. Branches `maintenance/part01-5.0.1-candidate` (6fd2feb), `maintenance/part05-5.0.1-candidate` (e52aac2), `maintenance/part06-5.1.1-candidate` (5f6969d), `maintenance/part07-5.1.1-candidate` (57239b1), `maintenance/part10-5.0.1-candidate` (62f2fa5); previous and proposed wording of every row in the consolidated errata review `c11/ERRATA-REVIEW.md` (branch `campaign11/errata-review`, 6ec71ed) | The published PDFs and web editions; IOP v4.3 Table 1 (E-P1-1); the Part 1 reference list (E-P1-4); the Part 5 clause structure (E-P5-1) | Errata stream. Publishing them needs your approval: question Q8 |
+| 1.4 | R-02 (files) | Move the four Part 6 draft source files that the build does not include (they hold the six old Issue boxes N-1 to N-6, whose dispositions are recorded) out of `specs/part06-content-protection/` | Published Part 6 folder: **not edited here** | `c10/errata-report.md` Part 6; `part06-reconciliation-notes.md` | Errata stream (Part 6 maintenance branch). The date of defect 14 is in question Q8 |
 
 ## 2. Decisions with a clear, evidence-supported recommendation (category 2)
 
@@ -60,7 +60,7 @@ record.
 | 2.12 | T-14 | OQ-11: a client should not apply the availability time offset to a Segment beyond that Segment's own duration. | r8 9.X.4.2 (P4-R260) settles the main case; DVB-DASH 4.2.9 limits ATO to the Segment duration; GPAC clamps | Part 4 `#ll-chunked-as`: Note replaced by a client "should not" (editor-resolved) and a shorter Note; Part 12 client statement, experimental |
 | 2.13 | T-15 | OQ-12: the first Period of a dynamic MPD shall have `Period@start`. | IOP v4.3 Table 8 ("Mandatory for the first Period in the MPD") and Table 13 (agreed); dash.js skips such a Period; the Conformance Software rule exists but is commented out | New P4 "shall" (agreed, v4.3); Note extended; new validator code P4_FIRST_PERIOD_START_MISSING (error) with a per-rule example and expectation; Part 12 normative statement (error) |
 | 2.14 | T-16 | OQ-13: a low-latency client continues latency control across a Period boundary; services keep the ServiceDescription parameters equal across seamless boundaries. | DVB-DASH 10.20.4 (clients need not react within a Period) and 11.18.3 (same latency requirements on both sides); dash.js and Shaka behave so | Two new Part 4 sentences (editor-resolved): a client "should"/"may" and a service "should"; Part 12 client and cross statements, experimental |
-| 2.15 | T-17 (items 1, 4) | OQ-14: keep `http://www.dashif.org/guidelines/low-latency-live-v5` exactly, say that no variant without `www.` is defined, and record in Part 13 that it is not registered. | livesim2, GPAC and the Conformance Software use the exact string; the DASH-IF registry lists none of the three IOP v5 identifiers (checked 2026-12-24) | Part 4 `#ll-so-general` sentence (no keyword); Part 13 record `profile-dashif-low-latency`. The registry submission is in Q10 |
+| 2.15 | T-17 (items 1, 4) | OQ-14: keep `http://www.dashif.org/guidelines/low-latency-live-v5` exactly, say that no variant without `www.` is defined, and record in Part 13 that it is not registered. | livesim2, GPAC and the Conformance Software use the exact string; the DASH-IF registry lists none of the three IOP v5 identifiers (checked 2026-12-24) | Part 4 `#ll-so-general` sentence (no keyword); Part 13 record `profile-dashif-low-latency`. The registry submission is in Q9 |
 | 2.16 | T-18 | OQ-18: keep "agreed" for restatements of ISO/IEC 23009-1, and make a check against the cited edition a publication gate for the five specific restatements P2-R111, R112, R189, R191, R197. | Definition of `agreed` in the editor directions; a delegation cannot misstate the standard | Sentence in Part 12 `#conformance-check-classes`; V-01 extended. The check itself is in Q4 |
 | 2.17 | T-20 | Apply the Part 12 follow-ups of the accepted answers (statement classes and new statements). | The handoff list of `c10/questions-report.md` | Done by `part12_catalogue.py sync`/`generate` in the commits of 2.6 to 2.16; IDs from the ledger |
 | 2.18 | T-21 | Mark eight features "not supported in IOP v5", each with its one-line rationale. | `c10/feature-coverage-report.md` section 2 | No change (Part 13 0.4) |
@@ -72,37 +72,58 @@ record.
 | 2.24 | T-27 | Part 7 "should conform to CMAF media profiles" → "shall" and a list of the CMAF video profiles: next version of Part 7 (ENH-P7-1), not an erratum. | It changes a requirement, so it cannot be an erratum | No change |
 | 2.25 | T-29 | Part 1 5.4.11 description of Part 11: update in the next Part 1 version (ENH-P1-3). | E-P1-5 is closed: Part 11 0.2 covers query and token mechanisms (D-P11-11), so the published sentence is correct | No change |
 | 2.26 | T-30 | Part 1 Annex A (missing Table A.2, defect D3; the low-latency and ad content identifiers, E-P1-2, E-P1-3): next Part 1 version, with the registry entry. | New content cannot go into an erratum | No change |
-| 2.27 | T-31 | The "exceeding 2^53" bound of the Timing Model SHALL sentence is for the Timing Model editor; IOP v5 needs no change. | Part 2 already uses 2^53 − 1 | No change; it travels with the E-TM-1 filing (Q10) |
+| 2.27 | T-31 | The "exceeding 2^53" bound of the Timing Model SHALL sentence is for the Timing Model editor; IOP v5 needs no change. | Part 2 already uses 2^53 − 1 | No change; it travels with the E-TM-1 filing (Q9) |
 
 ### 2.2 Publication and process
 
 | # | Old ID | Recommendation in one sentence | Evidence | Consequence |
 |---|---|---|---|---|
 | 2.28 | P-01 | Base address `https://dashif.org/IOPv5/`. | **Decided by you on 2026-12-25.** Listed so that nothing is lost | `parts.yaml` `site` already has it |
-| 2.29 | P-02 | Each part is versioned independently (**decided 2026-12-25**); a draft is named after its target version with a rising counter (`5.0.0-draft.N` for Parts 2, 3, 4, 11, 12; `5.0.1-draft.1` for an erratum of Part 1), as in `docs/publication/architecture.md` "Status and version". | Semantic versions of the published parts (5.0.0, 5.1.0); one counter per part | Implemented by the publication stream (Campaign 11 task 6), not on this branch. The Part 1 Annex Z.3 version rule needs WG agreement in the next Part 1 version |
-| 2.30 | P-04 | A web edition carries the title of the version it reproduces ("Ad Insertion in DASH", "Content Protection"); the catalogue titles come with the next versions of Parts 5 and 6. | Published PDF covers; `docs/reconciliation/part06/differences.md` row 10 | Publication stream: `parts.yaml` titles of the web editions and the home-page rows (PR-06, PR-23) |
-| 2.31 | P-08 | Retire the old layout (`dist` in CI) and the inconsistent `!Document Status` lines once the template is approved (after Q5). | PR-16, PR-17 | Publication stream, after Q5 |
-| 2.32 | P-09 | Remove the numbered "Open Issues and Work Items" clauses of Parts 2, 3 and 11 when the candidate goes to WG review. | PR-10; each clause already carries the comment | Done as a step of Q11 |
+| 2.29 | P-02 | Each part is versioned independently (**decided 2026-12-25**); a draft is named after its target version with a rising counter (`5.0.0-draft.N` for Parts 2, 3, 4, 11, 12; `5.0.1-draft.1` for an erratum of Part 1), as in `docs/publication/architecture.md` "Status and version". | Semantic versions of the published parts (5.0.0, 5.1.0); one counter per part | Implemented and tested by the publication stream (`campaign11/publication` d9d572b; readiness checklist item 2). Part 1 Annex Z.3 still describes the old scheme; it needs WG agreement in the next Part 1 version (handoff, section 2.4) |
+| 2.30 | P-04 | A web edition carries the title of the version it reproduces ("Ad Insertion in DASH", "Content Protection"); the catalogue titles come with the next versions of Parts 5 and 6. | Published PDF covers; `docs/reconciliation/part06/differences.md` row 10 | Publication stream: catalogue titles of the web editions and the home-page rows are prepared (PR-06, PR-23, readiness "Open items"); your acceptance of this item settles P-04 |
+| 2.31 | P-08 | Retire the old layout (`dist` in CI) and the inconsistent `!Document Status` lines once the template is approved (after Q5). | PR-16, PR-17 | Publication stream, after Q5 and P-04; the old layout is still built in CI until then |
+| 2.32 | P-09 | Remove the numbered "Open Issues and Work Items" clauses of Parts 2, 3 and 11 when the candidate goes to WG review. | PR-10; each clause already carries the comment | Done as a step of Q10 |
 | 2.33 | P-10 | Part 13 is an informative companion, not a numbered part. | `parts.yaml`; Scope, References and Terms clauses added on that basis (62109d8) | No change |
 | 2.34 | F-06 | Rerun the campaign with dashcheck after its dependency update (#27) in the next campaign, not now. | The change is a dependency update; the comparison of campaign 10 stays valid for its pinned revision | No change |
-| 2.35 | R-04 | Keep the revision numbers as recorded (Part 4 0.7.1, Part 12 0.10, Part 13 0.4); bump them when the candidate goes to WG review. | Revision numbers mark review states, not campaigns | The category 2 changes are listed in each part's change history under the current revision with "(campaign 11)"; the bump is a step of Q11 |
+| 2.35 | R-04 | Keep the revision numbers as recorded (Part 4 0.7.1, Part 12 0.10, Part 13 0.4); bump them when the candidate goes to WG review. | Revision numbers mark review states, not campaigns | The category 2 changes are listed in each part's change history under the current revision with "(campaign 11)"; the bump is a step of Q10 |
 | 2.36 | R-05 | Do not re-import the campaign 9 snapshot; snapshots are imported, never edited, and campaign 10 is correct. | `c10/part12-media-report.md` open item 2 | No change |
+| 2.37 | P-06 | IPR policy address in the legal notice: each web edition prints the address of its published PDF (`http://dashif.org/` for Parts 1, 5, 7, 8, 9 and 10; `https://www.dashif.org/` for Part 6); drafts and new versions keep the shared address of `specs/_boilerplate/ipr.inc.md`. | The text of the 10 published PDFs, checked by text extraction (`c11/publication-report.md` section 3); a web edition reproduces its published version | Implemented by the publication stream: `legal: published` in `parts.yaml` (the default) with `ipr` per published version; `legal: harmonised` restores the shared address. DASH-IF confirms the choice before the first release (handoff, section 2.4); if it prefers the other variant, only `legal` changes |
+| 2.38 | P-07 | Web editions reproduce the cover elements of their published PDF: the designation "TECHNICAL SPECIFICATION" on the cover, the postal address and the "Important notice" on page 2, word for word; nothing is added to drafts and new versions. | Page 2 of the 10 published PDFs, word for word (`specs/_boilerplate/cover-notice.html`); no text invented | Implemented by the publication stream under the same `legal` switch, tested (`test_publication.py` `Legal`). Part 10: the designation is not in the text of its PDF and is not shown; a visual check of the PDF is a handoff (section 2.4). DASH-IF confirms with 2.37 |
 
 ### 2.3 Implementation and en-bloc acceptance
 
 The items 2.3, 2.6 to 2.17 change the text. They are implemented on branch
 `campaign11/recommendations`, which starts from the head of `campaign11/decisions`. The commit of
 each item is listed in [`recommendations-commits.md`](recommendations-commits.md). Every other
-item of this section is a confirmation or a deferral that needs no change, or (P-02, P-04, P-08)
-belongs to the publication stream.
+item of this section is a confirmation or a deferral that needs no change, or (P-02, P-04, P-06, P-07, P-08)
+belongs to the publication stream, which implemented them on `campaign11/publication` (d9d572b,
+merged into integration as 5596cff; report `c11/publication-report.md`, readiness
+`docs/publication/PUBLICATION-READINESS.md`).
 
-> **En-bloc acceptance.** "I accept the category 2 recommendations 2.1 to 2.36 of the Campaign 11
+> **En-bloc acceptance.** "I accept the category 2 recommendations 2.1 to 2.38 of the Campaign 11
 > editor review package as written, and the implementation on branch `campaign11/recommendations`.
 > Excluded: (none / list the numbers)."
 
 After acceptance the coordinator merges `campaign11/recommendations` into the integration branch;
 the questions OQ-03, OQ-05, OQ-07 (apart from `application`), OQ-09 to OQ-14, OQ-18 and OQ-21 then
 close.
+
+### 2.4 Handoffs from the publication stream (no decision needed)
+
+These follow from the publication work and need an owner, not a decision:
+
+- **Part 1 owner and WG:** Annex Z.3 (`03-maintenance.inc.md`) still describes the `stable`
+  branch, versions `0.x`/`1.x` and the address `https://dashif.org/Guidelines/iop-v5/`; it needs
+  WG agreement in the next Part 1 version (2.29).
+- **Parts 4, 6, 7 and 9:** the `!Biblio` links move to `https://dashif.org/IOPv5/part-N/` after the
+  first release.
+- **Parts 4, 12 and 13:** the visible text still shows `rag/` paths (PR-08); `assemble_site.py`
+  stops their release until the part streams remove them.
+- **DASH-IF:** confirm the licence notice of the libraries bundled in Mermaid's browser build
+  (MIT licence of Mermaid; list in `publication/template/vendor/README.md`), and confirm the
+  legal defaults 2.37 and 2.38 in one message.
+- **Part 10:** the cover shows no designation (not found in the text of the published PDF);
+  check the PDF visually.
 
 ## 3. Questions that need your decision (category 3)
 
@@ -172,7 +193,7 @@ version of a published part), or **nothing**.
 - **Recommendation.** A, as a technical erratum approved separately from the editorial Part 10
   candidate, with the informative note "Clients identify timed metadata Adaptation Sets by the
   `urn:dashif:events:metadataconfiguration:2022` descriptor and `@codecs`", and the MPEG question
-  asked in any case (with M-1, Q10). `application` matches the `@mimeType` `application/mp4` of
+  asked in any case (with M-1, Q9). `application` matches the `@mimeType` `application/mp4` of
   item 4 and is the only value that makes conforming content schema-valid now; B makes the
   attribute optional, so no client can rely on it for timed metadata, and C leaves every conforming MPD invalid
   until a new schema exists. This replaces the earlier recommendation of this package (leave the
@@ -182,7 +203,7 @@ version of a published part), or **nothing**.
   content made to 5.0.0 with `meta` has to be regenerated to conform, and clients that look for
   `meta` should also accept `application`. Part 11 `#specific-metadata-tracks` then cites the
   corrected value instead of its Issue. C: no Part 10 change now; the Part 11 Issue stays. Blocks
-  errata (Part 10 technical erratum) only; the editorial Part 10 candidate (Q9) does not depend on it.
+  errata (Part 10 technical erratum) only; the editorial Part 10 candidate (Q8) does not depend on it.
 
 ### Q4. The checks that need the licensed ISO text (T-19, and the V tasks behind T-10, T-11, T-18)
 
@@ -223,20 +244,7 @@ version of a published part), or **nothing**.
 - **Consequences.** `parts.yaml` `series`, the cover and running header of all 13 documents, the
   home page. P-08 (retire the old layout) waits for this. Blocks release.
 
-### Q6. DASH-IF legal: the legal notice and the published cover elements (P-06, P-07)
-
-- **Issue.** Two points only DASH-IF can decide: (1) the shared IPR text uses
-  `https://www.dashif.org/` (as Part 6), while the PDFs of Parts 1, 5, 7, 8, 9 and 10 print
-  `http://dashif.org/` (PR-15); (2) whether web editions and new versions reproduce the published
-  cover elements "TECHNICAL SPECIFICATION", the DASH-IF postal address and the "Important notice:
-  The present document can be downloaded from http://www.dashif.org/guidelines" (PR-14).
-- **Alternatives.** Ask DASH-IF now, or release without these elements and add them later.
-- **Recommendation.** Ask DASH-IF (one message with both points); keep the harmonised address and
-  invent no cover text meanwhile.
-- **Consequences.** `specs/_boilerplate/ipr.inc.md` (one address) and the template cover. Blocks
-  release.
-
-### Q7. First release on `https://dashif.org/IOPv5/`: settings, approver and scope (P-11; architecture decisions 3 and 4)
+### Q6. First release on `https://dashif.org/IOPv5/`: settings, approver and scope (P-11; architecture decisions 3 and 4)
 
 - **Issue.** Before the first release, the repository settings that only an administrator can
   change must be set, because the organisation hides them from the API
@@ -247,11 +255,11 @@ version of a published part), or **nothing**.
   never run on GitHub.
 - **Alternatives.** (a) Set the four settings, name the approver and the second reviewer, and
   release only the published parts as web editions first. (b) Release the drafts at the same time.
-- **Recommendation.** (a). Drafts go to `/draft/` only after WG review (Q11).
+- **Recommendation.** (a). Drafts go to `/draft/` only after WG review (Q10).
 - **Consequences.** GitHub settings (no file change); `publication/approvals.yaml` entries at
   release time; the release checklist. Blocks release.
 
-### Q8. Timing Model deprecation notice and forwarding (P-05)
+### Q7. Timing Model deprecation notice and forwarding (P-05)
 
 - **Issue.** Parts 2 and 4 now carry the Timing Model content (complete migration record,
   `timing-model-migration.md`). The deprecation has two stages, each with its own approval:
@@ -264,7 +272,7 @@ version of a published part), or **nothing**.
 - **Consequences.** Nothing until the Parts 2 and 4 release; then one change of the Timing Model
   repository (notice), later the forwarding page. Blocks nothing in IOP v5.
 
-### Q9. Approve the five errata candidates (R-01, R-02, ENH-P5-11)
+### Q8. Approve the five errata candidates (R-01, R-02, ENH-P5-11)
 
 - **Issue.** Five errata candidates contain only mechanical corrections (section 1.3), 105 change
   rows in all, each shown with previous and proposed wording, rationale and source in the
@@ -297,11 +305,11 @@ version of a published part), or **nothing**.
   erratum that changes "0" now would be a technical erratum like Q3). 4: 2025-12-08, the document's own statement; correct
   `publication/parts.yaml`.
 - **Consequences.** After approval the errata stream sets the status and each erratum is
-  released by the release procedure (Q7), one part at a time. E-P1-5 (Part 1) needs no text
+  released by the release procedure (Q6), one part at a time. E-P1-5 (Part 1) needs no text
   change; the errata stream aligns the wording of `enhancements-part01.md` with OPEN-QUESTIONS
   section 6. The Part 10 technical erratum (Q3) is a separate decision. Blocks errata.
 
-### Q10. External filings and coordination: one approval (F-01 to F-05, R-03, T-17 item 2)
+### Q9. External filings and coordination: one approval (F-01 to F-05, R-03, T-17 item 2)
 
 Nothing has been filed. Each item below needs your approval; the drafts exist.
 
@@ -317,12 +325,12 @@ Nothing has been filed. Each item below needs your approval; the drafts exist.
 - **Consequences.** None in the repository; status lines in `OPEN-QUESTIONS.md` sections 6 and 7
   after filing. Blocks nothing.
 
-### Q11. Sending the candidate to WG review (R-06; with P-09 and R-04)
+### Q10. Sending the candidate to WG review (R-06; with P-09 and R-04)
 
 - **Issue.** The consolidated candidate is on draft PR #131 (superseding #125, #127 to #129).
   WG review needs: the decision on category 2 (section 2), the removal of the "Open Issues and
   Work Items" clauses of Parts 2, 3 and 11 and their Issues Index (P-09), and the revision bump of
-  each part (R-04). It does not need Q1 to Q10 except Q4 if you want V-08 and V-09 done first.
+  each part (R-04). It does not need Q1 to Q9 except Q4 if you want V-08 and V-09 done first.
 - **Alternatives.** (a) Accept category 2, merge `campaign11/recommendations`, remove the clauses,
   bump the revisions, then mark PR #131 ready and request review. (b) Wait for Q4.
 - **Recommendation.** (a); the open interim rules (OQ-01, OQ-02, OQ-04, OQ-08 item 3, OQ-10
@@ -341,25 +349,25 @@ Nothing has been filed. Each item below needs your approval; the drafts exist.
 | T-02 | 2 | 2.2 | P-02 | 2 | 2.29 (versioning decided 2026-12-25) |
 | T-03 | 3 | Q3 | P-03 | 3 | Q5 |
 | T-04 | 2 | 2.3 | P-04 | 2 | 2.30 |
-| T-05 | 2 | 2.4 | P-05 | 3 | Q8 |
-| T-06 | 2 | 2.5 | P-06 | 3 | Q6 |
-| T-07 | 2 | 2.6 | P-07 | 3 | Q6 |
+| T-05 | 2 | 2.4 | P-05 | 3 | Q7 |
+| T-06 | 2 | 2.5 | P-06 | 2 | 2.37 |
+| T-07 | 2 | 2.6 | P-07 | 2 | 2.38 |
 | T-08 | 2 | 2.7 | P-08 | 2 | 2.31 |
-| T-09 | 3 | Q1 | P-09 | 2 | 2.32 (step of Q11) |
+| T-09 | 3 | Q1 | P-09 | 2 | 2.32 (step of Q10) |
 | T-10 | 2 | 2.8 | P-10 | 2 | 2.33 |
-| T-11 | 2 + 3 | 2.9 (items 1, 2); Q2 (item 3); Q4 (V-11) | P-11 | 3 | Q7 |
-| T-12 | 2 | 2.10 | F-01 | 3 | Q10 |
-| T-13 | 2 | 2.11 | F-02 | 3 | Q10 |
-| T-14 | 2 | 2.12 | F-03 | 3 | Q10 |
-| T-15 | 2 | 2.13 | F-04 | 3 | Q10 |
-| T-16 | 2 | 2.14 | F-05 | 3 | Q10 |
-| T-17 | 2 + 3 | 2.15 (items 1, 4); Q10 (registry submission) | F-06 | 2 | 2.34 |
-| T-18 | 2 | 2.16 (policy); Q4 (the check) | R-01 | 1 + 3 | 1.3 (corrections); Q9 (approval, E-P5-1, E-P7-d1.9/10, ENH-P5-11) |
-| T-19 | 3 | Q4 | R-02 | 1 + 3 | 1.4 (draft files); Q9 (date) |
-| T-20 | 2 | 2.17 | R-03 | 3 | Q10 |
-| T-21 | 2 | 2.18 | R-04 | 2 | 2.35 (bump in Q11) |
+| T-11 | 2 + 3 | 2.9 (items 1, 2); Q2 (item 3); Q4 (V-11) | P-11 | 3 | Q6 |
+| T-12 | 2 | 2.10 | F-01 | 3 | Q9 |
+| T-13 | 2 | 2.11 | F-02 | 3 | Q9 |
+| T-14 | 2 | 2.12 | F-03 | 3 | Q9 |
+| T-15 | 2 | 2.13 | F-04 | 3 | Q9 |
+| T-16 | 2 | 2.14 | F-05 | 3 | Q9 |
+| T-17 | 2 + 3 | 2.15 (items 1, 4); Q9 (registry submission) | F-06 | 2 | 2.34 |
+| T-18 | 2 | 2.16 (policy); Q4 (the check) | R-01 | 1 + 3 | 1.3 (corrections); Q8 (approval, E-P5-1, E-P7-d1.9/10, ENH-P5-11) |
+| T-19 | 3 | Q4 | R-02 | 1 + 3 | 1.4 (draft files); Q8 (date) |
+| T-20 | 2 | 2.17 | R-03 | 3 | Q9 |
+| T-21 | 2 | 2.18 | R-04 | 2 | 2.35 (bump in Q10) |
 | T-22 | 2 | 2.19 | R-05 | 2 | 2.36 |
-| T-23 | 2 | 2.20 | R-06 | 3 | Q11 |
+| T-23 | 2 | 2.20 | R-06 | 3 | Q10 |
 | T-24 | 2 | 2.21 | R-07 | 1 | 1.2 |
 | T-25 | 2 | 2.22 | | | |
 | T-26 | 2 | 2.23 | | | |
@@ -367,9 +375,11 @@ Nothing has been filed. Each item below needs your approval; the drafts exist.
 | T-28 | 1 | 1.1 | | | |
 | T-29 | 2 | 2.25 | | | |
 | T-30 | 2 | 2.26 | | | |
-| T-31 | 2 | 2.27 (filed with E-TM-1, Q10) | | | |
+| T-31 | 2 | 2.27 (filed with E-TM-1, Q9) | | | |
 
-By primary category: category 1: T-28, R-07, R-01, R-02 (4; R-01 and R-02 also feed Q9);
-category 2: 36 (T-01, 02, 04 to 08, 10 to 18, 20 to 27, 29 to 31; P-01, 02, 04, 08, 09, 10;
-F-06; R-04, R-05; T-11 and T-17 also feed Q2 and Q10); category 3: 15 (T-03, T-09, T-19, P-03,
-P-05, P-06, P-07, P-11, F-01 to F-05, R-03, R-06) in 11 questions. 4 + 36 + 15 = 55.
+By primary category: category 1: T-28, R-07, R-01, R-02 (4; R-01 and R-02 also feed Q8);
+category 2: 38 (T-01, 02, 04 to 08, 10 to 18, 20 to 27, 29 to 31; P-01, 02, 04, 06, 07, 08, 09, 10;
+F-06; R-04, R-05; T-11 and T-17 also feed Q2 and Q9); category 3: 13 (T-03, T-09, T-19, P-03,
+P-05, P-11, F-01 to F-05, R-03, R-06) in 10 questions. 4 + 38 + 13 = 55. P-06 and P-07 were
+question Q6 until the publication stream implemented the published wording as the default (items
+2.37, 2.38); the later questions are renumbered.
