@@ -158,8 +158,7 @@ reproduced here; the features they name have inventory records, mostly in
     from the review table.
 - The open inconsistencies of [[#cross-part-inconsistencies]] and the coverage gaps of
     `docs/editor-candidate/feature-coverage-check.md` are to be resolved in the owning
-    parts; see `docs/editor-candidate/handoff-p13.md` and
-    `docs/editor-candidate/c10/feature-coverage-report.md`.
+    parts.
 - The Part 11 requirements (P11-R001 to P11-R033) have Part 12 statements (P12-11-*,
     Part 12 revision 0.10); the Part 11 features are now "checked".
 - The editions of CTA-5004 and of DVB-DASH, and the ISO/IEC 23009-1 clauses of the

@@ -48,8 +48,7 @@ enhancement ([[#feature-assignments]]), traces each feature to requirement ident
 Part 12 statements with a coverage verdict ([[#coverage-matrix]]), and records the
 consistency review of all records ([[#consistency-review]]). The procedure that keeps the
 inventory current is in [[#maintenance-workflow]]. Changes that the parts still have to make
-are recorded in `docs/editor-candidate/handoff-p13.md` and
-`docs/editor-candidate/c10/feature-coverage-report.md`.
+are listed in [[#cross-part-inconsistencies]] and are resolved in the owning parts.
 
 The inventory uses the feature structure of the MPD schema of ISO/IEC 23009-1 (6th
 edition, 2026) as its backbone, and adds addressing modes, profiles, descriptor and event

@@ -89,6 +89,7 @@ Everything else is a question in `proposals.md`.
 | `conditional-resolutions.md` | What Part 4 says under each option of the open Part 2 decisions |
 | `timing-model-coverage.md` | Each normative statement of the DASH-IF Timing Model and where Part 4 or Part 2 covers it |
 | `v43-migration-gap.md` | How the live-service material of IOP v4.3 is reflected in Part 4 |
+| `provenance.md`, `dashif-iop-v5-part4-draft-r1-images.md` | Source document, chunk ids and editorial notes of the migrated text, and the image manifest of the Part 4 draft r1 (moved out of `specs/` in Campaign 11) |
 
 `compare_published.py` finds only 4 of the 27 headings it detects in this PDF, because r8 has another numbering. Its list of sentences was the starting point. The sentences, counterparts and classes were then assigned one by one. A script checked that every quoted r8 sentence is in the PDF text and every quoted draft sentence is in the built HTML. The cover page and the disclaimer are not in the inventory.
 

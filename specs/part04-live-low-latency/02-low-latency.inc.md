@@ -1,8 +1,7 @@
 <!--
-  Low-Latency Live Services — migrated from
-  rag/corpus/drafts/DASH-IF-IOPv5.0-Part4-DRAFT - r1.docx (clause 6),
-  grounded via the local RAG index.
-  Provenance: dashif-iop-v5-part4-draft-r1#102..#147
+  Low-Latency Live Services — migrated from the agreed Part 4 draft r1
+  (clause 6). Source document, chunk identifiers and image manifest:
+  docs/reconciliation/part04/provenance.md.
   Editorial: OCR artefacts from the source DOCX were corrected; normative
   keywords (shall/should/may) preserved from the source; tables and figures
   from the source are marked as Issue placeholders pending image/table triage.
@@ -21,8 +20,8 @@
 ## Introduction ## {#ll-introduction}
 
 Note: This clause is migrated from the agreed Part 4 draft (clause 6). Tables and
-figures referenced below are pending triage; see
-`Images/dashif-iop-v5-part4-draft-r1-images.md`.
+figures of that draft that are not reproduced in this clause are pending editorial
+triage.
 
 Based on a report developed jointly between DVB and DASH-IF on Low-Latency DASH,
 this clause defines details on how to support consistent latency in DASH for
@@ -713,8 +712,7 @@ both CRs specify resynchronization via the existing <b>Resync</b> element (see
 ARR concept is retained only as a forward-looking term pending MPEG-DASH.
 
 The following sequence illustrates fast tune-in (redrawn as Mermaid from the
-source Word figure; see `Images/dashif-iop-v5-part4-draft-r1-images.md` for the
-original figures pending triage).
+corresponding figure of the source draft).
 
 <figure class="diagram" style="max-width:100%;overflow-x:auto;">
 <pre class=mermaid>
