@@ -132,6 +132,14 @@ class Identity(unittest.TestCase):
         self.assertNotRegex(page, r'@bottom-left \{ content: "[^"]')
         self.assertIn('src="../latest.js"', page)              # says so when a newer version exists
 
+    def test_release_is_dated_by_its_publication(self):
+        # The cover of a release shows "5.1.0, published 24 November 2026"; the date that check_pdf.py
+        # compares with the PDF must be the same, not the date of the last change of the sources.
+        page = self.header(set_part7(status="Published"))
+        published = str(doc(REAL, "part07-video")["published"]["date"])
+        self.assertIn(f'name="iop-date" content="{published}"', page)
+        self.assertIn(f"published {template.long_date(published)}", page)
+
     def test_one_font_stack(self):
         css = (template.TEMPLATE / "iop.css").read_text(encoding="utf-8")
         self.assertIn(f"--iop-font: {template.FONT};", css)
