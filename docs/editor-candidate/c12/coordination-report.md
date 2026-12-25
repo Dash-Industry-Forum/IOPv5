@@ -43,12 +43,19 @@ sources) are in assets `campaign12/coordination/evidence/`, with a SHA-256 manif
 
 ### E2
 
-- No reply on DASH-IF-Conformance#794 or dashcheck#26. The dashcheck author answered in code:
-  PRs #28 and #29 (2026-12-25, open) fix both findings of #26; #29 adds bug 59 to the author's list.
+- DASH-IF-Conformance#794: no reply. dashcheck#26: the author fixed both findings (PRs #28 and #29,
+  merged 2026-12-25 21:56 and 21:59 UTC, main cc1c196) and replied at 22:01 UTC that both are fixed
+  and will be in the next release; the reply "covers the two findings only", so the question on his
+  remaining list entries is still open. #29 adds bug 59 to his list.
+- **Independently verified:** both PR heads and the merged state were built from source (Go 1.27.3
+  in the existing `golang:1.26` image; no image built) and run offline on the two MPDs of #26. The
+  false MPD-LL-CHUNKED and MPD-LL-SERVICEDESC errors and the MPD-PARSE abort are gone; the new
+  MPD-IOP-DURATION-YM error fires. Evidence in the owner's assets.
 - The Conformance Software is unchanged since 59d220b (2026-10-23); no maintainer has replied to any
   of #777 to #794.
-- Recommended: post the #26 comment (it reports our check of the two PRs); hold the #794 comment
-  until a reply or a concrete first vector set.
+- Recommended: post the short #26 comment (thanks, independent confirmation, the list question left
+  open without pressing); hold the #794 comment until a maintainer reply or a concrete first vector
+  set.
 
 ### Tool defects (FFmpeg, GPAC)
 
@@ -80,30 +87,29 @@ proposes the line 5 bound change ("exceeding 2^53" to "exceeding 2^53 − 1"), f
   ready now; low-latency-live-v5 (with `www.`) after Part 4 publication or now with the r8
   reference; gap-free-v5 after Part 2 approval.
 
-## 3. Commits
-
-See section 6 (filled in at hand-back).
-
-## 4. Gates
-
-See section 6.
-
-## 5. Handoffs
+## 3. Handoffs
 
 | To | Item |
 |---|---|
-| Coordinator | External actions in section 7 |
+| Coordinator | External actions in section 5 |
 | Coordinator | Confirm the V-number allocations V-14 (profiles) and V-20 to V-24 (live) when merging, so that no number is used twice |
 | Fidelity stream | F-6: Part 7 web edition biblio dates 23009-1 as 2026 with a non-catalogue address; the published PDF has it undated |
 | Maintenance stream (Part 1) | F-1, F-2: Part 1 cites 14496-12:2021 and 23000-19:2022; errata candidates after a catalogue confirmation |
 | Live stream (Part 4) | F-3, F-4: 23009-1:2020/Amd.1 inline citations; undated ISO BMFF biblio |
 | Editor | Policy grant (section 8 of the ISO report); V-06 observation |
 
-## 6. Commits and gates
+## 4. Commits and gates
 
-<!-- filled at hand-back -->
+| Commit | Content |
+|---|---|
+| d8e66f7 | ISO verification report, MPEG package, registry proposal, WG notice, this report |
+| (follow-up commit on the same branch) | dashcheck reply and verification of the merged PRs; report sections renumbered |
 
-## 7. External actions for the coordinator (none taken)
+Gates: all 15 rc=0 on d8e66f7 (outdir `scratchpad/c12/gates-coordination`), re-run on the branch
+head after the follow-up commit (same outdir; result in the hand-back message). Only Markdown files
+under `docs/editor-candidate/c12/` were added; no source, generated file or gate was touched.
+
+## 5. External actions for the coordinator (none taken)
 
 | # | Action | Target | Who |
 |---|---|---|---|
@@ -118,7 +124,7 @@ See section 6.
 | X-9 | Update the PR #131 body | https://github.com/Dash-Industry-Forum/IOPv5/pull/131 | coordinator, after integration (fill the placeholders) |
 | X-10 | Send the WG review notice | DASH-IF WG channel | editor (deadline) |
 
-## 8. Needs the editor
+## 6. Needs the editor
 
 - Grant the standards library to IOPv5 (owner action; exact snippet in the owner's assets).
 - File the FFmpeg reports from their code.ffmpeg.org account (X-6, X-7).

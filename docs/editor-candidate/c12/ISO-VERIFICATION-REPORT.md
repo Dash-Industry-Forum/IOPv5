@@ -183,10 +183,10 @@ order Q4 items 1, 3, 2, 7, 4, 5, 6, then V-01 numbers, V-12, V-03, V-02 and V-13
 
 ## 9. Implementation evidence seen during this check (not verification)
 
-- dashcheck PR tobbee/dashcheck#28 (2026-12-25, open) resolves `BaseURL@availabilityTimeComplete`
+- dashcheck PR tobbee/dashcheck#28 (merged 2026-12-25) resolves `BaseURL@availabilityTimeComplete`
   and `@availabilityTimeOffset`, and makes a Period-level ServiceDescription replace the MPD-level
   ones with the same scope. Its description cites ISO/IEC 23009-1 clauses (Table 35, 5.3.9.5.3,
   5.3.2.2). These are the dashcheck author's citations, not checked here; they are useful as
   pointers for V-11 and the BaseURL questions once the library is available.
-- dashcheck PR tobbee/dashcheck#29 (2026-12-25, open) turns year and month units in IOP durations
+- dashcheck PR tobbee/dashcheck#29 (merged 2026-12-25) turns year and month units in IOP durations
   into an error for IOP profiles, citing IOP v4.3 3.2.7.4 (public text).
