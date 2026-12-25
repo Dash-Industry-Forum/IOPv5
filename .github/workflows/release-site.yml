@@ -134,6 +134,7 @@ jobs:
         if: inputs.restore == ''
         run: |
           python publication/tools/build_all.py --template --only released.txt --out dist --die-on warning
+          python publication/tools/check_anchors.py dist
           for part in $(python publication/tools/template.py | grep -Fx -f released.txt); do
             python publication/tools/make_pdf.py "dist/$part.html"
           done

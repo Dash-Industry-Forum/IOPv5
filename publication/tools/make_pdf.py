@@ -2,13 +2,17 @@
 
     python publication/tools/make_pdf.py dist/part01-overview.html
 
-Needs Chrome, Edge or Chromium (set CHROME to choose one) and network access for the
-Mermaid diagrams. The page is printed at least twice: the first PDF gives the page of
-each heading, the next one contains the contents list with these numbers.
+Needs Chrome, Edge or Chromium (set CHROME to choose one). The PDF is made from the built
+HTML page itself, so HTML and PDF come from the same Bikeshed source and build; nothing else
+is read. Mermaid is the file next to the page (build_all.py copies it), so no network is needed.
+The page is printed at least twice: the first PDF gives the page of each heading, the next one
+contains the contents list with these numbers.
 
-Links to other parts lead to their permanent addresses (site in publication/parts.yaml),
-because a PDF is read without the other files of the build. The PDF fails if Chrome had
-to scale the pages down because something was wider than the page.
+Links to other parts lead to their permanent addresses (site in publication/parts.yaml), and
+links to a published PDF to the address of that version (/IOPv5/part-N/<version>/), because a
+PDF is read without the other files of the build. The PDF fails if Chrome had to scale the
+pages down because something was wider than the page, and if it does not show the same
+version, status and date as the page (check_pdf.py).
 """
 from __future__ import annotations
 
@@ -24,6 +28,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+import check_pdf
 import template
 
 COVER_TEXT_PT = 9.5                                       # size of the document data on the cover, iop.css
@@ -93,6 +98,8 @@ def permanent_links(html: str) -> str:
         home = template.permanent(data, doc)
         html = html.replace(f'href="{doc["folder"]}.html#', f'href="{home}#').replace(f'href="{doc["folder"]}.html"', f'href="{home}"')
         html = html.replace(f'href="index.html#{template.anchor(doc)}"', f'href="{home}versions/"')
+        for item in template.versions(doc):
+            html = html.replace(f'href="{item["url"]}"', f'href="{home}{item["version"]}/"')
     return html.replace('href="index.html"', f'href="{data["site"]}"')
 
 
@@ -145,6 +152,10 @@ def main() -> int:
     if factor < 0.97:
         print(f"ERROR: the pages are scaled down to {factor:.0%}, because something is wider than the page "
               "(a table, a long code or link without a break, an image).", file=sys.stderr)
+        return 1
+    different = check_pdf.compare(html, target)
+    if different:
+        print("ERROR: the PDF does not show the same document as the page:\n  " + "\n  ".join(different), file=sys.stderr)
         return 1
     if target.parent == source.parent:                    # now the page can offer the PDF
         text, found = re.subn(r'<span\b[^>]*\bid="?iop-pdf"?[^>]*>.*?</span>',

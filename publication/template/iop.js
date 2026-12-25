@@ -73,8 +73,22 @@ if (toc) {
   toc.after(grip);
 }
 
+// Anchors that a later version renamed (publication/anchors/moved.yaml): an old link still finds its clause.
+const moved = JSON.parse(document.getElementById('iop-moved')?.textContent || '{}');
+const follow_moved = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && !document.getElementById(id) && moved[id]) location.replace('#' + moved[id]);
+};
+addEventListener('hashchange', follow_moved);
+follow_moved();
+
+// Mermaid is a file next to the page (publication/template/vendor/), not a download from another server.
 if (document.querySelector('.mermaid')) {
-  const {default: mermaid} = await import('MERMAID_URL');
+  await new Promise((done, failed) => {
+    const script = Object.assign(document.createElement('script'), {src: 'MERMAID_URL', onload: done, onerror: failed});
+    document.head.append(script);
+  });
+  const mermaid = window.mermaid;
   mermaid.initialize({startOnLoad: false});
   await mermaid.run();
   // The shared diagram styles stretch every diagram to the text width; keep the drawn size.

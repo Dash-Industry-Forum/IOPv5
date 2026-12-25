@@ -3,9 +3,25 @@
   --iop-blue: #0b57d0; --iop-deep: #0a2f6b; --iop-ink: #1b1f24; --iop-muted: #57606a; --iop-line: #d0d7de; --iop-wash: #f6f8fa;
   --iop-draft: #b45309; --iop-review: #1d4ed8; --iop-published: #15803d;
   --iop-toc: 17rem;
+  /* Typography: one font stack for screen and print (template.FONT; the home page and the version
+     pages use the same). Sizes of headings, tables and code are set here for both media. */
+  --iop-font: Arial, Helvetica, "Liberation Sans", sans-serif;
+  --iop-mono: Consolas, "Liberation Mono", Menlo, monospace;
   scroll-padding-top: 4rem;
 }
-body { color: var(--iop-ink); }
+body { color: var(--iop-ink); font-family: var(--iop-font); }
+main h2 { font-size: 1.5em; } main h3 { font-size: 1.25em; } main h4 { font-size: 1.1em; } main :is(h5, h6) { font-size: 1em; }
+main :is(h2, h3, h4, h5, h6) { font-family: var(--iop-font); font-weight: bold; line-height: 1.25; }
+code, pre, samp, kbd { font-family: var(--iop-mono); }
+:not(pre) > code { font-size: .92em; }
+main table.data { font-size: .95em; }
+
+/* Not a DASH-IF publication: drafts, errata candidates, unconfirmed web editions (template.BANNER) */
+.iop-banner { margin: 0; padding: .45em 1em; font-size: .9rem; text-align: center; color: #fff; background: #9a3412; }
+.iop-mark { font-weight: bold; color: #9a3412; text-transform: uppercase; letter-spacing: .02em; }
+.iop-legal { margin: 0 0 1.5em; font-size: .9em; color: var(--iop-muted); }
+.iop-legal p { margin: 0 0 .5em; }
+.iop-designation { font-weight: bold; letter-spacing: .05em; color: var(--iop-ink); }
 .draft { --iop-state: var(--iop-draft); --iop-tint: #fff7e6; }
 .review { --iop-state: var(--iop-review); --iop-tint: #eaf1ff; }
 .published { --iop-state: var(--iop-published); --iop-tint: #e9f7ee; }
@@ -115,7 +131,10 @@ main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid
   @page { size: A4; margin: 24mm 20mm 20mm; @bottom-center { content: counter(page); font: 9pt Arial, sans-serif; } }
   @page :first { margin: 0; }
   html { font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; font-family: Arial, Helvetica, sans-serif; line-height: 1.42; }
+  body { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; font-family: var(--iop-font); line-height: 1.42; }
+  main h2 { font-size: 14pt; } main h3 { font-size: 12pt; } main h4 { font-size: 11pt; } main :is(h5, h6) { font-size: 10pt; }
+  .iop-banner { display: none; }   /* print: the cover says it, and the foot of every page (template.py) */
+  .iop-legal { margin: 0; padding: 4mm 20mm 0; font-size: 9pt; }
   .iop-nav, .skip, #toc-nav, .self-link, #back-to-top, .dfn-panel, #toc button { display: none !important; }
 
   /* Cover page: logo, title panel, state, document data at the foot */

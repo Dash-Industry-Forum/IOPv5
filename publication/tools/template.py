@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime
 import html
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -18,9 +19,38 @@ ROOT = Path(__file__).resolve().parents[2]
 PUBLICATION = ROOT / "publication"
 TEMPLATE = PUBLICATION / "template"
 LOGO = "dashif-logo.jpg"
-MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.esm.min.mjs"
+# Mermaid is stored in the repository (publication/template/vendor/, MIT licence), so that pages and
+# PDFs draw their diagrams without a network. The file is copied next to every page that has a diagram.
+MERMAID = "mermaid-10.9.3.min.js"
+VENDOR = TEMPLATE / "vendor"
+BOILERPLATE = ROOT / "specs" / "_boilerplate"
 OLD_ADDRESS = "https://dashif.org/Guidelines/iop-v5/"     # written in the sources for links between the parts
 WEB_EDITIONS = ("Unconfirmed Web Edition", "Published")   # statuses of a web edition of a published version
+DRAFT_REVISION = re.compile(r"0\.(\d+)")                    # Revision of a part that was never published
+SEMVER = re.compile(r"5\.\d+\.\d+(?:-draft\.\d+)?")         # version of a part: 5.x.y, or 5.x.y-draft.N
+FONT = 'Arial, Helvetica, "Liberation Sans", sans-serif'    # the one font stack of HTML, PDF, home and archive pages
+
+# A page of a published version names no later version, so that it never has to change. It finds
+# the latest one in ../latest.js (assemble_site.py), and says so if it is superseded.
+SUPERSEDED = """<script src="../latest.js"></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const here = document.querySelector('meta[name="iop-version"]')?.content ?? document.documentElement.dataset.version;
+  const box = document.getElementById('iop-latest');
+  if (box && window.IOP_LATEST && here !== window.IOP_LATEST) {
+    box.innerHTML = `<strong>Superseded.</strong> The latest published version is <a href="../${window.IOP_LATEST}/">V${window.IOP_LATEST}</a>.`;
+    box.hidden = false;
+  }
+});
+</script>
+"""
+
+# Shown on every page of a build that is not a DASH-IF publication: on screen at the top of the
+# page and in the cover, in print in the cover and the foot of every page. Absent from a release.
+BANNER = {
+    "candidate": "Development candidate — not a DASH-IF publication",
+    "web-edition": "Unconfirmed web edition — not a DASH-IF publication; the published PDF is the specification",
+}
 
 # Reader-facing statuses: CSS class and the sentence shown on the cover.
 STATUS = {
@@ -59,6 +89,11 @@ def bs_metadata(folder: str) -> dict[str, list[str]]:
     for key, value in re.findall(r"^(!?[A-Z][\w /-]*):[ \t]*(.*)$", block, re.M):
         meta.setdefault(key, []).append(value.strip())
     return meta
+
+
+def has_diagrams(page: str) -> bool:
+    """The page has a Mermaid diagram, so it needs the Mermaid file next to it."""
+    return bool(re.search(r'class="?mermaid\b', page))
 
 
 def link(url: str, text: str) -> str:
@@ -119,13 +154,73 @@ def document(folder: str) -> dict:
 
 
 def version(doc: dict) -> str:
-    """Version of the document: "version" in the catalogue once it is set there, else "Revision" of the .bs file."""
-    return str(doc.get("version") or bs_metadata(doc["folder"])["Revision"][0])
+    """Version of this build of the document (architecture.md, "Status and version").
+
+    1. "version" in the catalogue, when it is set: for example 5.1.1-draft.1, an errata candidate.
+    2. A part that was never published and has Revision 0.N in its .bs file: 5.0.0-draft.N, the
+       development candidate of its first version. The counter N continues the present one.
+    3. Otherwise "Revision" of the .bs file, for example 5.1.0 for a web edition of a published version.
+    """
+    if doc.get("version"):
+        return str(doc["version"])
+    revision = bs_metadata(doc["folder"])["Revision"][0]
+    draft = DRAFT_REVISION.fullmatch(revision)
+    if draft and "number" in doc and "published" not in doc:
+        return f"5.0.0-draft.{int(draft[1])}"
+    return revision
+
+
+def versions(doc: dict) -> list[dict]:
+    """The version catalogue of a document: its published versions, newest first."""
+    return ([doc["published"]] if "published" in doc else []) + doc.get("earlier", [])
 
 
 def web_edition(doc: dict) -> bool:
     """A web edition of a published version, as opposed to a working draft."""
     return doc["status"] in WEB_EDITIONS and "published" in doc and version(doc) == str(doc["published"]["version"])
+
+
+def kind(doc: dict) -> str:
+    """release: a DASH-IF publication (status Published, version of the latest published version).
+    web-edition: an unconfirmed web edition of a published version.
+    candidate: everything else, that is a draft, an errata candidate or a version under review.
+    """
+    if web_edition(doc):
+        return "release" if doc["status"] == "Published" else "web-edition"
+    return "candidate"
+
+
+def folder_name(doc: dict) -> str:
+    """Folder of this build on the site: the version for a release, draft/ for anything else."""
+    return str(doc["published"]["version"]) if kind(doc) == "release" else "draft"
+
+
+def canonical(data: dict, doc: dict) -> str:
+    """Canonical address of the page: /IOPv5/part-7/5.1.0/ for a release, /IOPv5/part-7/draft/ otherwise."""
+    return f"{permanent(data, doc)}{folder_name(doc)}/"
+
+
+def legal(data: dict) -> dict:
+    values = {"ipr_address": "published", "cover_notice": "published", **data.get("legal", {})}
+    if values["ipr_address"] not in ("published", "harmonised") or values["cover_notice"] not in ("published", "none"):
+        raise ValueError(f"parts.yaml legal: unknown value in {values}")
+    return values
+
+
+def ipr_address(data: dict, doc: dict) -> str | None:
+    """Address of the IPR policy to print, or None for the address of specs/_boilerplate/ipr.inc.md."""
+    if legal(data)["ipr_address"] == "published" and web_edition(doc):
+        return doc["published"].get("ipr")
+    return None
+
+
+def cover_notice(data: dict, doc: dict) -> str:
+    """Designation and notice of the published PDF, on a web edition of it; nothing on other documents."""
+    if legal(data)["cover_notice"] != "published" or not web_edition(doc):
+        return ""
+    text = re.sub(r"<!--.*?-->\s*", "", (BOILERPLATE / "cover-notice.html").read_text(encoding="utf-8"), flags=re.S)
+    designation = doc["published"].get("designation")
+    return (f'<p class="iop-designation">{html.escape(designation)}</p>' if designation else "") + text.strip()
 
 
 def doc_id(data: dict, doc: dict) -> str:
@@ -169,6 +264,13 @@ def navigation(data: dict, doc: dict) -> str:
             f'<a href="index.html#{anchor(doc)}">Versions</a></span></nav>')
 
 
+def moved_anchors(folder: str) -> dict[str, str]:
+    """Anchors that a later version renamed: old id -> new id (publication/anchors/moved.yaml)."""
+    path = PUBLICATION / "anchors" / "moved.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+    return dict((data or {}).get(folder) or {})
+
+
 def header(folder: str) -> str:
     data = catalogue()
     doc = next(d for d in data["parts"] + data["companions"] if d["folder"] == folder)
@@ -176,6 +278,8 @@ def header(folder: str) -> str:
     number_, day = version(doc), revised(folder)
     css_class, sentence = STATUS[doc["status"]]
     ident = identity(data, doc, day)
+    what = kind(doc)
+    banner = BANNER.get(what, "")
     title = html.escape(label(doc))
     shown = title if "number" not in doc else (
         f'<span class=no>Part {doc["number"]}</span><span class=sep>: </span>{html.escape(doc["title"])}')
@@ -185,7 +289,9 @@ def header(folder: str) -> str:
     use = (f"<p><strong>To implement this part, use the published version {published(doc)}.</strong></p>"
            if "published" in doc and doc["status"] != "Published" else "")
     commit = git("rev-parse", "--short", "HEAD")
-    if web_edition(doc):
+    if what == "release":
+        shown_version = f"{number_}, published {long_date(doc['published']['date'])}"
+    elif web_edition(doc):
         shown_version = (f"{number_}, published {long_date(doc['published']['date'])}. "
                          + (f"Web edition, last changed {long_date(day)}" if day else "Web edition"))
     else:
@@ -204,18 +310,34 @@ def header(folder: str) -> str:
     css = (TEMPLATE / "iop.css").read_text(encoding="utf-8")
     script = (TEMPLATE / "iop.js").read_text(encoding="utf-8").replace("MERMAID_URL", MERMAID)
     running = f"{ident} {doc['status']}"
+    footer = banner.split(";")[0]
+    # Machine-readable identity of the build. check_pdf.py compares it with the PDF made from this page.
+    facts = {"identity": ident, "version": number_, "status": doc["status"], "date": day, "kind": what,
+             "canonical": canonical(data, doc)}
+    metas = "".join(f'\n  <meta name="iop-{k}" content="{html.escape(str(v))}">' for k, v in facts.items())
+    robots = "" if what == "release" else '\n  <meta name="robots" content="noindex, nofollow">'
+    moved = moved_anchors(folder)
+    moved_json = (f'\n<script type="application/json" id="iop-moved">{json.dumps(moved, sort_keys=True)}</script>'
+                  if moved else "")
+    banner_html = (f'\n<p class="iop-banner" role="note"><strong>{html.escape(banner)}</strong></p>' if banner
+                   else '\n<p class="iop-banner" id="iop-latest" role="note" hidden></p>')
+    latest = "" if banner else "\n  " + SUPERSEDED.replace("\n", "\n  ").rstrip()
+    notice = cover_notice(data, doc)
+    notice_html = f'\n  <div class="iop-legal">{notice}</div>' if notice else ""
+    page_foot = (f' @bottom-left {{ content: "{footer}"; font: bold 8pt {FONT}; color: #9a3412; }}'
+                 if banner else "")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <title>{doc_id(data, doc) if "number" in doc else data["short"]} {title} [{doc['status']} {number_}]</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">{robots}{metas}
   <style data-fill-with="stylesheet"></style>
   <script type="module">
-{script}  </script>
+{script}  </script>{latest}
 </head>
-<body class="h-entry{' by-clause' if doc.get('numbering') == 'clause' else ''}">
-<a class="skip" href="#content">Skip to content</a>
+<body class="h-entry iop-{what}{' by-clause' if doc.get('numbering') == 'clause' else ''}">
+<a class="skip" href="#content">Skip to content</a>{banner_html}
 {navigation(data, doc)}
 <header class="head iop-cover {css_class}">
   <p class="logo"><a href="https://dashif.org/"><img src="{LOGO}" width="283" height="100" alt="DASH Industry Forum"></a></p>
@@ -224,27 +346,38 @@ def header(folder: str) -> str:
     <h1 id="title" class="p-name no-ref">{shown}</h1>
     <p class="iop-id"><b>{doc_id(data, doc)}</b>{html.escape(ident.removeprefix(doc_id(data, doc)))}</p>
   </div>
-  <div class="iop-status"><p><strong>{doc['status']}.</strong> {sentence}</p>{use}</div>
+  <div class="iop-status">{f'<p class="iop-mark">{html.escape(banner)}</p>' if banner else ''}<p><strong>{doc['status']}.</strong> {sentence}</p>{use}</div>{notice_html}
   <dl class="iop-meta">{rows_html}</dl>
-</header>
+</header>{moved_json}
 <div class="iop-front p-summary" data-fill-with="abstract"></div>
 <nav data-fill-with="table-of-contents" id="toc"></nav>
 <main id="content">
 <style>
 {css}
 @media print {{
-  @page {{ @top-left {{ content: "DASH-IF"; font: bold 9pt Arial, sans-serif; }} @top-right {{ content: "{running}"; font: 9pt Arial, sans-serif; }} }}
-  @page :first {{ @top-left {{ content: ""; }} @top-right {{ content: ""; }} @bottom-center {{ content: ""; }} }}
+  @page {{ @top-left {{ content: "DASH-IF"; font: bold 9pt {FONT}; }} @top-right {{ content: "{running}"; font: 9pt {FONT}; }}{page_foot} }}
+  @page :first {{ @top-left {{ content: ""; }} @top-right {{ content: ""; }} @bottom-center {{ content: ""; }} @bottom-left {{ content: ""; }} }}
 }}
 </style>
 """
 
 
-def ipr(shared: str) -> str:
-    """The shared IPR text with unnumbered headings, so that Scope is clause 1."""
+IPR_POLICY = re.compile(r"(IPR Policy can be obtained at\s+)\[([^\]]+)\]\(([^)]+)\)")
+
+
+def ipr(shared: str, address: str | None = None) -> str:
+    """The shared IPR text with unnumbered headings, so that Scope is clause 1.
+
+    address: the address of the IPR policy to print instead of the one in the shared text
+    (legal.ipr_address in parts.yaml). Only that address changes; the text is the shared one.
+    """
     def heading(m: re.Match[str]) -> str:
         level = len(m[1]) + 1
         return f'<h{level} class="no-num" id="{m[3]}">{m[2]}</h{level}>'
+    if address:
+        shared, found = IPR_POLICY.subn(lambda m: f"{m[1]}[{address}]({address})", shared)
+        if found != 1:
+            raise ValueError("The address of the IPR policy is not in specs/_boilerplate/ipr.inc.md")
     return re.sub(r"^(#+) (.+?) #+ \{#([\w-]+)\}\s*$", heading, shared, flags=re.M)
 
 
@@ -253,7 +386,8 @@ def stage(spec_dir: Path) -> list[Path]:
     head = spec_dir / "header.include"
     head.write_text(header(spec_dir.name), encoding="utf-8")
     shared = spec_dir / "_shared-ipr.inc.md"
-    shared.write_text(ipr(shared.read_text(encoding="utf-8")), encoding="utf-8")
+    data = catalogue()
+    shared.write_text(ipr(shared.read_text(encoding="utf-8"), ipr_address(data, document(spec_dir.name))), encoding="utf-8")
     return [head]
 
 
@@ -271,7 +405,7 @@ def landing(built: list[str], note: str = "Not in this build", release: bool = F
         older = "".join(f"<br><span class=old>{link(e['url'], 'V' + e['version'])}, {long_date(e['date'])}, superseded</span>"
                         for e in doc.get("earlier", []))
         return (f"<tr id={anchor(doc)}>{name(doc, p['url'])}<td data-l=Version>{link(p['url'], 'V' + p['version'] + ' (PDF)')}{older}"
-                f"<td data-l=Published>{long_date(p['date'])}")
+                f"<br>{link(f'index.html#{anchor(doc)}', 'All versions')}<td data-l=Published>{long_date(p['date'])}")
 
     def draft(doc: dict) -> str:
         folder = doc["folder"]
@@ -298,7 +432,8 @@ def landing(built: list[str], note: str = "Not in this build", release: bool = F
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(data['series'])}</title>
 <style>
-body {{ font: 1rem/1.5 system-ui, sans-serif; color: #1b1f24; margin: 0; }}
+body {{ font: 1rem/1.5 {FONT}; color: #1b1f24; margin: 0; }}
+code {{ font-family: Consolas, "Liberation Mono", Menlo, monospace; }}
 header > *, main {{ max-width: 68rem; margin: 0 auto; padding: 0 1rem; }}
 header .band {{ max-width: none; background: #0a2f6b; color: #fff; }}
 header .band > * {{ max-width: 66rem; margin: 0 auto; padding: 0; }}
@@ -340,8 +475,10 @@ There are 12 parts, and each part has its own version.</p></div>
 <h2 id=published>Published specifications</h2>
 <p>Approved by DASH-IF. Use these to implement IOP v5.</p>
 {table("final", ["Version", "Published"], [final(d) for d in docs if "published" in d])}
-<h2 id=drafts>Drafts</h2>
-<p>Work in progress, shown for review. Drafts can change at any time. Do not implement or cite them.</p>
+<h2 id=drafts>Development candidates</h2>
+<p>Work in progress, shown for review: drafts, errata candidates and unconfirmed web editions. They are not
+DASH-IF publications, can change at any time and carry the version they will become (5.0.0-draft.N).
+Do not implement or cite them.</p>
 {table("work", ["State", "Last changed", "Published version"], [draft(d) for d in data["parts"]])}
 <h2 id=companions>Companion documents</h2>
 <p>Drafts of documents outside the 12 parts.</p>

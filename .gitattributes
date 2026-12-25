@@ -15,3 +15,8 @@ tools/conformance/media_vectors/vectors-index.csv text eol=lf
 docs/editor-candidate/c10/feature-coverage-matrix.csv text eol=lf
 docs/editor-candidate/c10/feature-coverage-matrix.md text eol=lf
 specs/part13-feature-inventory/04-coverage-matrix.inc.md text eol=lf
+
+# Third-party files of the publication template: stored byte for byte as published.
+publication/template/vendor/*.js -text
+publication/template/vendor/*.txt -text
+publication/anchors/*.txt text eol=lf

@@ -1,0 +1,10 @@
+# Anchors that a version of a part renamed or removed, by document folder: old id -> new id.
+# check_anchors.py accepts a removed anchor of the latest published version only if it is listed
+# here (or kept in the source); the template writes the list into the page, and the page sends a
+# link with the old #id to the new clause. Add an entry together with the change that renames
+# the clause, and never remove one: links to the old id stay in use.
+#
+# Example:
+#   part07-video:
+#     hdr-signalling: video-source-metadata-hdr
+{}
