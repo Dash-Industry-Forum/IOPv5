@@ -49,4 +49,8 @@
       <td>0.10
       <td>Editor's candidate (direction H; campaign 10)
       <td>Conformance Software mapping of the 136 statements that campaign 9 left unassessed (code reading of 59d220b). Real-media test vectors (40: 13 conforming, 27 with one documented defect each) for on-demand indexing, live addressing, Segment timing, multi-Period, live-to-VoD conversion, low latency with prft and edit lists, from a byte-deterministic generator; registered with the SHA-256 of their MPD and media. Campaign 10 (221 repository MPDs of 4ff3942 and the media vectors, Conformance Software 59d220b, dashcheck 3904445) imported: every active statement assessed at its current revision. Tool descriptions updated with the Segment-level evidence. Consolidation of campaign 10: 33 statements P12-11-* for the requirements of Part 11 revision 0.2 (25 agreed, 7 editor-resolved, 1 experimental), validator codes of Part 11 linked or excluded with a reason; References clause added; workspace paths removed from the visible text; Annex A designated informative; Change History moved to Annex B.
+    <tr>
+      <td>0.10.1 (campaign 11)
+      <td>Recommendations of the campaign 11 editor review package (category 2), to apply on the editor's acceptance
+      <td>Clause on conformance classes: a restatement of ISO/IEC 23009-1 stays agreed, and a specific claim about the content of the standard is checked against the cited edition before publication (OQ-18). New statements of Parts 2, 3 and 4 from the accepted recommendations (P12-2-MPD-91, P12-3-MPD-23, P12-4-MPD-86, P12-4-MPD-87, P12-4-CLI-76 to P12-4-CLI-79, P12-4-XV-48); P12-2-MPD-86 at revision 2 (OQ-03).
 </table>

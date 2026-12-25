@@ -225,6 +225,11 @@ inventory, never by editing a generated inventory. A statement that depends on a
 register item is experimental even when an equal requirement of another part is agreed; for
 example `P12-4-XV-42` stays experimental while register item D-T-05 is open.
 
+A requirement that restates ISO/IEC 23009-1 is classed agreed on the basis of that standard.
+Where the restatement makes a specific claim about the content of the standard, the claim is
+checked against the cited edition before publication, and the clause is recorded as its check
+basis; until then the inventory records "not checked".
+
 Sentences that a part marks as informative but that still carry keyword markup (27 sentences
 of Part 4, for example P4-R001) are experimental until the part removes the markup.
 

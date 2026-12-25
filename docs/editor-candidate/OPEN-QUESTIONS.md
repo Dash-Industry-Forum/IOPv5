@@ -14,6 +14,12 @@ OQ-18, with evidence in [`c10/questions/`](c10/questions/SUMMARY.md) and a draft
 [`c10/mpeg-clarification-package.md`](c10/mpeg-clarification-package.md). The interim rules below stay in
 force until the editor decides. OQ-15 to OQ-17 are handled by the Part 11 stream.
 
+Campaign 11 sorts the recommendations into the editor review package
+[`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md): OQ-03, OQ-05, OQ-07 (apart from `application`),
+OQ-08 (items 1 and 2), OQ-09 to OQ-14, OQ-18 (policy) and OQ-21 are category 2 recommendations, implemented on
+branch `campaign11/recommendations` and closed when the editor accepts them en bloc; OQ-06 and OQ-08 item 3
+are questions Q1 and Q2, and the OQ-18 check is part of question Q4. Each question below has a "Campaign 11" line.
+
 Scope rules:
 
 - A question is listed only if the applicable specifications, the DASH-IF documents and the
@@ -110,6 +116,7 @@ corresponding parts.
 - **Affected.** P2 `#explicit-addressing` (Issue), P2-R212. Review R23-16 and its question Q6
   (first part).
 - **Campaign 10 recommendation.** Raise P2-R212 to "shall not", class agreed, on the DASH-IF Timing Model; the Conformance Software Schematron (l. 188) and dashcheck reject the combination. Class (b); editor decision; V-08 adds the ISO clause. Details: [`c10/questions/OQ-03.md`](c10/questions/OQ-03.md).
+- **Campaign 11.** Recommendation 2.6 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: P2-R212 raised to shall not (agreed, Timing Model), validator error P2_TIMELINE_WITH_DURATION; the Issue becomes a Note. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-04 Subset rule for `@profiles`
 
@@ -146,6 +153,7 @@ corresponding parts.
 - **Who can answer.** DASH-IF IOP TF.
 - **Affected.** P3 `#mixed-on-demand`, `#open-issues`; P3-R028, P3-R036.
 - **Campaign 10 recommendation.** Require `dash-if-mixed` in the same `@profiles` as the structure identifier (extend P3-R028), because IOP v4.3 2.4.2 otherwise prunes every Adaptation Set from the mixed check. Class (b); editor decision. Details: [`c10/questions/OQ-05.md`](c10/questions/OQ-05.md).
+- **Campaign 11.** Recommendation 2.7 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: new P3-R041 (the @profiles that carries the structure identifier also contains dash-if-mixed), check P3_MIXED_IDENTIFIER_MISSING. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-06 What the reused on-demand identifier implies
 
@@ -165,6 +173,7 @@ corresponding parts.
 - **Affected.** P3 `#ondemand-profile`; Part 12 statements of P3-R016 to P3-R040; comparison
   question Q3.
 - **Campaign 10 recommendation.** State that the identifier also implies the IOP v4.3 3.2.4 presence rules unless Parts 7 to 9 say otherwise (option B), which matches both tools. Class (b); editor decision. Details: [`c10/questions/OQ-06.md`](c10/questions/OQ-06.md).
+- **Campaign 11.** Kept open: question Q1 of the campaign 11 package; not implemented.
 
 ### OQ-07 `prft` flag values
 
@@ -182,6 +191,7 @@ corresponding parts.
 - **Affected.** P4 `#ll-prft-linkage` (Issue), P4-R258; P2 `#producer-reference-time` P2-R177;
   review R4-15; campaign 8 ambiguity S-6.
 - **Campaign 10 recommendation.** Use the agreed r8 correspondence (0 `encoder`, 24 `captured`) and stop counting 1 as `encoder`; narrowed Issue on `application` (MPEG M-2, low priority). The statement above that GPAC writes 24 is wrong: GPAC writes 0 and 4 (corrected editorially in Part 4, commit a1c5e20). Details: [`c10/questions/OQ-07.md`](c10/questions/OQ-07.md).
+- **Campaign 11.** Recommendation 2.8 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: prft flags as in r8 (0 encoder, 24 captured); the Issue is narrowed to `application`, which stays open. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-08 Which ServiceDescription applies
 
@@ -202,6 +212,7 @@ corresponding parts.
 - **Affected.** P4 `#ll-client`, `#ll-so-requirements`; P4-R249 to P4-R252; P2-R178. Reviews R4-25
   and REVIEW-P2-P3 Q4.
 - **Campaign 10 recommendation.** Cite DVB-DASH TS 103 285 V1.4.1 10.20.3 (MPD level for the presentation, Period level for that Period, precedence per ISO/IEC 23009-1, verification task V-11); recommend at most one unscoped ServiceDescription per level and no MPD-level `Latency@referenceId` in multi-Period MPDs. dash.js and Shaka read only the MPD level. Details: [`c10/questions/OQ-08.md`](c10/questions/OQ-08.md).
+- **Campaign 11.** Recommendation 2.9 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: items 1 and 2: levels of ServiceDescription (DVB-DASH 10.20.3) and new P4-R279 (at most one per Scope), check P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS; item 3 (MPD-level Latency@referenceId) is question Q2 and stays open. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-09 Suggested presentation delay against target latency
 
@@ -213,6 +224,7 @@ corresponding parts.
 - **Who can answer.** MPEG; DASH-IF IOP TF, together with DVB.
 - **Affected.** P4 `#presentation-delay` (Issue), `#ll-client`; review R4-26.
 - **Campaign 10 recommendation.** In low-latency mode at the live edge follow `Latency@target`, otherwise SPD (r8 to DVB 10.20.4; DVB 10.9.2, 10.20.1); matches dash.js. Class (b); editor decision. Details: [`c10/questions/OQ-09.md`](c10/questions/OQ-09.md).
+- **Campaign 11.** Recommendation 2.10 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: new client rule P4-R277 (Latency@target in low-latency mode at the live edge, otherwise MPD@suggestedPresentationDelay). Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-10 Live MPD becoming static at the same URL
 
@@ -229,6 +241,7 @@ corresponding parts.
 - **Affected.** P4 `#live-to-vod-transition` (Issue), P4-R240; P2 `#timing-model-differences`;
   review R4-06.
 - **Campaign 10 recommendation.** Keep P4-R240; add IOP v4.3 4.6.4 as a source of step 3; narrow the Issue to the ISO update constraints (MPEG M-4, low priority). The Issue wording was corrected editorially (commit a1c5e20). Details: [`c10/questions/OQ-10.md`](c10/questions/OQ-10.md).
+- **Campaign 11.** Recommendation 2.11 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: IOP v4.3 4.6.4 cited; the Issue is narrowed to the ISO/IEC 23009-1 update constraints, which stay open (MPEG question M-4, not submitted). Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-11 Availability time offset longer than a Segment
 
@@ -243,6 +256,7 @@ corresponding parts.
 - **Who can answer.** MPEG; DASH-IF IOP TF.
 - **Affected.** P4 `#ll-chunked-as`, P4-R260; review R4-10.
 - **Campaign 10 recommendation.** Settled for the Low-Latency Service Offering by P4-R260 (r8); for Segments shorter than the ATO add a client "should not" that limits the ATO to the Segment duration (GPAC behaviour, DVB 4.2.9). Class (b) for the residual case. Details: [`c10/questions/OQ-11.md`](c10/questions/OQ-11.md).
+- **Campaign 11.** Recommendation 2.12 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: new client rule P4-R278 (the effective ATO is applied to a Segment only up to its duration). Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-12 First Period without a start time; live MPDs that are never updated
 
@@ -260,6 +274,7 @@ corresponding parts.
 - **Affected.** P4 `#live-so-requirements`, `#live-segment-derivation`; P4-R012, P4-R017; reviews
   R4-02 (c), R4-29.
 - **Campaign 10 recommendation.** Add "the first Period shall have `Period@start`" (agreed: IOP v4.3 4.3.2.1 Table 8 and 4.4.2.1 Table 13); keep P4-R017 and its Note. dash.js skips a dynamic first Period without `@start`. Details: [`c10/questions/OQ-12.md`](c10/questions/OQ-12.md).
+- **Campaign 11.** Recommendation 2.13 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: new P4-R276 (the first Period shall have Period@start, IOP v4.3 Tables 8 and 13), check P4_FIRST_PERIOD_START_MISSING. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-13 Low-latency client at Period boundaries
 
@@ -272,6 +287,7 @@ corresponding parts.
 - **Who can answer.** DASH-IF IOP TF (live and low-latency experts).
 - **Affected.** P4 `#ll-client`; register E-1.
 - **Campaign 10 recommendation.** Continue latency control across Period boundaries, no obligation to react to latency changes within a Period, and the same ServiceDescription parameters across seamless boundaries (DVB 10.20.4, 11.18.3). Class (b); editor decision. Details: [`c10/questions/OQ-13.md`](c10/questions/OQ-13.md).
+- **Campaign 11.** Recommendation 2.14 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: new P4-R280 to P4-R282 (latency control across Period boundaries; DVB-DASH 10.20.4 and 11.18.3). Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-14 Low-latency profile identifier
 
@@ -286,6 +302,7 @@ corresponding parts.
 - **Affected.** P4 `#ll-so-general`; Part 1 Annex A (E-P1-3); Part 13 record
   `profile-dashif-low-latency`; register E-2.
 - **Campaign 10 recommendation.** Keep the r8 identifier exactly (with `www.`), because livesim2, the GPAC dasher and the Conformance Software use it; it is not in the DASH-IF registry. Prepare, do not submit, a registry entry; Part 1 erratum E-P1-3. Class (b). Details: [`c10/questions/OQ-14.md`](c10/questions/OQ-14.md).
+- **Campaign 11.** Recommendation 2.15 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: the identifier is used exactly as written in r8, including www.; registry entry and Part 1 erratum E-P1-3 remain prepared, not submitted. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ## 2. Scope questions
 
@@ -356,6 +373,7 @@ corresponding parts.
 - **Who can answer.** The Part 2 and Part 11 editors.
 - **Affected.** P2 `#cmaf-exceptions`, `#timing-sampletimeline`; Part 11
   `#thumbnail-tile-signalling`; `tools/validation/validate_part2_core_cmaf_mpd.py`.
+- **Campaign 11.** Recommendation 2.3 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: new P2-R216 (in a Thumbnail Tile Adaptation Set @timescale and @codecs may be absent, IOP v4.3 6.2.6); the Part 2 validator exempts them. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ### OQ-22 Part 2 coverage gaps from the Part 13 review
 
@@ -389,6 +407,7 @@ Part 12 revision 0.9; OQ-19 and OQ-20 are settled there (section 4).
 - **Affected.** Inventories of Parts 2 to 4 (`agreement: agreed: restates ISO/IEC 23009-1`);
   Part 12 `#conformance-check-classes`; REVIEW-P12 Q4.
 - **Campaign 10 recommendation.** Keep "agreed"; make a check against the cited ISO edition a publication gate for the five specific restatements (P2-R111, R112, R189, R191, R197), extending V-01. Delegations need no check. Class (b), policy. Details: [`c10/questions/OQ-18.md`](c10/questions/OQ-18.md).
+- **Campaign 11.** Recommendation 2.16 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: policy sentence in Part 12 #conformance-check-classes; the check of the five specific restatements is question Q4. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
 
 ## 4. Questions dropped because the text now settles them
 
@@ -424,7 +443,7 @@ Part 12 revision 0.9; OQ-19 and OQ-20 are settled there (section 4).
 
 | ID | Task | Who | Where |
 |---|---|---|---|
-| V-01 | Check the ISO/IEC 23009-1 clause numbers marked "number unchecked" against the licensed text of the cited edition. These include the Extended ISO BMFF On Demand profile (8.9) and its identifier (recalled as `isoff-ext-on-demand:2014`), the Indexed Self-Initializing Media Segment (6.3.5.2), the `@profiles` subset clause, and the edition in which `@availabilityTimeOffset` first appeared. Then move all parts to the 2026 editions together (D-P2-12) | IOPv5 editor with the licensed text; MPEG liaison | P2 `#open-issues`; P3 `#open-issues`; Part 4 citations |
+| V-01 | Check the ISO/IEC 23009-1 clause numbers marked "number unchecked" against the licensed text of the cited edition. These include the Extended ISO BMFF On Demand profile (8.9) and its identifier (recalled as `isoff-ext-on-demand:2014`), the Indexed Self-Initializing Media Segment (6.3.5.2), the `@profiles` subset clause, and the edition in which `@availabilityTimeOffset` first appeared. Then move all parts to the 2026 editions together (D-P2-12). Campaign 11 (recommendation 2.16, OQ-18): also check the specific claims of the restatements P2-R111, P2-R112, P2-R189, P2-R191 and P2-R197 against the cited edition and record the clause as their check basis; a publication gate, not a WG review gate | IOPv5 editor with the licensed text; MPEG liaison | P2 `#open-issues`; P3 `#open-issues`; Part 4 citations |
 | V-02 | Confirm the edition of each later-edition addressing feature of P2-R185. The list comes from the pinned 2022 and 2026 schemas | IOPv5 editor | P2 `#segment-addressing-features` (Note) |
 | V-03 | List the `@value` codes of `urn:mpeg:dash:event:2012` in the current edition (REVIEW-P4 Q6). Part 4 already treats values other than 1 as other events | IOPv5 editor | P4 `#ll-so-requirements`, P4-R088; `P4_LL_MPD_VALIDITY_EVENT_VALUE` (INFO) |
 | V-04 | Confirm that ISO/IEC 23000-19:2024 is the "Edition 3" that the Conformance Software cites. Confirm the year of the 6th edition of 23009-1 and the DASHSchema tags `5th-Ed` and `6th_Edition` (REVIEW-P12 Q1, Q2) | Part 12 editor | Part 12 `#edition-model`; `docs/reconciliation/part12/editions.csv` |
