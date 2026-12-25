@@ -22,3 +22,17 @@ Branch maintenance/part05-5.0.1-candidate, based on 87e50e9. Each row is an edit
 | E-P5-17 | 2.1 Normative references, [9] | typing error (acronym) | `EIDR ID Format – IEDR: ID Format` | `EIDR ID Format – EIDR: ID Format` | Transposed letters. | The URL of the same entry (EIDR_ID_Format_v1.2.pdf). Part 5 defect D37. |
 | E-P5-18 | 2.1 Normative references, [12] | typing error (acronym) | `12. ANST/SCTE 130-3 2013` | `12. ANSI/SCTE 130-3 2013` | ANSI, as in [10] and [11]. | Part 5 defect D37. |
 | E-P5-19 | 2.1 Normative references [8]; 3.3 Abbreviations SMPTE | wrong organisation name | `Society of Motion Picture and Technology Engineers` | `Society of Motion Picture and Television Engineers` | Name of SMPTE, as in reference [13] of the same document. | Reference [13]. Part 5 defect D37. |
+
+## Campaign 12: editor confirmations (candidate 5.0.1-draft.2)
+
+The editor approved the editorial correction items of the five maintenance candidates (Campaign 12,
+Block C), subject to final fidelity and consistency verification. For Part 5 the editor confirmed explicitly:
+
+| Row | Confirmation | State on this branch |
+|---|---|---|
+| E-P5-1 | Table 5: `@availabilityTimeOffset` is placed under BaseURL and keeps its intended mandatory status ('M') | Applied: both rows (ad content Period, slate content Period) indented under BaseURL, use 'M' unchanged |
+| E-P5-6, E-P5-7 | Table 5: the ad/slate and ad/main source-content copy-and-paste defects are corrected | Applied: ad content Period rows say "remote Ad content Period"; the last main content Period says "main content Period" |
+| ENH-P5-11 (was E-P5-9) | `Latency@target` becomes optional ('O') in the next technical revision, not in this editorial patch | Not applied here: Table 5 keeps the published '0'. Recorded in `enhancements-part05.md` |
+
+5.0.1-draft.2 changes only the Document Status line and adds a change-history row; the corrected text is
+that of 5.0.1-draft.1 (18 rows).

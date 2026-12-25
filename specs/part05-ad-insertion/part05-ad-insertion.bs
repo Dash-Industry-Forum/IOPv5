@@ -1,5 +1,5 @@
 <pre class=metadata>
-Revision: 5.0.0
+Revision: 5.0.1-draft.2
 Title: DASH-IF IOP v5 Part 5: Ad Insertion and Content Replacement
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5
@@ -10,7 +10,7 @@ Editor: DASH-IF Technical Working Group
 Abstract: Ad insertion and content replacement guidelines, including SSAI and SGAI workflows. Working draft authored in the IOPv5 workspace.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F31" target="_blank">Currently open Part 5 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+5%5D%3A+" target="_blank">File a new Part 5 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/31" target="_blank">Part 5 project</a>)
-!Document Status: <strong>Candidate 5.0.1-draft.1</strong> (editorial maintenance of the published version 5.0.0; not approved, not published).<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Candidate 5.0.1-draft.2</strong> (editorial maintenance of the published version 5.0.0; corrections approved by the editor, candidate subject to final verification; not published).<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
 !Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
 !Key Words: Ad Insertion, Content Replacement, SSAI, SGAI

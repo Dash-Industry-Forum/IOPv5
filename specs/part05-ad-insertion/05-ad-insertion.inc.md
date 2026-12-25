@@ -3,7 +3,7 @@
   Bikeshed edition of DASH-IF IOP-5 v5.0.0, published 2021-11:
   https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part5-v5.0.0.pdf
   The text follows the published document word for word, including its errors,
-  except the editorial errata corrected by candidate 5.0.1-draft.1
+  except the editorial errata corrected by candidate 5.0.1-draft.1 (unchanged in 5.0.1-draft.2)
   (docs/editor-candidate/c10/errata-part05-changes.md).
   Differences, defects and proposals: docs/reconciliation/part05/.
   Figures: the original drawings from the PDF, in images/.
@@ -1250,4 +1250,5 @@ Change History</h2>
         <li>figure and table numbers in 5.1.2 and 5.5.2; ISO/IEC 23009-1 in 5.2; <code>@minimumUpdatePeriod</code> in 5.4,
         <li>reference data: ISO/IEC 13818-1, EIDR, ANSI, SMPTE name
       </ul>
+    <tr><td>(candidate)<td>5.0.1-draft.2<td>As 5.0.1-draft.1. The editorial corrections are approved by the editor (Campaign 12), including <code>@availabilityTimeOffset</code> under <b>BaseURL</b> in Table 5 with its use “M” unchanged, and the ad/slate and ad/main corrections of Table 5. No text change. <code><b>Latency</b>@target</code> in Table 5 is not changed in this edition (next technical revision)
 </table>
