@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Generate the Part 12 real-media test vectors of campaign 10.
+"""Generate the Part 12 real-media test vectors (campaigns 10 and 11).
 
-usage: python tools/conformance/media_vectors/make_media_vectors.py OUTDIR [--index FILE]
+usage: python tools/conformance/media_vectors/make_media_vectors.py OUTDIR [--index FILE] [--campaign N]
+
+Campaign 10 defined the first 40 vectors (on-demand, live, multi-Period, live-to-VoD, low latency). Campaign 11 adds
+12 vectors without changing the earlier ones: Part 11 Thumbnail Tile Adaptation Sets (th-*: JPEG and PNG tiles made
+with the FFmpeg tile filter), Trick-Mode Adaptation Sets (tm-*: a 5 frame-per-second all-IDR Representation) and a
+timed metadata track (meta-*: a URIMetaSampleEntry track built by this script, Part 10 signalling). --campaign sets
+the vector ID prefix of the index (c<N>m:) and of the run list (C<N>M__), default 11.
 
 Content is synthetic and free: FFmpeg lavfi test sources (testsrc2 pictures, a 1 kHz sine tone), encoded with
 libx264 and the FFmpeg AAC encoder, packaged with GPAC MP4Box (DASH, CMAF brand cmfc). The MPDs are written by
@@ -18,7 +24,9 @@ Output (OUTDIR):
 Dynamic MPDs contain the placeholders @@AST-<seconds>@@ and @@NOW@@; the campaign 10 HTTP router replaces them
 at request time with T0 minus <seconds> and the current time (xs:dateTime, UTC); T0 is the time of the first
 request of the MPD in a validator run. The router answers a Segment request before the Segment's availability
-start time with 404, as a live origin does, and answers /utc with the time (urn:mpeg:dash:utc:http-iso:2014). Box edits use only public box syntax; no ISO text is reproduced.
+start time with 404, as a live origin does, and answers /utc with the time (urn:mpeg:dash:utc:http-iso:2014). A dynamic
+vector whose Representations do not all have 2 s Segments has a router.json with the Segment duration of the
+others (campaign 11 router). Box edits use only public box syntax; no ISO text is reproduced.
 
 Tools: ffmpeg and MP4Box on PATH (or FFMPEG / MP4BOX). Standard library only.
 """
@@ -29,6 +37,7 @@ import csv
 import datetime as dt
 import hashlib
 import io
+import json
 import os
 import shutil
 import struct
@@ -138,6 +147,39 @@ VECTORS = {
                      "media: elst media_time 1024 added to the v1 init", "P12-2-SEG-04", ""),
     "ll-ato-zero-atc-false": ("ll", "@availabilityTimeComplete false with @availabilityTimeOffset 0",
                               "MPD: ATO 0", "P12-2-MPD-61 P12-4-MPD-79", ""),
+    # ---- campaign 11: Part 11 (thumbnail tiles, trick modes) and a timed metadata track
+    # thumbnails: static live service (v1, v2, a1 of live-number) plus a Thumbnail Tile Adaptation Set
+    "th-valid": ("thumb", "Thumbnail Tile Adaptation Set: JPEG tiles, two Representations (5x1 tiles of 320x180 every 10 s; "
+                 "10x1 tiles of 160x90 every 20 s), $Number$ and @duration, no Initialization Segment", "",
+                 "", "P12-11-MPD-05 P12-11-MPD-06 P12-11-MPD-07 P12-11-MPD-08 P12-11-MPD-09 P12-11-MPD-10 P12-11-MPD-11 "
+                 "P12-11-MPD-12 P12-11-MPD-13 P12-11-XV-06 P12-11-SEG-01"),
+    "th-png": ("thumb", "Thumbnail Tile Adaptation Set with PNG tiles and @mimeType image/png", "",
+               "", "P12-11-MPD-05 P12-11-MPD-07 P12-11-MPD-08 P12-11-MPD-09 P12-11-MPD-10 P12-11-MPD-11 P12-11-MPD-12 "
+               "P12-11-XV-06"),
+    "th-mime-mismatch": ("thumb", "@mimeType image/jpeg but the tiles are PNG images", "media: PNG tiles under image/jpeg",
+                         "P12-11-MPD-09", ""),
+    "th-size-mismatch": ("thumb", "@width 1280 while the tiles are 1600 pixels wide (the MPD attributes are present)",
+                         "MPD: @width 1280", "P12-11-MPD-12", ""),
+    "th-bandwidth-low": ("thumb", "@bandwidth half of the largest tile size in bits divided by tduration",
+                         "MPD: @bandwidth / 2", "P12-11-XV-06", ""),
+    # trick modes: static live service plus a Trick-Mode Adaptation Set (5 frames per second, every picture an IDR)
+    "tm-valid": ("trick", "Trick-Mode Adaptation Set (EssentialProperty trickmode naming the Main Adaptation Set 1): one "
+                 "Representation at 5 frames per second, every sample a SAP of type 1, @codingDependency false, "
+                 "@maxPlayoutRate 5, 2 s Segments aligned with the main ones", "",
+                 "", "P12-11-MPD-01 P12-11-MPD-02 P12-11-MPD-03 P12-11-XV-01 P12-11-XV-02"),
+    "tm-misaligned": ("trick", "trick-mode Segments start 0.4 s later than the main Segments (tfdt +0.4 s throughout)",
+                      "media: tfdt +0.4 s in every trick-mode Segment", "P12-11-XV-01", ""),
+    "tm-coding-dependency-true": ("trick", "@codingDependency true although every trick-mode sample is a SAP of type 1",
+                                  "MPD: @codingDependency true", "P12-11-XV-02", ""),
+    "tm-live": ("trick", "dynamic live service: trick-mode Segments of 8 s, each aggregating four main Segments", "",
+                "", "P12-11-MPD-01 P12-11-MPD-02 P12-11-XV-01 P12-11-XV-03 P12-11-XV-04"),
+    "tm-live-duration-3s": ("trick", "dynamic live service: trick-mode Segments of 3 s with main Segments of 2 s",
+                            "packaging: trick-mode Segments of 3 s", "P12-11-XV-04", ""),
+    # timed metadata track (Part 10 MPD signalling; Part 11 adds no rule): no Part 12 statement, evidence only
+    "meta-urim": ("meta", "timed metadata Adaptation Set as in Part 10 (contentType meta, codecs urim, "
+                  "metadataconfiguration descriptor) with a URIMetaSampleEntry track, one sample per 2 s Segment", "", "", ""),
+    "meta-urim-application": ("meta", "the same timed metadata track with @contentType application (schema-valid alternative)",
+                              "", "", ""),
 }
 
 
@@ -164,6 +206,9 @@ def encode(src: Path) -> dict[str, Path]:
               + ["-b:v", "200k", "-g", "50", "-keyint_min", "50", "-bf", "2"],
         "a1": ["-f", "lavfi", "-i", "sine=frequency=1000:sample_rate=48000", "-t", str(DUR_S), "-c:a", "aac", "-b:a", "64k",
                "-ac", "1", "-fflags", "+bitexact", "-flags:a", "+bitexact"],
+        # campaign 11: trick-mode video, 5 frames per second, every picture an IDR picture (SAP type 1)
+        "vt": ["-f", "lavfi", "-i", "testsrc2=size=320x180:rate=25", "-t", str(DUR_S), "-vf", "fps=5"] + x264
+              + ["-b:v", "150k", "-g", "1", "-keyint_min", "1", "-bf", "0"],
     }
     out = {}
     for name, args in jobs.items():
@@ -375,6 +420,87 @@ def sidx_fields(d: bytes) -> dict:
     count = struct.unpack_from(">H", d, p + 2)[0]
     return {"offset": o, "size": s, "version": ver, "refs": p + 4, "count": count, "ref_id_at": o + 12,
             "ts_at": o + 16, "first_at": o + 20 + (8 if ver else 4), "first_len": 8 if ver else 4}
+
+
+# --------------------------------------------------------------------------- campaign 11: Part 11 and metadata media
+
+TH_REPS = [  # Representation id, thumbnail size, grid (htiles x vtiles), tduration (s)
+    ("th1", 320, 180, (5, 1), 10),
+    ("th2", 160, 90, (10, 1), 20),
+]
+META_TS, META_URI = 1000, "tag:example.com,2026:iopv5-c11:test-metadata"
+
+
+def thumbnail_tiles(src: Path, fmt: str, rid: str, w: int, h: int, grid: tuple[int, int], tdur: int) -> Path:
+    """Thumbnail Tiles of the synthetic picture: one thumbnail every tdur / (htiles x vtiles) seconds, combined
+    left to right, row by row, into one JPEG or PNG image per tile (FFmpeg fps and tile filters)."""
+    folder = src / f"tiles-{fmt}-{rid}"
+    if folder.is_dir() and any(folder.iterdir()):
+        return folder
+    folder.mkdir(parents=True, exist_ok=True)
+    per = tdur / (grid[0] * grid[1])
+    codec = ["-c:v", "mjpeg", "-q:v", "5", "-pix_fmt", "yuvj420p"] if fmt == "jpg" else ["-c:v", "png", "-pix_fmt", "rgb24"]
+    run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=25",
+         "-t", str(DUR_S), "-vf", f"scale={w}:{h},fps=1/{per:g},tile={grid[0]}x{grid[1]}", "-fflags", "+bitexact",
+         "-flags:v", "+bitexact", "-threads", "1"] + codec + ["-start_number", "1", str(folder / f"tile%d.{fmt}")])
+    return folder
+
+
+def image_size(data: bytes) -> tuple[int, int]:
+    """Pixel size of a PNG (IHDR) or baseline JPEG (SOF0/SOF2) image."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack_from(">II", data, 16)
+    pos = 2
+    while pos + 4 <= len(data):
+        marker, length = data[pos + 1], struct.unpack_from(">H", data, pos + 2)[0]
+        if marker in (0xC0, 0xC1, 0xC2):
+            h, w = struct.unpack_from(">HH", data, pos + 5)
+            return w, h
+        pos += 2 + length
+    raise SystemExit("image size not found")
+
+
+def init_info(init: bytes) -> tuple[str, int]:
+    """RFC 6381 codecs string of an AVC init segment (from avcC) and its media timescale (mdhd)."""
+    mo, ms, mh = find(init, ["moov"])[0]
+    md = find(init, ["trak", "mdia", "mdhd"], mo + mh, mo + ms)[0]
+    ver = init[md[0] + 8]
+    ts = struct.unpack_from(">I", init, md[0] + 12 + (16 if ver else 8))[0]
+    i = init.find(b"avcC")
+    return f"avc1.{init[i + 5]:02X}{init[i + 6]:02X}{init[i + 7]:02X}", ts
+
+
+def metadata_init(timescale: int = META_TS, uri: str = META_URI) -> bytes:
+    """Initialization Segment of a timed metadata track (handler meta, null media header, URIMetaSampleEntry)."""
+    matrix = struct.pack(">9I", 0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000)
+    mvhd = mkfull(b"mvhd", 0, 0, struct.pack(">IIIIIH10x", 0, 0, timescale, 0, 0x10000, 0x100) + matrix + bytes(24)
+                  + struct.pack(">I", 2))
+    tkhd = mkfull(b"tkhd", 0, 3, struct.pack(">IIIII8xHHH2x", 0, 0, 1, 0, 0, 0, 0, 0) + matrix + struct.pack(">II", 0, 0))
+    mdhd = mkfull(b"mdhd", 0, 0, struct.pack(">IIIIHH", 0, 0, timescale, 0, 0x55C4, 0))  # language und
+    hdlr = mkfull(b"hdlr", 0, 0, struct.pack(">I4s12x", 0, b"meta") + b"IOPv5 c11 metadata\x00")
+    urim = mkbox(b"urim", bytes(6) + struct.pack(">H", 1) + mkfull(b"uri ", 0, 0, uri.encode("utf-8") + b"\x00"))
+    stbl = mkbox(b"stbl", mkfull(b"stsd", 0, 0, struct.pack(">I", 1) + urim) + mkfull(b"stts", 0, 0, struct.pack(">I", 0))
+                 + mkfull(b"stsc", 0, 0, struct.pack(">I", 0)) + mkfull(b"stsz", 0, 0, struct.pack(">II", 0, 0))
+                 + mkfull(b"stco", 0, 0, struct.pack(">I", 0)))
+    minf = mkbox(b"minf", mkfull(b"nmhd", 0, 0, b"") + mkbox(b"dinf", mkfull(b"dref", 0, 0, struct.pack(">I", 1)
+                                                                              + mkfull(b"url ", 0, 1, b""))) + stbl)
+    trak = mkbox(b"trak", tkhd + mkbox(b"mdia", mdhd + hdlr + minf))
+    mvex = mkbox(b"mvex", mkfull(b"trex", 0, 0, struct.pack(">IIIII", 1, 1, 0, 0, 0)))
+    ftyp = mkbox(b"ftyp", b"cmfc" + struct.pack(">I", 0) + b"iso6cmfc")
+    return ftyp + mkbox(b"moov", mvhd + trak + mvex)
+
+
+def metadata_segment(k: int, styp: bytes, duration: int = SEG_S * META_TS) -> bytes:
+    """Media Segment k (1-based) of the metadata track: one sync sample of `duration` ticks."""
+    payload = f"IOPv5 campaign 11 test metadata, sample {k}\n".encode("ascii")
+    tfhd = mkfull(b"tfhd", 0, 0x020000, struct.pack(">I", 1))
+    tfdt = mkfull(b"tfdt", 1, 0, struct.pack(">Q", (k - 1) * duration))
+    trun = mkfull(b"trun", 0, 0x000305, struct.pack(">IiIII", 1, 0, 0x02000000, duration, len(payload)))
+    moof = mkbox(b"moof", mkfull(b"mfhd", 0, 0, struct.pack(">I", k)) + mkbox(b"traf", tfhd + tfdt + trun))
+    d = bytearray(moof)
+    tro = find(bytes(d), ["moof", "traf", "trun"])[0][0]
+    struct.pack_into(">i", d, tro + 16, len(moof) + 8)
+    return styp + bytes(d) + mkbox(b"mdat", payload)
 
 
 # --------------------------------------------------------------------------- MPD text
@@ -750,6 +876,92 @@ def build_all(out: Path) -> dict[str, str]:
                 f'  <Period id="p0" start="PT0S">\n{video_as(vt, as_children=prt(0, vpto))}{audio_as(at, as_children=prt(1, apto))}'
                 f'  </Period>\n  {UTC}\n  <LeapSecondInformation availabilityStartLeapOffset="37"/>\n')
         write(vid, mpd(dyn_attrs(), body, PROF_LL))
+
+    # ---------------- campaign 11: thumbnail tiles (Part 11 #thumbnail-tracks)
+    def thumb_as(reps: list[tuple], mime: str, ext: str, width_of=None, bandwidth_div: int = 1) -> str:
+        out = f'    <AdaptationSet id="3" contentType="image" mimeType="{mime}">\n'
+        for rid, w, h, (ht, vt_), tdur, folder in reps:
+            tiles = sorted(folder.glob(f"tile*.{ext}"))
+            sizes = [image_size(f.read_bytes()) for f in tiles]
+            if any(s != (w * ht, h * vt_) for s in sizes):
+                raise SystemExit(f"{rid}: tile size {sizes} differs from {w * ht}x{h * vt_}")
+            bw = -(-max(f.stat().st_size for f in tiles) * 8 // tdur) // bandwidth_div
+            tw = (width_of or {}).get(rid, w * ht)
+            out += (f'      <Representation id="{rid}" bandwidth="{bw}" width="{tw}" height="{h * vt_}">\n'
+                    f'        <EssentialProperty schemeIdUri="http://dashif.org/guidelines/thumbnail_tile" value="{ht}x{vt_}"/>\n'
+                    f'        <SegmentTemplate media="$RepresentationID$/tile$Number$.{ext}" duration="{tdur}" startNumber="1"/>\n'
+                    '      </Representation>\n')
+        return out + "    </AdaptationSet>\n"
+
+    tiles = {(fmt, r[0]): thumbnail_tiles(out / "_src", fmt, *r) for fmt in ("jpg", "png") for r in TH_REPS}
+    for vid in ("th-valid", "th-png", "th-mime-mismatch", "th-size-mismatch", "th-bandwidth-low"):
+        folder = out / vid
+        copy_tree(live, folder)
+        fmt = "jpg" if vid in ("th-valid", "th-size-mismatch", "th-bandwidth-low") else "png"
+        reps = TH_REPS if vid == "th-valid" else TH_REPS[:1]
+        for rid, *_ in reps:
+            shutil.copytree(tiles[(fmt, rid)], folder / rid)
+        mime = "image/png" if vid == "th-png" else "image/jpeg"
+        tas = thumb_as([(*r, folder / r[0]) for r in reps], mime, fmt,
+                       width_of={"th1": 1280} if vid == "th-size-mismatch" else None,
+                       bandwidth_div=2 if vid == "th-bandwidth-low" else 1)
+        body = (f'  <Period id="p0" start="PT0S">\n{video_as(tpl_number(VTS))}{audio_as(tpl_number(ATS))}{tas}  </Period>\n'
+                f'  {UTC}\n')
+        write(vid, mpd(static_live_attrs(), body, PROF_LIVE))
+
+    # ---------------- campaign 11: trick modes (Part 11 #trick-mode)
+    tm = package(pkg / "tm", [(src["vt"], "video", "vt")], "live")
+    tm8 = package(pkg / "tm8", [(src["vt"], "video", "vt")], "live", seg_ms=8000, frag_ms=8000)
+    tm3 = package(pkg / "tm3", [(src["vt"], "video", "vt")], "live", seg_ms=3000, frag_ms=3000)
+    for vid in ("tm-valid", "tm-misaligned", "tm-coding-dependency-true", "tm-live", "tm-live-duration-3s"):
+        folder = out / vid
+        copy_tree(live, folder)
+        tsrc, seg_s = {"tm-live": (tm8, 8), "tm-live-duration-3s": (tm3, 3)}.get(vid, (tm, SEG_S))
+        shutil.copytree(tsrc / "vt", folder / "vt")
+        codecs, tts = init_info((folder / "vt" / "init.mp4").read_bytes())
+        if vid == "tm-misaligned":
+            for f in sorted((folder / "vt").glob("*.m4s")):
+                edit(f, lambda s: set_tfdt(s, lambda x: x + int(0.4 * tts)))
+        dep = "true" if vid == "tm-coding-dependency-true" else "false"
+        n_tm = len(list((folder / "vt").glob("*.m4s")))
+        bw_tm = -(-max(f.stat().st_size for f in (folder / "vt").glob("*.m4s")) * 8 // seg_s)
+        ttpl = (f'<SegmentTemplate timescale="{tts}" duration="{seg_s * tts}" startNumber="1" '
+                'initialization="$RepresentationID$/init.mp4" media="$RepresentationID$/$Number$.m4s"/>')
+        tas = ('    <AdaptationSet id="3" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1" '
+               'maxWidth="320" maxHeight="180" frameRate="5" par="16:9">\n'
+               '      <EssentialProperty schemeIdUri="http://dashif.org/guidelines/trickmode" value="1"/>\n'
+               f'      {ttpl}\n'
+               f'      <Representation id="vt" bandwidth="{bw_tm}" codecs="{codecs}" width="320" height="180" sar="1:1" '
+               f'maxPlayoutRate="5" codingDependency="{dep}"/>\n    </AdaptationSet>\n')
+        body = f'  <Period id="p0" start="PT0S">\n{video_as(tpl_number(VTS))}{audio_as(tpl_number(ATS))}{tas}  </Period>\n  {UTC}\n'
+        if vid.startswith("tm-live"):
+            body += '  <LeapSecondInformation availabilityStartLeapOffset="37"/>\n'
+            attrs = dyn_attrs().replace('maxSegmentDuration="PT2.1S"', f'maxSegmentDuration="PT{seg_s}.1S"')
+            # the campaign 11 router answers 404 before a Segment's availability start time; it needs the Segment
+            # duration of every Representation whose Segments are not 2 s long
+            (folder / "router.json").write_text(json.dumps({"vt": seg_s, "vt_segments": n_tm}) + "\n", encoding="utf-8", newline="\n")
+            write(vid, mpd(attrs, body, PROF_LIVE))
+        else:
+            write(vid, mpd(static_live_attrs().replace("PT2.1S", f"PT{seg_s}.1S"), body, PROF_LIVE))
+
+    # ---------------- campaign 11: timed metadata track (Part 10 #timed-metadata; Part 11 #specific-metadata-tracks)
+    for vid in ("meta-urim", "meta-urim-application"):
+        folder = out / vid
+        copy_tree(live, folder)
+        (folder / "meta").mkdir()
+        (folder / "meta" / "init.mp4").write_bytes(metadata_init())
+        styp = (folder / "v1" / "1.m4s").read_bytes()
+        so, ss, _ = find(styp, ["styp"])[0]
+        for k in range(1, N_SEG + 1):
+            (folder / "meta" / f"{k}.m4s").write_bytes(metadata_segment(k, styp[so:so + ss]))
+        ct = "meta" if vid == "meta-urim" else "application"
+        mas = (f'    <AdaptationSet id="3" contentType="{ct}" mimeType="application/mp4" codecs="urim" startWithSAP="1" '
+               'segmentAlignment="true">\n'
+               f'      <SupplementalProperty schemeIdUri="urn:dashif:events:metadataconfiguration:2022" value="{META_URI}"/>\n'
+               f'      {tpl_number(META_TS)}\n'
+               '      <Representation id="meta" bandwidth="8000"/>\n    </AdaptationSet>\n')
+        body = f'  <Period id="p0" start="PT0S">\n{video_as(tpl_number(VTS))}{audio_as(tpl_number(ATS))}{mas}  </Period>\n  {UTC}\n'
+        write(vid, mpd(static_live_attrs(), body, PROF_LIVE))
     shutil.rmtree(pkg)
     return made
 
@@ -760,12 +972,12 @@ def sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def write_index(out: Path, index: Path | None) -> None:
+def write_index(out: Path, index: Path | None, campaign: int = 11) -> None:
     rows = []
     for vid, (kind, desc, defect, neg, pos) in VECTORS.items():
         m = out / vid / "manifest.mpd"
         text = m.read_text(encoding="utf-8")
-        rows.append({"vector_id": f"c10m:{vid}", "folder": vid, "kind": kind, "type": "dynamic" if 'type="dynamic"' in text else "static",
+        rows.append({"vector_id": f"c{campaign}m:{vid}", "folder": vid, "kind": kind, "type": "dynamic" if 'type="dynamic"' in text else "static",
                      "description": desc, "defect": defect or "none (conforming)", "negative_for": neg, "positive_for": pos,
                      "mpd_sha256": sha256(m),
                      "media_files": str(sum(1 for f in (out / vid).rglob("*") if f.is_file() and f.name != "manifest.mpd")),
@@ -786,7 +998,7 @@ def write_index(out: Path, index: Path | None) -> None:
         index.write_text(b2.getvalue(), encoding="utf-8", newline="\n")
     tsv = ["id\tport\tpath\tseg\tkind\ttype\tnegative_for\tpositive_for"]
     for r in rows:
-        tsv.append("\t".join(["C10M__" + r["folder"], "9010", f"{r['folder']}/manifest.mpd", "1", r["kind"], r["type"],
+        tsv.append("\t".join([f"C{campaign}M__" + r["folder"], "9010", f"{r['folder']}/manifest.mpd", "1", r["kind"], r["type"],
                               r["negative_for"], r["positive_for"]]))
     (out / "vectors.tsv").write_text("\n".join(tsv) + "\n", encoding="utf-8", newline="\n")
     sums = [f"{sha256(f)}  {f.relative_to(out).as_posix()}" for f in sorted(out.rglob("*"))
@@ -798,10 +1010,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out", type=Path)
     ap.add_argument("--index", type=Path, help="also write the repository copy of the vector index")
+    ap.add_argument("--campaign", type=int, default=11, help="campaign whose vector IDs are written (c<N>m:, C<N>M__; default 11; campaign 10 used c10m:)")
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     made = build_all(a.out)
-    write_index(a.out, a.index)
+    write_index(a.out, a.index, a.campaign)
     print(f"{len(made)} vectors in {a.out}")
     return 0
 

@@ -325,11 +325,42 @@ class MediaVectors(unittest.TestCase):
         self.assertEqual(len(m.find(with_elst, ["moov", "trak", "edts", "elst"])), 1)
         self.assertEqual(m.remove_edts(with_elst), init)
 
+    def test_metadata_track_boxes(self):
+        """Campaign 11: the timed metadata Initialization Segment (handler meta, nmhd, urim) and a Media Segment whose
+        trun data_offset points at the mdat payload."""
+        import struct
+        m = self.m
+        init = m.metadata_init()
+        moov = m.find(init, ["moov"])[0]
+        hdlr = m.find(init, ["moov", "trak", "mdia", "hdlr"])[0][0]
+        self.assertEqual(init[hdlr + 16:hdlr + 20], b"meta")
+        self.assertEqual(len(m.find(init, ["moov", "trak", "mdia", "minf", "nmhd"])), 1)
+        self.assertIn(b"urim", init[moov[0]:])
+        self.assertEqual(moov[0] + moov[1], len(init))
+        styp = m.mkbox(b"styp", b"msdh\0\0\0\0msdhmsix")
+        seg = m.metadata_segment(3, styp)
+        self.assertEqual(m.tfdts(seg), [2 * m.SEG_S * m.META_TS])
+        mo, ms, _ = m.find(seg, ["moof"])[0]
+        tro = m.find(seg, ["moof", "traf", "trun"])[0][0]
+        offset = struct.unpack_from(">i", seg, tro + 16)[0]
+        mdat = m.find(seg, ["mdat"])[0][0]
+        self.assertEqual(mo + offset, mdat + 8)
+
+    def test_image_size(self):
+        import struct
+        m = self.m
+        png = b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII", 13, b"IHDR", 1600, 180) + bytes(5)
+        self.assertEqual(m.image_size(png), (1600, 180))
+        jpeg = b"\xff\xd8" + b"\xff\xe0" + struct.pack(">H", 4) + b"JF" + b"\xff\xc0" + struct.pack(">HBHH", 11, 8, 90, 1600)
+        self.assertEqual(m.image_size(jpeg), (1600, 90))
+
     def test_vector_table_names_catalogue_statements(self):
         ids = {r["proposed_statement_id"] for r in pc.read_csv(pc.CATALOGUE) if r["statement_state"] == "active"}
         for vid, (kind, desc, defect, neg, pos) in self.m.VECTORS.items():
-            self.assertIn(kind, ("ondemand", "live", "ll"))
-            self.assertTrue(neg or pos, vid)
+            self.assertIn(kind, ("ondemand", "live", "ll", "thumb", "trick", "meta"))
+            # every vector names the statements it is designed for, except the timed metadata vectors of campaign 11,
+            # which have no Part 12 statement (Part 10 has no requirement inventory) and are run as evidence only
+            self.assertTrue(neg or pos or kind == "meta", vid)
             self.assertEqual(bool(defect), bool(neg), f"{vid}: a negative vector documents its one defect")
             for s in (neg + " " + pos).split():
                 self.assertIn(s, ids, f"{vid}: {s} is not an active statement")
