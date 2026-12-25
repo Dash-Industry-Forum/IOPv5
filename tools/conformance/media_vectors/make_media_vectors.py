@@ -175,11 +175,15 @@ VECTORS = {
                 "", "P12-11-MPD-01 P12-11-MPD-02 P12-11-XV-01 P12-11-XV-03 P12-11-XV-04"),
     "tm-live-duration-3s": ("trick", "dynamic live service: trick-mode Segments of 3 s with main Segments of 2 s",
                             "packaging: trick-mode Segments of 3 s", "P12-11-XV-04", ""),
-    # timed metadata track (Part 10 MPD signalling; Part 11 adds no rule): no Part 12 statement, evidence only
-    "meta-urim": ("meta", "timed metadata Adaptation Set as in Part 10 (contentType meta, codecs urim, "
-                  "metadataconfiguration descriptor) with a URIMetaSampleEntry track, one sample per 2 s Segment", "", "", ""),
-    "meta-urim-application": ("meta", "the same timed metadata track with @contentType application (schema-valid alternative)",
-                              "", "", ""),
+    # timed metadata track (Part 10 MPD signalling; Part 11 adds no rule). Editor decision Q3 (campaign 12): the
+    # approved technical correction of Part 10 requires @contentType application; P12-10-MPD-01 is experimental until
+    # the corrected Part 10 is published, so meta-urim (the published Part 10 5.0.0 signalling) is never failed by it.
+    "meta-urim": ("meta", "timed metadata Adaptation Set as in the published Part 10 5.0.0 (contentType meta, codecs urim, "
+                  "metadataconfiguration descriptor) with a URIMetaSampleEntry track, one sample per 2 s Segment",
+                  "MPD: @contentType meta (published Part 10 5.0.0; application after the approved correction Q3)",
+                  "P12-10-MPD-01", ""),
+    "meta-urim-application": ("meta", "the same timed metadata track with @contentType application (Part 10 as corrected "
+                              "by decision Q3; schema-valid)", "", "", "P12-10-MPD-01"),
 }
 
 

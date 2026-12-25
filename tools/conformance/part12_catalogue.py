@@ -44,6 +44,9 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import part12_outcomes as po  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reconciliation"))
+import requirements_inventory as ri  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 P12 = ROOT / "docs" / "reconciliation" / "part12"
 CATALOGUE = P12 / "check-catalogue.csv"
@@ -56,6 +59,7 @@ EDITIONS = P12 / "editions.csv"
 OUT_CROSSWALK = P12 / "crosswalk.csv"
 OUT_VECTORS = P12 / "vectors.csv"
 OUT_FEATURES = P12 / "feature-coverage.csv"
+OUT_ISO = P12 / "iso-pending.csv"
 OUT_INCLUDE = ROOT / "specs" / "part12-conformance-reference-tools" / "02-catalogue-crosswalk.inc.md"
 FEATURE_REVIEW = ROOT / "docs" / "editor-candidate" / "feature-inventory-review.csv"
 EXPECTATIONS = ROOT / "tests" / "mpd-expectations.yaml"
@@ -68,7 +72,7 @@ INVENTORY_PARTS = {2: "part02-core-cmaf", 3: "part03-on-demand", 4: "part04-live
                    11: "part11-additional-technologies"}
 SPEC_DIRS = {2: "part02-core-cmaf", 3: "part03-on-demand", 4: "part04-live-low-latency",
              5: "part05-ad-insertion", 7: "part07-video", 8: "part08-audio", 9: "part09-text",
-             11: "part11-additional-technologies"}
+             10: "part10-events", 11: "part11-additional-technologies"}
 
 CURATED = ["proposed_statement_id", "part", "requirement_id", "iopv5_clause", "iopv5_anchor",
            "iopv5_source", "check_class", "agreement_status", "validator_code", "coverage",
@@ -77,7 +81,7 @@ CURATED = ["proposed_statement_id", "part", "requirement_id", "iopv5_clause", "i
 ADDED = ["statement_state", "statement_rev", "requirement_state", "requirement_fingerprint",
          "part_revision", "severity", "direction", "class_override", "class_reason", "replaced_by",
          "retired_because", "revision_note", "feature_ids", "title", "revision_basis", "severity_keywords",
-         "severity_basis"]
+         "severity_basis", "iso_verification"]
 COLUMNS = CURATED + ADDED
 
 KIND_PREFIX = {"mpd": "MPD", "segment": "SEG", "cross": "XV", "client": "CLI", "manual": "MAN"}
@@ -174,7 +178,104 @@ def load_requirements() -> dict[str, dict]:
         for r in y["requirements"]:
             r["_part"] = p
             req[r["id"]] = r
+    for rid, v in iso_pending(req).items():
+        req[rid]["_iso_pending"] = v
     return req
+
+
+# Qualification B1-2 (campaign 12): a requirement whose ISO claim is not yet verified carries a Bikeshed note
+# that starts exactly "Note: ISO verification pending (V-NN): " after it. The note is matched here, in the
+# source, not in a hand-kept list.
+ISO_NOTE = re.compile(r"^Note: ISO verification pending \((V-\d+)\)")
+LIST_ITEM = re.compile(r"^([-*]|\d+\.) ")
+
+
+def iso_pending(req: dict[str, dict], root: Path | None = None) -> dict[str, str]:
+    """Requirement ID -> V-numbers of the 'ISO verification pending' notes that follow it.
+
+    A note belongs to the requirement it follows, in the same clause: to the requirement sentences of the
+    nearest preceding paragraph that holds a requirement, or, if that text is a list item, to the last
+    requirement sentence of the item (a list item can hold nested items and paragraphs; a note at its end
+    follows its last requirement). Other notes, and paragraphs without a requirement (an explanation of
+    the rule just stated), are passed over; a list item without a requirement and a heading end the search.
+    Examples, figures, tables and comments are not text blocks (requirements_inventory.blocks). The rule
+    is positional: a note meant for several requirements of a list follows each of them. A note that finds
+    no requirement is reported by `unattached_iso_notes`; every match is listed in iso-pending.csv."""
+    root = root or ROOT
+    by_file: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in req.values():
+        if r.get("status") != "retired" and r.get("file"):
+            by_file[r["file"]].append(r)
+    out: dict[str, list[str]] = collections.defaultdict(list)
+    for file, recs in by_file.items():
+        for vno, hit, _line in _iso_notes(root / file, recs):
+            for rid in hit:
+                if vno not in out[rid]:
+                    out[rid].append(vno)
+    return {rid: " ".join(sorted(v, key=lambda x: int(x[2:]))) for rid, v in out.items()}
+
+
+def _iso_notes(path: Path, recs: list[dict]):
+    """(V-number, requirement IDs, line) per 'ISO verification pending' note of one source file."""
+    if not path.exists():
+        return
+    lines = path.read_text(encoding="utf-8").splitlines()
+    prev: list[tuple] = []  # text blocks of the current clause: (text, is_list_item)
+    last_anchor = None
+    for line_no, anchor, _title, _number, text in ri.blocks(lines):
+        if anchor != last_anchor:
+            prev, last_anchor = [], anchor
+        m = ISO_NOTE.match(text)
+        if not m:
+            prev.append((text, bool(LIST_ITEM.match(lines[line_no - 1].strip()))))
+            continue
+        hit: list[str] = []
+        for b_text, is_item in reversed(prev):
+            if ri.SKIP_PARA.match(b_text):
+                continue
+            body = ri.plain(b_text)
+            hit = [rid for _pos, rid in sorted((body.find(r["text"]), r["id"]) for r in recs
+                                               if r.get("anchor") == anchor and r["text"] and r["text"] in body)]
+            if is_item:
+                hit = hit[-1:]
+            if hit or is_item:
+                break
+        yield m.group(1), hit, line_no
+
+
+ISO_COLUMNS = ["file", "line", "v_number", "requirement_ids", "statement_ids", "held_experimental", "remark"]
+
+
+def iso_table(rows: list[dict], req: dict[str, dict]) -> list[dict]:
+    """One row per 'ISO verification pending' note of the inventoried parts: the requirements it belongs to,
+    their active statements and those held experimental by qualification B1-2."""
+    by_rid: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        if r["statement_state"] == "active" and r["requirement_id"]:
+            by_rid[r["requirement_id"]].append(r)
+    out = []
+    for file in sorted({q["file"] for q in req.values() if q.get("file")}):
+        recs = [q for q in req.values() if q.get("file") == file and q.get("status") != "retired"]
+        for vno, hit, line in _iso_notes(ROOT / file, recs):
+            sids = sorted({r["proposed_statement_id"] for rid in hit for r in by_rid[rid]}, key=sid_key)
+            held = sorted({r["proposed_statement_id"] for rid in hit for r in by_rid[rid]
+                           if r["class_reason"].startswith("ISO verification pending")}, key=sid_key)
+            out.append({"file": file, "line": str(line), "v_number": vno, "requirement_ids": " ".join(hit),
+                        "statement_ids": " ".join(sids), "held_experimental": " ".join(held),
+                        "remark": "" if hit else "follows no requirement sentence (informative note)"})
+    return out
+
+
+def unattached_iso_notes(req: dict[str, dict], root: Path | None = None) -> list[str]:
+    root = root or ROOT
+    out = []
+    files = sorted({r["file"] for r in req.values() if r.get("file")})
+    for file in files:
+        recs = [r for r in req.values() if r.get("file") == file and r.get("status") != "retired"]
+        for vno, hit, line in _iso_notes(root / file, recs):
+            if not hit:
+                out.append(f"{file}:{line}: note {vno} follows no requirement sentence")
+    return out
 
 
 def classify(r: dict) -> tuple[str, str, str]:
@@ -182,6 +283,12 @@ def classify(r: dict) -> tuple[str, str, str]:
     a = (r.get("agreement") or "").strip().lower()
     src = r.get("source") or {}
     if a.startswith("editor-resolved"):
+        return "editor-resolved", "", direction_of(r)
+    # FR-03 (campaign 12): the class follows the status of the requirement in its part. Part 4 and Part 11
+    # record that status in `disposition` (agreed, editor-resolved, open); `agreement` names the source and
+    # its agreement. A requirement whose source text is agreed but that the part resolved by an editor
+    # direction is editor-resolved, not agreed.
+    if str(r.get("disposition") or "").strip().lower() == "editor-resolved":
         return "editor-resolved", "", direction_of(r)
     if a == "open":
         return "experimental", "tests an open item of the part", ""
@@ -220,6 +327,19 @@ def direction_of(r: dict) -> str:
         for reg in REGISTER.findall(t):
             if reg not in regs:
                 regs.append(reg)
+    # FR-03 (campaign 12): Part 4 records the directions of a requirement in depends_on (dir-A to dir-H).
+    # They are read only when the source, the rationale and the history name no direction, so that the
+    # direction of every other editor-resolved requirement stays as it was.
+    if not d:
+        deps = [str(x) for x in r.get("depends_on") or []]
+        for x in deps:
+            m = re.fullmatch(r"dir-([A-H])", x)
+            if m:
+                d = m.group(1)
+                break
+        for reg in REGISTER.findall(" ".join(deps)):
+            if reg not in regs:
+                regs.append(reg)
     if not d:
         raise ValueError(f"{r['id']}: editor-resolved without a direction (A-H) in source, rationale or history")
     return " ".join([d] + regs[:3])
@@ -256,6 +376,36 @@ def statement_keywords(r: dict, q: dict | None) -> list[str]:
     keywords is split into several statements (R12-04), else all keywords of the requirement."""
     own = [k.strip() for k in (r.get("severity_keywords") or "").split(";") if k.strip()]
     return own or list((q or {}).get("keywords") or [])
+
+
+# Sources whose agreed DASH-IF text is a basis of a requirement independent of the ISO standard.
+INDEPENDENT_SOURCES = ("tm", "v43", "r8", "l2v")
+
+
+def iso_rule(r: dict, q: dict, links: list[dict]) -> str:
+    """Reason why a statement is held experimental by qualification B1-2, or ''.
+
+    A statement of a requirement that carries an 'ISO verification pending' note is never error-capable on
+    the ISO claim alone. It is held experimental when (1) it would be normative and could fail: severity
+    error, or a validator code linked to it with check severity error (code-links.csv); and (2) the
+    requirement has no agreed DASH-IF source of its own (Timing Model, IOP v4.3, CR r8, live2vod): it
+    restates ISO/IEC 23009-1, or it is an editor resolution or an interim rule. A statement with an
+    independent agreed source keeps its class (the note then records an ISO question about a rule that
+    applies as DASH-IF text whatever the answer), and a warning, permission or informative statement keeps
+    its class because it cannot fail."""
+    v = q.get("_iso_pending")
+    if not v:
+        return ""
+    if (q.get("source") or {}).get("id") in INDEPENDENT_SOURCES:
+        return ""
+    sid = r["proposed_statement_id"]
+    sev = severity_of(statement_keywords(r, q))
+    hard = any(x.get("statement_id") == sid and x.get("action") == "link" and x.get("check_severity") == "error"
+               for x in links)
+    if sev != "error" and not hard:
+        return ""
+    return (f"ISO verification pending ({v}): a check that could fail on an unverified ISO claim alone is "
+            "experimental until the claim is verified (qualification B1-2)")
 
 
 def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]:
@@ -311,6 +461,18 @@ def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]
             continue
         kept.append(r)
     rows = kept
+    by_sid_rows: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        by_sid_rows[r["proposed_statement_id"]].append(r)
+    class_bumped: dict[str, bool] = {}
+    # B1-2: statements that would fail on an unverified ISO claim alone (see iso_rule).
+    iso_held: dict[str, str] = {}
+    for r in rows:
+        q = req.get(r["requirement_id"])
+        if q is not None and q.get("status") != "retired":
+            why = iso_rule(r, q, links)
+            if why:
+                iso_held.setdefault(r["proposed_statement_id"], why)
     for r in rows:
         for c in COLUMNS:
             r.setdefault(c, "")
@@ -347,8 +509,23 @@ def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]
             reason = r["class_reason"] or reason
         elif r["class_override"]:
             raise ValueError(f"{sid}: class_override may only be 'experimental'")
+        r["iso_verification"] = f"pending {q['_iso_pending']}" if q.get("_iso_pending") else ""
+        if sid in iso_held and cls != "experimental":
+            cls, reason, direction = "experimental", iso_held[sid], ""
         if cls != r["agreement_status"]:
             log.append(f"{sid}: class {r['agreement_status'] or '-'} -> {cls}")
+            # A class change of an existing active statement is a new statement revision (FR-03): its
+            # outcomes are reported under the new class from that revision on.
+            if r["agreement_status"] and r["statement_state"] == "active" and not class_bumped.get(sid):
+                prev = r["agreement_status"]
+                for x in by_sid_rows[sid]:
+                    x["statement_rev"] = str(int(x["statement_rev"] or "1") + 1)
+                    # The note of the earlier revision is kept (revision history), the new one appended.
+                    note = (f"rev {x['statement_rev']}: class {prev} -> {cls}: "
+                            + (reason or "the class follows the status of the requirement in its part"))
+                    x["revision_note"] = f"{x['revision_note']}; {note}" if x["revision_note"] else note
+                class_bumped[sid] = True
+                log.append(f"{sid} rev {r['statement_rev']}: class changed")
         r["agreement_status"], r["direction"] = cls, direction
         if not r["class_override"]:
             r["class_reason"] = reason
@@ -836,7 +1013,7 @@ SOURCE_EDITION = {"tm": "TM", "v43": "IOP43", "r8": "LL-r8", "l2v": "L2V", "dash
 def editions_of(rs: list[dict], req: dict[str, dict]) -> str:
     """R12-18: the editions a statement refers to (IDs of editions.csv)."""
     part = int(rs[0]["part"])
-    out = [f"IOP5-P{part}" if part in INVENTORY_PARTS else "IOP5-P5-P9"]
+    out = [f"IOP5-P{part}" if part in INVENTORY_PARTS or part == 10 else "IOP5-P5-P9"]
     for r in rs:
         q = req.get(r["requirement_id"]) or {}
         src = (q.get("source") or {}).get("id", "")
@@ -938,6 +1115,8 @@ def crosswalk(rows: list[dict], req: dict[str, dict], vectors: list[dict]) -> li
             "campaign": n if assessed else "", "campaign_basis": basis,
             "negative_vectors": str(neg.get(sid, 0)), "positive_vectors": str(pos.get(sid, 0)),
             "replaced_by": r0["replaced_by"], "feature_ids": " ".join(sorted({f for r in rs for f in r["feature_ids"].split()})),
+            "iso_verification": " ".join(sorted({v for r in rs for v in r["iso_verification"].replace("pending", "").split()},
+                                                key=lambda x: int(x[2:]))),
         })
     return out
 
@@ -948,7 +1127,7 @@ CROSS_COLUMNS = ["statement_id", "statement_rev", "statement_state", "part", "re
                  "conformance_verified", "dashcheck_mapping", "dashcheck_rules", "dashcheck_executed",
                  "dashcheck_verified", "coverage_bucket", "comparison", "correct_tool", "confirmed_defects",
                  "upstream_issues", "campaign", "campaign_basis", "negative_vectors", "positive_vectors", "replaced_by",
-                 "feature_ids"]
+                 "feature_ids", "iso_verification"]
 
 
 # --------------------------------------------------------------------------- feature coverage
@@ -1034,6 +1213,13 @@ def include_text(rows: list[dict], cross: list[dict], vectors: list[dict], featu
                     + [str(sum(sel(cl, st) for cl in CLASSES for st in ("active", "retired")))])
     out.append(table("Part 12 statements by conformance class (active) and retired statements.",
                      ["Statements of", "Agreed", "Editor-resolved", "Experimental", "Retired", "Total"], body))
+    pend = [c for c in cross if c["statement_state"] == "active" and c["iso_verification"]]
+    held = [c for c in pend if c["class"] == "experimental"]
+    out += ["", f"{len(pend)} active statements check a requirement that carries a note \"ISO verification pending\" "
+            "in its part (column ISO of [[#annex-crosswalk-table]]; the notes are listed in "
+            "`docs/reconciliation/part12/iso-pending.csv`). Their source-agreement class does not say that the ISO claim "
+            f"was checked. {len(held)} of them are experimental; a statement that could fail on the unverified ISO "
+            "claim alone is always experimental ([[#iso-verification-pending]])."]
     out += ["", '<h3 class="no-num" id="annex-crosswalk-coverage">A.2 Coverage by the DASH-IF Conformance Software and dashcheck</h3>', "",
             f"A tool covers a statement here when its campaign {n} mapping is <i>covered</i> or <i>partial</i>. "
             "A mapping is read from the tool source and is not an executed check; the executed and verified "
@@ -1079,7 +1265,7 @@ def include_text(rows: list[dict], cross: list[dict], vectors: list[dict], featu
             "the mapping of the Conformance Software and of dashcheck (c = covered, p = partial, m = missing, "
             f"o = outside automated validation, i = informative only, n = not assessed; a plus sign marks a check that ran in campaign {n}, "
             f"a star a check verified on a positive and a negative vector); campaign {n} agreement of the two tools; "
-            "upstream issues.", ""]
+            "upstream issues; ISO: the V-numbers of the \"ISO verification pending\" notes of its requirements.", ""]
     letter = collections.defaultdict(lambda: "?", {"covered": "c", "partial": "p", "missing": "m", "outside": "o",
                                                    "info": "i", "informative": "i", "not-assessed": "n"})
     cls_l = {"agreed": "A", "editor-resolved": "E", "experimental": "X"}
@@ -1093,10 +1279,10 @@ def include_text(rows: list[dict], cross: list[dict], vectors: list[dict], featu
         state = "" if c["statement_state"] == "active" else "retired" + (f", see {c['replaced_by']}" if c["replaced_by"] else "")
         iss = " ".join(i.replace("DASH-IF-Conformance", "CS").replace("tobbee/dashcheck", "dashcheck") for i in c["upstream_issues"].split())
         body.append([f"{c['statement_id']}", c["statement_rev"], c["requirement_ids"] or "-", c["check_kind"], cl,
-                     c["severity"], conf, dc, h(c["comparison"].replace(" rows", "")), h(iss), state])
+                     c["severity"], conf, dc, h(c["comparison"].replace(" rows", "")), h(iss), c["iso_verification"], state])
     out.append(table(f"Part 12 statements and their coverage by the DASH-IF Conformance Software ({cs}) and dashcheck ({dc}).",
                      ["Statement", "Rev", "Requirements", "Kind", "Class", "Severity", "Conformance Software", "dashcheck",
-                      f"Campaign {n} agreement", "Issues", "State"], body))
+                      f"Campaign {n} agreement", "Issues", "ISO", "State"], body))
     out.append("")
     return "\n".join(out)
 
@@ -1404,6 +1590,7 @@ def generated(rows: list[dict], req: dict[str, dict]) -> dict[Path, str]:
     return {OUT_CROSSWALK: csv_text(cross, CROSS_COLUMNS), OUT_VECTORS: csv_text(vectors, VECTOR_COLUMNS),
             OUT_CHECKS: csv_text(checks, CHECK_COLUMNS),
             OUT_FEATURES: csv_text(features, FEATURE_COLUMNS),
+            OUT_ISO: csv_text(iso_table(rows, req), ISO_COLUMNS),
             OUT_INCLUDE: include_text(rows, cross, vectors, features),
             EDITIONS: csv_text(editions_table(), EDITION_COLUMNS)}
 

@@ -155,10 +155,49 @@ class Catalogue(unittest.TestCase):
         self.assertEqual("E D-T-04", pc.classify(q)[2])
         self.assertEqual("agreed", pc.classify({"id": "x", "agreement": "Published DASH-IF guideline (Timing Model)"})[0])
         self.assertEqual("experimental", pc.classify({"id": "x", "agreement": "open"})[0])
+        # FR-03: the class follows the status of the part (Part 4 `disposition`), not the agreement of the source
+        q = {"id": "P9-R003", "agreement": "Published DASH-IF IOP v4.3 (agreed DASH-IF text)", "disposition": "editor-resolved",
+             "source": {"id": "v43", "locator": "4.7.2"}, "depends_on": ["dir-E", "D-P2-02"], "rationale": "umbrella shall"}
+        self.assertEqual(("editor-resolved", "", "E D-P2-02"), pc.classify(q))
+        q["disposition"] = "agreed"
+        self.assertEqual("agreed", pc.classify(q)[0])
         with self.assertRaises(ValueError):
             pc.classify({"id": "x", "agreement": "something new"})
         self.assertEqual("error", pc.severity_of(["should", "shall"]))
         self.assertEqual("permission", pc.severity_of(["may"]))
+
+    def test_iso_verification_pending_notes(self):
+        """B1-2: the 'ISO verification pending' note is matched in the source to the requirement it follows,
+        and a statement that could fail on the unverified ISO claim alone is held experimental."""
+        kw = '<span class=modal-keyword>{}</span>'
+        src = "\n".join([
+            "## Clause ## {#c}", "",
+            f"A rule A {kw.format('shall')} hold.", "",
+            "An explanation without a keyword.", "",
+            "Note: An ordinary note.", "",
+            "Note: ISO verification pending (V-30): claim about rule A; interim treatment.", "",
+            f"- Item B {kw.format('should')} hold.",
+            f"    Item C {kw.format('shall')} hold.", "",
+            "    Note: ISO verification pending (V-31): claim about item C.", "",
+            "- An item without a keyword.", "",
+            "Note: ISO verification pending (V-32): follows no requirement.", "",
+            "## Other ## {#d}", "",
+            "Note: ISO verification pending (V-33): a heading ends the search.", ""])
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "s.inc.md").write_text(src, encoding="utf-8")
+            req = {f"P9-R00{i}": {"id": f"P9-R00{i}", "file": "s.inc.md", "anchor": "c", "text": t}
+                   for i, t in ((1, "A rule A shall hold."), (2, "Item B should hold."), (3, "Item C shall hold."))}
+            self.assertEqual({"P9-R001": "V-30", "P9-R003": "V-31"}, pc.iso_pending(req, Path(d)))
+            notes = [(v, hit) for v, hit, _line in pc._iso_notes(Path(d) / "s.inc.md", list(req.values()))]
+            self.assertEqual([("V-30", ["P9-R001"]), ("V-31", ["P9-R003"]), ("V-32", []), ("V-33", [])], notes)
+        row = {"proposed_statement_id": "P12-9-MPD-01", "severity_keywords": ""}
+        q = {"keywords": ["shall"], "_iso_pending": "V-30", "source": {"id": "dash"}}
+        self.assertTrue(pc.iso_rule(row, q, []).startswith("ISO verification pending (V-30)"))
+        self.assertEqual("", pc.iso_rule(row, dict(q, source={"id": "v43"}), []))  # agreed DASH-IF source of its own
+        self.assertEqual("", pc.iso_rule(row, dict(q, keywords=["should"]), []))  # a warning cannot fail
+        link = {"statement_id": "P12-9-MPD-01", "action": "link", "check_severity": "error"}
+        self.assertTrue(pc.iso_rule(row, dict(q, keywords=["should"]), [link]))  # unless a code fails with error
+        self.assertEqual("", pc.iso_rule(row, dict(q, _iso_pending=""), []))
 
     def test_new_requirement_is_a_data_update(self):
         """A new Part 3 requirement (as the Part 3 revision will deliver) gets the next free ID."""
@@ -359,9 +398,9 @@ class MediaVectors(unittest.TestCase):
         ids = {r["proposed_statement_id"] for r in pc.read_csv(pc.CATALOGUE) if r["statement_state"] == "active"}
         for vid, (kind, desc, defect, neg, pos) in self.m.VECTORS.items():
             self.assertIn(kind, ("ondemand", "live", "ll", "thumb", "trick", "meta"))
-            # every vector names the statements it is designed for, except the timed metadata vectors of campaign 11,
-            # which have no Part 12 statement (Part 10 has no requirement inventory) and are run as evidence only
-            self.assertTrue(neg or pos or kind == "meta", vid)
+            # every vector names the statements it is designed for; since campaign 12 (decision Q3) the timed metadata
+            # vectors name the experimental P12-10-MPD-01 (@contentType application)
+            self.assertTrue(neg or pos, vid)
             self.assertEqual(bool(defect), bool(neg), f"{vid}: a negative vector documents its one defect")
             for s in (neg + " " + pos).split():
                 self.assertIn(s, ids, f"{vid}: {s} is not an active statement")

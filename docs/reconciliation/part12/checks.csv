@@ -87,7 +87,7 @@ validate_part2_core_cmaf_mpd.py,P2_INDEXED_BASEURL_MISSING,ERROR,P12-2-MPD-17,1,
 validate_part2_core_cmaf_mpd.py,P2_INDEXED_INDEXRANGE_MISSING,ERROR,P12-2-MPD-18,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R038
 validate_part2_core_cmaf_mpd.py,P2_INDEXED_INIT_RANGE_MISSING,ERROR,P12-2-XV-07,1,agreed,error,error,part,exact,fail,inconclusive,requirement tests: P2-R040
 validate_part2_core_cmaf_mpd.py,P2_INDEXED_INIT_SOURCEURL,ERROR,P12-2-MPD-19,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R041
-validate_part2_core_cmaf_mpd.py,P2_INIT_TEMPLATE_VARIABLE,ERROR,P12-2-MPD-73,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R189
+validate_part2_core_cmaf_mpd.py,P2_INIT_TEMPLATE_VARIABLE,ERROR,P12-2-MPD-73,2,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R189
 validate_part2_core_cmaf_mpd.py,P2_MPD_DURATION_MISMATCH,ERROR,P12-2-MPD-07,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R016
 validate_part2_core_cmaf_mpd.py,P2_PERIOD_CONNECTIVITY_CONFLICT,ERROR,P12-2-MPD-27,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R068
 validate_part2_core_cmaf_mpd.py,P2_PERIOD_GAP,WARNING,,,,,,,,none,,informative warning: an early terminated Period is permitted (Part 2 #period-timing-general has no requirement; handoff-fix23-to-p12)
@@ -107,7 +107,7 @@ validate_part2_core_cmaf_mpd.py,P2_PROFILES_UNRECOGNIZED,WARNING,,,,,,,,none,,in
 validate_part2_core_cmaf_mpd.py,P2_PROFILE_MP2T,ERROR,P12-2-MPD-87,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R213
 validate_part2_core_cmaf_mpd.py,P2_REPRESENTATION_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R004
 validate_part2_core_cmaf_mpd.py,P2_SEGMENT_ADDRESSING_MISSING,WARNING,P12-2-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R035
-validate_part2_core_cmaf_mpd.py,P2_SEGMENT_DURATION_EXCEEDS_MAX,ERROR,P12-2-MPD-75,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R191
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_DURATION_EXCEEDS_MAX,ERROR,P12-2-MPD-75,2,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R191
 validate_part2_core_cmaf_mpd.py,P2_SEGMENT_DURATION_INVALID,ERROR,P12-2-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R035
 validate_part2_core_cmaf_mpd.py,P2_SEGMENT_INFO_MIXED,ERROR,P12-2-MPD-71,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R186
 validate_part2_core_cmaf_mpd.py,P2_SEGMENT_INIT_MISSING,ERROR,P12-2-MPD-21,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R043
@@ -151,17 +151,17 @@ validate_part3_on_demand_mpd.py,P3_FIRST_PERIOD_START_NOT_ZERO,ERROR,P12-2-MPD-0
 validate_part3_on_demand_mpd.py,P3_LAST_PERIOD_DURATION_NOT_POSITIVE,ERROR,P12-2-MPD-02,1,agreed,error,error,related,exact,inconclusive,inconclusive,"derived last Period duration not positive: P2-R010 or P2-R016, the code does not say which (R12-14)"
 validate_part3_on_demand_mpd.py,P3_LAST_PERIOD_DURATION_NOT_POSITIVE,ERROR,P12-2-MPD-07,1,agreed,error,error,related,exact,inconclusive,inconclusive,"derived last Period duration not positive: P2-R010 or P2-R016, the code does not say which (R12-14)"
 validate_part3_on_demand_mpd.py,P3_MINIMUM_UPDATE_PERIOD_PRESENT,ERROR,P12-3-MPD-01,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R002
-validate_part3_on_demand_mpd.py,P3_MIXED_IDENTIFIER_MISSING,ERROR,P12-3-MPD-23,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R041
+validate_part3_on_demand_mpd.py,P3_MIXED_IDENTIFIER_MISSING,ERROR,P12-3-MPD-23,2,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R041
 validate_part3_on_demand_mpd.py,P3_MIXED_IDENTIFIER_V43,WARNING,P12-3-MPD-21,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P3-R037
 validate_part3_on_demand_mpd.py,P3_MIXED_PERIOD_STRUCTURES_DIFFER,ERROR,P12-3-MPD-19,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R035
-validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISMATCH,ERROR,P12-3-MPD-15,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R028
+validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISMATCH,ERROR,P12-3-MPD-15,4,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R028
 validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISMATCH,ERROR,P12-3-MPD-19,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R035
-validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISSING,ERROR,P12-3-MPD-15,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R028
+validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISSING,ERROR,P12-3-MPD-15,4,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R028
 validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-20,2,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R036
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_INDEX_RANGE_MISSING,ERROR,P12-3-XV-01,2,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P3-R017 P3-R021
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_MPD_INFORMATION_MISSING,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_NOT_INDEXED,ERROR,P12-3-SEG-07,2,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P3-R016
-validate_part3_on_demand_mpd.py,P3_ONDEMAND_PRESENCE_RULES,ERROR,P12-3-MPD-24,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R042
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_PRESENCE_RULES,ERROR,P12-3-MPD-24,2,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R042
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R039
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R032
@@ -191,15 +191,15 @@ validate_part4_live_mpd.py,P4_LIVE_EDGE_TIMELINE,ERROR,P12-4-XV-27,2,editor-reso
 validate_part4_live_mpd.py,P4_LL_ADAPTATION_SET_MISSING,ERROR,P12-4-MPD-31,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R089
 validate_part4_live_mpd.py,P4_LL_ADDRESSING,ERROR,P12-4-MPD-43,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R101
 validate_part4_live_mpd.py,P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET,WARNING,P12-4-MPD-81,2,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P4-R262
-validate_part4_live_mpd.py,P4_LL_CHUNKED_ATC_NOT_FALSE,ERROR,P12-4-MPD-80,2,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R261
-validate_part4_live_mpd.py,P4_LL_CHUNKED_ATO_INVALID,ERROR,P12-4-MPD-79,2,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R260
+validate_part4_live_mpd.py,P4_LL_CHUNKED_ATC_NOT_FALSE,ERROR,P12-4-MPD-80,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R261
+validate_part4_live_mpd.py,P4_LL_CHUNKED_ATO_INVALID,ERROR,P12-4-MPD-79,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R260
 validate_part4_live_mpd.py,P4_LL_CHUNKED_RESYNC_MISSING,WARNING,P12-4-MPD-49,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R112
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION,WARNING,P12-4-MPD-51,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R117
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION,WARNING,P12-4-MPD-52,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R118
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF,WARNING,P12-4-MPD-52,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R118
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF,WARNING,P12-4-MPD-85,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R117
 validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_MULTI_PERIOD,WARNING,P12-4-MPD-88,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R284
-validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_UNKNOWN,ERROR,P12-4-MPD-74,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R251
+validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_UNKNOWN,ERROR,P12-4-MPD-74,2,experimental,error,error,full,exact,observation,pass,requirement tests: P4-R251
 validate_part4_live_mpd.py,P4_LL_LATENCY_TARGET_MISSING,ERROR,P12-4-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R077
 validate_part4_live_mpd.py,P4_LL_LEAP_SECOND_INFORMATION_MISSING,WARNING,P12-4-MPD-62,2,agreed,error,error,full,approximate,warn,pass,the exception of P4-R208 (presentation not meant to remain accessible across a possible leap second) depends on the intent of the service
 validate_part4_live_mpd.py,P4_LL_MPD_VALIDITY_EVENTS_MISSING,WARNING,P12-4-MPD-29,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R087
@@ -215,7 +215,7 @@ validate_part4_live_mpd.py,P4_LL_PRFT_UTC_TIMING_DIFFERS,ERROR,P12-4-MPD-33,1,ag
 validate_part4_live_mpd.py,P4_LL_PRFT_UTC_TIMING_MISSING,ERROR,P12-4-MPD-38,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R096
 validate_part4_live_mpd.py,P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT,ERROR,P12-2-MPD-67,1,editor-resolved,error,error,full,exact,fail,pass,"validator basis P2-R179 (shall, ERROR), not P4-R254 (R12-15)"
 validate_part4_live_mpd.py,P4_LL_PRFT_WALL_CLOCK_TIME_MISSING,ERROR,P12-4-MPD-39,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R097
-validate_part4_live_mpd.py,P4_LL_SEGMENT_AVAILABILITY_PRESENT,ERROR,P12-4-MPD-45,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R106
+validate_part4_live_mpd.py,P4_LL_SEGMENT_AVAILABILITY_PRESENT,ERROR,P12-4-MPD-45,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R106
 validate_part4_live_mpd.py,P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED,WARNING,P12-4-MPD-84,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R107
 validate_part4_live_mpd.py,P4_LL_SEGMENT_DURATION_TOO_LONG,ERROR,P12-4-MPD-46,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R107
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS,WARNING,P12-4-MPD-87,2,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R279
@@ -223,7 +223,7 @@ validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ID_MISSING,ERROR,P12-4-MPD-
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-20,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R075
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-72,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R249
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ON_PERIOD,WARNING,P12-4-MPD-73,2,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P4-R250
-validate_part4_live_mpd.py,P4_LL_UTC_TIMING_SCHEME,ERROR,P12-4-MPD-27,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R083
+validate_part4_live_mpd.py,P4_LL_UTC_TIMING_SCHEME,ERROR,P12-4-MPD-27,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R083
 validate_part4_live_mpd.py,P4_MINIMUM_UPDATE_PERIOD_MISSING,ERROR,P12-4-MPD-09,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R017
 validate_part4_live_mpd.py,P4_PERIOD_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
 validate_part4_live_mpd.py,P4_PUBLISH_TIME_MISSING,ERROR,P12-4-XV-03,2,agreed,error,error,part,exact,fail,inconclusive,requirement tests: P4-R016
