@@ -232,6 +232,7 @@ recommendations:
 - Event Message Streams <span class=modal-keyword>may</span> be used in low-latency media presentations. If Inband
     Event Streams are present, then they <span class=modal-keyword>should</span> be carried in [=Low-Latency Segment
     Adaptation Set=]s as defined in [[#ll-segment-as]], if present.
+- Where seamless presentation across a Period boundary is intended, the <b>ServiceDescription</b> parameters (`Latency`, `PlaybackRate`) that apply on both sides of the boundary <span class=modal-keyword>should</span> be the same [[DVBDASH]] (clause 11.18.3).
 
 Note: The scope <span class=modal-keyword>may</span>, for example, be used to offer content to clients on
 different network conditions for which the expectation of the target latency is
@@ -500,6 +501,7 @@ consuming legacy low-latency content are also provided.
     `@presentationTime` of 1000, a `@wallClockTime` of 20:15:00 and a sample
     with presentation time 4740 presented at 20:18:10.5, PL = 190.5 s −
     (4740 − 1000)/20 s = 190.5 s − 187 s = 3.5 s.
+- At a Period boundary, the client <span class=modal-keyword>should</span> continue latency control without resetting its playback position, using the WCA and PTA of the new Period as specified above. A client is not required to respond to a change of the latency parameters of the <b>ServiceDescription</b> during the presentation of a Period [[DVBDASH]] (clause 10.20.4); it <span class=modal-keyword>may</span> apply the parameters that apply to the new Period from its start.
 - The client <span class=modal-keyword>shall</span> implement means to support the service description functionality
     (either in the DASH client signaled through MPD or by the means of an API,
     precedence is implementation specific). The parameter interpretation is as

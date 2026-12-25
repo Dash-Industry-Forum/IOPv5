@@ -13,13 +13,13 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
   <tbody>
     <tr><td>Part 2<td>101<td>51<td>4<td>7<td>163
     <tr><td>Part 3<td>18<td>11<td>1<td>17<td>47
-    <tr><td>Part 4<td>208<td>25<td>30<td>17<td>280
+    <tr><td>Part 4<td>208<td>25<td>33<td>17<td>283
     <tr><td>Part 5<td>0<td>0<td>7<td>0<td>7
     <tr><td>Part 7<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 8<td>0<td>0<td>5<td>0<td>5
     <tr><td>Part 9<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 11<td>25<td>7<td>1<td>0<td>33
-    <tr><td><b>All</b><td>352<td>94<td>60<td>41<td>547
+    <tr><td><b>All</b><td>352<td>94<td>63<td>41<td>550
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-coverage">A.2 Coverage by the DASH-IF Conformance Software and dashcheck</h3>
@@ -33,8 +33,8 @@ A tool covers a statement here when its campaign 10 mapping is <i>covered</i> or
   <tbody>
     <tr><td>agreed<td>352<td>94<td>5<td>16<td>83<td>134<td>20<td>74<td>96<td>14
     <tr><td>editor-resolved<td>94<td>24<td>4<td>14<td>27<td>20<td>5<td>22<td>33<td>6
-    <tr><td>experimental<td>60<td>18<td>0<td>3<td>4<td>34<td>1<td>7<td>20<td>1
-    <tr><td><b>All active</b><td>506<td>136<td>9<td>33<td>114<td>188<td>26<td>103<td>149<td>21
+    <tr><td>experimental<td>63<td>18<td>0<td>3<td>4<td>36<td>2<td>7<td>20<td>1
+    <tr><td><b>All active</b><td>509<td>136<td>9<td>33<td>114<td>190<td>27<td>103<td>149<td>21
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-vectors">A.3 Test vectors</h3>
@@ -351,6 +351,8 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-CLI-75<td>1<td>P4-R143<td>client<td>A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-76<td>1<td>P4-R277<td>client<td>X E<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-4-CLI-77<td>1<td>P4-R278<td>client<td>X D<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-CLI-78<td>1<td>P4-R281<td>client<td>X E<td>warning<td>o<td>o<td><td><td>
+    <tr><td>P12-4-CLI-79<td>1<td>P4-R282<td>client<td>X E<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-01<td>1<td>P4-R001<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-02<td>1<td>P4-R002<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
     <tr><td>P12-4-MAN-03<td>1<td>P4-R003<td>manual<td>X<td>permission<td>o<td>o<td><td><td>
@@ -554,6 +556,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-XV-45<td>1<td>P4-R271<td>cross<td>A<td>error<td>o<td>m<td><td><td>
     <tr><td>P12-4-XV-46<td>1<td>P4-R272<td>cross<td>A<td>error<td>m<td>c<td><td><td>
     <tr><td>P12-4-XV-47<td>1<td>P4-R273<td>cross<td>A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-4-XV-48<td>1<td>P4-R280<td>cross<td>X E<td>warning<td>n<td>n<td><td><td>
     <tr><td>P12-5-CLI-01<td>1<td>-<td>client<td>X<td>info<td>o<td>o<td><td><td>
     <tr><td>P12-5-CLI-02<td>1<td>-<td>client<td>X<td>info<td>o<td>o<td><td><td>
     <tr><td>P12-5-CLI-03<td>1<td>-<td>client<td>X<td>info<td>o<td>o<td><td><td>
