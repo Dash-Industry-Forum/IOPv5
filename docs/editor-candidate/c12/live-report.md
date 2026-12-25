@@ -53,7 +53,7 @@ That file is shared between streams, so the coordinator should add them.
 
 `gates.sh` with outdir `scratchpad/c12/gates-live`, run on the final tree (implementation commit
 plus this report). All 15 gates pass with rc=0: workflows, release_gate, restore, links,
-inventory_check, inventory_tests, part02_inventory, build, build_template, mpd (297 MPD tests),
+inventory_check, inventory_tests, part02_inventory, build, build_template, mpd (295 of 295 MPD tests),
 poc, schema (247 of 247 in both editions), mcp, part12_catalogue and part13_inventory.
 
 Two problems in an earlier run were fixed:
