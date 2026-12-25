@@ -31,7 +31,7 @@ Nothing described here has been merged, published, deployed or filed.
 | Block | Content | How to answer | What the answer triggers |
 |---|---|---|---|
 | Ten questions (section 2) | Q1 to Q10, each with alternatives and a recommendation | "Q1: B", "Q8: 1 approve, 2 confirm, 3 O-next, 4 2025-12-08", "Q9: approve except F-02" | Text, a branch commit, a settings change or an external action, as stated under each question |
-| 38 recommendations (section 3) | Items 2.1 to 2.38, all with evidence | "Accept all", or "accept all except 2.8, 2.12" | Merge of branch `campaign11/recommendations` into the integration branch (only for items with a text change); records for the others |
+| 38 recommendations (section 3) | Items 2.1 to 2.38, all with evidence | "Accept all", or "accept all except 2.8, 2.12" | Merge of branch `campaign11/recommendations-on-63acb09` into the integration branch (only for items with a text change); records for the others |
 | Routine corrections | Four mechanical items (section 5, category 1) | Nothing to decide | Already applied, or contained in the errata candidates of Q8 |
 | Five further items (section 7) | Found by the independent final review after the package was written: two cross-part conflicts, one Part 12 classification defect, one gap, one web-edition difference | "FR-01: b" and so on | Small text changes on the integration branch; none is merged without your answer |
 
@@ -847,7 +847,7 @@ remaining items, and the Part 12 files are regenerated. An excluded confirmation
 becomes an open point again. Excluding 2.29, 2.30, 2.37 or 2.38 means changing the publication
 setting concerned (for 2.37 and 2.38, the `legal` switch in `publication/parts.yaml`).
 
-**What merging the branch does.** The coordinator merges `campaign11/recommendations` into the
+**What merging the branch does.** The coordinator merges `campaign11/recommendations-on-63acb09` (bb3dad5: the reviewed branch `campaign11/recommendations` 41c542b, merged onto the current integration head with the generated files regenerated; it merges without conflicts, see section 6.3) into the
 integration branch `integration/editor-candidate-p2-p3-p4-p12`. Nothing goes to `main`, and nothing
 is deployed.
 
@@ -1024,8 +1024,12 @@ Part 12 to revision 0.11 (4b359f6, 0aa71d4). Four of the files are generated, an
 must regenerate them with their tools (`part12_catalogue.py` sync and generate,
 `feature-inventory-review.py`) rather than resolve them by hand. The Part 12 change-history row
 "0.10.1 (campaign 11)" of the branch must be placed after the 0.11 row of the integration branch.
-Accepting the recommendations is therefore one merge **plus** a regeneration, followed by the 15
-gates.
+**Resolved after this section was written.** Branch `campaign11/recommendations-on-63acb09`
+(bb3dad5) is that merge, done in advance: the 5 conflicts resolved, the generated files
+regenerated, the branch's Part 12 change-history row renumbered "0.11.1 (campaign 11)" after the
+0.11 row (Revision stays 0.11), all 15 gates passed, and `git merge-tree` against the integration
+head reports 0 conflicts. Accepting the recommendations is therefore one clean merge of that
+branch (report: `recommendations-port-report.md` on the branch).
 
 ## 7. Further items from the independent final review
 

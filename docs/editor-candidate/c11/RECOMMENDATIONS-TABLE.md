@@ -68,7 +68,7 @@ remaining items, and the Part 12 files are regenerated. An excluded confirmation
 becomes an open point again. Excluding 2.29, 2.30, 2.37 or 2.38 means changing the publication
 setting concerned (for 2.37 and 2.38, the `legal` switch in `publication/parts.yaml`).
 
-**What merging the branch does.** The coordinator merges `campaign11/recommendations` into the
+**What merging the branch does.** The coordinator merges `campaign11/recommendations-on-63acb09` (bb3dad5: the reviewed branch `campaign11/recommendations` 41c542b, merged onto the current integration head with the generated files regenerated; it merges without conflicts, see section 6.3) into the
 integration branch `integration/editor-candidate-p2-p3-p4-p12`. Nothing goes to `main`, and nothing
 is deployed.
 
