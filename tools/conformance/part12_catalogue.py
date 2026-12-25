@@ -72,7 +72,7 @@ INVENTORY_PARTS = {2: "part02-core-cmaf", 3: "part03-on-demand", 4: "part04-live
                    11: "part11-additional-technologies"}
 SPEC_DIRS = {2: "part02-core-cmaf", 3: "part03-on-demand", 4: "part04-live-low-latency",
              5: "part05-ad-insertion", 7: "part07-video", 8: "part08-audio", 9: "part09-text",
-             11: "part11-additional-technologies"}
+             10: "part10-events", 11: "part11-additional-technologies"}
 
 CURATED = ["proposed_statement_id", "part", "requirement_id", "iopv5_clause", "iopv5_anchor",
            "iopv5_source", "check_class", "agreement_status", "validator_code", "coverage",
@@ -1013,7 +1013,7 @@ SOURCE_EDITION = {"tm": "TM", "v43": "IOP43", "r8": "LL-r8", "l2v": "L2V", "dash
 def editions_of(rs: list[dict], req: dict[str, dict]) -> str:
     """R12-18: the editions a statement refers to (IDs of editions.csv)."""
     part = int(rs[0]["part"])
-    out = [f"IOP5-P{part}" if part in INVENTORY_PARTS else "IOP5-P5-P9"]
+    out = [f"IOP5-P{part}" if part in INVENTORY_PARTS or part == 10 else "IOP5-P5-P9"]
     for r in rs:
         q = req.get(r["requirement_id"]) or {}
         src = (q.get("source") or {}).get("id", "")

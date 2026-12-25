@@ -18,8 +18,8 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
   <caption>Coverage verdicts.</caption>
   <thead><tr><th>Verdict<th>Meaning<th>Features
   <tbody>
-    <tr><td>checked<td>IOP v5 text with requirements (or a published part) and at least one active Part 12 statement<td>135
-    <tr><td>specified<td>IOP v5 text with requirements (or a published part), no active Part 12 statement<td>26
+    <tr><td>checked<td>IOP v5 text with requirements (or a published part) and at least one active Part 12 statement<td>136
+    <tr><td>specified<td>IOP v5 text with requirements (or a published part), no active Part 12 statement<td>25
     <tr><td>informative<td>IOP v5 home without a traced requirement (informative text or note)<td>2
     <tr><td>by reference<td>external specification; IOP v5 adds no requirement (Part 12 statements of the external rules are counted)<td>2
     <tr><td>not supported<td>not supported in IOP v5<td>8
@@ -40,11 +40,11 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
     <tr><td><a href="#inventory-profile">Profiles and DASH-IF identifiers</a><td>9<td>1<td>0<td>0<td>0<td>0<td>10
     <tr><td><a href="#inventory-media">CMAF and media formats</a><td>16<td>1<td>0<td>0<td>0<td>0<td>17
     <tr><td><a href="#inventory-cp">Content protection</a><td>0<td>12<td>0<td>0<td>0<td>1<td>13
-    <tr><td><a href="#inventory-events">Events and timed metadata</a><td>4<td>2<td>0<td>0<td>0<td>1<td>7
+    <tr><td><a href="#inventory-events">Events and timed metadata</a><td>5<td>1<td>0<td>0<td>0<td>1<td>7
     <tr><td><a href="#inventory-ad">Ad insertion</a><td>2<td>0<td>0<td>0<td>0<td>1<td>3
     <tr><td><a href="#inventory-delivery">Delivery, HTTP and client reporting</a><td>8<td>2<td>0<td>0<td>1<td>0<td>11
     <tr><td><a href="#inventory-later">Later-edition features without IOP text</a><td>0<td>0<td>0<td>0<td>1<td>2<td>3
-    <tr><td><b>All</b><td><b>135</b><td><b>26</b><td><b>2</b><td><b>2</b><td><b>8</b><td><b>11</b><td><b>184</b>
+    <tr><td><b>All</b><td><b>136</b><td><b>25</b><td><b>2</b><td><b>2</b><td><b>8</b><td><b>11</b><td><b>184</b>
 </table>
 
 <table class="data" id="table-verdicts-by-part">
@@ -60,7 +60,7 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
     <tr><td>7<td>5<td>4<td>0<td>0<td>0<td>0<td>9
     <tr><td>8<td>10<td>2<td>0<td>0<td>0<td>0<td>12
     <tr><td>9<td>5<td>0<td>0<td>0<td>0<td>0<td>5
-    <tr><td>10<td>5<td>3<td>0<td>0<td>0<td>0<td>8
+    <tr><td>10<td>6<td>2<td>0<td>0<td>0<td>0<td>8
     <tr><td>11<td>9<td>0<td>0<td>0<td>0<td>0<td>9
     <tr><td>none<td>0<td>0<td>0<td>1<td>8<td>11<td>20
 </table>
@@ -105,7 +105,7 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
     <tr><td><a href="#feature-content-component"><code>content-component</code></a><td>excluded<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#cmaf-exceptions">P2#cmaf-exceptions</a><td>2 (agreed 1, editor-resolved 1)<td>2 (agreed 1, editor-resolved 1)<td>checked
     <tr><td><a href="#feature-mime-codecs"><code>mime-codecs</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#identifier-types-23009">P1#identifier-types-23009</a><td>published<td>2 (experimental 2)<td>checked
     <tr><td><a href="#feature-lang"><code>lang</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part08-audio.html#audio-constraints">P8#audio-constraints</a><td>published<td>2 (experimental 2)<td>checked
-    <tr><td><a href="#feature-content-type"><code>content-type</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#timed-metadata-signalling">P10#timed-metadata-signalling</a><td>1 (agreed 1)<td>2 (agreed 1, experimental 1)<td>checked
+    <tr><td><a href="#feature-content-type"><code>content-type</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#timed-metadata-signalling">P10#timed-metadata-signalling</a><td>1 (agreed 1)<td>3 (agreed 1, experimental 2)<td>checked
     <tr><td><a href="#feature-role"><code>role</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part07-video.html#content-requirements">P7#content-requirements</a><td>published<td>2 (experimental 2)<td>checked
     <tr><td><a href="#feature-accessibility"><code>accessibility</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part09-text.html#text-tracks">P9#text-tracks</a><td>published<td>2 (experimental 2)<td>checked
     <tr><td><a href="#feature-rating-viewpoint"><code>rating-viewpoint</code></a><td>supported<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part07-video.html#recommendations-for-track-selection">P7#recommendations-for-track-selection</a><td>published<td>&mdash;<td>specified
@@ -233,7 +233,7 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
     <tr><td><a href="#feature-inband-emsg-events"><code>inband-emsg-events</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#inband-event-authoring">P10#inband-event-authoring</a><td>4 (agreed 4)<td>4 (agreed 2, editor-resolved 2)<td>checked
     <tr><td><a href="#feature-event-processing-model"><code>event-processing-model</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#client-processing">P10#client-processing</a><td>published<td>&mdash;<td>specified
     <tr><td><a href="#feature-dash-event-schemes"><code>dash-event-schemes</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#dash-events-support">P10#dash-events-support</a><td>1 (agreed 1)<td>2 (agreed 1, experimental 1)<td>checked
-    <tr><td><a href="#feature-timed-metadata"><code>timed-metadata</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#timed-metadata">P10#timed-metadata</a><td>published<td>&mdash;<td>specified
+    <tr><td><a href="#feature-timed-metadata"><code>timed-metadata</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#timed-metadata">P10#timed-metadata</a><td>published<td>1 (experimental 1)<td>checked
     <tr><td><a href="#feature-external-event-schemes"><code>external-event-schemes</code></a><td>supported<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#external-event-schemes">P10#external-event-schemes</a><td>published<td>1 (experimental 1)<td>checked
     <tr><td><a href="#feature-alternative-media-presentation"><code>alternative-media-presentation</code></a><td>not addressed<td>future<td>Part 5 next edition (server-guided ad insertion)<td>&mdash;<td>&mdash;<td>future
     <tr><td><a href="#feature-ad-insertion-ssai"><code>ad-insertion-ssai</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part05-ad-insertion.html#ad-if5-mpd-segments">P5#ad-if5-mpd-segments</a><td>published<td>4 (experimental 4)<td>checked
@@ -310,10 +310,10 @@ Every record was checked against the sources at `34c82df`: whether the home clau
     <tr><td>assignment<td>feature without an authoritative home assigned<td>30
     <tr><td>stale<td>record not updated after a change of the part<td>5
     <tr><td>claim<td>record did not say what the source says<td>27
-    <tr><td>status<td>support status inconsistent with the text<td>23
-    <tr><td>resolved<td>open inconsistency resolved by the parts<td>5
+    <tr><td>status<td>support status inconsistent with the text<td>29
+    <tr><td>resolved<td>open inconsistency resolved by the parts<td>7
     <tr><td>open<td>inconsistency or open question found in this review<td>3
-    <tr><td><b>All</b><td><td><b>93</b>
+    <tr><td><b>All</b><td><td><b>101</b>
 </table>
 
 <table class="data" id="table-consistency-findings">
@@ -332,6 +332,7 @@ Every record was checked against the sources at `34c82df`: whether the home clau
     <tr><td><a href="#feature-initialization-set"><code>initialization-set</code></a><td>status<td>Part 5 recommends an Initialization Set per CMAF Switching Set and @initializationSetRef; InitializationGroup and InitializationPresentation are not used.
     <tr><td><a href="#feature-adaptation-set-structure"><code>adaptation-set-structure</code></a><td>claim<td>Part 2 says a CMAF Switching Set is "typically" one Adaptation Set and recommends compatible decoder configurations; only the shared sample timeline is a requirement.
     <tr><td><a href="#feature-content-type"><code>content-type</code></a><td>status<td>Parts 5, 10 and 11 constrain @contentType; Part 10 requires the value meta, which the MPD schemas do not allow (Issue in <a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#specific-metadata-tracks">P11#specific-metadata-tracks</a>).
+    <tr><td><a href="#feature-content-type"><code>content-type</code></a><td>resolved<td>Editor decision Q3: a Part 10 timed metadata Adaptation Set has @contentType application, an approved technical correction of Part 10; the published Part 10 5.0.0 says meta until the corrected edition is published.
     <tr><td><a href="#feature-role"><code>role</code></a><td>claim<td>Part 7 recommends (should) the DASH role scheme for video; Parts 8 and 9 require it.
     <tr><td><a href="#feature-labels"><code>labels</code></a><td>status<td>Part 8 recommends Label for several Preselections; GroupLabel is not used.
     <tr><td><a href="#feature-sap-alignment"><code>sap-alignment</code></a><td>claim<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#mapping-considerations">P2#mapping-considerations</a> states no alignment signalling; the action named Part 2 revision 0.4 (now 0.5).
@@ -343,18 +344,23 @@ Every record was checked against the sources at `34c82df`: whether the home clau
     <tr><td><a href="#feature-sub-representation"><code>sub-representation</code></a><td>stale<td>The exception now has its Part 11 anchor.
     <tr><td><a href="#feature-explicit-addressing"><code>explicit-addressing</code></a><td>claim<td>SegmentTemplate@duration is "should not" (open Issue) with explicit addressing, not "shall not"; combining $Time$ and $Number$ is an interim "should not".
     <tr><td><a href="#feature-explicit-addressing"><code>explicit-addressing</code></a><td>resolved<td>Recommendation 2.6 (OQ-03): SegmentTemplate@duration shall not be present with a SegmentTimeline (P2-R212); the Issue is replaced by a Note.
+    <tr><td><a href="#feature-explicit-addressing"><code>explicit-addressing</code></a><td>status<td>Decision 2.6 as qualified by the editor: SegmentTemplate@duration with a SegmentTimeline stays should not until ISO verification (V-08); P12-2-MPD-86 is experimental.
     <tr><td><a href="#feature-template-variables"><code>template-variables</code></a><td>claim<td>Part 2 has an interim "should not" for $Time$ and $Number$ in one template.
+    <tr><td><a href="#feature-template-variables"><code>template-variables</code></a><td>status<td>The Issue on $Time$ and $Number$ in one template is now a note "ISO verification pending" (V-08).
     <tr><td><a href="#feature-presentation-time-offset"><code>presentation-time-offset</code></a><td>status<td>Part 2 forbids @presentationTimeOffset with stand-alone text and Part 5 in ad content; "supported" did not fit.
     <tr><td><a href="#feature-ept-delta"><code>ept-delta</code></a><td>claim<td>Part 2 states the permitted range of @eptDelta; Part 5 recommends absence at splice points.
     <tr><td><a href="#feature-utc-timing"><code>utc-timing</code></a><td>resolved<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync">P2#clock-sync</a>, <a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-sync-service">P4#live-sync-service</a> and <a href="https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#live-to-ondemand">P3#live-to-ondemand</a> now all recommend (should) a UTCTiming element in a static MPD with MPD@availabilityStartTime; the record still said Part 4 requires it.
     <tr><td><a href="#feature-producer-reference-time"><code>producer-reference-time</code></a><td>claim<td>Recommendation 2.8 (OQ-07): the prft flags correspond to @type as in r8 (0 for encoder, 24 for captured); the Issue is narrowed to application.
+    <tr><td><a href="#feature-producer-reference-time"><code>producer-reference-time</code></a><td>status<td>The Issue on the prft media time and edit lists is now a note "ISO verification pending" (V-20).
     <tr><td><a href="#feature-edit-lists"><code>edit-lists</code></a><td>claim<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#timing-sampletimeline">P2#timing-sampletimeline</a> fixes the MPD reading after the edit list.
+    <tr><td><a href="#feature-edit-lists"><code>edit-lists</code></a><td>status<td>The prft reading with edit lists awaits ISO verification (V-20).
     <tr><td><a href="#feature-availability-time-offset"><code>availability-time-offset</code></a><td>claim<td>In static presentations @availabilityTimeOffset "should not" be present; clients ignore it.
     <tr><td><a href="#feature-availability-time-complete"><code>availability-time-complete</code></a><td>claim<td>The value true "should not" be signalled explicitly.
     <tr><td><a href="#feature-mpd-updates"><code>mpd-updates</code></a><td>stale<td>Part 11 adds the MPD Patch requirement, and Part 4 and Part 11 state that a restart is not a permitted update.
     <tr><td><a href="#feature-end-of-live"><code>end-of-live</code></a><td>claim<td>The end is defined by Period@duration of the last Period or by MPD@mediaPresentationDuration.
     <tr><td><a href="#feature-live-to-vod"><code>live-to-vod</code></a><td>open<td>Part 4 has an open Issue on whether the MPD update constraints apply to the update that makes the MPD static (OQ-10).
     <tr><td><a href="#feature-live-to-vod"><code>live-to-vod</code></a><td>status<td>Recommendation 2.11 (OQ-10): IOP v4.3 clause 4.6.4 is cited as a source of the transition at the same MPD URL, and the Issue is narrowed to the ISO/IEC 23009-1 update constraints.
+    <tr><td><a href="#feature-live-to-vod"><code>live-to-vod</code></a><td>status<td>The narrowed Issue is now a note "ISO verification pending" (V-22).
     <tr><td><a href="#feature-service-description"><code>service-description</code></a><td>claim<td>ServiceDescription@id is required, not only preferred.
     <tr><td><a href="#feature-service-description-latency"><code>service-description-latency</code></a><td>open<td>The precedence of the suggested presentation delay and Latency@target is open (recorded under mpd-suggested-presentation-delay).
     <tr><td><a href="#feature-service-description-latency"><code>service-description-latency</code></a><td>resolved<td>The precedence of the suggested presentation delay and Latency@target is stated (P4-R277, OQ-09); levels and multiplicity of ServiceDescription (P4-R279, OQ-08 items 1 and 2) and latency control across Period boundaries (P4-R280 to P4-R282, OQ-13) are added.
@@ -383,5 +389,7 @@ Every record was checked against the sources at `34c82df`: whether the home clau
     <tr><td><a href="#feature-key-rotation"><code>key-rotation</code></a><td>status<td>Part 6 adds shall rules (new license request, new Period).
     <tr><td><a href="#feature-eccp"><code>eccp</code></a><td>status<td>ECCP is a set of restrictions defined by Part 6 itself.
     <tr><td><a href="#feature-timed-metadata"><code>timed-metadata</code></a><td>resolved<td>The Part 10/11 split is decided: Part 11 adds no rule for metadata tracks. A new inconsistency is the @contentType value meta.
+    <tr><td><a href="#feature-timed-metadata"><code>timed-metadata</code></a><td>resolved<td>Editor decision Q3: @contentType application for timed metadata Adaptation Sets (technical correction of Part 10, not yet published).
+    <tr><td><a href="#feature-mpd-anchors"><code>mpd-anchors</code></a><td>status<td>The Issue on #t= is now a note "ISO verification pending" (V-14).
 </table>
 

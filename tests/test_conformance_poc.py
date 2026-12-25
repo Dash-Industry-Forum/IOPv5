@@ -398,9 +398,9 @@ class MediaVectors(unittest.TestCase):
         ids = {r["proposed_statement_id"] for r in pc.read_csv(pc.CATALOGUE) if r["statement_state"] == "active"}
         for vid, (kind, desc, defect, neg, pos) in self.m.VECTORS.items():
             self.assertIn(kind, ("ondemand", "live", "ll", "thumb", "trick", "meta"))
-            # every vector names the statements it is designed for, except the timed metadata vectors of campaign 11,
-            # which have no Part 12 statement (Part 10 has no requirement inventory) and are run as evidence only
-            self.assertTrue(neg or pos or kind == "meta", vid)
+            # every vector names the statements it is designed for; since campaign 12 (decision Q3) the timed metadata
+            # vectors name the experimental P12-10-MPD-01 (@contentType application)
+            self.assertTrue(neg or pos, vid)
             self.assertEqual(bool(defect), bool(neg), f"{vid}: a negative vector documents its one defect")
             for s in (neg + " " + pos).split():
                 self.assertIn(s, ids, f"{vid}: {s} is not an active statement")

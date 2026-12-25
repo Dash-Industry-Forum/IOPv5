@@ -373,7 +373,9 @@ first request and Segments that become available over time. Campaign 11 adds Par
 Tile Adaptation Sets (JPEG and PNG tiles; MIME type, pixel size and `@bandwidth` defects),
 Trick-Mode Adaptation Sets (an all-IDR Representation at a reduced frame rate; time alignment,
 `@codingDependency` and live Segment duration defects) and a timed metadata track with the
-Part 10 signalling (no Part 12 statement; run as evidence). The second revision of the generator
+published Part 10 signalling (`@contentType` `meta`) and with `@contentType` `application`; since
+campaign 12 they are the negative and the positive vector of the experimental `P12-10-MPD-01`
+(editor decision Q3). The second revision of the generator
 removes the `lmsg` brand that the packager writes into the last Segment of every live packaging
 (it hid the defect of the vector without `lmsg`) and shifts both video Representations of the
 drift vectors, so that each negative vector again differs from a conforming one in one property.
@@ -1292,6 +1294,25 @@ Note: This Part 9 mapping is a planning overview. It
 should be reconciled with actual DASH-IF Conformance Validator coverage, dash.js
 sample coverage, and the DASH-IF Test Assets Database before being treated as a
 complete conformance plan.
+
+## Part 10 timed metadata content type ## {#tools-part10-timed-metadata-conformance}
+
+Editor decision Q3 approves a technical correction of Part 10: a timed metadata Adaptation Set
+has `@contentType` set to `application` instead of `meta`, which the MPD schemas of
+ISO/IEC 23009-1 (2022 and 2026 editions) do not allow. The published Part 10 5.0.0 says `meta`
+until the corrected edition is published.
+
+<table class="data">
+  <caption>Part 10 timed metadata conformance mapping.</caption>
+  <thead>
+    <tr><th>Statement<th>Part 10 feature<th>Primary validation target<th>Reference/test asset expectation
+  <tbody>
+    <tr>
+      <td>P12-10-MPD-01
+      <td>Timed metadata Adaptation Set signalling (`@contentType`)
+      <td>A timed metadata Adaptation Set signals `@contentType` `application`. The statement is experimental until the corrected Part 10 is published, so that content that follows the published Part 10 5.0.0 is reported as an observation, never as a failure. No repository validator checks Part 10. The [=DASH-IF Conformance Validator=] and dashcheck reject `meta` through their MPD schema check, which is a schema finding and not this statement.
+      <td>Real-media vectors `meta-urim` (negative: `meta`, the published signalling) and `meta-urim-application` (positive).
+</table>
 
 ## Initial Part 5 ad-insertion conformance mapping ## {#tools-part5-ad-insertion-conformance}
 

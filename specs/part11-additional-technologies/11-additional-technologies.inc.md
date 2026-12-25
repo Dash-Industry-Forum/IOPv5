@@ -377,13 +377,14 @@ client, not timed metadata. Metadata that applies to the whole Media Presentatio
 or to a Period, such as program information, is carried in the MPD and is not a
 metadata track.
 
-Issue: Part 10 (clause 9, MPD signalling, and its examples) requires `@contentType`
-set to `meta` for timed metadata Adaptation Sets. The MPD schemas of
-ISO/IEC 23009-1, 2022 and 2026 editions (MPEGGroup/DASHSchema), allow only `text`,
-`image`, `audio`, `video`, `application` and `font` for `@contentType`, so that
-such an MPD is not schema-valid. Which `@contentType` value, if any, identifies a
-timed metadata Adaptation Set? The answer belongs to Part 10 (a correction of the
-published text) and possibly to MPEG; this part does not restate the rule.
+Note: A timed metadata Adaptation Set of Part 10 has `@contentType` set to
+`application`. This is an approved technical correction of Part 10 (editor decision
+Q3): the published Part 10 5.0.0 (clause 9, MPD signalling, and its examples) says
+`meta`, which the MPD schemas of ISO/IEC 23009-1, 2022 and 2026 editions
+(MPEGGroup/DASHSchema), do not allow, and it says so until the corrected edition of
+Part 10 is published. The rule belongs to Part 10; this part does not restate it.
+Until the correction is published, the Part 12 check of the value is experimental,
+so that content that follows the published Part 10 5.0.0 does not fail it.
 
 ## Functionalities Specified by Reference ## {#by-reference}
 
@@ -540,7 +541,6 @@ questions remain open:
   <caption>Part 11 open questions.</caption>
   <thead><tr><th>Topic<th>Question<th>Where<th>Interim rule
   <tbody>
-    <tr><td>Content type of timed metadata<td>Part 10 requires `@contentType` `meta`, which the MPD schemas do not allow.<td>[[#specific-metadata-tracks]]<td>Part 10 unchanged; no rule here.
     <tr><td>MPD Patch<td>Should IOP v5 profile MPD Patch with the provisions of the DASH-IF feature draft?<td>[[#mpd-patch]]<td>Not profiled; the complete MPD is also offered (open).
     <tr><td>MPD anchors<td>Reference point of `#t=` for a dynamic MPD with <code><b>Period</b>@start</code>.<td>[[#mpd-anchors]]<td>As in ISO/IEC 23009-1; no rule.
     <tr><td>References<td>Edition of CTA-5004 to cite; clause of ISO/IEC 23009-1 for MPD anchors and for the flexible insertion of URL parameters.<td>[[#cmcd]], [[#mpd-anchors]], [[#url-parameters]]<td>Undated or unnumbered; verification task.

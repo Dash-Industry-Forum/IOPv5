@@ -50,8 +50,10 @@ Tile Adaptation Sets (`th-*`: JPEG and PNG tiles from the FFmpeg `tile` filter; 
 `@bandwidth` defects), Trick-Mode Adaptation Sets (`tm-*`: a 5 frame-per-second all-IDR Representation;
 time alignment, `@codingDependency` and live Segment duration defects) and a timed metadata track (`meta-*`: a
 URIMetaSampleEntry track built by the script, with the Part 10 MPD signalling and with `@contentType`
-`application`). The metadata vectors name no statement (Part 10 has no requirement inventory) and are run as
-evidence. `--campaign N` sets the vector ID prefix of the index (default 11, `c11m:`); a dynamic vector whose
+`application`). Since campaign 12 (editor decision Q3: a Part 10 timed metadata Adaptation Set has `@contentType`
+`application`) the metadata vectors name the experimental feature-level statement P12-10-MPD-01: `meta-urim` (the
+published Part 10 5.0.0 signalling) is negative and `meta-urim-application` positive; the statement never fails
+until the corrected Part 10 is published. `--campaign N` sets the vector ID prefix of the index (default 11, `c11m:`); a dynamic vector whose
 Representations do not all have 2 s Segments has a `router.json` for the HTTP router (about 100 MB in all).
 Generator revision 2 removes the `lmsg` brand that MP4Box writes into the last Segment of every live packaging
 (it hid the defect of `live-lmsg-missing`) and shifts both video Representations of the drift vectors, so all

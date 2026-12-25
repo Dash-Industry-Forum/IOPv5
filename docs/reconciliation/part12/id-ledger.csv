@@ -516,6 +516,7 @@ P12-9-MPD-02,mpd,,active,
 P12-9-SEG-01,segment,,active,
 P12-9-XV-01,cross,,active,
 P12-9-XV-02,cross,,active,
+P12-10-MPD-01,mpd,,active,campaign 12 (editor decision Q3): feature-level statement of Part 10 timed metadata @contentType; no requirement inventory
 P12-11-CLI-01,client,P11-R010,active,
 P12-11-CLI-02,client,P11-R015,active,
 P12-11-CLI-03,client,P11-R030,active,

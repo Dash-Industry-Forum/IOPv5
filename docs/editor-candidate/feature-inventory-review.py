@@ -929,6 +929,29 @@ U('profile-dashif-mixed', 'claim', 'Recommendation 2.7 (OQ-05): the @profiles at
 U('producer-reference-time', 'claim', 'Recommendation 2.8 (OQ-07): the prft flags correspond to @type as in r8 (0 for encoder, 24 for captured); the Issue is narrowed to application.')
 
 
+# --- Campaign 12: editor decisions implemented (instruction blocks A to E) --------------------------
+U('content-type', 'resolved', 'Editor decision Q3: a Part 10 timed metadata Adaptation Set has @contentType application, an approved technical correction of Part 10; the published Part 10 5.0.0 says meta until the corrected edition is published.',
+  cons='Present in DASH-IF main and ad content (P5#ad-if2-content-preparation, P5#ad-if4d-ad-content-storage); application for timed metadata Adaptation Sets (P10#timed-metadata-signalling as corrected by editor decision Q3; the published 5.0.0 says meta, P11#specific-metadata-tracks); image for Thumbnail Tile Adaptation Sets (P11#thumbnail-tile-signalling); selection attribute for text (P9#text-tracks).',
+  incon='', action='Part 10: publish the technical correction of decision Q3; the Part 12 check P12-10-MPD-01 is experimental until then.',
+  res_add='Decision Q3: application for timed metadata Adaptation Sets (P11#specific-metadata-tracks).')
+U('timed-metadata', 'resolved', 'Editor decision Q3: @contentType application for timed metadata Adaptation Sets (technical correction of Part 10, not yet published).',
+  incon='', action='Part 10: publish the technical correction of decision Q3 (P12-10-MPD-01 experimental until then).',
+  res_add='Decision Q3 settles the @contentType value (application).')
+U('producer-reference-time', 'status', 'The Issue on the prft media time and edit lists is now a note "ISO verification pending" (V-20).',
+  exc='Whether prft media_time is counted before or after the edit list awaits ISO verification (V-20, note in P2#producer-reference-time).')
+U('edit-lists', 'status', 'The prft reading with edit lists awaits ISO verification (V-20).',
+  exc='Outside producer reference time, Part 2 states only that MPD timing values are presentation times after the edit list (P2#timing-sampletimeline); the prft reading with edit lists awaits ISO verification (V-20, note in P2#producer-reference-time; D-T-05).')
+U('live-to-vod', 'status', 'The narrowed Issue is now a note "ISO verification pending" (V-22).',
+  incon='Whether the ISO/IEC 23009-1 MPD update constraints apply to the content changes made together with the change of MPD@type to static awaits ISO verification (V-22, note in P4#live-to-vod-transition).',
+  action='MPEG clarification package (M-4), if the verification does not settle it.')
+U('template-variables', 'status', 'The Issue on $Time$ and $Number$ in one template is now a note "ISO verification pending" (V-08).',
+  exc='$SubNumber$ is not used (P2#segment-addressing-features). Whether ISO/IEC 23009-1 permits $Time$ and $Number$ together awaits ISO verification (V-08, note in P2#template-variables); interim should-not rule, reported as an experimental warning.')
+U('explicit-addressing', 'status', 'Decision 2.6 as qualified by the editor: SegmentTemplate@duration with a SegmentTimeline stays should not until ISO verification (V-08); P12-2-MPD-86 is experimental.',
+  incon='Whether ISO/IEC 23009-1 prohibits SegmentTemplate@duration with a SegmentTimeline awaits ISO verification (V-08, note in P2#explicit-addressing); interim should not.',
+  action='Q4 verification (V-08); shall not only if ISO prohibits it or as a recorded additional IOP constraint.')
+U('mpd-anchors', 'status', 'The Issue on #t= is now a note "ISO verification pending" (V-14).',
+  incon='For a dynamic MPD with Period@start, the reference point of #t= and the handling of a time in a gap between Periods await ISO verification (V-14, note in P11#mpd-anchors; IOP v5 issue #77).')
+
 # Anchors whose requirements all belong to the feature (for requirement and check tracing).
 OWN_ALL = {
  'explicit-addressing': ['P2#explicit-addressing', 'P2#explicit-period-start'],

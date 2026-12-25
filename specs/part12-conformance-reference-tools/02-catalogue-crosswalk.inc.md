@@ -18,8 +18,9 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
     <tr><td>Part 7<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 8<td>0<td>0<td>5<td>0<td>5
     <tr><td>Part 9<td>0<td>0<td>6<td>0<td>6
+    <tr><td>Part 10<td>0<td>0<td>1<td>0<td>1
     <tr><td>Part 11<td>25<td>7<td>1<td>0<td>33
-    <tr><td><b>All</b><td>332<td>114<td>63<td>41<td>550
+    <tr><td><b>All</b><td>332<td>114<td>64<td>41<td>551
 </table>
 
 0 active statements check a requirement that carries a note "ISO verification pending" in its part (column ISO of [[#annex-crosswalk-table]]; the notes are listed in `docs/reconciliation/part12/iso-pending.csv`). Their source-agreement class does not say that the ISO claim was checked. 0 of them are experimental; a statement that could fail on the unverified ISO claim alone is always experimental ([[#iso-verification-pending]]).
@@ -35,8 +36,8 @@ A tool covers a statement here when its campaign 11 mapping is <i>covered</i> or
   <tbody>
     <tr><td>agreed<td>332<td>91<td>5<td>15<td>91<td>127<td>3<td>75<td>92<td>14
     <tr><td>editor-resolved<td>114<td>24<td>5<td>14<td>30<td>29<td>12<td>23<td>33<td>6
-    <tr><td>experimental<td>63<td>18<td>0<td>3<td>4<td>36<td>2<td>7<td>20<td>1
-    <tr><td><b>All active</b><td>509<td>133<td>10<td>32<td>125<td>192<td>17<td>105<td>145<td>21
+    <tr><td>experimental<td>64<td>18<td>0<td>3<td>4<td>36<td>3<td>7<td>20<td>1
+    <tr><td><b>All active</b><td>510<td>133<td>10<td>32<td>125<td>192<td>18<td>105<td>145<td>21
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-vectors">A.3 Test vectors</h3>
@@ -584,6 +585,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-9-SEG-01<td>1<td>-<td>segment<td>X<td>info<td>m<td>p+<td>0 agree, 0 disagree, 52<td><td><td>
     <tr><td>P12-9-XV-01<td>1<td>-<td>cross<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 41<td><td><td>
     <tr><td>P12-9-XV-02<td>1<td>-<td>cross<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 41<td><td><td>
+    <tr><td>P12-10-MPD-01<td>1<td>-<td>mpd<td>X<td>error<td>n<td>n<td><td><td><td>
     <tr><td>P12-11-CLI-01<td>1<td>P11-R010<td>client<td>A<td>error<td>o<td>o<td><td><td><td>
     <tr><td>P12-11-CLI-02<td>1<td>P11-R015<td>client<td>A<td>warning<td>o<td>o<td><td><td><td>
     <tr><td>P12-11-CLI-03<td>1<td>P11-R030<td>client<td>E A<td>error<td>o<td>o<td><td><td><td>
