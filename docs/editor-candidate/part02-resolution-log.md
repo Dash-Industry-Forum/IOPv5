@@ -96,3 +96,22 @@ clock synchronization, MPD updates and the duration of the last Period.
 
 Handoff items of `handoff-p2-to-p4.md`: all done in Part 4 revision 0.6; the status of
 each item and its Part 4 anchor are recorded in that file.
+
+## Campaign 12: editor decisions (revision 0.6)
+
+The IOPv5 editor's Campaign 12 instruction (blocks A to E, 2026-12-25), profiles stream. Report:
+`docs/editor-candidate/c12/profiles-report.md`.
+
+- Recommendation 2.3 (OQ-21): `#cmaf-exceptions` item 4 (P2-R216) covers absence at all levels
+  of the segment information; an inherited `@timescale` applies; the CMAF track constraints do
+  not apply to image Segments.
+- Recommendation 2.6 (OQ-03): the strength depends on Q4 (V-08), so P2-R212 is "should not" with
+  the note "ISO verification pending (V-08)", the check P2_TIMELINE_WITH_DURATION is a warning and
+  P12-2-MPD-86 is experimental. The note separates an ISO-derived requirement from an additional
+  IOP constraint.
+- Q4 items 1, 2, 3 and 7: notes "ISO verification pending" for P2-R211 (V-08), P2-R212 (V-08),
+  P2-R215 (V-09) and P2-R111, P2-R112, P2-R189, P2-R191, P2-R197 (V-01). Source-agreement status
+  unchanged.
+- Recommendation 2.32: `#open-issues` removed; its rows are OQ-01, OQ-02, OQ-04 and V-01 in
+  `OPEN-QUESTIONS.md`. The Issue on edit lists and `prft` in `#producer-reference-time` (OQ-01,
+  Q4 items 4 and 5) is left to the stream that handles the low-latency questions.

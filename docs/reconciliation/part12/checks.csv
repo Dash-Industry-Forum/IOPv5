@@ -134,7 +134,7 @@ validate_part2_core_cmaf_mpd.py,P2_TIMELINE_GAP,WARNING,P12-2-MPD-77,1,editor-re
 validate_part2_core_cmaf_mpd.py,P2_TIMELINE_OVERLAP,ERROR,P12-2-MPD-54,2,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R160
 validate_part2_core_cmaf_mpd.py,P2_TIMELINE_PERIOD_NOT_COVERED,WARNING,P12-2-MPD-11,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R022
 validate_part2_core_cmaf_mpd.py,P2_TIMELINE_PERIOD_NOT_COVERED,WARNING,P12-2-MPD-77,1,editor-resolved,permission,permission,full,exact,observation,pass,requirement tests: P2-R198
-validate_part2_core_cmaf_mpd.py,P2_TIMELINE_WITH_DURATION,ERROR,P12-2-MPD-86,2,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R212
+validate_part2_core_cmaf_mpd.py,P2_TIMELINE_WITH_DURATION,WARNING,P12-2-MPD-86,3,experimental,warning,warning,full,exact,observation,pass,requirement tests: P2-R212
 validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_EXCEEDS_JS_MAX,ERROR,P12-2-MPD-42,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R134
 validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_MISSING,ERROR,P12-2-MPD-09,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R020
 validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_MISSING,ERROR,P12-2-XV-01,1,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P2-R039
@@ -161,6 +161,7 @@ validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-20,2
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_INDEX_RANGE_MISSING,ERROR,P12-3-XV-01,2,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P3-R017 P3-R021
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_MPD_INFORMATION_MISSING,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_NOT_INDEXED,ERROR,P12-3-SEG-07,2,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P3-R016
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_PRESENCE_RULES,ERROR,P12-3-MPD-24,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R042
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R039
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R032

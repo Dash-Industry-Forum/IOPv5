@@ -20,6 +20,13 @@ OQ-08 (items 1 and 2), OQ-09 to OQ-14, OQ-18 (policy) and OQ-21 are category 2 r
 branch `campaign11/recommendations` and closed when the editor accepts them en bloc; OQ-06 and OQ-08 item 3
 are questions Q1 and Q2, and the OQ-18 check is part of question Q4. Each question below has a "Campaign 11" line.
 
+Campaign 12 (profiles stream) removes the drafting-only clauses "Open Issues and Work Items" from Parts 2
+(revision 0.6), 3 (revision 0.5) and 11 (revision 0.3). Every row of those clauses is kept here: Part 2 edit lists
+and `prft` as OQ-01, `$Time$` with `$Number$` as OQ-02 and V-08, the `@profiles` subset as OQ-04 and V-09, the
+clause numbers as V-01; Part 3 clause numbers as V-01; Part 11 timed metadata `@contentType` as OQ-17 (question Q3
+and erratum E-P10-1), MPD Patch as OQ-15, MPD anchors as OQ-16 and V-14, the references as V-13. The Part 11 row
+"Conformance mapping" is closed: the Part 12 statements P12-11-* exist since Part 12 revision 0.10.
+
 Scope rules:
 
 - A question is listed only if the applicable specifications, the DASH-IF documents and the
@@ -40,10 +47,10 @@ corresponding parts.
 |---|---|---|---|
 | OQ-01 | Is the media time of a `prft` box counted before or after the track's edit list? | should not (open) | MPEG |
 | OQ-02 | May one segment URL template use both `$Time$` and `$Number$`? | should not (open); Part 4: one of them, shall | MPEG |
-| OQ-03 | May `SegmentTemplate@duration` be present together with a SegmentTimeline? | should not (open) | MPEG |
+| OQ-03 | May `SegmentTemplate@duration` be present together with a SegmentTimeline? | should not, experimental warning, until V-08 (Campaign 12, 2.6) | MPEG |
 | OQ-04 | Must every `@profiles` value of a lower level also appear at the higher levels? | should (open); shall for DASH-IF identifiers in `MPD@profiles` | MPEG |
-| OQ-05 | Should each Adaptation Set of mixed on-demand content also list `dash-if-mixed`? | no rule | DASH-IF IOP TF |
-| OQ-06 | Does the reused identifier `dash-if-ondemand` still imply the IOP v4.3 3.2.4 video and audio rules? | no rule | DASH-IF IOP TF, tool maintainers |
+| OQ-05 | Should each Adaptation Set of mixed on-demand content also list `dash-if-mixed`? | Decided (2.7): shall, P3-R041; ISO semantics pending V-09 | DASH-IF IOP TF |
+| OQ-06 | Does the reused identifier `dash-if-ondemand` still imply the IOP v4.3 3.2.4 video and audio rules? | Decided (Q1, alternative B): yes, P3-R042, unless a media-specific part specifies otherwise | DASH-IF IOP TF, tool maintainers |
 | OQ-07 | Which `prft` flag values mean "encoder" and which mean "captured"? | implementation values accepted; shall carry matching flags | MPEG |
 | OQ-08 | Which ServiceDescription applies when both the MPD and the Period have one? | not specified; should use the MPD level | MPEG, DASH-IF IOP TF |
 | OQ-09 | Suggested presentation delay or target latency: which one does the client follow? | no rule | MPEG, DASH-IF IOP TF |
@@ -56,7 +63,7 @@ corresponding parts.
 | OQ-16 | Where do `#t=` media fragments and restart belong (#77, #82)? | Part 11 0.2: trick modes and restart settled (Part 11 `#trick-mode`, `#restart`); the reference point of `#t=` with `Period@start` remains open (Issue in Part 11 `#mpd-anchors`) | DASH-IF IOP TF |
 | OQ-17 | Does Part 11 cover query and token mechanisms, and how are metadata tracks split with Part 10? | Part 11 0.2: query and token mechanisms by reference (P11-R033); timed metadata tracks in Part 10; the Part 10 `@contentType="meta"` value is a separate technical erratum question | Part 1 editor, DASH-IF IOP TF |
 | OQ-18 | May a requirement that restates ISO/IEC 23009-1 be classed `agreed` without checking the ISO text? | classed agreed, check basis recorded | DASH-IF IOP TF |
-| OQ-21 | Do the Part 2 `@codecs` and `@timescale` rules apply to image (thumbnail) Adaptation Sets? | Part 11: `@timescale` may be absent; Part 2 validator still requires both | Part 2 and Part 11 editors |
+| OQ-21 | Do the Part 2 `@codecs` and `@timescale` rules apply to image (thumbnail) Adaptation Sets? | Decided (2.3): both may be absent (P2-R216), inherited values apply | Part 2 and Part 11 editors |
 | OQ-22 | Part 2 coverage gaps from the Part 13 0.4 review (bitstream switching, `ExtendedBandwidth`, xlink, switching-set alignment) | no text | Part 2 editor, DASH-IF IOP TF |
 
 ## 1. Technical questions about DASH semantics
@@ -102,6 +109,7 @@ corresponding parts.
 - **Affected.** P2 `#template-variables` (Issue), P2-R211 (P2-R188 retired). P4
   `#ll-adaptation-set`, P4-R101. Register P3/C8, review R23-13.
 - **Campaign 10 recommendation.** Verification task V-08 first: "shall not" (agreed) if ISO/IEC 23009-1 forbids the combination, otherwise "should not" as editor-resolved; MPEG question M-3 only if the text is unclear. dashcheck rejects the combination, the Conformance Software does not, dash.js and Shaka substitute both. Details: [`c10/questions/OQ-02.md`](c10/questions/OQ-02.md).
+- **Campaign 12 (profiles stream).** Unverified (no standards-library access). P2-R211 stays "should not" with an experimental warning; the Issue in P2 `#template-variables` is replaced by the note "ISO verification pending (V-08)". Q4 item 1; MPEG clarification package (block E1).
 
 ### OQ-03 Segment duration together with a SegmentTimeline
 
@@ -117,6 +125,7 @@ corresponding parts.
   (first part).
 - **Campaign 10 recommendation.** Raise P2-R212 to "shall not", class agreed, on the DASH-IF Timing Model; the Conformance Software Schematron (l. 188) and dashcheck reject the combination. Class (b); editor decision; V-08 adds the ISO clause. Details: [`c10/questions/OQ-03.md`](c10/questions/OQ-03.md).
 - **Campaign 11.** Recommendation 2.6 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: P2-R212 raised to shall not (agreed, Timing Model), validator error P2_TIMELINE_WITH_DURATION; the Issue becomes a Note. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
+- **Campaign 12 (profiles stream).** The Campaign 12 instruction (block B2, 2.6) approves avoiding the combination but makes a shall-not rule and an error depend on Q4. With V-08 unverified, P2-R212 is "should not" again (source agreement unchanged: Timing Model), with the note "ISO verification pending (V-08)", which also states that a stronger rule without an ISO prohibition would be an additional IOP constraint; P2_TIMELINE_WITH_DURATION is a warning and P12-2-MPD-86 (revision 3) is experimental by class override. Open until V-08.
 
 ### OQ-04 Subset rule for `@profiles`
 
@@ -135,6 +144,7 @@ corresponding parts.
 - **Affected.** P2 `#multi-period-profile-signalling`; P3 `#mixed-on-demand`, `#ondemand-profile`.
   Review R23-04; comparison R-5.
 - **Campaign 10 recommendation.** Verification task V-09 (ISO `@profiles` semantics): "shall" (agreed) if confirmed, otherwise editor-resolved "should". Not an MPEG question. New tool-defect candidate T-21. Details: [`c10/questions/OQ-04.md`](c10/questions/OQ-04.md).
+- **Campaign 12 (profiles stream).** Unverified (Q4 item 3). P2-R215 stays "should" with an experimental warning; notes "ISO verification pending (V-09)" in P2 `#multi-period-profile-signalling` and P3 `#mixed-on-demand`. The Part 3 exception for Thumbnail Tile Adaptation Sets (P3-R043, FR-04) does not depend on the outcome.
 
 ### OQ-05 Mixed on-demand identifier on each Adaptation Set
 
@@ -154,6 +164,7 @@ corresponding parts.
 - **Affected.** P3 `#mixed-on-demand`, `#open-issues`; P3-R028, P3-R036.
 - **Campaign 10 recommendation.** Require `dash-if-mixed` in the same `@profiles` as the structure identifier (extend P3-R028), because IOP v4.3 2.4.2 otherwise prunes every Adaptation Set from the mixed check. Class (b); editor decision. Details: [`c10/questions/OQ-05.md`](c10/questions/OQ-05.md).
 - **Campaign 11.** Recommendation 2.7 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: new P3-R041 (the @profiles that carries the structure identifier also contains dash-if-mixed), check P3_MIXED_IDENTIFIER_MISSING. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
+- **Campaign 12 (profiles stream).** Accepted (block B2, 2.7), subject to V-09: P3-R041 stays an editor-resolved "shall" on the basis of IOP v4.3 2.4.2, with the note "ISO verification pending (V-09)". Closed except for V-09.
 
 ### OQ-06 What the reused on-demand identifier implies
 
@@ -174,6 +185,7 @@ corresponding parts.
   question Q3.
 - **Campaign 10 recommendation.** State that the identifier also implies the IOP v4.3 3.2.4 presence rules unless Parts 7 to 9 say otherwise (option B), which matches both tools. Class (b); editor decision. Details: [`c10/questions/OQ-06.md`](c10/questions/OQ-06.md).
 - **Campaign 11.** Kept open: question Q1 of the campaign 11 package; not implemented.
+- **Campaign 12 (profiles stream).** **Decided: alternative B** (Campaign 12 instruction, block A, Q1). P3 `#ondemand-profile` keeps the identifier with its IOP v4.3 meaning, including the 3.10.3 constraints and the 3.2.4 presence rules unless a media-specific part specifies otherwise; new P3-R042 (editor-resolved, shall), subclause `#ondemand-presence-rules`, check P3_ONDEMAND_PRESENCE_RULES (error), Part 12 P12-3-MPD-24 mapped to the Conformance Software Schematron rules RD3.0 to RD3.5 and RD5.0 to RD5.3. Part 8 `@lang` for Adaptation Sets referenced by a Preselection is the only rule of Parts 7 to 9 read as "specifies otherwise". Closed.
 
 ### OQ-07 `prft` flag values
 
@@ -323,6 +335,7 @@ corresponding parts.
   remains open**: specified by ISO/IEC 23009-1 and not profiled; the interim rule (the complete
   MPD is also offered) is P11-R029, class open, with an Issue in Part 11 `#mpd-patch` on the
   provisions of the DASH-IF draft (D-P11-08). Part 12 statement P12-11-MAN-07 (experimental).
+- **Campaign 12 (profiles stream).** CMCD, Content Steering and URL parameters confirmed (recommendation 2.1, block B1). MPD Patch confirmed by reference only (2.2): the Issue in Part 11 `#mpd-patch` is now a Note stating that not profiling MPD Patch is not a prohibition; P11-R029 stays open and P12-11-MAN-07 experimental. Whether a later edition profiles MPD Patch stays open here.
 
 ### OQ-16 Media fragments and restart
 
@@ -341,6 +354,7 @@ corresponding parts.
   open**: Part 11 `#mpd-anchors` points to the ISO/IEC 23009-1 MPD anchors; the reference point of
   `t` for a dynamic MPD with `Period@start` (DASH-IF-IOP issue 416) is an Issue and a candidate MPEG
   question (D-P11-12).
+- **Campaign 12 (profiles stream).** The Issue in Part 11 `#mpd-anchors` is replaced by the note "ISO verification pending (V-14)"; no rule until V-14; candidate question of the MPEG clarification package (block E1).
 
 ### OQ-17 Scope of Part 11
 
@@ -374,6 +388,7 @@ corresponding parts.
 - **Affected.** P2 `#cmaf-exceptions`, `#timing-sampletimeline`; Part 11
   `#thumbnail-tile-signalling`; `tools/validation/validate_part2_core_cmaf_mpd.py`.
 - **Campaign 11.** Recommendation 2.3 of [`c11/EDITOR-REVIEW-PACKAGE.md`](c11/EDITOR-REVIEW-PACKAGE.md) (category 2), implemented on branch `campaign11/recommendations`: new P2-R216 (in a Thumbnail Tile Adaptation Set @timescale and @codecs may be absent, IOP v4.3 6.2.6); the Part 2 validator exempts them. Closed when the editor accepts category 2; until then the interim rule above stays in force on the candidate branches.
+- **Campaign 12 (profiles stream).** Accepted with the block B2 direction: P2 `#cmaf-exceptions` item 4 states that the permission covers absence at all levels of the segment information (an inherited `@timescale` applies) and that the CMAF track constraints do not apply to image Segments; Part 11 `#thumbnail-tile-signalling` has a matching Note. Closed.
 
 ### OQ-22 Part 2 coverage gaps from the Part 13 review
 
@@ -443,7 +458,7 @@ Part 12 revision 0.9; OQ-19 and OQ-20 are settled there (section 4).
 
 | ID | Task | Who | Where |
 |---|---|---|---|
-| V-01 | Check the ISO/IEC 23009-1 clause numbers marked "number unchecked" against the licensed text of the cited edition. These include the Extended ISO BMFF On Demand profile (8.9) and its identifier (recalled as `isoff-ext-on-demand:2014`), the Indexed Self-Initializing Media Segment (6.3.5.2), the `@profiles` subset clause, and the edition in which `@availabilityTimeOffset` first appeared. Then move all parts to the 2026 editions together (D-P2-12). Campaign 11 (recommendation 2.16, OQ-18): also check the specific claims of the restatements P2-R111, P2-R112, P2-R189, P2-R191 and P2-R197 against the cited edition and record the clause as their check basis; a publication gate, not a WG review gate | IOPv5 editor with the licensed text; MPEG liaison | P2 `#open-issues`; P3 `#open-issues`; Part 4 citations |
+| V-01 | Check the ISO/IEC 23009-1 clause numbers marked "number unchecked" against the licensed text of the cited edition. These include the Extended ISO BMFF On Demand profile (8.9) and its identifier (recalled as `isoff-ext-on-demand:2014`), the Indexed Self-Initializing Media Segment (6.3.5.2), the `@profiles` subset clause, and the edition in which `@availabilityTimeOffset` first appeared. Then move all parts to the 2026 editions together (D-P2-12). Campaign 11 (recommendation 2.16, OQ-18): also check the specific claims of the restatements P2-R111, P2-R112, P2-R189, P2-R191 and P2-R197 against the cited edition and record the clause as their check basis; a publication gate, not a WG review gate | IOPv5 editor with the licensed text; MPEG liaison | P2 `#template-variables`, `#segment-durations`, `#static-services` (notes "ISO verification pending (V-01)"); P3 `#ondemand-profile` (note V-01); Part 4 citations. The "Open Issues and Work Items" clauses of Parts 2 and 3 that listed this task were removed in Campaign 12 |
 | V-02 | Confirm the edition of each later-edition addressing feature of P2-R185. The list comes from the pinned 2022 and 2026 schemas | IOPv5 editor | P2 `#segment-addressing-features` (Note) |
 | V-03 | List the `@value` codes of `urn:mpeg:dash:event:2012` in the current edition (REVIEW-P4 Q6). Part 4 already treats values other than 1 as other events | IOPv5 editor | P4 `#ll-so-requirements`, P4-R088; `P4_LL_MPD_VALIDITY_EVENT_VALUE` (INFO) |
 | V-04 | Confirm that ISO/IEC 23000-19:2024 is the "Edition 3" that the Conformance Software cites. Confirm the year of the 6th edition of 23009-1 and the DASHSchema tags `5th-Ed` and `6th_Edition` (REVIEW-P12 Q1, Q2) | Part 12 editor | Part 12 `#edition-model`; `docs/reconciliation/part12/editions.csv` |
@@ -456,6 +471,7 @@ Part 12 revision 0.9; OQ-19 and OQ-20 are settled there (section 4).
 | V-11 | (Campaign 10) Read the table that DVB-DASH TS 103 285 V1.4.1 10.20.3 cites as "Table 4 of ISO/IEC 23009-1": does it give the precedence of MPD- and Period-level ServiceDescription? (OQ-08) | IOPv5 editor with the licensed text | P4 `#ll-client` |
 | V-12 | (Campaign 10, S-1) Read the ISO/IEC 23009-1 (6th edition) text on an element-level `@timeShiftBufferDepth` smaller than `MPD@timeShiftBufferDepth` (dashcheck rule MPD-SEGBASE-TSBD cites 5.3.9.2; clause to be verified). If the text states the constraint, the Part 4 positive example `time-shift-buffer-same.mpd` is a vector defect; otherwise the dashcheck finding becomes a tool-defect draft | IOPv5 editor with the licensed text | P4 `#availability-window` (P4-R020); `c10/validator-defects-draft.md` |
 | V-13 | (Campaign 10, Parts 11 and 13) Confirm the CTA-5004 edition to cite (V-P11-1); the ISO/IEC 23009-1 clause or annex numbers of the MPD anchors, the flexible insertion of URL parameters, MPD Patch and `AdaptationSet@group` (V-P11-2); the semantics of `PatchLocation@ttl` (V-P11-3); the DVB-DASH clause on MPD size limits (`mpd-size-limits`) | IOPv5 editor with the licensed texts | Part 11 `#by-reference-general`; `part11-resolution-log.md`; Part 13 `#feature-assignments` |
+| V-14 | (Campaign 12, profiles stream) Read the ISO/IEC 23009-1 definition of MPD anchors: for a dynamic MPD with `Period@start`, and for a time in a gap between Periods, is the time of `#t=` counted from `MPD@availabilityStartTime` or from the start of the Period? (OQ-16; IOP v5 issue #77, DASH-IF-IOP issue 416). Candidate question of the MPEG clarification package | IOPv5 editor with the licensed text; MPEG | Part 11 `#mpd-anchors` (note V-14) |
 
 ## 6. Errata candidates for published documents (not questions)
 

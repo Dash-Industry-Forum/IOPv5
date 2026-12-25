@@ -2,8 +2,8 @@
 <!-- P3-R017: the DASH-IF On-Demand Profile is signalled, but SegmentBase@indexRange is missing. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011,http://dashif.org/guidelines/dash-if-ondemand" mediaPresentationDuration="PT20S" minBufferTime="PT2S">
   <Period id="p0" duration="PT20S">
-    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
-      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1">
         <BaseURL>video-800k.mp4</BaseURL>
         <SegmentBase timescale="90000"><Initialization range="0-841"/></SegmentBase>
       </Representation>

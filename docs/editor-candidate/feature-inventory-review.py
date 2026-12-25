@@ -208,7 +208,7 @@ F('container-profiles', 'Container and segment profile signalling (@containerPro
   cons='@segmentProfiles carries smds for single-moof Segments (P4#ll-segment-as) and lmsg for the last Segment (P4#live-mpd-last-segment); @containerProfiles not addressed.', also=['P4#live-mpd-last-segment'], re=[r'containerProfiles|segmentProfiles'], req=r'segmentProfiles')
 F('trick-mode-attributes', 'Trick-mode signalling (@maxPlayoutRate, @codingDependency, @maximumSAPPeriod, @scanType)', C, 'RepresentationBase@maxPlayoutRate etc.', 'missing', 'not addressed', 'P11#trick-mode',
   cons='Placeholder only (P11#trick-mode); Part 3 adds no trick-mode requirement and refers to Part 11 (P3#seeking-trick-modes).', also=['P3#seeking-trick-modes', 'P4#live-to-vod-client'],
-  res='P3#seeking-trick-modes now refers to P11#trick-mode and has no trick-mode rule; the ownership question was removed from P3#open-issues.',
+  res='P3#seeking-trick-modes now refers to P11#trick-mode and has no trick-mode rule; the ownership question was removed from the open issues of Part 3 (a clause that revision 0.5 removes).',
   action='Part 11 (unrevised draft): specify trick modes.', re=[r'[Tt]rick'])
 F('selection-priority', '@selectionPriority', C, 'RepresentationBase@selectionPriority', 'missing', 'supported', 'P7#recommendations-for-track-selection',
   cons='Client track selection (P7#recommendations-for-track-selection, P8#client-recommendations, P9#client-recommendations).', also=['P8#client-recommendations', 'P9#client-recommendations'], re=[r'selectionPriority'])
@@ -457,8 +457,8 @@ F('profile-cmaf', 'DASH profiles for CMAF content (urn:mpeg:dash:profile:cmaf:20
 F('profile-other-iso', 'Other ISO/IEC 23009-1 profiles (full, main, MPEG-2 TS, advanced linear, list, single-period static)', C, '@profiles', 'present: DVB review table only', 'excluded', 'P2#cmaf-exceptions',
   cons='Excluded from IOP v5, in particular the MPEG-2 TS based profiles (P2#cmaf-exceptions).', re=[r'isoff-main|mp2t|isoff-broadcast|MPEG-2 TS'])
 F('profile-dashif-ondemand', 'DASH-IF On-Demand (http://dashif.org/guidelines/dash-if-ondemand)', C, '@profiles', 'missing', 'constrained', 'P3#ondemand-profile',
-  cons='Kept with its IOP v4.3 meaning: Extended ISO BMFF On-Demand profile, one Indexed Self-Initializing Media Segment, single sidx with required field values, @subsegmentAlignment true, @subsegmentStartsWithSAP 1 or 2 (P3#ondemand-profile); MPD information (P3#ondemand-profile-mpd, P3#service-offering); listed in P1#annex-interoperability-points.',
-  also=['P1#annex-interoperability-points', 'P3#ondemand-profile-mpd', 'P3#service-offering', 'P3#mixed-on-demand'],
+  cons='Kept with its IOP v4.3 meaning: Extended ISO BMFF On-Demand profile, one Indexed Self-Initializing Media Segment, single sidx with required field values, @subsegmentAlignment true, @subsegmentStartsWithSAP 1 or 2 (P3#ondemand-profile); MPD information (P3#ondemand-profile-mpd, P3#service-offering); the IOP v4.3 3.2.4 presence rules unless a media-specific part specifies otherwise (P3#ondemand-presence-rules, editor decision Q1); Thumbnail Tile Adaptation Sets keep the Part 11 addressing (P3#ondemand-thumbnails, FR-04); listed in P1#annex-interoperability-points.',
+  also=['P1#annex-interoperability-points', 'P3#ondemand-profile-mpd', 'P3#ondemand-presence-rules', 'P3#ondemand-thumbnails', 'P3#service-offering', 'P3#mixed-on-demand'],
   re=[r'dash-if-ondemand'], req=r'On-Demand Profile|dash-if-ondemand|sidx|Segment Index|subsegment')
 F('profile-dashif-mixed', 'DASH-IF Mixed On-Demand (http://dashif.org/guidelines/dash-if-mixed)', C, '@profiles', 'missing', 'constrained', 'P3#mixed-on-demand',
   cons='Identifier in MPD@profiles; all Representations of a Period use one structure; each Adaptation Set signals its profile in its own or its Representations\' @profiles; the v4.3 spelling dash-if-mixed-ondemand not signalled and treated as equivalent; clients support multi-Period, indexed addressing and live-profile structures (P3#mixed-on-demand).',
@@ -526,8 +526,8 @@ F('text-standalone', 'Stand-alone (sidecar) text files', C, '(non-CMAF)', 'missi
   re=[r'[Ss]tand-alone|sidecar'], req=r'[Ss]tand-alone')
 F('text-non-cmaf', 'Non-CMAF text profiles of IOP v4.3', C, '(non-CMAF)', 'missing', 'supported', 'P9#text-cmaf-media-profiles',
   exc='CMAF exception (P2#cmaf-exceptions): referenced from IOP v4.3 (P9#text-cmaf-media-profiles).', also=['P2#cmaf-exceptions'], re=[r'non-CMAF text'])
-F('thumbnails', 'Thumbnail tracks', C, '(image Adaptation Set)', 'missing', 'not addressed', 'P11#thumbnail-tracks', cons='Placeholder (P11#thumbnail-tracks).', also=['P1#part-11-additional', 'P2#cmaf-exceptions'],
-  exc='Image Segments are a CMAF exception; the timing and addressing rules of Part 2 apply as far as applicable (P2#cmaf-exceptions).', re=[r'[Tt]humbnail'])
+F('thumbnails', 'Thumbnail tracks', C, '(image Adaptation Set)', 'missing', 'not addressed', 'P11#thumbnail-tracks', cons='Placeholder (P11#thumbnail-tracks).', also=['P1#part-11-additional', 'P2#cmaf-exceptions', 'P3#ondemand-thumbnails'],
+  exc='Image Segments are a CMAF exception; the timing and addressing rules of Part 2 apply as far as applicable, and @timescale and @codecs may be absent (P2#cmaf-exceptions); in on-demand content they keep the Part 11 addressing (P3#ondemand-thumbnails).', re=[r'[Tt]humbnail'])
 
 # ---------------------------------------------------------------- Content protection
 C = 'cp'
@@ -986,7 +986,7 @@ OWN_ALL = {
  'availability-time-offset': ['P2#availability-time-offset'],
  'availability-time-complete': ['P2#availability-time-complete'],
  'profile-gap-free': ['P2#gap-free-constraints'],
- 'profile-dashif-ondemand': ['P3#ondemand-profile', 'P3#ondemand-profile-mpd'],
+ 'profile-dashif-ondemand': ['P3#ondemand-profile', 'P3#ondemand-profile-mpd', 'P3#ondemand-presence-rules', 'P3#ondemand-thumbnails'],
  # Part 11 (revision 0.2)
  'trick-mode-attributes': ['P11#trick-mode-general', 'P11#trick-mode-adaptation-sets', 'P11#trick-mode-client', 'P11#trick-mode-live', 'P11#trick-mode-live-to-vod'],
  'thumbnails': ['P11#thumbnail-general', 'P11#thumbnail-tile-signalling', 'P11#thumbnail-timing', 'P11#thumbnail-client'],

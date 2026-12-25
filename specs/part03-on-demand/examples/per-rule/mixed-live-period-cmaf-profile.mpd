@@ -2,14 +2,14 @@
 <!-- Positive example, review fix R23-05: mixed on-demand content whose live-structure Period signals the DASH CMAF profile urn:mpeg:dash:profile:cmaf:2019 (P3-R028). Expected: no findings. -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="http://dashif.org/guidelines/dash-if-mixed,urn:mpeg:dash:profile:cmaf:2019,http://dashif.org/guidelines/dash-if-ondemand" mediaPresentationDuration="PT40S" minBufferTime="PT2S">
   <Period id="p0" start="PT0S" duration="PT20S">
-    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1" profiles="urn:mpeg:dash:profile:cmaf:2019,http://dashif.org/guidelines/dash-if-mixed">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1" profiles="urn:mpeg:dash:profile:cmaf:2019,http://dashif.org/guidelines/dash-if-mixed">
       <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/>
-      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720"/>
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1"/>
     </AdaptationSet>
   </Period>
   <Period id="p1" start="PT20S" duration="PT20S">
-    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" subsegmentAlignment="true" subsegmentStartsWithSAP="1" profiles="http://dashif.org/guidelines/dash-if-ondemand,http://dashif.org/guidelines/dash-if-mixed">
-      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" subsegmentAlignment="true" subsegmentStartsWithSAP="1" profiles="http://dashif.org/guidelines/dash-if-ondemand,http://dashif.org/guidelines/dash-if-mixed">
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1">
         <BaseURL>video-800k.mp4</BaseURL>
         <SegmentBase timescale="90000" indexRange="842-1645"><Initialization range="0-841"/></SegmentBase>
       </Representation>

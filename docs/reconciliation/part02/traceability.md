@@ -158,11 +158,11 @@ Status follows the source class: tm, v43, r8, l2v and dash are agreed (published
 | P2-R209 | 6.4.2.9 | shall/shall not | The value of @eptDelta shall be greater than the negative of SegmentTemplate@duration and not … | ed `B/R23-01` | restriction | T7 | mpd | P2_EPTDELTA_OUT_OF_RANGE | keep |  |
 | P2-R210 | 8.6.3 | shall not | An MPD that conforms to the gap-free constraint set shall not contain an [=early … | ed `C/D-P2-03` | restriction | T3 | mpd | P2_GAP_FREE_VIOLATION | keep | D-P2-03 |
 | P2-R211 | 6.4.2.5 | should not | SegmentTemplate@media should not contain both $Time$ and $Number$. | open `template-number-and-time` | new-proposal | T7 | mpd | P2_TEMPLATE_NUMBER_AND_TIME | keep |  |
-| P2-R212 | 6.4.2.8 | shall not | The SegmentTemplate@duration attribute shall not be present with explicit addressing [DASHIF-TIMING]. | tm `addressing-explicit` | migrated | T7 | mpd | P2_TIMELINE_WITH_DURATION | keep |  |
+| P2-R212 | 6.4.2.8 | should not | The SegmentTemplate@duration attribute should not be present with explicit addressing [DASHIF-TIMING]. | tm `addressing-explicit` | migrated | T7 | mpd | P2_TIMELINE_WITH_DURATION | keep |  |
 | P2-R213 | 5.3 | shall not | MPD@profiles and the @profiles attributes of Adaptation Sets and Representations shall not contain the … | ed `A/profile-other-iso` | restriction | T8 | mpd | P2_PROFILE_MP2T | keep |  |
 | P2-R214 | 6.3.8 | should | A static MPD that contains MPD@availabilityStartTime should contain at least one UTCTiming element [DASHIF-IOP43]. | v43 | migrated | T4 | mpd | P2_UTCTIMING_MISSING_STATIC_AST | keep |  |
 | P2-R215 | 7.7 | should/should | Each identifier in the @profiles attribute of an Adaptation Set should also be contained … | open `profiles-subset` | new-proposal | general | mpd | P2_PROFILES_NOT_SUBSET | keep |  |
-| P2-R216 | 5.3 | may/may | In a Thumbnail Tile Adaptation Set of Part 11, @timescale may be absent, in … | v43 `6.2.6` | migrated | T8 | mpd |  | keep |  |
+| P2-R216 | 5.3 | may/may | In a Thumbnail Tile Adaptation Set of Part 11, @timescale may be absent from … | v43 `6.2.6` | migrated | T8 | mpd |  | keep |  |
 
 ## Retired identifiers
 

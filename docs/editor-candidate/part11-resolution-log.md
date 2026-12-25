@@ -74,3 +74,24 @@ confirmed by the editor".
   parameters and the MPD Patch framework, against the licensed text (with V-01).
 - V-P11-3: the semantics of `PatchLocation@ttl` in ISO/IEC 23009-1 (the draft describes it as an
   availability end time relative to `publishTime`).
+
+## Campaign 12: editor decisions (revision 0.3)
+
+The IOPv5 editor's Campaign 12 instruction (blocks A to E, 2026-12-25) confirms the Part 11
+decisions. Report: `docs/editor-candidate/c12/profiles-report.md`.
+
+- Recommendation 2.1 and block B1: the seven editor-resolved requirements P11-R019 (thumbnail
+  descriptor on each Representation), P11-R023 (no Initialization Segment), P11-R026 (tile
+  timing), P11-R030 (CMCD), P11-R031 and P11-R032 (Content Steering) and P11-R033 (URL
+  parameters) are confirmed by the editor; the agreement text of the source class `ed` in
+  `tools/reconciliation/inventory-parts.yaml` says so. Their Part 12 class stays editor-resolved.
+- Recommendation 2.2: MPD Patch by reference to ISO/IEC 23009-1 only. The Issue of `#mpd-patch`
+  is now a Note; not profiling MPD Patch is stated not to be a prohibition (qualification B1-1).
+  P11-R029 stays open (OQ-15).
+- Recommendation 2.3 and FR-04: a Note in `#thumbnail-tile-signalling` points to the Part 3
+  exception `#ondemand-thumbnails` and states that the CMAF track constraints do not apply to
+  Thumbnail Tiles.
+- `#mpd-anchors`: the Issue is now the note "ISO verification pending (V-14)" (OQ-16).
+- Recommendation 2.32: `#open-issues` removed; its rows are kept in `OPEN-QUESTIONS.md`
+  (OQ-15, OQ-16, OQ-17, V-13, V-14). The Issue on the timed metadata `@contentType` in
+  `#specific-metadata-tracks` belongs to question Q3 and is left to that change.

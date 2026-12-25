@@ -158,7 +158,7 @@ parts:
       none: "No source found"
     agreement:
       v43: "agreed: published in IOP v4.3"
-      ed: "editor-resolved: Part 11 editor's candidate decision (D-P11-nn), to be confirmed by the editor"
+      ed: "editor-resolved: Part 11 editor's candidate decision (D-P11-nn), confirmed by the editor (campaign 11 recommendation 2.1; Campaign 12 block B1)"
       open: "open"
     check_basis:
       v43: "guideline text compared"
@@ -168,5 +168,6 @@ parts:
       Status (disposition) follows the source class: v43 is agreed (IOP v4.3 text carried
       over with its meaning; locator = IOP v4.3 clause); ed is editor-resolved (a Part 11
       decision D-P11-nn under editor direction A or the campaign 10 instruction B to refer to
-      external specifications; recorded in docs/editor-candidate/part11-resolution-log.md);
+      external specifications, confirmed by the editor in campaign 11 recommendation 2.1 and
+      Campaign 12 block B1; recorded in docs/editor-candidate/part11-resolution-log.md);
       open marks an interim rule for an open question with an Issue in the clause.
