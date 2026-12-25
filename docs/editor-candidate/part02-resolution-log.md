@@ -114,4 +114,5 @@ The IOPv5 editor's Campaign 12 instruction (blocks A to E, 2026-12-25), profiles
   unchanged.
 - Recommendation 2.32: `#open-issues` removed; its rows are OQ-01, OQ-02, OQ-04 and V-01 in
   `OPEN-QUESTIONS.md`. The Issue on edit lists and `prft` in `#producer-reference-time` (OQ-01,
-  Q4 items 4 and 5) is left to the stream that handles the low-latency questions.
+  Q4 items 4 and 5) is replaced by the live stream with the note "ISO verification pending
+  (V-20)"; that change comes with the live branch.

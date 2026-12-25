@@ -22,7 +22,7 @@ are questions Q1 and Q2, and the OQ-18 check is part of question Q4. Each questi
 
 Campaign 12 (profiles stream) removes the drafting-only clauses "Open Issues and Work Items" from Parts 2
 (revision 0.6), 3 (revision 0.5) and 11 (revision 0.3). Every row of those clauses is kept here: Part 2 edit lists
-and `prft` as OQ-01, `$Time$` with `$Number$` as OQ-02 and V-08, the `@profiles` subset as OQ-04 and V-09, the
+and `prft` as OQ-01 (V-20), `$Time$` with `$Number$` as OQ-02 and V-08, the `@profiles` subset as OQ-04 and V-09, the
 clause numbers as V-01; Part 3 clause numbers as V-01; Part 11 timed metadata `@contentType` as OQ-17 (question Q3
 and erratum E-P10-1), MPD Patch as OQ-15, MPD anchors as OQ-16 and V-14, the references as V-13. The Part 11 row
 "Conformance mapping" is closed: the Part 12 statements P12-11-* exist since Part 12 revision 0.10.
