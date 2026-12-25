@@ -129,13 +129,18 @@ class Approvals(unittest.TestCase):
 
     def test_what_stops_a_release(self):
         check = check_approvals.problems
-        self.assertIn("nothing to release", check(self.present, self.ok)[0])
         self.assertIn("every release needs it", check(self.present, [self.entry])[0])
         self.assertIn("changed since", check({**self.present, "specs/a": "3" * 40}, [*self.ok, self.entry])[0])
         self.assertIn("changed since", check({**self.present, "specs/_boilerplate": "3" * 40}, [*self.ok, self.entry])[0])
         self.assertIn("without by", check(self.present, [*self.ok, {**self.entry, "by": ""}])[0])
         self.assertIn("more than one", check(self.present, [*self.ok, self.entry, self.entry])[0])
         self.assertIn("not a document", check(self.present, [*self.ok, {**self.entry, "item": "specs/x"}])[0])
+
+    def test_pdf_only_release(self):
+        # D3: with no document approved, the release carries the published PDFs only. The shared items
+        # (parts.yaml holds the PDFs and their checksums) still need their approvals.
+        self.assertEqual(check_approvals.decide(self.present, self.ok), ([], []))
+        self.assertIn("every release needs it", check_approvals.problems(self.present, self.ok[:1])[0])
 
     def test_every_document_is_listed(self):
         self.assertEqual(len(check_approvals.items()), 15)

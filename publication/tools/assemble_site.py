@@ -19,7 +19,8 @@ Addresses (docs/publication/architecture.md, "Addresses"), base https://dashif.o
 
 --only FILE: a release. FILE lists the folders whose web edition is released, as written by
 check_approvals.py --released. Of the other documents a published part keeps its PDF pages,
-and a draft is left out; links to them go to the published version or to the home page.
+and a draft is left out; links to them go to the published version or to the home page. An
+empty FILE is a PDF-only release: the home page and the version pages with the published PDFs.
 
 --previous OLD: the site as it is deployed now (for example the unpacked rollback point of the
 last release). Version folders are immutable: every part-N/<version>/ of OLD is copied unchanged,
@@ -382,9 +383,11 @@ def main() -> int:
     released = set(args.only.read_text(encoding="utf-8").split()) if args.only else None
     if released is not None:
         unknown = released - {d["folder"] for d in template.catalogue()["parts"] + template.catalogue()["companions"]}
-        if unknown or not released:
-            print(f"--only: unknown or no folders: {', '.join(sorted(unknown))}", file=sys.stderr)
+        if unknown:
+            print(f"--only: unknown folders: {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
+        if not released:
+            print("--only: no web edition is released: a PDF-only release (home page and version pages)")
     try:
         notes = assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve(), released,
                          args.previous and args.previous.resolve())

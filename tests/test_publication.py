@@ -397,6 +397,18 @@ class Archive(unittest.TestCase):
         self.assertNotIn("../draft/", history)
         self.assertEqual(assemble_site.check(out), [])
 
+    def test_release_without_any_web_edition(self):
+        # D3: the first release may carry the published PDFs only, with no web edition at all.
+        (self.dist / "index.html").write_text(template.landing([], "Not released yet", release=True), encoding="utf-8")
+        self.released = set()
+        out = self.site("first", self.pdfs("pdfs"))
+        self.assertEqual(sorted(p.relative_to(out).as_posix() for p in out.glob("*/draft")), [])
+        for d in REAL["parts"]:
+            for item in template.versions(d):
+                self.assertTrue((out / template.address(d) / str(item["version"]) / "index.html").is_file())
+        self.assertNotIn("PDF and HTML", (out / "part-7/versions/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(assemble_site.check(out), [])
+
     def test_version_archive_knows_the_kept_html_editions(self):
         with Catalogue(set_part7(status="Published")):
             first = self.site("first", self.pdfs("pdfs"))

@@ -132,7 +132,9 @@ jobs:
         if: inputs.restore == ''
         run: |
           python publication/tools/check_approvals.py --released released.txt
-          { echo "### Released documents"; sed 's/^/- /' released.txt; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### Released documents"; sed 's/^/- /' released.txt
+            [ -s released.txt ] || echo "- none: PDF-only release (the published PDFs; every version archive says that the HTML edition is missing)"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Test
         if: inputs.restore == ''

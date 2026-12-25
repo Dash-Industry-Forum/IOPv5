@@ -1,12 +1,13 @@
 """Rehearse a release on the local disk, as release-site.yml would make it. Nothing is published.
 
-    python publication/tools/release_dry_run.py OUT --approve part07-video [--approve FOLDER ...]
+    python publication/tools/release_dry_run.py OUT (--approve part07-video [--approve FOLDER ...] | --pdf-only)
                                                 [--pdfs FOLDER] [--no-pdf] [--previous SITE | --releases DIR]
                                                 [--deployed SITE] [--name site-YYYY-MM-DD]
 
 The named documents are treated as approved with their present content, together with the
 shared items (specs/_boilerplate, publication/parts.yaml); publication/approvals.yaml is not
-read or changed. Then, in OUT:
+read or changed. --pdf-only rehearses a release without any web edition: the published PDFs
+only (editor decision D3). Then, in OUT:
 
 1. released.txt from the same decision as check_approvals.py;
 2. dist/: the released documents built with the template, their anchors checked against the
@@ -101,7 +102,8 @@ def home_problems(home: str, docs: list[dict], folders: list[str]) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out", type=Path, help="new, empty folder")
-    ap.add_argument("--approve", action="append", required=True, metavar="FOLDER", help="specs/ folder to treat as approved")
+    ap.add_argument("--approve", action="append", default=[], metavar="FOLDER", help="specs/ folder to treat as approved")
+    ap.add_argument("--pdf-only", action="store_true", help="no web edition at all: a release of the published PDFs only")
     ap.add_argument("--pdfs", type=Path, help="folder with the published PDFs under their original names")
     ap.add_argument("--no-pdf", action="store_true", help="do not make PDFs of the released documents")
     ap.add_argument("--previous", type=Path, help="the site as deployed now; its version folders must not change")
@@ -115,6 +117,8 @@ def main() -> int:
         ap.error("--previous and --releases exclude each other")
     if args.deployed and not args.releases:
         ap.error("--deployed needs --releases")
+    if bool(args.approve) == args.pdf_only:
+        ap.error("give either --approve FOLDER (one or more) or --pdf-only")
     if not restore_site.NAME.fullmatch(args.name):
         ap.error(f"--name: not the name of a rollback point: {args.name}")
     out = args.out.resolve()
@@ -142,7 +146,7 @@ def main() -> int:
     released_file = out / "released.txt"
     released_file.write_text("".join(r.removeprefix("specs/") + "\n" for r in released), encoding="utf-8", newline="\n")
     folders = released_file.read_text(encoding="utf-8").split()
-    print("Released:", ", ".join(folders))
+    print("Released:", ", ".join(folders) or "no web edition (PDF-only release)")
 
     # 2. The site as deployed now, as the release job takes it.
     previous = args.previous.resolve() if args.previous else None
