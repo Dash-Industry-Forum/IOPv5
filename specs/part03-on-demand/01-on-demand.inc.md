@@ -254,7 +254,19 @@ only by <code><b>MPD</b>@profiles</code>; the Adaptation Sets and Representation
 The following applies to content that signals the DASH-IF On-Demand Profile:
 
 - The service offering <span class=modal-keyword>shall</span> conform to the Extended ISO Base Media File Format On Demand profile of ISO/IEC 23009-1 [[!MPEGDASH]] (clause 8.9 in the edition cited by IOP v4.3; number unchecked).
+
+    Note: ISO verification pending (V-01): the clause number of the Extended ISO Base Media File
+    Format On Demand profile is that of the edition of ISO/IEC 23009-1 that IOP v4.3 cites and has not
+    been checked against the cited edition; until it is, the requirement refers to the named profile,
+    and the clause number is given for orientation only.
+
 - Each Representation <span class=modal-keyword>shall</span> contain one Segment that complies with the Indexed Self-Initializing Media Segment format of ISO/IEC 23009-1 (clause 6.3.5.2 in the edition cited by IOP v4.3; number unchecked) and <span class=modal-keyword>shall</span> use indexed addressing as specified in [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing).
+
+    Note: ISO verification pending (V-01): the clause number of the Indexed Self-Initializing Media
+    Segment format is that of the edition of ISO/IEC 23009-1 that IOP v4.3 cites and has not been
+    checked against the cited edition; until it is, the requirement refers to the named Segment
+    format, and the clause number is given for orientation only.
+
 - <code><b>SegmentBase</b>@indexRange</code> <span class=modal-keyword>shall</span> be present in the MPD.
 - The Segment <span class=modal-keyword>shall</span> contain a single Segment Index Box (`sidx`), which is the index segment of [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#index-segment-structure).
 - The Segment Index Box <span class=modal-keyword>shall</span> reference every subsegment of the Segment, in order, so that the referenced subsegments follow each other without gaps up to the end of the Segment.
@@ -263,12 +275,6 @@ The following applies to content that signals the DASH-IF On-Demand Profile:
 - <code><b>AdaptationSet</b>@subsegmentAlignment</code> <span class=modal-keyword>shall</span> be `true`.
 - <code><b>AdaptationSet</b>@subsegmentStartsWithSAP</code> <span class=modal-keyword>shall</span> be 1 or 2.
 - The Adaptation Sets and Representations <span class=modal-keyword>shall</span> meet the rules of IOP v4.3 clause 3.2.4 on the presence of attributes and elements [[DASHIF-IOP43]], as listed in [[#ondemand-presence-rules]], except where a media-specific part of IOP v5 specifies otherwise for the media type concerned.
-
-Note: ISO verification pending (V-01): the clause numbers of the Extended ISO Base Media File
-Format On Demand profile and of the Indexed Self-Initializing Media Segment are those of the
-edition of ISO/IEC 23009-1 that IOP v4.3 cites and have not been checked against the cited
-edition; until they are, the requirements above refer to the named profile and Segment format,
-and the clause numbers are given for orientation only.
 
 The single Segment Index Box was introduced in IOP v3 based on deployment
 experience and for alignment with DVB-DASH. Part 2 recommends the Segment Index

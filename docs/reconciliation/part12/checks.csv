@@ -160,8 +160,8 @@ validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISSING,ERROR,P12-3-MPD-15,4,ex
 validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-20,2,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R036
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_INDEX_RANGE_MISSING,ERROR,P12-3-XV-01,2,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P3-R017 P3-R021
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_MPD_INFORMATION_MISSING,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
-validate_part3_on_demand_mpd.py,P3_ONDEMAND_NOT_INDEXED,ERROR,P12-3-SEG-07,2,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P3-R016
-validate_part3_on_demand_mpd.py,P3_ONDEMAND_PRESENCE_RULES,ERROR,P12-3-MPD-24,2,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R042
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_NOT_INDEXED,ERROR,P12-3-SEG-07,3,experimental,error,error,part,exact,observation,inconclusive,requirement tests: P3-R016
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_PRESENCE_RULES,ERROR,P12-3-MPD-24,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R042
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R039
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R032

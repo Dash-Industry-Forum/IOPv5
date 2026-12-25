@@ -1824,15 +1824,21 @@ applicable profile.
 For static services:
 
 - <code><b>MPD</b>@type</code> <span class=modal-keyword>shall</span> be `static`;
+
+    Note: ISO verification pending (V-01): this item restates ISO/IEC 23009-1 (a static Media
+    Presentation has `MPD@type` `static`); the claim has not been checked against the cited edition.
+    Until it is, the item stays an agreed restatement, and its check is a publication gate.
+
 - the Media Presentation duration <span class=modal-keyword>shall</span> be determinable from the MPD;
+
+    Note: ISO verification pending (V-01): this item restates ISO/IEC 23009-1 (the duration of a
+    static Media Presentation is determinable from the MPD); the claim has not been checked against
+    the cited edition. Until it is, the item stays an agreed restatement, and its check is a
+    publication gate.
+
 - <code><b>MPD</b>@minimumUpdatePeriod</code> <span class=modal-keyword>shall not</span> be present; and
 - dynamic-service-only attributes such as <code><b>MPD</b>@timeShiftBufferDepth</code> and
     <code><b>MPD</b>@suggestedPresentationDelay</code> <span class=modal-keyword>should not</span> be present.
-
-Note: ISO verification pending (V-01): the first two items restate ISO/IEC 23009-1 (a static
-Media Presentation has `MPD@type` `static`, and its duration is determinable from the MPD); the
-specific claims have not been checked against the cited edition. Until they are, the items stay
-agreed restatements, and their check is a publication gate.
 
 Client implementations <span class=modal-keyword>shall</span> ignore dynamic-only timing information if it is
 erroneously present in a static service unless a referenced profile specifies

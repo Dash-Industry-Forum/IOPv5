@@ -300,15 +300,6 @@ A [=Low-Latency Adaptation Set=] follows these requirements and recommendations:
 
 The segment duration <span class=modal-keyword>shall not</span> vary more than permitted for the addressing mode by [Part 2, Simple addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing) and [Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing). These limits are specified in [Part 2, Simple addressing inaccuracy](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing-inaccuracy) and [Part 2, Segment durations](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-durations).
 
-Note: ISO verification pending (V-20): whether the `media_time` of a `prft` box is a
-time on the media timeline of the track, before the edit list is applied, or on the
-presentation timeline, after it, is not settled by the text available to the editors
-(ISO/IEC 14496-12, clause to be verified); interim treatment: packagers in the field use
-both readings, the recommendation of
-[Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time)
-against edit lists that shift the timeline avoids the case, and conformance checks report
-both readings instead of failing.
-
 #### Linkage of ProducerReferenceTime and `prft` Boxes #### {#ll-prft-linkage}
 
 A <b>ProducerReferenceTime</b> element and a `prft` box describe the same time
@@ -338,6 +329,15 @@ mapping, and the constraints on the `media_time` and the version of the box are
 specified in [Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time).
 
 If `@inband` is `true`, the Representations <span class=modal-keyword>shall</span> carry `prft` boxes with the corresponding `flags`.
+
+Note: ISO verification pending (V-20): whether the `media_time` of a `prft` box is a
+time on the media timeline of the track, before the edit list is applied, or on the
+presentation timeline, after it, is not settled by the text available to the editors
+(ISO/IEC 14496-12, clause to be verified); interim treatment: packagers in the field use
+both readings, the recommendation of
+[Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time)
+against edit lists that shift the timeline avoids the case, and conformance checks report
+both readings instead of failing.
 
 Note: With `@presentationTime` equal to `@presentationTimeOffset` (recommended in
 [Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time)) the mapping is

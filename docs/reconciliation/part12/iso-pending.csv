@@ -5,17 +5,19 @@ specs/part02-core-cmaf/01-core-cmaf.inc.md,1041,V-01,P2-R189,P12-2-MPD-73,P12-2-
 specs/part02-core-cmaf/01-core-cmaf.inc.md,1063,V-01,P2-R191,P12-2-MPD-75,P12-2-MPD-75,
 specs/part02-core-cmaf/01-core-cmaf.inc.md,1184,V-08,P2-R212,P12-2-MPD-86,P12-2-MPD-86,
 specs/part02-core-cmaf/01-core-cmaf.inc.md,1785,V-09,P2-R215,P12-2-MPD-89,,
-specs/part02-core-cmaf/01-core-cmaf.inc.md,1832,V-01,P2-R114,P12-2-MPD-33,,
-specs/part02-core-cmaf/01-core-cmaf.inc.md,1843,V-01,P2-R197,P12-2-MPD-76,,
-specs/part03-on-demand/01-on-demand.inc.md,267,V-01,P3-R042,P12-3-MPD-24,P12-3-MPD-24,
-specs/part03-on-demand/01-on-demand.inc.md,433,V-09,P3-R028 P3-R041,P12-3-MPD-15 P12-3-MPD-23,P12-3-MPD-15 P12-3-MPD-23,
-specs/part03-on-demand/01-on-demand.inc.md,460,V-09,P3-R036,P12-3-MPD-20,,
+specs/part02-core-cmaf/01-core-cmaf.inc.md,1828,V-01,P2-R111,P12-2-MPD-30,P12-2-MPD-30,
+specs/part02-core-cmaf/01-core-cmaf.inc.md,1834,V-01,P2-R112,P12-2-MPD-31,P12-2-MPD-31,
+specs/part02-core-cmaf/01-core-cmaf.inc.md,1849,V-01,P2-R197,P12-2-MPD-76,,
+specs/part03-on-demand/01-on-demand.inc.md,258,V-01,P3-R030,P12-3-SEG-08,,
+specs/part03-on-demand/01-on-demand.inc.md,265,V-01,P3-R016,P12-3-SEG-07,P12-3-SEG-07,
+specs/part03-on-demand/01-on-demand.inc.md,439,V-09,P3-R028 P3-R041,P12-3-MPD-15 P12-3-MPD-23,P12-3-MPD-15 P12-3-MPD-23,
+specs/part03-on-demand/01-on-demand.inc.md,466,V-09,P3-R036,P12-3-MPD-20,,
 specs/part04-live-low-latency/00-live-services.inc.md,276,V-23,P4-R276,P12-4-MPD-86,,
 specs/part04-live-low-latency/00-live-services.inc.md,561,V-21,P4-R283,P12-4-XV-49,,
 specs/part04-live-low-latency/00-live-services.inc.md,1133,V-22,P4-R242,P12-4-MAN-60,,
 specs/part04-live-low-latency/02-low-latency.inc.md,203,V-24,P4-R251 P4-R252 P4-R284,P12-4-MPD-74 P12-4-MPD-75 P12-4-MPD-88,P12-4-MPD-74,
-specs/part04-live-low-latency/02-low-latency.inc.md,303,V-20,P4-R102,P12-4-XV-23,P12-4-XV-23,
-specs/part04-live-low-latency/02-low-latency.inc.md,327,V-10,,,,follows no requirement sentence (informative note)
+specs/part04-live-low-latency/02-low-latency.inc.md,318,V-10,,,,follows no requirement sentence (informative note)
+specs/part04-live-low-latency/02-low-latency.inc.md,333,V-20,P4-R258,P12-4-XV-43,P12-4-XV-43,
 specs/part04-live-low-latency/02-low-latency.inc.md,529,V-24,P4-R285,P12-4-CLI-80,,
 specs/part04-live-low-latency/02-low-latency.inc.md,561,V-11,,,,follows no requirement sentence (informative note)
 specs/part11-additional-technologies/11-additional-technologies.inc.md,504,V-14,,,,follows no requirement sentence (informative note)

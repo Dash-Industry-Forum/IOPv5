@@ -11,7 +11,7 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
   <thead>
     <tr><th>Statements of<th>Agreed<th>Editor-resolved<th>Experimental<th>Retired<th>Total
   <tbody>
-    <tr><td>Part 2<td>98<td>51<td>7<td>7<td>163
+    <tr><td>Part 2<td>96<td>51<td>9<td>7<td>163
     <tr><td>Part 3<td>18<td>10<td>4<td>17<td>49
     <tr><td>Part 4<td>187<td>44<td>38<td>17<td>286
     <tr><td>Part 5<td>0<td>0<td>7<td>0<td>7
@@ -20,10 +20,10 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
     <tr><td>Part 9<td>0<td>0<td>6<td>0<td>6
     <tr><td>Part 10<td>0<td>0<td>1<td>0<td>1
     <tr><td>Part 11<td>24<td>8<td>1<td>0<td>33
-    <tr><td><b>All</b><td>327<td>113<td>75<td>41<td>556
+    <tr><td><b>All</b><td>325<td>113<td>77<td>41<td>556
 </table>
 
-20 active statements check a requirement that carries a note "ISO verification pending" in its part (column ISO of [[#annex-crosswalk-table]]; the notes are listed in `docs/reconciliation/part12/iso-pending.csv`). Their source-agreement class does not say that the ISO claim was checked. 14 of them are experimental; a statement that could fail on the unverified ISO claim alone is always experimental ([[#iso-verification-pending]]).
+22 active statements check a requirement that carries a note "ISO verification pending" in its part (column ISO of [[#annex-crosswalk-table]]; the notes are listed in `docs/reconciliation/part12/iso-pending.csv`). Their source-agreement class does not say that the ISO claim was checked. 16 of them are experimental; a statement that could fail on the unverified ISO claim alone is always experimental ([[#iso-verification-pending]]).
 
 <h3 class="no-num" id="annex-crosswalk-coverage">A.2 Coverage by the DASH-IF Conformance Software and dashcheck</h3>
 
@@ -34,10 +34,10 @@ A tool covers a statement here when its campaign 11 mapping is <i>covered</i> or
   <thead>
     <tr><th>Class<th>Statements<th>Both tools<th>Conformance Software only<th>dashcheck only<th>Neither<th>Outside automated validation<th>Not assessed<th>Conformance executed<th>dashcheck executed<th>Verified by a tool
   <tbody>
-    <tr><td>agreed<td>327<td>88<td>5<td>15<td>89<td>127<td>3<td>73<td>90<td>12
-    <tr><td>editor-resolved<td>113<td>23<td>4<td>14<td>28<td>29<td>15<td>22<td>32<td>6
-    <tr><td>experimental<td>75<td>18<td>0<td>3<td>4<td>37<td>13<td>7<td>20<td>1
-    <tr><td><b>All active</b><td>515<td>129<td>9<td>32<td>121<td>193<td>31<td>102<td>142<td>19
+    <tr><td>agreed<td>325<td>86<td>5<td>15<td>89<td>127<td>3<td>71<td>88<td>12
+    <tr><td>editor-resolved<td>113<td>22<td>4<td>14<td>27<td>29<td>17<td>21<td>31<td>6
+    <tr><td>experimental<td>77<td>18<td>0<td>3<td>4<td>37<td>15<td>7<td>20<td>1
+    <tr><td><b>All active</b><td>515<td>126<td>9<td>32<td>120<td>193<td>35<td>99<td>139<td>19
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-vectors">A.3 Test vectors</h3>
@@ -136,10 +136,10 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-2-MPD-27<td>1<td>P2-R068<td>mpd<td>A<td>error<td>m<td>m<td><td><td><td>
     <tr><td>P12-2-MPD-28<td>3<td>P2-R106<td>mpd<td>E F<td>error<td>m<td>m<td><td><td><td>
     <tr><td>P12-2-MPD-29<td>1<td>P2-R110<td>mpd<td>E A<td>permission<td>m<td>m<td><td><td><td>
-    <tr><td>P12-2-MPD-30<td>1<td>P2-R111<td>mpd<td>A<td>error<td>p+<td>p+<td>281 agree, 0 disagree, 294<td><td><td>
-    <tr><td>P12-2-MPD-31<td>1<td>P2-R112<td>mpd<td>A<td>error<td>c+<td>c+<td>281 agree, 0 disagree, 294<td><td><td>
+    <tr><td>P12-2-MPD-30<td>2<td>P2-R111<td>mpd<td>X<td>error<td>n<td>n<td><td><td>V-01<td>
+    <tr><td>P12-2-MPD-31<td>2<td>P2-R112<td>mpd<td>X<td>error<td>n<td>n<td><td><td>V-01<td>
     <tr><td>P12-2-MPD-32<td>1<td>P2-R113<td>mpd<td>A<td>error<td>p+<td>p+<td>48 agree, 1 disagree, 289<td><td><td>
-    <tr><td>P12-2-MPD-33<td>1<td>P2-R114<td>mpd<td>A<td>warning<td>p+<td>p+<td>48 agree, 1 disagree, 289<td><td>V-01<td>
+    <tr><td>P12-2-MPD-33<td>1<td>P2-R114<td>mpd<td>A<td>warning<td>p+<td>p+<td>48 agree, 1 disagree, 289<td><td><td>
     <tr><td>P12-2-MPD-34<td>1<td>P2-R118<td>mpd<td>A<td>permission<td>m<td>m<td><td><td><td>
     <tr><td>P12-2-MPD-35<td>1<td>P2-R119<td>mpd<td>A<td>permission<td>m<td>m<td><td><td><td>
     <tr><td>P12-2-MPD-36<td>1<td>P2-R120<td>mpd<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 286<td><td><td>
@@ -261,7 +261,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-3-MPD-21<td>1<td>P3-R037<td>mpd<td>E F<td>warning<td>m<td>m<td><td><td><td>
     <tr><td>P12-3-MPD-22<td>1<td>P3-R039<td>mpd<td>A<td>error<td>p+<td>p+<td>280 agree, 1 disagree, 294<td><td><td>
     <tr><td>P12-3-MPD-23<td>2<td>P3-R041<td>mpd<td>X<td>error<td>n<td>n<td><td><td>V-09<td>
-    <tr><td>P12-3-MPD-24<td>2<td>P3-R042<td>mpd<td>X<td>error<td>n<td>n<td><td><td>V-01<td>
+    <tr><td>P12-3-MPD-24<td>3<td>P3-R042<td>mpd<td>E F<td>error<td>n<td>n<td><td><td><td>
     <tr><td>P12-3-MPD-25<td>1<td>P3-R043<td>mpd<td>E F<td>permission<td>n<td>n<td><td><td><td>
     <tr><td>P12-3-SEG-01<td>2<td>P3-R018<td>segment<td>A<td>error<td>c+*<td>c+*<td>11 agree, 0 disagree, 11<td><td><td>
     <tr><td>P12-3-SEG-02<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-10
@@ -269,8 +269,8 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-3-SEG-04<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-12
     <tr><td>P12-3-SEG-05<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-13
     <tr><td>P12-3-SEG-06<td>3<td>P3-R019<td>segment<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 52<td><td><td>
-    <tr><td>P12-3-SEG-07<td>2<td>P3-R016<td>segment<td>E F<td>error<td>p+<td>p+<td>10 agree, 1 disagree, 49<td>CS#790<td><td>
-    <tr><td>P12-3-SEG-08<td>1<td>P3-R030<td>segment<td>A<td>error<td>p+<td>p+<td>277 agree, 4 disagree, 294<td><td><td>
+    <tr><td>P12-3-SEG-07<td>3<td>P3-R016<td>segment<td>X<td>error<td>n<td>n<td><td><td>V-01<td>
+    <tr><td>P12-3-SEG-08<td>1<td>P3-R030<td>segment<td>A<td>error<td>p+<td>p+<td>277 agree, 4 disagree, 294<td><td>V-01<td>
     <tr><td>P12-3-SEG-09<td>1<td>P3-R040<td>segment<td>A<td>error<td>p+<td>p+<td>0 agree, 1 disagree, 52<td><td><td>
     <tr><td>P12-3-SEG-10<td>1<td>P3-R031<td>segment<td>A<td>error<td>p+*<td>p+*<td>10 agree, 1 disagree, 52<td><td><td>
     <tr><td>P12-3-SEG-11<td>1<td>P3-R031<td>segment<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 8<td><td><td>
@@ -539,7 +539,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-XV-20<td>1<td>P4-R064<td>cross<td>E E<td>error<td>n<td>n<td><td><td><td>retired
     <tr><td>P12-4-XV-21<td>1<td>P4-R085<td>cross<td>A<td>warning<td>m<td>m<td><td><td><td>
     <tr><td>P12-4-XV-22<td>1<td>P4-R086<td>cross<td>A<td>warning<td>m<td>m<td><td><td><td>
-    <tr><td>P12-4-XV-23<td>3<td>P4-R102<td>cross<td>X<td>error<td>n<td>n<td><td><td>V-20<td>
+    <tr><td>P12-4-XV-23<td>4<td>P4-R102<td>cross<td>E B<td>error<td>n<td>n<td><td><td><td>
     <tr><td>P12-4-XV-24<td>1<td>P4-R105<td>cross<td>A<td>error<td>c+<td>c+<td>1 agree, 0 disagree, 8<td><td><td>
     <tr><td>P12-4-XV-25<td>1<td>P4-R121<td>cross<td>A<td>error<td>m<td>m<td><td><td><td>
     <tr><td>P12-4-XV-26<td>1<td>P4-R174<td>cross<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 52<td><td><td>
@@ -559,7 +559,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-XV-40<td>2<td>P4-R240<td>cross<td>E C<td>permission<td>o<td>p<td><td><td><td>
     <tr><td>P12-4-XV-41<td>1<td>P4-R255<td>cross<td>E E<td>error<td>n<td>n<td><td><td><td>retired, see P12-2-XV-25
     <tr><td>P12-4-XV-42<td>1<td>P4-R257<td>cross<td>X E<td>warning<td>n<td>n<td><td><td><td>retired, see P12-2-SEG-04
-    <tr><td>P12-4-XV-43<td>2<td>P4-R258<td>cross<td>E E<td>error<td>m<td>m<td><td><td><td>
+    <tr><td>P12-4-XV-43<td>3<td>P4-R258<td>cross<td>X<td>error<td>n<td>n<td><td><td>V-20<td>
     <tr><td>P12-4-XV-44<td>1<td>P4-R270<td>cross<td>A<td>error<td>o<td>m<td><td><td><td>
     <tr><td>P12-4-XV-45<td>1<td>P4-R271<td>cross<td>A<td>error<td>o<td>m<td><td><td><td>
     <tr><td>P12-4-XV-46<td>1<td>P4-R272<td>cross<td>A<td>error<td>m<td>c<td><td><td><td>
