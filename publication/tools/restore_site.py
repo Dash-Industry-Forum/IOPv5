@@ -15,7 +15,10 @@ packing by the list keeps them apart.
 --latest prints the name of the latest rollback point of an approved release, that is the
 newest list in publication/rollback/ other than the recovery archive, or nothing if there is
 none (before the first release). release-site.yml takes that site as the site deployed now:
-its version folders are carried over unchanged (assemble_site.py --previous).
+its version folders are carried over unchanged (assemble_site.py --previous). Before that,
+check_deployed.py makes sure that this rollback point is the site deployed now: its list must be
+the site-manifest.sha256 that the deployed site carries. A list moved to publication/rollback/retired/
+by a reviewed pull request is no longer a rollback point (docs/publication/rollback.md).
 """
 from __future__ import annotations
 
@@ -32,13 +35,19 @@ NAME = re.compile(r"site-\d{4}-\d{2}-\d{2}")
 # It was not made by an approved release, has none of the version folders of the present site,
 # and is only a last resort; it is never the site that a release builds on.
 RECOVERY = "site-2026-08-13"
+# Every deployed site carries its own checksum list under this name: the list of all its other files,
+# which is also its rollback point. It is not in the list itself, nor in the archive.
+MANIFEST = "site-manifest.sha256"
 
 
 def expected(name: str) -> dict[str, str]:
     if not NAME.fullmatch(name) or not (LISTS / f"{name}.sha256").is_file():
         raise SystemExit(f"No list named {name!r} in {LISTS}")
     pairs = (line.split(None, 1) for line in (LISTS / f"{name}.sha256").read_text(encoding="utf-8").splitlines() if line.strip())
-    return {path.strip().lstrip("*").removeprefix("./"): digest for digest, path in pairs}
+    listed = {path.strip().lstrip("*").removeprefix("./"): digest for digest, path in pairs}
+    if MANIFEST in listed:
+        raise SystemExit(f"The list {name} names {MANIFEST}, which is never part of a list")
+    return listed
 
 
 def latest() -> str | None:
