@@ -1,0 +1,82 @@
+# Campaign 12: editor decision register (ED-12) and implementation status
+
+**Decision.** The IOPv5 editor reviewed the Campaign 11 decision package and approved all five decision blocks, A to E, with qualifications, in one consolidated editor decision, ED-12 (2026-12-25). The decision text of each item is in [`../c11/EDITOR-DECISIONS-FINAL.md`](../c11/EDITOR-DECISIONS-FINAL.md); ED-12 refines it where stated below. Nothing here reopens a settled decision.
+
+**Status values.**
+- **Implemented:** in the specification text and tools.
+- **Implemented, ISO pending:** implemented with a visible "ISO verification pending (V-NN)" note. The normative strength is not raised until verification; see [ISO-VERIFICATION-REPORT.md](ISO-VERIFICATION-REPORT.md).
+- **Prepared:** a document or branch is ready; any external step waits for the editor.
+- **Owner action:** needs the editor or a repository administrator.
+
+The streams' reports in this folder give the details.
+
+## Block A: technical decisions
+
+| Item | Decision (ED-12) | Status | Where |
+|---|---|---|---|
+| Q1 | Keep `dash-if-ondemand` with its IOP v4.3 meaning (3.10.3 constraints, 3.2.4 presence rules) unless a media-specific part specifies otherwise | Implemented, ISO pending (V-01 and V-09 on clause numbers and profile semantics) | Part 3 0.5: P3-R042 and `#ondemand-presence-rules`. The only "specifies otherwise" is Part 8 `@lang` for Preselection. Validator `P3_ONDEMAND_PRESENCE_RULES`; P12-3-MPD-24. Consistency of Parts 7, 9 and 11 checked ([profiles-report.md](profiles-report.md) §3) |
+| Q2 | An MPD-level `Latency@referenceId` should be omitted in multi-Period MPDs unless the mapping applies throughout; otherwise the current Period's ProducerReferenceTime applies | Implemented, ISO pending (V-11, V-24) | Part 4 0.8: P4-R284 and P4-R285; P4-R252 gives way to P4-R284. Warning `P4_LL_LATENCY_REFERENCE_MULTI_PERIOD`; P12-4-MPD-88 and P12-4-CLI-80 (experimental) |
+| Q3 | `contentType="application"` for Part 10 timed metadata, as a separate technical correction | Implemented on the maintenance line, as candidate 5.1.0-draft.1 (draft PR #137). Integration side implemented | Branch `maintenance/part10-technical-contenttype`. Version 5.1.0 follows the settled versioning rule (MINOR for technical changes). Part 11 note; P12-10-MPD-01 (experimental until published); vectors `meta-urim` and `meta-urim-application`. V-35 (ISO clause on `@contentType`) |
+| Q4 | Verify through the authorized standards library | **Owner action**: the library is not granted to this project (refused 2026-12-25) | All nine Q4 items and V-01 to V-13 are listed with the editions needed, plus V-14, V-20 to V-24 and V-35 ([ISO-VERIFICATION-REPORT.md](ISO-VERIFICATION-REPORT.md)). No other project recorded a reusable finding with library provenance |
+
+## Block B: the 38 recommendations, with qualifications
+
+| Item | Decision (ED-12) | Status | Where |
+|---|---|---|---|
+| 2.1 to 2.38 | All approved | Implemented: branch `campaign11/recommendations-on-63acb09` merged (ca01af5), then refined below | Integration branch |
+| B1-1 | Not supported by IOPv5 is not prohibited by MPEG-DASH | Implemented where relevant | Part 11 MPD Patch note; Part 13 support-status wording |
+| B1-2 | Unverified ISO claims must be visibly distinguishable | Implemented | "ISO verification pending (V-NN)" notes. The Part 12 tool flags them (`iso_verification`, `iso-pending.csv`, `#iso-verification-pending`) and holds a check that could fail experimental unless its requirement has an agreed DASH-IF source of its own |
+| B1-3 | Legal text of new editions needs DASH-IF publication confirmation | **Owner action** | `docs/publication/legal-and-licences.md` |
+| 2.3 | Thumbnail `@timescale`/`@codecs` omission; inheritance respected; no CMAF track rules for images | Implemented | P2-R216; P12-2-MPD-91 rev 2 |
+| 2.6 | Avoid `@duration` together with SegmentTimeline; strength only after Q4 | Implemented, ISO pending (V-08): stays "should not" and a warning | P2-R212; P12-2-MPD-86 rev 3 experimental |
+| 2.7 | Mixed on-demand profile signalling, subject to profile semantics | Implemented, ISO pending (V-09) | P3-R041 |
+| 2.8 | `prft` flags: encoder 0, captured 24, application unresolved; other values not declared invalid | Implemented, ISO pending (V-10) | Part 4 `#ll-prft-linkage` |
+| 2.9 | At most one ServiceDescription without Scope and one per distinct Scope at each level; precedence after Q4 | Implemented, ISO pending (V-11) | Part 4; the check stays a warning |
+| 2.10 | Target latency at the live edge versus regular live; latency control is not the initial position | Implemented | Part 4 |
+| 2.12 | Early-request constraint for short Segments, on the DASH availability calculation | Implemented | Part 4 (uses the Part 2 availability start times) |
+| 2.13 | Explicit `Period@start` on the first Period of a dynamic MPD | Implemented, ISO pending (V-23): applied as an IOP v4.3 requirement, and recorded as an additional IOP constraint if ISO does not require it | P4-R276 |
+| 2.14 | Latency control continues across seamless Period boundaries; intended changes signalable | Implemented | Part 4 |
+| 2.17 | Part 12 follow-ups; identifier audit (P12-4-MPD-86) | Implemented | No ID names two checks. P12-2-MPD-86 and P12-4-MPD-86 are distinct statements that share a number in different prefixes ([part12-report.md](part12-report.md)) |
+| FR-01 | Reused live Segments keep their addressing; repackaged trick-mode Representations do not | Implemented | P4-R230 and P11-R016 (both now editor-resolved) |
+| FR-02 | InbandEventStream may be added in an MPD update, as in published Part 10 | Implemented, ISO pending (V-21) | P4-R283; exception in P4-R273 |
+| FR-03 | Part 12 class follows the requirement status | Implemented | 20 statements, agreed → editor-resolved; generic rule in `part12_catalogue.py` |
+| FR-04 | Thumbnail Adaptation Sets in on-demand content: normative exception | Implemented | P3-R043 (`#ondemand-thumbnails`); P12-3-MPD-25 |
+| FR-05 | Remove the Part 7 web edition "Document Status" subclause | Implemented | Part 7 Annex A is now Change History only. Anchors forwarded (`moved.yaml`). Open topics in `docs/governance/part07-work-items.md` |
+| FR-09 | Historical publication-fidelity gate | Implemented | [historical-web-edition-fidelity.md](historical-web-edition-fidelity.md): no normative difference in any part. Parts 5 to 10 can be confirmed; Part 1 is PDF-only (Annexes Y and Z are not in the 5.0.0 PDF) |
+| Drafting clauses | Remove Open Issues and Work Items at the review milestone | Implemented | Parts 2, 3, 4 and 11; the items are kept in `OPEN-QUESTIONS.md` |
+
+## Block C: errata
+
+| Item | Status | Where |
+|---|---|---|
+| Five candidates, 105 rows | Prepared: draft PRs, not merged | #132 Part 1 5.0.1-draft.2, #133 Part 5 5.0.1-draft.2, #134 Part 6 5.1.1-draft.2, #135 Part 7 5.1.1-draft.3, #136 Part 10 5.0.1-draft.2; CI passed on all |
+| Part 5 Table 5 (`@availabilityTimeOffset` under BaseURL, use M kept; ad/slate and ad/main copy defects) | Implemented in #133 | E-P5-1, E-P5-6/7 |
+| Part 7 HDR clause references; legacy non-CMAF clarification (CMAF not made universally mandatory) | Implemented in #135 | |
+| Part 5 `Latency@target` O | Recorded for the next technical revision only | ENH-P5-11 |
+| Part 6 5.1.0 date 2025-12-08 | Implemented | #134 (E-P6-22) and the integration catalogue |
+| Part 10 Q3 | Separate technical correction | #137 (see Q3) |
+
+## Block D: publication
+
+| Item | Status | Where |
+|---|---|---|
+| D1 series name "DASH-IF Interoperability Guidelines, Version 5" (IOPv5); historical titles kept on reproductions | Implemented | `publication/parts.yaml`, templates, covers; `SeriesAndTitles` tests |
+| D2 first release: Parts 1, 5, 6, 7, 8, 9, 10 at their published versions | Implemented in tooling and rehearsal | [release-rehearsal-report.md](release-rehearsal-report.md) |
+| D3 FR-09; PDF-only fallback; supplementary-HTML mechanism assessed | Implemented; mechanism is design only | `docs/publication/supplementary-html-design.md` (immutability unchanged) |
+| D4 governance | Prepared; **owner action** for settings | `docs/publication/SETTINGS-CHECKLIST.md`: the environment has 1 required reviewer and self-review prevented; the branch rule and admin bypass cannot be read through the API |
+| D5 Timing Model stays; forwarding map not active | Verified, no change | |
+| D6 presentation fixes; Annex Z.3 update | Implemented | Mobile ToC; Part 4 diagram clipping. Annex Z.3 on `campaign12/part01-next` (5.1.0-draft.2) |
+| Stale rollback point | Implemented | `publication/tools/check_deployed.py`, run by `release-site.yml` before the build |
+
+## Block E: external coordination
+
+| Item | Status | Where |
+|---|---|---|
+| E1 MPEG clarification package | Prepared; the editor submits | [MPEG-CLARIFICATION-PACKAGE.md](MPEG-CLARIFICATION-PACKAGE.md): every question kept until the library check |
+| E2 validator coordination | Done in part | dashcheck#26: fixes confirmed, comment posted. DASH-IF-Conformance#794: no reply, comment held. Conformance defect candidate C12-CS-1 not filed. Torbjörn's entries not filed |
+| E3 upstream DASH-IF corrections | Filed | Dash-Industry-Forum/DASH-IF-IOP#444 (live2vod Period timing and `@presentationTimeOffset`); Dash-Industry-Forum/Guidelines-TimingModel#68 (`mdhd` timescale, 2^53 − 1 wording) |
+| E4 identifier registry | Prepared; not filed | [IDENTIFIER-REGISTRY-PROPOSAL.md](IDENTIFIER-REGISTRY-PROPOSAL.md) |
+| E5 review of the candidate | PR #131 updated; WG notice drafted | [WG-REVIEW-NOTICE.md](WG-REVIEW-NOTICE.md) |
+| FFmpeg and GPAC defects | Prepared drafts; not filed | Need the editor's account or choice |
+
+Not authorized and not done: merging #131 or any maintenance PR into the working branch or `main`; publishing; deploying; the Timing Model deprecation notice or forwarding; MPEG submission; history rewrite.
