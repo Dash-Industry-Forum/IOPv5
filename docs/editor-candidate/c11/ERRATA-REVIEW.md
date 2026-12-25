@@ -31,7 +31,7 @@ pre-published DASH-IF documents (Annex A, Annex B).
 
 | Part | Published | Candidate | Branch (head) | Change-list rows in candidate | Moved out in Campaign 11 | Deferred (enhancements) | Candidate PDF |
 |---|---|---|---|---|---|---|---|
-| 1 | 5.0.0 (2022-06) | 5.0.1-draft.1 | `maintenance/part01-5.0.1-candidate` (6fd2feb) | 19 | 0 (-) | 12 | `part01-overview-5.0.1-draft.1.pdf` |
+| 1 | 5.0.0 (2022-06) | 5.0.1-draft.1 | `maintenance/part01-5.0.1-candidate` (583a49b) | 19 | 0 (-) | 12 | `part01-overview-5.0.1-draft.1.pdf` |
 | 5 | 5.0.0 (2021-11) | 5.0.1-draft.1 | `maintenance/part05-5.0.1-candidate` (e52aac2) | 18 | 1 (E-P5-9) | 11 | `part05-ad-insertion-5.0.1-draft.1.pdf` |
 | 6 | 5.1.0 (2025-12) | 5.1.1-draft.1 | `maintenance/part06-5.1.1-candidate` (5f6969d) | 21 | 0 (-) | 4 | `part06-content-protection-5.1.1-draft.1.pdf` |
 | 7 | 5.1.0 (2026-11) | 5.1.1-draft.2 | `maintenance/part07-5.1.1-candidate` (57239b1) | 13 | 0 (-) | 4 | `part07-video-5.1.1-draft.2.pdf` |
@@ -58,11 +58,11 @@ Each candidate is mechanical: approving it means agreeing that no item below cha
 |---|---|
 | E-P5-1 | `@availabilityTimeOffset` moved under BaseURL in Table 5. Kept as an erratum because Period has no such attribute in the MPD schema and 5.7.3 of the same document places it on BaseURL; the 'M' then applies to BaseURL@availabilityTimeOffset. Confirm. |
 | E-P7-d1.9, E-P7-d1.10 | 6.3.1 and 6.3.2 'clause 5.5.2' linked to 5.4.2 (HDR video source metadata) by subject, as issue #111 proposes, while the same old number in the hdr-dmi row (E-P7-d1.6) is linked to 5.4.3. 6.3.2 speaks of 'SDR and HDR' parameters, which could also mean 5.4 as a whole. Confirm the target. |
-| Part 1 E-P1-5 | Not in the candidate. OPEN-QUESTIONS section 6 records it as closed by Part 11 revision 0.2 (no erratum needed); `enhancements-part01.md` on the Part 1 branch now says the same (583a49b). No text change either way. |
+| Part 1 E-P1-5 | Not in the candidate. OPEN-QUESTIONS section 6 records it as closed by Part 11 revision 0.2 (no erratum needed); `enhancements-part01.md` on the Part 1 branch now says the same. No text change either way. |
 
 ## 3. Part 1: Overview, architecture and interfaces
 
-- Published version 5.0.0 (2022-06); candidate **5.0.1-draft.1**; branch `maintenance/part01-5.0.1-candidate` at 6fd2feb, based on 87e50e9.
+- Published version 5.0.0 (2022-06); candidate **5.0.1-draft.1**; branch `maintenance/part01-5.0.1-candidate` at 583a49b, based on 87e50e9.
 - Errata items: **19**, all assessed 'normative meaning changes: no'. Moved out in Campaign 11: 0.
 - Change list on the branch: `docs/editor-candidate/c10/errata-part01-changes.md`; deferred items: `docs/editor-candidate/c10/enhancements-part01.md`.
 
@@ -92,7 +92,7 @@ Each candidate is mechanical: approving it means agreeing that no item below cha
 
 - ENH-P1-1 (E-P1-2) (Annex A, rows `dash-if-ondemand`, `dash-if-mixed`): Add that IOP v5 Part 3 keeps both identifiers with their IOP v4.3 meaning; optionally note the v4.3 3.10.4 spelling `dash-if-mixed-ondemand` that Part 3 treats as equivalent for clients (P3-R038)
 - ENH-P1-2 (E-P1-3) (Annex A): List the low-latency identifier of Part 4 (and, if adopted, the gap-free constraint-set identifier of Part 2)
-- ENH-P1-3 (E-P1-5) (5.4.11 `#part-11-additional`): The list says Part 11 covers "Query and Token Mechanisms" (issue #30). Closed as an erratum: Part 11 revision 0.2 covers query and token mechanisms (P11-R033), so the sentence is correct; only the trick-mode addition remains an enhancement
+- ENH-P1-3 (E-P1-5) (5.4.11 `#part-11-additional`): The list says Part 11 covers "Query and Token Mechanisms" (issue #30)
 - ENH-P1-4 (D3) (Annex A, first paragraph): "the IOPs in Table A.1 and Extensions in A.2": there is no Table A.2
 - ENH-P1-5 (D5) (6, last sentence): "Interoperability Points defined in earlier versions than v4.3": Annex A also lists two v4.3 points
 - ENH-P1-6 (D19) (2.1, 5.5.1): RFC 7230 to 7234 and RFC 5246 are obsoleted or updated (successor RFCs to be verified, e.g. RFC 9110 to 9112 for HTTP)
