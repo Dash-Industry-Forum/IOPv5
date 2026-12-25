@@ -266,7 +266,7 @@ cannot go stale; the crosswalk gives the editions of each statement (column `edi
 The tools apply their own editions, which differ from the IOP v5 baseline:
 
 <table class="data">
-  <caption>Edition baselines of the tools (campaigns 8 and 9).</caption>
+  <caption>Edition baselines of the tools (campaigns 8 to 10).</caption>
   <thead>
     <tr><th>Tool<th>MPD schema<th>DASH-IF rules<th>CMAF
   <tbody>
@@ -298,7 +298,19 @@ campaign vector with the same content as a repository or proof-of-concept vector
     <tr><td>Repository examples<td>`repo:<path below specs/>`, for example `repo:part02-core-cmaf/examples/per-rule/addressing-mode-mixed`<td>the MPD<td>the validator codes of `tests/mpd-expectations.yaml`: negative for the statements of these codes (never for a permission or informative statement); positive for a statement that its validator checks in full when the vector is the accepted counterpart of a negative vector of the statement (same folder and rule name)
     <tr><td>Proof of concept<td>`poc:<name>`<td>the generated MPD and its Segment (bytes)<td>the outcome of every statement that does not pass (`tools/conformance/make_test_vectors.py`); negative and positive links follow from a run of the checker
     <tr><td>Campaign <i>N</i><td>`c<N>:<key>`, the key of the validator comparison of campaign <i>N</i><td>the MPD<td>per comparison row: the finding must be reported (negative) or must not be reported (positive)
+    <tr><td>Real-media vectors (campaign 10)<td>`c10:C10M__<name>`<td>the MPD, and the media files (SHA-256 of the vector folder's lines in its `SHA256SUMS`)<td>the design of the vector: each negative vector changes exactly one property of a conforming vector and names the statements it violates (`negative_for`); conforming vectors name the statements they meet (`positive_for`)
 </table>
+
+The real-media vectors are generated from free synthetic content (FFmpeg test pictures and a
+sine tone, packaged as CMAF with GPAC MP4Box) by
+`tools/conformance/media_vectors/make_media_vectors.py`; the generator is byte-deterministic and
+`tools/conformance/media_vectors/vectors-index.csv` lists each vector with its defect, its
+statements and the SHA-256 of its MPD. The media themselves are kept outside the repository. They
+cover on-demand indexing (SegmentBase, `sidx`), live addressing with `$Number$` and with
+`$Time$`/SegmentTimeline (static and dynamic), Segment timing (`tfdt` continuity, drift,
+`@maxSegmentDuration`, SAP), multi-Period timing, live-to-VoD conversion, chunked low latency with
+`prft` and edit lists. Dynamic vectors are served with an `availabilityStartTime` relative to the
+first request and Segments that become available over time.
 
 A link to a retired statement is carried to the statements that replace it. A vector of a
 cross check that needs more than one input (for example two successive MPDs, `P12-4-XV-44`)
@@ -395,8 +407,9 @@ records, separately for the DASH-IF Conformance Software and for dashcheck:
 - **Basis** (`campaign`, `campaign_basis`): the campaign and the statement revision its data
     refer to.
 
-The crosswalk uses the latest campaign snapshot (today campaign 9, run on the repository
-examples of commit c8ea0a8; `docs/reconciliation/part12/campaigns.csv`). The evidence of a
+The crosswalk uses the latest campaign snapshot (today campaign 10, run on the 221 repository
+examples of commit 4ff3942, at the MPD level, and on 40 real-media vectors, with Segment checks;
+`docs/reconciliation/part12/campaigns.csv`). The evidence of a
 campaign counts only for a statement whose revision is the revision at the campaign's commit.
 A statement added or revised after that commit is <i>not assessed at the current revision</i>
 until a later campaign covers it. Each snapshot is kept in its own folder with its own vector
@@ -653,7 +666,7 @@ and is hosted by DASH-IF at
 [https://conformance.dashif.org](https://conformance.dashif.org).
 
 A source review of the `development` branch at commit 59d220bc (2026-10-23), and the runs of
-campaigns 8 and 9 (2026-12-23 and 2026-12-24, same commit), found:
+campaigns 8 to 10 (2026-12-23 to 2026-12-25, same commit; campaign 10 with real media), found:
 - The validator is organised in modules (Global, DVB, HbbTV, Low Latency, IOP, CMAF, CTA WAVE,
     Dolby, WAVE HLS Interop). The user selects the modules; the profiles signalled in the MPD
     do not select them.
@@ -663,7 +676,12 @@ campaigns 8 and 9 (2026-12-23 and 2026-12-24, same commit), found:
 - The DASH-IF IOP module cites IOP v4.3. The Low Latency module cites the change request
     clause numbering. There is no IOP v5 context and no stable test-case identifier; the
     crosswalk ([[#tool-crosswalk]]) maps its test cases to Part 12 statements.
-- Segment checks analyse only the first Segments of each Representation.
+- Segment checks analyse only the first three Segments of a SegmentTemplate Representation,
+    and a SegmentBase Representation as one file; a dynamic MPD is analysed like a static one.
+- On conforming real media, several CMAF Segment checks fail on every vector: the
+    `baseMediaDecodeTime` sum (#772), the `trun` sample count (#773 and a related defect for
+    several fragments per Segment), and an edit list required without composition offsets.
+    Of the 27 negative real-media vectors of campaign 10 it detected 2 (both on the `sidx`).
 - Known deviations from IOP v5: the On-Demand check tests `SegmentTemplate@indexRange` instead
     of `SegmentBase@indexRange` (#787, P3-R017); the mixed on-demand check and the Schematron
     rules test `Period@profiles`, which no schema edition defines, instead of the Adaptation
@@ -687,7 +705,10 @@ rules 9.X.4.x, not IOP v5. Campaign 8 ran it on the same vectors as the Conforma
 the comparison is in the [[#tool-crosswalk|crosswalk]]. Two findings of these runs were
 reported upstream (dashcheck #26): `BaseURL@availabilityTimeComplete` is not taken into account
 (P2-R172, P2-R173 permit it there), and an `xs:duration` with a year or month unit stops the MPD
-parser.
+parser. On the real-media vectors of campaign 10 it reported no false finding on the conforming
+vectors (apart from the recommended Resync element, which these vectors omit) and detected 13 of
+the 27 negative vectors, including the `tfdt`, drift, SAP and `@maxSegmentDuration` defects;
+neither tool detected the `prft`, `lmsg`, Segment alignment and live-to-VoD conversion defects.
 
 ## Reference Player: dash.js ## {#tools-dashjs}
 
@@ -1323,4 +1344,8 @@ Remaining Part 5 conformance synchronization items include:
       <td>0.9
       <td>Editor's candidate (direction H; review fixes)
       <td>Independent review of Part 12 (R12-01 to R12-25) applied. Identifier ledger and the rule that a retired statement stays retired (P12-3-SEG-02 to -05 retired; P3-R031 checked by the new P12-3-SEG-10 to -13). Classes: agreed text changed in substance by an editor direction is editor-resolved (22 requirements of Parts 2, 3 and 4 reclassified through their annotations); informative Part 4 sentences with keyword markup and statements on the open item D-T-05 are experimental. Severity per check, and statements that mix shall and should split. Part 12 maps tool findings to outcomes (check table, mapping full, part or related; approximate methods give warn; every validator code linked; Part 5 and Part 9 validators linked to their feature-level statements). Verdict "incomplete" for reports with normative statements not run or inconclusive; report contents defined (catalogue revision, input SHA-256, editions, summary per class). Proof of concept: on-demand profile gating, not-run and inconclusive outcomes, three new vectors. One hash basis for vectors; positive vectors registered. Per-campaign snapshots; tool crosswalk on campaign 9 (commit c8ea0a8), with campaign evidence used only for statements whose revision has not changed. Edition rows generated from the parts (Part 2 0.5, Part 3 0.4, Part 4 0.7); feature traces for the statements of Parts 5, 7, 8 and 9.
+    <tr>
+      <td>0.10
+      <td>Editor's candidate (direction H; campaign 10)
+      <td>Conformance Software mapping of the 136 statements that campaign 9 left unassessed (code reading of 59d220b). Real-media test vectors (40: 13 conforming, 27 with one documented defect each) for on-demand indexing, live addressing, Segment timing, multi-Period, live-to-VoD conversion, low latency with prft and edit lists, from a byte-deterministic generator; registered with the SHA-256 of their MPD and media. Campaign 10 (221 repository MPDs of 4ff3942 and the media vectors, Conformance Software 59d220b, dashcheck 3904445) imported: every active statement assessed at its current revision. Tool descriptions updated with the Segment-level evidence. No statement changed.
 </table>
