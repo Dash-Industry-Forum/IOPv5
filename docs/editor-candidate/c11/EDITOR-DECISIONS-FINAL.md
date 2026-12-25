@@ -33,6 +33,7 @@ Nothing described here has been merged, published, deployed or filed.
 | Ten questions (section 2) | Q1 to Q10, each with alternatives and a recommendation | "Q1: B", "Q8: 1 approve, 2 confirm, 3 O-next, 4 2025-12-08", "Q9: approve except F-02" | Text, a branch commit, a settings change or an external action, as stated under each question |
 | 38 recommendations (section 3) | Items 2.1 to 2.38, all with evidence | "Accept all", or "accept all except 2.8, 2.12" | Merge of branch `campaign11/recommendations` into the integration branch (only for items with a text change); records for the others |
 | Routine corrections | Four mechanical items (section 5, category 1) | Nothing to decide | Already applied, or contained in the errata candidates of Q8 |
+| Five further items (section 7) | Found by the independent final review after the package was written: two cross-part conflicts, one Part 12 classification defect, one gap, one web-edition difference | "FR-01: b" and so on | Small text changes on the integration branch; none is merged without your answer |
 
 ### 1.2 Short answer sheet
 
@@ -1025,3 +1026,25 @@ must regenerate them with their tools (`part12_catalogue.py` sync and generate,
 "0.10.1 (campaign 11)" of the branch must be placed after the 0.11 row of the integration branch.
 Accepting the recommendations is therefore one merge **plus** a regeneration, followed by the 15
 gates.
+
+## 7. Further items from the independent final review
+
+The independent final review of the integrated candidate (report
+`docs/editor-candidate/c11/final-review-report.md`, branch `campaign11/final-review`) found 23
+items. It fixed 3 straightforward defects (stale Part 12 identifiers and comparison records), and
+12 were no defect. The five below need your decision. They came after the ten questions were
+written, so they are listed here and not counted among Q1 to Q10. The suggested answers are the
+coordinator's, not the reviewer's: the reviewer gave options only.
+
+| Item | Issue in words | Options | Suggested | Blocks |
+|---|---|---|---|---|
+| FR-01 | **Trick modes after live-to-VoD conversion.** Part 4 `#live-to-vod-offering` P4-R230 (shall, agreed, from the DASH-IF live2vod document) requires that the on-demand MPD keeps the live Segment template variables. Part 11 `#trick-mode-live-to-vod` P11-R016 (should, agreed, from IOP v4.3 4.10) says Trick-Mode Adaptation Sets should use one Segment per Period with indexed addressing after the conversion. Both cannot hold for a re-packaged trick-mode Representation. | (a) Scope P4-R230 to Representations whose live Segments are reused. (b) Scope P11-R016 to trick-mode Representations that are re-packaged; otherwise they keep the live template. (c) Keep both and add a Note naming the precedence. | (b): it limits the weaker, older *should* to the case where it makes sense and leaves the conversion rule of Part 4 intact. | Nothing; can be a WG review comment |
+| FR-02 | **New InbandEventStream in an MPD update.** Published Part 10 `#inband-mpd-update` allows an MPD update to add an InbandEventStream. Part 4 `#live-mpd-update-constraints` P4-R273 (shall, agreed, from IOP v4.3 4.4.3.3) requires that a Representation of an existing Period keeps functionally equivalent elements. | (a) Part 4: add that an InbandEventStream may be added to an existing Period, as Part 10 permits. (b) Read Part 10 as applying to new Periods only, and record an enhancement for the next Part 10 version. (c) Ask the ISO/IEC 23009-1 question first (clause unverified). | (a): Part 4 is the draft, Part 10 is published; aligning the draft avoids contradicting a published part. | Nothing for WG review; should be settled before Part 4 is published |
+| FR-03 | **Class of 20 Part 12 statements.** Part 12 says a statement takes its class from the status of the requirement it checks. For 19 Part 4 requirements that Part 4 records as editor-resolved (P4-R061, R083, R106, R113 to R115, R143, R156, R202, R213, R220, R232, R234, R241 to R243, R260, R261, R264), the 20 statements are classed "agreed", because the catalogue tool reads the source agreement field instead of the Part 4 status. Both classes are normative, so no check result changes; the class counts of Part 12 do. | (a) Fix the tool so that the class follows the Part 4 status; the 20 statements become editor-resolved, each with its direction and a new revision. (b) Keep "agreed" and change the Part 4 status of those requirements to agreed where the change was editorial. (c) Leave as is and record the exception in Part 12. | (a): it applies Part 12's own rule; a tool fix plus regeneration. | Nothing; before WG review is better, because Part 12 reports the counts |
+| FR-04 | **Thumbnails in on-demand content.** Part 3 `#ondemand-profile` (P3-R016, P3-R017) requires indexed addressing for content that claims the DASH-IF on-demand profile. Part 11 `#thumbnail-tile-signalling` (P11-R022, P11-R023) requires `SegmentTemplate` with `$Number$` for Thumbnail Tile Adaptation Sets. No text says how the two combine. | (a) A Note in Part 3 or Part 11: a Thumbnail Tile Adaptation Set in such content signals its own `@profiles` and is not part of the on-demand claim. (b) Exempt Thumbnail Tile Adaptation Sets from P3-R016 explicitly. (c) Defer to the next revision of Part 3. | (a): informative, consistent with per-Adaptation-Set `@profiles`, no requirement changes. | Nothing |
+| FR-05 | **Part 7 web edition, Annex A "Document Status".** The web edition has a "Document Status" subclause in Annex A with an open-issues table and a *may* sentence. The published 5.1.0 PDF has no such subclause, and the comparison records do not list it as a deliberate difference. | (a) Record it as a deliberate informative addition of the web edition. (b) Remove it, so that Annex A is the published change history only; the open issues stay in the issue tracker. | (b): a web edition reproduces the published text. | Release of the Part 7 web edition |
+
+Two smaller items were handed over and are not decisions: the stored comparison tables of the
+published parts still list the IPR address row as "changed" (it is now identical; regenerating
+the tables changes many other rows, so it needs its own check), and the summary rows of OQ-16 and
+OQ-17 in the open-questions register were updated (done, commit `cbf3298`).
