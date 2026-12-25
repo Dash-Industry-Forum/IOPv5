@@ -158,16 +158,19 @@ class Legal(unittest.TestCase):
 
     def test_cover_notice_of_the_published_pdf(self):
         notice = template.cover_notice(REAL, doc(REAL, "part07-video"))
-        for words in ("TECHNICAL SPECIFICATION", "3855 SW 153rd Dr.", "Important notice", "http://www.dashif.org/guidelines"):
+        for words in ("3855 SW 153rd Dr.", "Important notice", "http://www.dashif.org/guidelines"):
             self.assertIn(words, notice)
-        self.assertNotIn("TECHNICAL SPECIFICATION", template.cover_notice(REAL, doc(REAL, "part10-events")))
+        self.assertEqual(template.designation(REAL, doc(REAL, "part07-video")), "TECHNICAL SPECIFICATION")
+        self.assertEqual(template.designation(REAL, doc(REAL, "part10-events")), "")
         self.assertEqual(template.cover_notice(REAL, doc(REAL, "part02-core-cmaf")), "")
+        self.assertEqual(template.designation(REAL, doc(REAL, "part02-core-cmaf")), "")
 
     def test_other_variant(self):
         with Catalogue(lambda d: d.update(legal={"ipr_address": "harmonised", "cover_notice": "none"})) as data:
             part7 = doc(data, "part07-video")
             self.assertIsNone(template.ipr_address(data, part7))
             self.assertEqual(template.cover_notice(data, part7), "")
+            self.assertEqual(template.designation(data, part7), "")
             self.assertEqual(template.ipr(self.SHARED, None).count("https://www.dashif.org/"), self.SHARED.count("https://www.dashif.org/"))
 
     def test_unknown_variant_is_refused(self):

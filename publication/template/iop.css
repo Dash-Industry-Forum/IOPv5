@@ -19,9 +19,9 @@ main table.data { font-size: .95em; }
 /* Not a DASH-IF publication: drafts, errata candidates, unconfirmed web editions (template.BANNER) */
 .iop-banner { margin: 0; padding: .45em 1em; font-size: .9rem; text-align: center; color: #fff; background: #9a3412; }
 .iop-mark { font-weight: bold; color: #9a3412; text-transform: uppercase; letter-spacing: .02em; }
-.iop-legal { margin: 0 0 1.5em; font-size: .9em; color: var(--iop-muted); }
-.iop-legal p { margin: 0 0 .5em; }
-.iop-designation { font-weight: bold; letter-spacing: .05em; color: var(--iop-ink); }
+.iop-legal { margin: 0 0 2em; font-size: .9em; color: var(--iop-muted); }
+.iop-legal p { margin: 0 0 .75em; }
+.iop-panel .iop-designation { margin-top: .6em; font-size: .85em; font-weight: bold; letter-spacing: .08em; }
 .draft { --iop-state: var(--iop-draft); --iop-tint: #fff7e6; }
 .review { --iop-state: var(--iop-review); --iop-tint: #eaf1ff; }
 .published { --iop-state: var(--iop-published); --iop-tint: #e9f7ee; }
@@ -134,7 +134,7 @@ main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid
   body { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; font-family: var(--iop-font); line-height: 1.42; }
   main h2 { font-size: 14pt; } main h3 { font-size: 12pt; } main h4 { font-size: 11pt; } main :is(h5, h6) { font-size: 10pt; }
   .iop-banner { display: none; }   /* print: the cover says it, and the foot of every page (template.py) */
-  .iop-legal { margin: 0; padding: 4mm 20mm 0; font-size: 9pt; }
+  .iop-legal { margin: 0; padding: 40mm 0 0; font-size: 10pt; color: var(--iop-ink); break-after: page; }   /* page 2, as in the published PDFs */
   .iop-nav, .skip, #toc-nav, .self-link, #back-to-top, .dfn-panel, #toc button { display: none !important; }
 
   /* Cover page: logo, title panel, state, document data at the foot */

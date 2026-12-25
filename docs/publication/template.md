@@ -45,7 +45,7 @@ The template does not change any file in `specs/`.
   | Setting | `published` (default) | other value |
   |---|---|---|
   | `ipr_address` | A web edition prints the IPR policy address of its published PDF (`ipr` of the version in `parts.yaml`: `http://dashif.org/` for Parts 1, 5, 7, 8, 9, 10; `https://www.dashif.org/` for Part 6). Drafts print the address of the shared text | `harmonised`: every document prints the address of the shared text, `https://www.dashif.org/` |
-  | `cover_notice` | A web edition shows the designation ("TECHNICAL SPECIFICATION"; not found in the text of the Part 10 PDF, so not shown there), the postal address and the "Important notice" of its PDF. Drafts show none | `none`: no document shows them |
+  | `cover_notice` | A web edition shows the designation of its PDF on the cover ("TECHNICAL SPECIFICATION"; not found in the text of the Part 10 PDF, so not shown there), and the postal address and the "Important notice" after the cover; in print they are on page 2, as in the published PDFs. Drafts show none | `none`: no document shows them |
 
   Only the address in the sentence "… IPR Policy can be obtained at …" changes; the build stops if that sentence is not found.
 - **Typography:** one font stack, `Arial, Helvetica, "Liberation Sans", sans-serif`, for the page, the PDF, the home page and the version pages; code in `Consolas, "Liberation Mono", Menlo, monospace`. Heading sizes on screen 1.5, 1.25, 1.1 and 1 em, in print 14, 12, 11 and 10 pt; body 10 pt in print; tables 8.5 pt in print; code 8 pt in print.

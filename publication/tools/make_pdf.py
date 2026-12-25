@@ -104,12 +104,22 @@ def permanent_links(html: str) -> str:
 
 
 def scale(pdf: Path) -> float:
-    """How much Chrome scaled the pages: the size of the most frequent text on the cover, relative to iop.css."""
+    """How much Chrome scaled the pages: the size of the document data on the cover, relative to iop.css.
+
+    Measured on the label "Latest published version" of the document data; if it is not found, on the most
+    frequent text of the cover (a web edition also has the published notice there, in a smaller size).
+    """
     sizes: collections.Counter[float] = collections.Counter()
+    label: list[float] = []
 
     def visit(text, cm, tm, font, size):
-        sizes[round(abs(size * (tm[3] * cm[3] + tm[1] * cm[2])), 1)] += len(text.strip())
+        shown = round(abs(size * (tm[3] * cm[3] + tm[1] * cm[2])), 1)
+        sizes[shown] += len(text.strip())
+        if "Latest published version" in text:
+            label.append(shown)
     PdfReader(pdf).pages[0].extract_text(visitor_text=visit)
+    if label:
+        return label[0] / COVER_TEXT_PT
     return sizes.most_common(1)[0][0] / COVER_TEXT_PT if sizes else 1.0
 
 

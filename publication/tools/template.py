@@ -214,13 +214,18 @@ def ipr_address(data: dict, doc: dict) -> str | None:
     return None
 
 
-def cover_notice(data: dict, doc: dict) -> str:
-    """Designation and notice of the published PDF, on a web edition of it; nothing on other documents."""
+def designation(data: dict, doc: dict) -> str:
+    """Designation printed on the cover of the published PDF ("TECHNICAL SPECIFICATION"), on a web edition of it."""
     if legal(data)["cover_notice"] != "published" or not web_edition(doc):
         return ""
-    text = re.sub(r"<!--.*?-->\s*", "", (BOILERPLATE / "cover-notice.html").read_text(encoding="utf-8"), flags=re.S)
-    designation = doc["published"].get("designation")
-    return (f'<p class="iop-designation">{html.escape(designation)}</p>' if designation else "") + text.strip()
+    return str(doc["published"].get("designation") or "")
+
+
+def cover_notice(data: dict, doc: dict) -> str:
+    """Address and "Important notice" of the published PDF (its page 2), on a web edition of it; nothing on others."""
+    if legal(data)["cover_notice"] != "published" or not web_edition(doc):
+        return ""
+    return re.sub(r"<!--.*?-->\s*", "", (BOILERPLATE / "cover-notice.html").read_text(encoding="utf-8"), flags=re.S).strip()
 
 
 def doc_id(data: dict, doc: dict) -> str:
@@ -323,7 +328,9 @@ def header(folder: str) -> str:
                    else '\n<p class="iop-banner" id="iop-latest" role="note" hidden></p>')
     latest = "" if banner else "\n  " + SUPERSEDED.replace("\n", "\n  ").rstrip()
     notice = cover_notice(data, doc)
-    notice_html = f'\n  <div class="iop-legal">{notice}</div>' if notice else ""
+    notice_html = f'\n<div class="iop-legal">{notice}</div>' if notice else ""      # page 2 in print, as published
+    designated = designation(data, doc)
+    designation_html = f'\n    <p class="iop-designation">{html.escape(designated)}</p>' if designated else ""
     page_foot = (f' @bottom-left {{ content: "{footer}"; font: bold 8pt {FONT}; color: #9a3412; }}'
                  if banner else "")
     return f"""<!DOCTYPE html>
@@ -344,11 +351,11 @@ def header(folder: str) -> str:
   <div class="iop-panel">
     <p class="iop-series">{html.escape(data['series'])}</p>
     <h1 id="title" class="p-name no-ref">{shown}</h1>
-    <p class="iop-id"><b>{doc_id(data, doc)}</b>{html.escape(ident.removeprefix(doc_id(data, doc)))}</p>
+    <p class="iop-id"><b>{doc_id(data, doc)}</b>{html.escape(ident.removeprefix(doc_id(data, doc)))}</p>{designation_html}
   </div>
-  <div class="iop-status">{f'<p class="iop-mark">{html.escape(banner)}</p>' if banner else ''}<p><strong>{doc['status']}.</strong> {sentence}</p>{use}</div>{notice_html}
+  <div class="iop-status">{f'<p class="iop-mark">{html.escape(banner)}</p>' if banner else ''}<p><strong>{doc['status']}.</strong> {sentence}</p>{use}</div>
   <dl class="iop-meta">{rows_html}</dl>
-</header>{moved_json}
+</header>{notice_html}{moved_json}
 <div class="iop-front p-summary" data-fill-with="abstract"></div>
 <nav data-fill-with="table-of-contents" id="toc"></nav>
 <main id="content">
