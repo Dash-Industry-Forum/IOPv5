@@ -29,11 +29,12 @@ Status words: **done, tested** (implemented, and a test or check in CI fails if 
 | Titles of Parts 5 and 6 (PR-06, PR-23) | Publication | P-04 | Catalogue titles |
 | Repository protection: branch rule, administrator bypass, second reviewer (`safety.md`) | Process | P-11 | `release-site.yml` gate checks what the API shows |
 | Who approves and who deploys; which drafts may be public | Process | Architecture decisions 3 and 4 | `approvals.yaml` and `check_approvals.py` |
-| `rag/` paths in the visible text of Parts 4, 12 and 13 (PR-08) | Source change | Part streams | `assemble_site.py` stops their release |
 | Clause order of Parts 4 and 12, numbered "Open Issues" clauses of Parts 2, 3, 11 (PR-07, PR-09, PR-10) | Source change | Part streams, P-09 | — |
 | Licence notice of the libraries bundled in Mermaid's browser build | Legal | DASH-IF confirmation | MIT licence of Mermaid and the list in `publication/template/vendor/README.md` |
 | `release-site.yml` has never run (it runs only from `main`) | Process | Merge to `main` (approval) | `release_dry_run.py` rehearses it; `test_release_gate.py` tests its gate |
 | Old layout still built in CI (PR-16, PR-17) | Publication | P-08 | Retire it after P-03 and P-04 |
+
+Resolved in the Campaign 11 closure (branch `campaign11/content`, from dc8c258): `rag/` paths in Parts 4, 12 and 13 (PR-08). The built HTML of the three parts shows no `rag/` path (`assemble_site.py` `workspace_mentions`: 0 pages), and their sources (`specs/part04-*`, `specs/part12-*`, `specs/part13-*`, comments included) contain none. The provenance of the Part 4 migration (source document, chunk ids, editorial notes, image manifest) is in `docs/reconciliation/part04/provenance.md`. Pointers of Parts 4 and 13 to internal working notes (`docs/editor-candidate/...` logs and hand-offs, the image manifest) were replaced by neutral wording; paths to reference tools and to the data files of the Part 12 catalogue and the Part 13 inventory stay, because the parts describe them. Part 6 (published) still names `rag/reports/reconcile-part06-content-protection.md` twice in its source; that is a matter for its next version or its errata.
 
 Not blocking: PR-13 (reference keys differ between parts), PR-19 (code values may break inside a token in narrow columns), PR-11 (status of the companion, P-10).
 

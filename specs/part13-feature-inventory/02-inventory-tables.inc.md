@@ -342,7 +342,7 @@ CMAF is the assumed media format of IOP v5, but it is not mandatory everywhere. 
 
 # Cross-part inconsistencies # {#cross-part-inconsistencies}
 
-The review of commit `bc76d78` recorded 43 inconsistencies between parts, or between a part and the editor directions of 2026-12-24. At commit `34c82df`, 41 of the records are resolved by the revised parts and 10 records have an open inconsistency; "new" marks those found at `34c82df`. Parts 1 and 5 to 10 are published; their inconsistencies are errata or next-edition candidates. `docs/editor-candidate/handoff-p13.md` assigns each open one to a part.
+The review of commit `bc76d78` recorded 43 inconsistencies between parts, or between a part and the editor directions of 2026-12-24. At commit `34c82df`, 41 of the records are resolved by the revised parts and 10 records have an open inconsistency; "new" marks those found at `34c82df`. Parts 1 and 5 to 10 are published; their inconsistencies are errata or next-edition candidates. Each open one is resolved in the part that owns the feature.
 
 <table class="data" id="table-cross-part-inconsistencies">
   <caption>Open cross-part inconsistencies.</caption>

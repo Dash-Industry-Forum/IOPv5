@@ -1456,7 +1456,7 @@ def inc_text():
       f'the editor directions of 2026-12-24. At commit `{BASIS}`, {n_res} of the records are resolved by the revised '
       f'parts and {n_open} records have an open inconsistency; "new" marks those found at `{BASIS}`. Parts 1 and 5 to 10 '
       'are published; their inconsistencies are errata or next-edition candidates. '
-      '`docs/editor-candidate/handoff-p13.md` assigns each open one to a part.')
+      'Each open one is resolved in the part that owns the feature.')
     w('')
     w('<table class="data" id="table-cross-part-inconsistencies">')
     w('  <caption>Open cross-part inconsistencies.</caption>')

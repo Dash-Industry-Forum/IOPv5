@@ -98,6 +98,8 @@ The new `build.yml` steps, run by hand on the same commit: `tests/test_publicati
 
 **Part 4, 12, 13 owners:** visible `rag/` paths (PR-08) still stop their release.
 
+Update, Campaign 11 closure (`campaign11/content`, from dc8c258): PR-08 is resolved. At dc8c258 the built HTML of Parts 4, 12 and 13 already showed no `rag/` path; the last source mentions (a comment in Part 4 clause "Low-Latency Live Services" and the image manifest in `specs/part04-live-low-latency/Images/`) were moved to `docs/reconciliation/part04/provenance.md`. The rows above record the state of 4cc4d6a.
+
 **Coordinator:**
 - `build.yml` gets four steps (publication tests, anchors, independence, `check_pdf.py`) and one changed check (home page shows no `5.x.y-draft` of an unreleased draft). Run `tests/test_workflows.py` after merging with #130.
 - `parts.yaml` now holds `legal` and, per published version, `ipr` and `designation`; streams that edit `parts.yaml` (errata branches) must keep them.
