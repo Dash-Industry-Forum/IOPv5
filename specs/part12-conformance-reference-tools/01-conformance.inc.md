@@ -223,7 +223,7 @@ of the two applies, or that the change is in the agreed source itself (catalogue
 `revision_basis`). The class of a requirement changes only through the annotations of its
 inventory, never by editing a generated inventory. A statement that depends on an open
 register item is experimental even when an equal requirement of another part is agreed; for
-example `P12-4-XV-42` stays experimental while register item D-T-05 is open.
+example `P12-2-SEG-04`, which replaces `P12-4-XV-42`, stays experimental while register item D-T-05 is open.
 
 Sentences that a part marks as informative but that still carry keyword markup (27 sentences
 of Part 4, for example P4-R001) are experimental until the part removes the markup.
@@ -1065,7 +1065,7 @@ define new Part 4 requirements. The requirement identifiers are those of
     <tr>
       <td>MPD snapshot validity and content add/remove rules
       <td>Successive MPD updates add Segment references only to the last Period, do not remove references before the `EarliestRemovalPoint`, remove expired references and Periods, and update <code><b>MPD</b>@publishTime</code>. Checking updates needs a sequence of MPDs.
-      <td>P2-R117, P4-R033, P4-R039 to P4-R049
+      <td>P2-R117, P4-R039 to P4-R049, P4-R270, P4-R271
       <td>[=livesim2=] test streams should exercise MPD update cycles including content addition, expiry removal, and end-of-live signalling.
     <tr>
       <td>Segment-based MPD update signalling (<b>InbandEventStream</b>)
