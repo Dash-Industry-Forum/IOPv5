@@ -15,6 +15,8 @@ Starter and approver are two different people; GitHub enforces this with "Preven
 
 ## Once, before the first release
 
+The exact settings, as read on 2026-12-25, and the steps: [SETTINGS-CHECKLIST.md](SETTINGS-CHECKLIST.md). Legal and licence confirmations: [legal-and-licences.md](legal-and-licences.md).
+
 1. Environment `github-pages`, on the settings page (the organisation hides it from the API):
    - deployment branches: selected, `main` only;
    - "Allow administrators to bypass configured protection rules": off;
@@ -28,7 +30,7 @@ Starter and approver are two different people; GitHub enforces this with "Preven
 2. **Approvals.** For each selected document, add an entry to `publication/approvals.yaml` with the id from `python publication/tools/check_approvals.py --list`, the approver, the date and a link to the decision. The shared items `specs/_boilerplate` and `publication/parts.yaml` need entries too.
 3. **Check.** `python publication/tools/check_approvals.py` shows what the release contains. A published part without approval keeps only its PDF pages; a draft without approval is not shown.
 4. **Merge** the approvals into `main` through a pull request.
-5. **Run.** The starter starts the workflow on the head of `main`. The gate stops if the environment settings are wrong, if an approval is stale, or if nothing is approved.
+5. **Run.** The starter starts the workflow on the head of `main`. The gate stops if the environment settings are wrong or an approval is stale; the build stops if the deployed site does not match the newest rollback point (`check_deployed.py`, see [rollback](rollback.md)). With no approved document the release is PDF-only (the summary says so): each published version gets its folder with its PDF only, and its version page says "PDF only; no HTML edition".
 6. **Approve.** The approver reads the summary, downloads `checksums`, and approves the deployment.
 7. **Compare** the live site with `checksums`.
 8. **Rollback point.** Make `site-<date>` as described in [rollback](rollback.md). The release is finished when this exists.
