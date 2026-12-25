@@ -18,6 +18,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -289,6 +290,46 @@ class Archive(unittest.TestCase):
         with Catalogue(set_part7(status="Published")):
             with self.assertRaises(assemble_site.Immutable):
                 self.site("second", previous=first)
+
+
+class Tracked(unittest.TestCase):
+    """Everything the template reads must be in Git, or a clean checkout cannot build.
+
+    specs/_boilerplate/cover-notice.html once matched the ignore rule specs/**/*.html and was never
+    committed; the build passed only in the worktree that had the file.
+    """
+
+    REQUIRED = [template.BOILERPLATE / "ipr.inc.md", template.BOILERPLATE / "cover-notice.html",
+                template.TEMPLATE / "iop.css", template.TEMPLATE / "iop.js", template.TEMPLATE / template.LOGO,
+                template.VENDOR / template.MERMAID, template.VENDOR / "SHA256SUMS", template.PUBLICATION / "parts.yaml",
+                template.PUBLICATION / "anchors" / "moved.yaml"]
+
+    @staticmethod
+    def tracked(*folders: str) -> set[str]:
+        out = subprocess.run(["git", "ls-files", "--", *folders], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        return set(out.splitlines())
+
+    @unittest.skipUnless((ROOT / ".git").exists(), "needs a Git checkout")
+    def test_required_files_are_in_git(self):
+        names = self.tracked("specs/_boilerplate", "publication")
+        missing = [p.relative_to(ROOT).as_posix() for p in self.REQUIRED if p.relative_to(ROOT).as_posix() not in names]
+        self.assertEqual(missing, [], "required by the publication build but not in Git")
+
+    @unittest.skipUnless((ROOT / ".git").exists(), "needs a Git checkout")
+    def test_no_untracked_file_in_the_shared_folders(self):
+        """A file on disk in these folders that Git does not track would be missing from a clean checkout."""
+        names = self.tracked("specs/_boilerplate", "publication/template", "publication/anchors", "publication/parts.yaml")
+        on_disk = [p.relative_to(ROOT).as_posix() for folder in (template.BOILERPLATE, template.TEMPLATE, template.PUBLICATION / "anchors")
+                   for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+        self.assertEqual(sorted(set(on_disk) - names), [])
+
+    def test_anchor_baselines_are_in_git(self):
+        if not (ROOT / ".git").exists():
+            self.skipTest("needs a Git checkout")
+        names = self.tracked("publication/anchors")
+        for d in REAL["parts"]:
+            if "published" in d:
+                self.assertIn(f"publication/anchors/{d['folder']}.txt", names)
 
 
 class Separation(unittest.TestCase):

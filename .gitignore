@@ -50,6 +50,8 @@ build-tools/
 # --- Bikeshed / Metanorma build output ---
 dist/
 specs/**/*.html
+# Shared legal notice of the publication template (publication/tools/template.py), not build output.
+!specs/_boilerplate/cover-notice.html
 specs/**/_shared-*.inc.md
 
 # --- Extracted images from source DOCX (triage before committing) ---
