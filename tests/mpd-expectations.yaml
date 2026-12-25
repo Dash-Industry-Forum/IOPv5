@@ -308,7 +308,7 @@ validate_part2_core_cmaf_mpd.py:
     errors:
     - P2_TIME_VALUE_EXCEEDS_JS_MAX
   specs/part02-core-cmaf/examples/per-rule/timeline-with-duration.mpd:
-    warnings:
+    errors:
     - P2_TIMELINE_WITH_DURATION
   specs/part02-core-cmaf/examples/per-rule/unnecessary-segment-reference.mpd:
     errors:

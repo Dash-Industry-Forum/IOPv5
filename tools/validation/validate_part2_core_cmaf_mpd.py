@@ -68,7 +68,7 @@ REQUIREMENTS = {
     "P2_TIMELINE_GAP": ("P2-R198",),  # WARNING: a gap signalled between S elements (permitted)
     "P2_TIMELINE_OVERLAP": ("P2-R160",),
     "P2_GAP_FREE_VIOLATION": ("P2-R202", "P2-R203", "P2-R210"),
-    "P2_TIMELINE_WITH_DURATION": ("P2-R212",),  # experimental: interim rule of an open question
+    "P2_TIMELINE_WITH_DURATION": ("P2-R212",),
     "P2_TEMPLATE_NUMBER_AND_TIME": ("P2-R211",),  # experimental: interim rule of an open question
     "P2_S_N_PRESENT": ("P2-R142",),
     "P2_S_R_NEGATIVE_NOT_LAST": ("P2-R141",),
@@ -744,9 +744,8 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
                     f"{label}: simple addressing should use $Number$ rather than $Time$.")
             continue
         if chain.attr("SegmentTemplate", "duration") is not None:
-            add("WARNING", "P2_TIMELINE_WITH_DURATION",
-                f"{label}: SegmentTemplate@duration should not be present together with SegmentTimeline "
-                "(experimental check of an open question).")
+            add("ERROR", "P2_TIMELINE_WITH_DURATION",
+                f"{label}: SegmentTemplate@duration shall not be present together with SegmentTimeline.")
         if chain.attr("SegmentTemplate", "eptDelta") is not None:
             add("ERROR", "P2_EPTDELTA_WITH_TIMELINE", f"{label}: SegmentTemplate@eptDelta shall not be present with SegmentTimeline.")
         timeline = [tl for t in chain.first("SegmentTemplate") for tl in children(t, "SegmentTimeline")][-1]

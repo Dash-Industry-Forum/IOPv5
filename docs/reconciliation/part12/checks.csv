@@ -134,7 +134,7 @@ validate_part2_core_cmaf_mpd.py,P2_TIMELINE_GAP,WARNING,P12-2-MPD-77,1,editor-re
 validate_part2_core_cmaf_mpd.py,P2_TIMELINE_OVERLAP,ERROR,P12-2-MPD-54,2,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R160
 validate_part2_core_cmaf_mpd.py,P2_TIMELINE_PERIOD_NOT_COVERED,WARNING,P12-2-MPD-11,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R022
 validate_part2_core_cmaf_mpd.py,P2_TIMELINE_PERIOD_NOT_COVERED,WARNING,P12-2-MPD-77,1,editor-resolved,permission,permission,full,exact,observation,pass,requirement tests: P2-R198
-validate_part2_core_cmaf_mpd.py,P2_TIMELINE_WITH_DURATION,WARNING,P12-2-MPD-86,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P2-R212
+validate_part2_core_cmaf_mpd.py,P2_TIMELINE_WITH_DURATION,ERROR,P12-2-MPD-86,2,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R212
 validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_EXCEEDS_JS_MAX,ERROR,P12-2-MPD-42,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R134
 validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_MISSING,ERROR,P12-2-MPD-09,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R020
 validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_MISSING,ERROR,P12-2-XV-01,1,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P2-R039
