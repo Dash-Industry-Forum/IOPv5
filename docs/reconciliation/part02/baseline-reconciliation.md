@@ -24,10 +24,10 @@ below comes from an accepted proposal, from an editor direction, or from an edit
 | — by proposal PC-P2-05 (accepted, editor direction C) | 7 |
 | — by proposal PC-P2-06 (accepted, editor direction C) | 27 |
 | — by proposal PC-P2-08 (accepted, editor direction A) | 2 |
-| New records since the baseline | 79 |
-| — active, each from a proposal or an editor direction | 76 |
+| New records since the baseline | 80 |
+| — active, each from a proposal or an editor direction | 77 |
 | — retired again | 3 |
-| **Active requirements** (77 + 76) | **153** |
+| **Active requirements** (77 + 77) | **154** |
 | Retired identifiers now | 62 |
 
 The maturity report (`docs/reconciliation/maturity-parts-2-3-11-12-13.md`) counted 139 sentences in
@@ -53,7 +53,7 @@ extractor): P2-R134.
 | PC-P2-06 | P2-R077, P2-R078, P2-R079, P2-R080, P2-R081, P2-R082, P2-R083, P2-R084, P2-R085, P2-R086, P2-R087, P2-R088, P2-R089, P2-R090, P2-R091, P2-R092, P2-R093, P2-R094, P2-R095, P2-R096, P2-R097, P2-R098, P2-R099, P2-R100, P2-R101, P2-R102, P2-R103 | — |
 | PC-P2-07 | — | P2-R138, P2-R139, P2-R140, P2-R141, P2-R142, P2-R143, P2-R144, P2-R145 |
 | PC-P2-08 | P2-R003, P2-R054 | — |
-| Editor direction A | P2-R005, P2-R007, P2-R029, P2-R051, P2-R116 | P2-R161, P2-R162, P2-R163, P2-R164, P2-R192, P2-R193, P2-R205, P2-R213 |
+| Editor direction A | P2-R005, P2-R007, P2-R029, P2-R051, P2-R116 | P2-R161, P2-R162, P2-R163, P2-R164, P2-R192, P2-R193, P2-R205, P2-R213, P2-R216 |
 | Editor direction B | P2-R188 | P2-R184, P2-R185, P2-R186, P2-R187, P2-R189, P2-R190, P2-R191, P2-R194, P2-R195, P2-R209, P2-R211, P2-R212 |
 | Editor direction C | P2-R158 | P2-R197, P2-R198, P2-R199, P2-R200, P2-R201, P2-R202, P2-R203, P2-R204, P2-R210 |
 | Editor direction D | P2-R132 | P2-R166, P2-R167, P2-R168, P2-R169, P2-R170, P2-R171, P2-R172, P2-R173, P2-R174, P2-R206 |
@@ -297,3 +297,4 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R213 | active | ed | Editor direction A (2026-12-24), Part 13 exclusion profile-other-iso made testable for the MPEG-2 TS based profiles (ide |
 | P2-R214 | active | v43 | Editor direction E (2026-12-24), Part 13 coverage refresh (with R4-08): IOP v4.3 4.7.2 recommends a UTCTiming element wh |
 | P2-R215 | active | open | Editor direction F (2026-12-24), review fix R23-04: interim recommendation for the subset relation of @profiles recalled |
+| P2-R216 | active | v43 | IOP v4.3 6.2.6: the tile duration is in the timescale of @timescale "if present, otherwise in seconds", and the thumbnai |

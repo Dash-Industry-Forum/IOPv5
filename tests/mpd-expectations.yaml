@@ -335,12 +335,10 @@ validate_part2_core_cmaf_mpd.py:
   specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: {}
   specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: {}
   # Part 11 thumbnail examples: a Thumbnail Tile Representation needs no SegmentTemplate@initialization
-  # (P2 #cmaf-exceptions item 4, P11-R023). @codecs and @timescale of image Adaptation Sets are still
-  # required by this validator: open question OQ-19 (OPEN-QUESTIONS.md); change these entries with it.
-  specs/part11-additional-technologies/examples/valid-thumbnails.mpd:
-    errors:
-    - P2_CODECS_MISSING
-    - P2_TIMESCALE_MISSING
+  # (P2 #cmaf-exceptions item 4, P11-R023), and its @timescale and @codecs may be absent (P2
+  # #cmaf-exceptions item 4, IOP v4.3 6.2.6; OQ-21). In thumbnail-descriptor-partial.mpd the
+  # Representation without the descriptor is not a Thumbnail Tile Representation, so it is still checked.
+  specs/part11-additional-technologies/examples/valid-thumbnails.mpd: {}
   specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd:
     errors:
     - P2_CODECS_MISSING

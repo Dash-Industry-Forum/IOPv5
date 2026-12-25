@@ -229,7 +229,8 @@ THUMBNAIL_TILE_SCHEME = "http://dashif.org/guidelines/thumbnail_tile"
 def is_thumbnail_tile(adaptation_set: ET.Element, rep: ET.Element) -> bool:
     """A Representation of a Thumbnail Tile Adaptation Set (Part 11 #terms: @contentType image and the
     thumbnail_tile EssentialProperty). Its Segments are image files, not CMAF Segments (Part 2
-    #cmaf-exceptions item 4), and it has no Initialization Segment (Part 11 P11-R023)."""
+    #cmaf-exceptions item 4), it has no Initialization Segment (Part 11 P11-R023), and @timescale
+    and @codecs may be absent (Part 2 #cmaf-exceptions item 4, IOP v4.3 6.2.6)."""
     if adaptation_set.get("contentType") != "image":
         return False
     return any(d.get("schemeIdUri") == THUMBNAIL_TILE_SCHEME
@@ -648,7 +649,8 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
         for rep in reps:
             rep_label = f"{label}/Representation[@id='{rep.get('id', '?')}']"
             text = is_standalone_text(Chain(period, adaptation_set, rep), adaptation_set, rep)
-            if not rep.get("codecs") and not adaptation_set.get("codecs") and not text:
+            thumbnail = is_thumbnail_tile(adaptation_set, rep)  # @codecs may be absent (P2 #cmaf-exceptions item 4)
+            if not rep.get("codecs") and not adaptation_set.get("codecs") and not text and not thumbnail:
                 add("ERROR", "P2_CODECS_MISSING", f"{rep_label} shall provide codec signalling.")
             if not validate_positive_int(rep.get("bandwidth")):
                 add("ERROR", "P2_BANDWIDTH_INVALID", f"{rep_label}@bandwidth shall be a positive integer.")
@@ -678,7 +680,9 @@ def validate_mpd(path: Path) -> list[Finding]:  # noqa: C901
             continue
         element = "SegmentBase" if mode == "indexed" else "SegmentTemplate"
         timescale = chain.attr(element, "timescale")
-        if timescale is None:
+        if timescale is None and is_thumbnail_tile(adaptation_set, rep):
+            pass  # Segment duration in seconds (P2 #cmaf-exceptions item 4, IOP v4.3 6.2.6)
+        elif timescale is None:
             add("ERROR", "P2_TIMESCALE_MISSING", f"{label}: {element}@timescale shall be present.")
         elif not validate_positive_int(timescale):
             add("ERROR", "P2_SEGMENT_TIMESCALE_INVALID", f"{label}: {element}@timescale shall be a positive integer.")

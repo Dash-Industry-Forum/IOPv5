@@ -49,7 +49,7 @@ Home: features whose home is in the part. Mentioned: features with a clause of t
 | Part | Home | supported | constrained | excluded | not addressed | Mentioned | Requirements traced | Features with statements | Open (new) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | 4 | 1 | 2 | 1 | 0 | 36 | &mdash; | 0 | 2 (1) |
-| 2 | 61 | 10 | 41 | 10 | 0 | 43 | 153 | 70 | 3 (1) |
+| 2 | 61 | 10 | 41 | 10 | 0 | 44 | 154 | 71 | 3 (1) |
 | 3 | 4 | 2 | 2 | 0 | 0 | 45 | 26 | 12 | 1 (0) |
 | 4 | 32 | 4 | 25 | 1 | 2 | 58 | 254 | 59 | 2 (2) |
 | 5 | 10 | 1 | 7 | 1 | 1 | 53 | &mdash; | 12 | 1 (1) |
