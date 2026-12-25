@@ -161,6 +161,7 @@ recommendations:
     <span class=modal-keyword>shall</span> contain one. The <b>ServiceDescription</b> <span class=modal-keyword>should</span> be a child of the <b>MPD</b>
     element. `ServiceDescription@id` <span class=modal-keyword>shall</span> be present; the MPD schema of the 6th
     edition of [[!MPEGDASH]] requires it (in the 5th edition schema it is optional).
+    At each level, at most one <b>ServiceDescription</b> element without a <b>Scope</b> element <span class=modal-keyword>should</span> be present, and at most one with a given <b>Scope</b>.
 - One or several <b>Scope</b> elements <span class=modal-keyword>may</span> be present. The <b>Scope</b> element specifies
     the scope of the service description element. If present, the service
     description only targets DASH clients within the scope of this descriptor.
@@ -510,9 +511,7 @@ consuming legacy low-latency content are also provided.
         presentation time target and constraints of clause 10.20.4 of the DVB-DASH
         specification [[DVBDASH]].
     - A <b>ServiceDescription</b> whose <b>Scope</b> the client does not recognize is
-        ignored ([[#ll-so-requirements]]). Which <b>ServiceDescription</b> applies when
-        both the MPD and the current Period contain one is not specified in this
-        edition; a service that needs a defined behaviour uses the MPD level only.
+        ignored ([[#ll-so-requirements]]). A <b>ServiceDescription</b> that is a child of the <b>MPD</b> element applies to the whole Media Presentation, and one that is a child of a <b>Period</b> element applies to that Period only [[DVBDASH]] (clause 10.20.3); the precedence between the two levels is that of [[!MPEGDASH]] (clause to be verified). Deployed clients differ in how they resolve the two levels, so a service that needs a defined behaviour uses the MPD level only.
     - If the max latency is set, the service provider indicates the maximum
         presentation latency in milliseconds. This value indicates a content
         provider's desire for the content not to be presented if the latency exceeds

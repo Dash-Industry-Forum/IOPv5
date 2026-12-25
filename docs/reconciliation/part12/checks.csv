@@ -216,6 +216,7 @@ validate_part4_live_mpd.py,P4_LL_PRFT_WALL_CLOCK_TIME_MISSING,ERROR,P12-4-MPD-39
 validate_part4_live_mpd.py,P4_LL_SEGMENT_AVAILABILITY_PRESENT,ERROR,P12-4-MPD-45,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R106
 validate_part4_live_mpd.py,P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED,WARNING,P12-4-MPD-84,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R107
 validate_part4_live_mpd.py,P4_LL_SEGMENT_DURATION_TOO_LONG,ERROR,P12-4-MPD-46,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R107
+validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS,WARNING,P12-4-MPD-87,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R279
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ID_MISSING,ERROR,P12-4-MPD-83,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R275
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-20,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R075
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-72,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R249

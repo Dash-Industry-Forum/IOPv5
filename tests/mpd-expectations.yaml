@@ -596,6 +596,9 @@ validate_part4_live_mpd.py:
   specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration-above-half.mpd:
     warnings:
     - P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-ambiguous.mpd:
+    warnings:
+    - P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS
   specs/part04-live-low-latency/examples/per-rule/ll-service-description-id-missing.mpd:
     errors:
     - P4_LL_SERVICE_DESCRIPTION_ID_MISSING

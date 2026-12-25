@@ -81,6 +81,7 @@ REQUIREMENTS = {
     "P4_ADAPTATION_SET_ID_MISSING": ("P4-R191",),
     "P4_LL_SERVICE_DESCRIPTION_MISSING": ("P4-R075", "P4-R249"),
     "P4_LL_SERVICE_DESCRIPTION_ON_PERIOD": ("P4-R250",),
+    "P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS": ("P4-R279",),
     "P4_LL_SERVICE_DESCRIPTION_ID_MISSING": ("P4-R275",),
     "P4_LL_LATENCY_REFERENCE_UNKNOWN": ("P4-R251",),
     "P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION": ("P4-R094",),
@@ -508,6 +509,17 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
     elif not descriptions:
         findings.append(finding("WARNING", "P4_LL_SERVICE_DESCRIPTION_ON_PERIOD",
                                 "The ServiceDescription should be a child of the MPD element."))
+    for level, label in [(root, "MPD")] + [(p, f"Period[{i}]") for i, p in enumerate(periods, 1)]:
+        scopes: dict[tuple, int] = {}
+        for description in children(level, "ServiceDescription"):
+            key = tuple(sorted((s.get("schemeIdUri", ""), s.get("value", "")) for s in children(description, "Scope")))
+            scopes[key] = scopes.get(key, 0) + 1
+        for key, count in scopes.items():
+            if count > 1:
+                findings.append(finding("WARNING", "P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS",
+                                        f"{label}: {count} ServiceDescription elements "
+                                        + ("without a Scope element" if not key else "with the same Scope")
+                                        + "; at most one should be present (DVB-DASH 10.20.3: behaviour undefined)."))
     descriptions = descriptions + period_descriptions
     for description in descriptions:
         if description.get("id") is None:
