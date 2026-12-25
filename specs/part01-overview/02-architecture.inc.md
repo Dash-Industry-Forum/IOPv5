@@ -298,4 +298,5 @@ Note that all version 1 IOPs are also defined in version 2 and therefore referen
         <li>description of Part 9 in 5.4.9 no longer says “the present document”,
         <li>typing and grammar errors in 5.1, 5.3, 5.4.6, 5.4.8, 6 and Annex A
       </ul>
+    <tr><td>(candidate)<td>5.0.1-draft.2<td>As 5.0.1-draft.1. The editorial corrections are approved by the editor (Campaign 12). No text change
 </table>

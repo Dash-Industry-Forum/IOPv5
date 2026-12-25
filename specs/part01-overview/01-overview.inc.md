@@ -3,7 +3,7 @@
   Bikeshed edition of DASH-IF IOP-1 v5.0.0, published 2022-06-23:
   https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part1-v5.0.0.pdf
   The words, the clause order and the clause numbers are those of the published document.
-  Candidate 5.0.1-draft.1 corrects the editorial errata listed in
+  Candidate 5.0.1-draft.1 (unchanged in draft.2) corrects the editorial errata listed in
   docs/editor-candidate/c10/errata-part01-changes.md; the other known errors of the
   published text are kept, see docs/reconciliation/part01/defects.md.
   Clause numbers are generated. They match the published numbers in the build with the

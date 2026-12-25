@@ -23,3 +23,17 @@ Branch maintenance/part01-5.0.1-candidate, based on 87e50e9 (published-baseline 
 | E-P1-18 | 6, first paragraph | preposition | `as defined on clause 8 of ISO/IEC 23009-1` | `as defined in clause 8 of ISO/IEC 23009-1` | Preposition. The clause number is unchanged (not verified against ISO/IEC 23009-1 by this candidate). | Part 1 defect D31. |
 | E-P1-19 | 6, second list item | article/number | `- a client capability points that enable` | `- client capability points that enable` | Article with a plural noun. | Part 1 defect D31. |
 | E-P1-20 | Annex A, first paragraph | typing error | `from previous versions if DASH-IF IOP.` | `from previous versions of DASH-IF IOP.` | 'if' for 'of'. | Part 1 defect D32. The dangling reference to 'Extensions in A.2' (D3) is not changed here; see enhancements-part01.md. |
+
+## Campaign 12: editor confirmations (candidate 5.0.1-draft.2)
+
+The editor approved the editorial correction items of the five maintenance candidates (Campaign 12,
+Block C), subject to final fidelity and consistency verification. The 19 rows of 5.0.1-draft.1 are
+unchanged; Part 1 has no item-specific confirmation.
+
+Point for the editor (fidelity, not an erratum): like the web edition of 5.0.0, this candidate contains
+Annex Y (DASH-IF Registries) and Annex Z (Document Status), informative annexes that the published 5.0.0 PDF
+does not have (`docs/reconciliation/part01/differences.md`, rows 13 and 14). An editorial 5.0.1 would
+then publish new informative text. See the Campaign 12 fidelity report on the integration line.
+
+Metadata of 5.0.1-draft.2: Revision 5.0.1-draft.2 and catalogue status Working Draft on this branch, so the
+cover, title and running header of every page mark the build as a draft; Document Status line; change-history row.

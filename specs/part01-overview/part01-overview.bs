@@ -1,5 +1,5 @@
 <pre class=metadata>
-Revision: 5.0.0
+Revision: 5.0.1-draft.2
 Title: DASH-IF IOP v5 Part 1: Overview, Architecture and Interfaces
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5
@@ -11,7 +11,7 @@ Editor: Mike Dolan, Pearl TV, https://www.linkedin.com/in/michael-dolan-50872355
 Abstract: Overview of DASH-IF Interoperability Guidelines (IOP) v5: scope, the multi-part document structure, references, terms, symbols, abbreviations, and conformance/style conventions. Working draft authored in the IOPv5 workspace.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F27" target="_blank">Currently open Part 1 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+1%5D%3A+" target="_blank">File a new Part 1 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/27" target="_blank">Part 1 project</a>)
-!Document Status: <strong>Candidate 5.0.1-draft.1</strong> (editorial maintenance of the published version 5.0.0; not approved, not published).<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Candidate 5.0.1-draft.2</strong> (editorial maintenance of the published version 5.0.0; corrections approved by the editor, candidate subject to final verification; not published).<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Annex Z: Document Status</a> for versioning and workflow.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
 !Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1 Annex Z.5 Contributing and Reviewing</a>.
 !Key Words: Overview, Architecture, Interfaces
