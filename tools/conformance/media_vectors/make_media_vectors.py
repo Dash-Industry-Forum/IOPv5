@@ -917,7 +917,10 @@ def build_all(out: Path) -> dict[str, str]:
                        bandwidth_div=2 if vid == "th-bandwidth-low" else 1)
         body = (f'  <Period id="p0" start="PT0S">\n{video_as(tpl_number(VTS))}{audio_as(tpl_number(ATS))}{tas}  </Period>\n'
                 f'  {UTC}\n')
-        write(vid, mpd(static_live_attrs(), body, PROF_LIVE))
+        # generator revision 3: MPD@maxSegmentDuration covers the thumbnail Segments (one tile per tduration);
+        # revision 2 kept PT2.1S, which the tiles of 10 s and 20 s exceed (vector defect V-4)
+        msd = f'maxSegmentDuration="PT{max(r[4] for r in reps)}S"'
+        write(vid, mpd(static_live_attrs().replace('maxSegmentDuration="PT2.1S"', msd), body, PROF_LIVE))
 
     # ---------------- campaign 11: trick modes (Part 11 #trick-mode)
     tm = package(pkg / "tm", [(src["vt"], "video", "vt")], "live")
