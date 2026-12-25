@@ -47,8 +47,8 @@ corresponding parts.
 | OQ-13 | How does a low-latency client behave at a Period boundary? | latency per Period, shall; nothing more | DASH-IF IOP TF |
 | OQ-14 | Is the low-latency identifier registered, and should it drop `www.`? | identifier of r8 used | Part 1 editor, DASH-IF IOP TF |
 | OQ-15 | Do MPD Patch, CMCD, Content Steering and MPD Variable Substitution get IOP v5 text? | MPD Patch out of this edition | DASH-IF IOP TF |
-| OQ-16 | Where do `#t=` media fragments and restart belong (#77, #82)? | no text | DASH-IF IOP TF |
-| OQ-17 | Does Part 11 cover query and token mechanisms, and how are metadata tracks split with Part 10? | no text | Part 1 editor, DASH-IF IOP TF |
+| OQ-16 | Where do `#t=` media fragments and restart belong (#77, #82)? | Part 11 0.2: trick modes and restart settled (Part 11 `#trick-mode`, `#restart`); the reference point of `#t=` with `Period@start` remains open (Issue in Part 11 `#mpd-anchors`) | DASH-IF IOP TF |
+| OQ-17 | Does Part 11 cover query and token mechanisms, and how are metadata tracks split with Part 10? | Part 11 0.2: query and token mechanisms by reference (P11-R033); timed metadata tracks in Part 10; the Part 10 `@contentType="meta"` value is a separate technical erratum question | Part 1 editor, DASH-IF IOP TF |
 | OQ-18 | May a requirement that restates ISO/IEC 23009-1 be classed `agreed` without checking the ISO text? | classed agreed, check basis recorded | DASH-IF IOP TF |
 | OQ-21 | Do the Part 2 `@codecs` and `@timescale` rules apply to image (thumbnail) Adaptation Sets? | Part 11: `@timescale` may be absent; Part 2 validator still requires both | Part 2 and Part 11 editors |
 | OQ-22 | Part 2 coverage gaps from the Part 13 0.4 review (bitstream switching, `ExtendedBandwidth`, xlink, switching-set alignment) | no text | Part 2 editor, DASH-IF IOP TF |
