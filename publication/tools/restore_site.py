@@ -2,6 +2,7 @@
 
     python publication/tools/restore_site.py ARCHIVE NAME SITE
     python publication/tools/restore_site.py --pack FOLDER NAME ARCHIVE
+    python publication/tools/restore_site.py --latest
 
 ARCHIVE is a .tar.gz or .zip of the site. NAME is a list in publication/rollback/, for
 example site-2026-08-13. The files are unpacked into SITE only if the archive holds exactly
@@ -10,6 +11,11 @@ the files of the list, each with its checksum. Nothing is published here.
 --pack makes ARCHIVE from a saved copy in FOLDER, with exactly the names of the list. The
 site has folders that differ only in case (Images/, images/), which a Windows copy merges;
 packing by the list keeps them apart.
+
+--latest prints the name of the latest rollback point of an approved release, that is the
+newest list in publication/rollback/ other than the recovery archive, or nothing if there is
+none (before the first release). release-site.yml takes that site as the site deployed now:
+its version folders are carried over unchanged (assemble_site.py --previous).
 """
 from __future__ import annotations
 
@@ -21,13 +27,24 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 LISTS = Path(__file__).resolve().parents[1] / "rollback"
+NAME = re.compile(r"site-\d{4}-\d{2}-\d{2}")
+# The copy of the August 2026 preview (docs/publication/rollback.md, "Two kinds of rollback point").
+# It was not made by an approved release, has none of the version folders of the present site,
+# and is only a last resort; it is never the site that a release builds on.
+RECOVERY = "site-2026-08-13"
 
 
 def expected(name: str) -> dict[str, str]:
-    if not re.fullmatch(r"site-\d{4}-\d{2}-\d{2}", name) or not (LISTS / f"{name}.sha256").is_file():
+    if not NAME.fullmatch(name) or not (LISTS / f"{name}.sha256").is_file():
         raise SystemExit(f"No list named {name!r} in {LISTS}")
     pairs = (line.split(None, 1) for line in (LISTS / f"{name}.sha256").read_text(encoding="utf-8").splitlines() if line.strip())
     return {path.strip().lstrip("*").removeprefix("./"): digest for digest, path in pairs}
+
+
+def latest() -> str | None:
+    """The latest rollback point of an approved release: the newest list by its date, or None."""
+    names = sorted(p.stem for p in LISTS.glob("site-*.sha256") if NAME.fullmatch(p.stem) and p.stem != RECOVERY)
+    return names[-1] if names else None
 
 
 def members(archive: Path) -> dict[str, bytes]:
@@ -82,6 +99,9 @@ def pack(folder: Path, name: str, archive: Path) -> int:
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--latest"]:
+        print(latest() or "")
+        return 0
     if len(sys.argv) == 5 and sys.argv[1] == "--pack":
         return pack(Path(sys.argv[2]), sys.argv[3], Path(sys.argv[4]))
     if len(sys.argv) != 4:

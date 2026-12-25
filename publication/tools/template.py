@@ -284,6 +284,8 @@ def header(folder: str) -> str:
     css_class, sentence = STATUS[doc["status"]]
     ident = identity(data, doc, day)
     what = kind(doc)
+    if what == "release":
+        day = str(doc["published"]["date"])       # a release is dated by its publication, as its cover and PDF show
     banner = BANNER.get(what, "")
     title = html.escape(label(doc))
     shown = title if "number" not in doc else (

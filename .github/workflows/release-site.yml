@@ -14,6 +14,12 @@ name: Release the public site
 # can download and check the finished site and the list of released documents first.
 # A run cannot be repeated: start a new one.
 #
+# Published versions never change. Before it assembles the site, the build job takes the site as
+# deployed now: the latest rollback point of an approved release (restore_site.py --latest), from
+# the GitHub release of the same name, and only if the archive holds exactly the listed files with
+# their checksums. assemble_site.py --previous then copies every version folder of it unchanged, and
+# stops if this release would change one. The first release has no such rollback point.
+#
 # Rollback: with "restore" set to a list in publication/rollback/, the build job does not
 # build anything. It takes the archive of that earlier site from the GitHub release of the
 # same name, and goes on only if the archive holds exactly the listed files with their
@@ -130,16 +136,38 @@ jobs:
           python publication/tools/check_links.py
           python tests/run_mpd_tests.py
 
+      - name: Take the site as deployed now, only if every file matches its list
+        if: inputs.restore == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name=$(python publication/tools/restore_site.py --latest)
+          if [ -z "$name" ]; then
+            echo "No rollback point of an approved release: this is the first release, no version folders to keep."
+            { echo "### Site as deployed now"; echo "None: this is the first release"; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh release download "$name" --repo "$GITHUB_REPOSITORY" --pattern "$name.tar.gz" --dir previous-archive
+          python publication/tools/restore_site.py "previous-archive/$name.tar.gz" "$name" previous
+          { echo "### Site as deployed now"; echo "$name, $(find previous -type f | wc -l) files, every checksum matches its list"; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Build the complete site
         if: inputs.restore == ''
         run: |
+          set -euo pipefail
+          previous=()
+          if [ -n "$(python publication/tools/restore_site.py --latest)" ]; then
+            [ -d previous ] || { echo "::error::The site as deployed now was not taken; version folders would not be protected."; exit 1; }
+            previous=(--previous previous)
+          fi
           python publication/tools/build_all.py --template --only released.txt --out dist --die-on warning
           python publication/tools/check_anchors.py dist
           for part in $(python publication/tools/template.py | grep -Fx -f released.txt); do
             python publication/tools/make_pdf.py "dist/$part.html"
           done
           python publication/tools/fetch_published.py published
-          python publication/tools/assemble_site.py dist site --pdfs published --only released.txt
+          python publication/tools/assemble_site.py dist site --pdfs published --only released.txt "${previous[@]}"
           (cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum) > SHA256SUMS
 
       - name: Take the earlier site, only if every file matches its list

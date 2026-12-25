@@ -1,22 +1,31 @@
 """Rehearse a release on the local disk, as release-site.yml would make it. Nothing is published.
 
     python publication/tools/release_dry_run.py OUT --approve part07-video [--approve FOLDER ...]
-                                                [--pdfs FOLDER] [--no-pdf] [--previous SITE]
+                                                [--pdfs FOLDER] [--no-pdf] [--previous SITE | --releases DIR]
+                                                [--name site-YYYY-MM-DD]
 
 The named documents are treated as approved with their present content, together with the
 shared items (specs/_boilerplate, publication/parts.yaml); publication/approvals.yaml is not
 read or changed. Then, in OUT:
 
 1. released.txt from the same decision as check_approvals.py;
-2. dist/: the released documents built with the template, and their PDFs (unless --no-pdf);
+2. dist/: the released documents built with the template, their anchors checked against the
+   published versions (check_anchors.py), and their PDFs (unless --no-pdf);
 3. site/: the assembled site, with the published PDFs from FOLDER (each checked against its
    SHA-256 in parts.yaml) or, without --pdfs, with links to their present addresses. With
    --previous SITE (the site as deployed now, for example the site/ of an earlier rehearsal or
    the unpacked rollback point of the last release) every version folder of SITE is kept
-   unchanged, and the rehearsal stops if the release would change one (assemble_site.py);
+   unchanged, and the rehearsal stops if the release would change one (assemble_site.py).
+   --releases DIR does what release-site.yml does instead: it takes the latest rollback point
+   of an approved release (restore_site.py --latest) from DIR/<name>/<name>.tar.gz, which
+   stands in for the GitHub release of that name, unpacks it into OUT/previous/ only if every
+   file matches its list, and uses that as SITE. Without a rollback point (the first release)
+   there is no SITE;
 4. SHA256SUMS: the checksum list, as the run attaches it for the reviewer;
 5. a rollback point made from SHA256SUMS and the site, packed and unpacked again with
-   restore_site.py, as docs/publication/rollback.md describes after a release.
+   restore_site.py, as docs/publication/rollback.md describes after a release. With --name
+   it is called NAME and kept as OUT/NAME.tar.gz and OUT/NAME.sha256, the two files that
+   rollback.md adds after a release (list in publication/rollback/, archive in a GitHub release).
 
 Each PDF is checked against the page it was made from (check_pdf.py, inside make_pdf.py).
 The rehearsal fails if a document other than the approved ones is shown as a web edition,
@@ -90,7 +99,14 @@ def main() -> int:
     ap.add_argument("--pdfs", type=Path, help="folder with the published PDFs under their original names")
     ap.add_argument("--no-pdf", action="store_true", help="do not make PDFs of the released documents")
     ap.add_argument("--previous", type=Path, help="the site as deployed now; its version folders must not change")
+    ap.add_argument("--releases", type=Path, help="stands in for the GitHub releases: take the site as deployed now from "
+                                                  "DIR/<name>/<name>.tar.gz, as release-site.yml does")
+    ap.add_argument("--name", default="site-2099-12-31", help="name of the rollback point made at the end")
     args = ap.parse_args()
+    if args.previous and args.releases:
+        ap.error("--previous and --releases exclude each other")
+    if not restore_site.NAME.fullmatch(args.name):
+        ap.error(f"--name: not the name of a rollback point: {args.name}")
     out = args.out.resolve()
     if out.exists() and any(out.iterdir()):
         print(f"{out} is not empty. Choose a new folder.", file=sys.stderr)
@@ -118,15 +134,27 @@ def main() -> int:
     folders = released_file.read_text(encoding="utf-8").split()
     print("Released:", ", ".join(folders))
 
-    # 2. Build, as the release job does.
+    # 2. The site as deployed now, as the release job takes it.
+    previous = args.previous.resolve() if args.previous else None
+    if args.releases:
+        point = restore_site.latest()
+        if point is None:
+            print("No rollback point of an approved release: this is the first release, no version folders to keep.")
+        else:
+            run(str(TOOLS / "restore_site.py"), str((args.releases / point / f"{point}.tar.gz").resolve()), point, str(out / "previous"))
+            previous = out / "previous"
+            print(f"Site as deployed now: {point}")
+
+    # 4. Build, as the release job does.
     dist, site = out / "dist", out / "site"
     run(str(TOOLS / "build_all.py"), "--template", "--only", str(released_file), "--out", str(dist), "--die-on", "warning", "--jobs", "1")
+    run(str(TOOLS / "check_anchors.py"), str(dist))
     if not args.no_pdf:
         for folder in folders:
             if template.uses_template(folder):
                 run(str(TOOLS / "make_pdf.py"), str(dist / f"{folder}.html"))
 
-    # 3. The published PDFs must be the published files.
+    # 5. The published PDFs must be the published files.
     data = template.catalogue()
     docs = data["parts"] + data["companions"]
     if args.pdfs:
@@ -140,13 +168,13 @@ def main() -> int:
             return 1
     run(str(TOOLS / "assemble_site.py"), str(dist), str(site), "--only", str(released_file),
         *(["--pdfs", str(args.pdfs.resolve())] if args.pdfs else []),
-        *(["--previous", str(args.previous.resolve())] if args.previous else []))
+        *(["--previous", str(previous)] if previous else []))
 
-    # 4. Nothing unreleased on the site.
+    # 6. Nothing unreleased on the site.
     problems = []
     # A web edition is a page made from the template (it has the meta iop-identity), at draft/ or,
     # for a release, at its version folder. Version folders kept from --previous are not new.
-    kept = {p.relative_to(args.previous.resolve()).as_posix() for p in args.previous.resolve().glob("*/*")} if args.previous else set()
+    kept = {p.relative_to(previous).as_posix() for p in previous.glob("*/*")} if previous else set()
     shown = sorted(p.parent.relative_to(site).as_posix() for p in site.glob("*/*/index.html")
                    if 'name="iop-identity"' in p.read_text(encoding="utf-8") and p.parent.relative_to(site).as_posix() not in kept)
     expected = sorted(f"{template.address(template.document(f))}/{template.folder_name(template.document(f))}"
@@ -159,10 +187,10 @@ def main() -> int:
         print("The rehearsal failed:\n" + "\n".join(f"  {p}" for p in problems), file=sys.stderr)
         return 1
 
-    # 5. Checksums and a rollback point that gives back the same site.
+    # 7. Checksums and a rollback point that gives back the same site.
     sums = checksums(site)
     (out / "SHA256SUMS").write_text(sums, encoding="utf-8", newline="\n")
-    name = "site-2099-12-31"                              # a name of the right form that no real rollback point has
+    name = args.name                                      # by default a name of the right form that no real rollback point has
     with tempfile.TemporaryDirectory() as lists:
         (Path(lists) / f"{name}.sha256").write_text(sums, encoding="utf-8", newline="\n")
         restore_site.LISTS = Path(lists)
@@ -181,6 +209,7 @@ def main() -> int:
     if checksums(back) != sums:
         print("The unpacked rollback point differs from the site.", file=sys.stderr)
         return 1
+    (out / f"{name}.sha256").write_text(sums, encoding="utf-8", newline="\n")
     print(f"Dry run passed: {len(folders)} document(s) released, {sums.count(chr(10))} files, "
           f"rollback point {archive.name} restores the same files. Nothing was published.")
     return 0

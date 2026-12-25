@@ -67,7 +67,7 @@ Base: `https://dashif.org/IOPv5/`. This is the GitHub Pages address of this repo
 - Published PDFs are stored at the versioned address. Two of them (Parts 6 and 7) exist today only as GitHub issue attachments, which is not a dependable home.
 - `https://dashif.org/guidelines/iop-v5/` remains the page on the DASH-IF website and links to the addresses above.
 - The canonical address of a draft page is `/IOPv5/part-7/draft/`. The PDF of a draft lies next to it, `/IOPv5/part-7/draft/part07-video.pdf`; it is replaced with the draft.
-- Links from a PDF to another part go to `/IOPv5/part-N/#clause`. That address never changes, and it forwards with the `#clause` to the current web edition.
+- Links from a PDF to another part go to `/IOPv5/part-N/#clause`. That address never changes, and it forwards with the `#clause` to the current web edition. The web edition of a release links the same way, because its version folder never changes while the `draft/` folders of other parts come and go; drafts and unconfirmed web editions link to the present web edition of the other part. `/IOPv5/part-N/` exists for every document, also for a draft that is not released (it then leads to the row of the part on the home page).
 - The base address is written once, as `site` in `publication/parts.yaml`. Everything else (canonical addresses, links in PDFs, version pages) is derived from it. `tests/test_publication.py` checks the value and the derived part addresses; the campaign 11 build was searched for any other base (`docs/editor-candidate/c11/publication-report.md`).
 - `https://dashif.org/guidelines/iop-v5/` (the `website` value) is the DASH-IF website page about IOP v5, not a base of this site. It is named only in the home page footer.
 
@@ -81,7 +81,7 @@ Each published version of a part has one folder, `/IOPv5/part-N/<version>/`, and
 - Pages of a version name no later version; `latest.js` does. So a new release never has to touch an old folder.
 - `tests/test_publication.py` (class `Archive`) tests all four refusals and that an unchanged release keeps the archive byte for byte.
 
-The first release has no earlier version folders of this site, so `--previous` is needed from the second release on. `release-site.yml` does not pass it yet: it must first download the latest rollback point (see [PUBLICATION-READINESS.md](PUBLICATION-READINESS.md), item 6).
+The first release has no earlier version folders of this site, so `--previous` is needed from the second release on. `release-site.yml` passes it: before it assembles the site, it takes the latest rollback point of an approved release (`restore_site.py --latest`; the recovery archive of 2026-08-13 is never used for this), downloads its archive from the GitHub release of the same name, and goes on only if the archive holds exactly the listed files with their checksums. With no such rollback point (the first release) it builds without `--previous` (see [PUBLICATION-READINESS.md](PUBLICATION-READINESS.md), item 6, and the [release simulation](../editor-candidate/c11/release-simulation-report.md)).
 
 The published PDFs keep their present addresses too (`dash-industry-forum.github.io/docs/IOP-Guidelines/…`, GitHub attachments). They are not moved or deleted; the version folders hold copies checked against the SHA-256 in `parts.yaml`, and the pages link to the copies.
 
