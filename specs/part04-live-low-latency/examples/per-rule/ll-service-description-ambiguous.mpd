@@ -7,7 +7,7 @@
     <Latency target="3500" min="2500" max="6000"/>
     <PlaybackRate min="0.96" max="1.04"/>
   </ServiceDescription>
-  <ServiceDescription id="sd-second">
+  <ServiceDescription id="1">
     <Latency target="13500" min="2500" max="6000"/>
     <PlaybackRate min="0.96" max="1.04"/>
   </ServiceDescription>
