@@ -88,14 +88,7 @@ Parts of the MPD structure that are not relevant for this chapter have been omit
 
 # XML Schema for DASH-IF MPD extensions # {#CPS-schema}
 
-Issue: This section is under reconciliation against published IOP v5.1.0 Part 6
-clause 5, "DASH-IF XML schema". The published clause defines the `Laurl`,
-`Authzurl`, and `Certurl` elements under the <b>ContentProtection</b> descriptor for
-license acquisition, authorization-server discovery, and certificate acquisition.
-The current source preserved `laurl` and `authzurl` schema elements but did not
-explicitly preserve the published certificate-acquisition element or the
-published explanatory subclauses. See
-`rag/reports/reconcile-part06-content-protection.md` for the clause crosswalk.
+<!-- Reconciliation note N-4 resolved in Part 6 candidate 5.1.1-draft.1; disposition in docs/editor-candidate/c10/part06-reconciliation-notes.md. This file is not included in the build. -->
 
 The namespace for the DASH-IF MPD extensions is `https://dashif.org/`. This document refers to this namespace using the `dashif` prefix. The XML schema of the extensions is:
 
@@ -123,11 +116,7 @@ The namespace for the DASH-IF MPD extensions is `https://dashif.org/`. This docu
 </xs:schema>
 ```
 
-Issue: Published IOP v5.1.0 Part 6 prose refers to `Laurl`, `Authzurl`, and
-`Certurl`, while the current Bikeshed source and examples use lowercase
-`dashif:laurl`, `dashif:authzurl`, and `dashif:certurl` element names. XML
-element names are case-sensitive; confirm the intended canonical casing before
-marking this section as fully reconciled.
+<!-- Reconciliation note N-5 resolved in Part 6 candidate 5.1.1-draft.1; disposition in docs/editor-candidate/c10/part06-reconciliation-notes.md. This file is not included in the build. -->
 
 The `dashif:laurl` element identifies a license acquisition URL associated with
 the containing <b>ContentProtection</b> descriptor. The optional `@licenseType`

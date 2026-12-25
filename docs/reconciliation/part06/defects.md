@@ -17,4 +17,4 @@ The text keeps these errors. They were found during the comparison; this is not 
 | 11 | 10, example | The start tag `<ContentProtection … value="DRMNAME version"` has no closing `>`; the XML is not well-formed | Add `>` |
 | 12 | 11.2 | "contraints" | "constraints" |
 | 13 | 11.7 | "from the the `KID`" | "from the" |
-| 14 | Annex B | The date of 5.1.0 is 2025-12-08. `publication/parts.yaml` has 2025-12-09 | Editor |
+| 14 | Annex B | The date of 5.1.0 is 2025-12-08. `publication/parts.yaml` has 2025-12-09 | Editor: 2025-12-08 confirmed (Campaign 12); catalogue corrected in candidate 5.1.1-draft.2 (E-P6-22) |
