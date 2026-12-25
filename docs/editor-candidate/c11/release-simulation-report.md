@@ -10,7 +10,7 @@ Branch `campaign11/release-archive`, from integration head dc8c258. Nothing was 
 | 8ceafe6 | **Defect found by the simulation:** a release (status `Published`) showed the publication date on its cover but gave the date of the last source change as `iop-date`; `check_pdf.py` refused every such PDF, so the first release of a confirmed web edition would have stopped in the release job. The date of a release is now its publication date. Test added |
 | f5bcabc | **Defect found by the simulation:** the version folder of a release held two PDFs, the approved one (checksum in `parts.yaml`) and a print made by the release job (other build date and commit), and the page linked to the unapproved print. Now the folder holds the published PDF only and the page links to it. Test added |
 | 6f93e3f | **Defect found by the simulation:** the web edition in a version folder linked to other parts at `../../part-N/draft/`. When a draft was withdrawn (or a part got its first release at a version folder) these links broke, and since the folder may not change, every later release was refused. Release pages now link to `/part-N/#clause`, as the PDFs do; every document keeps `/part-N/` (an unreleased draft forwards to its row on the home page); the link check follows forwarding pages for `#clause` links. Tests added |
-| (this commit) | Documentation: `PUBLICATION-READINESS.md` (item 6, open items, steps 11 and 13), `architecture.md` (version archives, stable links), `rollback.md`, `release-checklist.md` (rehearsal with `--releases`; runbook step 2 order; "confirmation only" variant), new `FIRST-RELEASE-SEQUENCE.md`, this report |
+| 70732fa and the following commit | Documentation: `PUBLICATION-READINESS.md` (item 6, open items, steps 11 and 13), `architecture.md` (version archives, stable links), `rollback.md`, `release-checklist.md` (rehearsal with `--releases`; runbook step 2 order; "confirmation only" variant), new `FIRST-RELEASE-SEQUENCE.md`, this report |
 
 ## 2. How the simulation was run
 
@@ -140,7 +140,9 @@ Pages to look at: `/IOPv5/` (landing page), `/IOPv5/part-7/versions/` (version h
 
 ## 7. Gate and test results
 
-See the hand-back of this stream; the final results are recorded in section 8.
+- `gates.sh` (15 gates mirroring `build.yml`) on the head of this branch: all 15 rc=0.
+- In a fresh throwaway worktree of the head (removed afterwards): `tests/test_publication.py` (40 tests), `tests/test_workflows.py`, `tests/test_release_gate.py` (21 tests, 4 skipped), `tests/test_restore.py`, `tests/test_redirects.py`, `tests/test_feature_inventory.py`; template build of all 13 documents, `check_anchors.py`, `check_independence.py`, the PDFs of all 13 documents with `check_pdf.py`, the preview site (78 pages, 0 broken links), the one-part release of `build.yml` (only `part-7/draft`), and `release_dry_run.py` for Parts 7 and 2: all passed.
+- Skipped: the 4 gate tests of `test_release_gate.py` (class `Gate`) need `jq`, which is not installed on this machine (bash is, from Git for Windows); CI runs them. The new tests of the step that takes the deployed site need bash only and ran.
 
 ## 8. Not done
 
