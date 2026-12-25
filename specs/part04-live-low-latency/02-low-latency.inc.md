@@ -279,16 +279,18 @@ A <b>ProducerReferenceTime</b> element and a `prft` box describe the same time
 mapping when the `prft` box is carried in a Segment of a Representation to which
 the element applies, the `reference_track_ID` of the box is the track of that
 Representation, and the `flags` of the box correspond to `@type`. The
-correspondence used in this edition is taken from implementations, not from the
-text of [[ISOBMFF]] or [[MPEGDASH]], which was not checked: `flags` equal to 0
-or 1 for `encoder` (FFmpeg and GPAC write 0 for the encoder input time; the
-mp4ff library defines 1 as the encoder output time) and `flags` equal to 24 for
-`captured` (the value FFmpeg writes by default for the capture time).
+correspondence is that of [[DASHIF-LL-R8]] (clauses 9.X.6.2.3 and 9.X.6.3.2):
+`flags` equal to 0, the time at which the sample was input to the encoder, for
+`encoder`, and `flags` equal to 24 (the flag values 8 and 16 both set), the
+capture time, for `captured`. The definition of the flag values in [[ISOBMFF]]
+was not checked. Other `flags` values, for example 1, 2 and 4, which
+implementations define or write for the encoder output time and for the times at
+which the movie fragment is finalized or written, correspond to neither `encoder`
+nor `captured`. No `flags` value is specified for `application`.
 
-Issue: The ISO/IEC 14496-12 meaning of the `prft` `flags` values, and therefore
-which values correspond to `@type` `encoder` and `captured`, is not confirmed.
-Conformance checks accept 0 and 1 for `encoder` and 24 for `captured` and report
-other combinations for information only.
+Issue: Whether ISO/IEC 14496-12 and ISO/IEC 23009-1 define a correspondence between `prft`
+`flags` and `@type`, in particular for `application`, is not confirmed. Conformance checks
+accept 0 for `encoder` and 24 for `captured`, and report other values for information only.
 
 The offsets of an element and of a `prft` box, the criterion for the same mapping
 (within the duration of one sample), the requirement that both describe the same

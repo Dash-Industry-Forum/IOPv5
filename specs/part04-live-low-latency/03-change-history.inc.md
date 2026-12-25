@@ -40,4 +40,8 @@
       <td>0.7.1
       <td>Editorial (structure)
       <td>Clause 2 lists the normative and informative references cited in this part; the one-sentence clause "Live Services" before the change history removed, so that the live services are clause 4; Change History moved to the end; paths of the authoring workspace removed from the visible text; in the live-to-VoD content offering, a sentence states the <code><b>Period</b>@start</code> values that follow from the Period durations when <code><b>Period</b>@start</code> is used (campaign 11, T-28). No requirement changed.
+    <tr>
+      <td>0.7.1 (campaign 11)
+      <td>2026-12-25
+      <td>Recommendations of the campaign 11 editor review package (<code>docs/editor-candidate/c11/EDITOR-REVIEW-PACKAGE.md</code>, category 2), to apply on the editor's acceptance; the revision number changes when the candidate goes to WG review: the <code>prft</code> <code>flags</code> correspond to <code>@type</code> as in r8 (0 for <code>encoder</code>, 24 for <code>captured</code>); 1 no longer counts as <code>encoder</code>; the Issue is narrowed to <code>application</code> (OQ-07).<!-- c11-end -->
 </table>
