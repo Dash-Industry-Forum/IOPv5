@@ -2,7 +2,9 @@
   Part 5: Ad Insertion in DASH.
   Bikeshed edition of DASH-IF IOP-5 v5.0.0, published 2021-11:
   https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part5-v5.0.0.pdf
-  The text follows the published document word for word, including its errors.
+  The text follows the published document word for word, including its errors,
+  except the editorial errata corrected by candidate 5.0.1-draft.1 (unchanged in 5.0.1-draft.2)
+  (docs/editor-candidate/c10/errata-part05-changes.md).
   Differences, defects and proposals: docs/reconciliation/part05/.
   Figures: the original drawings from the PDF, in images/.
 -->
@@ -52,11 +54,11 @@ The following referenced documents are necessary for the application of the pres
 5. ISO/IEC 23000-19, "Information technology — Multimedia application format (MPEG-A) — Part 19: Common media application format (CMAF) for segmented media" [[!MPEGCMAF]]
 6. "DASH-IF Live Media Ingest Protocol", [https://dashif-documents.azurewebsites.net/Ingest/master/DASH-IF-Ingest.html](https://dashif-documents.azurewebsites.net/Ingest/master/DASH-IF-Ingest.html) [[!DASHIF-INGEST]]
 7. CTA-5003, "Web Application Video Ecosystem – Device Playback Capabilities" [[!CTA5003]]
-8. SMPTE RP 2079-2013, "Digital Object Identifier (DOI) Name and Entertainment ID Registry (EIDR) Identifier Representations", Society of Motion Picture and Technology Engineers [[!SMPTE-RP2079]]
-9. EIDR ID Format – IEDR: ID Format, v1.2, March 2014, [http://eidr.org/documents/EIDR_ID_Format_v1.2.pdf](http://eidr.org/documents/EIDR_ID_Format_v1.2.pdf) [[!EIDR-FORMAT]]
+8. SMPTE RP 2079-2013, "Digital Object Identifier (DOI) Name and Entertainment ID Registry (EIDR) Identifier Representations", Society of Motion Picture and Television Engineers [[!SMPTE-RP2079]]
+9. EIDR ID Format – EIDR: ID Format, v1.2, March 2014, [http://eidr.org/documents/EIDR_ID_Format_v1.2.pdf](http://eidr.org/documents/EIDR_ID_Format_v1.2.pdf) [[!EIDR-FORMAT]]
 10. ANSI/SCTE 214-1, "MPEG DASH for IP-Based Cable Services, Part 1: MPD Constraints and Extensions" [[!SCTE214-1]]
 11. ANSI/SCTE 214-3, "MPEG DASH for IP-Based Cable Services, Part 3: DASH/FF Profile" [[!SCTE214-3]]
-12. ANST/SCTE 130-3 2013, "Digital Program Insertion-Advertising Systems Interface Part 3" [[!SCTE130-3]]
+12. ANSI/SCTE 130-3 2013, "Digital Program Insertion-Advertising Systems Interface Part 3" [[!SCTE130-3]]
 13. SMPTE RP 2092-1-2015, "Advertising Digital Identifier (AD-ID<sup>®</sup>) Representations", Society of Motion Picture and Television Engineers [[!SMPTE-RP2092-1]]
 
 ## Informative references ## {#informative-references}
@@ -68,7 +70,7 @@ NOTE: While any hyperlinks included in this clause were valid at the time of pub
 The following referenced documents are not necessary for the application of the present document, but they assist the user with regard to a particular subject area.
 
 1. CableLabs Video-On-Demand Content Specification, Version 1.1, available at [https://specification-search.cablelabs.com/cablelabs-video-on-demand-content-specification-version-1-1](https://specification-search.cablelabs.com/cablelabs-video-on-demand-content-specification-version-1-1) [[CABLELABS-VOD]]
-2. ISO/IEC 1318-1, MPEG-2 Part 1, Systems [[MPEG2-SYSTEMS]]
+2. ISO/IEC 13818-1, MPEG-2 Part 1, Systems [[MPEG2-SYSTEMS]]
 3. Reliable Internet Stream Transport (RIST), TR-06-1, October 17, 2018, available at [https://www.videoservicesforum.org/download/technical_recommendations/VSF_TR-06-1_2018_10_17.pdf](https://www.videoservicesforum.org/download/technical_recommendations/VSF_TR-06-1_2018_10_17.pdf) [[RIST]]
 4. W3C Media Source Extensions, available at [https://www.w3.org/TR/media-source/](https://www.w3.org/TR/media-source/) [[MSE]]
 5. W3C Encrypted Media Extensions, available at [https://www.w3.org/TR/encrypted-media/](https://www.w3.org/TR/encrypted-media/) [[EME]]
@@ -229,7 +231,7 @@ For the purposes of the present document, the following abbreviations apply:
 :: Server-Guided Ad Insertion
 
 : <dfn export>SMPTE</dfn>
-:: Society of Motion Picture and Technology Engineers
+:: Society of Motion Picture and Television Engineers
 
 : <dfn export>SSAI</dfn>
 :: Server-Side Ad Insertion
@@ -348,7 +350,7 @@ In <a href="#tab-interfaces">Table 1</a> the interfaces defined are detailed wit
   <caption>Interfaces identified in the ad insertion architecture, example instantiations and references within the document</caption>
   <thead><tr><th>Interface<th>Function<th>Example Instantiations<th>Reference
   <tbody>
-    <tr><td>IF-0<td>ABR Stream Source<td>MPEG-2 TS, RIST<td>[[#ad-if0-abr-stream-source]]<b>Error! Reference source not found.</b>
+    <tr><td>IF-0<td>ABR Stream Source<td>MPEG-2 TS, RIST<td>[[#ad-if0-abr-stream-source]]
     <tr><td>IF-1a<td>Packager Ingest Media<td>DASH Ingest interface 1, azure smooth ingest, CMAF<td>[[#ad-if1-packager-ingest]]
     <tr><td>IF-1b<td>Packager Ingest Metadata<td>DASH Ingest interface 1 metadata, azure smooth ingest metadata<td>[[#ad-if1-packager-ingest]]
     <tr><td>IF-1c<td>Configuration Parameters<td>See for example DASH-IF IOP v4.3 and LL-DASH extensions<td>[[#ad-if1-packager-ingest]]
@@ -383,9 +385,9 @@ For any instantiation, it is usually beneficial for the media input to contain d
 
 ### Live Workflow Descriptive Metadata ### {#ad-if0-live-metadata}
 
-In a Live workflow, the descriptive metadata <span class=modal-keyword>may</span> consist of program, segmentation, and splicing information, we will refer to this information as <i>broadcast events</i>. Examples of what <i>broadcast events</i> signal are program start/end, chapter start/end, interstitial, distributor start/end, provider break start/end, content identification, and many others. SCTE-35 [[!SCTE35]] and/or SCTE-104 [[!SCTE104]] are examples of standards used to insert such broadcast events aligned with the media presentation in IF-0. In Figure 3, we show a segmentation of a live input based on SCTE-104/35.
+In a Live workflow, the descriptive metadata <span class=modal-keyword>may</span> consist of program, segmentation, and splicing information, we will refer to this information as <i>broadcast events</i>. Examples of what <i>broadcast events</i> signal are program start/end, chapter start/end, interstitial, distributor start/end, provider break start/end, content identification, and many others. SCTE-35 [[!SCTE35]] and/or SCTE-104 [[!SCTE104]] are examples of standards used to insert such broadcast events aligned with the media presentation in IF-0. In <a href="#fig-segmented-live-broadcast">Figure 2</a>, we show a segmentation of a live input based on SCTE-104/35.
 
-Figure 3 shows a live broadcast with segmented broadcast information based on broadcast events. In this case broadcast events are used to segment and can optionally be used to signal ad breaks. Nevertheless, more information is carried about the broadcast streams. The placement opportunities are shown in green. For more information relating to the commands supported we refer to SCTE-35 [[!SCTE35]].
+<a href="#fig-segmented-live-broadcast">Figure 2</a> shows a live broadcast with segmented broadcast information based on broadcast events. In this case broadcast events are used to segment and can optionally be used to signal ad breaks. Nevertheless, more information is carried about the broadcast streams. The placement opportunities are shown in green. For more information relating to the commands supported we refer to SCTE-35 [[!SCTE35]].
 
 <figure id="fig-segmented-live-broadcast">
   <img src="images/part05-figure2.png" width="630" height="773" style="max-width:100%;height:auto" alt="Time chart with the times t1 to t12 from top to bottom and one column for each kind of event: program, chapter, break, three placement columns, and advertisement. The program (1/1) runs from t1 to t12. Chapter 1/3 runs from t1 to t2, chapter 2/3 from t6 to t7 and chapter 3/3 from t11 to t12. Break 1/2 runs from t2 to t6 and break 2/2 from t7 to t11. In break 1/2, a provider placement opportunity (PPO, 1/4) runs from t3 to t6 and distributor placement opportunities (DPO) run from t3 to t4 (2/4), t3 to t5 (3/4) and t4 to t6 (4/4). In break 2/2, a PPO runs from t7 to t8 (1/5), DPOs from t8 to t9 (2/5) and t8 to t11 (3/5), a PPO from t9 to t11 (4/5), and a DPO from t9 to t10 (5/5). In each break, four advertisements 1/4 to 4/4 follow each other, one per time interval. Blue labels show segment_num/segments_expected and orange labels show sub_segment_num/sub_segments_expected.">
@@ -409,7 +411,7 @@ Media provided in mezzanine or ingest is assumed to have a continuous media time
 
 ## IF-1: Packager Ingest ## {#ad-if1-packager-ingest}
 
-The ABR encoder provides encoded variants of the media input and prepares CMAF conforming headers, chunks and fragments as defined in ISO/IEC 23000-19 [[!MPEGCMAF]], organized in CMAF structures such as CMAF Tracks and Switching Sets. The content <span class=modal-keyword>may</span> also be provided together with an MPD that follows the DASH Core Profile for CMAF content as defined in ISO/IEC 23001-9 [[!MPEGDASH]]. This reflects what is documented with IF-1a in <a href="#fig-ad-insertion-architecture">Figure 1</a>.
+The ABR encoder provides encoded variants of the media input and prepares CMAF conforming headers, chunks and fragments as defined in ISO/IEC 23000-19 [[!MPEGCMAF]], organized in CMAF structures such as CMAF Tracks and Switching Sets. The content <span class=modal-keyword>may</span> also be provided together with an MPD that follows the DASH Core Profile for CMAF content as defined in ISO/IEC 23009-1 [[!MPEGDASH]]. This reflects what is documented with IF-1a in <a href="#fig-ad-insertion-architecture">Figure 1</a>.
 
 Those CMAF prepared content is assumed to be properly annotated through metadata. The metadata carries information that can be used by the DASH packager for specific information. This reflects what is documented with IF-1a in <a href="#fig-ad-insertion-architecture">Figure 1</a>. A recommended protocol for the combination of the two, IF-1a and IF-1b interface, is the DASH-IF Ingest Spec [[!DASHIF-INGEST]] (CMAF ingest interface).
 
@@ -530,7 +532,7 @@ The initial MPD is generated as follows:
       <li>For every CMAF Switching Set that is known to be offered on a continuous basis, the <code>@inAllPeriods</code> of the Initialization Set is set to <code>true</code> or the attributed is omitted. This is typically the case for a live content that a main audio and video CMAF switching set is provided in a continuous basis.
     </ul>
   <li>The <code><b>MPD</b>@availabilityStartTime</code> is set to an arbitrary value, for example to 01/01/1970.
-  <li>The <code>@mininumUpdatePeriod</code> is set sufficiently small such that DASH clients and MPD proxies do not miss Periods created for announced splice points taking into account the minimum splice point advance notice time.
+  <li>The <code>@minimumUpdatePeriod</code> is set sufficiently small such that DASH clients and MPD proxies do not miss Periods created for announced splice points taking into account the minimum splice point advance notice time.
   <li>For each Period, a unique ID for the main content <span class=modal-keyword>should</span> be carried in an <code><b>AssetIdentifier</b></code> descriptor. Examples for identification schemes are as follows:
     <ul>
       <li>An EIDR identification scheme, defined by SMPTE RP 2079-2013 [[!SMPTE-RP2079]], is signalled by setting:
@@ -656,7 +658,7 @@ SCTE-35 describes a set of command messages that can be utilized to describe ad 
 
 The SCTE 214-1 [[!SCTE214-1]] / 214-3 [[!SCTE214-3]] specification defines a set of event schemes for carrying SCTE-35. The appropriate event scheme to use depends on the utilized DASH mechanism, DASH MPD Events <span class=modal-keyword>may</span> use either <code>urn:scte:scte35:2013:xml</code> or <code>urn:scte:scte35:2014:xml+bin</code>.
 
-An example of carrying SCTE-35 with MPD Events using the <code>urn:scte:scte35:2014:xml+bin</code> scheme is shown in Table 2. The timing described within the SCTE-35 payload provide the <code><b>Event</b></code> properties <code>@id</code>, <code>@presentationTime</code>, and <code>@duration</code> properties. The id <span class=modal-keyword>may</span> be used to filter out duplicate events. In this example the payload is encoded using Base64 enclosed in the <code><b>Binary</b></code> element per SCTE 35.
+An example of carrying SCTE-35 with MPD Events using the <code>urn:scte:scte35:2014:xml+bin</code> scheme is shown in <a href="#tab-scte35-example">Table 3</a>. The timing described within the SCTE-35 payload provide the <code><b>Event</b></code> properties <code>@id</code>, <code>@presentationTime</code>, and <code>@duration</code> properties. The id <span class=modal-keyword>may</span> be used to filter out duplicate events. In this example the payload is encoded using Base64 enclosed in the <code><b>Binary</b></code> element per SCTE 35.
 
 For signalling opportunity metadata, it is common place to use a SCTE-35 <code>time_signal()</code> splice command that carries a <code>segmentation_descriptor()</code> splice descriptor. Alternatively the legacy <code>splice_insert()</code> command <span class=modal-keyword>may</span> be used. In this case the Event duration equals the break duration in the splice, which is the expected duration of the ad break. The <code>out_of_network</code> indicator is set to <code>true</code> when the splice into an advertisement slot occurs. A break can be terminated early by an additional MPD Event carrying a <code>splice_insert()</code> command with the <code>out_of_network</code> indicator set to 0 and the splice immediate flag set.
 
@@ -959,7 +961,7 @@ The format and requirements of the DASH manifest output by the Ad Insertion MPD 
         </ul>
     </ul>
   <li>Based on the above, the MPD proxy requests an ad pod for a certain duration and the MPDs of the ad content are returned. The content is properly conditioned ad content and is received via communication on IF-4 as defined in clause [[#ad-if4-decisioning-exchange]].
-  <li>The MPD proxy inserts the ad content into the MPD and makes it part of the media presentation timeline. For details on the operation, refer to clause 0. The <code><b>MPD</b>@minimumUpdatePeriod</code> is set such that clients return to the proxy at the end of the ad pod at the very latest. If the end point of the opportunity, <var ignore>t<sub>splice-in</sub></var>, is unknown, <code><b>MPD</b>@minimumUpdatePeriod</code> needs to be set such that the client checks back regularly.
+  <li>The MPD proxy inserts the ad content into the MPD and makes it part of the media presentation timeline. For details on the operation, refer to clause [[#ad-if5-mpd-proxy-guidelines]]. The <code><b>MPD</b>@minimumUpdatePeriod</code> is set such that clients return to the proxy at the end of the ad pod at the very latest. If the end point of the opportunity, <var ignore>t<sub>splice-in</sub></var>, is unknown, <code><b>MPD</b>@minimumUpdatePeriod</code> needs to be set such that the client checks back regularly.
   <li>While serving the ad, three options exist
     <ul>
       <li>The duration of the selected ad content matches the ad opportunity duration in the main content. The return to the main Period is simple.
@@ -1002,39 +1004,39 @@ The ad content is spliced into the main content following what is documented in 
   <caption>Ad Content spliced into main content</caption>
   <thead><tr><th>Element or Attribute Name<th>Use<th>Description
   <tbody>
-    <tr><td><code><b>MPD</b></code><td><td>Provides the requirements for content that is combined between main content an ad content. Any not specified value is identical to what is provided in ISO/IEC 23009-1 ([[!MPEGDASH]], clause 5.3.1).
+    <tr><td><code><b>MPD</b></code><td><td>Provides the requirements for content that is combined between main content and ad content. Any not specified value is identical to what is provided in ISO/IEC 23009-1 ([[!MPEGDASH]], clause 5.3.1).
     <tr><td style="padding-left:2.2em"><code><b>ServiceDescription</b></code><td><td>
     <tr><td style="padding-left:3.7em"><code><b>Latency</b>@target</code><td>0<td>Target Latency is provided
     <tr><td style="padding-left:2.2em"><code>@profiles</code><td>M<td>Set to <code>"urn:mpeg:dash:profile:cmaf-extended:2019"</code> or <code>"urn:mpeg:dash:profile:cmaf:2019"</code><br>
       The proxy can change to <code>"urn:mpeg:dash:profile:cmaf-extended:2019"</code> if it cannot exactly condition the ads to the Period durations.
-    <tr><td style="padding-left:2.2em"><code>@minimumUpdatePeriod</code><td><td>Is adjusted accordingly to the operation. For details see clause 0.
+    <tr><td style="padding-left:2.2em"><code>@minimumUpdatePeriod</code><td><td>Is adjusted accordingly to the operation. For details see clause [[#ad-if5-mpd-proxy-guidelines]].
     <tr><td style="padding-left:2.2em"><code><b>InitializationSet</b></code><td>0 … N<td>The MPD proxy is expected to check the <code><b>InitializationSet</b></code> parameters if the <code>@inAllPeriods</code> of the Initialization Set is set to <code>true</code>:<ul><li>If it can provide ad content conditioned to the <code><b>InitializationSet</b></code> parameters it <span class=modal-keyword>should</span> leave the Initialization Set included.<li>If it can not provide ad content conditioned to the <code><b>InitializationSet</b></code> parameters, it must set the <code>@inAllPeriods</code> of the Initialization Set is set to <code>false</code> or remove the Initialization Set from the MPD.</ul>
     <tr><td style="padding-left:2.2em"><code><b>Period</b></code> (Main content)<td><td>specifies the information of a Period. The information from the main content Period is reused except specified differently
     <tr><td style="padding-left:3.7em"><code>@duration</code><td>R<td><span class=modal-keyword>Shall not</span> be present, the duration is determined by the <code>@start</code> of the Ad Period.
     <tr><td style="padding-left:3.7em"><code><b>EventStream</b></code><td>0...N<td>re-used from the main content.
     <tr><td style="padding-left:3.7em"><code><b>AdaptationSet</b></code><td>1...N<td>re-used from the main content.
-    <tr><td style="padding-left:3.7em"><code><b>AssetIdentifer</b></code><td>0…1<td>re-used from the main content
+    <tr><td style="padding-left:3.7em"><code><b>AssetIdentifier</b></code><td>0…1<td>re-used from the main content
     <tr><td style="padding-left:2.2em"><code><b>Period</b></code> (Ad Content)<td>0 … N<td>specifies the information of a Period. The information from the Ad content Period is reused except specified differently
     <tr><td style="padding-left:3.7em"><code>@id</code><td>M<td>A unique identifier, preferably re-used the one already present in the main content.
     <tr><td style="padding-left:3.7em"><code>@start</code><td>M<td>is set to <var ignore>t<sub>splice-out</sub></var> from the main content
-    <tr><td style="padding-left:3.7em"><code>@duration</code><td>O (remove)<td>is typically removed. For detailed operations see clause 0.
+    <tr><td style="padding-left:3.7em"><code>@duration</code><td>O (remove)<td>is typically removed. For detailed operations see clause [[#ad-if5-mpd-proxy-guidelines]].
     <tr><td style="padding-left:3.7em"><code><b>BaseURL</b></code><td>1…N<td>re-used from the remote Ad content Period unless the ad content is moved elsewhere.
-    <tr><td style="padding-left:3.7em"><code>@availabilityTimeOffset</code><td>M<td>is set such that the client can download content according to the schedule of the live service. For detailed operations see clause 0.
-    <tr><td style="padding-left:3.7em"><code><b>EventStream</b></code><td>0...N<td>re-used from the remote slate content Period unless proxy decides to remove based on business rules.
-    <tr><td style="padding-left:3.7em"><code><b>AdaptationSet</b></code><td>1...N<td>re-used from the remote slate content Period, but only a subset <span class=modal-keyword>may</span> be picked based on the main content or information from the client. For more details on how Adaptation Sets are added, please refer to Table 3.<br>
+    <tr><td style="padding-left:5.2em"><code>@availabilityTimeOffset</code><td>M<td>is set such that the client can download content according to the schedule of the live service. For detailed operations see clause [[#ad-if5-mpd-proxy-guidelines]].
+    <tr><td style="padding-left:3.7em"><code><b>EventStream</b></code><td>0...N<td>re-used from the remote Ad content Period unless proxy decides to remove based on business rules.
+    <tr><td style="padding-left:3.7em"><code><b>AdaptationSet</b></code><td>1...N<td>re-used from the remote Ad content Period, but only a subset <span class=modal-keyword>may</span> be picked based on the main content or information from the client. For more details on how Adaptation Sets are added, please refer to Table 3.<br>
       In addition, if the Adaptation Set is compatible to an Initialization Set, it <span class=modal-keyword>should</span> include <code>@initializationSetRef</code> attribute with value referencing the compatible Initialization Set.
     <tr><td style="padding-left:3.7em"><code><b>AssetIdentifier</b></code><td>0…1<td>re-used from the remote Ad content Period
     <tr><td style="padding-left:2.2em"><code><b>Period</b></code> (Slate Content)<td>0 … N<td>specifies the information of a Period. The information from the slate content Period is reused except specified differently
     <tr><td style="padding-left:3.7em"><code>@id</code><td>M<td>A unique identifier, preferably using a unique slate content identifier.
-    <tr><td style="padding-left:3.7em"><code>@start</code><td>M<td>is typically set to the sum of <var ignore>t<sub>splice-out</sub></var> and the duration of the previous ad. For detailed operations see clause 0.
-    <tr><td style="padding-left:3.7em"><code>@duration</code><td>O (remove)<td>is typically removed. For detailed operations see clause 0<b>Error! Reference source not found.</b>.
+    <tr><td style="padding-left:3.7em"><code>@start</code><td>M<td>is typically set to the sum of <var ignore>t<sub>splice-out</sub></var> and the duration of the previous ad. For detailed operations see clause [[#ad-if5-mpd-proxy-guidelines]].
+    <tr><td style="padding-left:3.7em"><code>@duration</code><td>O (remove)<td>is typically removed. For detailed operations see clause [[#ad-if5-mpd-proxy-guidelines]].
     <tr><td style="padding-left:3.7em"><code><b>BaseURL</b></code><td>1…N<td>re-used from the remote slate content Period unless the slate content is moved elsewhere.
-    <tr><td style="padding-left:3.7em"><code>@availabilityTimeOffset</code><td>M<td>is set such that the client can download content according to the schedule of the live service. For detailed operations see clause 0.
+    <tr><td style="padding-left:5.2em"><code>@availabilityTimeOffset</code><td>M<td>is set such that the client can download content according to the schedule of the live service. For detailed operations see clause [[#ad-if5-mpd-proxy-guidelines]].
     <tr><td style="padding-left:3.7em"><code><b>EventStream</b></code><td>0...N<td>re-used from the remote slate content Period unless proxy decides to remove based on business rules. Slate content is not expected to carry Events.
     <tr><td style="padding-left:3.7em"><code><b>AdaptationSet</b></code><td>1...N<td>re-used from the remote slate content Period, but only a subset <span class=modal-keyword>may</span> be picked based on the main content or information from the client. For more details on how Adaptation Sets are added, please refer to Table 3.<br>
       In addition, if the Adaptation Set is compatible to an Initialization Set, it <span class=modal-keyword>should</span> include <code>@initializationSetRef</code> attribute with value referencing the compatible Initialization Set.
     <tr><td style="padding-left:3.7em"><code><b>AssetIdentifier</b></code><td>0…1<td>re-used from the slate content Period
-    <tr><td style="padding-left:2.2em"><code><b>Period</b></code> (Main Content)<td><td>specifies the information of a Period. The information from the Ad content Period is reused except specified differently
+    <tr><td style="padding-left:2.2em"><code><b>Period</b></code> (Main Content)<td><td>specifies the information of a Period. The information from the main content Period is reused except specified differently
     <tr><td style="padding-left:3.7em"><code>@start</code><td>M<td>is set to <var ignore>t<sub>splice-in</sub></var> from the main content
     <tr><td style="padding-left:3.7em"><code>@duration</code><td>R<td><span class=modal-keyword>shall not</span> be present
     <tr><td style="padding-left:3.7em"><code><b>EventStream</b></code><td>0...N<td>Re-used from main content.
@@ -1241,4 +1243,12 @@ Change History</h2>
   <thead><tr><th>Date<th>Version<th>Information about changes
   <tbody>
     <tr><td>2021-11-30<td>5.0.0<td>Version published as part 5 v5.0.0
+    <tr><td>(candidate)<td>5.0.1-draft.1<td>Editorial corrections, no change to any requirement (candidate, not approved):
+      <ul>
+        <li>Table 5: <code>@availabilityTimeOffset</code> shown under <b>BaseURL</b>; broken references (“clause 0”, field error text) replaced by a link to 5.7.3; “remote slate content Period” in the ad content Period and “Ad content Period” in the last main content Period corrected; <b>AssetIdentifier</b>,
+        <li>field error text in Table 1 removed; “clause 0” in 5.7.1 linked to 5.7.3,
+        <li>figure and table numbers in 5.1.2 and 5.5.2; ISO/IEC 23009-1 in 5.2; <code>@minimumUpdatePeriod</code> in 5.4,
+        <li>reference data: ISO/IEC 13818-1, EIDR, ANSI, SMPTE name
+      </ul>
+    <tr><td>(candidate)<td>5.0.1-draft.2<td>As 5.0.1-draft.1. The editorial corrections are approved by the editor (Campaign 12), including <code>@availabilityTimeOffset</code> under <b>BaseURL</b> in Table 5 with its use “M” unchanged, and the ad/slate and ad/main corrections of Table 5. No text change. <code><b>Latency</b>@target</code> in Table 5 is not changed in this edition (next technical revision)
 </table>

@@ -25,7 +25,9 @@ parts:
   - {number: 4, folder: part04-live-low-latency, title: "Live and Low-Latency Services", status: Working Draft, template: true,
      summary: "Live service offerings, including low-latency live.",
      related: {label: "Low-Latency Modes for DASH (pre-published)", url: "https://dash-industry-forum.github.io/docs/CR-Low-Latency-Live-r8.pdf"}}
-  - {number: 5, folder: part05-ad-insertion, title: "Ad Insertion and Content Replacement", status: Unconfirmed Web Edition, template: true,
+  # Maintenance candidate 5.0.1-draft.2 of the published 5.0.0 (branch maintenance/part05-5.0.1-candidate). Status and
+  # Revision mark the build as a draft on the cover and on every page; the published 5.0.0 entry is unchanged.
+  - {number: 5, folder: part05-ad-insertion, title: "Ad Insertion and Content Replacement", status: Working Draft, template: true,
      summary: "Server-side and server-guided ad insertion for CMAF content delivered with DASH.",
      published: {version: 5.0.0, date: 2021-11-29, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part5-v5.0.0.pdf", sha256: 9b121f10b4e2ccb5898cd218f693f33d2cfe144f325a2cb89d2418799d7cd7fa}}
   - {number: 6, folder: part06-content-protection, title: "Content Protection and Security", status: Unconfirmed Web Edition, template: true,
