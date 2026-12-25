@@ -121,14 +121,20 @@ def target(doc: dict, released: set[str] | None) -> str:
     return f"{address(doc)}/" if "published" in doc else f"#{template.anchor(doc)}"
 
 
-def rewrite(text: str, up: str, docs: list[dict], released: set[str] | None = None) -> str:
-    """Point links between the built files to the new addresses."""
+def rewrite(text: str, up: str, docs: list[dict], released: set[str] | None = None, stable: bool = False) -> str:
+    """Point links between the built files to the new addresses.
+
+    stable: the page goes into a version folder and never changes (a release). Its links to other
+    parts then use their stable address /part-N/#clause, as its PDF does, and not the folder of
+    their present web edition: a draft/ folder goes away when the part is published or its draft
+    withdrawn, and a link of a version folder must keep working.
+    """
     for doc in docs:
         text = text.replace(f'href="{OLD_ADDRESS}{doc["folder"]}.html', f'href="{doc["folder"]}.html')
         if released is not None and doc["folder"] not in released:
             # Not released: the clause is not on the site, so the link goes to the document as a whole.
             text = re.sub(rf'href="{re.escape(doc["folder"])}\.html(?:#[^"]*)?"', f'href="{up}{target(doc, released)}"', text)
-        text = text.replace(f'href="{doc["folder"]}.html', f'href="{up}{web_folder(doc)}')
+        text = text.replace(f'href="{doc["folder"]}.html', f'href="{up}{address(doc)}/' if stable else f'href="{up}{web_folder(doc)}')
         text = text.replace(f'href="index.html#{template.anchor(doc)}"', f'href="{up}{address(doc)}/versions/"')
         for item in versions(doc):
             text = text.replace(f'href="{html.escape(item["url"])}"', f'href="{up}{address(doc)}/{item["version"]}/"')
@@ -230,7 +236,9 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
         folder, here = doc["folder"], site / address(doc)
         web = released is None or folder in released
         if not web and "published" not in doc:
-            # A draft that is not released: only the addresses in use before stay, and lead home.
+            # A draft that is not released: its stable address and the addresses in use before stay,
+            # and lead to its row on the home page (a version folder may link to /part-N/).
+            write(here / "index.html", forward(f"../#{template.anchor(doc)}", data["series"]))
             write(site / f"{folder}.html", forward(f"./#{template.anchor(doc)}", data["series"]))
             write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../#{template.anchor(doc)}", data["series"]))
             continue
@@ -238,7 +246,7 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
         if web:
             source = (dist / f"{folder}.html").read_text(encoding="utf-8")
             where = here / template.folder_name(doc)
-            write(where / "index.html", rewrite(source, "../../", docs, released))
+            write(where / "index.html", rewrite(source, "../../", docs, released, stable=release))
             copy_resources(source, dist, where)
             if release:
                 write(where / RELEASE, json.dumps({"document": folder, "version": template.version(doc),
@@ -272,10 +280,36 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
     return keep_versions(site, previous, docs) if previous else []
 
 
+FORWARD = re.compile(r"location\.replace\(\(location\.hash \? (\"[^\"]*\") : (\"[^\"]*\")\) \+ location\.hash\)")
+
+
+def followed(target: Path, pages: dict[Path, str]) -> tuple[Path | None, bool]:
+    """The page that a link with a #clause to target ends on, following forwarding pages as a browser
+    does. The flag is False if a forward leads to an address with its own #part (the home page row of
+    an unreleased draft): the browser lands on that page, but not on the clause."""
+    for _ in range(5):
+        m = FORWARD.search(pages.get(target, ""))
+        if not m:
+            return target, True
+        dest, _, own = json.loads(m.group(1)).partition("#")
+        target = (target.parent / unquote(dest)).resolve()
+        if target.is_dir():
+            target /= "index.html"
+        if not target.is_file():
+            return None, True
+        if own:
+            return target, False
+    return None, True
+
+
 def check(site: Path) -> list[str]:
-    """Every relative link must lead to a file, and every #anchor in a link must exist."""
+    """Every relative link must lead to a file, and every #anchor in a link must exist.
+
+    A link with a #clause to a forwarding page (for example ../../part-2/#clause) is checked where the
+    forwarding ends."""
+    site = site.resolve()
     problems: list[str] = []
-    pages = {p: p.read_text(encoding="utf-8") for p in site.rglob("*.html")}
+    pages = {p.resolve(): p.read_text(encoding="utf-8") for p in site.rglob("*.html")}
     anchors = {p: {a or b for a, b in re.findall(r'\s(?:id|name)=(?:"([^"]+)"|([^\s">]+))', t)} for p, t in pages.items()}
     for path, text in pages.items():
         text = re.sub(r"<(script|style)\b.*?</\1>", "", text, flags=re.S)
@@ -289,7 +323,15 @@ def check(site: Path) -> list[str]:
                 target /= "index.html"
             if not target.is_file():
                 problems.append(f"{path.relative_to(site)}: no file for {ref}")
-            elif anchor and target in anchors and unquote(anchor) not in anchors[target]:
+                continue
+            if anchor:
+                target, exact = followed(target.resolve(), pages)
+                if target is None:
+                    problems.append(f"{path.relative_to(site)}: forwarding leads nowhere for {ref}")
+                    continue
+                if not exact:
+                    continue
+            if anchor and target in anchors and unquote(anchor) not in anchors[target]:
                 problems.append(f"{path.relative_to(site)}: no anchor for {ref}")
     return problems
 

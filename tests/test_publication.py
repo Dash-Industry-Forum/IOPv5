@@ -305,6 +305,34 @@ class Archive(unittest.TestCase):
         self.assertIn('<span id="iop-pdf"><a href="DASH-IF-IOP-Part-7-v5.1.0-Video.pdf">PDF</a>', (folder / "index.html").read_text(encoding="utf-8"))
         self.assertEqual(assemble_site.check(out), [])
 
+    def test_release_links_other_parts_by_their_stable_address(self):
+        # A version folder never changes, so its links must outlive the draft/ folders of other parts.
+        (self.dist / "part07-video.html").write_text(
+            '<meta content="x" name="iop-identity"><h2 id="scope">Part 7</h2><a href="part02-core-cmaf.html#timing">Part 2</a>', encoding="utf-8")
+        (self.dist / "part02-core-cmaf.html").write_text('<meta content="x" name="iop-identity"><h2 id="timing">Timing</h2>', encoding="utf-8")
+        with Catalogue(set_part7(status="Published")):
+            self.released = {"part07-video", "part02-core-cmaf"}
+            first = self.site("first", self.pdfs("pdfs"))
+            page = (first / "part-7/5.1.0/index.html").read_text(encoding="utf-8")
+            self.assertIn('href="../../part-2/#timing"', page)
+            self.assertNotIn("part-2/draft/", page)
+            self.assertEqual(assemble_site.check(first), [])
+            # The Part 2 draft is withdrawn: the kept version folder still links to a page that exists.
+            self.released = {"part07-video"}
+            second = self.site("second", self.pdfs("pdfs2"), previous=first)
+            self.assertFalse((second / "part-2/draft").exists())
+            self.assertTrue((second / "part-2/index.html").is_file())
+            self.assertEqual(assemble_site.check(second), [])
+
+    def test_clause_behind_a_forwarding_page_is_checked(self):
+        (self.dist / "part07-video.html").write_text(
+            '<meta content="x" name="iop-identity"><h2 id="scope">Part 7</h2><a href="part02-core-cmaf.html#gone">Part 2</a>', encoding="utf-8")
+        (self.dist / "part02-core-cmaf.html").write_text('<meta content="x" name="iop-identity"><h2 id="timing">Timing</h2>', encoding="utf-8")
+        with Catalogue(set_part7(status="Published")):
+            self.released = {"part07-video", "part02-core-cmaf"}
+            found = assemble_site.check(self.site("first", self.pdfs("pdfs")))
+        self.assertEqual(found, [f"{Path('part-7/5.1.0/index.html')}: no anchor for ../../part-2/#gone"])
+
     def test_web_edition_over_a_pdf_version_is_refused(self):
         first = self.site("first", self.pdfs("pdfs"))
         with Catalogue(set_part7(status="Published")):
