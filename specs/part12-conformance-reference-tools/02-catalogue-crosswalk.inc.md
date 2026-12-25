@@ -2,7 +2,7 @@
 
 <h2 class="no-num" id="annex-crosswalk">Annex A: Statement catalogue and validator crosswalk (generated)</h2>
 
-This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, the requirement inventories of Parts 2, 3 and 4, the latest committed validator campaign snapshot (campaign 9, `docs/reconciliation/part12/campaign9/`, run on commit c8ea0a8; all snapshots are listed in `docs/reconciliation/part12/campaigns.csv`) and the test vector registry. The per-statement data are in `docs/reconciliation/part12/crosswalk.csv`.
+This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, the requirement inventories of Parts 2, 3 and 4, the latest committed validator campaign snapshot (campaign 10, `docs/reconciliation/part12/campaign10/`, run on commit 4ff3942; all snapshots are listed in `docs/reconciliation/part12/campaigns.csv`) and the test vector registry. The per-statement data are in `docs/reconciliation/part12/crosswalk.csv`.
 
 <h3 class="no-num" id="annex-crosswalk-counts">A.1 Statements by class and state</h3>
 
@@ -23,17 +23,17 @@ This annex is generated from `docs/reconciliation/part12/check-catalogue.csv`, t
 
 <h3 class="no-num" id="annex-crosswalk-coverage">A.2 Coverage by the DASH-IF Conformance Software and dashcheck</h3>
 
-A tool covers a statement here when its campaign 9 mapping is <i>covered</i> or <i>partial</i>. A mapping is read from the tool source and is not an executed check; the executed and verified columns are from the campaign 9 runs. The evidence of a campaign is used only for a statement whose revision has not changed since commit c8ea0a8: a statement added or revised since then is <i>not assessed</i> at its current revision.
+A tool covers a statement here when its campaign 10 mapping is <i>covered</i> or <i>partial</i>. A mapping is read from the tool source and is not an executed check; the executed and verified columns are from the campaign 10 runs. The evidence of a campaign is used only for a statement whose revision has not changed since commit 4ff3942: a statement added or revised since then is <i>not assessed</i> at its current revision.
 
 <table class="data">
-  <caption>Active statements by tool coverage (campaign 9 data; mapping, execution and verification).</caption>
+  <caption>Active statements by tool coverage (campaign 10 data; mapping, execution and verification).</caption>
   <thead>
     <tr><th>Class<th>Statements<th>Both tools<th>Conformance Software only<th>dashcheck only<th>Neither<th>Outside automated validation<th>Not assessed<th>Conformance executed<th>dashcheck executed<th>Verified by a tool
   <tbody>
-    <tr><td>agreed<td>324<td>61<td>3<td>8<td>67<td>122<td>63<td>42<td>50<td>5
-    <tr><td>editor-resolved<td>86<td>17<td>1<td>3<td>2<td>16<td>47<td>9<td>11<td>3
-    <tr><td>experimental<td>57<td>0<td>0<td>0<td>0<td>31<td>26<td>0<td>0<td>0
-    <tr><td><b>All active</b><td>467<td>78<td>4<td>11<td>69<td>169<td>136<td>51<td>61<td>8
+    <tr><td>agreed<td>324<td>94<td>5<td>16<td>83<td>126<td>0<td>74<td>96<td>14
+    <tr><td>editor-resolved<td>86<td>24<td>4<td>14<td>27<td>17<td>0<td>22<td>33<td>6
+    <tr><td>experimental<td>57<td>19<td>0<td>3<td>4<td>31<td>0<td>8<td>21<td>2
+    <tr><td><b>All active</b><td>467<td>137<td>9<td>33<td>114<td>174<td>0<td>104<td>150<td>22
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-vectors">A.3 Test vectors</h3>
@@ -47,6 +47,7 @@ A tool covers a statement here when its campaign 9 mapping is <i>covered</i> or 
     <tr><td>poc<td>12<td>synthetic on-demand vectors of the proof of concept
     <tr><td>c8<td>118<td>campaign 8 validator comparison vectors (commit 4263a03)
     <tr><td>c9<td>179<td>campaign 9 validator comparison vectors (commit c8ea0a8)
+    <tr><td>c10<td>261<td>campaign 10 validator comparison vectors (commit 4ff3942); 40 of them real-media vectors (MPD and Segments)
 </table>
 
 <h3 class="no-num" id="annex-crosswalk-features">A.4 Feature coverage</h3>
@@ -55,12 +56,12 @@ Of the 184 features of Part 13, 97 are homed in Parts 2 to 4. 93 of them have at
 
 <h3 class="no-num" id="annex-crosswalk-table">A.5 Crosswalk</h3>
 
-One row per statement. Retired statements stay listed. Columns: revision; class (A = agreed, E = editor-resolved with its direction, X = experimental); severity (error, warning, permission, info); the mapping of the Conformance Software and of dashcheck (c = covered, p = partial, m = missing, o = outside automated validation, i = informative only, n = not assessed; a plus sign marks a check that ran in campaign 9, a star a check verified on a positive and a negative vector); campaign 9 agreement of the two tools; upstream issues.
+One row per statement. Retired statements stay listed. Columns: revision; class (A = agreed, E = editor-resolved with its direction, X = experimental); severity (error, warning, permission, info); the mapping of the Conformance Software and of dashcheck (c = covered, p = partial, m = missing, o = outside automated validation, i = informative only, n = not assessed; a plus sign marks a check that ran in campaign 10, a star a check verified on a positive and a negative vector); campaign 10 agreement of the two tools; upstream issues.
 
 <table class="data">
-  <caption>Part 12 statements and their coverage by the DASH-IF Conformance Software (59d220b) and dashcheck (n).</caption>
+  <caption>Part 12 statements and their coverage by the DASH-IF Conformance Software (59d220b) and dashcheck (p+).</caption>
   <thead>
-    <tr><th>Statement<th>Rev<th>Requirements<th>Kind<th>Class<th>Severity<th>Conformance Software<th>dashcheck<th>Campaign 9 agreement<th>Issues<th>State
+    <tr><th>Statement<th>Rev<th>Requirements<th>Kind<th>Class<th>Severity<th>Conformance Software<th>dashcheck<th>Campaign 10 agreement<th>Issues<th>State
   <tbody>
     <tr><td>P12-2-CLI-01<td>1<td>P2-R007<td>client<td>X<td>error<td>o<td>o<td><td><td>retired
     <tr><td>P12-2-CLI-02<td>1<td>P2-R009<td>client<td>A<td>permission<td>o<td>o<td><td><td>
@@ -99,131 +100,131 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-2-MAN-07<td>1<td>P2-R051<td>manual<td>X<td>permission<td>o<td>o<td><td><td>retired
     <tr><td>P12-2-MAN-08<td>1<td>P2-R109<td>manual<td>E A<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-2-MAN-09<td>1<td>P2-R116<td>manual<td>X<td>permission<td>o<td>o<td><td><td>retired
-    <tr><td>P12-2-MAN-10<td>1<td>P2-R125<td>manual<td>E A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-2-MAN-10<td>1<td>P2-R125<td>manual<td>E A<td>error<td>p+<td>p+<td>8 agree, 0 disagree, 40<td><td>
     <tr><td>P12-2-MAN-11<td>2<td>P2-R127<td>manual<td>E C<td>warning<td>o<td>o<td><td><td>
-    <tr><td>P12-2-MPD-01<td>1<td>P2-R004<td>mpd<td>A<td>error<td>p+*<td>p+*<td>179 agree, 0 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-02<td>1<td>P2-R010<td>mpd<td>A<td>error<td>p+<td>p+<td>171 agree, 0 disagree, 179<td>CS#789<td>
-    <tr><td>P12-2-MPD-03<td>2<td>P2-R012<td>mpd<td>E C<td>error<td>p+<td>p+<td>171 agree, 0 disagree, 179<td><td>
+    <tr><td>P12-2-MPD-01<td>1<td>P2-R004<td>mpd<td>A<td>error<td>p+*<td>p+<td>259 agree, 1 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-02<td>1<td>P2-R010<td>mpd<td>A<td>error<td>p+<td>p+<td>252 agree, 0 disagree, 261<td>CS#789<td>
+    <tr><td>P12-2-MPD-03<td>2<td>P2-R012<td>mpd<td>E C<td>error<td>p+<td>p+<td>252 agree, 0 disagree, 261<td><td>
     <tr><td>P12-2-MPD-04<td>1<td>P2-R013<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-05<td>1<td>P2-R014<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-06<td>1<td>P2-R015<td>mpd<td>A<td>permission<td>m+<td>m<td>0 agree, 0 disagree, 179<td>CS#789<td>
+    <tr><td>P12-2-MPD-06<td>1<td>P2-R015<td>mpd<td>A<td>permission<td>m+<td>m<td>0 agree, 0 disagree, 260<td>CS#789<td>
     <tr><td>P12-2-MPD-07<td>1<td>P2-R016<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-08<td>1<td>P2-R019<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-09<td>1<td>P2-R020<td>mpd<td>A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-2-MPD-09<td>1<td>P2-R020<td>mpd<td>A<td>error<td>p+<td>p+<td>0 agree, 8 disagree, 8<td><td>
     <tr><td>P12-2-MPD-10<td>1<td>P2-R021<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-11<td>2<td>P2-R022<td>mpd<td>E C<td>error<td>m<td>p<td><td><td>
-    <tr><td>P12-2-MPD-12<td>2<td>P2-R023<td>mpd<td>E C<td>error<td>m<td>p<td><td><td>
-    <tr><td>P12-2-MPD-13<td>1<td>P2-R026<td>mpd<td>A<td>error<td>p+<td>p+*<td>32 agree, 15 disagree, 85<td><td>
-    <tr><td>P12-2-MPD-14<td>1<td>P2-R031<td>mpd<td>A<td>error<td>p+<td>p+<td>171 agree, 0 disagree, 179<td><td>
+    <tr><td>P12-2-MPD-11<td>2<td>P2-R022<td>mpd<td>E C<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-2-MPD-12<td>2<td>P2-R023<td>mpd<td>E C<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-2-MPD-13<td>1<td>P2-R026<td>mpd<td>A<td>error<td>p+<td>p+*<td>50 agree, 21 disagree, 119<td><td>
+    <tr><td>P12-2-MPD-14<td>1<td>P2-R031<td>mpd<td>A<td>error<td>p+<td>p+<td>252 agree, 0 disagree, 261<td><td>
     <tr><td>P12-2-MPD-15<td>1<td>P2-R032<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-16<td>1<td>P2-R035<td>mpd<td>A<td>error<td>p+<td>p+<td>156 agree, 15 disagree, 179<td>CS#786 CS#791<td>
-    <tr><td>P12-2-MPD-17<td>1<td>P2-R037<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-18<td>1<td>P2-R038<td>mpd<td>A<td>error<td>p+<td>p+<td>158 agree, 13 disagree, 179<td>CS#787 CS#791<td>
+    <tr><td>P12-2-MPD-16<td>1<td>P2-R035<td>mpd<td>A<td>error<td>p+<td>p+<td>232 agree, 20 disagree, 261<td>CS#786 CS#791<td>
+    <tr><td>P12-2-MPD-17<td>1<td>P2-R037<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-2-MPD-18<td>1<td>P2-R038<td>mpd<td>A<td>error<td>p+<td>p+<td>236 agree, 16 disagree, 261<td>CS#787 CS#791<td>
     <tr><td>P12-2-MPD-19<td>1<td>P2-R041<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-20<td>1<td>P2-R042<td>mpd<td>A<td>error<td>p+<td>c+<td>158 agree, 13 disagree, 179<td>CS#786 CS#791<td>
-    <tr><td>P12-2-MPD-21<td>1<td>P2-R043<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-22<td>1<td>P2-R044<td>mpd<td>A<td>error<td>p+<td>c+<td>164 agree, 7 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-23<td>1<td>P2-R045<td>mpd<td>A<td>error<td>p+<td>p+<td>167 agree, 12 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-24<td>1<td>P2-R046<td>mpd<td>A<td>error<td>p+<td>c+<td>158 agree, 13 disagree, 179<td>CS#786 CS#791<td>
-    <tr><td>P12-2-MPD-25<td>1<td>P2-R047<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-26<td>1<td>P2-R048<td>mpd<td>A<td>error<td>p+<td>c+<td>164 agree, 7 disagree, 179<td><td>
+    <tr><td>P12-2-MPD-20<td>1<td>P2-R042<td>mpd<td>A<td>error<td>p+<td>c+<td>236 agree, 16 disagree, 261<td>CS#786 CS#791<td>
+    <tr><td>P12-2-MPD-21<td>1<td>P2-R043<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-2-MPD-22<td>1<td>P2-R044<td>mpd<td>A<td>error<td>p+<td>c+<td>244 agree, 8 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-23<td>1<td>P2-R045<td>mpd<td>A<td>error<td>p+<td>p+<td>246 agree, 14 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-24<td>1<td>P2-R046<td>mpd<td>A<td>error<td>p+<td>c+<td>236 agree, 16 disagree, 261<td>CS#786 CS#791<td>
+    <tr><td>P12-2-MPD-25<td>1<td>P2-R047<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-2-MPD-26<td>1<td>P2-R048<td>mpd<td>A<td>error<td>p+<td>c+<td>244 agree, 8 disagree, 261<td><td>
     <tr><td>P12-2-MPD-27<td>1<td>P2-R068<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-28<td>3<td>P2-R106<td>mpd<td>E F<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-2-MPD-28<td>3<td>P2-R106<td>mpd<td>E F<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-29<td>1<td>P2-R110<td>mpd<td>E A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-30<td>1<td>P2-R111<td>mpd<td>A<td>error<td>p+<td>p+<td>171 agree, 0 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-31<td>1<td>P2-R112<td>mpd<td>A<td>error<td>c+<td>c+<td>171 agree, 0 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-32<td>1<td>P2-R113<td>mpd<td>A<td>error<td>p+<td>p+<td>34 agree, 1 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-33<td>1<td>P2-R114<td>mpd<td>A<td>warning<td>p+<td>p+<td>34 agree, 1 disagree, 179<td><td>
+    <tr><td>P12-2-MPD-30<td>1<td>P2-R111<td>mpd<td>A<td>error<td>p+<td>p+<td>252 agree, 0 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-31<td>1<td>P2-R112<td>mpd<td>A<td>error<td>c+<td>c+<td>252 agree, 0 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-32<td>1<td>P2-R113<td>mpd<td>A<td>error<td>p+<td>p+<td>48 agree, 1 disagree, 260<td><td>
+    <tr><td>P12-2-MPD-33<td>1<td>P2-R114<td>mpd<td>A<td>warning<td>p+<td>p+<td>48 agree, 1 disagree, 260<td><td>
     <tr><td>P12-2-MPD-34<td>1<td>P2-R118<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-35<td>1<td>P2-R119<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-36<td>1<td>P2-R120<td>mpd<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 171<td><td>
+    <tr><td>P12-2-MPD-36<td>1<td>P2-R120<td>mpd<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 253<td><td>
     <tr><td>P12-2-MPD-37<td>1<td>P2-R121<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-38<td>1<td>P2-R130<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-39<td>1<td>P2-R131<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-40<td>2<td>P2-R132<td>mpd<td>A<td>error<td>n<td>n<td><td>dashcheck#26<td>retired, see P12-2-MPD-60 P12-2-MPD-61
     <tr><td>P12-2-MPD-41<td>1<td>P2-R133<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-42<td>1<td>P2-R134<td>mpd<td>E A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-43<td>1<td>P2-R136<td>mpd<td>A<td>error<td>c<td>p+*<td>0 agree, 0 disagree, 172<td>CS#790 dashcheck#26<td>
-    <tr><td>P12-2-MPD-44<td>2<td>P2-R137<td>mpd<td>A<td>error<td>p+<td>p+<td>163 agree, 8 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-45<td>1<td>P2-R138<td>mpd<td>A<td>error<td>p+<td>p+<td>168 agree, 3 disagree, 179<td><td>
+    <tr><td>P12-2-MPD-43<td>1<td>P2-R136<td>mpd<td>A<td>error<td>c<td>p+*<td>0 agree, 0 disagree, 254<td>CS#790 dashcheck#26<td>
+    <tr><td>P12-2-MPD-44<td>2<td>P2-R137<td>mpd<td>A<td>error<td>p+<td>p+<td>240 agree, 12 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-45<td>1<td>P2-R138<td>mpd<td>A<td>error<td>p+<td>p+<td>249 agree, 3 disagree, 261<td><td>
     <tr><td>P12-2-MPD-46<td>1<td>P2-R140<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-47<td>1<td>P2-R141<td>mpd<td>A<td>permission<td>m<td>c+*<td>0 agree, 0 disagree, 171<td><td>
+    <tr><td>P12-2-MPD-47<td>1<td>P2-R141<td>mpd<td>A<td>permission<td>m<td>c+*<td>0 agree, 0 disagree, 253<td><td>
     <tr><td>P12-2-MPD-48<td>1<td>P2-R142<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-49<td>1<td>P2-R143<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-50<td>1<td>P2-R147<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-51<td>1<td>P2-R148<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-2-MPD-52<td>1<td>P2-R149<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-MPD-53<td>1<td>P2-R159<td>mpd<td>E E<td>permission<td>c+<td>c+<td>40 agree, 0 disagree, 179<td><td>
-    <tr><td>P12-2-MPD-54<td>2<td>P2-R160<td>mpd<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 171<td>CS#791 CS#772<td>
-    <tr><td>P12-2-MPD-55<td>1<td>P2-R163<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-56<td>1<td>P2-R165<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-57<td>3<td>P2-R169<td>mpd<td>E D<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-58<td>1<td>P2-R170<td>mpd<td>E D<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-59<td>1<td>P2-R171<td>mpd<td>E D<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-60<td>1<td>P2-R172<td>mpd<td>E D<td>error<td>n<td>n<td><td>dashcheck#26<td>
-    <tr><td>P12-2-MPD-61<td>1<td>P2-R173<td>mpd<td>E D<td>error<td>n<td>n<td><td>dashcheck#26<td>
-    <tr><td>P12-2-MPD-62<td>1<td>P2-R174<td>mpd<td>E D<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-63<td>1<td>P2-R175<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-64<td>1<td>P2-R176<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-65<td>1<td>P2-R177<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-66<td>1<td>P2-R178<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-67<td>1<td>P2-R179<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-68<td>1<td>P2-R181<td>mpd<td>E E<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-69<td>1<td>P2-R184<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-70<td>1<td>P2-R185<td>mpd<td>E B<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-71<td>1<td>P2-R186<td>mpd<td>E B<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-72<td>1<td>P2-R187<td>mpd<td>E B<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-73<td>1<td>P2-R189<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-74<td>1<td>P2-R190<td>mpd<td>E B<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-75<td>1<td>P2-R191<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-76<td>1<td>P2-R197<td>mpd<td>A<td>permission<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-77<td>1<td>P2-R198<td>mpd<td>E C<td>permission<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-78<td>1<td>P2-R202<td>mpd<td>E C<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-79<td>1<td>P2-R203<td>mpd<td>E C<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-80<td>1<td>P2-R205<td>mpd<td>E A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-81<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-82<td>1<td>P2-R206<td>mpd<td>E D<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-83<td>1<td>P2-R209<td>mpd<td>E B<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-84<td>1<td>P2-R210<td>mpd<td>E C<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-85<td>1<td>P2-R211<td>mpd<td>X<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-86<td>1<td>P2-R212<td>mpd<td>X<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-87<td>1<td>P2-R213<td>mpd<td>E A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-88<td>1<td>P2-R214<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-89<td>1<td>P2-R215<td>mpd<td>X<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-MPD-90<td>1<td>P2-R136<td>mpd<td>A<td>warning<td>n<td>n<td><td>CS#790 dashcheck#26<td>
-    <tr><td>P12-2-SEG-01<td>2<td>P2-R002<td>segment<td>E A<td>error<td>p<td>p<td><td>CS#772<td>
+    <tr><td>P12-2-MPD-53<td>1<td>P2-R159<td>mpd<td>E E<td>permission<td>c+<td>c+<td>59 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-2-MPD-54<td>2<td>P2-R160<td>mpd<td>A<td>error<td>p+<td>p+<td>14 agree, 26 disagree, 253<td>CS#791 CS#772<td>
+    <tr><td>P12-2-MPD-55<td>1<td>P2-R163<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-56<td>1<td>P2-R165<td>mpd<td>E E<td>error<td>p+<td>m<td>0 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-2-MPD-57<td>3<td>P2-R169<td>mpd<td>E D<td>error<td>m<td>p+<td>0 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-2-MPD-58<td>1<td>P2-R170<td>mpd<td>E D<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-59<td>1<td>P2-R171<td>mpd<td>E D<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-60<td>1<td>P2-R172<td>mpd<td>E D<td>error<td>m<td>p+*<td>0 agree, 0 disagree, 59<td>dashcheck#26<td>
+    <tr><td>P12-2-MPD-61<td>1<td>P2-R173<td>mpd<td>E D<td>error<td>m<td>p+*<td>0 agree, 0 disagree, 59<td>dashcheck#26<td>
+    <tr><td>P12-2-MPD-62<td>1<td>P2-R174<td>mpd<td>E D<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-63<td>1<td>P2-R175<td>mpd<td>E E<td>error<td>m<td>p+<td>0 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-2-MPD-64<td>1<td>P2-R176<td>mpd<td>E E<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-65<td>1<td>P2-R177<td>mpd<td>E E<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-66<td>1<td>P2-R178<td>mpd<td>E E<td>error<td>p+*<td>p+<td>43 agree, 16 disagree, 74<td><td>
+    <tr><td>P12-2-MPD-67<td>1<td>P2-R179<td>mpd<td>E E<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-68<td>1<td>P2-R181<td>mpd<td>E E<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-69<td>1<td>P2-R184<td>mpd<td>A<td>error<td>c+<td>p+<td>249 agree, 3 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-70<td>1<td>P2-R185<td>mpd<td>E B<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-71<td>1<td>P2-R186<td>mpd<td>E B<td>error<td>p+<td>p+<td>252 agree, 0 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-72<td>1<td>P2-R187<td>mpd<td>E B<td>error<td>p<td>m<td><td><td>
+    <tr><td>P12-2-MPD-73<td>1<td>P2-R189<td>mpd<td>A<td>error<td>c+*<td>c+*<td>252 agree, 0 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-74<td>1<td>P2-R190<td>mpd<td>E B<td>warning<td>p+<td>p+<td>58 agree, 14 disagree, 255<td><td>
+    <tr><td>P12-2-MPD-75<td>1<td>P2-R191<td>mpd<td>A<td>error<td>p+<td>p+*<td>251 agree, 1 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-76<td>1<td>P2-R197<td>mpd<td>A<td>permission<td>o<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-2-MPD-77<td>1<td>P2-R198<td>mpd<td>E C<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-2-MPD-78<td>1<td>P2-R202<td>mpd<td>E C<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-79<td>1<td>P2-R203<td>mpd<td>E C<td>error<td>m<td>p+<td>0 agree, 0 disagree, 253<td><td>
+    <tr><td>P12-2-MPD-80<td>1<td>P2-R205<td>mpd<td>E A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-81<td>1<td>-<td>mpd<td>X<td>info<td>c<td>p<td><td><td>
+    <tr><td>P12-2-MPD-82<td>1<td>P2-R206<td>mpd<td>E D<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-83<td>1<td>P2-R209<td>mpd<td>E B<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-84<td>1<td>P2-R210<td>mpd<td>E C<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-85<td>1<td>P2-R211<td>mpd<td>X<td>warning<td>m<td>c+<td>0 agree, 0 disagree, 253<td><td>
+    <tr><td>P12-2-MPD-86<td>1<td>P2-R212<td>mpd<td>X<td>warning<td>p+*<td>c+<td>245 agree, 7 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-87<td>1<td>P2-R213<td>mpd<td>E A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-MPD-88<td>1<td>P2-R214<td>mpd<td>A<td>warning<td>p<td>p<td><td><td>
+    <tr><td>P12-2-MPD-89<td>1<td>P2-R215<td>mpd<td>X<td>warning<td>p+<td>c+<td>251 agree, 1 disagree, 261<td><td>
+    <tr><td>P12-2-MPD-90<td>1<td>P2-R136<td>mpd<td>A<td>warning<td>m<td>p+<td>0 agree, 0 disagree, 254<td>CS#790 dashcheck#26<td>
+    <tr><td>P12-2-SEG-01<td>2<td>P2-R002<td>segment<td>E A<td>error<td>p+<td>p+<td>2 agree, 38 disagree, 40<td>CS#772<td>
     <tr><td>P12-2-SEG-02<td>1<td>P2-R128<td>segment<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-2-SEG-03<td>2<td>P2-R182<td>segment<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-SEG-04<td>1<td>P2-R183<td>segment<td>X<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-SEG-05<td>1<td>P2-R192<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-SEG-06<td>1<td>P2-R193<td>segment<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-2-XV-01<td>1<td>P2-R039<td>cross<td>E A<td>error<td>p<td>p<td><td><td>
-    <tr><td>P12-2-XV-02<td>1<td>P2-R006<td>cross<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 171<td><td>
-    <tr><td>P12-2-XV-03<td>1<td>P2-R018<td>cross<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-SEG-03<td>2<td>P2-R182<td>segment<td>E E<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-SEG-04<td>1<td>P2-R183<td>segment<td>X<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-2-SEG-05<td>1<td>P2-R192<td>segment<td>A<td>error<td>p+*<td>p+*<td>11 agree, 8 disagree, 19<td><td>
+    <tr><td>P12-2-SEG-06<td>1<td>P2-R193<td>segment<td>A<td>warning<td>p+<td>p+<td>0 agree, 0 disagree, 19<td><td>
+    <tr><td>P12-2-XV-01<td>1<td>P2-R039<td>cross<td>E A<td>error<td>p+<td>p+<td>0 agree, 8 disagree, 8<td><td>
+    <tr><td>P12-2-XV-02<td>1<td>P2-R006<td>cross<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 253<td><td>
+    <tr><td>P12-2-XV-03<td>1<td>P2-R018<td>cross<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 8<td><td>
     <tr><td>P12-2-XV-04<td>1<td>P2-R024<td>cross<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-2-XV-05<td>1<td>P2-R030<td>cross<td>A<td>warning<td>p<td>p<td><td><td>
-    <tr><td>P12-2-XV-06<td>1<td>P2-R036<td>cross<td>A<td>error<td>p+<td>p+<td>35 agree, 0 disagree, 179<td><td>
+    <tr><td>P12-2-XV-05<td>1<td>P2-R030<td>cross<td>A<td>warning<td>p+<td>p+<td>29 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-2-XV-06<td>1<td>P2-R036<td>cross<td>A<td>error<td>p+<td>p+<td>78 agree, 0 disagree, 260<td><td>
     <tr><td>P12-2-XV-07<td>1<td>P2-R040<td>cross<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-2-XV-08<td>1<td>P2-R050<td>cross<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-2-XV-09<td>1<td>P2-R052<td>cross<td>E A<td>error<td>p<td>p<td><td><td>
-    <tr><td>P12-2-XV-10<td>1<td>P2-R055<td>cross<td>E A<td>error<td>p+<td>p+<td>171 agree, 0 disagree, 179<td>CS#792<td>
+    <tr><td>P12-2-XV-09<td>1<td>P2-R052<td>cross<td>E A<td>error<td>p+<td>p+<td>9 agree, 2 disagree, 40<td><td>
+    <tr><td>P12-2-XV-10<td>1<td>P2-R055<td>cross<td>E A<td>error<td>p+<td>p+<td>252 agree, 0 disagree, 261<td>CS#792<td>
     <tr><td>P12-2-XV-11<td>1<td>P2-R067<td>cross<td>A<td>error<td>p<td>p<td><td><td>
     <tr><td>P12-2-XV-12<td>1<td>P2-R105<td>cross<td>E C<td>warning<td>p<td>p<td><td><td>
-    <tr><td>P12-2-XV-13<td>1<td>P2-R108<td>cross<td>A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-2-XV-13<td>1<td>P2-R108<td>cross<td>A<td>error<td>p+<td>p<td>0 agree, 0 disagree, 8<td><td>
     <tr><td>P12-2-XV-14<td>1<td>P2-R117<td>cross<td>A<td>error<td>p<td>p<td><td><td>
-    <tr><td>P12-2-XV-15<td>2<td>P2-R126<td>cross<td>E C<td>error<td>p<td>p+<td>0 agree, 0 disagree, 171<td><td>
+    <tr><td>P12-2-XV-15<td>2<td>P2-R126<td>cross<td>E C<td>error<td>p<td>p+<td>0 agree, 0 disagree, 253<td><td>
     <tr><td>P12-2-XV-16<td>1<td>P2-R129<td>cross<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-2-XV-17<td>2<td>P2-R144<td>cross<td>E B<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-XV-18<td>1<td>P2-R145<td>cross<td>A<td>error<td>m<td>p<td><td><td>
+    <tr><td>P12-2-XV-17<td>2<td>P2-R144<td>cross<td>E B<td>error<td>m<td>p<td><td><td>
+    <tr><td>P12-2-XV-18<td>1<td>P2-R145<td>cross<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
     <tr><td>P12-2-XV-19<td>1<td>P2-R150<td>cross<td>A<td>warning<td>p<td>p<td><td><td>
     <tr><td>P12-2-XV-20<td>1<td>P2-R151<td>cross<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-2-XV-21<td>1<td>P2-R158<td>cross<td>X<td>error<td>n<td>n<td><td><td>retired
-    <tr><td>P12-2-XV-22<td>1<td>P2-R161<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-XV-23<td>1<td>P2-R162<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-XV-24<td>1<td>P2-R164<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-XV-25<td>1<td>P2-R180<td>cross<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-2-XV-26<td>1<td>P2-R194<td>cross<td>A<td>permission<td>n<td>n<td><td><td>
-    <tr><td>P12-2-XV-27<td>1<td>P2-R195<td>cross<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-2-XV-22<td>1<td>P2-R161<td>cross<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-XV-23<td>1<td>P2-R162<td>cross<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-2-XV-24<td>1<td>P2-R164<td>cross<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-XV-25<td>1<td>P2-R180<td>cross<td>E E<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-2-XV-26<td>1<td>P2-R194<td>cross<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-2-XV-27<td>1<td>P2-R195<td>cross<td>A<td>error<td>p<td>p+*<td>0 agree, 0 disagree, 40<td><td>
     <tr><td>P12-3-CLI-01<td>1<td>P3-R012<td>client<td>A<td>error<td>o<td>o<td><td><td>retired, see P12-2-CLI-22
     <tr><td>P12-3-CLI-02<td>1<td>P3-R025<td>client<td>X<td>error<td>o<td>o<td><td><td>retired
     <tr><td>P12-3-CLI-03<td>1<td>P3-R026<td>client<td>A<td>permission<td>o<td>o<td><td><td>
@@ -231,7 +232,7 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-3-CLI-05<td>1<td>P3-R038<td>client<td>E F<td>warning<td>o<td>o<td><td><td>
     <tr><td>P12-3-MAN-01<td>1<td>P3-R001<td>manual<td>A<td>permission<td>o<td>o<td><td><td>retired
     <tr><td>P12-3-MAN-02<td>1<td>P3-R011<td>manual<td>A<td>permission<td>o<td>o<td><td><td>retired
-    <tr><td>P12-3-MPD-01<td>2<td>P3-R002<td>mpd<td>E F<td>error<td>p+<td>p+<td>171 agree, 0 disagree, 179<td><td>
+    <tr><td>P12-3-MPD-01<td>2<td>P3-R002<td>mpd<td>E F<td>error<td>p+<td>p+<td>252 agree, 0 disagree, 261<td><td>
     <tr><td>P12-3-MPD-02<td>1<td>P3-R003<td>mpd<td>A<td>error<td>n<td>n<td><td><td>retired, see P12-3-MPD-01 P12-2-MPD-31
     <tr><td>P12-3-MPD-03<td>1<td>P3-R004<td>mpd<td>A<td>error<td>n<td>n<td><td><td>retired, see P12-3-MPD-01 P12-2-MPD-32
     <tr><td>P12-3-MPD-04<td>1<td>P3-R005<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>retired, see P12-3-MPD-01 P12-2-MPD-33
@@ -242,32 +243,32 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-3-MPD-09<td>2<td>P3-R013<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-3-MPD-10<td>1<td>P3-R014<td>mpd<td>X<td>error<td>n<td>n<td><td><td>retired
     <tr><td>P12-3-MPD-11<td>1<td>P3-R015<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-3-MPD-12<td>2<td>P3-R020<td>mpd<td>E F<td>error<td>p+<td>p+<td>31 agree, 4 disagree, 179<td>CS#789<td>
-    <tr><td>P12-3-MPD-13<td>2<td>P3-R023<td>mpd<td>E F<td>error<td>m<td>p+*<td>0 agree, 0 disagree, 171<td><td>
+    <tr><td>P12-3-MPD-12<td>2<td>P3-R020<td>mpd<td>E F<td>error<td>p+<td>p+<td>33 agree, 16 disagree, 260<td>CS#789<td>
+    <tr><td>P12-3-MPD-13<td>2<td>P3-R023<td>mpd<td>E F<td>error<td>m<td>p+*<td>0 agree, 0 disagree, 253<td><td>
     <tr><td>P12-3-MPD-14<td>1<td>P3-R027<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-3-MPD-15<td>3<td>P3-R028<td>mpd<td>E F<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-MPD-16<td>1<td>P3-R032<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-MPD-17<td>1<td>P3-R033<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-MPD-18<td>2<td>P3-R034<td>mpd<td>E F<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-MPD-19<td>1<td>P3-R035<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-MPD-20<td>2<td>P3-R036<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-MPD-21<td>1<td>P3-R037<td>mpd<td>E F<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-3-MPD-22<td>1<td>P3-R039<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-01<td>2<td>P3-R018<td>segment<td>A<td>error<td>c<td>c<td><td><td>
+    <tr><td>P12-3-MPD-15<td>3<td>P3-R028<td>mpd<td>E F<td>error<td>p+<td>m<td>0 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-3-MPD-16<td>1<td>P3-R032<td>mpd<td>A<td>error<td>p+<td>c+<td>38 agree, 11 disagree, 260<td><td>
+    <tr><td>P12-3-MPD-17<td>1<td>P3-R033<td>mpd<td>A<td>error<td>p+<td>c+<td>33 agree, 16 disagree, 260<td><td>
+    <tr><td>P12-3-MPD-18<td>2<td>P3-R034<td>mpd<td>E F<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-3-MPD-19<td>1<td>P3-R035<td>mpd<td>A<td>error<td>p+<td>p<td>0 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-3-MPD-20<td>2<td>P3-R036<td>mpd<td>A<td>error<td>p+*<td>c+<td>251 agree, 1 disagree, 261<td><td>
+    <tr><td>P12-3-MPD-21<td>1<td>P3-R037<td>mpd<td>E F<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-3-MPD-22<td>1<td>P3-R039<td>mpd<td>A<td>error<td>p+<td>p+<td>251 agree, 1 disagree, 261<td><td>
+    <tr><td>P12-3-SEG-01<td>2<td>P3-R018<td>segment<td>A<td>error<td>c+*<td>c+*<td>11 agree, 0 disagree, 11<td><td>
     <tr><td>P12-3-SEG-02<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-10
     <tr><td>P12-3-SEG-03<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-11
     <tr><td>P12-3-SEG-04<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-12
     <tr><td>P12-3-SEG-05<td>1<td>-<td>segment<td>X<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-06 P12-3-SEG-13
-    <tr><td>P12-3-SEG-06<td>3<td>P3-R019<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-07<td>2<td>P3-R016<td>segment<td>E F<td>error<td>p<td>p+<td>0 agree, 0 disagree, 35<td>CS#790<td>
-    <tr><td>P12-3-SEG-08<td>1<td>P3-R030<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-09<td>1<td>P3-R040<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-10<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-11<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-12<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-SEG-13<td>1<td>P3-R031<td>segment<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-3-XV-01<td>2<td>P3-R017 P3-R021<td>cross<td>E F<td>error<td>c+<td>c+<td>28 agree, 7 disagree, 179<td>CS#787<td>
-    <tr><td>P12-3-XV-02<td>1<td>-<td>cross<td>X<td>warning<td>n<td>n<td><td><td>
+    <tr><td>P12-3-SEG-06<td>3<td>P3-R019<td>segment<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-3-SEG-07<td>2<td>P3-R016<td>segment<td>E F<td>error<td>p+<td>p+<td>10 agree, 1 disagree, 49<td>CS#790<td>
+    <tr><td>P12-3-SEG-08<td>1<td>P3-R030<td>segment<td>A<td>error<td>p+<td>p+<td>248 agree, 4 disagree, 261<td><td>
+    <tr><td>P12-3-SEG-09<td>1<td>P3-R040<td>segment<td>A<td>error<td>p+<td>p+<td>0 agree, 1 disagree, 40<td><td>
+    <tr><td>P12-3-SEG-10<td>1<td>P3-R031<td>segment<td>A<td>error<td>p+*<td>p+*<td>10 agree, 1 disagree, 40<td><td>
+    <tr><td>P12-3-SEG-11<td>1<td>P3-R031<td>segment<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 8<td><td>
+    <tr><td>P12-3-SEG-12<td>1<td>P3-R031<td>segment<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 8<td><td>
+    <tr><td>P12-3-SEG-13<td>1<td>P3-R031<td>segment<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 29<td><td>
+    <tr><td>P12-3-XV-01<td>2<td>P3-R017 P3-R021<td>cross<td>E F<td>error<td>c+<td>c+<td>68 agree, 10 disagree, 260<td>CS#787<td>
+    <tr><td>P12-3-XV-02<td>1<td>-<td>cross<td>X<td>warning<td>m<td>p+*<td>0 agree, 0 disagree, 40<td><td>
     <tr><td>P12-3-XV-03<td>1<td>P3-R007<td>cross<td>X<td>error<td>n<td>n<td><td><td>retired
     <tr><td>P12-3-XV-04<td>1<td>P3-R024<td>cross<td>E F<td>warning<td>p<td>p<td><td><td>
     <tr><td>P12-4-CLI-01<td>1<td>P4-R021<td>client<td>A<td>permission<td>o<td>o<td><td><td>retired, see P12-2-CLI-19
@@ -408,100 +409,100 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-MPD-01<td>1<td>P4-R004<td>mpd<td>A<td>error<td>n<td>n<td><td><td>retired, see P12-2-MPD-04
     <tr><td>P12-4-MPD-02<td>1<td>P4-R005<td>mpd<td>A<td>permission<td>n<td>n<td><td><td>retired, see P12-2-MPD-05
     <tr><td>P12-4-MPD-03<td>1<td>P4-R008<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-04<td>1<td>P4-R009<td>mpd<td>A<td>error<td>p+<td>p+<td>153 agree, 18 disagree, 179<td>CS#789<td>
+    <tr><td>P12-4-MPD-04<td>1<td>P4-R009<td>mpd<td>A<td>error<td>p+<td>p+<td>234 agree, 18 disagree, 261<td>CS#789<td>
     <tr><td>P12-4-MPD-05<td>1<td>P4-R010<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-06<td>1<td>P4-R013<td>mpd<td>A<td>error<td>p+<td>p+<td>175 agree, 4 disagree, 179<td><td>
-    <tr><td>P12-4-MPD-07<td>1<td>P4-R014<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 179<td><td>
-    <tr><td>P12-4-MPD-08<td>1<td>P4-R015<td>mpd<td>A<td>error<td>c+<td>c+<td>82 agree, 0 disagree, 179<td>CS#793<td>
-    <tr><td>P12-4-MPD-09<td>2<td>P4-R017<td>mpd<td>E G<td>error<td>p+<td>p+*<td>153 agree, 18 disagree, 179<td>CS#789<td>
+    <tr><td>P12-4-MPD-06<td>1<td>P4-R013<td>mpd<td>A<td>error<td>p+<td>p+<td>255 agree, 5 disagree, 261<td><td>
+    <tr><td>P12-4-MPD-07<td>1<td>P4-R014<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-4-MPD-08<td>1<td>P4-R015<td>mpd<td>A<td>error<td>c+<td>c+<td>116 agree, 0 disagree, 260<td>CS#793<td>
+    <tr><td>P12-4-MPD-09<td>2<td>P4-R017<td>mpd<td>E G<td>error<td>p+<td>p+*<td>234 agree, 18 disagree, 261<td>CS#789<td>
     <tr><td>P12-4-MPD-10<td>1<td>P4-R018<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-11<td>1<td>P4-R019<td>mpd<td>A<td>permission<td>m+<td>m<td>0 agree, 0 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-12<td>4<td>P4-R020<td>mpd<td>E D<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-13<td>1<td>P4-R027<td>mpd<td>A<td>error<td>m<td>p<td><td><td>
+    <tr><td>P12-4-MPD-11<td>1<td>P4-R019<td>mpd<td>A<td>permission<td>m+<td>m<td>0 agree, 0 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-12<td>4<td>P4-R020<td>mpd<td>E D<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-13<td>1<td>P4-R027<td>mpd<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
     <tr><td>P12-4-MPD-14<td>1<td>P4-R030<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-15<td>1<td>P4-R058<td>mpd<td>A<td>error<td>p+<td>p+<td>9 agree, 31 disagree, 50<td><td>
+    <tr><td>P12-4-MPD-15<td>1<td>P4-R058<td>mpd<td>A<td>error<td>p+<td>p+<td>11 agree, 48 disagree, 74<td><td>
     <tr><td>P12-4-MPD-16<td>1<td>P4-R061<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-17<td>3<td>P4-R063<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-18<td>1<td>P4-R072<td>mpd<td>A<td>warning<td>c+<td>c+<td>40 agree, 0 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-19<td>1<td>P4-R073<td>mpd<td>A<td>error<td>p+<td>p+<td>40 agree, 0 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-20<td>1<td>P4-R075<td>mpd<td>A<td>error<td>c+<td>c+<td>5 agree, 35 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-21<td>1<td>P4-R076<td>mpd<td>A<td>permission<td>c+<td>m<td>0 agree, 0 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-22<td>1<td>P4-R077<td>mpd<td>A<td>error<td>c+<td>c+<td>5 agree, 35 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-23<td>2<td>P4-R079<td>mpd<td>E G<td>permission<td>c+<td>m<td>0 agree, 0 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-24<td>1<td>P4-R080<td>mpd<td>A<td>permission<td>p+<td>m<td>0 agree, 0 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-25<td>1<td>P4-R081<td>mpd<td>A<td>error<td>p+<td>p+<td>1 agree, 39 disagree, 50<td><td>
+    <tr><td>P12-4-MPD-17<td>3<td>P4-R063<td>mpd<td>E E<td>error<td>p+<td>c+<td>59 agree, 13 disagree, 255<td><td>
+    <tr><td>P12-4-MPD-18<td>1<td>P4-R072<td>mpd<td>A<td>warning<td>c+<td>c+<td>59 agree, 0 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-19<td>1<td>P4-R073<td>mpd<td>A<td>error<td>p+<td>p+<td>59 agree, 0 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-20<td>1<td>P4-R075<td>mpd<td>A<td>error<td>c+<td>c+<td>6 agree, 53 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-21<td>1<td>P4-R076<td>mpd<td>A<td>permission<td>c+<td>m<td>0 agree, 0 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-22<td>1<td>P4-R077<td>mpd<td>A<td>error<td>c+<td>c+<td>6 agree, 53 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-23<td>2<td>P4-R079<td>mpd<td>E G<td>permission<td>c+<td>m<td>0 agree, 0 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-24<td>1<td>P4-R080<td>mpd<td>A<td>permission<td>p+<td>m<td>0 agree, 0 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-25<td>1<td>P4-R081<td>mpd<td>A<td>error<td>p+<td>p+<td>1 agree, 58 disagree, 74<td><td>
     <tr><td>P12-4-MPD-26<td>1<td>P4-R082<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-27<td>1<td>P4-R083<td>mpd<td>A<td>error<td>c+<td>c+<td>32 agree, 8 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-28<td>1<td>P4-R084<td>mpd<td>A<td>warning<td>c+<td>c+<td>8 agree, 32 disagree, 50<td><td>retired, see P12-4-MPD-62
-    <tr><td>P12-4-MPD-29<td>1<td>P4-R087<td>mpd<td>A<td>warning<td>c+<td>c+<td>8 agree, 32 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-30<td>1<td>P4-R088<td>mpd<td>A<td>error<td>c<td>c+*<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-MPD-27<td>1<td>P4-R083<td>mpd<td>A<td>error<td>c+<td>c+<td>50 agree, 9 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-28<td>1<td>P4-R084<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>retired, see P12-4-MPD-62
+    <tr><td>P12-4-MPD-29<td>1<td>P4-R087<td>mpd<td>A<td>warning<td>c+<td>c+<td>10 agree, 49 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-30<td>1<td>P4-R088<td>mpd<td>A<td>error<td>c<td>c+<td>0 agree, 0 disagree, 59<td><td>
     <tr><td>P12-4-MPD-31<td>1<td>P4-R089<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-32<td>1<td>P4-R090<td>mpd<td>A<td>permission<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-33<td>1<td>P4-R091<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 50<td><td>
+    <tr><td>P12-4-MPD-32<td>1<td>P4-R090<td>mpd<td>A<td>permission<td>p+<td>p+<td>8 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-33<td>1<td>P4-R091<td>mpd<td>A<td>error<td>m+<td>m<td>0 agree, 0 disagree, 74<td><td>
     <tr><td>P12-4-MPD-34<td>1<td>P4-R092<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-35<td>1<td>P4-R093<td>mpd<td>A<td>warning<td>m<td>m<td><td>CS#791<td>
-    <tr><td>P12-4-MPD-36<td>3<td>P4-R094<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-37<td>1<td>P4-R095<td>mpd<td>A<td>error<td>c+<td>p+<td>37 agree, 3 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-38<td>1<td>P4-R096<td>mpd<td>A<td>error<td>p+<td>p+<td>37 agree, 3 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-39<td>1<td>P4-R097<td>mpd<td>A<td>error<td>c+<td>c+<td>37 agree, 3 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-40<td>2<td>P4-R098<td>mpd<td>A<td>warning<td>p+<td>m<td>0 agree, 0 disagree, 50<td><td>retired, see P12-2-MPD-68
+    <tr><td>P12-4-MPD-35<td>1<td>P4-R093<td>mpd<td>A<td>warning<td>m+<td>m<td>0 agree, 0 disagree, 8<td>CS#791<td>
+    <tr><td>P12-4-MPD-36<td>3<td>P4-R094<td>mpd<td>E E<td>error<td>c+<td>c+<td>56 agree, 3 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-37<td>1<td>P4-R095<td>mpd<td>A<td>error<td>c+<td>p+<td>56 agree, 3 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-38<td>1<td>P4-R096<td>mpd<td>A<td>error<td>p+<td>p+<td>56 agree, 3 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-39<td>1<td>P4-R097<td>mpd<td>A<td>error<td>c+<td>c+<td>56 agree, 3 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-40<td>2<td>P4-R098<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>retired, see P12-2-MPD-68
     <tr><td>P12-4-MPD-41<td>1<td>P4-R099<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-42<td>1<td>P4-R100<td>mpd<td>A<td>error<td>c<td>c+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-43<td>2<td>P4-R101<td>mpd<td>E B<td>error<td>c+<td>c+*<td>29 agree, 11 disagree, 50<td><td>
-    <tr><td>P12-4-MPD-44<td>1<td>P4-R103<td>mpd<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-45<td>1<td>P4-R106<td>mpd<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-46<td>1<td>P4-R107<td>mpd<td>A<td>error<td>c<td>c<td><td><td>
-    <tr><td>P12-4-MPD-47<td>1<td>P4-R108<td>mpd<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-48<td>1<td>P4-R109<td>mpd<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 127<td><td>
-    <tr><td>P12-4-MPD-49<td>1<td>P4-R112<td>mpd<td>A<td>warning<td>c<td>c+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-50<td>1<td>P4-R116<td>mpd<td>A<td>warning<td>p<td>p<td><td><td>
-    <tr><td>P12-4-MPD-51<td>1<td>P4-R117<td>mpd<td>A<td>error<td>p<td>p<td><td><td>
-    <tr><td>P12-4-MPD-52<td>1<td>P4-R118<td>mpd<td>A<td>warning<td>c<td>c+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-53<td>1<td>P4-R119<td>mpd<td>A<td>warning<td>c<td>c+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-54<td>1<td>P4-R122<td>mpd<td>A<td>permission<td>p<td>m<td><td><td>
-    <tr><td>P12-4-MPD-55<td>1<td>P4-R123<td>mpd<td>A<td>permission<td>c<td>c+<td>0 agree, 0 disagree, 40<td><td>
-    <tr><td>P12-4-MPD-56<td>1<td>P4-R124<td>mpd<td>A<td>warning<td>c<td>c+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-MPD-42<td>1<td>P4-R100<td>mpd<td>A<td>error<td>c+<td>c+<td>8 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-43<td>2<td>P4-R101<td>mpd<td>E B<td>error<td>c+<td>c+*<td>47 agree, 12 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-44<td>1<td>P4-R103<td>mpd<td>A<td>error<td>p+<td>p+<td>8 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-45<td>1<td>P4-R106<td>mpd<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-46<td>1<td>P4-R107<td>mpd<td>A<td>error<td>c<td>c+<td>0 agree, 0 disagree, 8<td><td>
+    <tr><td>P12-4-MPD-47<td>1<td>P4-R108<td>mpd<td>A<td>error<td>p+<td>p+<td>8 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-48<td>1<td>P4-R109<td>mpd<td>A<td>error<td>p+<td>p+<td>0 agree, 8 disagree, 198<td><td>
+    <tr><td>P12-4-MPD-49<td>1<td>P4-R112<td>mpd<td>A<td>warning<td>c+<td>c+<td>8 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-50<td>1<td>P4-R116<td>mpd<td>A<td>warning<td>p<td>p+<td>0 agree, 0 disagree, 8<td><td>
+    <tr><td>P12-4-MPD-51<td>1<td>P4-R117<td>mpd<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 8<td><td>
+    <tr><td>P12-4-MPD-52<td>1<td>P4-R118<td>mpd<td>A<td>warning<td>c<td>c+<td>0 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-53<td>1<td>P4-R119<td>mpd<td>A<td>warning<td>c<td>c+<td>0 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-54<td>1<td>P4-R122<td>mpd<td>A<td>permission<td>p+<td>m<td>0 agree, 0 disagree, 8<td><td>
+    <tr><td>P12-4-MPD-55<td>1<td>P4-R123<td>mpd<td>A<td>permission<td>c<td>c+<td>0 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-56<td>1<td>P4-R124<td>mpd<td>A<td>warning<td>c<td>c+<td>0 agree, 0 disagree, 59<td><td>
     <tr><td>P12-4-MPD-57<td>1<td>P4-R128<td>mpd<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-MPD-58<td>1<td>P4-R179<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-59<td>1<td>P4-R182<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-60<td>1<td>P4-R191<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-61<td>1<td>P4-R203<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-62<td>2<td>P4-R208<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-63<td>1<td>P4-R224<td>mpd<td>E C<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-64<td>1<td>P4-R226<td>mpd<td>A<td>permission<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-65<td>1<td>P4-R227<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-66<td>1<td>P4-R229<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-67<td>1<td>P4-R231<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-68<td>2<td>P4-R232<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-69<td>1<td>P4-R233<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-70<td>2<td>P4-R234<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-71<td>1<td>P4-R235<td>mpd<td>A<td>permission<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-72<td>1<td>P4-R249<td>mpd<td>E G<td>error<td>n<td>n<td><td>CS#781<td>
-    <tr><td>P12-4-MPD-73<td>2<td>P4-R250<td>mpd<td>E G<td>warning<td>n<td>n<td><td>CS#781<td>
-    <tr><td>P12-4-MPD-74<td>1<td>P4-R251<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-75<td>1<td>P4-R252<td>mpd<td>E E<td>warning<td>n<td>n<td><td><td>
+    <tr><td>P12-4-MPD-58<td>1<td>P4-R179<td>mpd<td>A<td>warning<td>m<td>p+<td>0 agree, 0 disagree, 116<td><td>
+    <tr><td>P12-4-MPD-59<td>1<td>P4-R182<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-60<td>1<td>P4-R191<td>mpd<td>A<td>error<td>p<td>m<td><td><td>
+    <tr><td>P12-4-MPD-61<td>1<td>P4-R203<td>mpd<td>A<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-62<td>2<td>P4-R208<td>mpd<td>A<td>error<td>p+<td>p+<td>9 agree, 50 disagree, 74<td><td>
+    <tr><td>P12-4-MPD-63<td>1<td>P4-R224<td>mpd<td>E C<td>error<td>p<td>p+<td>0 agree, 0 disagree, 253<td><td>
+    <tr><td>P12-4-MPD-64<td>1<td>P4-R226<td>mpd<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MPD-65<td>1<td>P4-R227<td>mpd<td>A<td>warning<td>p+<td>p+<td>49 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-4-MPD-66<td>1<td>P4-R229<td>mpd<td>A<td>warning<td>p<td>m<td><td><td>
+    <tr><td>P12-4-MPD-67<td>1<td>P4-R231<td>mpd<td>A<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-68<td>2<td>P4-R232<td>mpd<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-MPD-69<td>1<td>P4-R233<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-70<td>2<td>P4-R234<td>mpd<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-71<td>1<td>P4-R235<td>mpd<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-MPD-72<td>1<td>P4-R249<td>mpd<td>E G<td>error<td>p+<td>p+<td>6 agree, 53 disagree, 74<td>CS#781<td>
+    <tr><td>P12-4-MPD-73<td>2<td>P4-R250<td>mpd<td>E G<td>warning<td>m<td>p+<td>0 agree, 0 disagree, 59<td>CS#781<td>
+    <tr><td>P12-4-MPD-74<td>1<td>P4-R251<td>mpd<td>E E<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-75<td>1<td>P4-R252<td>mpd<td>E E<td>warning<td>m<td>m<td><td><td>
     <tr><td>P12-4-MPD-76<td>1<td>P4-R253<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>retired, see P12-2-MPD-66
-    <tr><td>P12-4-MPD-77<td>2<td>P4-R254<td>mpd<td>E E<td>warning<td>n<td>n<td><td><td>
+    <tr><td>P12-4-MPD-77<td>2<td>P4-R254<td>mpd<td>E E<td>warning<td>m<td>m<td><td><td>
     <tr><td>P12-4-MPD-78<td>1<td>P4-R256<td>mpd<td>E E<td>error<td>n<td>n<td><td><td>retired, see P12-2-MPD-64
-    <tr><td>P12-4-MPD-79<td>2<td>P4-R260<td>mpd<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-80<td>2<td>P4-R261<td>mpd<td>A<td>error<td>n<td>n<td><td>dashcheck#26<td>
-    <tr><td>P12-4-MPD-81<td>2<td>P4-R262<td>mpd<td>E D<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-82<td>1<td>P4-R274<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-83<td>1<td>P4-R275<td>mpd<td>E G<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-84<td>1<td>P4-R107<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-MPD-85<td>1<td>P4-R117<td>mpd<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-SEG-01<td>1<td>P4-R104<td>segment<td>A<td>warning<td>c<td>c<td><td><td>
-    <tr><td>P12-4-SEG-02<td>1<td>P4-R110<td>segment<td>A<td>error<td>c<td>c<td><td><td>
+    <tr><td>P12-4-MPD-79<td>2<td>P4-R260<td>mpd<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 59<td><td>
+    <tr><td>P12-4-MPD-80<td>2<td>P4-R261<td>mpd<td>A<td>error<td>p<td>p+*<td>0 agree, 0 disagree, 59<td>dashcheck#26<td>
+    <tr><td>P12-4-MPD-81<td>2<td>P4-R262<td>mpd<td>E D<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-4-MPD-82<td>1<td>P4-R274<td>mpd<td>A<td>warning<td>p<td>p<td><td><td>
+    <tr><td>P12-4-MPD-83<td>1<td>P4-R275<td>mpd<td>E G<td>error<td>m<td>c+<td>0 agree, 0 disagree, 261<td><td>
+    <tr><td>P12-4-MPD-84<td>1<td>P4-R107<td>mpd<td>A<td>warning<td>p<td>c+<td>0 agree, 0 disagree, 8<td><td>
+    <tr><td>P12-4-MPD-85<td>1<td>P4-R117<td>mpd<td>A<td>warning<td>p<td>p+<td>0 agree, 0 disagree, 8<td><td>
+    <tr><td>P12-4-SEG-01<td>1<td>P4-R104<td>segment<td>A<td>warning<td>c+<td>c+<td>1 agree, 7 disagree, 8<td><td>
+    <tr><td>P12-4-SEG-02<td>1<td>P4-R110<td>segment<td>A<td>error<td>c<td>c+<td>0 agree, 0 disagree, 40<td><td>
     <tr><td>P12-4-SEG-03<td>1<td>P4-R111<td>segment<td>A<td>warning<td>m<td>m<td><td><td>
-    <tr><td>P12-4-SEG-04<td>1<td>P4-R113<td>segment<td>A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-4-SEG-04<td>1<td>P4-R113<td>segment<td>A<td>error<td>p<td>p+<td>0 agree, 0 disagree, 8<td><td>
     <tr><td>P12-4-SEG-05<td>1<td>P4-R114<td>segment<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-SEG-06<td>1<td>P4-R115<td>segment<td>A<td>error<td>c<td>c<td><td><td>
+    <tr><td>P12-4-SEG-06<td>1<td>P4-R115<td>segment<td>A<td>error<td>c<td>c+<td>0 agree, 0 disagree, 8<td><td>
     <tr><td>P12-4-SEG-07<td>1<td>P4-R120<td>segment<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-SEG-08<td>1<td>P4-R259<td>segment<td>E E<td>error<td>n<td>n<td><td><td>retired, see P12-2-SEG-03
-    <tr><td>P12-4-SEG-09<td>1<td>P4-R110<td>segment<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-01<td>1<td>P4-R006<td>cross<td>A<td>error<td>m<td>p<td><td><td>
-    <tr><td>P12-4-XV-02<td>1<td>P4-R007<td>cross<td>A<td>error<td>m<td>p<td><td><td>
-    <tr><td>P12-4-XV-03<td>2<td>P4-R016<td>cross<td>A<td>error<td>n<td>n<td><td>CS#793<td>
+    <tr><td>P12-4-SEG-09<td>1<td>P4-R110<td>segment<td>A<td>warning<td>p<td>c+*<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-XV-01<td>1<td>P4-R006<td>cross<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-XV-02<td>1<td>P4-R007<td>cross<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-XV-03<td>2<td>P4-R016<td>cross<td>A<td>error<td>p+<td>c+*<td>116 agree, 0 disagree, 260<td>CS#793<td>
     <tr><td>P12-4-XV-04<td>1<td>P4-R034<td>cross<td>A<td>error<td>n<td>n<td><td><td>retired, see P12-2-XV-14
     <tr><td>P12-4-XV-05<td>1<td>P4-R037<td>cross<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-06<td>1<td>P4-R039<td>cross<td>A<td>permission<td>m<td>m<td><td><td>
@@ -512,62 +513,62 @@ One row per statement. Retired statements stay listed. Columns: revision; class 
     <tr><td>P12-4-XV-11<td>1<td>P4-R044<td>cross<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-12<td>1<td>P4-R045<td>cross<td>A<td>permission<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-13<td>1<td>P4-R046<td>cross<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-XV-14<td>2<td>P4-R047<td>cross<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-4-XV-14<td>2<td>P4-R047<td>cross<td>A<td>error<td>m<td>p<td><td><td>
     <tr><td>P12-4-XV-15<td>1<td>P4-R048<td>cross<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-16<td>1<td>P4-R049<td>cross<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-17<td>1<td>P4-R050<td>cross<td>A<td>error<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-18<td>1<td>P4-R052<td>cross<td>A<td>permission<td>m<td>m<td><td><td>
-    <tr><td>P12-4-XV-19<td>1<td>P4-R057<td>cross<td>A<td>error<td>m+<td>p+<td>8 agree, 32 disagree, 50<td><td>
+    <tr><td>P12-4-XV-19<td>1<td>P4-R057<td>cross<td>A<td>error<td>m+<td>p+<td>10 agree, 49 disagree, 74<td><td>
     <tr><td>P12-4-XV-20<td>1<td>P4-R064<td>cross<td>A<td>error<td>n<td>n<td><td><td>retired
     <tr><td>P12-4-XV-21<td>1<td>P4-R085<td>cross<td>A<td>warning<td>m<td>m<td><td><td>
     <tr><td>P12-4-XV-22<td>1<td>P4-R086<td>cross<td>A<td>warning<td>m<td>m<td><td><td>
-    <tr><td>P12-4-XV-23<td>2<td>P4-R102<td>cross<td>E B<td>error<td>p<td>p<td><td><td>
-    <tr><td>P12-4-XV-24<td>1<td>P4-R105<td>cross<td>A<td>error<td>c<td>c<td><td><td>
+    <tr><td>P12-4-XV-23<td>2<td>P4-R102<td>cross<td>E B<td>error<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-XV-24<td>1<td>P4-R105<td>cross<td>A<td>error<td>c+<td>c+<td>1 agree, 0 disagree, 8<td><td>
     <tr><td>P12-4-XV-25<td>1<td>P4-R121<td>cross<td>A<td>error<td>m<td>m<td><td><td>
-    <tr><td>P12-4-XV-26<td>1<td>P4-R174<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-27<td>2<td>P4-R175<td>cross<td>E D<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-28<td>1<td>P4-R181<td>cross<td>A<td>permission<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-29<td>1<td>P4-R188<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-30<td>1<td>P4-R189<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-31<td>1<td>P4-R190<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-32<td>1<td>P4-R192<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-33<td>1<td>P4-R193<td>cross<td>E B<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-34<td>1<td>P4-R199<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-35<td>1<td>P4-R202<td>cross<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-36<td>1<td>P4-R204<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-37<td>1<td>P4-R230<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-38<td>1<td>P4-R236<td>cross<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-39<td>1<td>P4-R239<td>cross<td>A<td>warning<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-40<td>2<td>P4-R240<td>cross<td>E C<td>permission<td>n<td>n<td><td><td>
+    <tr><td>P12-4-XV-26<td>1<td>P4-R174<td>cross<td>A<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-XV-27<td>2<td>P4-R175<td>cross<td>E D<td>error<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-4-XV-28<td>1<td>P4-R181<td>cross<td>A<td>permission<td>o<td>o<td><td><td>
+    <tr><td>P12-4-XV-29<td>1<td>P4-R188<td>cross<td>A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-4-XV-30<td>1<td>P4-R189<td>cross<td>A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-4-XV-31<td>1<td>P4-R190<td>cross<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-XV-32<td>1<td>P4-R192<td>cross<td>A<td>error<td>p<td>p<td><td><td>
+    <tr><td>P12-4-XV-33<td>1<td>P4-R193<td>cross<td>E B<td>error<td>m<td>p<td><td><td>
+    <tr><td>P12-4-XV-34<td>1<td>P4-R199<td>cross<td>A<td>error<td>m<td>p<td><td><td>
+    <tr><td>P12-4-XV-35<td>1<td>P4-R202<td>cross<td>A<td>warning<td>m<td>m<td><td><td>
+    <tr><td>P12-4-XV-36<td>1<td>P4-R204<td>cross<td>A<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-XV-37<td>1<td>P4-R230<td>cross<td>A<td>error<td>o<td>m<td><td><td>
+    <tr><td>P12-4-XV-38<td>1<td>P4-R236<td>cross<td>A<td>warning<td>o<td>m<td><td><td>
+    <tr><td>P12-4-XV-39<td>1<td>P4-R239<td>cross<td>A<td>warning<td>o<td>m<td><td><td>
+    <tr><td>P12-4-XV-40<td>2<td>P4-R240<td>cross<td>E C<td>permission<td>o<td>p<td><td><td>
     <tr><td>P12-4-XV-41<td>1<td>P4-R255<td>cross<td>E E<td>error<td>n<td>n<td><td><td>retired, see P12-2-XV-25
     <tr><td>P12-4-XV-42<td>1<td>P4-R257<td>cross<td>X E<td>warning<td>n<td>n<td><td><td>retired, see P12-2-SEG-04
-    <tr><td>P12-4-XV-43<td>2<td>P4-R258<td>cross<td>E E<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-44<td>1<td>P4-R270<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-45<td>1<td>P4-R271<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-46<td>1<td>P4-R272<td>cross<td>A<td>error<td>n<td>n<td><td><td>
-    <tr><td>P12-4-XV-47<td>1<td>P4-R273<td>cross<td>A<td>error<td>n<td>n<td><td><td>
+    <tr><td>P12-4-XV-43<td>2<td>P4-R258<td>cross<td>E E<td>error<td>m<td>m<td><td><td>
+    <tr><td>P12-4-XV-44<td>1<td>P4-R270<td>cross<td>A<td>error<td>o<td>m<td><td><td>
+    <tr><td>P12-4-XV-45<td>1<td>P4-R271<td>cross<td>A<td>error<td>o<td>m<td><td><td>
+    <tr><td>P12-4-XV-46<td>1<td>P4-R272<td>cross<td>A<td>error<td>m<td>c<td><td><td>
+    <tr><td>P12-4-XV-47<td>1<td>P4-R273<td>cross<td>A<td>error<td>p<td>p<td><td><td>
     <tr><td>P12-5-CLI-01<td>1<td>-<td>client<td>X<td>info<td>o<td>o<td><td><td>
     <tr><td>P12-5-CLI-02<td>1<td>-<td>client<td>X<td>info<td>o<td>o<td><td><td>
     <tr><td>P12-5-CLI-03<td>1<td>-<td>client<td>X<td>info<td>o<td>o<td><td><td>
-    <tr><td>P12-5-MPD-01<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-5-MPD-02<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-5-MPD-03<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-5-MPD-04<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-7-MPD-01<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-7-MPD-02<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-7-MPD-03<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-7-MPD-04<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-7-XV-01<td>1<td>-<td>cross<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-7-XV-02<td>1<td>-<td>cross<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-8-MPD-01<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-8-MPD-02<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-8-MPD-03<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-8-MPD-04<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-8-XV-01<td>1<td>-<td>cross<td>X<td>info<td>n<td>n<td><td><td>
+    <tr><td>P12-5-MPD-01<td>1<td>-<td>mpd<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 253<td><td>
+    <tr><td>P12-5-MPD-02<td>1<td>-<td>mpd<td>X<td>info<td>m<td>m<td><td><td>
+    <tr><td>P12-5-MPD-03<td>1<td>-<td>mpd<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 253<td><td>
+    <tr><td>P12-5-MPD-04<td>1<td>-<td>mpd<td>X<td>info<td>m<td>m<td><td><td>
+    <tr><td>P12-7-MPD-01<td>1<td>-<td>mpd<td>X<td>info<td>p+<td>p+<td>78 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-7-MPD-02<td>1<td>-<td>mpd<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 29<td><td>
+    <tr><td>P12-7-MPD-03<td>1<td>-<td>mpd<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 253<td><td>
+    <tr><td>P12-7-MPD-04<td>1<td>-<td>mpd<td>X<td>info<td>p+<td>p+<td>49 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-7-XV-01<td>1<td>-<td>cross<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-7-XV-02<td>1<td>-<td>cross<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-8-MPD-01<td>1<td>-<td>mpd<td>X<td>info<td>p+<td>p+<td>78 agree, 0 disagree, 260<td><td>
+    <tr><td>P12-8-MPD-02<td>1<td>-<td>mpd<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-8-MPD-03<td>1<td>-<td>mpd<td>X<td>info<td>p+<td>p+<td>252 agree, 0 disagree, 261<td><td>
+    <tr><td>P12-8-MPD-04<td>1<td>-<td>mpd<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-8-XV-01<td>1<td>-<td>cross<td>X<td>info<td>p+<td>p+<td>252 agree, 0 disagree, 261<td><td>
     <tr><td>P12-9-CLI-01<td>1<td>-<td>client<td>X<td>info<td>o<td>o<td><td><td>
-    <tr><td>P12-9-MPD-01<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-9-MPD-02<td>1<td>-<td>mpd<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-9-SEG-01<td>1<td>-<td>segment<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-9-XV-01<td>1<td>-<td>cross<td>X<td>info<td>n<td>n<td><td><td>
-    <tr><td>P12-9-XV-02<td>1<td>-<td>cross<td>X<td>info<td>n<td>n<td><td><td>
+    <tr><td>P12-9-MPD-01<td>1<td>-<td>mpd<td>X<td>info<td>p+<td>p+<td>252 agree, 0 disagree, 261<td><td>
+    <tr><td>P12-9-MPD-02<td>1<td>-<td>mpd<td>X<td>info<td>m<td>m<td><td><td>
+    <tr><td>P12-9-SEG-01<td>1<td>-<td>segment<td>X<td>info<td>m<td>p+<td>0 agree, 0 disagree, 40<td><td>
+    <tr><td>P12-9-XV-01<td>1<td>-<td>cross<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 29<td><td>
+    <tr><td>P12-9-XV-02<td>1<td>-<td>cross<td>X<td>info<td>p<td>p+<td>0 agree, 0 disagree, 29<td><td>
 </table>

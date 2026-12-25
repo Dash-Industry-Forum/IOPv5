@@ -22,3 +22,16 @@ The checker reads the Segment named by BaseURL from the local file system, relat
 makes no network access. It uses only the Python standard library and PyYAML. The synthetic vectors are
 structurally valid but not playable. Real packager output (for example MP4Box `-profile onDemand`)
 can be checked the same way.
+
+## Real-media vectors (campaign 10)
+
+`media_vectors/make_media_vectors.py OUTDIR [--index FILE]` generates 40 vectors from free synthetic
+content (FFmpeg lavfi test pictures and a sine tone, libx264 and AAC, GPAC MP4Box `--cmaf=cmfc`): 13
+conforming and 27 with one documented defect each, for on-demand indexing, live addressing (`$Number$`,
+`$Time$`/SegmentTimeline, static and dynamic), Segment timing, multi-Period, live-to-VoD conversion and
+chunked low latency with `prft` and edit lists. The vector table (`VECTORS` in the script) is the
+expectation: defect, `negative_for` and `positive_for` statements. Generation is byte-deterministic
+(box creation times are zeroed). `media_vectors/vectors-index.csv` is the generated index with the
+SHA-256 of each MPD; the media (about 76 MB) are kept outside the repository with a `SHA256SUMS`.
+Dynamic MPDs carry the placeholders `@@AST-<s>@@` and `@@NOW@@`, which the HTTP router of the validator
+comparison replaces at request time. Tools: ffmpeg and MP4Box on PATH (or `FFMPEG`, `MP4BOX`).
