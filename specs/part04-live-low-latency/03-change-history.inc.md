@@ -39,5 +39,5 @@
     <tr>
       <td>0.7.1
       <td>Editorial (structure)
-      <td>Clause 2 lists the normative and informative references cited in this part; the one-sentence clause "Live Services" before the change history removed, so that the live services are clause 4; Change History moved to the end; paths of the authoring workspace removed from the visible text. No requirement changed.
+      <td>Clause 2 lists the normative and informative references cited in this part; the one-sentence clause "Live Services" before the change history removed, so that the live services are clause 4; Change History moved to the end; paths of the authoring workspace removed from the visible text; in the live-to-VoD content offering, a sentence states the <code><b>Period</b>@start</code> values that follow from the Period durations when <code><b>Period</b>@start</code> is used (campaign 11, T-28). No requirement changed.
 </table>
