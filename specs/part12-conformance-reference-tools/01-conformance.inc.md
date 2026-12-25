@@ -245,6 +245,39 @@ Note: Parts 5, 7, 8 and 9 have no requirement inventory; their statements
 ([[#conformance-mapping]]) are feature-level and experimental until their sentences have
 requirement IDs.
 
+### Requirements awaiting ISO verification ### {#iso-verification-pending}
+
+A requirement whose claim about ISO/IEC 23009-1, ISO/IEC 14496-12 or ISO/IEC 23000-19 has not
+been checked against the cited standard is followed in its part by a note that starts
+"Note: ISO verification pending (V-NN)", where V-NN is the verification task. The catalogue tool
+reads these notes from the sources of Parts 2, 3, 4 and 11 and records the V-numbers with the
+statements of the requirement (catalogue and crosswalk column `iso_verification`, column ISO of
+[[#annex-crosswalk-table]]; every note with the requirements it was matched to is listed in
+`docs/reconciliation/part12/iso-pending.csv`). The class of such a statement still follows the
+status of its requirement, and that status does not say that the ISO claim was checked.
+
+A note belongs to the requirement it follows in the same clause: to the requirement sentences
+of the nearest preceding paragraph that holds a requirement, or, when that text is a list item,
+to the last requirement sentence of the item. Other notes and paragraphs without a requirement
+in between are passed over. A note that follows no requirement sentence is listed without a
+requirement and changes no statement.
+
+A statement never fails on an unverified ISO claim alone. A statement of a requirement with
+such a note is experimental, whatever the status of the requirement, when both of the following
+hold:
+
+1. it could fail: its severity is error, or a validator code linked to it has the check severity
+    error; and
+2. the requirement has no agreed DASH-IF source of its own (the DASH-IF Timing Model, IOP v4.3,
+    the CR Low-latency Modes r8 or the Conversion of Live Services to VoD): it restates
+    ISO/IEC 23009-1, or it is an editor resolution or an interim rule.
+
+A statement of a requirement with an agreed DASH-IF source keeps its class: the requirement
+applies as DASH-IF text whatever the ISO answer, and the note records whether it is also an
+ISO requirement or an additional IOP constraint. A warning, a permission and an informative
+statement keep their class, because they cannot fail. When the verification is recorded and the
+note is removed, the statement returns to the class of its requirement in a new revision.
+
 ## Severity ## {#statement-severity}
 
 The severity of a statement follows the conformance keyword of its requirement
@@ -275,7 +308,7 @@ edition of the earlier document. The editions used are:
   <thead>
     <tr><th>Edition<th>Document<th>Edition or revision<th>Role
   <tbody>
-    <tr><td>IOP5-P2, IOP5-P3, IOP5-P4<td>DASH-IF IOP v5 Parts 2, 3 and 4<td>the revision in each part (today Part 2 0.5, Part 3 0.4 and Part 4 0.7; generated from the parts)<td>source of the requirement IDs
+    <tr><td>IOP5-P2, IOP5-P3, IOP5-P4<td>DASH-IF IOP v5 Parts 2, 3 and 4<td>the current revision of each part (catalogue column `part_revision`, generated from the parts)<td>source of the requirement IDs
     <tr><td>IOP5-P5-P9<td>DASH-IF IOP v5 Parts 5, 7, 8 and 9<td>the revision in each part (today Part 5 5.0.0, Part 7 5.1.0, Part 8 5.1.0, Part 9 5.0.0)<td>feature-level statements
     <tr><td>DASH-5<td>ISO/IEC 23009-1<td>5th edition (2022); MPD schema 169fbd3<td>normative baseline cited by the IOP v5 parts; primary schema check
     <tr><td>DASH-6<td>ISO/IEC 23009-1<td>6th edition (2026); MPD schema cc941bd<td>additional schema check; its new features are used only where a part permits them; clause numbers of its text are not checked
