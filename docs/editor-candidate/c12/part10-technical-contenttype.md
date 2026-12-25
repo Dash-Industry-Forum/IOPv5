@@ -1,7 +1,7 @@
 # Part 10: technical correction of `@contentType` for timed metadata (editor decision Q3)
 
 Branch `maintenance/part10-technical-contenttype`, on top of the editorial candidate
-`maintenance/part10-5.0.1-candidate` (5.0.1-draft.2). Candidate label **5.x-tc-draft.1**: the version
+`maintenance/part10-5.0.1-candidate` (5.0.1-draft.2). Candidate label **5.1.0-draft.1**: the version
 number is not decided here (see "Version" below). Not published.
 
 **Decision.** Campaign 12, Block A, Q3: alternative A. For the timed metadata Adaptation Sets of Part 10,
@@ -41,5 +41,5 @@ changes." By that rule a technical correction gives **5.1.0**. Options for the e
    version then tells implementers that a checked value changed.
 2. 5.0.1 with both: one release, but a PATCH version would carry a normative change, against the rule.
 
-Until the editor decides, the cover, title and running header show `5.x-tc-draft.1` and the catalogue status
+Coordinator resolution (Campaign 12): the versioning rule of `docs/publication/architecture.md` (PATCH for editorial corrections, MINOR for technical changes) settles option 1, so the candidate is 5.1.0. The cover, title and running header show `5.1.0-draft.1` and the catalogue status
 Working Draft (draft marks on every page).

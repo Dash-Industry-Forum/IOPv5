@@ -4,7 +4,7 @@
   https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part10-v5.0.0.pdf
   The words are those of the published document. Candidate 5.0.1-draft.1 (unchanged in draft.2) corrects the
   editorial errata listed in docs/editor-candidate/c11/errata-part10-changes.md; the other
-  known errors are kept. The technical correction candidate 5.x-tc-draft.1 (branch
+  known errors are kept. The technical correction candidate 5.1.0-draft.1 (branch
   maintenance/part10-technical-contenttype) also changes @contentType "meta" to "application"
   (editor decision Q3; change list docs/editor-candidate/c12/part10-technical-contenttype.md). Differences, errors and the text of the earlier draft are in
   docs/reconciliation/part10/.
@@ -631,6 +631,6 @@ These event schemes are cataloged at [https://dashif.org/identifiers/event_schem
         <li>typing, spelling and grammar errors in 1, 4, 6.1, 6.2.1, 6.2.3.1, 6.2.6, 7.1, 7.2.4.2, 7.2.6, 7.2.10, 9.2.1, 9.2.2 and 10
       </ul></td></tr>
     <tr><td>(candidate)</td><td>5.0.1-draft.2</td><td>As 5.0.1-draft.1. The editorial corrections are approved by the editor (Campaign 12). No text change. The <code>@contentType</code> value of timed metadata Adaptation Sets (9.2.5) is a technical correction and is not part of this editorial candidate</td></tr>
-    <tr><td>(candidate)</td><td>5.x-tc-draft.1</td><td>Technical correction (editor decision Q3, approved separately from the editorial corrections; version 5.0.1 or 5.1.0 to be decided by the editor): in 9.2.5, timed metadata Adaptation Sets have <code>@contentType</code> set to "application" instead of "meta", which is not a value of <code>@contentType</code> in the MPD schema of ISO/IEC 23009-1; Examples 9-1 and 9-2 changed accordingly</td></tr>
+    <tr><td>(candidate)</td><td>5.1.0-draft.1</td><td>Technical correction (editor decision Q3, approved separately from the editorial corrections; version 5.1.0 under the versioning rule of the publication architecture: MINOR for technical changes): in 9.2.5, timed metadata Adaptation Sets have <code>@contentType</code> set to "application" instead of "meta", which is not a value of <code>@contentType</code> in the MPD schema of ISO/IEC 23009-1; Examples 9-1 and 9-2 changed accordingly</td></tr>
   </tbody>
 </table>
