@@ -41,6 +41,14 @@ main table.data { font-size: .95em; }
 .iop-nav .end { margin-left: auto; display: flex; align-items: center; gap: 1.1em; }
 .iop-pill { padding: .15em .6em; font-weight: 600; font-size: .85em; white-space: nowrap; color: #fff; background: var(--iop-state); }
 @media (max-width: 40em) { .iop-nav .step { display: none; } }
+/* Phones: Bikeshed's fixed contents buttons (#toc-nav, bottom left) covered the start of the text lines
+   (campaign 11 visual review). They are hidden there; the bar above offers "Contents" instead, and the
+   contents list is inline at the top of the page. */
+.iop-nav .iop-contents { display: none; }
+@media screen and (max-width: 48em) {
+  #toc-nav { display: none !important; }
+  .iop-nav .iop-contents { display: inline; }
+}
 
 /* Cover */
 .iop-cover { margin: 1.25em 0 2em; }
@@ -109,6 +117,11 @@ body:not(.by-clause) main { counter-reset: iop-table; }  /* a reset here would k
 figcaption:not(.no-marker)::before { content: "Figure " counter(figure) ": " !important; }
 figure:not(.overlarge) img { max-width: 100%; height: auto; }
 .mermaid { text-align: center; }
+/* Sequence diagrams: Mermaid draws the lifelines past the bottom of the drawing, and the shared diagram
+   style lets drawings overflow, so the lines ran into the caption (Part 4, campaign 11 visual review).
+   A sequence diagram has no labels outside its box, so it is clipped to it (more specific than the shared
+   rule figure.diagram .mermaid svg, which comes later in the page). */
+figure.diagram .mermaid svg[aria-roledescription="sequence"] { overflow: hidden !important; }
 main table > caption { font-style: normal !important; font-size: .95em; caption-side: top; text-align: left; font-weight: 600; color: var(--iop-ink); margin-bottom: .5em; counter-increment: iop-table; }
 main table > caption::before { content: "Table " counter(iop-table) ": "; }
 /* Parts with "numbering: clause" in parts.yaml: Table 6-1, Figure 6-1 */

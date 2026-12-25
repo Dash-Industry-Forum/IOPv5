@@ -1,12 +1,13 @@
 """Rehearse a release on the local disk, as release-site.yml would make it. Nothing is published.
 
-    python publication/tools/release_dry_run.py OUT --approve part07-video [--approve FOLDER ...]
+    python publication/tools/release_dry_run.py OUT (--approve part07-video [--approve FOLDER ...] | --pdf-only)
                                                 [--pdfs FOLDER] [--no-pdf] [--previous SITE | --releases DIR]
-                                                [--name site-YYYY-MM-DD]
+                                                [--deployed SITE] [--name site-YYYY-MM-DD]
 
 The named documents are treated as approved with their present content, together with the
 shared items (specs/_boilerplate, publication/parts.yaml); publication/approvals.yaml is not
-read or changed. Then, in OUT:
+read or changed. --pdf-only rehearses a release without any web edition: the published PDFs
+only (editor decision D3). Then, in OUT:
 
 1. released.txt from the same decision as check_approvals.py;
 2. dist/: the released documents built with the template, their anchors checked against the
@@ -20,12 +21,16 @@ read or changed. Then, in OUT:
    of an approved release (restore_site.py --latest) from DIR/<name>/<name>.tar.gz, which
    stands in for the GitHub release of that name, unpacks it into OUT/previous/ only if every
    file matches its list, and uses that as SITE. Without a rollback point (the first release)
-   there is no SITE;
+   there is no SITE. --deployed SITE (with --releases) stands in for the site deployed now, for
+   example the site/ of the previous rehearsal: as release-site.yml does, the rehearsal first runs
+   check_deployed.py against it, and stops if the latest rollback point is not that site (missing or
+   stale rollback point, rolled-back site, a changed or missing file, an unknown version folder);
 4. SHA256SUMS: the checksum list, as the run attaches it for the reviewer;
 5. a rollback point made from SHA256SUMS and the site, packed and unpacked again with
    restore_site.py, as docs/publication/rollback.md describes after a release. With --name
    it is called NAME and kept as OUT/NAME.tar.gz and OUT/NAME.sha256, the two files that
    rollback.md adds after a release (list in publication/rollback/, archive in a GitHub release).
+   SHA256SUMS is also written into the site as site-manifest.sha256, as the release job deploys it.
 
 Each PDF is checked against the page it was made from (check_pdf.py, inside make_pdf.py).
 The rehearsal fails if a document other than the approved ones is shown as a web edition,
@@ -44,6 +49,7 @@ import tempfile
 from pathlib import Path
 
 import check_approvals
+import check_deployed
 import restore_site
 import template
 from assemble_site import versions
@@ -61,6 +67,7 @@ def run(*args: str) -> None:
 def checksums(site: Path) -> str:
     """The list in the format of the run's checksums artifact: digest, two spaces, ./path, sorted."""
     files = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
+    files = [f for f in files if f != restore_site.MANIFEST]       # the manifest is this list itself
     return "".join(f"{hashlib.sha256((site / f).read_bytes()).hexdigest()}  ./{f}\n" for f in files)
 
 
@@ -95,16 +102,23 @@ def home_problems(home: str, docs: list[dict], folders: list[str]) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out", type=Path, help="new, empty folder")
-    ap.add_argument("--approve", action="append", required=True, metavar="FOLDER", help="specs/ folder to treat as approved")
+    ap.add_argument("--approve", action="append", default=[], metavar="FOLDER", help="specs/ folder to treat as approved")
+    ap.add_argument("--pdf-only", action="store_true", help="no web edition at all: a release of the published PDFs only")
     ap.add_argument("--pdfs", type=Path, help="folder with the published PDFs under their original names")
     ap.add_argument("--no-pdf", action="store_true", help="do not make PDFs of the released documents")
     ap.add_argument("--previous", type=Path, help="the site as deployed now; its version folders must not change")
     ap.add_argument("--releases", type=Path, help="stands in for the GitHub releases: take the site as deployed now from "
                                                   "DIR/<name>/<name>.tar.gz, as release-site.yml does")
+    ap.add_argument("--deployed", help="stands in for the site deployed now (a folder, or an address): the latest "
+                                       "rollback point must be that site (check_deployed.py)")
     ap.add_argument("--name", default="site-2099-12-31", help="name of the rollback point made at the end")
     args = ap.parse_args()
     if args.previous and args.releases:
         ap.error("--previous and --releases exclude each other")
+    if args.deployed and not args.releases:
+        ap.error("--deployed needs --releases")
+    if bool(args.approve) == args.pdf_only:
+        ap.error("give either --approve FOLDER (one or more) or --pdf-only")
     if not restore_site.NAME.fullmatch(args.name):
         ap.error(f"--name: not the name of a rollback point: {args.name}")
     out = args.out.resolve()
@@ -132,11 +146,21 @@ def main() -> int:
     released_file = out / "released.txt"
     released_file.write_text("".join(r.removeprefix("specs/") + "\n" for r in released), encoding="utf-8", newline="\n")
     folders = released_file.read_text(encoding="utf-8").split()
-    print("Released:", ", ".join(folders))
+    print("Released:", ", ".join(folders) or "no web edition (PDF-only release)")
 
     # 2. The site as deployed now, as the release job takes it.
     previous = args.previous.resolve() if args.previous else None
     if args.releases:
+        if args.deployed:
+            try:
+                deployed, found = check_deployed.check(args.deployed)
+            except check_deployed.Unreadable as err:
+                deployed, found = None, [f"the deployed site cannot be read: {err}"]
+            if found or deployed != restore_site.latest():
+                print("The release cannot build on the site as deployed now:\n" + "\n".join(f"  {p}" for p in found),
+                      file=sys.stderr)
+                return 1
+            print(f"Site as deployed now: {deployed or 'the site before the first release'}, every file checked")
         point = restore_site.latest()
         if point is None:
             print("No rollback point of an approved release: this is the first release, no version folders to keep.")
@@ -190,6 +214,7 @@ def main() -> int:
     # 7. Checksums and a rollback point that gives back the same site.
     sums = checksums(site)
     (out / "SHA256SUMS").write_text(sums, encoding="utf-8", newline="\n")
+    (site / restore_site.MANIFEST).write_text(sums, encoding="utf-8", newline="\n")   # as the release job deploys it
     name = args.name                                      # by default a name of the right form that no real rollback point has
     with tempfile.TemporaryDirectory() as lists:
         (Path(lists) / f"{name}.sha256").write_text(sums, encoding="utf-8", newline="\n")

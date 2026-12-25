@@ -100,8 +100,30 @@ def link(url: str, text: str) -> str:
     return f'<a href="{html.escape(url)}">{html.escape(text)}</a>'
 
 
-def label(doc: dict) -> str:
-    return f"Part {doc['number']}: {doc['title']}" if "number" in doc else doc["title"]
+def reproduced(doc: dict) -> dict | None:
+    """The published version that this build reproduces (a web edition of it), or None."""
+    return doc["published"] if web_edition(doc) else None
+
+
+def title(doc: dict, item: dict | None = None) -> str:
+    """Title of the document; of a published version (item), the title printed in its PDF.
+
+    Editor decision D1 (2026-12-25): a reproduction of a published edition keeps its historical
+    title and series name. The catalogue copies both from each PDF ("title", "series"); a new title
+    applies from the next version of the part.
+    """
+    return str((item or {}).get("title") or doc["title"])
+
+
+def series(data: dict, item: dict | None = None) -> str:
+    """Series name: "DASH-IF Interoperability Guidelines, Version 5"; of a published version, the
+    series name printed in its PDF, exactly as printed ("DASH-IF Interoperability Points;")."""
+    return str((item or {}).get("series") or data["series"])
+
+
+def label(doc: dict, item: dict | None = None) -> str:
+    name = title(doc, item)
+    return f"Part {doc['number']}: {name}" if "number" in doc else name
 
 
 def editor(entry: str) -> str:
@@ -263,8 +285,8 @@ def navigation(data: dict, doc: dict) -> str:
         f"<li aria-current=page>{html.escape(d['title'])}" if d is doc
         else f"<li>{link(d['folder'] + '.html', d['title'])}" for d in parts)
     css_class, name = state(doc)
-    return (f'<nav class="iop-nav {css_class}" aria-label="IOP v5">{link("index.html", "IOP v5 home")}'
-            f"<details><summary>All parts</summary><ol>{items}</ol></details>{links}"
+    return (f'<nav class="iop-nav {css_class}" aria-label="IOPv5">{link("index.html", "IOPv5 home")}'
+            f'<details><summary>All parts</summary><ol>{items}</ol></details><a class=iop-contents href="#toc">Contents</a>{links}'
             f'<span class=end><b class=iop-pill>{name}</b><span id=iop-pdf hidden></span>'
             f'<a href="index.html#{anchor(doc)}">Versions</a></span></nav>')
 
@@ -283,13 +305,14 @@ def header(folder: str) -> str:
     number_, day = version(doc), revised(folder)
     css_class, sentence = STATUS[doc["status"]]
     ident = identity(data, doc, day)
+    edition = reproduced(doc)                      # a web edition shows the series and title of its PDF
     what = kind(doc)
     if what == "release":
         day = str(doc["published"]["date"])       # a release is dated by its publication, as its cover and PDF show
     banner = BANNER.get(what, "")
-    title = html.escape(label(doc))
-    shown = title if "number" not in doc else (
-        f'<span class=no>Part {doc["number"]}</span><span class=sep>: </span>{html.escape(doc["title"])}')
+    name = html.escape(label(doc, edition))
+    shown = name if "number" not in doc else (
+        f'<span class=no>Part {doc["number"]}</span><span class=sep>: </span>{html.escape(title(doc, edition))}')
     issues = f"{data['repository']}/issues"
     number = doc.get("number")
     new_issue = f"{issues}/new" + (f"?title=%5BPart+{number}%5D%3A+" if number else "")
@@ -339,7 +362,7 @@ def header(folder: str) -> str:
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{doc_id(data, doc) if "number" in doc else data["short"]} {title} [{doc['status']} {number_}]</title>
+  <title>{doc_id(data, doc) if "number" in doc else data["short"]} {name} [{doc['status']} {number_}]</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">{robots}{metas}
   <style data-fill-with="stylesheet"></style>
   <script type="module">
@@ -351,7 +374,7 @@ def header(folder: str) -> str:
 <header class="head iop-cover {css_class}">
   <p class="logo"><a href="https://dashif.org/"><img src="{LOGO}" width="283" height="100" alt="DASH Industry Forum"></a></p>
   <div class="iop-panel">
-    <p class="iop-series">{html.escape(data['series'])}</p>
+    <p class="iop-series">{html.escape(series(data, edition))}</p>
     <h1 id="title" class="p-name no-ref">{shown}</h1>
     <p class="iop-id"><b>{doc_id(data, doc)}</b>{html.escape(ident.removeprefix(doc_id(data, doc)))}</p>{designation_html}
   </div>
@@ -413,7 +436,8 @@ def landing(built: list[str], note: str = "Not in this build", release: bool = F
         p = doc["published"]
         older = "".join(f"<br><span class=old>{link(e['url'], 'V' + e['version'])}, {long_date(e['date'])}, superseded</span>"
                         for e in doc.get("earlier", []))
-        return (f"<tr id={anchor(doc)}>{name(doc, p['url'])}<td data-l=Version>{link(p['url'], 'V' + p['version'] + ' (PDF)')}{older}"
+        as_published = "" if title(doc, p) == doc["title"] else f"<br><span class=old>Published as “{html.escape(title(doc, p))}”</span>"
+        return (f"<tr id={anchor(doc)}>{name(doc, p['url'])}<td data-l=Version>{link(p['url'], 'V' + p['version'] + ' (PDF)')}{as_published}{older}"
                 f"<br>{link(f'index.html#{anchor(doc)}', 'All versions')}<td data-l=Published>{long_date(p['date'])}")
 
     def draft(doc: dict) -> str:
@@ -478,11 +502,11 @@ td:nth-child(n+3) {{ width: 10rem; }}
 <div><a href="https://dashif.org/"><img src="{LOGO}" width="283" height="100" alt="DASH Industry Forum"></a></div>
 <div class=band><h1>{html.escape(data['series'])}</h1>
 <p>How to use MPEG-DASH (ISO/IEC 23009-1) with CMAF content (ISO/IEC 23000-19) so that services and players work together.
-There are 12 parts, and each part has its own version.</p></div>
+IOPv5 has 12 parts, and each part has its own version.</p></div>
 </header>
 <main>
 <h2 id=published>Published specifications</h2>
-<p>Approved by DASH-IF. Use these to implement IOP v5.</p>
+<p>Approved by DASH-IF. Use these to implement IOPv5.</p>
 {table("final", ["Version", "Published"], [final(d) for d in docs if "published" in d])}
 <h2 id=drafts>Development candidates</h2>
 <p>Work in progress, shown for review: drafts, errata candidates and unconfirmed web editions. They are not

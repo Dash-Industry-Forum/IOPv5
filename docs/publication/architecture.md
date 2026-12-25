@@ -1,6 +1,6 @@
 # Publication architecture
 
-Status: direction and layout approved by the project owner on 2026-12-21. **Editor decision of 2026-12-25: the permanent base address is `https://dashif.org/IOPv5/`, and each part is versioned on its own** (settles decision P-01, and P-02 as far as independent versioning goes). Prepared in the template and tools; not in force on the public site yet. What is ready, what is tested and what still waits for a decision: [PUBLICATION-READINESS.md](PUBLICATION-READINESS.md).
+Status: direction and layout approved by the project owner on 2026-12-21. **Editor decision of 2026-12-25: the permanent base address is `https://dashif.org/IOPv5/`, and each part is versioned on its own** (settles decision P-01, and P-02 as far as independent versioning goes). **Editor decisions of Campaign 12 (block D):** series name "DASH-IF Interoperability Guidelines, Version 5", abbreviated IOPv5, with historical series names and titles kept on reproductions (D1); first release of Parts 1, 5, 6, 7, 8, 9 and 10 in their published versions, Parts 2, 3, 4, 11 and 12 as development candidates, Part 13 as an informative companion (D2); PDF-only publication of a version whose web edition is not verified, archive immutability unchanged (D3); governance (D4, [SETTINGS-CHECKLIST.md](SETTINGS-CHECKLIST.md)); Timing Model forwarding prepared but not active (D5). Prepared in the template and tools; not in force on the public site yet. What is ready, what is tested and what still waits for a decision: [PUBLICATION-READINESS.md](PUBLICATION-READINESS.md).
 
 Settled direction:
 
@@ -80,8 +80,10 @@ Each published version of a part has one folder, `/IOPv5/part-N/<version>/`, and
 - It also stops if `parts.yaml` no longer lists a version that is on the site.
 - Pages of a version name no later version; `latest.js` does. So a new release never has to touch an old folder.
 - `tests/test_publication.py` (class `Archive`) tests all four refusals and that an unchanged release keeps the archive byte for byte.
+- "Other sources" means the text of the part (the `specs/` entries of `release.json`). A later release that changes only the catalogue or the template keeps the folder as it is and is not refused (found in the campaign 12 rehearsal).
+- A version released without its web edition (PDF-only, D3) has a folder with its PDF only; its version page and the archive index say "PDF only; no HTML edition". A web edition can be added later only as described in [supplementary-html-design.md](supplementary-html-design.md) (design, not implemented) or with a new version.
 
-The first release has no earlier version folders of this site, so `--previous` is needed from the second release on. `release-site.yml` passes it: before it assembles the site, it takes the latest rollback point of an approved release (`restore_site.py --latest`; the recovery archive of 2026-08-13 is never used for this), downloads its archive from the GitHub release of the same name, and goes on only if the archive holds exactly the listed files with their checksums. With no such rollback point (the first release) it builds without `--previous` (see [PUBLICATION-READINESS.md](PUBLICATION-READINESS.md), item 6, and the [release simulation](../editor-candidate/c11/release-simulation-report.md)).
+The first release has no earlier version folders of this site, so `--previous` is needed from the second release on. Before it takes the point, the release job checks with `check_deployed.py` that the deployed site matches it ([rollback](rollback.md)). `release-site.yml` passes it: before it assembles the site, it takes the latest rollback point of an approved release (`restore_site.py --latest`; the recovery archive of 2026-08-13 is never used for this), downloads its archive from the GitHub release of the same name, and goes on only if the archive holds exactly the listed files with their checksums. With no such rollback point (the first release) it builds without `--previous` (see [PUBLICATION-READINESS.md](PUBLICATION-READINESS.md), item 6, and the [release simulation](../editor-candidate/c11/release-simulation-report.md)).
 
 The published PDFs keep their present addresses too (`dash-industry-forum.github.io/docs/IOP-Guidelines/…`, GitHub attachments). They are not moved or deleted; the version folders hold copies checked against the SHA-256 in `parts.yaml`, and the pages link to the copies.
 
@@ -118,6 +120,8 @@ GitHub Pages cannot send HTTP redirects. Old addresses get a small page that for
 | `/Guidelines-TimingModel/#clause` | The clause of Part 2 or Part 4 that took it over, through `/IOPv5/part-2/#clause` | `Guidelines-TimingModel` repository. **Prepared, not in effect** |
 
 #### Timing Model (prepared, not in effect)
+
+Editor decision D5 (Campaign 12): the Timing Model stays available until Parts 2 and 4 are published; the notice follows their publication; the forwarding map is activated only by a later, separate approval. Neither was done in Campaign 12. Checked on 2026-12-25: no workflow or publication tool uses `make_redirect.py` or `publication/redirects/`, and the live Timing Model page carries no notice and no forwarding.
 
 The DASH Timing Model is superseded by Parts 2 and 4 (`docs/editor-candidate/timing-model-migration.md`). Its deprecation has two stages, each with its own approval:
 
@@ -263,9 +267,9 @@ Settled: independent versions per part and the base address `https://dashif.org/
 
 1. ~~Is `https://dashif.org/IOPv5/` the permanent base address?~~ Settled 2026-12-25: yes.
 2. ~~Are drafts named after their target version?~~ Settled 2026-12-25 as independent versioning per part; the template applies `5.x.y-draft.N` as described above. The counter of a draft at its first public release is confirmed with the approval of that release.
-3. Who approves a publication, and who confirms the deployment?
+3. Who approves a publication, and who confirms the deployment? Rule settled by D4: the editor of the part approves the content, the applicable DASH-IF authority the publication, a different authorised person the deployment. The people still have to be named ([SETTINGS-CHECKLIST.md](SETTINGS-CHECKLIST.md)).
 4. Which drafts may be public at `/draft/`? Each one needs its own approval.
-5. Series name on the covers. The published PDFs say "DASH-IF Interoperability Points; Part N: …"; the template and the home page say "DASH-IF Interoperability Guidelines, Version 5". One of them should be used everywhere.
-6. Titles of Parts 5 and 6. Published: "Ad Insertion in DASH" and "Content Protection". Catalogue, `.bs` files and the published Part 1: "Ad Insertion and Content Replacement" and "Content Protection and Security". A web edition should carry the title of the version it reproduces; the new titles can come with the next version.
+5. ~~Series name on the covers.~~ Settled by D1 (Campaign 12): "DASH-IF Interoperability Guidelines, Version 5" for new versions; reproductions keep "DASH-IF Interoperability Points;" (`series` per version in `parts.yaml`). The published PDFs say "DASH-IF Interoperability Points; Part N: …"; the template and the home page say "DASH-IF Interoperability Guidelines, Version 5". One of them should be used everywhere.
+6. ~~Titles of Parts 5 and 6.~~ Settled by D1: each reproduction carries the title of the version it reproduces (`title` per version in `parts.yaml`). Published: "Ad Insertion in DASH" and "Content Protection". Catalogue, `.bs` files and the published Part 1: "Ad Insertion and Content Replacement" and "Content Protection and Security". A web edition should carry the title of the version it reproduces; the new titles can come with the next version.
 7. Should the forwarding of the Timing Model (stage 2 above) follow the notice at all, and when?
-8. Legal notices (P-06, P-07): the address of the IPR policy, and whether web editions and new versions carry the designation and notice of the published PDFs. Both variants are prepared (`legal` in `parts.yaml`); the default is the wording of the published PDFs.
+8. Legal notices (P-06, P-07): the address of the IPR policy, and whether web editions and new versions carry the designation and notice of the published PDFs. Both variants are prepared (`legal` in `parts.yaml`); the default is the wording of the published PDFs. Campaign 12 (B1, qualification 3): the legal text of new editions needs the DASH-IF publication confirmation ([legal-and-licences.md](legal-and-licences.md)).

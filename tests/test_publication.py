@@ -152,6 +152,59 @@ class Identity(unittest.TestCase):
         self.assertEqual(check_pdf.facts(page), {"identity": "DASH-IF IOP-7 V5.1.0 (2026-11)", "status": "Published", "title": "T x"})
 
 
+class SeriesAndTitles(unittest.TestCase):
+    """Editor decision D1: the series is "DASH-IF Interoperability Guidelines, Version 5" (IOPv5); a
+    reproduction of a published edition keeps the series name and title printed in its PDF."""
+    SERIES = "DASH-IF Interoperability Guidelines, Version 5"
+    HISTORICAL = "DASH-IF Interoperability Points;"
+
+    def test_series_name(self):
+        self.assertEqual(REAL["series"], self.SERIES)
+
+    def test_every_published_version_names_its_pdf_series_and_title(self):
+        for d in REAL["parts"]:
+            for item in template.versions(d):
+                self.assertTrue(item.get("series") and item.get("title"), (d["folder"], item["version"]))
+                if str(item["date"]) < "2027":                     # every version published before the decision
+                    self.assertEqual(item["series"], self.HISTORICAL, (d["folder"], item["version"]))
+        self.assertEqual(doc(REAL, "part05-ad-insertion")["published"]["title"], "Ad Insertion in DASH")
+        self.assertEqual(doc(REAL, "part06-content-protection")["published"]["title"], "Content Protection")
+
+    def test_web_edition_shows_the_historical_names(self):
+        with Catalogue():
+            page = template.header("part05-ad-insertion")
+        self.assertIn(f'<p class="iop-series">{self.HISTORICAL}</p>', page)
+        self.assertIn("Ad Insertion in DASH", page)
+        cover = page.split('<header class="head iop-cover')[1].split("</header>")[0]
+        self.assertNotIn("Content Replacement", cover)          # the navigation of the site keeps the present titles
+        self.assertRegex(page, r"<title>DASH-IF IOP-5 Part 5: Ad Insertion in DASH \[")
+
+    def test_release_of_a_published_version_shows_the_historical_names(self):
+        with Catalogue(set_part7(status="Published")):
+            page = template.header("part07-video")
+        self.assertIn(f'<p class="iop-series">{self.HISTORICAL}</p>', page)
+
+    def test_new_documents_use_the_series_name(self):
+        with Catalogue(set_part7(version="5.2.0-draft.1", status="Working Draft")):
+            for folder in ("part02-core-cmaf", "part07-video", "part13-feature-inventory"):
+                self.assertIn(f'<p class="iop-series">{self.SERIES}</p>', template.header(folder), folder)
+        home = template.landing([], release=True)
+        self.assertIn(f"<h1>{self.SERIES}</h1>", home)
+        self.assertIn("Published as “Ad Insertion in DASH”", home)
+
+    def test_version_page_names_the_document_as_its_pdf(self):
+        part5 = doc(REAL, "part05-ad-insertion")
+        page = assemble_site.version_page(part5, part5["published"], "x.pdf")
+        self.assertIn("<h1>Part 5: Ad Insertion in DASH</h1>", page)
+        self.assertIn(f"<p>{self.HISTORICAL}</p>", page)
+
+    def test_cover_elements_follow_the_pdfs(self):
+        # Decision Q8.4: Part 6 5.1.0 is dated 2025-12-08. Part 8 5.1.0 and Part 10 5.0.0 carry no designation.
+        self.assertEqual(str(doc(REAL, "part06-content-protection")["published"]["date"]), "2025-12-08")
+        for folder in ("part08-audio", "part10-events"):
+            self.assertNotIn("designation", doc(REAL, folder)["published"], folder)
+
+
 class Legal(unittest.TestCase):
     SHARED = (template.BOILERPLATE / "ipr.inc.md").read_text(encoding="utf-8")
 
@@ -287,6 +340,16 @@ class Archive(unittest.TestCase):
             self.assertEqual(made["version"], "5.1.0")
             # The same sources again: allowed, and the folder stays as it was.
             self.site("second", previous=first)
+            # The same text with another catalogue or template (every later release changes parts.yaml): allowed,
+            # and the folder on the site is kept byte for byte.
+            kept = (first / "part-7/5.1.0/release.json").read_text(encoding="utf-8")
+            other = json.loads(kept)
+            other["sources"]["publication/parts.yaml"] = "1" * 40
+            other["sources"]["publication/template"] = "2" * 40
+            (first / "part-7/5.1.0/release.json").write_text(json.dumps(other), encoding="utf-8")
+            fourth = self.site("fourth", previous=first)
+            self.assertTrue(assemble_site.same_tree(first / "part-7/5.1.0", fourth / "part-7/5.1.0"))
+            (first / "part-7/5.1.0/release.json").write_text(kept, encoding="utf-8")
             # Other sources for the same version: refused.
             made["sources"]["specs/part07-video"] = "0" * 40
             (first / "part-7/5.1.0/release.json").write_text(json.dumps(made), encoding="utf-8")
@@ -332,6 +395,43 @@ class Archive(unittest.TestCase):
             self.released = {"part07-video", "part02-core-cmaf"}
             found = assemble_site.check(self.site("first", self.pdfs("pdfs")))
         self.assertEqual(found, [f"{Path('part-7/5.1.0/index.html')}: no anchor for ../../part-2/#gone"])
+
+    def test_pdf_only_version_is_recorded(self):
+        # D3: a published part whose web edition is not released is published with its PDF only, and
+        # its version archive says that the HTML edition is missing.
+        self.released = {"part07-video"}
+        out = self.site("first", self.pdfs("pdfs"))
+        self.assertFalse((out / "part-5/draft").exists())
+        self.assertEqual(sorted(p.name for p in (out / "part-5/5.0.0").iterdir()), ["DASH-IF-IOP-Part5-v5.0.0.pdf", "index.html"])
+        history = (out / "part-5/versions/index.html").read_text(encoding="utf-8")
+        self.assertIn("PDF only; no HTML edition", history)
+        self.assertNotIn("../draft/", history)
+        self.assertEqual(assemble_site.check(out), [])
+
+    def test_release_without_any_web_edition(self):
+        # D3: the first release may carry the published PDFs only, with no web edition at all.
+        (self.dist / "index.html").write_text(template.landing([], "Not released yet", release=True), encoding="utf-8")
+        self.released = set()
+        out = self.site("first", self.pdfs("pdfs"))
+        self.assertEqual(sorted(p.relative_to(out).as_posix() for p in out.glob("*/draft")), [])
+        for d in REAL["parts"]:
+            for item in template.versions(d):
+                self.assertTrue((out / template.address(d) / str(item["version"]) / "index.html").is_file())
+        self.assertNotIn("PDF and HTML", (out / "part-7/versions/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(assemble_site.check(out), [])
+
+    def test_version_archive_knows_the_kept_html_editions(self):
+        with Catalogue(set_part7(status="Published")):
+            first = self.site("first", self.pdfs("pdfs"))
+            self.assertIn("V5.1.0</a><td>2026-11-24<td>Published<td>PDF and HTML",
+                          (first / "part-7/versions/index.html").read_text(encoding="utf-8"))
+        # The next release has no web edition of Part 7, but the kept folder of 5.1.0 still holds one.
+        self.released = {"part02-core-cmaf"}
+        (self.dist / "part02-core-cmaf.html").write_text('<meta content="x" name="iop-identity"><h2 id="t">T</h2>', encoding="utf-8")
+        second = self.site("second", self.pdfs("pdfs2"), previous=first)
+        history = (second / "part-7/versions/index.html").read_text(encoding="utf-8")
+        self.assertIn("V5.1.0</a><td>2026-11-24<td>Published<td>PDF and HTML", history)
+        self.assertIn("V5.0.0</a><td>2022-05-31<td>Superseded<td>PDF only; no HTML edition", history)
 
     def test_web_edition_over_a_pdf_version_is_refused(self):
         first = self.site("first", self.pdfs("pdfs"))

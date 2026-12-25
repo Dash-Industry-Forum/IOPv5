@@ -71,6 +71,14 @@ def previous_problems(steps: list[dict]) -> list[str]:
         problems.append("the site as deployed now is not taken for every release")
     if not re.search(r'restore_site\.py "previous-archive/\$name\.tar\.gz" "\$name" previous', runs[take]):
         problems.append("the site as deployed now is not checked against its list before it is used")
+    deployed = runs[take].find("name=$(python publication/tools/check_deployed.py)")
+    if deployed < 0 or deployed > runs[take].find("gh release download"):
+        problems.append("the rollback point is not compared with the site deployed now (check_deployed.py) before it is used")
+    for i, r in enumerate(runs):
+        if "SHA256SUMS" in r and "sha256sum" in r and ("assemble_site.py" in r or "restore_site.py" in r):
+            if "! -path ./site-manifest.sha256" not in r or "site/site-manifest.sha256" not in r:
+                problems.append(f"step {i + 1} does not give the site its manifest (site-manifest.sha256), "
+                                "so the next release cannot see which rollback point is deployed")
     if build is None or build < take:
         problems.append("the site as deployed now is taken after the assembly")
     elif not re.search(r"assemble_site\.py [^\n]*\"\$\{previous\[@\]\}\"", runs[build]) or "previous=(--previous previous)" not in runs[build]:

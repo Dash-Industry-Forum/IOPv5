@@ -7,7 +7,12 @@
 Each document is released on its own. A document without an approval is left out:
 a published part then keeps only its PDF pages, a draft is not shown. The release stops
 if the shared text (_boilerplate, parts.yaml) is not approved with its present content,
-if an approval no longer matches the content it was given for, or if nothing is approved.
+or if an approval no longer matches the content it was given for.
+
+With no document approved, the release is PDF-only (editor decision D3, 2026-12-25): the site
+holds the home page and the version pages with the published PDFs (their checksums are part of
+the approved parts.yaml), and the version archive of each part records that it has no HTML
+edition. The approval of parts.yaml is what releases them.
 """
 from __future__ import annotations
 
@@ -55,8 +60,6 @@ def decide(present: dict[str, str], approvals: list[dict]) -> tuple[list[str], l
             found.append(f"{item}: changed since its approval (approved {given[item][:12]}, now {tree[:12]})")
         elif item not in SHARED:
             released.append(item)
-    if not released and not found:
-        found.append("no document is approved, so there is nothing to release")
     return released, found
 
 
@@ -77,7 +80,11 @@ def main() -> int:
     if found:
         print("The release stops:\n" + "\n".join(f"  {p}" for p in found))
         return 1
-    print("Released with their present content:\n" + "\n".join(f"  {r}" for r in released))
+    if released:
+        print("Released with their present content:\n" + "\n".join(f"  {r}" for r in released))
+    else:
+        print("PDF-only release: no web edition is approved. Each published part keeps its PDF pages, and its "
+              "version archive says that it has no HTML edition.")
     print("Left out:\n" + "\n".join(f"  {d}" for d in documents() if d not in released))
     if "--released" in args:
         out = args[args.index("--released") + 1]

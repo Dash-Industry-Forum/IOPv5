@@ -129,13 +129,18 @@ class Approvals(unittest.TestCase):
 
     def test_what_stops_a_release(self):
         check = check_approvals.problems
-        self.assertIn("nothing to release", check(self.present, self.ok)[0])
         self.assertIn("every release needs it", check(self.present, [self.entry])[0])
         self.assertIn("changed since", check({**self.present, "specs/a": "3" * 40}, [*self.ok, self.entry])[0])
         self.assertIn("changed since", check({**self.present, "specs/_boilerplate": "3" * 40}, [*self.ok, self.entry])[0])
         self.assertIn("without by", check(self.present, [*self.ok, {**self.entry, "by": ""}])[0])
         self.assertIn("more than one", check(self.present, [*self.ok, self.entry, self.entry])[0])
         self.assertIn("not a document", check(self.present, [*self.ok, {**self.entry, "item": "specs/x"}])[0])
+
+    def test_pdf_only_release(self):
+        # D3: with no document approved, the release carries the published PDFs only. The shared items
+        # (parts.yaml holds the PDFs and their checksums) still need their approvals.
+        self.assertEqual(check_approvals.decide(self.present, self.ok), ([], []))
+        self.assertIn("every release needs it", check_approvals.problems(self.present, self.ok[:1])[0])
 
     def test_every_document_is_listed(self):
         self.assertEqual(len(check_approvals.items()), 15)
@@ -199,8 +204,12 @@ class TakeTheDeployedSite(unittest.TestCase):
         self.repo = self.dir / "repo"
         (self.repo / "publication" / "tools").mkdir(parents=True)
         (self.repo / "publication" / "rollback").mkdir()
-        shutil.copy2(ROOT / "publication" / "tools" / "restore_site.py", self.repo / "publication" / "tools")
+        for tool in ("restore_site.py", "check_deployed.py", "template.py"):
+            shutil.copy2(ROOT / "publication" / "tools" / tool, self.repo / "publication" / "tools")
+        shutil.copy2(ROOT / "publication" / "parts.yaml", self.repo / "publication")
         (self.repo / "publication" / "rollback" / f"{restore_site.RECOVERY}.sha256").write_text(sums({"index.html": b"old"}), encoding="utf-8")
+        self.deployed = self.dir / "deployed"                      # stands in for https://dashif.org/IOPv5/
+        self.deploy({"index.html": b"old"})                        # the preview of August 2026, without a manifest
         tar(self.dir / "releases" / restore_site.RECOVERY / f"{restore_site.RECOVERY}.tar.gz", {"index.html": b"old"})
         self.bin = self.dir / "bin"
         self.bin.mkdir()
@@ -211,6 +220,15 @@ class TakeTheDeployedSite(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def deploy(self, files: dict, manifest: dict | None = None) -> None:
+        """The site as deployed now; manifest: the files its site-manifest.sha256 lists, as a release deploys it."""
+        shutil.rmtree(self.deployed, ignore_errors=True)
+        for name, data in files.items():
+            (self.deployed / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.deployed / name).write_bytes(data)
+        if manifest is not None:
+            (self.deployed / restore_site.MANIFEST).write_text(sums(manifest), encoding="utf-8", newline="\n")
+
     def point(self, name: str, listed: dict, archived: dict | None = None) -> None:
         (self.repo / "publication" / "rollback" / f"{name}.sha256").write_text(sums(listed), encoding="utf-8")
         if archived is not None:
@@ -220,7 +238,8 @@ class TakeTheDeployedSite(unittest.TestCase):
         summary = self.dir / "summary.md"
         script = f'export PATH="$(cd "$FAKE_BIN" && pwd):$PATH"\n{TAKE["run"]}'
         env = {**os.environ, "FAKE_BIN": str(self.bin), "FAKE_RELEASES": str(self.dir / "releases"),
-               "GITHUB_REPOSITORY": "o/r", "GITHUB_STEP_SUMMARY": str(summary), "GH_TOKEN": "x"}
+               "GITHUB_REPOSITORY": "o/r", "GITHUB_STEP_SUMMARY": str(summary), "GH_TOKEN": "x",
+               "DEPLOYED_SITE": str(self.deployed)}
         res = subprocess.run([BASH, "-c", script], cwd=self.repo, env=env, capture_output=True, text=True, timeout=60)
         return res.returncode == 0, res.stdout + res.stderr + (summary.read_text(encoding="utf-8") if summary.exists() else "")
 
@@ -240,13 +259,58 @@ class TakeTheDeployedSite(unittest.TestCase):
     def test_latest_point_is_taken_and_checked(self):
         self.point("site-2027-01-15", {"index.html": b"r1"}, {"index.html": b"r1"})
         self.point("site-2027-03-01", SITE, SITE)
+        self.deploy(SITE, SITE)
         passed, output = self.run_step()
         self.assertTrue(passed, output)
         self.assertIn("site-2027-03-01, 3 files, every checksum matches", output)
         self.assertEqual(self.taken(), SITE)
 
+    def test_stale_or_wrong_rollback_point_is_refused(self):
+        """WP5: a release must not build on a rollback point that is not the site deployed now."""
+        r1 = {"index.html": b"r1", "part-7/5.1.0/index.html": b"5.1.0"}
+        r2 = {**r1, "index.html": b"r2", "part-7/5.1.1/index.html": b"5.1.1"}
+        cases = {
+            # The rollback point of the last release (r2) was never added: the newest list is r1.
+            "point of the last release missing": (["r1"], r2, r2, "missing or stale"),
+            # A release was made, but the deployed site carries no manifest.
+            "no manifest after a release": (["r1"], r1, None, f"has no {restore_site.MANIFEST}"),
+            # The site was rolled back to r1 after r2.
+            "site rolled back": (["r1", "r2"], r1, r1, "the site was rolled back"),
+            # The site was put back to the recovery archive after a release.
+            "recovery archive after a release": (["r1"], {"index.html": b"old"}, {"index.html": b"old"}, "recovery archive"),
+            # The manifest is right, but a file of the deployed site is not.
+            "deployed file differs": (["r1"], {**r1, "part-7/5.1.0/index.html": b"other"}, r1, "differs on the deployed site: part-7/5.1.0/index.html"),
+            "deployed file missing": (["r1"], {"index.html": b"r1"}, r1, "missing on the deployed site: part-7/5.1.0/index.html"),
+            # A version folder on the site that the rollback point does not hold.
+            "version folder not in the point": (["r1"], {**r1, "part-7/5.0.0/index.html": b"5.0.0"}, r1,
+                                                "version folder part-7/5.0.0/ is on the deployed site"),
+            # Before the first release, the deployed home page must be the one of the recovery archive.
+            "unknown site before the first release": ([], {"index.html": b"something else"}, None, "the deployed site is unknown"),
+        }
+        names = {"r1": ("site-2027-01-15", r1), "r2": ("site-2027-03-01", r2)}
+        for case, (lists, deployed, manifest, message) in cases.items():
+            with self.subTest(case):
+                for old in (self.repo / "publication" / "rollback").glob("site-2027-*.sha256"):
+                    old.unlink()
+                shutil.rmtree(self.repo / "previous", ignore_errors=True)
+                for key in lists:
+                    self.point(names[key][0], names[key][1], names[key][1])
+                self.deploy(deployed, manifest)
+                passed, output = self.run_step()
+                self.assertFalse(passed, case)
+                self.assertIn(message, output)
+                self.assertIn("Nothing is published", output)
+                self.assertEqual(self.taken(), {})
+
+    def test_unreadable_deployed_site_is_refused(self):
+        shutil.rmtree(self.deployed)
+        passed, output = self.run_step()
+        self.assertFalse(passed)
+        self.assertIn("cannot be read", output)
+
     def test_changed_file_is_refused(self):
         self.point("site-2027-03-01", SITE, {**SITE, "part-7/5.1.0/a.pdf": b"%PDF changed"})
+        self.deploy(SITE, SITE)
         passed, output = self.run_step()
         self.assertFalse(passed)
         self.assertIn("changed: part-7/5.1.0/a.pdf", output)
@@ -258,6 +322,7 @@ class TakeTheDeployedSite(unittest.TestCase):
             with self.subTest(message):
                 shutil.rmtree(self.repo / "previous", ignore_errors=True)
                 self.point("site-2027-03-01", SITE, archived)
+                self.deploy(SITE, SITE)
                 passed, output = self.run_step()
                 self.assertFalse(passed)
                 self.assertIn(message, output)
@@ -265,6 +330,7 @@ class TakeTheDeployedSite(unittest.TestCase):
 
     def test_missing_archive_stops_the_release(self):
         self.point("site-2027-03-01", SITE)                 # listed, but no GitHub release with the archive
+        self.deploy(SITE, SITE)
         passed, output = self.run_step()
         self.assertFalse(passed)
         self.assertIn("release not found", output)

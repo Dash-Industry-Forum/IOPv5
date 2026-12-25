@@ -19,7 +19,8 @@ Addresses (docs/publication/architecture.md, "Addresses"), base https://dashif.o
 
 --only FILE: a release. FILE lists the folders whose web edition is released, as written by
 check_approvals.py --released. Of the other documents a published part keeps its PDF pages,
-and a draft is left out; links to them go to the published version or to the home page.
+and a draft is left out; links to them go to the published version or to the home page. An
+empty FILE is a PDF-only release: the home page and the version pages with the published PDFs.
 
 --previous OLD: the site as it is deployed now (for example the unpacked rollback point of the
 last release). Version folders are immutable: every part-N/<version>/ of OLD is copied unchanged,
@@ -80,10 +81,13 @@ def forward(target: str, title: str, clause: str | None = None) -> str:
 
 
 def version_page(doc: dict, item: dict, pdf: str) -> str:
-    """The page of a version published as PDF only. It does not change when a newer version appears."""
-    name = html.escape(template.label(doc))
-    return page(f"{template.label(doc)}, V{item['version']}",
-                f'<p><a href="../../">IOP v5 home</a></p><h1>{name}</h1><p class="old" id="iop-latest" hidden></p>'
+    """The page of a version published as PDF only. It does not change when a newer version appears.
+
+    It names the document as its PDF does: the series name and title printed in that PDF (D1)."""
+    name = html.escape(template.label(doc, item))
+    return page(f"{template.label(doc, item)}, V{item['version']}",
+                f'<p><a href="../../">IOPv5 home</a></p><p>{html.escape(template.series(template.catalogue(), item))}</p>'
+                f'<h1>{name}</h1><p class="old" id="iop-latest" hidden></p>'
                 f"<p>Version {item['version']}, published {item['date']}</p>"
                 f'<p><a href="{html.escape(pdf)}">Read the specification (PDF)</a></p>'
                 f'<p><a href="../versions/">All versions of this part</a></p>',
@@ -96,17 +100,26 @@ def latest_script(doc: dict) -> str:
     return f"window.IOP_LATEST = {json.dumps(str(newest))};\n"
 
 
-def history_page(doc: dict, with_draft: bool = True) -> str:
-    rows = "".join(f'<tr><td><a href="../{v["version"]}/">V{v["version"]}</a><td>{v["date"]}'
-                   f'<td>{"Published" if i == 0 else "Superseded"}' for i, v in enumerate(versions(doc)))
+def history_page(doc: dict, with_draft: bool = True, with_html: frozenset[str] = frozenset()) -> str:
+    """The version archive of a part. with_html: the versions whose folder on the site holds an HTML
+    edition; the others are published as PDF only, and the page says so (D3: the missing HTML
+    edition is recorded)."""
+    def name(v: dict) -> str:
+        shown = template.title(doc, v)
+        return "" if shown == doc["title"] else f'<br><span class="old">Published as “{html.escape(shown)}”</span>'
+
+    def formats(v: dict, i: int) -> str:
+        return "PDF and HTML" if str(v["version"]) in with_html else "PDF only; no HTML edition"
+    rows = "".join(f'<tr><td><a href="../{v["version"]}/">V{v["version"]}</a>{name(v)}<td>{v["date"]}'
+                   f'<td>{"Published" if i == 0 else "Superseded"}<td>{formats(v, i)}' for i, v in enumerate(versions(doc)))
     if with_draft and template.kind(doc) != "release":
         draft = template.version(doc)
-        rows += f'<tr><td><a href="../draft/">{draft}</a><td><td>{doc["status"]}, not a DASH-IF publication'
+        rows += f'<tr><td><a href="../draft/">{draft}</a><td><td>{doc["status"]}, not a DASH-IF publication<td>HTML and PDF'
     return page(f"{template.label(doc)}: versions",
-                f'<p><a href="../../">IOP v5 home</a></p><h1>{html.escape(template.label(doc))}: versions</h1>'
+                f'<p><a href="../../">IOPv5 home</a></p><h1>{html.escape(template.label(doc))}: versions</h1>'
                 f"<p>Each published version keeps its address for good. Cite a version with its address, for example "
                 f"<code>https://dashif.org/IOPv5/{address(doc)}/&lt;version&gt;/#clause</code>.</p>"
-                f"<table><tr><th>Version<th>Date<th>Status{rows}</table>")
+                f"<table><tr><th>Version<th>Date<th>Status<th>Formats{rows}</table>")
 
 
 def web_folder(doc: dict) -> str:
@@ -182,6 +195,11 @@ def content_id(doc: dict) -> dict[str, str]:
     return {i: template.git("rev-parse", f"HEAD:{i}") for i in items}
 
 
+def text_of(sources: dict[str, str]) -> dict[str, str]:
+    """The Git ids of the text of a release (specs/<part>, specs/_boilerplate) out of its release.json sources."""
+    return {k: v for k, v in sources.items() if k.startswith("specs/")}
+
+
 def same_tree(a: Path, b: Path) -> bool:
     files_a = sorted(p.relative_to(a).as_posix() for p in a.rglob("*") if p.is_file())
     files_b = sorted(p.relative_to(b).as_posix() for p in b.rglob("*") if p.is_file())
@@ -203,8 +221,11 @@ def keep_versions(site: Path, previous: Path, docs: list[dict]) -> list[str]:
             continue
         made = new / RELEASE
         if made.is_file() and (old / RELEASE).is_file():
-            # A release of this version from HTML: allowed again only from exactly the same sources.
-            if json.loads(made.read_text(encoding="utf-8"))["sources"] != json.loads((old / RELEASE).read_text(encoding="utf-8"))["sources"]:
+            # A release of this version from HTML: allowed again only from exactly the same text (the sources
+            # of the part and the shared text). The catalogue and the template change with every release; the
+            # folder on the site is kept as it is anyway (found in the campaign 12 rehearsal: an approval of a
+            # released part that stayed in approvals.yaml stopped every later release).
+            if text_of(json.loads(made.read_text(encoding="utf-8"))["sources"]) != text_of(json.loads((old / RELEASE).read_text(encoding="utf-8"))["sources"]):
                 problems.append(f"{key[0]}/{key[1]}/ is published already; changed sources need a new version number")
         elif made.is_file():
             problems.append(f"{key[0]}/{key[1]}/ is published already as PDF; it cannot be replaced by a new web edition")
@@ -269,7 +290,6 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
         if release:
             one_pdf(doc, where)
         write(here / "latest.js", latest_script(doc))
-        write(here / "versions/index.html", history_page(doc, web))
         latest = f"{doc['published']['version']}/" if "published" in doc else "draft/"
         clause = template.folder_name(doc) + "/" if web else latest
         write(here / "index.html", forward(latest, template.label(doc), clause))
@@ -277,7 +297,15 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
         write(site / f"{folder}.html", forward(f"{address(doc)}/", template.label(doc), f"{address(doc)}/{clause}"))
         write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../{address(doc)}/{clause}", template.label(doc)))
     write(site / OLD_PREVIEW / "index.html", forward("../../", data["series"]))
-    return keep_versions(site, previous, docs) if previous else []
+    notes = keep_versions(site, previous, docs) if previous else []
+    # The version archives last: a version folder kept from the site as deployed may hold an HTML edition.
+    for doc in docs:
+        here = site / address(doc)
+        if not here.is_dir() or not versions(doc) and (released is not None and doc["folder"] not in released):
+            continue
+        with_html = frozenset(str(v["version"]) for v in versions(doc) if (here / str(v["version"]) / RELEASE).is_file())
+        write(here / "versions/index.html", history_page(doc, released is None or doc["folder"] in released, with_html))
+    return notes
 
 
 FORWARD = re.compile(r"location\.replace\(\(location\.hash \? (\"[^\"]*\") : (\"[^\"]*\")\) \+ location\.hash\)")
@@ -363,9 +391,11 @@ def main() -> int:
     released = set(args.only.read_text(encoding="utf-8").split()) if args.only else None
     if released is not None:
         unknown = released - {d["folder"] for d in template.catalogue()["parts"] + template.catalogue()["companions"]}
-        if unknown or not released:
-            print(f"--only: unknown or no folders: {', '.join(sorted(unknown))}", file=sys.stderr)
+        if unknown:
+            print(f"--only: unknown folders: {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
+        if not released:
+            print("--only: no web edition is released: a PDF-only release (home page and version pages)")
     try:
         notes = assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve(), released,
                          args.previous and args.previous.resolve())

@@ -159,9 +159,11 @@ def main() -> int:
     if args.only:
         wanted = args.only.read_text(encoding="utf-8").split()
         unknown = set(wanted) - {p.name for p in spec_dirs}
-        if unknown or not wanted:
-            print(f"--only: unknown or no folders: {', '.join(sorted(unknown))}", file=sys.stderr)
+        if unknown:
+            print(f"--only: unknown folders: {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
+        if not wanted:
+            print("--only: no folder, so no web edition: a PDF-only release (only the home page is built)")
         spec_dirs = [p for p in spec_dirs if p.name in wanted]
 
     with ThreadPoolExecutor(max(1, args.jobs)) as pool:
