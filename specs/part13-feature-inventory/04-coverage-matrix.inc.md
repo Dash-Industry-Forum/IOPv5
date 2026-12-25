@@ -309,11 +309,11 @@ Every record was checked against the sources at `34c82df`: whether the home clau
   <tbody>
     <tr><td>assignment<td>feature without an authoritative home assigned<td>30
     <tr><td>stale<td>record not updated after a change of the part<td>5
-    <tr><td>claim<td>record did not say what the source says<td>24
-    <tr><td>status<td>support status inconsistent with the text<td>21
-    <tr><td>resolved<td>open inconsistency resolved by the parts<td>2
+    <tr><td>claim<td>record did not say what the source says<td>27
+    <tr><td>status<td>support status inconsistent with the text<td>23
+    <tr><td>resolved<td>open inconsistency resolved by the parts<td>5
     <tr><td>open<td>inconsistency or open question found in this review<td>3
-    <tr><td><b>All</b><td><td><b>85</b>
+    <tr><td><b>All</b><td><td><b>93</b>
 </table>
 
 <table class="data" id="table-consistency-findings">
@@ -324,6 +324,7 @@ Every record was checked against the sources at `34c82df`: whether the home clau
     <tr><td><a href="#feature-mpd-media-presentation-duration"><code>mpd-media-presentation-duration</code></a><td>claim<td>Part 5 forbids it in DASH-IF ad content MPDs, which use Period@duration.
     <tr><td><a href="#feature-mpd-time-shift-buffer-depth"><code>mpd-time-shift-buffer-depth</code></a><td>stale<td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#availability-window">P4#availability-window</a> now admits element-level @timeShiftBufferDepth with the same effective value for every Representation of an Adaptation Set.
     <tr><td><a href="#feature-mpd-suggested-presentation-delay"><code>mpd-suggested-presentation-delay</code></a><td>open<td>Part 4 has an Issue: which of MPD@suggestedPresentationDelay and Latency@target the client follows is not specified.
+    <tr><td><a href="#feature-mpd-suggested-presentation-delay"><code>mpd-suggested-presentation-delay</code></a><td>resolved<td>Recommendation 2.10 (OQ-09): in low-latency mode at the live edge the client follows Latency@target, otherwise MPD@suggestedPresentationDelay (P4-R277); the Issue is replaced.
     <tr><td><a href="#feature-mpd-max-segment-duration"><code>mpd-max-segment-duration</code></a><td>claim<td>Part 5 forbids both attributes in DASH-IF ad content MPDs.
     <tr><td><a href="#feature-period-connectivity"><code>period-connectivity</code></a><td>status<td>Part 2 adds shall-not and should rules; "supported" did not fit.
     <tr><td><a href="#feature-period-xlink"><code>period-xlink</code></a><td>status<td>Parts 5 and 10 restrict xlink (absent on main and ad content Periods and Adaptation Sets; xlink:actuate onLoad).
@@ -341,23 +342,29 @@ Every record was checked against the sources at `34c82df`: whether the home clau
     <tr><td><a href="#feature-quality-ranking"><code>quality-ranking</code></a><td>status<td>Parts 4 and 7 add should rules.
     <tr><td><a href="#feature-sub-representation"><code>sub-representation</code></a><td>stale<td>The exception now has its Part 11 anchor.
     <tr><td><a href="#feature-explicit-addressing"><code>explicit-addressing</code></a><td>claim<td>SegmentTemplate@duration is "should not" (open Issue) with explicit addressing, not "shall not"; combining $Time$ and $Number$ is an interim "should not".
+    <tr><td><a href="#feature-explicit-addressing"><code>explicit-addressing</code></a><td>resolved<td>Recommendation 2.6 (OQ-03): SegmentTemplate@duration shall not be present with a SegmentTimeline (P2-R212); the Issue is replaced by a Note.
     <tr><td><a href="#feature-template-variables"><code>template-variables</code></a><td>claim<td>Part 2 has an interim "should not" for $Time$ and $Number$ in one template.
     <tr><td><a href="#feature-presentation-time-offset"><code>presentation-time-offset</code></a><td>status<td>Part 2 forbids @presentationTimeOffset with stand-alone text and Part 5 in ad content; "supported" did not fit.
     <tr><td><a href="#feature-ept-delta"><code>ept-delta</code></a><td>claim<td>Part 2 states the permitted range of @eptDelta; Part 5 recommends absence at splice points.
     <tr><td><a href="#feature-utc-timing"><code>utc-timing</code></a><td>resolved<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#clock-sync">P2#clock-sync</a>, <a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-sync-service">P4#live-sync-service</a> and <a href="https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#live-to-ondemand">P3#live-to-ondemand</a> now all recommend (should) a UTCTiming element in a static MPD with MPD@availabilityStartTime; the record still said Part 4 requires it.
+    <tr><td><a href="#feature-producer-reference-time"><code>producer-reference-time</code></a><td>claim<td>Recommendation 2.8 (OQ-07): the prft flags correspond to @type as in r8 (0 for encoder, 24 for captured); the Issue is narrowed to application.
     <tr><td><a href="#feature-edit-lists"><code>edit-lists</code></a><td>claim<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#timing-sampletimeline">P2#timing-sampletimeline</a> fixes the MPD reading after the edit list.
     <tr><td><a href="#feature-availability-time-offset"><code>availability-time-offset</code></a><td>claim<td>In static presentations @availabilityTimeOffset "should not" be present; clients ignore it.
     <tr><td><a href="#feature-availability-time-complete"><code>availability-time-complete</code></a><td>claim<td>The value true "should not" be signalled explicitly.
     <tr><td><a href="#feature-mpd-updates"><code>mpd-updates</code></a><td>stale<td>Part 11 adds the MPD Patch requirement, and Part 4 and Part 11 state that a restart is not a permitted update.
     <tr><td><a href="#feature-end-of-live"><code>end-of-live</code></a><td>claim<td>The end is defined by Period@duration of the last Period or by MPD@mediaPresentationDuration.
     <tr><td><a href="#feature-live-to-vod"><code>live-to-vod</code></a><td>open<td>Part 4 has an open Issue on whether the MPD update constraints apply to the update that makes the MPD static (OQ-10).
+    <tr><td><a href="#feature-live-to-vod"><code>live-to-vod</code></a><td>status<td>Recommendation 2.11 (OQ-10): IOP v4.3 clause 4.6.4 is cited as a source of the transition at the same MPD URL, and the Issue is narrowed to the ISO/IEC 23009-1 update constraints.
     <tr><td><a href="#feature-service-description"><code>service-description</code></a><td>claim<td>ServiceDescription@id is required, not only preferred.
     <tr><td><a href="#feature-service-description-latency"><code>service-description-latency</code></a><td>open<td>The precedence of the suggested presentation delay and Latency@target is open (recorded under mpd-suggested-presentation-delay).
+    <tr><td><a href="#feature-service-description-latency"><code>service-description-latency</code></a><td>resolved<td>The precedence of the suggested presentation delay and Latency@target is stated (P4-R277, OQ-09); levels and multiplicity of ServiceDescription (P4-R279, OQ-08 items 1 and 2) and latency control across Period boundaries (P4-R280 to P4-R282, OQ-13) are added.
     <tr><td><a href="#feature-playback-rate"><code>playback-rate</code></a><td>status<td>Part 4 requires at least one of @min and @max when PlaybackRate is present.
     <tr><td><a href="#feature-resync"><code>resync</code></a><td>status<td>Part 4 recommends Resync with prescribed parameter values.
     <tr><td><a href="#feature-profile-isoff-live"><code>profile-isoff-live</code></a><td>claim<td>No IOP v5 rule names the live profile; <a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-introduction">P4#live-introduction</a> names only the DVB profile.
     <tr><td><a href="#feature-profile-other-iso"><code>profile-other-iso</code></a><td>claim<td>Only the MPEG-2 TS profiles are forbidden; the other ISO/IEC 23009-1 profiles are not excluded by an identifier rule.
+    <tr><td><a href="#feature-profile-dashif-mixed"><code>profile-dashif-mixed</code></a><td>claim<td>Recommendation 2.7 (OQ-05): the @profiles attribute that signals the structure identifier of an Adaptation Set also contains http://dashif.org/guidelines/dash-if-mixed (P3-R041), checked by P3&#95;MIXED&#95;IDENTIFIER&#95;MISSING.
     <tr><td><a href="#feature-profile-dashif-low-latency"><code>profile-dashif-low-latency</code></a><td>claim<td>Part 4 has no "Q2"; the question is OQ-14 (keep the identifier, prepare a registry entry, Part 1 erratum E-P1-3). Registration status checked 2026-12-24: not registered. The profile carries requirements, so "constrained".
+    <tr><td><a href="#feature-profile-dashif-low-latency"><code>profile-dashif-low-latency</code></a><td>status<td>Recommendation 2.15 (OQ-14): the identifier is used exactly as written in r8, including www., and compared as a string (<a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#ll-so-general">P4#ll-so-general</a>).
     <tr><td><a href="#feature-profile-dashif-ad-content"><code>profile-dashif-ad-content</code></a><td>status<td>DASH-IF ad content is a format with shall rules; the signalling modality differs ("may be annotated" against "should contain").
     <tr><td><a href="#feature-profile-dashif-legacy"><code>profile-dashif-legacy</code></a><td>claim<td>Part 2 excepts both the DASH-IF On-Demand and the mixed on-demand identifiers.
     <tr><td><a href="#feature-cmaf-video-profiles"><code>cmaf-video-profiles</code></a><td>status<td>Part 7 adds shall rules for video tracks and Adaptation Sets; the open inconsistency remains and has an erratum candidate (E-P7-1, Part 7 5.1.1 candidate, not on this branch).
@@ -368,6 +375,7 @@ Every record was checked against the sources at `34c82df`: whether the home clau
     <tr><td><a href="#feature-audio-usac"><code>audio-usac</code></a><td>status<td>The home clause adds shall rules on MPD signalling beyond the codec specification; "supported" did not fit the definition.
     <tr><td><a href="#feature-text-imsc1"><code>text-imsc1</code></a><td>claim<td>"One document per Segment" is a description ("typically"), not a requirement; Part 9 says text should not be chunked.
     <tr><td><a href="#feature-thumbnails"><code>thumbnails</code></a><td>stale<td>Part 11 revision 0.2 specifies Thumbnail Tile Adaptation Sets (P11-R017 to P11-R028); the record said "placeholder" and "not addressed".
+    <tr><td><a href="#feature-thumbnails"><code>thumbnails</code></a><td>claim<td>Recommendation 2.3 (OQ-21): <a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#cmaf-exceptions">P2#cmaf-exceptions</a> states that @timescale and @codecs may be absent in a Thumbnail Tile Adaptation Set (P2-R216, IOP v4.3 6.2.6).
     <tr><td><a href="#feature-mpd-level-content-protection"><code>mpd-level-content-protection</code></a><td>claim<td>Part 6 permits @ref/@refId referencing between Adaptation Set descriptors; only MPD- and Period-level placement is excluded.
     <tr><td><a href="#feature-dashif-cps-extensions"><code>dashif-cps-extensions</code></a><td>status<td>The elements are defined by Part 6 with should and shall rules.
     <tr><td><a href="#feature-robustness"><code>robustness</code></a><td>status<td>Part 6 adds client shall rules (fallback, highest robustness level).

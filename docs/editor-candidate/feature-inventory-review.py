@@ -909,6 +909,25 @@ U('timed-metadata', 'resolved', 'The Part 10/11 split is decided: Part 11 adds n
   res_add='P11#specific-metadata-tracks now states the boundary: Part 11 adds no rule for metadata tracks, which follow Part 10.',
   action='Part 10 (published): erratum or next-edition candidate on the @contentType value; possibly an MPEG question.')
 
+# --- Campaign 11: recommendations of the editor review package (category 2), on acceptance ---------
+U('explicit-addressing', 'resolved', 'Recommendation 2.6 (OQ-03): SegmentTemplate@duration shall not be present with a SegmentTimeline (P2-R212); the Issue is replaced by a Note.',
+  cons='@media and @initialization present; $Time$ or $Number$; S@t, S@d, S@r; negative S@r only on the last S; no S@n or @eptDelta, and no @duration (P2#explicit-addressing); restricted MPD updates (P2#explicit-addressing); signalled gaps permitted (P2#signalled-gaps). Low latency: $Number$ or $Time$ with SegmentTimeline (P4#ll-adaptation-set).',
+  incon='', action='', res_add='P2#explicit-addressing: @duration shall not be present with a SegmentTimeline (OQ-03).')
+U('mpd-suggested-presentation-delay', 'resolved', 'Recommendation 2.10 (OQ-09): in low-latency mode at the live edge the client follows Latency@target, otherwise MPD@suggestedPresentationDelay (P4-R277); the Issue is replaced.',
+  incon='', action='', res_add='P4#presentation-delay states which of MPD@suggestedPresentationDelay and Latency@target the client follows (OQ-09).')
+U('service-description-latency', 'resolved', 'The precedence of the suggested presentation delay and Latency@target is stated (P4-R277, OQ-09); levels and multiplicity of ServiceDescription (P4-R279, OQ-08 items 1 and 2) and latency control across Period boundaries (P4-R280 to P4-R282, OQ-13) are added.',
+  incon='', action='', res_add='P4#presentation-delay (precedence, OQ-09), P4#ll-so-requirements (levels and at most one per Scope, OQ-08) and P4#ll-client (Period boundaries, OQ-13).')
+U('live-to-vod', 'status', 'Recommendation 2.11 (OQ-10): IOP v4.3 clause 4.6.4 is cited as a source of the transition at the same MPD URL, and the Issue is narrowed to the ISO/IEC 23009-1 update constraints.',
+  incon='Whether the ISO/IEC 23009-1 MPD update constraints apply to the content changes made together with the change of MPD@type to static is open (narrowed Issue in P4#live-to-vod-transition, OQ-10).',
+  action='Residual MPEG question M-4 (not submitted).')
+U('profile-dashif-low-latency', 'status', 'Recommendation 2.15 (OQ-14): the identifier is used exactly as written in r8, including www., and compared as a string (P4#ll-so-general).',
+  incon='Not listed in P1#annex-interoperability-points and not registered in the DASH-IF identifier registry (registered: no, checked 2026-12-24).',
+  action='Part 1 erratum candidate E-P1-3 and registry entry (prepared, not submitted).')
+U('thumbnails', 'claim', 'Recommendation 2.3 (OQ-21): P2#cmaf-exceptions states that @timescale and @codecs may be absent in a Thumbnail Tile Adaptation Set (P2-R216, IOP v4.3 6.2.6).',
+  also_add=['P2#cmaf-exceptions'])
+U('profile-dashif-mixed', 'claim', 'Recommendation 2.7 (OQ-05): the @profiles attribute that signals the structure identifier of an Adaptation Set also contains http://dashif.org/guidelines/dash-if-mixed (P3-R041), checked by P3_MIXED_IDENTIFIER_MISSING.')
+U('producer-reference-time', 'claim', 'Recommendation 2.8 (OQ-07): the prft flags correspond to @type as in r8 (0 for encoder, 24 for captured); the Issue is narrowed to application.')
+
 
 # Anchors whose requirements all belong to the feature (for requirement and check tracing).
 OWN_ALL = {

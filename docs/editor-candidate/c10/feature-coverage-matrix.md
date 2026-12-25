@@ -104,10 +104,10 @@ Home part of the features assigned to a part, or the part with the IOP v5 pointe
 |---|---|---:|
 | assignment | feature without an authoritative home assigned | 30 |
 | stale | record not updated after a change of the part | 5 |
-| claim | record did not say what the source says | 24 |
-| status | support status inconsistent with the text | 21 |
-| resolved | open inconsistency resolved by the parts | 2 |
+| claim | record did not say what the source says | 27 |
+| status | support status inconsistent with the text | 23 |
+| resolved | open inconsistency resolved by the parts | 5 |
 | open | inconsistency or open question found in this review | 3 |
-| **all** | | 85 |
+| **all** | | 93 |
 
-Records with at least one finding: 85. The findings are listed in Part 13, clause "Consistency review of revision 0.4".
+Records with at least one finding: 87. The findings are listed in Part 13, clause "Consistency review of revision 0.4".
