@@ -47,7 +47,17 @@ SI_SUM = "si-sum"                    # V-56: segment information values of all l
 BASE_LOWEST = "base-lowest"          # V-56: only the lowest BaseURL of the path that gives a value counts
 BASE_ALL_LEVELS = "base-all-levels"  # V-56: BaseURL values above an absolute BaseURL also count
 OVERWRITE = "overwrite"              # rejected by D5: one value, the lowest element of the path wins
-CANDIDATE_READINGS = (WORKING, SI_SUM, BASE_LOWEST, BASE_ALL_LEVELS)
+# The three V-56 questions are independent; the candidate readings are all eight combinations of
+# (segment information: inherit | add) x (BaseURL levels: add | lowest only) x (BaseURL above an absolute
+# BaseURL: not counted | counted). The working reading is (inherit, add, not counted). V-55 (addition of the
+# BaseURL value to the segment information value) is the editor's decision and holds in every candidate;
+# V-57 (INF absorbing) and V-58 (completeness) follow the working reading only.
+_SI = ("inherit", "add")
+_BASE = ("add", "lowest")
+_ABOVE = ("used", "all")
+_NAMES = {("inherit", "add", "used"): WORKING, ("add", "add", "used"): SI_SUM,
+          ("inherit", "lowest", "used"): BASE_LOWEST, ("inherit", "add", "all"): BASE_ALL_LEVELS}
+CANDIDATE_READINGS = tuple(_NAMES.get(c, "+".join(c)) for c in itertools.product(_SI, _BASE, _ABOVE))
 ABSOLUTE_URL = re.compile(r"^(?:[A-Za-z][A-Za-z0-9+.\-]*:|//)")
 
 
@@ -158,12 +168,13 @@ def delivery_paths(root: ET.Element, period: ET.Element, adaptation_set: ET.Elem
                        if b.get("availabilityTimeOffset") is not None]
         all_values = [(b, parse_offset(b.get("availabilityTimeOffset"))) for b in bases
                       if b.get("availabilityTimeOffset") is not None]
-        readings = {
-            WORKING: total([si_working] + [v for _, v in used_values]),
-            SI_SUM: total([v for _, v in info_values] + [v for _, v in used_values]),
-            BASE_LOWEST: total([si_working] + ([used_values[-1][1]] if used_values else [])),
-            BASE_ALL_LEVELS: total([si_working] + [v for _, v in all_values]),
-        }
+        readings = {}
+        for si_mode, base_mode, above in itertools.product(_SI, _BASE, _ABOVE):
+            si = [v for _, v in info_values] if si_mode == "add" else [si_working]
+            values = [v for _, v in (used_values if above == "used" else all_values)]
+            if base_mode == "lowest":
+                values = values[-1:]
+            readings[_NAMES.get((si_mode, base_mode, above), "+".join((si_mode, base_mode, above)))] = total(si + values)
         # Overwrite (rejected by D5): the lowest element of the path that gives a value; at one level a
         # BaseURL after the segment information.
         ordered = _ordered_elements(chain, info, used)

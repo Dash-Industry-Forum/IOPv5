@@ -1041,10 +1041,10 @@ When a live service is offered on demand, the following applies:
 Note: Part 2 recommends that `@availabilityTimeOffset` and `@availabilityTimeComplete` are not
 present in a static MPD, and clients ignore them there
 ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
-Since the offsets of the live MPD are additive, the conversion removes every contribution, on the
-segment information and on each <b>BaseURL</b>; removing only some of them would leave the others in
-effect for a client that still processes the MPD as dynamic during the transition
-([[#live-to-vod-transition]]).
+Since the offsets of the live MPD are additive, a conversion that follows this recommendation
+removes every contribution, on the segment information and on each <b>BaseURL</b>; removing only
+some of them would leave the others in the static MPD, where a client that does not ignore them
+would still add them.
 
 The Period timing of the on-demand MPD is derived from the live MPD as follows,
 where *PeriodStart* is the Period start in the live MPD, in seconds on the MPD

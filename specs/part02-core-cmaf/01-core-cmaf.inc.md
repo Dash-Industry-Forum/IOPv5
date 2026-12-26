@@ -736,9 +736,9 @@ availability start time if <code><b>MPD</b>@timeShiftBufferDepth</code> is absen
 `now + ATO`, where `ATO` is the effective `@availabilityTimeOffset`. Media Segments
 whose segment end point lies inside or at the end of the availability window are
 available [[!MPEGDASH]]. Each Adaptation Set has its own availability window for each
-delivery path, that is, for each <b>BaseURL</b> that can be used to request its Media
-Segments, since the effective `@availabilityTimeOffset` can differ between paths
-([[#availability-time-offset]]).
+delivery path, that is, for each choice of the <b>BaseURL</b> elements that can be used to
+request its Media Segments, since the effective `@availabilityTimeOffset` can differ between
+paths ([[#availability-time-offset]]).
 
 Note: The availability window ends the availability of a Media Segment when its segment
 end point leaves the time shift buffer, one Media Segment duration before its Segment
@@ -787,11 +787,11 @@ other (IOPv5 editor decision ED-12 supplement D5). IOP v4.3 computes the offset 
 Segment as the sum of the values present on all levels that are processed in
 determining its URL [[DASHIF-IOP43]] (clause 4.3.2.2.5), and the DASH-IF Timing Model
 as the sum of all values that apply through <b>SegmentBase</b>, <b>SegmentTemplate</b>
-or <b>BaseURL</b> elements [[DASHIF-TIMING]]. In ISO/IEC 23009-1, the value given on
-segment information follows the inheritance of segment information
-([[#segment-information-inheritance]]), and a value given on the <b>BaseURL</b> used to
-request a Media Segment is combined with it by addition [[!MPEGDASH]] (clause 5.3.9.5.3,
-number unchecked). Addition is distinguished from three relations that do not add values:
+or <b>BaseURL</b> elements [[DASHIF-TIMING]]. ISO/IEC 23009-1 is read here (ISO verification
+pending, V-55 and V-56, see the notes below) as follows: the value given on segment information
+follows the inheritance of segment information ([[#segment-information-inheritance]]), and a
+value given on the <b>BaseURL</b> used to request a Media Segment is combined with it by
+addition [[!MPEGDASH]] (clause 5.3.9.5.3, number unchecked). Addition is distinguished from three relations that do not add values:
 
 - Inheritance within the segment information: a <b>SegmentBase</b> or
     <b>SegmentTemplate</b> on a lower level that gives `@availabilityTimeOffset`
@@ -803,12 +803,17 @@ number unchecked). Addition is distinguished from three relations that do not ad
     the same value in the <b>SegmentTemplate</b> of every Representation, is the inherited
     value and is counted once.
 
+<b>BaseURL</b> elements are not inherited: values given on <b>BaseURL</b> elements of different
+levels of one delivery path are added, also when they are equal (for example 1 s on the
+Adaptation Set <b>BaseURL</b> and 1 s on a relative Representation <b>BaseURL</b> give 2 s). A
+service that means one offset gives it on one of them.
+
 A <dfn export>delivery path</dfn> of a Representation is a choice of one <b>BaseURL</b>
 on each of the MPD, Period, Adaptation Set and Representation levels that have
 <b>BaseURL</b> elements. The <b>BaseURL</b> elements of a path that are processed in
 determining the URL of a Media Segment are those from the lowest level up to and including
-the first one that is an absolute URL; a <b>BaseURL</b> above it is not used to resolve
-the URL.
+the first one that is an absolute URL (a network-path reference, starting with `//`, is
+treated in the same way); a <b>BaseURL</b> above it is not used to resolve the URL.
 
 The <dfn export>effective availability time offset</dfn> of a Representation for a
 delivery path is the sum of two contributions:
@@ -830,11 +835,16 @@ and the availability window ([[#segment-availability-general]]), for chunked ava
 ([[#availability-time-complete]]), and for the low-latency rules of Part 4
 ([Part 4, Low-latency chunked Adaptation Set](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#ll-chunked-as)).
 The <dfn export>effective availability time completeness</dfn> of a delivery path is the
-`@availabilityTimeComplete` of the lowest-level element of the path that gives it, the
-segment information being taken before the <b>BaseURL</b> of the same level, or `true` if
-no element gives it.
+`@availabilityTimeComplete` of the lowest-level element that gives it among the segment
+information and the <b>BaseURL</b> elements of the path processed in determining the URL, the
+segment information being taken before the <b>BaseURL</b> of the same level, or `true` if no
+such element gives it.
 
 Clients <span class=modal-keyword>shall</span> use, for a Media Segment that they request through a delivery path, the effective availability time offset of that path to compute the adjusted Segment availability start time of the Media Segment and the availability window.
+
+Note: The requirement above and the effective values it uses follow the working reading of this
+clause; the details listed in the following notes are not verified, and Part 12 holds the checks
+that depend on them experimental.
 
 Note: ISO verification pending (V-55): whether ISO/IEC 23009-1:2022 adds a `@availabilityTimeOffset`
 given on the <b>BaseURL</b> used for a request to the value of the segment information (cited as

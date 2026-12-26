@@ -135,6 +135,11 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-path-inf-complete-false.mpd:
+    errors:
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
   specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd:
     warnings:
     - P2_AVAILABILITY_REPRESENTATION_LEVEL

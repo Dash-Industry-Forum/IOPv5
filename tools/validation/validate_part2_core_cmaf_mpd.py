@@ -319,12 +319,13 @@ def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
         def bad(value: float) -> bool:
             return not (0 < value < float("inf"))
         failing = [p for p in paths if p.complete is False and bad(p.offset)]
+        settled = [p for p in failing if all(bad(v) for v in p.candidates())]
         if failing:
-            if all(all(bad(v) for v in p.candidates()) for p in failing):
+            if settled:
                 if once(rep, "atc-false"):
                     add("ERROR", "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE",
                         f"{label}: @availabilityTimeComplete='false' requires an effective @availabilityTimeOffset "
-                        f"greater than 0 and finite (effective {ao.fmt(failing[0].offset)} s).")
+                        f"greater than 0 and finite (effective {ao.fmt(settled[0].offset)} s).")
             elif once(rep, "atc-false-reading"):
                 add("WARNING", "P2_AVAILABILITY_TIME_OFFSET_READING",
                     f"{label}: @availabilityTimeComplete='false' with an effective @availabilityTimeOffset of "

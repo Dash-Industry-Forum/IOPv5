@@ -464,8 +464,12 @@ and its statement `P12-2-MPD-59` with it; several applicable values are not a fa
 repository validators take the effective value of each delivery path from one shared computation
 (`tools/validation/availability_offset.py`): the value of the segment information in effect plus
 the values of the <b>BaseURL</b> elements used to resolve the URL (Part 2 `#availability-time-offset`).
-The details of that computation that rest on unverified ISO text (V-55 to V-59) are evaluated under
-each candidate reading. A finding of `P2_AVAILABILITY_WINDOW_DIFFERS`, `P4_AVAILABILITY_WINDOW_DIFFERS`,
+Of the details that rest on unverified ISO text (V-55 to V-59), the three questions of V-56 (inheritance
+or addition within the segment information; addition or the lowest value for <b>BaseURL</b> levels; whether a
+<b>BaseURL</b> above an absolute one counts) are evaluated under all eight combinations of their answers.
+V-55 (addition of the <b>BaseURL</b> value to the segment information value) is the editor's decision and holds
+in every combination; V-57 (`INF` absorbs a finite value) and V-58 (which `@availabilityTimeComplete` applies)
+follow the working reading only, so a finding that rests on them alone is not distinguished. A finding of `P2_AVAILABILITY_WINDOW_DIFFERS`, `P4_AVAILABILITY_WINDOW_DIFFERS`,
 `P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE` (P2-R173), `P4_LL_CHUNKED_ATO_INVALID` or `P4_LIVE_EDGE_TIMELINE`
 is reported only if it holds under every candidate reading, and these stay normative checks of their
 statements. A finding that holds under the working reading only is reported as

@@ -493,7 +493,7 @@ def last_timeline_segment(element: ET.Element) -> tuple[float, float] | None:
 
 
 def live_edge_problem(root: ET.Element, period: ET.Element, period_start: float | None,
-                      adaptation_set: ET.Element) -> str | None:
+                      adaptation_set: ET.Element) -> tuple[str | None, bool]:
     """P4-R175: the adjusted Segment availability start time of the last Segment of a SegmentTimeline with a
     non-negative last @r is before MPD@publishTime, and that time plus the Segment duration is after it.
     The largest effective @availabilityTimeOffset of the delivery paths is used; leap seconds are ignored. Returns
@@ -501,7 +501,7 @@ def live_edge_problem(root: ET.Element, period: ET.Element, period_start: float 
     ISO-pending combination details (Part 2 V-56)."""
     published, anchor = timestamp(root.get("publishTime")), timestamp(root.get("availabilityStartTime"))
     if published is None or anchor is None or period_start is None:
-        return None
+        return None, True
     for representation in representations_or_none(adaptation_set):
         element = timeline(period, adaptation_set, representation)
         last = last_timeline_segment(element) if element is not None else None
@@ -729,20 +729,21 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
             def out_of_bounds(ato: float) -> bool:
                 return not (0 < ato < longest) or longest - ato >= target
 
-            for path in ll_paths:
-                if out_of_bounds(path.offset):
-                    if all(out_of_bounds(v) for v in path.candidates()):
-                        findings.append(finding("ERROR", "P4_LL_CHUNKED_ATO_INVALID",
-                                                f"{label}: the effective @availabilityTimeOffset {ao.fmt(path.offset)} s shall be greater "
-                                                f"than 0, smaller than the maximum Segment duration ({longest:g} s), and the maximum "
-                                                f"Segment duration minus it shall be smaller than the target latency ({target:g} s)."))
-                    else:
-                        findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
-                                                f"{label}: the effective @availabilityTimeOffset {ao.fmt(path.offset)} s of the working reading "
-                                                f"of Part 2 is outside the bounds of P4-R260, but not under every reading of the ISO "
-                                                f"combination rule ({', '.join(ao.fmt(v) for v in sorted(path.candidates()))} s; ISO "
-                                                f"verification pending, V-56)."))
-                    break
+            outside = [p for p in ll_paths if out_of_bounds(p.offset)]
+            settled_outside = [p for p in outside if all(out_of_bounds(v) for v in p.candidates())]
+            if settled_outside:
+                path = settled_outside[0]
+                findings.append(finding("ERROR", "P4_LL_CHUNKED_ATO_INVALID",
+                                        f"{label}: the effective @availabilityTimeOffset {ao.fmt(path.offset)} s shall be greater "
+                                        f"than 0, smaller than the maximum Segment duration ({longest:g} s), and the maximum "
+                                        f"Segment duration minus it shall be smaller than the target latency ({target:g} s)."))
+            elif outside:
+                path = outside[0]
+                findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
+                                        f"{label}: the effective @availabilityTimeOffset {ao.fmt(path.offset)} s of the working reading "
+                                        f"of Part 2 is outside the bounds of P4-R260, but not under every reading of the ISO "
+                                        f"combination rule ({', '.join(ao.fmt(v) for v in sorted(path.candidates()))} s; ISO "
+                                        f"verification pending, V-56)."))
             for _ato, atc in low_latency_paths:
                 if atc is not False:
                     findings.append(finding("ERROR", "P4_LL_CHUNKED_ATC_NOT_FALSE",

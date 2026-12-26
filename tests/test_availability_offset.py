@@ -109,6 +109,31 @@ class Case2Additive(unittest.TestCase):
         self.assertEqual(len(p.used), 1)
 
 
+class Case2RepeatedBaseURL(unittest.TestCase):
+    def test_equal_baseurl_values_on_two_levels_add(self):
+        # BaseURL elements are not inherited: the same value on two levels of one path is added (1 + 1 = 2 s).
+        (p,) = paths('<AdaptationSet><BaseURL availabilityTimeOffset="1">https://ll.example.com/</BaseURL>'
+                     f'{st("")}<Representation id="v1"><BaseURL availabilityTimeOffset="1">v1/</BaseURL>'
+                     '</Representation></AdaptationSet>')
+        self.assertEqual(p.offset, 2.0)
+        self.assertEqual(p.readings[ao.BASE_LOWEST], 1.0)
+
+
+class CandidateReadings(unittest.TestCase):
+    def test_all_eight_combinations(self):
+        self.assertEqual(len(ao.CANDIDATE_READINGS), 8)
+        self.assertEqual(ao.CANDIDATE_READINGS[0], ao.WORKING)
+        # MPD: absolute BaseURL 2; Adaptation Set: relative BaseURL 0, SegmentTemplate 1; Representation:
+        # SegmentTemplate 0. Segment information added and lowest BaseURL only: 1 + 0 + 0 = 1.
+        (p,) = paths(f'<AdaptationSet><BaseURL availabilityTimeOffset="0">ll/</BaseURL>{st("availabilityTimeOffset='1'")}'
+                     f'<Representation id="v1">{st("availabilityTimeOffset='0'")}</Representation></AdaptationSet>',
+                     '<BaseURL availabilityTimeOffset="2">https://cdn.example.com/</BaseURL>')
+        self.assertEqual(p.offset, 2.0)
+        self.assertEqual(p.readings["add+lowest+used"], 1.0)
+        self.assertIn(1.0, p.candidates())
+        self.assertFalse(p.settled)
+
+
 class Case3AlternativePaths(unittest.TestCase):
     def test_alternatives_are_not_combined(self):
         ps = paths('<AdaptationSet><BaseURL>https://cdn.example.com/</BaseURL>'

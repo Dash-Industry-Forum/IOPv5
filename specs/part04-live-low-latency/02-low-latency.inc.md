@@ -596,6 +596,11 @@ consuming legacy low-latency content are also provided.
     `@availabilityTimeOffset`). Clients <span class=modal-keyword>shall</span> parse the `@availabilityTimeComplete`,
     and if set to false, clients <span class=modal-keyword>should</span> request the next segment after the last HTTP
     chunk of the previous Segment is received.
+
+    Note: The offset that compensates the Segment availability times is the
+    [effective availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)
+    of the delivery path used, the sum of the applicable values (ED-12 supplement D5), and the
+    completeness is the effective availability time completeness of that path.
 - The Clients <span class=modal-keyword>should</span> implement an appropriate joining algorithm to support fast
     enough random access and at the same time meet the latency constraints. The
     following aspects <span class=modal-keyword>should</span> be considered:
