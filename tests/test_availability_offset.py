@@ -120,16 +120,21 @@ class Case2RepeatedBaseURL(unittest.TestCase):
 
 
 class CandidateReadings(unittest.TestCase):
-    def test_all_eight_combinations(self):
-        self.assertEqual(len(ao.CANDIDATE_READINGS), 8)
+    def test_all_combinations(self):
+        # V-56 (a), (b), (c), V-57 (a), (b): two answers each; V-58: three answers.
+        self.assertEqual(len(ao.CANDIDATE_READINGS), 96)
+        self.assertEqual(len(set(ao.CANDIDATE_READINGS)), 96)
         self.assertEqual(ao.CANDIDATE_READINGS[0], ao.WORKING)
+        for name in (ao.SI_SUM, ao.BASE_LOWEST, ao.BASE_ALL_LEVELS, ao.INF_FINITE, ao.ZERO_ABSENT,
+                     ao.ATC_OFFSET_ELEMENT, ao.ATC_ANY_FALSE):
+            self.assertIn(name, ao.CANDIDATE_READINGS)
         # MPD: absolute BaseURL 2; Adaptation Set: relative BaseURL 0, SegmentTemplate 1; Representation:
         # SegmentTemplate 0. Segment information added and lowest BaseURL only: 1 + 0 + 0 = 1.
         (p,) = paths(f'<AdaptationSet><BaseURL availabilityTimeOffset="0">ll/</BaseURL>{st("availabilityTimeOffset='1'")}'
                      f'<Representation id="v1">{st("availabilityTimeOffset='0'")}</Representation></AdaptationSet>',
                      '<BaseURL availabilityTimeOffset="2">https://cdn.example.com/</BaseURL>')
         self.assertEqual(p.offset, 2.0)
-        self.assertEqual(p.readings["add+lowest+used"], 1.0)
+        self.assertEqual(p.readings[f"{ao.SI_SUM}+{ao.BASE_LOWEST}"], 1.0)
         self.assertIn(1.0, p.candidates())
         self.assertFalse(p.settled)
 
@@ -187,7 +192,12 @@ class Case5Boundaries(unittest.TestCase):
                      '<Representation id="v1"/></AdaptationSet>')
         self.assertEqual(p.offset, 1.0)
         self.assertEqual(p.readings[ao.OVERWRITE], 0.0)
-        self.assertTrue(p.settled)
+        self.assertEqual(p.candidates(), {1.0})  # the offset is the same under every reading
+        # V-58: the BaseURL gives the offset (0) without @availabilityTimeComplete, so the completeness of the
+        # element that gives the offset is true, not the false of the SegmentTemplate.
+        self.assertIs(p.complete, False)
+        self.assertIs(p.completes[ao.ATC_OFFSET_ELEMENT], True)
+        self.assertFalse(p.settled)
 
     def test_inf(self):
         (p,) = paths(f'<BaseURL availabilityTimeOffset="INF">https://ads.example.com/</BaseURL>'
@@ -241,6 +251,83 @@ class Case7Timing(unittest.TestCase):
         # P4-R278: a 1 s Segment with a 1.5 s offset is not requested before its start (99 s).
         self.assertEqual(ao.earliest_request_time(100.0, 1.0, 1.5), 99.0)
         self.assertEqual(ao.earliest_request_time(100.0, 1.0, math.inf), 99.0)
+
+
+
+class IsoPendingAlternatives(unittest.TestCase):
+    """V-57 and V-58 alternatives in the candidate readings (review of the merged D5 work)."""
+
+    def test_inf_does_not_absorb(self):
+        (p,) = paths(f'<BaseURL availabilityTimeOffset="INF">https://ads.example.com/</BaseURL>'
+                     f'<AdaptationSet>{st("availabilityTimeOffset='1'")}<Representation id="v1"/>'
+                     '</AdaptationSet>')
+        self.assertEqual(p.offset, math.inf)
+        self.assertEqual(p.readings[ao.INF_FINITE], 1.0)
+        self.assertFalse(p.settled)
+
+    def test_inf_alone_is_inf_in_every_reading(self):
+        (p,) = paths(f'<AdaptationSet>{st("availabilityTimeOffset='INF' availabilityTimeComplete='false'")}'
+                     '<Representation id="v1"/></AdaptationSet>')
+        self.assertEqual(p.candidate_values(), {(math.inf, False)})
+
+    def test_zero_absent(self):
+        (p,) = paths(f'<AdaptationSet>{st("availabilityTimeOffset='1.5'")}'
+                     f'<Representation id="v1">{st("availabilityTimeOffset='0'")}</Representation>'
+                     '</AdaptationSet>')
+        self.assertEqual(p.offset, 0.0)
+        self.assertEqual(p.readings[ao.ZERO_ABSENT], 1.5)
+
+    def test_completeness_readings(self):
+        # Vector ato-c3-path-inf-complete-false: the SegmentTemplate of the Adaptation Set gives 1.5 s and false,
+        # the Representation SegmentTemplate gives 0; on the INF path the BaseURL gives INF.
+        ps = paths('<AdaptationSet><BaseURL>https://cdn.example.com/</BaseURL>'
+                   '<BaseURL availabilityTimeOffset="INF">https://prepared.example.com/</BaseURL>'
+                   f'{st("availabilityTimeOffset='1.5' availabilityTimeComplete='false'")}'
+                   f'<Representation id="v1">{st("availabilityTimeOffset='0'")}</Representation></AdaptationSet>')
+        regular, prepared = sorted(ps, key=lambda p: p.offset)
+        for p in (regular, prepared):
+            self.assertIs(p.complete, False)
+            self.assertIs(p.completes[ao.ATC_OFFSET_ELEMENT], True)
+            self.assertIs(p.completes[ao.ATC_ANY_FALSE], False)
+        self.assertEqual(prepared.offset, math.inf)
+        self.assertIn((math.inf, True), prepared.candidate_values())
+
+    def test_any_false_on_a_baseurl(self):
+        # dashcheck PR #28: without completeness on the segment information, false on any BaseURL of the path wins.
+        (p,) = paths('<BaseURL availabilityTimeOffset="1" availabilityTimeComplete="false">https://ll.example.com/</BaseURL>'
+                     '<AdaptationSet><BaseURL availabilityTimeOffset="0.5" availabilityTimeComplete="true">v/</BaseURL>'
+                     f'{st("")}<Representation id="v1"/></AdaptationSet>')
+        self.assertIs(p.complete, True)
+        self.assertIs(p.completes[ao.ATC_ANY_FALSE], False)
+
+
+class PerPathComparison(unittest.TestCase):
+    """differs() compares the values of each delivery path, not the unordered set of a Representation."""
+
+    @staticmethod
+    def path(key, offset):
+        return ao.DeliveryPath((key,), (key,), [], {r: offset for r in ao.CANDIDATE_READINGS},
+                               {r: True for r in ao.CANDIDATE_READINGS}, [], (key,))
+
+    def test_swapped_values_differ(self):
+        x, y = ET.Element("BaseURL"), ET.Element("BaseURL")
+        first = [self.path(x, 1.0), self.path(y, 2.0)]
+        second = [self.path(x, 2.0), self.path(y, 1.0)]
+        self.assertEqual(ao.path_values(first), ao.path_values(second))  # the same values taken together
+        self.assertEqual(ao.differs([first, second]), (True, True))
+        self.assertEqual(ao.differs([first, [self.path(x, 1.0), self.path(y, 2.0)]]), (False, False))
+
+    def test_vector_per_path_differs(self):
+        # Vector ato-c3-per-path-differs: the same set {1, 2} for both Representations, but on the path through
+        # b.example.com v2 can also have 1 s through its absolute Representation BaseURL.
+        root, period, adaptation_set, reps = mpd(
+            '<AdaptationSet><BaseURL availabilityTimeOffset="1">https://a.example.com/</BaseURL>'
+            f'<BaseURL availabilityTimeOffset="2">https://b.example.com/</BaseURL>{st("")}'
+            '<Representation id="v1"/><Representation id="v2"><BaseURL>v2/</BaseURL>'
+            '<BaseURL availabilityTimeOffset="1">https://c.example.com/</BaseURL></Representation></AdaptationSet>')
+        groups = [ao.delivery_paths(root, period, adaptation_set, r) for r in reps]
+        self.assertEqual(ao.path_values(groups[0]), ao.path_values(groups[1]))
+        self.assertEqual(ao.differs(groups), (True, True))
 
 
 if __name__ == "__main__":

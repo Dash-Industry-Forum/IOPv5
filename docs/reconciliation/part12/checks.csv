@@ -65,7 +65,7 @@ validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_REPRESENTATION_LEVEL,WARNING,P12
 validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_COMPLETE_TRUE,WARNING,P12-2-MPD-62,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R174
 validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_OFFSET_MULTIPLE,INFO,,,,,,,,none,,"ED-12 supplement D5 (2026-12-26): informative observation that several @availabilityTimeOffset values add on a delivery path, with their sum; not a failure and no IOP v5 statement (P2-R171 and its statement P12-2-MPD-59 are retired)"
 validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_OFFSET_READING,WARNING,P12-2-CLI-29,1,experimental,error,warning,part,exact,observation,inconclusive,"ED-12 supplement D5: an MPD finding (P2-R169, P2-R173) that holds under the working reading of the effective availability time offset but not under every candidate reading of the ISO-pending combination details (V-56); it counts for the experimental statement of P2-R217, so it is an observation"
-validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_WINDOW_DIFFERS,ERROR,P12-2-MPD-57,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R169
+validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_WINDOW_DIFFERS,ERROR,P12-2-MPD-57,4,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R169
 validate_part2_core_cmaf_mpd.py,P2_BANDWIDTH_INVALID,ERROR,P12-2-XV-13,1,agreed,error,error,part,exact,fail,inconclusive,requirement tests: P2-R108
 validate_part2_core_cmaf_mpd.py,P2_CODECS_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
 validate_part2_core_cmaf_mpd.py,P2_CONNECTIVITY_ADDRESSING_DIFFERS,ERROR,P12-2-MPD-46,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R140
@@ -79,7 +79,7 @@ validate_part2_core_cmaf_mpd.py,P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT,ERROR,P12-4-
 validate_part2_core_cmaf_mpd.py,P2_EPTDELTA_OUT_OF_RANGE,ERROR,P12-2-MPD-83,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R209
 validate_part2_core_cmaf_mpd.py,P2_EPTDELTA_WITH_TIMELINE,ERROR,P12-2-MPD-49,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R143
 validate_part2_core_cmaf_mpd.py,P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE,ERROR,P12-2-MPD-60,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R172
-validate_part2_core_cmaf_mpd.py,P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE,ERROR,P12-2-MPD-61,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R173
+validate_part2_core_cmaf_mpd.py,P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE,ERROR,P12-2-MPD-61,2,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R173
 validate_part2_core_cmaf_mpd.py,P2_FORBIDDEN_PRESENTATION_DURATION,ERROR,P12-2-MPD-39,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R131
 validate_part2_core_cmaf_mpd.py,P2_GAP_FREE_VIOLATION,ERROR,P12-2-MPD-78,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R202
 validate_part2_core_cmaf_mpd.py,P2_GAP_FREE_VIOLATION,ERROR,P12-2-MPD-79,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R203
@@ -187,11 +187,11 @@ validate_part4_live_mpd.py,P4_AVAILABILITY_ON_REPRESENTATION,WARNING,P12-2-MPD-8
 validate_part4_live_mpd.py,P4_AVAILABILITY_START_TIME_MISSING,ERROR,P12-4-MPD-08,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R015
 validate_part4_live_mpd.py,P4_AVAILABILITY_TIME_OFFSET_INVALID,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
 validate_part4_live_mpd.py,P4_AVAILABILITY_TIME_OFFSET_READING,WARNING,P12-2-CLI-29,1,experimental,error,warning,part,exact,observation,inconclusive,"ED-12 supplement D5: a Part 4 finding (P2-R169 through P4, P4-R175, P4-R260) that holds under the working reading of the effective availability time offset of Part 2 but not under every candidate reading of the ISO-pending combination details (V-56); it counts for the experimental statement of P2-R217, so it is an observation"
-validate_part4_live_mpd.py,P4_AVAILABILITY_WINDOW_DIFFERS,ERROR,P12-2-MPD-57,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R169
+validate_part4_live_mpd.py,P4_AVAILABILITY_WINDOW_DIFFERS,ERROR,P12-2-MPD-57,4,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R169
 validate_part4_live_mpd.py,P4_FIRST_PERIOD_START_MISSING,ERROR,P12-4-MPD-86,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R276
 validate_part4_live_mpd.py,P4_FIRST_PERIOD_START_NEGATIVE,ERROR,P12-2-MPD-04,1,agreed,error,error,full,exact,fail,pass,"Part 2 P2-R013 #first-last-period-timing, referenced by Part 4 (R12-14)"
 validate_part4_live_mpd.py,P4_LATENCY_TARGET_INVALID,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
-validate_part4_live_mpd.py,P4_LIVE_EDGE_TIMELINE,ERROR,P12-4-XV-27,2,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P4-R175
+validate_part4_live_mpd.py,P4_LIVE_EDGE_TIMELINE,ERROR,P12-4-XV-27,3,experimental,error,error,part,exact,observation,inconclusive,requirement tests: P4-R175
 validate_part4_live_mpd.py,P4_LL_ADAPTATION_SET_MISSING,ERROR,P12-4-MPD-31,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R089
 validate_part4_live_mpd.py,P4_LL_ADDRESSING,ERROR,P12-4-MPD-43,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R101
 validate_part4_live_mpd.py,P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET,WARNING,P12-4-MPD-81,3,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P4-R262
