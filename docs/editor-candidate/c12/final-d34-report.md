@@ -89,3 +89,14 @@ The disk had 28.7 GiB free at the start (safeguard 20 GiB); `Desktop\DISK-SPACE-
 4. Coordinator: the editor decision register, checkpoint, RESUME-HERE.md, maintenance PR status (#132 at ccc8bec, 5.0.1-draft.3) and owner action list are not updated by this stream. Push of #132 is the coordinator's.
 5. Integration with d12 and d5: Part 11 (one link) and Part 13 (revision 0.6, regenerated) are also touched by other streams; regenerate Part 13 and rerun the Part 12 cycle after the merges. Part 11's revision was not bumped here (d12 bumps it).
 6. #132 still has the old-layout lines of the other parts that name "Part 1, Annex Z"; the working branch corrects them.
+
+## Coordinator correction (merge into campaign12/final-decisions)
+
+The regenerated anchor baseline was undone. `publication/anchors/part01-overview.txt` is back at its 04fab03 state.
+
+All 22 removed ids are on the public preview page of Part 1 on the live site (`https://dashif.org/IOPv5/previews/tstockhammer-rag-workflow/part01-overview.html`, checked 2026-12-26). Links to them can therefore exist, and `moved.yaml` says never to drop such an entry. They are recorded instead as moves in `publication/anchors/moved.yaml`:
+- the registry ids lead to `dash-if-identifiers` (published clause 7);
+- the Document Status, workflow and contributing ids lead to `change-history`.
+
+This is the same treatment as Part 7 FR-05. #132 received the same entries.
+
