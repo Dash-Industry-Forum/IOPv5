@@ -10,6 +10,7 @@ published, deployed or submitted, and no GitHub or standards-gateway setting has
 | ED-12, D1–D5 | Campaign 12 editor decisions and supplement | `c12/EDITOR-DECISION-REGISTER.md` |
 | D-P2-12 (a) / ED-13 D1 | Keep ISO/IEC 23009-1:2022, 14496-12:2022, 23000-19:2024 as baselines; catalogue and clause-index data are not verification | register ED-13; ISO report 11.5 |
 | ED-13 D3 | Verified designations, editions and clause references may be cited publicly, subject to the library terms | register ED-13; ISO report 11.5 |
+| Browser policy | Browser automation only with Playwright's Chromium / clean launchers; implemented locally (owner approval 2026-12-26) | owner's `BROWSER-MIGRATION.md` |
 | ED-13 D4 | DASH-IF brand blue `#0165FF`, full brand-blue cover panel, accessible darker variant `#0047b8` | `campaign13/publication-brand` |
 | Gateway grant | Library-only access for project `iopv5` (in place, verified 2026-12-26) | ISO report 11.1 |
 
@@ -21,6 +22,7 @@ published, deployed or submitted, and no GitHub or standards-gateway setting has
 | B2 | Questions answered "unclear" → which go to MPEG (M-1 prft/edit list is high priority) | `c12/MPEG-CLARIFICATION-PACKAGE.md` | after B1 |
 | B3 | When to move to ISO/IEC 23009-1:2026 (recommended: one coordinated revision after the first releases) | [DASH-2026-MIGRATION-ASSESSMENT.md](DASH-2026-MIGRATION-ASSESSMENT.md) | decision only |
 | B4 | Integration: approve opening a pull request for `campaign13/consolidation` into the working branch | [INTEGRATION-RECOMMENDATION.md](INTEGRATION-RECOMMENDATION.md) | review |
+| B6 | Approve a pull request for `infra/clean-browser` (PDFs with Playwright's pinned Chromium only; rendering difference: hyphenation) | owner's Campaign 13 `browser-migration/MIGRATION-REPORT.md`; `docs/publication/pdf-browser.md` | review |
 | B5 | Version-page hook for a later supplementary HTML edition (before the first release; not a blocker) | `docs/publication/supplementary-html-design.md` | decision only |
 
 ## C. External actions (owner or third parties)
@@ -45,6 +47,7 @@ published, deployed or submitted, and no GitHub or standards-gateway setting has
 | D5 | Merge of the integration branch into `main` through a PR whose `build` check passed on its final head | after B4 and your approval |
 | D6 | Editors confirm the web editions of Parts 5–10 (status `Published`); Part 1 PDF-only | open |
 | D7 | Retire the old layout in CI (P-08) | after the first release preparation |
+| D8 | PDFs of new versions printed by CI with the pinned Chromium (`infra/clean-browser` merged; one CI rehearsal compared with the local PDFs) | after B6 |
 
 The ISO questions (B1) do **not** block the first release: it contains only published parts (D2 of ED-12). They block the
 first releases of the development parts 2, 3, 4, 11 and 12.
