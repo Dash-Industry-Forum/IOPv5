@@ -31,7 +31,7 @@ In `figures.csv`, "check" marks three sentences that only mention a figure or ta
 
 ## Anchors
 
-Since D3 the anchors of Annexes Y and Z (`#registries` and the anchors below it, `#document-status` and the anchors below it) are no longer in this web edition. They were never anchors of the published 5.0.0, so `publication/anchors/part01-overview.txt` was regenerated without them (68 anchors) and no forwarding is needed; the development candidate keeps them. Links to them from other parts were changed (Part 11 and Part 13 to clause 7; the Document Status and Contributing lines of the `.bs` files name the development candidate).
+Since D3 the anchors of Annexes Y and Z (`#registries` and the anchors below it, `#document-status` and the anchors below it) are no longer in this web edition. They were never anchors of the published 5.0.0 PDF, but they are on the public preview page of Part 1, so links to them can exist. `publication/anchors/part01-overview.txt` therefore keeps them, and `publication/anchors/moved.yaml` forwards each of them: the registry anchors to clause 7 (`#dash-if-identifiers`), the Document Status, workflow and contributing anchors to `#change-history`. A page forwards only an id it does not have, so the development candidate, which keeps the annexes, is not affected. Links to them from other parts were changed (Part 11 and Part 13 to clause 7; the Document Status and Contributing lines of the `.bs` files name the development candidate).
 
 Before D3 (record of the reconciliation): no anchor was removed. These moved to another clause or annex:
 
