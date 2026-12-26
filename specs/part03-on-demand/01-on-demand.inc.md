@@ -347,12 +347,24 @@ video Adaptation Set, and permits `@maxWidth` and `@maxHeight` to describe the t
 size rather than the largest coded Representation.
 
 A media-specific part specifies otherwise for its media type where it states a different rule
-for the same attribute or element:
-[Part 8](https://dashif.org/Guidelines/iop-v5/part08-audio.html#audio-constraints) makes
-`@lang` optional for an audio Adaptation Set that is referenced by a Preselection, so that the
-`@lang` rule does not apply to such an Adaptation Set. Parts 7, 8 and 9 contain no other rule
-that differs from those above; whether the optional statuses of Part 8 for `@audioSamplingRate`
-and <b>AudioChannelConfiguration</b> do is open (see the editor's note below). The rules of IOP v4.3 clause 3.2.4 do not cover text and image
+for the same attribute or element, including an explicit optional status or a cardinality that
+permits absence.
+[Part 8](https://dashif.org/Guidelines/iop-v5/part08-audio.html#audio-constraints) specifies
+otherwise for audio in the following respects, and its provisions take precedence over the
+rules above:
+
+- Part 8 makes `@lang` optional for an audio Adaptation Set that is referenced by a
+    Preselection, so that the `@lang` rule does not apply to such an Adaptation Set;
+- Part 8 gives `@audioSamplingRate` the usage status "O" (optional), so that the rule above for
+    `@audioSamplingRate` does not apply: its absence from an audio Adaptation Set and its
+    Representations does not depart from the DASH-IF On-Demand Profile;
+- Part 8 gives the <b>AudioChannelConfiguration</b> element the cardinality "0..N", so that the
+    rule above for <b>AudioChannelConfiguration</b> does not apply: its absence from an audio
+    Adaptation Set and its Representations does not depart from the DASH-IF On-Demand Profile.
+
+Where `@audioSamplingRate` or <b>AudioChannelConfiguration</b> is present, the provisions of
+Part 8 on its value and scheme apply. Parts 7, 8 and 9 contain no other rule that differs from
+those above. The rules of IOP v4.3 clause 3.2.4 do not cover text and image
 Adaptation Sets, such as the Thumbnail Tile Adaptation Sets of
 [Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#thumbnail-tile-signalling).
 
@@ -360,51 +372,45 @@ Note: The DASH-IF Conformance Software and dashcheck apply these rules to every 
 <code><b>MPD</b>@profiles</code> contains an identifier that starts with
 `http://dashif.org/guidelines/dash`, which includes the DASH-IF On-Demand Profile.
 
-Note: Editor's note (open question, interim treatment). Part 8 gives the usage status "O" to
-`@audioSamplingRate` and "0..N" to the <b>AudioChannelConfiguration</b> element in its table of
-audio MPD elements and attributes
-([Part 8](https://dashif.org/Guidelines/iop-v5/part08-audio.html#audio-constraints)). Whether
-such an optional status "specifies otherwise" than IOP v4.3 clause 3.2.4 for audio is not
-settled. Interim treatment: the text keeps the reading that the IOP v4.3 clause 3.2.4 rules for
-`@audioSamplingRate` and <b>AudioChannelConfiguration</b> apply; a conformance check reports their
-absence as a warning only and does not fail content on these two items alone (Part 12).
+Note: Because the IOP v4.3 clause 3.2.4 rules for `@audioSamplingRate` and
+<b>AudioChannelConfiguration</b> do not apply where Part 8 permits their absence, an IOP v5
+conformance check does not report their absence, neither as an error nor as a warning (Part 12).
+The DASH-IF Conformance Software and dashcheck, which apply the IOP v4.3 clause 3.2.4 rules as
+described in the note above, can report the absence of these two items in content that conforms
+to this part.
 
 ### Thumbnail Tile Adaptation Sets in On-Demand Content ### {#ondemand-thumbnails}
 
 In content that signals the DASH-IF On-Demand Profile, and in a Period of mixed on-demand content that uses the DASH-IF On-Demand Profile ([[#mixed-on-demand]]), a Thumbnail Tile Adaptation Set of [Part 11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#thumbnail-tile-signalling) <span class=modal-keyword>may</span> use the addressing that Part 11 specifies for it, simple addressing with `$Number$`, instead of indexed addressing.
 
-Such a Thumbnail Tile Adaptation Set does not claim the DASH-IF On-Demand Profile or an
-on-demand profile of ISO/IEC 23009-1. It is excluded from the constraints of the DASH-IF
+Such a Thumbnail Tile Adaptation Set is excluded from the constraints of the DASH-IF
 On-Demand Profile ([[#ondemand-profile]], [[#ondemand-profile-mpd]], [[#service-offering]]),
 including the conformance to the Extended ISO Base Media File Format On Demand profile, the
 Segment structure, the Segment Index and the MPD information, and from the rule of
 [[#mixed-on-demand]] that all Representations of one Period use the same kind of Segment
 structure; the rules of Part 11 apply to it instead. The content still claims the DASH-IF
 On-Demand Profile for its other Adaptation Sets, and all other requirements of this part apply
-to the Media Presentation. An MPEG profile signalled in <code><b>MPD</b>@profiles</code> cannot
-be waived by this exception; the Thumbnail Tile Adaptation Set is outside the claim of an
-on-demand profile only through its own `@profiles`, as follows.
+to the Media Presentation.
 
-The `@profiles` attribute of such a Thumbnail Tile Adaptation Set <span class=modal-keyword>shall</span> contain the identifier of a profile whose addressing the Adaptation Set uses, for example `urn:mpeg:dash:profile:isoff-live:2011` for simple addressing with `$Number$`, and no identifier of an on-demand profile, and <code><b>MPD</b>@profiles</code> <span class=modal-keyword>shall</span> also contain that identifier.
+The exception above concerns the addressing of the Thumbnail Tile Adaptation Set only. Its
+profile signalling is a separate matter, which this part leaves open: the use of a
+<b>SegmentTemplate</b> does not require a Thumbnail Tile Adaptation Set to signal
+`urn:mpeg:dash:profile:isoff-live:2011` or another identifier of a profile for live-profile
+Segment structures, and this part sets no requirement on the `@profiles` attribute of a
+Thumbnail Tile Adaptation Set, in content that signals the DASH-IF On-Demand Profile and in
+mixed on-demand content alike. In mixed on-demand content, the rules of [[#mixed-on-demand]]
+on profile signalling apply to the other Adaptation Sets and not to a Thumbnail Tile Adaptation
+Set. DASH-IF defines no profile identifier for Thumbnail Tile Adaptation Sets.
 
-Note: ISO verification pending (V-09): the rule assumes that the `@profiles` of an Adaptation Set
-replaces, for that element, the identifiers of <code><b>MPD</b>@profiles</code> and is a subset of
-them, as IOP v4.3 clause 2.4.2 describes, so that the Thumbnail Tile Adaptation Set is outside the
-claim of the on-demand profiles that <code><b>MPD</b>@profiles</code> lists; how ISO/IEC 23009-1
-applies a profile identifier to an Adaptation Set whose Segments are images and not ISO Base Media
-File Format Segments is not checked either. Interim treatment: the identifier names the profile
-whose addressing the Adaptation Set uses; the exception above applies whatever the outcome, and the
-Part 12 statement of the `@profiles` rule is experimental.
-
-In mixed on-demand content, the profile signalling rules of [[#mixed-on-demand]] apply to the
-Thumbnail Tile Adaptation Set as to every other Adaptation Set, in a Period with live-profile
-Segment structures and in a Period that uses the DASH-IF On-Demand Profile alike: its own
-`@profiles` contains the identifier of a profile for live-profile Segment structures, for example
-`urn:mpeg:dash:profile:isoff-live:2011`, the profile whose addressing it uses, together with
-`http://dashif.org/guidelines/dash-if-mixed`, and <code><b>MPD</b>@profiles</code> contains both.
-
-Note: This is the conservative interim treatment of the profile signalling of Thumbnail Tile
-Adaptation Sets in on-demand content; no DASH-IF identifier is defined for them.
+Note: ISO verification pending (V-50): how ISO/IEC 23009-1 applies the profiles that
+<code><b>MPD</b>@profiles</code> lists to a Thumbnail Tile Adaptation Set, whose Segments are
+image files and not ISO Base Media File Format Segments, has not been checked against the
+standard: the inheritance of `@profiles` from the MPD to an Adaptation Set, the subset relation
+between the levels (see also V-09), and whether an on-demand profile claimed in
+<code><b>MPD</b>@profiles</code> constrains, or excludes from the claim, an Adaptation Set that
+uses <b>SegmentTemplate</b> addressing. The exception above applies whatever the outcome; until
+the verification is done, no profile signalling of a Thumbnail Tile Adaptation Set is required,
+and no conformance check fails content on it (Part 12).
 
 ## Service Offering Requirements and Guidelines ## {#service-offering}
 
@@ -464,7 +470,10 @@ DASH-IF defines a mixed on-demand profile, identified by
 `http://dashif.org/guidelines/dash-if-mixed`, for multi-Period on-demand content in
 which each Period uses either live-profile Segment structures or the DASH-IF
 On-Demand Profile [[DASHIF-IOP43]]. The following applies to content that signals
-this identifier in <code><b>MPD</b>@profiles</code>.
+this identifier in <code><b>MPD</b>@profiles</code>. The rules below on profile signalling
+(the `@profiles` of the Adaptation Sets and Representations and the identifiers that
+<code><b>MPD</b>@profiles</code> contains for them) do not apply to a Thumbnail Tile Adaptation
+Set ([[#ondemand-thumbnails]]).
 
 All Representations of one Period <span class=modal-keyword>shall</span> conform either to the live-profile Segment structures of [[#ondemand-live-profile-structures]] or to the DASH-IF On-Demand Profile of [[#ondemand-profile]].
 
@@ -520,6 +529,7 @@ every Period.
   <caption>Part 3 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.6<td>2026-12-26<td>Campaign 12 final editor decisions (supplement to editor decision ED-12). D1: the explicit optional status of `@audioSamplingRate` ("O") and the cardinality "0..N" of <b>AudioChannelConfiguration</b> in Part 8 take precedence over the IOP v4.3 clause 3.2.4 presence rules (application of question Q1); their absence is not a departure from the DASH-IF On-Demand Profile and is not reported by an IOP v5 conformance check; the editor's note and the interim warning of revision 0.5 are removed (P3-R042 unchanged in wording). D2: the Thumbnail Tile addressing exception (P3-R043) is kept and separated from the profile signalling of Thumbnail Tile Adaptation Sets, which this part leaves open: no Thumbnail Tile Adaptation Set is required to signal `urn:mpeg:dash:profile:isoff-live:2011` because it uses a <b>SegmentTemplate</b>, the requirement on its `@profiles` (P3-R045) is retired, the profile signalling rules of mixed on-demand content do not apply to it, no DASH-IF thumbnail profile identifier is defined, and the profile semantics are verification task V-50 (note "ISO verification pending (V-50)"); examples updated, new example of mixed content with thumbnails.
     <tr><td>0.5<td>2026-12-25<td>Campaign 12: editor decisions implemented (instruction blocks A to E of the IOPv5 editor, recorded in the decision register): the DASH-IF On-Demand Profile identifier keeps its IOP v4.3 meaning, including the IOP v4.3 clause 3.2.4 presence rules unless a media-specific part specifies otherwise, with a new subclause listing them and the Part 8 exception for Adaptation Sets referenced by a Preselection (question Q1); a normative exception for Thumbnail Tile Adaptation Sets of Part 11 in content that signals the DASH-IF On-Demand Profile and in on-demand Periods of mixed content (FR-04); notes "ISO verification pending" on the profile inheritance and subset semantics for mixed on-demand content (recommendation 2.7, V-09) and on the ISO/IEC 23009-1 clause numbers of the profile (V-01); examples completed with the presence rules and a new example with thumbnails; the drafting clause "Open Issues and Work Items" removed, its question kept as verification task V-01. Campaign 12 review fixes: content that signals the DASH-IF On-Demand Profile meets IOP v4.3 clause 3.10.3 (new P3-R044); the list restates it, and IOP v4.3 applies where they differ, except for the recorded corrections (Table 6, V-06); the reading of the optional statuses of Part 8 for `@audioSamplingRate` and <b>AudioChannelConfiguration</b> is an open question with an editor's note, checked as a warning only; a Thumbnail Tile Adaptation Set excepted by FR-04 does not claim the on-demand profiles, the exception names the Extended ISO Base Media File Format On Demand profile, its own `@profiles` names the profile whose addressing it uses (new P3-R045, V-09), and its identifier in mixed content is stated; the example with thumbnails corrected.
     <tr><td>0.4 (campaign 11)<td>2026-12-25<td>Recommendations of the campaign 11 editor review package (`docs/editor-candidate/c11/EDITOR-REVIEW-PACKAGE.md`, category 2), to apply on the editor's acceptance; the revision number changes when the candidate goes to WG review: in mixed on-demand content, the `@profiles` that carries the structure identifier of an Adaptation Set also contains `http://dashif.org/guidelines/dash-if-mixed` (IOP v4.3 clause 2.4.2; OQ-05); the examples are updated and the open question is removed.
     <tr><td>0.4<td>2026-12-24<td>Corrections after an independent technical review (`docs/editor-candidate/review-fixes-p2-p3.md`): the DASH-IF On-Demand Profile identifier and the identifiers of mixed content are required in <code><b>MPD</b>@profiles</code> (IOP v4.3 2.4.2); each subsegment of the DASH-IF On-Demand Profile is one CMAF Fragment; the identifier lists of mixed content are examples and name `urn:mpeg:dash:profile:cmaf:2019`, and the DASH-IF On-Demand Profile checks apply to every indexed Period of mixed content; Period start consistency uses the derived start of the previous Period; conversion of live services with simple addressing and `$Time$`; UTCTiming kept with `@availabilityStartTime`.
