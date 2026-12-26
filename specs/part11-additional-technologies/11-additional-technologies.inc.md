@@ -541,7 +541,7 @@ documentation identifies:
     and the references to external specifications;
 - the signalling: the `@schemeIdUri` values and other identifiers, registered in
     the DASH-IF identifier registry
-    ([Part 1](https://dashif.org/Guidelines/iop-v5/part01-overview.html#identifier-registry-general));
+    ([Part 1](https://dashif.org/Guidelines/iop-v5/part01-overview.html#dash-if-identifiers), clause 7);
 - the ownership of each scheme and where its registry is maintained;
 - examples and test assets;
 - the checks expected from validators, recorded in the Part 12 catalogue; and
