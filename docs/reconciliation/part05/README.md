@@ -12,12 +12,12 @@ The specification text is now the published text of version 5.0.0, word for word
 | Check | Earlier draft | Now |
 |---|---|---|
 | Published words kept | 31.9 % | 94.7 % |
-| Sentences with a modal verb (268 published) | 36 identical, 85 changed, 139 missing (of 260; counted without the front clauses) | 264 identical, 4 changed, 0 missing |
+| Sentences with a modal verb (268 published) | 36 identical, 85 changed, 139 missing (of 260; counted without the front clauses) | 265 identical, 3 changed, 0 missing (Campaign 12) |
 | Clause numbers (build with `--template`) | – | all numbered clauses as published |
 | Figures | 7 redrawn, with other content | 7 originals |
 | Tables | 4 rebuilt, 1 as plain example | 5 as published |
 
-The 4 "changed" sentences differ only in presentation; `differences.md` explains them. The missing words are mainly labels inside figures and the list of tables.
+The 3 "changed" sentences differ only in presentation; `differences.md` explains them. The missing words are mainly labels inside figures and the list of tables.
 
 A second comparison looked at every character except spaces (letters, case, numbers, punctuation), including the XML in Table 3 and all table cells. It found no difference in the numbered clauses apart from the points in `differences.md`. All 51 citations point to the same reference as in the PDF. Figures, tables and layout were compared by eye.
 

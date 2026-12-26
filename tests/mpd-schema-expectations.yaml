@@ -8,303 +8,301 @@
 files:
   specs/part02-core-cmaf/examples/invalid-core-cmaf.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v1' is not xs:unsignedInt; SegmentTemplate@duration='bad' is not xs:unsignedInt"
+    class: intentional
+    reason: "MPD@profiles missing; SegmentTemplate@duration='bad' is not xs:unsignedInt; SegmentTemplate@startNumber='-1' is not xs:unsignedLong"
     errors:
     - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@duration
-  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd:
+    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@startNumber
+  specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-end-number.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-representation-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-representation-level-same.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-window-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-false-zero-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-offset-multiple-levels.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/content-component.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/gap-free-positive.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/gap-free-timeline-gap.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/init-template-variable.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-id-duplicate.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-mapping-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-mapping-within-tolerance.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-presentation-time-not-pto.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-type-duplicate.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-utctiming-scheme.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/prft-wallclock-format.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/segment-duration-exceeds-max.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/segment-info-mixed.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/segment-timeline-multiple.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/as-mimetype-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-time-addressing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-availability-time-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-last-period-media-presentation-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/unnecessary-segment-reference.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-period-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-true.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-chunked-minimal.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/connectivity-addressing-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/connectivity-and-continuity.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/connectivity-period-unknown.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/connectivity-representations-differ.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/dynamic-first-period-negative-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-adaptation-set-level.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-indexrange-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-sourceurl.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-timescale-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/mpd-duration-mismatch.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/period-overlap.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/period-zero-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/presentation-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/segment-list.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/standalone-text-presentation-time-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-dynamic-only-attribute.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-first-period-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-minimum-update-period.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/template-variable-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-eptdelta.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-gap.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-not-last.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-overlap.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-period-not-covered.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-period-start-not-covered.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-s-n.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-time-exceeds-safe-integer.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-with-duration.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-latency-without-target.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-low-latency-profile.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/utctiming-scheme-ntp.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/xsduration-month.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-positive.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-before-period.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/period-early-terminated.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/gap-free-early-terminated-period.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/last-period-duration-zero.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/last-period-mpd-duration-before-start.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-after-end.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-range-missing.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/template-number-and-time.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-failover-content.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-tolerance.mpd:
     schema: invalid
-    class: defect
-    reason: "AdaptationSet@id='v1' is not xs:unsignedInt; AdaptationSet@id='a1' is not xs:unsignedInt"
+    class: intentional
+    reason: "SegmentTemplate@tolerance exists only in the 6th-edition schema (2026); the example tests the IOP exclusion of the attribute"
     errors:
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part03-on-demand/examples/invalid-on-demand.mpd:
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 SegmentTemplate@tolerance
+    editions:
+      6th: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-low-latency-baseurl.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/availability-path-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-utctiming.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-no-utctiming.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/profile-mp2t.mpd: valid
+  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: valid
+  specs/part02-core-cmaf/examples/valid-dynamic-multiperiod.mpd: valid
+  specs/part02-core-cmaf/examples/valid-indexed.mpd: valid
+  specs/part02-core-cmaf/examples/valid-low-latency-chunked.mpd: valid
+  specs/part02-core-cmaf/examples/valid-static-explicit.mpd: valid
+  specs/part03-on-demand/examples/invalid-on-demand.mpd: valid
+  specs/part03-on-demand/examples/valid-on-demand.mpd: valid
+  specs/part03-on-demand/examples/per-rule/first-period-start-not-zero.mpd: valid
+  specs/part03-on-demand/examples/per-rule/last-period-duration-from-mpd.mpd: valid
+  specs/part03-on-demand/examples/per-rule/live-structure-time-shift-buffer-depth.mpd: valid
+  specs/part03-on-demand/examples/per-rule/minimum-update-period-present.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-index-range-missing.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-not-indexed.mpd: valid
+  specs/part03-on-demand/examples/per-rule/signalled-gap-at-period-end.mpd: valid
+  specs/part03-on-demand/examples/per-rule/period-profiles.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; MPD@minBufferTime missing; AdaptationSet@id='v1' is not xs:unsignedInt"
+    class: intentional
+    reason: "Period@profiles is not an attribute of Period (on purpose: the construct of IOP v4.3 clause 3.10.4; the Part 3 test reports P3_PERIOD_PROFILES_NOT_IN_SCHEMA; per-Adaptation-Set @profiles replaces it, P3-R028, D-P3-02)"
     errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@minBufferTime
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part03-on-demand/examples/valid-on-demand.mpd:
-    schema: invalid
-    class: defect
-    reason: "AdaptationSet@id='v1' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@profiles
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent.mpd: valid
+  specs/part03-on-demand/examples/per-rule/period-timing-not-explicit.mpd: valid
+  specs/part03-on-demand/examples/per-rule/presentation-duration-undetermined.mpd: valid
+  specs/part03-on-demand/examples/per-rule/suggested-presentation-delay-present.mpd: valid
+  specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd: valid
+  specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: valid
+  specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-part8.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-thumbnail-profiles.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-rules.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-preselection.mpd: valid
+  specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-missing.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-period-structures-differ.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-profile-mismatch.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-profile-missing.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-profile-not-in-mpd.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-mpd-information-missing.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-subsegment-sap.mpd: valid
+  specs/part03-on-demand/examples/per-rule/static-availability-start-time.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-ondemand-period-isoff-profile.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-live-period-cmaf-profile.mpd: valid
+  specs/part03-on-demand/examples/per-rule/ondemand-profile-not-in-mpd.mpd: valid
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent-derived-start.mpd: valid
+  specs/part03-on-demand/examples/per-rule/last-period-duration-not-positive.mpd: valid
+  specs/part03-on-demand/examples/valid-mixed-on-demand.mpd: valid
   specs/part04-live-low-latency/examples/invalid-live.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; ServiceDescription@id='ll' is not xs:unsignedInt; Latency@target='bad' is not xs:unsignedInt; AdaptationSet@id='v1' is not xs:unsignedInt; SegmentTemplate@availabilityTimeOffset='bad' is not xs:double"
+    class: intentional
+    reason: "Latency@target='bad' is not xs:unsignedInt; SegmentTemplate@availabilityTimeOffset='bad' is not xs:double (both on purpose: the IOP test rejects them as P4_LATENCY_TARGET_INVALID and P4_AVAILABILITY_TIME_OFFSET_INVALID)"
     errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Latency@target
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 SegmentTemplate@availabilityTimeOffset
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 ServiceDescription@id
-  specs/part04-live-low-latency/examples/valid-live.mpd:
-    schema: invalid
-    class: defect
-    reason: "UTCTiming is out of the order the schema requires"
-    errors:
-    - SCHEMAV_ELEMENT_CONTENT UTCTiming
+  specs/part04-live-low-latency/examples/per-rule/adaptation-set-id-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/availability-on-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/availability-window-differs.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-not-on-adaptation-set.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-atc-not-false.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-ato-invalid.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-unknown.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-id-not-unique.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-conflict.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-differs.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-not-on-every-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-level.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-wall-clock-time-format.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-period.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/suggested-presentation-delay-too-large.mpd: valid
+  specs/part04-live-low-latency/examples/live2vod-scheduled-dynamic.mpd: valid
+  specs/part04-live-low-latency/examples/live2vod-scheduled-ended.mpd: valid
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-adaptation-set-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-addressing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-resync-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-target-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-leap-second-information-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-mpd-validity-event-value.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-mpd-validity-events-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-playback-rate-empty.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-type-application.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-utc-timing-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-duration-above-recommended.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-duration-too-long.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/minimum-update-period-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/publish-time-missing.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-http-ntp.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-scheme.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-scheme-not-permitted.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-on-period.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-on-baseurl.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/availability-boolean-forms.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-adaptation-set-missing-type-on-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-timescale-representation.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-unchecked.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-availability-present.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration-above-half.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/time-shift-buffer-same.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/time-shift-buffer-differs.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/live-edge-timeline.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/live-edge-timeline-stale.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-target.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-without-target.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/live-end-published-late.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-ambiguous.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-multi-period.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-multi-period-continuous.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-id-missing.mpd:
+    schema: valid
+    editions:
+      6th:
+        schema: invalid
+        class: intentional
+        reason: "ServiceDescription@id is required by the 6th edition schema (optional in the 5th); the example shows the Part 4 rule (R4-13)"
+        errors:
+        - SCHEMAV_CVC_COMPLEX_TYPE_4 ServiceDescription@id
+  specs/part04-live-low-latency/examples/valid-live.mpd: valid
+  specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: valid
+  specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: valid
   specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; Period@start='0' is not xs:duration; Period@duration='60' is not xs:duration; Event@duration='-1' is not xs:unsignedLong; Event@id='dup' is not xs:unsignedInt; Event@id='missing-binary' is not xs:unsignedInt"
+    class: intentional
+    reason: "Event@duration='-1' is not xs:unsignedLong (on purpose: the IOP test rejects it as SCTE35_EVENT_DURATION_INVALID)"
     errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Event@duration
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Event@id
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Period@duration
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Period@start
-  specs/part05-ad-insertion/examples/scte35/valid-scte35-eventstream.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; Period@start='0' is not xs:duration; Period@duration='120' is not xs:duration; Event@id='splice-1' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Event@id
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Period@duration
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 Period@start
+  specs/part05-ad-insertion/examples/scte35/valid-scte35-eventstream.mpd: valid
   specs/part05-ad-insertion/examples/table4/invalid-ad-content.mpd: valid
-  specs/part05-ad-insertion/examples/table4/per-rule/adaptation-set-contenttype-missing.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/adaptation-set-xlink-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/dynamic-mpd.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/empty-adaptation-set-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list; EmptyAdaptationSet@id='empty' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 EmptyAdaptationSet@id
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/forbidden-minimum-update-period.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/leap-second-information-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
+  specs/part05-ad-insertion/examples/table4/per-rule/adaptation-set-contenttype-missing.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/adaptation-set-xlink-present.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/dynamic-mpd.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/empty-adaptation-set-present.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/forbidden-minimum-update-period.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/leap-second-information-present.mpd: valid
   specs/part05-ad-insertion/examples/table4/per-rule/missing-cmaf-profile.mpd: valid
-  specs/part05-ad-insertion/examples/table4/per-rule/mpd-baseurl-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/multiple-periods.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/period-baseurl-missing.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/period-duration-missing.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/period-start-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/representation-missing.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-eptdelta-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-pddelta-negative.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-pto-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/segmentlist-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/per-rule/utc-timing-present.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
-  specs/part05-ad-insertion/examples/table4/valid-ad-content.mpd:
-    schema: invalid
-    class: defect
-    reason: "@profiles separated by spaces; the schema requires a comma-separated list"
-    errors:
-    - SCHEMAV_CVC_PATTERN_VALID MPD@profiles
+  specs/part05-ad-insertion/examples/table4/per-rule/mpd-baseurl-present.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/multiple-periods.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/period-baseurl-missing.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/period-duration-missing.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/period-start-present.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/representation-missing.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-eptdelta-present.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-pddelta-negative.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-pto-present.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/segmentlist-present.mpd: valid
+  specs/part05-ad-insertion/examples/table4/per-rule/utc-timing-present.mpd: valid
+  specs/part05-ad-insertion/examples/table4/valid-ad-content.mpd: valid
   specs/part05-ad-insertion/examples/table5/invalid-if5-spliced.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@minimumUpdatePeriod='not-a-duration' is not xs:duration; InitializationSet@id='init1' is not xs:unsignedInt; Period@data-if5-role is not defined by the schema"
+    class: intentional
+    reason: "MPD@minimumUpdatePeriod='not-a-duration' is not xs:duration (on purpose: the IOP test rejects it as MPD_MINIMUM_UPDATE_PERIOD_INVALID)"
     errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 InitializationSet@id
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 MPD@minimumUpdatePeriod
-  specs/part05-ad-insertion/examples/table5/scenario-continuity-transition.mpd:
-    schema: invalid
-    class: defect
-    reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-before-video' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-continuity-video' is not xs:unsignedInt; AdaptationSet@id='main-after-continuity-video' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part05-ad-insertion/examples/table5/scenario-eventstream-split.mpd:
-    schema: invalid
-    class: defect
-    reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-before-video' is not xs:unsignedInt; EventStream is out of the order the schema requires; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-with-copied-event-video' is not xs:unsignedInt; AdaptationSet@id='main-after-video' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-    - SCHEMAV_ELEMENT_CONTENT EventStream
-  specs/part05-ad-insertion/examples/table5/scenario-exact-duration.mpd:
-    schema: invalid
-    class: defect
-    reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-video-before' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-video' is not xs:unsignedInt; AdaptationSet@id='main-video-after' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part05-ad-insertion/examples/table5/scenario-multi-ad-pod.mpd:
-    schema: invalid
-    class: defect
-    reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-before-video' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-pod-1-video' is not xs:unsignedInt; AdaptationSet@id='ad-pod-2-video' is not xs:unsignedInt; AdaptationSet@id='main-after-video' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part05-ad-insertion/examples/table5/scenario-overrun-truncation.mpd:
-    schema: invalid
-    class: defect
-    reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-before-video' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-overrun-truncated-video' is not xs:unsignedInt; AdaptationSet@id='main-after-video' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part05-ad-insertion/examples/table5/scenario-underrun-slate.mpd:
-    schema: invalid
-    class: defect
-    reason: "Period@data-if5-role is not defined by the schema; AdaptationSet@id='main-video-before' is not xs:unsignedInt; Period@availabilityTimeOffset is not defined by the schema; AdaptationSet@id='ad-video' is not xs:unsignedInt; AdaptationSet@id='slate-video' is not xs:unsignedInt; AdaptationSet@id='main-video-after' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part05-ad-insertion/examples/table5/valid-if5-spliced.mpd:
-    schema: invalid
-    class: defect
-    reason: "Period@data-if5-role is not defined by the schema; Period@availabilityTimeOffset is not defined by the schema"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@availabilityTimeOffset
-    - SCHEMAV_CVC_COMPLEX_TYPE_3_2_2 Period@data-if5-role
-  specs/part09-text/examples/cea-captions/invalid-cea608-channel.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/invalid-cea608-duplicate-channel.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/invalid-cea708-duplicate-service.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/invalid-cea708-service.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/valid-cea608-multichannel.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/valid-cea608-shorthand.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
-  specs/part09-text/examples/cea-captions/valid-cea708-service.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@id='v' is not xs:unsignedInt"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@id
+  specs/part05-ad-insertion/examples/table5/scenario-continuity-transition.mpd: valid
+  specs/part05-ad-insertion/examples/table5/scenario-eventstream-split.mpd: valid
+  specs/part05-ad-insertion/examples/table5/scenario-exact-duration.mpd: valid
+  specs/part05-ad-insertion/examples/table5/scenario-multi-ad-pod.mpd: valid
+  specs/part05-ad-insertion/examples/table5/scenario-overrun-truncation.mpd: valid
+  specs/part05-ad-insertion/examples/table5/scenario-underrun-slate.mpd: valid
+  specs/part05-ad-insertion/examples/table5/valid-if5-spliced.mpd: valid
+  specs/part09-text/examples/cea-captions/invalid-cea608-channel.mpd: valid
+  specs/part09-text/examples/cea-captions/invalid-cea608-duplicate-channel.mpd: valid
+  specs/part09-text/examples/cea-captions/invalid-cea708-duplicate-service.mpd: valid
+  specs/part09-text/examples/cea-captions/invalid-cea708-service.mpd: valid
+  specs/part09-text/examples/cea-captions/valid-cea608-multichannel.mpd: valid
+  specs/part09-text/examples/cea-captions/valid-cea608-shorthand.mpd: valid
+  specs/part09-text/examples/cea-captions/valid-cea708-service.mpd: valid
   specs/part09-text/examples/text/invalid-text-tracks.mpd:
     schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; AdaptationSet@selectionPriority='bad' is not xs:unsignedInt; Accessibility is out of the order the schema requires"
+    class: intentional
+    reason: "AdaptationSet@selectionPriority='bad' is not xs:unsignedInt (on purpose: the IOP test rejects it as TEXT_SELECTION_PRIORITY_INVALID)"
     errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
     - SCHEMAV_CVC_DATATYPE_VALID_1_2_1 AdaptationSet@selectionPriority
-    - SCHEMAV_ELEMENT_CONTENT Accessibility
-  specs/part09-text/examples/text/valid-text-tracks.mpd:
-    schema: invalid
-    class: defect
-    reason: "MPD@profiles missing; Accessibility is out of the order the schema requires"
-    errors:
-    - SCHEMAV_CVC_COMPLEX_TYPE_4 MPD@profiles
-    - SCHEMAV_ELEMENT_CONTENT Accessibility
+  specs/part09-text/examples/text/valid-text-tracks.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-content-type.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-on-adaptation-set.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-grid-not-divisible.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-initialization-present.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-mime-type.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-scheme-unspecified.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-size-missing.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-tile-value-invalid.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-timeline.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-two-resolutions.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-live-segment-duration.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-main-is-trickmode.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-main-unknown.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-max-playout-rate-missing.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: valid
+  specs/part11-additional-technologies/examples/per-rule/trickmode-value-missing.mpd: valid
+  specs/part11-additional-technologies/examples/valid-thumbnails.mpd: valid
+  specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: valid
+  specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: valid

@@ -35,4 +35,4 @@
 6.4,Codec-specific considerations,0,6.4,Codec-specific considerations,playback_codec-specific,100%,0%,yes
 6.4.1,Support for “backward-compatible” scalable LCEVC,110,6.4.1,Support for “backward-compatible” scalable LCEVC,playback_LCEVC_BC,100%,0%,yes
 6.4.2,Support for non-scalable LCEVC,64,6.4.2,Support for non-scalable LCEVC,playback_LCEVC_NS,100%,0%,yes
-A,Change History,376,,Change History,change-history,98%,1%,no
+A,Change History,376,A,Change History,change-history,98%,1%,yes

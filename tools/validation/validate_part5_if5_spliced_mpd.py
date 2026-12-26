@@ -19,6 +19,10 @@ from typing import Iterable
 
 CMAF_PROFILE = "urn:mpeg:dash:profile:cmaf:2019"
 CMAF_EXTENDED_PROFILE = "urn:mpeg:dash:profile:cmaf-extended:2019"
+# Test annotation of the examples: the role of each Period (main, ad, slate). It is in its own
+# namespace so that the examples stay valid against the MPD schema (Period allows attributes
+# from other namespaces). The un-namespaced data-if5-role of earlier examples is still read.
+TEST_NAMESPACE = "urn:dashif:iop:v5:test"
 
 
 @dataclass(frozen=True)
@@ -68,7 +72,7 @@ def parse_duration_seconds(value: str | None) -> float | None:
 
 
 def period_role(period: ET.Element) -> str:
-    role = attr(period, "data-if5-role")
+    role = attr(period, "if5-role", TEST_NAMESPACE) or attr(period, "data-if5-role")
     if role:
         return role.strip().lower()
     period_id = (attr(period, "id") or "").lower()
@@ -141,12 +145,16 @@ def validate_mpd(path: Path) -> list[Finding]:
                 findings.append(Finding("ERROR", f"PERIOD_{role.upper()}_ID_MISSING", f"Inserted {role} Period[{index}]@id shall be present."))
             if not children(period, "BaseURL"):
                 findings.append(Finding("ERROR", f"PERIOD_{role.upper()}_BASEURL_MISSING", f"Inserted {role} Period[{index}] shall contain BaseURL."))
-            if is_live_or_dynamic and attr(period, "availabilityTimeOffset") is None:
+            # Table 5 lists @availabilityTimeOffset under the BaseURL of the inserted Period, and
+            # the clause text sets "@availabilityTimeOffset for the BaseURL of each insertion
+            # Period"; the MPD schema does not define the attribute on Period.
+            if is_live_or_dynamic and not any(attr(base, "availabilityTimeOffset") is not None
+                                              for base in children(period, "BaseURL")):
                 findings.append(
                     Finding(
                         "ERROR",
                         f"PERIOD_{role.upper()}_ATO_MISSING",
-                        f"Inserted {role} Period[{index}]@availabilityTimeOffset shall be present for live/dynamic IF-5 output.",
+                        f"Inserted {role} Period[{index}] BaseURL@availabilityTimeOffset shall be present for live/dynamic IF-5 output.",
                     )
                 )
             if not children(period, "AdaptationSet"):

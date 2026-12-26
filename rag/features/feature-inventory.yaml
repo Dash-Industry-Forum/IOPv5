@@ -3,6 +3,11 @@
 # This registry is editorial and intentionally incomplete. It is used to align
 # IOPv5 parts, DASH-IF-IOP extensions, dash.js client support, livesim2 content
 # generation support, and executable examples.
+#
+# Feature identifiers are those of the Part 13 feature inventory
+# (docs/editor-candidate/feature-inventory-review.py, anchors feature-<id> in Part 13);
+# the generator fails if an identifier here or in tests/executable-examples.yaml is not a
+# Part 13 record. Seed identifiers that Part 13 replaced are kept in previous_ids.
 
 version: 1
 status: seed
@@ -272,8 +277,9 @@ features:
       requires_custom_app: false
     notes: []
 
-  - id: segmenttemplate-number
-    title: SegmentTemplate Number Addressing
+  - id: simple-addressing
+    previous_ids: [segmenttemplate-number]
+    title: Simple addressing (SegmentTemplate with @duration)
     status: draft
     category: core
     granularity: sub-feature
@@ -319,8 +325,9 @@ features:
       requires_custom_app: false
     notes: []
 
-  - id: segmenttimeline-time
-    title: SegmentTimeline Time Addressing
+  - id: explicit-addressing
+    previous_ids: [segmenttimeline-time]
+    title: Explicit addressing (SegmentTemplate with SegmentTimeline)
     status: draft
     category: core
     granularity: sub-feature
@@ -635,7 +642,7 @@ features:
     category: live
     granularity: feature
     defined_by:
-      iopv5_parts: [part04-live-low-latency]
+      iopv5_parts: []   # no IOP v5 text; Part 13 record has no home
       dash_if_iop: [mpd-patch]
       external_specs: [ISO/IEC 23009-1]
     signalling:
@@ -684,7 +691,7 @@ features:
     category: reporting
     granularity: feature
     defined_by:
-      iopv5_parts: [part12-conformance-reference-tools]
+      iopv5_parts: []   # no IOP v5 text; Part 13 record has no home
       dash_if_iop: [cmcd]
       external_specs: [CTA-5004]
     signalling:
@@ -740,7 +747,7 @@ features:
     category: delivery
     granularity: feature
     defined_by:
-      iopv5_parts: [part12-conformance-reference-tools]
+      iopv5_parts: []   # no IOP v5 text; Part 13 record has no home
       dash_if_iop: [content-steering]
       external_specs: [DASH-IF Content Steering]
     signalling:
@@ -835,15 +842,68 @@ features:
       requires_custom_app: false
     notes: []
 
-  - id: text-tracks
-    title: Text Tracks
+  - id: text-imsc1
+    previous_ids: [text-tracks]
+    title: Text tracks, IMSC1 (stpp)
     status: draft
     category: media
     granularity: feature
     defined_by:
       iopv5_parts: [part09-text]
       dash_if_iop: []
-      external_specs: [WebVTT, IMSC]
+      external_specs: [IMSC]
+    signalling:
+      mpd:
+        elements: [AdaptationSet, Role, Accessibility]
+        attributes: [AdaptationSet@mimeType, AdaptationSet@lang]
+        descriptors: []
+      inband:
+        boxes: []
+        events: []
+      http:
+        headers: []
+        query_parameters: []
+    content_offering:
+      requirements: []
+      recommendations: []
+    client:
+      requirements: []
+      recommendations: []
+    dashjs:
+      support_status: supported
+      samples:
+        - section: Subtitles and Captions
+          title: TTML EBU timed text tracks
+        - section: Subtitles and Captions
+          title: Multi Track Captions
+      settings: []
+      apis: []
+      caveats: []
+    livesim2:
+      support_status: supported
+      url_parameters: [timesubsstpp]
+      examples: []
+      caveats: [Generated time subtitles can create STPP tracks by language.]
+    examples:
+      executable: []
+      snippets: []
+    validation:
+      mpd_observable: true
+      player_observable: true
+      requires_drm: false
+      requires_custom_app: false
+    notes: []
+
+  - id: text-webvtt
+    previous_ids: [text-tracks]
+    title: Text tracks, WebVTT (wvtt)
+    status: draft
+    category: media
+    granularity: feature
+    defined_by:
+      iopv5_parts: [part09-text]
+      dash_if_iop: []
+      external_specs: [WebVTT]
     signalling:
       mpd:
         elements: [AdaptationSet, Role, Accessibility]
@@ -867,17 +927,15 @@ features:
         - section: Subtitles and Captions
           title: Caption VTT
         - section: Subtitles and Captions
-          title: TTML EBU timed text tracks
-        - section: Subtitles and Captions
           title: Multi Track Captions
       settings: []
       apis: []
       caveats: []
     livesim2:
       support_status: supported
-      url_parameters: [timesubsstpp, timesubswvtt]
+      url_parameters: [timesubswvtt]
       examples: []
-      caveats: [Generated time subtitles can create STPP or WebVTT tracks by language.]
+      caveats: [Generated time subtitles can create WebVTT tracks by language.]
     examples:
       executable: []
       snippets: []

@@ -1,5 +1,8 @@
 # Part 4: questions for the Working Group
 
+> **Status 2026-12-24 (editor's candidate 0.5):** the questions and contradictions on this page are resolved by the editor directions of 2026-12-24; see `docs/editor-candidate/part04-resolution-log.md` for each item, its resolution and the remaining open questions. This page is kept as the record of the analysis.
+
+
 Nothing on this page is decided. The specification text contains none of the open r8 wording, except where a question says "restored". The numbers `LL...` are the lines in `requirements-r8.csv`.
 
 Order of importance: P1, P2, P3, then the others.
@@ -26,7 +29,7 @@ Questions:
 2. Do the four value rules of item 5a apply as they are?
 3. Is `@availabilityTimeComplete` set to `false`, as item 5b says?
 4. Does Part 2 get an exception for low-latency services? Without it, no chunked offering can follow both parts.
-5. Issues #41 and #60 ask whether several offsets are added or the lowest level wins. The answer affects item 5a.
+5. Issue #41 (#60 was closed as its duplicate) asks whether several offsets are added or the lowest level wins. The answer affects item 5a.
 
 ## P2. Computation of the presentation latency in the client
 
@@ -114,7 +117,7 @@ Questions: does the restriction to three schemes still hold? If yes, the example
 
 ## P8. Examples that contradict the rules
 
-These examples came into the draft later (commits 0c6b6eb and c8dd99c). They are not from r8. They were not changed. See `defects.md` for the list.
+These examples came into the draft later (commits 0c6b6eb and c8dd99c). They are not from r8. The editor has corrected them as a proposal (see `defects.md`, part B, for what was changed and how it was tested); the question below is whether the Working Group accepts the corrections.
 
 | r8 | Draft example text |
 |---|---|

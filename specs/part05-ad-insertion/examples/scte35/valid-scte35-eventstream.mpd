@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011"
      xmlns:scte35="urn:scte:scte35:2014:xml+bin"
-     type="dynamic"
+     profiles="urn:mpeg:dash:profile:cmaf:2019"
+     type="dynamic" availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:00:00Z"
      minBufferTime="PT2S">
-  <Period id="p0" start="0" duration="120">
+  <Period id="p0" start="PT0S" duration="PT120S">
     <EventStream schemeIdUri="urn:scte:scte35:2014:xml+bin" timescale="1">
-      <Event presentationTime="30" duration="30" id="splice-1">
+      <Event presentationTime="30" duration="30" id="1">
         <scte35:Signal>
           <scte35:Binary>/DAhAAAAAAAAAP/wEAUAAAfPf+9/fgAg9YDAAAAAAAA/APOv</scte35:Binary>
         </scte35:Signal>
       </Event>
     </EventStream>
-    <AdaptationSet id="1" contentType="video">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" codecs="avc1.64001f">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
       <Representation id="v1" bandwidth="1000000"/>
     </AdaptationSet>
   </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/iso"/>
 </MPD>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule negative example 'as-mimetype-missing' (ISO/IEC 23009-1, no Part 2 identifier; campaign 9 R-2): the Adaptation Set has @contentType but no @mimeType, and the Representation has none either. Expected finding P2_AS_TYPE_MISSING. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     mediaPresentationDuration="PT30S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number%05d$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+</MPD>

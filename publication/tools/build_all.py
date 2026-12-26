@@ -66,6 +66,25 @@ def copy_images(spec_dir: Path, out_dir: Path) -> None:
             copy_image(img_file, out_dir / img_file.name)
 
 
+def relative_links(page: Path) -> None:
+    """Links between the parts are written with an address that does not exist (template.OLD_ADDRESS).
+
+    In the built files they point to the file next to it, as the folder of a build has all parts.
+    assemble_site.py turns them into the addresses of the site, make_pdf.py into permanent addresses.
+    """
+    text = page.read_text(encoding="utf-8")
+    data = template.catalogue()
+    for doc in data["parts"] + data["companions"]:
+        text = text.replace(f'href="{template.OLD_ADDRESS}{doc["folder"]}.html', f'href="{doc["folder"]}.html')
+        # Reference lists also show the address as text: show the permanent one.
+        text = text.replace(f'>{template.OLD_ADDRESS}{doc["folder"]}.html<', f'>{template.permanent(data, doc)}<')
+    # Bikeshed titles the generated list "Non-Normative References"; the published parts say "Informative
+    # references" (publication-review PR-12). The anchor (#informative) stays.
+    text = text.replace('id="informative"><span class="content">Non-Normative References</span>',
+                        'id="informative"><span class="content">Informative References</span>')
+    page.write_text(text, encoding="utf-8")
+
+
 def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: bool = False) -> bool:
     bs = next(iter(sorted(spec_dir.glob("*.bs"))), None)
     if not bs:
@@ -81,7 +100,10 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: b
     cmd += ["spec", str(bs), str(out_html)]
     if templated:
         cmd += ["--md-Local-Boilerplate=header yes", "--md-Boilerplate=copyright off, conformance off",
-                "--md-Dark-Mode=no"]
+                "--md-Dark-Mode=no",
+                # The address the page will have on the site (/IOPv5/part-N/draft/, or /IOPv5/part-N/<version>/
+                # for a release), in place of the URL line of the .bs file, which names an address that does not exist.
+                f"--md-ED={template.canonical(template.catalogue(), template.document(spec_dir.name))}"]
     try:
         if templated:
             staged += template.stage(spec_dir)
@@ -92,6 +114,10 @@ def build_one(spec_dir: Path, out_dir: Path, die_on: str | None, new_template: b
             env={**os.environ, "PYTHONUTF8": "1"},
         )
         ok = res.returncode == 0 and out_html.exists()
+        if ok and templated:
+            relative_links(out_html)
+            if template.has_diagrams(out_html.read_text(encoding="utf-8")):
+                shutil.copy2(template.VENDOR / template.MERMAID, out_dir / template.MERMAID)
         if ok:
             copy_images(spec_dir, out_dir)
             summary = f"   -> {out_html} ({out_html.stat().st_size} bytes)"
@@ -133,9 +159,11 @@ def main() -> int:
     if args.only:
         wanted = args.only.read_text(encoding="utf-8").split()
         unknown = set(wanted) - {p.name for p in spec_dirs}
-        if unknown or not wanted:
-            print(f"--only: unknown or no folders: {', '.join(sorted(unknown))}", file=sys.stderr)
+        if unknown:
+            print(f"--only: unknown folders: {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
+        if not wanted:
+            print("--only: no folder, so no web edition: a PDF-only release (only the home page is built)")
         spec_dirs = [p for p in spec_dirs if p.name in wanted]
 
     with ThreadPoolExecutor(max(1, args.jobs)) as pool:

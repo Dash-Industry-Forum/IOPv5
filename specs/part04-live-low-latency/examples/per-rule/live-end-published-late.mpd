@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Negative, two MPD snapshots (P4 #live-updates-requirements end-of-presentation deadline, #live-mpd-remove-content;
+     R4-03, R4-04): the update of live2vod-scheduled-dynamic.mpd (MPD@minimumUpdatePeriod 10 s) that ends the
+     presentation at 19:45:00 is published at 19:45:10, later than 19:45:00 minus 10 s. At publication the
+     availability window ends at 01:45:10 on the MPD timeline, so EarliestRemovalPoint is at least 01:45:20, and
+     the update removes the references to the Segments that start at 01:45:00 to 01:45:18, which clients of the
+     previous MPD can already consider available. The rule needs both snapshots; the single-MPD validator
+     accepts this file (Part 12 multi-snapshot vector). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011"
+     availabilityStartTime="2026-07-22T18:00:00Z" publishTime="2026-07-22T19:45:10Z" mediaPresentationDuration="PT1H45M"
+     timeShiftBufferDepth="PT2H" maxSegmentDuration="PT2S" minBufferTime="PT2S">
+  <Period id="match" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
+      <Representation id="v1" bandwidth="3000000" codecs="avc1.640028" width="1920" height="1080"/>
+      <Representation id="v2" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="48000" duration="96000" startNumber="1" media="audio/$RepresentationID$/$Number$.m4s" initialization="audio/$RepresentationID$/init.mp4"/>
+      <Representation id="a1" bandwidth="128000" codecs="mp4a.40.2" audioSamplingRate="48000"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="https://time.example.com/xsdate"/>
+</MPD>
