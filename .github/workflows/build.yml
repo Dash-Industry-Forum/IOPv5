@@ -32,6 +32,9 @@ jobs:
       - name: Install the locked toolchain and DASH-IF boilerplate
         run: python tools/env/setup_env.py --no-venv
 
+      - name: Test the boilerplate fetch (transient failures retried, SHA-256 check kept)
+        run: python tests/test_install_boilerplate.py
+
       - name: Check that no other workflow can publish
         run: |
           python tests/test_workflows.py
