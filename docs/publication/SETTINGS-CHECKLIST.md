@@ -1,6 +1,6 @@
 # Repository settings checklist for publication (editor decision D4)
 
-Read on 2026-12-25 with read-only `gh api` calls (REST and GraphQL) by an account with administrator rights on the repository. **No setting was changed.** The organisation hides the environment endpoints of the REST API ("Not Found", HTTP 404, also for administrators), so the environment was read through GraphQL, as `safety.md` and the release gate do. What GraphQL cannot show (administrator bypass, the names in the branch rule of the environment) is marked "unreadable".
+Read on 2026-12-25 with read-only `gh api` calls (REST and GraphQL) by an account with administrator rights on the repository. **No setting was changed.** The environment endpoints of the REST API answer "Not Found" (HTTP 404, also for administrators), and Settings → Environments is absent (cause: see "Environments and the organisation plan" below), so the environment was read through GraphQL, as `safety.md` and the release gate do. What GraphQL cannot show (administrator bypass, the names in the branch rule of the environment) is marked "unreadable".
 
 Related: [safety](safety.md), [release checklist](release-checklist.md), [first release sequence](FIRST-RELEASE-SEQUENCE.md), [legal notices and bundled software](legal-and-licences.md).
 
@@ -49,6 +49,12 @@ Related: [safety](safety.md), [release checklist](release-checklist.md), [first 
 | Administrators of the repository | 6 accounts with admin, 6 with write (12 collaborators) |
 
 A second environment `copilot` exists without rules; no workflow of this repository uses it.
+
+### Environments and the organisation plan (diagnosis 2026-12-26)
+
+Read-only checks: the 404 occurs on every public repository of the organisation (also dash.js and DASH-IF-IOP) and not on a public repository of a personal account with the same token; the organisation's plan, as the API reports it, is the legacy plan `bronze`. GitHub's REST documentation for deployment environments says that environments, environment secrets and deployment protection rules "are not available on legacy plans, such as Bronze, Silver, or Gold". Permissions, token scope and repository state are ruled out; a GitHub service fault is unlikely.
+
+The environments and their rules still exist (GraphQL, table above), but they cannot be viewed or changed, and whether GitHub **enforces** them while the plan is unchanged is not documented. Until the organisation owner changes the plan or GitHub Support confirms enforcement, rows G-1 to G-5 are not counted as working safeguards; the gate of `release-site.yml` (run on `main`, commit at the head of `main`) is the only verified check. A Support request is drafted with the owner's papers; it has not been sent.
 
 ## 2. Target state
 
