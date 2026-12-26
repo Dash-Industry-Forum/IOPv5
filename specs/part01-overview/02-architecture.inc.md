@@ -299,4 +299,5 @@ Note that all version 1 IOPs are also defined in version 2 and therefore referen
         <li>typing and grammar errors in 5.1, 5.3, 5.4.6, 5.4.8, 6 and Annex A
       </ul>
     <tr><td>(candidate)<td>5.0.1-draft.2<td>As 5.0.1-draft.1. The editorial corrections are approved by the editor (Campaign 12). No text change
+    <tr><td>(candidate)<td>5.0.1-draft.3<td>As 5.0.1-draft.2, without Annexes Y and Z of earlier drafts, which are not part of the published version 5.0.0 (editor decision D3, Campaign 12); they are kept in the next technical edition of Part 1. No change to the published clauses
 </table>

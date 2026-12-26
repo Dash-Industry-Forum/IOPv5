@@ -15,7 +15,7 @@ repository: https://github.com/Dash-Industry-Forum/IOPv5
 website: https://dashif.org/guidelines/iop-v5/
 
 parts:
-  # Maintenance candidate 5.0.1-draft.2 of the published 5.0.0 (branch maintenance/part01-5.0.1-candidate). Status and
+  # Maintenance candidate 5.0.1-draft.3 of the published 5.0.0 (branch maintenance/part01-5.0.1-candidate). Status and
   # Revision mark the build as a draft on the cover and on every page; the published 5.0.0 entry is unchanged.
   - {number: 1, folder: part01-overview, title: "Overview, Architecture and Interfaces", status: Working Draft, template: true,
      summary: "Reference architecture, interfaces, registries, and how the parts fit together.",

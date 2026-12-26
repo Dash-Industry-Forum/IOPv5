@@ -37,3 +37,23 @@ then publish new informative text. See the Campaign 12 fidelity report on the in
 
 Metadata of 5.0.1-draft.2: Revision 5.0.1-draft.2 and catalogue status Working Draft on this branch, so the
 cover, title and running header of every page mark the build as a draft; Document Status line; change-history row.
+
+## Campaign 12 supplement, editor decision D3 (candidate 5.0.1-draft.3)
+
+Editor decision D3 (supplement to ED-12): "Remove Annexes Y and Z from the reconstructed historical Part 1
+edition and the editorial maintenance candidate #132, because they were not present in the published 5.0.0
+PDF." Candidate 5.0.1-draft.3 therefore has the clauses and annexes of the published 5.0.0 only, with the 19
+editorial rows of 5.0.1-draft.1 unchanged. The material of the two annexes is kept in the next technical
+edition of Part 1 (development candidate 5.1.0-draft.N), not in an editorial 5.0.1.
+
+| Change | Where |
+|---|---|
+| Annex Y (DASH-IF Registries, Y.1 to Y.4.3) and Annex Z (Document Status, Z.1 to Z.5.5) removed, with their source file `03-maintenance.inc.md` and its include | Part 1 |
+| Bibliography entries DASHIF-IDENTIFIERS and DASHIF-CODECS removed (cited only by Annex Y) | `part01-overview.bs` |
+| Document Status and Contributing lines no longer point to an Annex Z of this edition | `part01-overview.bs` |
+| Revision 5.0.1-draft.3; change-history row in Annex X; source comment; catalogue comment | Part 1, `parts.yaml` |
+
+Not changed on this branch: the Document Status and Contributing lines of the other parts (old layout
+only) still name "Part 1, Annex Z"; the working branch corrects them (`campaign12/final-d34`), and this
+branch stays limited to Part 1. Fidelity of the published clauses: unchanged (the 19 rows are the only
+differences from the published text apart from the presentation-only ones).
