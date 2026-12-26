@@ -32,7 +32,7 @@ Part 2 #availability-time-offset): the value of the segment information in effec
 wins) plus the values of the BaseURL elements of the path that are used to resolve the Segment URL.
 Editor decision ED-12 supplement D5 (2026-12-26): offsets are additive, not overwritten; several
 offsets on a path are no longer a finding. A check whose finding holds under the working reading of
-Part 2 but not under every candidate reading of the ISO-pending combination details (V-56) reports
+Part 2 but not under every candidate reading of the ISO-pending combination and completeness details (V-56 to V-58) reports
 P4_AVAILABILITY_TIME_OFFSET_READING (warning) instead of its own code. The effective
 @availabilityTimeComplete of a path is the xs:boolean of the lowest-level element of the path that
 gives it, true if none does.
@@ -133,7 +133,7 @@ OTHER_BASIS = {
     "P4_AVAILABILITY_WINDOW_DIFFERS": "Part 2 P2-R169 #segment-availability-general (Part 4 refers to it)",
     "P4_AVAILABILITY_ON_REPRESENTATION": "Part 2 P2-R206 #segment-availability-general (Part 4 refers to it)",
     "P4_AVAILABILITY_TIME_OFFSET_READING": "Part 2 P2-R217 #availability-time-offset (Part 4 refers to it): a finding that "
-                                           "depends on the ISO-pending combination details (V-56)",
+                                           "depends on the ISO-pending combination and completeness details (V-56 to V-58)",
     "P4_LL_PRFT_MAPPING_CONFLICT": "Part 2 P2-R176 #producer-reference-time (Part 4 refers to it)",
     "P4_LL_PRFT_ID_NOT_UNIQUE": "Part 2 P2-R178 #producer-reference-time (Part 4 refers to it)",
     "P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT": "Part 2 P2-R179 #producer-reference-time (Part 4 refers to it)",
@@ -342,19 +342,23 @@ def media_type(adaptation_set: ET.Element) -> str | None:
 
 
 def time_shift_buffers(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
-                       representation: ET.Element | None) -> tuple:
+                       representation: ET.Element | None) -> frozenset:
     """The time shift buffer depths in effect for a Representation, in seconds: the segment information value
-    (lowest level wins) or MPD@timeShiftBufferDepth, and the BaseURL values of every path."""
+    (lowest level wins) or MPD@timeShiftBufferDepth, and the BaseURL values of every path; for each delivery
+    path key (the chosen BaseURL elements at and above the Adaptation Set level), the set of the depths of the
+    paths with that key, so that Representations are compared path by path, not by the number of paths."""
     info = template_value(period, adaptation_set, representation, "timeShiftBufferDepth", SEGMENT_INFO)
     default = seconds(info if info is not None else root.get("timeShiftBufferDepth"))
-    per_path = []
+    rep_bases = children(representation, "BaseURL")
+    by_key: dict[tuple, set] = {}
     for path in base_paths(root, period, adaptation_set, representation):
         value = default
         for base in path:
             if base.get("timeShiftBufferDepth") is not None:
                 value = seconds(base.get("timeShiftBufferDepth"))
-        per_path.append(value)
-    return tuple(sorted(per_path, key=lambda v: -1 if v is None else v))
+        key = tuple(id(b) for b in path if not any(b is r for r in rep_bases))
+        by_key.setdefault(key, set()).add(value)
+    return frozenset((k, frozenset(v)) for k, v in by_key.items())
 
 
 def seconds(value: str | None) -> float | None:
@@ -498,7 +502,7 @@ def live_edge_problem(root: ET.Element, period: ET.Element, period_start: float 
     non-negative last @r is before MPD@publishTime, and that time plus the Segment duration is after it.
     The largest effective @availabilityTimeOffset of the delivery paths is used; leap seconds are ignored. Returns
     (problem, settled): settled is False if the problem does not arise under every candidate reading of the
-    ISO-pending combination details (Part 2 V-56)."""
+    ISO-pending combination details (Part 2 V-56 and V-57)."""
     published, anchor = timestamp(root.get("publishTime")), timestamp(root.get("availabilityStartTime"))
     if published is None or anchor is None or period_start is None:
         return None, True
@@ -724,7 +728,6 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
             # path. Without any low-latency path (a Resync element only), every path is checked.
             all_paths = [p for r in owners for p in delivery_paths(root, period, adaptation_set, r)]
             ll_paths = [p for p in all_paths if p.offset > 0 or p.complete is False] or all_paths
-            low_latency_paths = [(p.offset, p.complete) for p in ll_paths]
 
             def out_of_bounds(ato: float) -> bool:
                 return not (0 < ato < longest) or longest - ato >= target
@@ -743,13 +746,19 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
                                         f"{label}: the effective @availabilityTimeOffset {ao.fmt(path.offset)} s of the working reading "
                                         f"of Part 2 is outside the bounds of P4-R260, but not under every reading of the ISO "
                                         f"combination rule ({', '.join(ao.fmt(v) for v in sorted(path.candidates()))} s; ISO "
-                                        f"verification pending, V-56)."))
-            for _ato, atc in low_latency_paths:
-                if atc is not False:
-                    findings.append(finding("ERROR", "P4_LL_CHUNKED_ATC_NOT_FALSE",
-                                            f"{label}: the effective @availabilityTimeComplete shall be false, not "
-                                            f"{'true (default)' if atc else 'an invalid value'}."))
-                    break
+                                        f"verification pending, V-56 and V-57)."))
+            not_false = [p for p in ll_paths if p.complete is not False]
+            settled_not_false = [p for p in not_false if all(c is not False for _v, c in p.candidate_values())]
+            if settled_not_false:
+                atc = settled_not_false[0].complete
+                findings.append(finding("ERROR", "P4_LL_CHUNKED_ATC_NOT_FALSE",
+                                        f"{label}: the effective @availabilityTimeComplete shall be false, not "
+                                        f"{'true (default)' if atc else 'an invalid value'}."))
+            elif not_false:
+                findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
+                                        f"{label}: the effective @availabilityTimeComplete is not false under the working "
+                                        f"reading of Part 2, but is false under another reading of which "
+                                        f"@availabilityTimeComplete applies (ISO verification pending, V-58)."))
             # P4-R262: on the Adaptation Set level or above (including the low-latency BaseURL), and
             # @availabilityTimeComplete on one element only per delivery path. Several @availabilityTimeOffset values on
             # a path are additive and no longer a finding (ED-12 supplement D5).
@@ -897,8 +906,8 @@ def validate_mpd(path: Path) -> list[Finding]:
         elif window_differs:
             findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
                                     f"{label}: the effective availability values differ between Representations under the "
-                                    f"working reading of Part 2, but not under every reading of the ISO combination rule "
-                                    f"(ISO verification pending, V-56)."))
+                                    f"working reading of Part 2, but not under every reading of the ISO combination and "
+                                    f"completeness rules (ISO verification pending, V-56 to V-58)."))
             if on_representation:
                 findings.append(finding("WARNING", "P4_AVAILABILITY_ON_REPRESENTATION",
                                         f"{label}: the availability attributes should be signalled on Adaptation Set level or above."))
@@ -917,7 +926,7 @@ def validate_mpd(path: Path) -> list[Finding]:
         elif problem:
             findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
                                     f"{label}: under the working reading of Part 2, {problem}; not under every reading "
-                                    f"of the ISO combination rule (ISO verification pending, V-56)."))
+                                    f"of the ISO combination rule (ISO verification pending, V-56 and V-57)."))
         if not adaptation_set.get("mimeType") and not adaptation_set.get("contentType"):
             findings.append(finding("WARNING", "P4_AS_TYPE_MISSING", f"{label} has neither @mimeType nor @contentType."))
         if not has_segment_timing(period_of[id(adaptation_set)], adaptation_set):

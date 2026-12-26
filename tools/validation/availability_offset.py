@@ -22,16 +22,18 @@ Working reading (Part 2 #availability-time-offset):
 4. Effective offset = segment information contribution + BaseURL contribution; INF if a contribution
    is INF. An absent value contributes 0.
 
-The details of steps 1, 3 and 4 that rest on ISO/IEC 23009-1 text not yet read are ISO-pending
-(Part 2 notes V-55 to V-58). For them the module also evaluates the alternative readings in
-CANDIDATE_READINGS; a check reports a finding as settled only if it holds under every candidate, and
-as dependent on the unverified reading otherwise (Part 12 holds such checks experimental). The
-overwrite reading (one value, the lowest element wins), which decision D5 rejects, is computed for the
-regression vectors and reports only; it is never used by a check.
-
 The effective @availabilityTimeComplete of a path is the value of the lowest-level element of the
 path that gives it (at one level, a BaseURL after the segment information), as xs:boolean; true if no
 element gives it (working reading, V-58).
+
+The details of steps 1, 3 and 4 and of the completeness that rest on ISO/IEC 23009-1 text not yet read
+are ISO-pending (Part 2 notes V-56 to V-58). For them the module also evaluates the alternative readings
+in CANDIDATE_READINGS, every combination of the answers of V-56 (a), (b), (c), V-57 (a), (b) and V-58;
+a check reports a finding as settled only if it holds under every candidate, and as dependent on the
+unverified reading otherwise (Part 12 holds such checks experimental). V-55 (the BaseURL value is added
+to the segment information value) is the editor's decision D5 and holds in every candidate. The
+overwrite reading (one value, the lowest element wins), which decision D5 rejects, is computed for the
+regression vectors and reports only; it is never used by a check.
 """
 from __future__ import annotations
 
@@ -46,18 +48,42 @@ WORKING = "working"
 SI_SUM = "si-sum"                    # V-56: segment information values of all levels added (IOP v4.3 wording)
 BASE_LOWEST = "base-lowest"          # V-56: only the lowest BaseURL of the path that gives a value counts
 BASE_ALL_LEVELS = "base-all-levels"  # V-56: BaseURL values above an absolute BaseURL also count
+INF_FINITE = "inf-finite"            # V-57 (a): INF does not absorb; the finite values given apply
+ZERO_ABSENT = "zero-absent"          # V-57 (b): an explicit 0 is treated as absent (as dashcheck)
+ATC_OFFSET_ELEMENT = "atc-offset-element"  # V-58: completeness of the lowest element that gives the offset
+ATC_ANY_FALSE = "atc-any-false"      # V-58: segment information first, else false on any BaseURL wins (dashcheck PR #28)
 OVERWRITE = "overwrite"              # rejected by D5: one value, the lowest element of the path wins
-# The three V-56 questions are independent; the candidate readings are all eight combinations of
-# (segment information: inherit | add) x (BaseURL levels: add | lowest only) x (BaseURL above an absolute
-# BaseURL: not counted | counted). The working reading is (inherit, add, not counted). V-55 (addition of the
-# BaseURL value to the segment information value) is the editor's decision and holds in every candidate;
-# V-57 (INF absorbing) and V-58 (completeness) follow the working reading only.
+# The ISO-pending questions are independent; the candidate readings are all combinations of
+# V-56 (a) segment information: inherit | add; (b) BaseURL levels: add | lowest only; (c) BaseURL above an
+# absolute BaseURL: not counted | counted; V-57 (a) INF: absorbs | the finite values apply; (b) an explicit 0:
+# replaces | is absent; V-58 completeness: lowest element that gives it | element that gives the offset |
+# segment information first, else false on any BaseURL. The working reading is the first value of each.
+# V-55 (addition of the BaseURL value to the segment information value) is the editor's decision D5 and holds
+# in every candidate.
 _SI = ("inherit", "add")
 _BASE = ("add", "lowest")
 _ABOVE = ("used", "all")
-_NAMES = {("inherit", "add", "used"): WORKING, ("add", "add", "used"): SI_SUM,
-          ("inherit", "lowest", "used"): BASE_LOWEST, ("inherit", "add", "all"): BASE_ALL_LEVELS}
-CANDIDATE_READINGS = tuple(_NAMES.get(c, "+".join(c)) for c in itertools.product(_SI, _BASE, _ABOVE))
+_INF = ("absorb", "finite")
+_ZERO = ("replace", "absent")
+_ATC = ("lowest", "offset-element", "any-false")
+_DIMENSIONS = (_SI, _BASE, _ABOVE, _INF, _ZERO, _ATC)
+_WORKING_KEY = tuple(d[0] for d in _DIMENSIONS)
+_NAMED = {(0, "add"): SI_SUM, (1, "lowest"): BASE_LOWEST, (2, "all"): BASE_ALL_LEVELS, (3, "finite"): INF_FINITE,
+          (4, "absent"): ZERO_ABSENT, (5, "offset-element"): ATC_OFFSET_ELEMENT, (5, "any-false"): ATC_ANY_FALSE}
+
+
+def _name(key: tuple[str, ...]) -> str:
+    """WORKING, a named single deviation from it, or the deviating answers joined by '+'."""
+    deviations = [(i, v) for i, v in enumerate(key) if v != _WORKING_KEY[i]]
+    if not deviations:
+        return WORKING
+    if len(deviations) == 1:
+        return _NAMED[deviations[0]]
+    return "+".join(_NAMED[d] for d in deviations)
+
+
+_KEYS = tuple(itertools.product(*_DIMENSIONS))
+CANDIDATE_READINGS = tuple(_name(k) for k in _KEYS)
 ABSOLUTE_URL = re.compile(r"^(?:[A-Za-z][A-Za-z0-9+.\-]*:|//)")
 
 
@@ -93,12 +119,14 @@ def parse_boolean(value: str | None) -> bool | None:
     return True if text in ("true", "1") else False if text in ("false", "0") else None
 
 
-def total(values) -> float:
-    """Sum of offsets; INF if any is INF (an absent value contributes 0)."""
+def total(values, inf_absorbs: bool = True) -> float:
+    """Sum of offsets; INF if any is INF (an absent value contributes 0). With inf_absorbs False (candidate
+    reading of V-57 (a)), INF applies only if no finite value is given; otherwise the finite values are added."""
+    given = [v for v in values if v is not None]
+    if not inf_absorbs and any(v != math.inf for v in given):
+        given = [v for v in given if v != math.inf]
     out = 0.0
-    for v in values:
-        if v is None:
-            continue
+    for v in given:
         if v == math.inf:
             return math.inf
         out += v
@@ -120,21 +148,32 @@ class DeliveryPath:
     bases: tuple[ET.Element, ...]        # the chosen BaseURL of every level that has any, outermost first
     used: tuple[ET.Element, ...]         # the BaseURL elements processed in resolving the URL
     segment_info: list[ET.Element]       # the segment information elements that apply, outermost first
-    readings: dict[str, float] = field(default_factory=dict)
-    complete: bool | None = True         # effective @availabilityTimeComplete (None: invalid value)
-    contributions: list[tuple[ET.Element, float]] = field(default_factory=list)  # working reading
+    readings: dict[str, float] = field(default_factory=dict)            # effective offset per reading
+    completes: dict[str, bool | None] = field(default_factory=dict)     # effective completeness per reading
+    contributions: list[tuple[ET.Element, float]] = field(default_factory=list)  # working reading, non-zero values
+    key: tuple[ET.Element, ...] = ()     # the chosen BaseURL elements at and above the Adaptation Set level
 
     @property
     def offset(self) -> float:
         return self.readings[WORKING]
 
+    @property
+    def complete(self) -> bool | None:
+        """Effective @availabilityTimeComplete, working reading (None: invalid value)."""
+        return self.completes.get(WORKING, True)
+
     def candidates(self) -> set[float]:
+        """The effective offsets of the candidate readings."""
         return {self.readings[r] for r in CANDIDATE_READINGS}
+
+    def candidate_values(self) -> set[tuple[float, bool | None]]:
+        """The (effective offset, effective completeness) pairs of the candidate readings."""
+        return {(self.readings[r], self.completes[r]) for r in CANDIDATE_READINGS}
 
     @property
     def settled(self) -> bool:
-        """True if every candidate reading gives the same effective offset."""
-        return len(self.candidates()) == 1
+        """True if every candidate reading gives the same effective offset and completeness."""
+        return len(self.candidate_values()) == 1
 
 
 def _levels(period, adaptation_set, representation) -> list[ET.Element]:
@@ -152,6 +191,7 @@ def delivery_paths(root: ET.Element, period: ET.Element, adaptation_set: ET.Elem
     """Every delivery path of a Representation (or of an Adaptation Set without Representation)."""
     chain = [root, *_levels(period, adaptation_set, representation)]
     per_level = [children(level, "BaseURL") for level in chain]
+    rep_bases = children(representation, "BaseURL")
     info = segment_information(period, adaptation_set, representation)
     info_values = [(e, parse_offset(e.get("availabilityTimeOffset"))) for e in info
                    if e.get("availabilityTimeOffset") is not None]
@@ -159,6 +199,7 @@ def delivery_paths(root: ET.Element, period: ET.Element, adaptation_set: ET.Elem
     out = []
     for chosen in itertools.product(*[bases for bases in per_level if bases]) or [()]:
         bases = tuple(chosen)
+        key = tuple(b for b in bases if not any(b is r for r in rep_bases))
         used: list[ET.Element] = []
         for base in reversed(bases):
             used.insert(0, base)
@@ -168,26 +209,55 @@ def delivery_paths(root: ET.Element, period: ET.Element, adaptation_set: ET.Elem
                        if b.get("availabilityTimeOffset") is not None]
         all_values = [(b, parse_offset(b.get("availabilityTimeOffset"))) for b in bases
                       if b.get("availabilityTimeOffset") is not None]
-        readings = {}
-        for si_mode, base_mode, above in itertools.product(_SI, _BASE, _ABOVE):
-            si = [v for _, v in info_values] if si_mode == "add" else [si_working]
-            values = [v for _, v in (used_values if above == "used" else all_values)]
+        ordered = _ordered_elements(chain, info, used)
+        completeness = _completeness(ordered, info, used)
+        readings: dict[str, float] = {}
+        completes: dict[str, bool | None] = {}
+        for key_ in _KEYS:
+            si_mode, base_mode, above, inf_mode, zero_mode, atc_mode = key_
+            name = _name(key_)
+
+            def given(pairs):
+                return [v for _, v in pairs if not (zero_mode == "absent" and v == 0)]
+            si_given = given(info_values)
+            si = si_given if si_mode == "add" else si_given[-1:]
+            values = given(used_values if above == "used" else all_values)
             if base_mode == "lowest":
                 values = values[-1:]
-            readings[_NAMES.get((si_mode, base_mode, above), "+".join((si_mode, base_mode, above)))] = total(si + values)
+            readings[name] = total(si + values, inf_absorbs=inf_mode == "absorb")
+            completes[name] = completeness[atc_mode]
         # Overwrite (rejected by D5): the lowest element of the path that gives a value; at one level a
         # BaseURL after the segment information.
-        ordered = _ordered_elements(chain, info, used)
         giving = [e for e in ordered if e.get("availabilityTimeOffset") is not None]
         readings[OVERWRITE] = total([parse_offset(giving[-1].get("availabilityTimeOffset"))]) if giving else 0.0
-        complete_text = None
-        for element in ordered:
-            complete_text = element.get("availabilityTimeComplete", complete_text)
-        complete = True if complete_text is None else parse_boolean(complete_text)
-        contributions = ([(info_values[-1][0], si_working)] if info_values and si_working is not None else []) + \
-            [(b, v) for b, v in used_values if v is not None]
-        out.append(DeliveryPath(bases, tuple(used), info, readings, complete, contributions))
+        completes[OVERWRITE] = completeness["lowest"]
+        contributions = [(e, v) for e, v in ([info_values[-1]] if info_values else []) + used_values
+                         if v is not None and v != 0]
+        out.append(DeliveryPath(bases, tuple(used), info, readings, completes, contributions, key))
     return out
+
+
+def _boolean(text: str | None) -> bool | None:
+    return True if text is None else parse_boolean(text)
+
+
+def _completeness(ordered: list[ET.Element], info: list[ET.Element], used: list[ET.Element]) -> dict[str, bool | None]:
+    """Effective @availabilityTimeComplete of a path under the candidate readings of V-58."""
+    lowest = None
+    for element in ordered:
+        lowest = element.get("availabilityTimeComplete", lowest)
+    giving = [e for e in ordered if e.get("availabilityTimeOffset") is not None]
+    offset_element = giving[-1].get("availabilityTimeComplete") if giving else lowest
+    si_text = None
+    for element in info:
+        si_text = element.get("availabilityTimeComplete", si_text)
+    if si_text is not None:
+        any_false = _boolean(si_text)
+    else:
+        base_values = [parse_boolean(b.get("availabilityTimeComplete")) for b in used
+                       if b.get("availabilityTimeComplete") is not None]
+        any_false = False if False in base_values else None if None in base_values else True
+    return {"lowest": _boolean(lowest), "offset-element": _boolean(offset_element), "any-false": any_false}
 
 
 def _ordered_elements(chain: list[ET.Element], info: list[ET.Element], used: list[ET.Element]) -> list[ET.Element]:
@@ -202,13 +272,22 @@ def _ordered_elements(chain: list[ET.Element], info: list[ET.Element], used: lis
 
 def path_values(paths: list[DeliveryPath], reading: str = WORKING) -> set[tuple[float, bool | None]]:
     """The set of (effective offset, effective completeness) of the paths under one reading."""
-    return {(p.readings[reading], p.complete) for p in paths}
+    return {(p.readings[reading], p.completes[reading]) for p in paths}
+
+
+def keyed_values(paths: list[DeliveryPath], reading: str = WORKING) -> frozenset:
+    """Per delivery path key (the chosen BaseURL elements at and above the Adaptation Set level, shared by the
+    Representations), the set of (effective offset, effective completeness) of the paths with that key."""
+    by_key: dict[tuple, set] = {}
+    for p in paths:
+        by_key.setdefault(tuple(id(b) for b in p.key), set()).add((p.readings[reading], p.completes[reading]))
+    return frozenset((k, frozenset(v)) for k, v in by_key.items())
 
 
 def differs(groups: list[list[DeliveryPath]]) -> tuple[bool, bool]:
     """(differs under the working reading, differs under every candidate reading) for the paths of the
-    Representations of one Adaptation Set (Part 2 P2-R169)."""
-    by_reading = {r: len({frozenset(path_values(g, r)) for g in groups}) > 1 for r in CANDIDATE_READINGS}
+    Representations of one Adaptation Set (Part 2 P2-R169), compared for each delivery path."""
+    by_reading = {r: len({keyed_values(g, r) for g in groups}) > 1 for r in CANDIDATE_READINGS}
     return by_reading[WORKING], all(by_reading.values())
 
 

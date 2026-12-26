@@ -756,6 +756,14 @@ Clients <span class=modal-keyword>should not</span> assume that Media Segments d
 
 For each delivery path of an Adaptation Set, the attributes that affect the availability window, `@availabilityTimeOffset` and `@availabilityTimeComplete`, <span class=modal-keyword>shall</span> have the same effective values for every Representation of the Adaptation Set.
 
+Note: ISO verification pending (V-55): the effective values used here add the `@availabilityTimeOffset` of the <b>BaseURL</b> elements used to the value of the segment information, as decided by the editor (ED-12 supplement D5); whether ISO/IEC 23009-1 computes them in the same way is not yet verified ([[#availability-time-offset]]).
+
+Note: ISO verification pending (V-56): which levels and mechanisms contribute to the effective availability time offset used here is not yet verified ([[#availability-time-offset]]).
+
+Note: ISO verification pending (V-57): the treatment of `INF` and of an explicit 0 in the effective availability time offset used here is not yet verified ([[#availability-time-offset]]).
+
+Note: ISO verification pending (V-58): which `@availabilityTimeComplete` applies on a delivery path is not yet verified ([[#availability-time-offset]]).
+
 These attributes <span class=modal-keyword>should</span> be given on the Adaptation Set level or above, and not on a <b>SegmentTemplate</b>, <b>SegmentBase</b> or <b>BaseURL</b> element that is a child of a <b>Representation</b>.
 
 Note: The DASH-IF Timing Model [[DASHIF-TIMING]] forbids these attributes on the
@@ -778,8 +786,8 @@ In a static presentation, `@availabilityTimeOffset` and `@availabilityTimeComple
 end point, by the given number of seconds, for example because they are delivered in
 chunks ([[#availability-time-complete]]) or because they are produced in advance. The
 value `INF` indicates that availability is not restricted by the segment end point
-[[!MPEGDASH]]. The attribute can be given on <b>SegmentBase</b>,
-<b>SegmentTemplate</b> and <b>BaseURL</b> elements [[!MPEGDASH]].
+[[!MPEGDASH]]. The attribute can be given on the segment information (<b>SegmentBase</b>,
+<b>SegmentList</b> and <b>SegmentTemplate</b> elements) and on <b>BaseURL</b> elements [[!MPEGDASH]].
 
 Availability time offsets are additive: the values that apply to a Media Segment
 through distinct contributing levels or mechanisms are added; they do not overwrite each
@@ -793,7 +801,7 @@ follows the inheritance of segment information ([[#segment-information-inheritan
 value given on the <b>BaseURL</b> used to request a Media Segment is combined with it by
 addition [[!MPEGDASH]] (clause 5.3.9.5.3, number unchecked). Addition is distinguished from three relations that do not add values:
 
-- Inheritance within the segment information: a <b>SegmentBase</b> or
+- Inheritance within the segment information: a <b>SegmentBase</b>, <b>SegmentList</b> or
     <b>SegmentTemplate</b> on a lower level that gives `@availabilityTimeOffset`
     replaces the value of the higher levels; the values are not added.
 - Selection of a delivery path: where a level has several <b>BaseURL</b> elements, a
@@ -894,6 +902,14 @@ once (<dfn export>complete-segment availability</dfn>).
 `@availabilityTimeComplete` <span class=modal-keyword>shall</span> be given only on an element that also gives `@availabilityTimeOffset`.
 
 The value `false` <span class=modal-keyword>shall</span> be used only when the effective availability time offset is greater than 0 and finite.
+
+Note: ISO verification pending (V-55): the effective values used here add the `@availabilityTimeOffset` of the <b>BaseURL</b> elements used to the value of the segment information, as decided by the editor (ED-12 supplement D5); whether ISO/IEC 23009-1 computes them in the same way is not yet verified ([[#availability-time-offset]]).
+
+Note: ISO verification pending (V-56): which levels and mechanisms contribute to the effective availability time offset used here is not yet verified ([[#availability-time-offset]]).
+
+Note: ISO verification pending (V-57): the treatment of `INF` and of an explicit 0 in the effective availability time offset used here is not yet verified ([[#availability-time-offset]]).
+
+Note: ISO verification pending (V-58): which `@availabilityTimeComplete` applies on a delivery path is not yet verified ([[#availability-time-offset]]).
 
 The value `true` <span class=modal-keyword>should not</span> be signalled explicitly; it is the default.
 
@@ -2288,7 +2304,7 @@ MPD fields having datatype `xs:duration` <span class=modal-keyword>shall not</sp
   <caption>Part 2 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
-    <tr><td>0.7<td>2026-12-26<td>Campaign 12, editor decision ED-12 supplement D5 (availability time offsets are additive, not overwritten): the requirement that `@availabilityTimeOffset` be given on at most one element of a delivery path (P2-R171, editor direction D, issue #41 option iii) is removed; the effective availability time offset of a delivery path is defined as the segment information contribution (by inheritance) plus the values of the <b>BaseURL</b> elements used to resolve the URL, distinguished from inheritance, from the selection of a delivery path and from repeated inherited values (no double counting), with `INF` and 0 covered; definitions of delivery path and effective availability time completeness; a client requirement to use the effective value of the path (P2-R217); notes "ISO verification pending" V-55 to V-59 replace V-40; a row on the combination of several values added to the differences from the Timing Model.
+    <tr><td>0.7<td>2026-12-26<td>Campaign 12, editor decision ED-12 supplement D5 (availability time offsets are additive, not overwritten): the requirement that `@availabilityTimeOffset` be given on at most one element of a delivery path (P2-R171, editor direction D, issue #41 option iii) is removed; the effective availability time offset of a delivery path is defined as the segment information contribution (by inheritance) plus the values of the <b>BaseURL</b> elements used to resolve the URL, distinguished from inheritance, from the selection of a delivery path and from repeated inherited values (no double counting), with `INF` and 0 covered; definitions of delivery path and effective availability time completeness; a client requirement to use the effective value of the path (P2-R217); notes "ISO verification pending" V-55 to V-59 replace V-40; a row on the combination of several values added to the differences from the Timing Model. After review: P2-R169 and P2-R173 carry the notes "ISO verification pending" V-55 to V-58, since their effective values rest on the unverified calculation; <b>SegmentList</b> named among the segment information that can give the attribute.
     <tr><td>0.6<td>2026-12-25<td>Campaign 12: editor decisions implemented (instruction blocks A to E of the IOPv5 editor, recorded in the decision register): in a Thumbnail Tile Adaptation Set, the permission to omit `@timescale` and `@codecs` covers all levels of the segment information, an inherited `@timescale` still applies, and the CMAF track constraints do not apply to image Segments (recommendation 2.3); <code><b>SegmentTemplate</b>@duration</code> with explicit addressing returns to "should not" (the campaign 11 recommendation of row 0.5 (campaign 11) had made it "shall not"), with an experimental check until the ISO/IEC 23009-1 text is checked, and the Note separates an ISO-derived requirement from an additional IOP constraint (recommendation 2.6, V-08); notes "ISO verification pending" on `$Time$` with `$Number$` (V-08), on the `@profiles` subset and inheritance (V-09) and on the five restatements P2-R111, P2-R112, P2-R189, P2-R191 and P2-R197 (V-01), the Issue on `$Time$` with `$Number$` replaced by its note; the Issue on edit lists and producer reference time replaced by a note "ISO verification pending (V-20)", without a requirement change (live stream); the drafting clause "Open Issues and Work Items" removed, its questions kept in the open-questions register of the editor's candidate. Campaign 12 review fixes: the correspondence of the `prft` `flags` to `@type` is attributed to the DASH-IF change request r8 through Part 4, with a note "ISO verification pending (V-10)"; notes "ISO verification pending" on the ISO-derived claims whose substance a requirement rests on, not only their clause number: the end of the last Period from `MPD@mediaPresentationDuration` (V-41), the addition of `@availabilityTimeOffset` values (V-40), "missing content segments" (V-42) and the HTTP response rules (V-43).
     <tr><td>0.5 (campaign 11)<td>2026-12-25<td>Recommendations of the campaign 11 editor review package (`docs/editor-candidate/c11/EDITOR-REVIEW-PACKAGE.md`, category 2), to apply on the editor's acceptance; the revision number changes when the candidate goes to WG review: <code><b>SegmentTemplate</b>@duration</code> shall not be present with explicit addressing (DASH-IF Timing Model; OQ-03); in a Thumbnail Tile Adaptation Set, `@timescale` and `@codecs` may be absent (IOP v4.3 clause 6.2.6; OQ-21).
     <tr><td>0.5<td>2026-12-24<td>Corrections after an independent technical review (`docs/editor-candidate/review-fixes-p2-p3.md`): definition of a low-latency service used by Parts 2 and 4; range of `@eptDelta` with simple addressing; early terminated Periods, excluded by the gap-free constraint set; Segment availability end time; availability window, effective `@availabilityTimeOffset` and the same-value rule per delivery path; low-latency BaseURL on the Adaptation Set level or above; element-level `@timeShiftBufferDepth` left to Part 4; MPD updates may replace a negative `S@r` and remove content at the end as Part 4 permits; testable `prft` `media_time` rule; profile identifiers in <code><b>MPD</b>@profiles</code> (IOP v4.3 2.4.2) and a recommendation for the `@profiles` subset relation; later-edition addressing features completed from the 2022 and 2026 schemas; recommendations against `$Time$` with `$Number$` and against `@duration` with a SegmentTimeline (open questions); UTCTiming recommended for a static MPD with `@availabilityStartTime`; MPEG-2 TS profile identifiers excluded; the DASH-IF On-Demand Profile identifier named among the identifiers Part 3 specifies.

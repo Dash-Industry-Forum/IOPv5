@@ -24,6 +24,7 @@ files:
   specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-per-path-differs.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/ato-c3-path-inf-complete-false.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/ato-c5-inf.mpd: valid

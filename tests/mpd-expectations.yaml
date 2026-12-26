@@ -135,11 +135,15 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: {}
-  specs/part02-core-cmaf/examples/per-rule/ato-c3-path-inf-complete-false.mpd:
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-per-path-differs.mpd:
     errors:
-    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+    - P2_AVAILABILITY_WINDOW_DIFFERS
     warnings:
     - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-path-inf-complete-false.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+    - P2_AVAILABILITY_TIME_OFFSET_READING
   specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd:
     warnings:
     - P2_AVAILABILITY_REPRESENTATION_LEVEL
@@ -688,6 +692,9 @@ validate_part4_live_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-per-path-differs.mpd:
+    errors:
+    - P4_AVAILABILITY_WINDOW_DIFFERS
   specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd:
     warnings:
     - P4_AVAILABILITY_ON_REPRESENTATION

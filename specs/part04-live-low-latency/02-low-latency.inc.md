@@ -434,7 +434,15 @@ recommendations:
     that the maximum Segment duration minus the effective
     `@availabilityTimeOffset` is smaller than the target latency; it is the
     same for every Representation ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
+
+    Note: ISO verification pending (V-55): the effective values used here add the `@availabilityTimeOffset` of the <b>BaseURL</b> elements used to the value of the segment information, as decided by the editor (ED-12 supplement D5); whether ISO/IEC 23009-1 computes them in the same way is not yet verified ([Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)).
+
+    Note: ISO verification pending (V-56): which levels and mechanisms contribute to the effective availability time offset used here is not yet verified ([Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)).
+
+    Note: ISO verification pending (V-57): the treatment of `INF` and of an explicit 0 in the effective availability time offset used here is not yet verified ([Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)).
 - The effective `@availabilityTimeComplete` <span class=modal-keyword>shall</span> be `false` for every Representation, so that the Segments have [chunked availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-complete).
+
+    Note: ISO verification pending (V-58): which `@availabilityTimeComplete` applies on a delivery path is not yet verified ([Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)).
 - `@availabilityTimeOffset` and `@availabilityTimeComplete` <span class=modal-keyword>should</span> be signalled
     on the Adaptation Set level or above, including the low-latency <b>BaseURL</b>, and
     `@availabilityTimeComplete` <span class=modal-keyword>should</span> be signalled on one element only for each

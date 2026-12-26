@@ -309,17 +309,20 @@ def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
                     "signalled.")
         paths = ao.delivery_paths(root, period, adaptation_set, rep)
         # ED-12 supplement D5: several applicable offsets are additive; an informative observation, no finding.
-        for path in paths:
-            if is_dynamic and len(path.contributions) > 1 and once(rep, "ato-additive"):
-                shown = " + ".join(f"{local_name(e.tag)} {ao.fmt(v)}" for e, v in path.contributions)
+        # Contributions are the non-zero values given (working reading); every path with several is listed.
+        if is_dynamic:
+            several = [p for p in paths if len(p.contributions) > 1]
+            if several:
+                shown = "; ".join(" + ".join(f"{local_name(e.tag)} {ao.fmt(v)}" for e, v in p.contributions) +
+                                  f" = {ao.fmt(p.offset)} s" for p in several)
                 add("INFO", "P2_AVAILABILITY_TIME_OFFSET_MULTIPLE",
-                    f"{label}: several @availabilityTimeOffset values contribute on a delivery path; the effective "
-                    f"offset is their sum ({shown} = {ao.fmt(path.offset)} s).")
+                    f"{label}: several non-zero @availabilityTimeOffset values are given on {len(several)} of "
+                    f"{len(paths)} delivery path(s); the effective offset of a path is their sum ({shown}).")
         # P2-R173: false only with an effective offset greater than 0 and finite, on every path where it applies.
         def bad(value: float) -> bool:
             return not (0 < value < float("inf"))
         failing = [p for p in paths if p.complete is False and bad(p.offset)]
-        settled = [p for p in failing if all(bad(v) for v in p.candidates())]
+        settled = [p for p in failing if all(c is False and bad(v) for v, c in p.candidate_values())]
         if failing:
             if settled:
                 if once(rep, "atc-false"):
@@ -330,8 +333,9 @@ def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
                 add("WARNING", "P2_AVAILABILITY_TIME_OFFSET_READING",
                     f"{label}: @availabilityTimeComplete='false' with an effective @availabilityTimeOffset of "
                     f"{ao.fmt(failing[0].offset)} s under the working reading of Part 2; other readings of the ISO "
-                    f"combination rule give {', '.join(ao.fmt(v) for v in sorted(failing[0].candidates()))} s "
-                    "(ISO verification pending, V-56).")
+                    f"combination and completeness rules give "
+                    f"{', '.join(f'{ao.fmt(v)} s/{str(c).lower()}' for v, c in sorted(failing[0].candidate_values(), key=repr))} "
+                    "(ISO verification pending, V-56 to V-58).")
 
 
 def effective_availability(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
@@ -350,9 +354,11 @@ def check_availability_window(root: ET.Element, add) -> None:
             working, settled = ao.differs(groups)
             if not working:
                 continue
-            values = {frozenset(ao.path_values(g)) for g in groups}
-            shown = ", ".join("/".join(ao.fmt(a) for a, _ in sorted(v, key=repr)) + " s/" +
-                              "/".join(sorted({str(c).lower() for _, c in v})) for v in sorted(values, key=repr))
+            shown = "; ".join(
+                f"Representation {r.get('id', i)}: " + ", ".join(
+                    f"path {'/'.join((b.text or '').strip() for b in p.key) or '(no BaseURL)'} "
+                    f"{ao.fmt(p.offset)} s/{str(p.complete).lower()}" for p in g)
+                for i, (r, g) in enumerate(zip(children(adaptation_set, "Representation"), groups), 1))
             label = f"Period[{p_idx}]/AdaptationSet[{as_idx}]"
             if settled:
                 add("ERROR", "P2_AVAILABILITY_WINDOW_DIFFERS",
@@ -361,8 +367,8 @@ def check_availability_window(root: ET.Element, add) -> None:
             else:
                 add("WARNING", "P2_AVAILABILITY_TIME_OFFSET_READING",
                     f"{label}: the effective availability values differ between Representations under the working "
-                    f"reading of Part 2 (found {shown}), but not under every reading of the ISO combination rule "
-                    "(ISO verification pending, V-56).")
+                    f"reading of Part 2 (found {shown}), but not under every reading of the ISO combination and "
+                    "completeness rules (ISO verification pending, V-56 to V-58).")
 
 
 def prft_offset(prft: ET.Element, timescale: int | None) -> float | None:
