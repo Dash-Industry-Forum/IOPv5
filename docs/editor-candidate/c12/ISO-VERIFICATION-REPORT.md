@@ -283,3 +283,16 @@ the library grant gives register metadata only").
 
 Once B-1 to B-3 are settled, each result is one small change: the outcomes are prepared in
 sections 3, 4 and 10 and in `c11/EDITOR-DECISIONS-FINAL.md` (Q4).
+
+### 11.5 Editor directions ED-13 (2026-12-26)
+
+- **Baselines kept (D1).** The development parts keep ISO/IEC 23009-1:2022, ISO/IEC 14496-12:2022 and ISO/IEC 23000-19:2024.
+  Every V-item is verified against these editions. A reading of a later edition is recorded with that edition and does not
+  verify the cited one. Catalogue listings and clause indexes are not verification of semantics. The move to 23009-1:2026 is
+  assessed separately (`c13/DASH-2026-MIGRATION-ASSESSMENT.md`). Blocker B-3 is therefore settled: numbers are checked in
+  the 2022 edition.
+- **Public citation (D3).** Verified designations, editions and clause references may be cited publicly, subject to the
+  library terms, as the owner already authorized. Blocker B-2 is settled. Nothing becomes citable through this direction
+  alone: a clause number counts as verified only when read in the cited edition and recorded with edition and clause.
+- **Worksheet (D2).** All open items are in `c13/ISO-VERIFICATION-WORKSHEET.md`, grouped for one session.
+- Remaining: B-1 (the editor's reading) and B-4 (licensed texts of the cited editions available to the editor).

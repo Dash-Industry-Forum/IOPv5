@@ -96,3 +96,20 @@ PR #131 was merged into `tstockhammer-rag-workflow` with a merge commit on 2026-
 
 Standards-library access, the highest remaining priority, is an owner action. Q4 has not been carried out.
 
+
+## Campaign 13 editor directions (ED-13, 2026-12-26)
+
+The editor's directions for the consolidation of Campaign 13. Branch `campaign13/consolidation` merges
+`campaign13/iso-verification`, `campaign13/publication-brand`, `campaign13/github-environments` and
+`campaign13/ci-boilerplate-retry`. Details: [`../c13/`](../c13/).
+
+| Item | Direction (ED-13) | Status | Where |
+|---|---|---|---|
+| D1 | Keep the current dated ISO baselines (ISO/IEC 23009-1:2022, 14496-12:2022, 23000-19:2024). Assess the move to 23009-1:2026 separately. Catalogue or clause-index information is not a verification of normative semantics | Implemented (no baseline changed); assessment prepared | [c13/DASH-2026-MIGRATION-ASSESSMENT.md](../c13/DASH-2026-MIGRATION-ASSESSMENT.md); report section 11.5 |
+| D2 | Prepare one ISO verification worksheet for the editor, grouped for a single review session; no register output or licensed text | Prepared | [c13/ISO-VERIFICATION-WORKSHEET.md](../c13/ISO-VERIFICATION-WORKSHEET.md) |
+| D3 | **Verified** standard designations, editions and clause references may be cited publicly, subject to the applicable library terms, as already authorized by the owner. Licensed text is not quoted; register output is not committed | Recorded; settles blocker B-2 of the ISO report | report section 11.5 |
+| D4 | Keep the DASH-IF branding correction: brand blue `#0165FF`, full brand-blue cover panel, darker accessible variant `#0047b8`; desktop, mobile and PDF previews for final visual approval | Implemented; previews prepared | `campaign13/publication-brand` (277e007); owner's Campaign 13 visual folder |
+| D5 | Organisation-level assessment of leaving the legacy Bronze GitHub plan; no subscription or settings change | Prepared (owner's papers) | `SETTINGS-CHECKLIST.md` "Environments and the organisation plan" |
+| D6 | Investigate the failed CI run on draft PR #124 and prepare a correction without weakening gates | Implemented locally: transient HTTP 503 from raw.githubusercontent.com; bounded retry for transient errors only, SHA-256 and pinned commit kept, new test | `campaign13/ci-boilerplate-retry` (6302bf1) |
+| D7 | Consolidate the Campaign 13 branches, verify all gates, preserve the published baselines, maintain this register | Prepared, not merged | [c13/INTEGRATION-RECOMMENDATION.md](../c13/INTEGRATION-RECOMMENDATION.md) |
+| D8 | One owner action list | Prepared | [c13/OWNER-ACTION-LIST.md](../c13/OWNER-ACTION-LIST.md) |
