@@ -81,3 +81,18 @@ The streams' reports in this folder give the details.
 | FFmpeg and GPAC defects | Prepared drafts; not filed | Need the editor's account or choice |
 
 Not authorized and not done: merging #131 or any maintenance PR into the working branch or `main`; publishing; deploying; the Timing Model deprecation notice or forwarding; MPEG submission; history rewrite.
+
+## Supplement to ED-12 (2026-12-26): merge of #131 and decisions D1 to D5
+
+PR #131 was merged into `tstockhammer-rag-workflow` with a merge commit on 2026-12-26. The merge commit is `04fab03`. CI passed on head `bd5517f` before the merge and on `04fab03` after it. The editor then decided the five questions left open by Campaign 12. They are implemented on `campaign12/final-decisions`.
+
+| Decision | Status | Where |
+|---|---|---|
+| D1: Part 8's explicit optionality (`@audioSamplingRate` O, AudioChannelConfiguration 0..N) takes precedence over the IOP v4.3 3.2.4 presence rules that Part 3 keeps | Implemented. The interim F-2 warning is withdrawn, and the absence is not a finding | Part 3 0.6 `#ondemand-presence-rules`; P3-R042; P12-3-MPD-24 |
+| D2: no `isoff-live:2011` requirement for a thumbnail Adaptation Set because it uses SegmentTemplate; no thumbnail profile identifier; no unverified profile rule enforced | Implemented. ISO pending (V-50) | P3-R045 retired; P3-R043 kept; Part 3 and Part 11 0.4 notes; P12-3-MPD-26 retired |
+| D3: Annexes Y and Z out of the historical Part 1 5.0.0 edition and the 5.0.1 candidate; material kept in the next technical edition | Implemented. The 22 removed ids forward to clause 7 or the change history (`publication/anchors/moved.yaml`). Part 1 HTML now matches the PDF (FR-09). It can be confirmed, but stays PDF-only in the first release unless the editor decides otherwise | Working-branch line; #132 (5.0.1-draft.3); `campaign12/part01-next` (5.1.0-draft.3) |
+| D4: supplementary HTML, separate from the first release; published artifacts and archives immutable | Implemented as an opt-in mechanism (`assemble_site.py --supplements`). Unused, the output is byte-identical; `release-site.yml` is unchanged | `docs/publication/supplementary-html-design.md` |
+| D5: availability time offsets are additive, not overwritten | Implemented on the working reading. ISO pending (V-55 to V-59) | P2-R171 retired (supersedes direction D, issue #41 option iii); P2-R217 added; P4-R262 rebound; `tools/validation/availability_offset.py`; regression vectors `ato-c1` to `ato-c7`; P12-2-CLI-29 experimental |
+
+Standards-library access, the highest remaining priority, is an owner action. Q4 has not been carried out.
+
