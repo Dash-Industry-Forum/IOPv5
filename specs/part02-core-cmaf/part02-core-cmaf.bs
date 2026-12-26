@@ -1,6 +1,6 @@
 <pre class=metadata>
-Revision: 0.1
-Date: 2026-08-06
+Revision: 0.6
+Date: 2026-12-25
 Title: DASH-IF IOP v5 Part 2: Core Principles and CMAF Mapping
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5
@@ -8,10 +8,10 @@ Shortname: iop-v5-part2
 URL: https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html
 Group: dashif
 Editor: Thomas Stockhammer, Qualcomm, https://www.linkedin.com/in/stockhammer/
-Abstract: Working draft of DASH-IF IOP v5 Part 2, covering core DASH principles and the mapping of CMAF content structures to DASH Media Presentations. Drafted from the Part 2 working draft and carried-over DASH-IF IOP v4.3 basics.
+Abstract: Working draft of DASH-IF IOP v5 Part 2, covering core DASH principles and the mapping of CMAF content structures to DASH Media Presentations. Incorporates the DASH-IF Timing Model as the common technical reference for DASH timing and segment addressing in IOP v5.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F28" target="_blank">Currently open Part 2 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+2%5D%3A+" target="_blank">File a new Part 2 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/28" target="_blank">Part 2 project</a>)
-!Document Status: <strong>Working Draft 0.1</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Working Draft 0.6 (editor's candidate)</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
 !Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
 !Key Words: Core Principles, CMAF, DASH, Timing Model, SegmentTemplate, SegmentTimeline, Multi-Period
@@ -29,7 +29,7 @@ Abstract: Working draft of DASH-IF IOP v5 Part 2, covering core DASH principles 
     "href": "https://www.iso.org/standard/83102.html",
     "title": "Information technology - Coding of audio-visual objects - Part 12: ISO base media file format",
     "publisher": "ISO/IEC",
-    "date": "2024"
+    "date": "2022"
   },
   "MPEGCMAF": {
     "href": "https://www.iso.org/standard/85623.html",
@@ -40,6 +40,16 @@ Abstract: Working draft of DASH-IF IOP v5 Part 2, covering core DASH principles 
   "DASHIF-TIMING": {
     "href": "https://dashif.org/Guidelines-TimingModel/",
     "title": "DASH-IF Implementation Guidelines: The DASH Timing Model",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-LIVE2VOD": {
+    "href": "https://dashif.org/DASH-IF-IOP/live2vod/",
+    "title": "DASH-IF Implementation Guidelines: Conversion of Live Services to VoD",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-IOP43": {
+    "href": "https://dashif.org/guidelines/earlier-versions/",
+    "title": "DASH-IF IOP v4.3: Guidelines for Implementation: DASH-IF Interoperability Points",
     "publisher": "DASH Industry Forum"
   },
   "DVBDASH": {

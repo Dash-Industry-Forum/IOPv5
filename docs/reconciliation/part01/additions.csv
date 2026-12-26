@@ -1,5 +1,4 @@
 ﻿draft clause,title,draft text,result,similarity,published clause,closest published text
-,Disclaimer,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at https://www.dashif.org/.,changed,0.91,,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at http://dashif.org/.
 Y.4.2,Registering a New Identifier,The Google Forms submission workflow is the current recommended entry point.,missing,0.26,5.4.9,The use of “sidecar” files is not covered in the present document.
 Z.3,Stable and Development Versions,"This model ensures that the official publication always reflects the latest approved content, while editors can freely develop the next version without affecting the stable publication.",missing,0.15,5.4.5,"This part defines guidelines for the creation, storage, and serving of ad content."
 Z.5.3,During WG Review,Substantive changes require a new release candidate; editorial corrections may be applied directly.,missing,0.17,5.5.4,"If such a threat is possible, one of the following approaches may be considered in order to prevent proxies from transcoding DASH Representations:"

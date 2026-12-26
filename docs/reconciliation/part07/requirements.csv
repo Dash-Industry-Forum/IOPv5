@@ -1,6 +1,6 @@
 ﻿id,published clause,title,published text,result,similarity,draft clause,closest draft text
 R001,,Intellectual Property Rights,"The technology embodied in this document may involve the use of intellectual property rights, including patents and patent applications owned or controlled by any of the authors or developers of this document.",identical,1.00,,
-R002,,Intellectual Property Rights,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at http://dashif.org/.,changed,0.91,,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at https://www.dashif.org/.
+R002,,Intellectual Property Rights,A copy of the DASH-IF Bylaws and IPR Policy can be obtained at http://dashif.org/.,identical,1.00,,
 R003,,Intellectual Property Rights,"In addition, this document may include references to documents and/or technologies controlled by third parties.",identical,1.00,,
 R004,,Intellectual Property Rights,Those third-party documents and technologies may be subject to third party rules and licensing terms.,identical,1.00,,
 R005,,Intellectual Property Rights,"Note that technologies included in this document and for which no test and conformance material is provided, are only published as candidate technologies, and may be removed if no test material is provided before releasing a new version of this guidelines document.",identical,1.00,,
@@ -70,5 +70,5 @@ R068,6.3.3,HDR dynamic metadata capability mapping,"When HDR dynamic metadata is
 R069,6.4.2,Support for non-scalable LCEVC,A client supporting this feature should inspect the SubRepresentation element associated with a Representation.,identical,1.00,6.4.2,
 R070,6.4.2,Support for non-scalable LCEVC,"If a SubRepresentation element is present and signals an LCEVC codec, the client may use the information signalled therein to initialize LCEVC-specific processing prior to retrieval of the initialization segment.",identical,1.00,6.4.2,
 R071,6.4.2,Support for non-scalable LCEVC,Clients that do not support this feature should ignore the SubRepresentation element in accordance with existing DASH processing rules.,identical,1.00,6.4.2,
-R072,A,Change History,"By Michael Dolan, with a Skelton of which codecs should be in this document, with the intent to capture all known CMAF video profiles and aligning with WAVE.",identical,1.00,,
-R073,A,Change History,"Split the VVC and EVC media profiles to a separate table, such that they are “CMAF Video Media Profiles provided for information”, while the AVC and HEVC media profiles are “Recommended CMAF Video Media Profiles”.",identical,1.00,,
+R072,A,Change History,"By Michael Dolan, with a Skelton of which codecs should be in this document, with the intent to capture all known CMAF video profiles and aligning with WAVE.",identical,1.00,A,
+R073,A,Change History,"Split the VVC and EVC media profiles to a separate table, such that they are “CMAF Video Media Profiles provided for information”, while the AVC and HEVC media profiles are “Recommended CMAF Video Media Profiles”.",identical,1.00,A,

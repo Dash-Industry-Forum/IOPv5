@@ -1,6 +1,6 @@
 <pre class=metadata>
-Revision: 0.1
-Date: 2026-07-30
+Revision: 0.3
+Date: 2026-12-25
 Title: DASH-IF IOP v5 Part 11: Additional Functionalities
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5
@@ -8,13 +8,13 @@ Shortname: iop-v5-part11
 URL: https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html
 Group: dashif
 Editor: DASH-IF Technical Working Group
-Abstract: Additional DASH-IF interoperability functionalities such as thumbnails, query/token mechanisms, and related deployment features. Working draft authored in the IOPv5 workspace.
+Abstract: Working draft of DASH-IF IOP v5 Part 11, covering trick modes and thumbnail tiles, migrated from DASH-IF IOP v4.3, and the treatment in IOP v5 of metadata tracks, MPD Patch, Common Media Client Data, Content Steering, URL query and header parameters, MPD anchors and the restart of a presentation, which are specified by reference to Part 10, ISO/IEC 23009-1, CTA-5004, ETSI TS 103 998 and Part 4.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F37" target="_blank">Currently open Part 11 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+11%5D%3A+" target="_blank">File a new Part 11 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/37" target="_blank">Part 11 project</a>)
-!Document Status: <strong>Working Draft 0.1</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Working Draft 0.3 (editor's candidate)</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
 !Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
-!Key Words: Additional Functionalities, Thumbnails, Tokens, Query Parameters
+!Key Words: Additional Functionalities, Trick Modes, Thumbnails, Metadata Tracks, MPD Patch, CMCD, Content Steering, URL Parameters, MPD Anchors
 </pre>
 
 <pre class=biblio>
@@ -30,6 +30,37 @@ Abstract: Additional DASH-IF interoperability functionalities such as thumbnails
     "title": "Information technology - Multimedia application format (MPEG-A) - Part 19: Common media application format (CMAF) for segmented media",
     "publisher": "ISO/IEC",
     "date": "2024"
+  },
+  "DASHIF-IOP43": {
+    "href": "https://dashif.org/guidelines/earlier-versions/",
+    "title": "DASH-IF IOP v4.3: Guidelines for Implementation: DASH-IF Interoperability Points",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-STEERING": {
+    "href": "https://www.etsi.org/deliver/etsi_ts/103900_103999/103998/01.01.01_60/ts_103998v010101p.pdf",
+    "title": "ETSI TS 103 998 V1.1.1: Publicly Available Specification (PAS); DASH-IF: Content Steering for DASH",
+    "publisher": "ETSI",
+    "date": "2024-01"
+  },
+  "CTA5004": {
+    "href": "https://shop.cta.tech/products/web-application-video-ecosystem-common-media-client-data-cta-5004",
+    "title": "CTA-5004: Web Application Video Ecosystem - Common Media Client Data",
+    "publisher": "Consumer Technology Association"
+  },
+  "DASHIF-IOP-FEATURES": {
+    "href": "https://github.com/Dash-Industry-Forum/DASH-IF-IOP/tree/master/specs",
+    "title": "DASH-IF implementation guidelines: feature descriptions (MPD Patch, CMCD, Content Steering, Variable Substitution), drafts",
+    "publisher": "DASH Industry Forum"
+  },
+  "JPEG": {
+    "href": "https://www.iso.org/standard/18902.html",
+    "title": "ISO/IEC 10918-1: Information technology - Digital compression and coding of continuous-tone still images: Requirements and guidelines",
+    "publisher": "ISO/IEC"
+  },
+  "PNG": {
+    "href": "https://www.w3.org/TR/png/",
+    "title": "Portable Network Graphics (PNG) Specification",
+    "publisher": "W3C"
   }
 }
 </pre>

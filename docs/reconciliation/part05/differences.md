@@ -6,7 +6,7 @@ There is no **agreed change**, no **new proposal** and nothing known as **lost b
 
 | Row | Clause | Result | Reason |
 |---|---|---|---|
-| R002 | IPR | changed | Address of the IPR policy, see the [guide](../README.md) |
+| R002 | IPR | identical since Campaign 12 | Address of the IPR policy: the web edition prints the published address, see the [guide](../README.md) |
 | R164 | 5.6.5, Table 4, `@profiles` | changed | The narrow PDF cell breaks the values ("da shif", "201 9"). The line break is repaired |
 | R185 | 5.6.5 | changed | Caption of Figure 6. The number is generated |
 | R233 | 5.7.3 | changed | The list mark "ii." is generated, so the tool ends the sentence earlier |

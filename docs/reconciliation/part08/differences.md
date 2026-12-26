@@ -6,7 +6,7 @@ Every word, number and table cell of the PDF from the foreword to Annex B was co
 
 | Line | Clause | Class | Reason |
 |---|---|---|---|
-| R002 | IPR | intentional | Address of the IPR policy, see the [guide](../README.md). |
+| R002 | IPR | identical since Campaign 12 | Address of the IPR policy: the web edition prints the published address, see the [guide](../README.md). |
 | R076 | Table 5-6 | editorial | The identifier ending in "2012" is broken over two lines in the PDF ("20" and "12"). |
 
 No line is "missing". The lines in `additions.csv` are the same two sentences.

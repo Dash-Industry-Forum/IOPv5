@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule negative example 'indexed-initialization-range-missing' (#indexed-addressing, P2-R040): SegmentBase has no Initialization@range. Expected finding P2_INDEXED_INIT_RANGE_MISSING. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011,urn:mpeg:dash:profile:cmaf:2019"
+     mediaPresentationDuration="PT30S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT30S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720">
+        <BaseURL>video/v1.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="812-1023"/>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

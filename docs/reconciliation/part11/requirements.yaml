@@ -1,0 +1,978 @@
+requirements:
+- id: P11-R001
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 130
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - should
+  text: To support playout at a speed other than the normal playout speed, the content author should add
+    Representations at lower frame rates, so that faster playout is possible with the same decoding and
+    rendering capabilities.
+  fingerprint: 781819cf713b
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9 ("it is recommended that the content author adds Representations at lower
+    frame rates"); a content-design recommendation without an MPD criterion.
+- id: P11-R002
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 134
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - should
+  text: The Representations should be offered in one or more Adaptation Sets that contain only such Representations
+    ([=Trick-Mode Adaptation Sets=]).
+  fingerprint: 0b45f61a2001
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9, first item of the recommended signalling (Adaptation Sets that only contain
+    trick-mode Representations). The intent of the content author is not visible in the MPD.
+- id: P11-R003
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 135
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - should
+  text: Each Trick-Mode Adaptation Set should be annotated with an EssentialProperty or a SupplementalProperty
+    descriptor with @schemeIdUri set to http://dashif.org/guidelines/trickmode.
+  fingerprint: b037fc855b36
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: agreed
+  rationale: 'IOP v4.3 3.2.9, second item: EssentialProperty or SupplementalProperty with http://dashif.org/guidelines/trickmode
+    (also IOP v4.3 Table 3 and 3.9.2). Not checked: whether an Adaptation Set is meant for trick modes
+    only is not visible in the MPD.'
+- id: P11-R004
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 136
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - shall
+  text: The @value of a descriptor with this scheme shall be the @id of the [=Main Adaptation Set=] to
+    which the trick-mode Representations belong, or a white-space separated list of the @id values of
+    several Main Adaptation Sets, with which the Trick-Mode Adaptation Set is then associated.
+  fingerprint: f16f8aa707fe
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: mpd
+  tests:
+  - P11_TRICKMODE_MAIN_IS_TRICKMODE
+  - P11_TRICKMODE_MAIN_UNKNOWN
+  - P11_TRICKMODE_VALUE_MISSING
+  disposition: agreed
+  rationale: 'IOP v4.3 3.2.9, second item: @value is the @id of the main Adaptation Set or a white-space
+    separated list of @id values. "shall" because it defines the descriptor value; the validator checks
+    that the value is present and names Adaptation Sets of the same Period that are not themselves trick-mode
+    Adaptation Sets (AdaptationSet@id is unique per Period, Note). Implementation evidence: example G6
+    of MPEGGroup/DASHSchema.'
+- id: P11-R005
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 137
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - shall
+  text: The trick-mode Representations shall be time-aligned with the Representations of the Main Adaptation
+    Set.
+  fingerprint: 0c8734ebc3ee
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9 ("must be time-aligned"), written with "shall" as in the other parts for the
+    v4.3 "must". Needs the Segments; Part 12 handoff.
+- id: P11-R006
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 138
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - should
+  text: Each trick-mode Representation should signal @maxPlayoutRate, the accelerated playout rate that
+    its codec profile and level enable.
+  fingerprint: 457528f9e79a
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: mpd
+  tests:
+  - P11_TRICKMODE_MAX_PLAYOUT_RATE_MISSING
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9, third item (@maxPlayoutRate per Representation). Validator warning when a
+    Representation of a trick-mode Adaptation Set has no effective @maxPlayoutRate.
+- id: P11-R007
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 139
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - should
+  text: If every sample of a trick-mode Representation is a stream access point of type 1, that is, the
+    Representation has no coding dependency, @codingDependency should be set to false.
+  fingerprint: 7eaa87e016bf
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9, fourth item (@codingDependency false if every sample is SAP type 1). Needs
+    the media to know the SAP types.
+- id: P11-R008
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 140
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - should
+  text: If several Trick-Mode Adaptation Sets belong to the same Main Adaptation Set, their signalling
+    should differentiate them, for example by a low spatial resolution (as for thumbnails), by @codingDependency
+    set to false or a lower frame rate (for fast forward and rewind), by longer Segment durations (fewer
+    requests) or by different @maxPlayoutRate values.
+  fingerprint: 8fa88800defd
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9, fifth item; the examples of differentiating signalling are those of v4.3
+    ("sufficient signaling should be provided").
+- id: P11-R009
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 141
+  anchor: trick-mode-adaptation-sets
+  clause: 4.2.2
+  heading: Trick-Mode Adaptation Sets
+  keywords:
+  - should
+  text: The @bandwidth of a trick-mode Representation should be set with care, since clients download
+    its Segments faster than in real time.
+  fingerprint: 4e423eedf659
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9 ("the @bandwidth value should be carefully documented to support faster than
+    real-time download"); reworded, same meaning.
+- id: P11-R010
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 157
+  anchor: trick-mode-client
+  clause: 4.2.3
+  heading: Client Behaviour
+  keywords:
+  - shall not
+  text: A client shall not select any Representation of an Adaptation Set that is annotated with an EssentialProperty
+    descriptor with @schemeIdUri http://dashif.org/guidelines/trickmode for regular playout.
+  fingerprint: fa9ba1d27992
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-01
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9 last paragraph (client shall not select for regular playout); the exclusion
+    from the initial selection of v4.3 3.9.5.2 is the same rule and is a Note.
+- id: P11-R011
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 172
+  anchor: trick-mode-live
+  clause: 4.2.4
+  heading: Trick Modes in Live Services
+  keywords:
+  - should
+  text: Trick-Mode Adaptation Sets of live services should be annotated as specified in [#trick-mode-adaptation-sets].
+  fingerprint: c23a1f898814
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.2.9
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode-live
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-02
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 3.2.9 ("For trick modes for live services, the same annotation should be used");
+    v4.3 4.10.1 refers to it.
+- id: P11-R012
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 174
+  anchor: trick-mode-live
+  clause: 4.2.4
+  heading: Trick Modes in Live Services
+  keywords:
+  - should
+  text: A trick-mode Representation of a live service should use the same Segment duration as the Representations
+    of the Main Adaptation Set, or a Segment duration that is an integer multiple of theirs.
+  fingerprint: 4ef09824bcff
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.10.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode-live
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-02
+  contradicts: []
+  testability: mpd-dynamic
+  tests:
+  - P11_TRICKMODE_LIVE_SEGMENT_DURATION
+  disposition: agreed
+  rationale: IOP v4.3 4.10.2 first paragraph (same Segment duration or an integer multiple). Validator
+    warning for dynamic MPDs when the nominal Segment durations derived from SegmentTemplate@duration
+    or the SegmentTimeline are not equal or integer multiples.
+- id: P11-R013
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 196
+  anchor: trick-mode-live
+  clause: 4.2.4
+  heading: Trick Modes in Live Services
+  keywords:
+  - should
+  - should
+  text: If several Trick-Mode Adaptation Sets with different Segment durations are offered, the time shift
+    buffer of those with short Segment durations should be kept small, and only those with longer Segment
+    durations should be kept for the full time shift buffer.
+  fingerprint: 0029b90e3f0c
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.10.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode-live
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-02
+  contradicts: []
+  testability: mpd-dynamic
+  tests: []
+  disposition: agreed
+  rationale: 'IOP v4.3 4.10.2, third alternative ("it is recommended that the @timeShiftBuffer for short
+    trick mode segment Adaptation Sets is kept small"); the time shift buffer depth per Adaptation Set
+    is signalled as in Part 4 #availability-window (Note).'
+- id: P11-R014
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 202
+  anchor: trick-mode-live
+  clause: 4.2.4
+  heading: Trick Modes in Live Services
+  keywords:
+  - should
+  text: The content author should offer such Trick-Mode Adaptation Sets so that a client can switch from
+    those with longer Segment durations to those with shorter Segment durations.
+  fingerprint: 36b8abd012f7
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.10.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode-live
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-02
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 4.10.2, third alternative ("should offer the trick mode Adaptation Sets such that
+    those with longer segment durations can switch to those with shorter duration").
+- id: P11-R015
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 204
+  anchor: trick-mode-live
+  clause: 4.2.4
+  heading: Trick Modes in Live Services
+  keywords:
+  - should
+  text: A client that accesses a Trick-Mode Adaptation Set of a live service should minimize the number
+    of requests to the network, for example by fetching the Segments with the longer Segment duration.
+  fingerprint: 1f61ad247b0b
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 4.10.3
+  check_basis: guideline text compared
+  classification: migrated
+  topic: trick-mode-live
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-02
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 4.10.3 (client should minimize requests, fetch Segments with longer duration).
+- id: P11-R016
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 208
+  anchor: trick-mode-live-to-vod
+  clause: 4.2.5
+  heading: Trick Modes after Conversion to On-Demand
+  keywords:
+  - should
+  text: If a live service is converted to an on-demand service ([Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod)),
+    trick-mode Representations that are repackaged for the on-demand service should be offered with one
+    Segment per Period and indexed addressing ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing)).
+  fingerprint: a9f1d2b4b8b8
+  source:
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: A/FR-01
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
+  classification: migrated
+  topic: trick-mode-live
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), to be confirmed by the
+    editor'
+  depends_on:
+  - D-P11-02
+  - part02
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: editor-resolved
+  rationale: 'Original source v43#4.10.4. Editor-resolved (direction A; campaign 12, FR-01): the scope
+    to repackaged trick-mode Representations is an editor decision. IOP v4.3 4.10.4 ("single Indexed Media
+    Segment per Period"), expressed with the Part 2 term indexed addressing; Part 2 permits different
+    addressing modes per Adaptation Set (Note). Campaign 12 (FR-01): scoped to trick-mode Representations
+    that are repackaged for the on-demand service; a trick-mode Representation whose live Segments are
+    reused keeps the live addressing (Part 4 P4-R230).'
+  history:
+  - change: 'Campaign 12: FR-01, scoped to repackaged trick-mode Representations'
+    previous_text: If a live service is converted to an on-demand service ([Part 4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod)),
+      its Trick-Mode Adaptation Sets should be offered with one Segment per Period and indexed addressing
+      ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing)).
+    previous_fingerprint: 9ad9b1038cae
+- id: P11-R017
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 270
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - may
+  text: Thumbnails may be offered in an Adaptation Set with @contentType set to image whose Segments are
+    Thumbnail Tiles.
+  fingerprint: 3f14a4616476
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-04
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 6.2.6 ("Adaptation Sets with the new @contentType=image may be used"); permission,
+    no check.
+- id: P11-R018
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 272
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - may
+  text: Different spatial resolutions of the thumbnails may be offered as different Representations of
+    one [=Thumbnail Tile Adaptation Set=].
+  fingerprint: 4765c4b28570
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-04
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 6.2.6 ("different spatial resolutions can be collected into one Adaptation Set");
+    permission, no check.
+- id: P11-R019
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 274
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - shall
+  text: Each Representation of a Thumbnail Tile Adaptation Set shall carry an EssentialProperty descriptor
+    with @schemeIdUri set to http://dashif.org/guidelines/thumbnail_tile.
+  fingerprint: 06a17a86dceb
+  source:
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: c10-B/D-P11-05
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
+  classification: restriction
+  topic: thumbnail
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
+  depends_on:
+  - D-P11-05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P11_THUMBNAIL_DESCRIPTOR_MISSING
+  disposition: editor-resolved
+  rationale: 'Original source v43#6.2.6, where the descriptor carries the grid dimensions and the example
+    places it on the Representation. Editor-resolved (D-P11-05): the descriptor identifies the Thumbnail
+    Tile Adaptation Set and is required (shall) on each Representation, as in the v4.3 example and as
+    the DASH-IF Conformance Software (Schematron), dashcheck (MPD-THUMBNAIL) and dash.js read it; a descriptor
+    on the Adaptation Set only fails the Schematron @bandwidth assertion. Validator error when a Representation
+    lacks it; warning for an image Adaptation Set without it.'
+  history:
+  - change: 'D-P11-05: descriptor required on each Representation (implementation evidence: Conformance
+      Software, dashcheck, dash.js)'
+    previous_text: A Thumbnail Tile Adaptation Set shall carry an EssentialProperty descriptor with @schemeIdUri
+      set to http://dashif.org/guidelines/thumbnail_tile, on the Adaptation Set or on each of its Representations.
+    previous_fingerprint: 2ea157301628
+- id: P11-R020
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 276
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - shall
+  text: The @value of this descriptor shall give the number of tiles horizontally and vertically as two
+    positive integers separated by the character x (for example 10x1); the two values are called *htiles*
+    and *vtiles*.
+  fingerprint: 1d897e666261
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P11_THUMBNAIL_TILE_VALUE_INVALID
+  disposition: agreed
+  rationale: 'IOP v4.3 6.2.6 (value "htiles x vtiles" as unsigned integers separated by ''x''). Positive
+    integers: a zero count defines no tile; recorded in D-P11-05. Validator error for another form.'
+- id: P11-R021
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 278
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - shall
+  - shall
+  text: Each Thumbnail Tile shall be one JPEG [JPEG] or PNG [PNG] image, and the @mimeType of the Adaptation
+    Set or of its Representations shall be image/jpeg or image/png accordingly.
+  fingerprint: dd0ee0d737ab
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P11_THUMBNAIL_MIME_TYPE
+  disposition: agreed
+  rationale: IOP v4.3 6.2.6 ("combined into one jpeg or png image", example mimeType image/jpeg). The
+    MPD part (@mimeType image/jpeg or image/png) is checked; the image format needs the Segments.
+- id: P11-R022
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 280
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - shall
+  - shall not
+  text: The Thumbnail Tiles shall be addressed with a SegmentTemplate that uses the $Number$ template
+    variable and @duration, that is simple addressing with $Number$ ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing));
+    a SegmentTimeline and the $Time$ template variable shall not be used.
+  fingerprint: 6c3c1314bc93
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-04
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P11_THUMBNAIL_ADDRESSING
+  disposition: agreed
+  rationale: IOP v4.3 6.2.6 ("only SegmentTemplate with $Number$ is used"), expressed as Part 2 simple
+    addressing with $Number$; SegmentTimeline and $Time$ excluded as in v4.3. Validator error.
+- id: P11-R023
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 282
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - shall not
+  text: SegmentTemplate@initialization and the Initialization element shall not be present in a Thumbnail
+    Tile Adaptation Set.
+  fingerprint: 2a515b32b72b
+  source:
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: A/D-P11-05
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
+  classification: new-proposal
+  topic: thumbnail
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
+  depends_on:
+  - D-P11-05
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P11_THUMBNAIL_INITIALIZATION_PRESENT
+  disposition: editor-resolved
+  rationale: 'Editor-resolved (direction A; D-P11-05): Part 2 #cmaf-exceptions item 4 delegates the remaining
+    constraints of image Segments to Part 11. A tile is a self-contained image; the IOP v4.3 example has
+    no @initialization and dash.js requests no Initialization Segment for thumbnails. Validator error.'
+- id: P11-R024
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 289
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - shall
+  text: '@width and @height shall be present and give the spatial resolution of the complete tile;'
+  fingerprint: aaf0cbb80aea
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-05
+  contradicts: []
+  testability: mpd
+  tests:
+  - P11_THUMBNAIL_SIZE_MISSING
+  disposition: agreed
+  rationale: IOP v4.3 6.2.6 ("@width and @height expresses the spatial resolution of the tile"; the list
+    is introduced with "shall be used"). Validator error when either is missing.
+- id: P11-R025
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 290
+  anchor: thumbnail-tile-signalling
+  clause: 4.3.2
+  heading: Thumbnail Tile Adaptation Sets
+  keywords:
+  - shall
+  text: '@bandwidth shall be the largest tile size in bits divided by *tduration* in seconds.'
+  fingerprint: '121454918615'
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-05
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 6.2.6 (@bandwidth = maximum tile size in bits divided by the tile duration). Needs
+    the Segments.
+- id: P11-R026
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 313
+  anchor: thumbnail-timing
+  clause: 4.3.3
+  heading: Tile and Thumbnail Timing
+  keywords:
+  - shall
+  text: 'The time span of each Thumbnail Tile on the MPD timeline shall be that of the Media Segment with
+    the same number under simple addressing as specified in [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#simple-addressing):
+    the tile numbered SegmentTemplate@startNumber starts at the Period start plus @eptDelta (if present),
+    and each following tile starts *tduration* later.'
+  fingerprint: 8aae6d90ab0d
+  source:
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: A/D-P11-04
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
+  classification: restriction
+  topic: thumbnail
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
+  depends_on:
+  - D-P11-04
+  - part02
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: editor-resolved
+  rationale: 'Original source v43#6.2.6, whose formula (tnumber - 1) x tduration - pto ignores @startNumber
+    and subtracts the presentation time offset. Editor-resolved (direction A, Part 2 is the common technical
+    reference; Part 2 #cmaf-exceptions item 4): the tile time span is that of the Segment with the same
+    number under Part 2 simple addressing, which also dash.js applies. Agrees with v4.3 for @startNumber
+    1 and no @presentationTimeOffset. Not checked by the MPD validator (definition).'
+- id: P11-R027
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 317
+  anchor: thumbnail-timing
+  clause: 4.3.3
+  heading: Tile and Thumbnail Timing
+  keywords:
+  - shall
+  text: The thumbnails of a tile shall be ordered from left to right, row by row, starting with the top
+    row.
+  fingerprint: 119f66317325
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 6.2.6 ("Thumbnail ordering is from left to right, row by row, starting from the
+    top row"); "shall" because it defines the layout. Needs the image.
+- id: P11-R028
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 326
+  anchor: thumbnail-timing
+  clause: 4.3.3
+  heading: Tile and Thumbnail Timing
+  keywords:
+  - may
+  - may
+  text: The last tile of a Period may contain thumbnails for times after the end of the Period; the content
+    provider may fill such thumbnails with any padding pixels, for example black thumbnails.
+  fingerprint: a476cbe862e9
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 6.2.6
+  check_basis: guideline text compared
+  classification: migrated
+  topic: thumbnail
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P11-04
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: agreed
+  rationale: IOP v4.3 6.2.6 (the last tile may have thumbnails outside the time interval; any padding
+    pixel, e.g. black). Permissions.
+- id: P11-R029
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 433
+  anchor: mpd-patch
+  clause: 4.5.2
+  heading: MPD Patch
+  keywords:
+  - shall
+  text: A service that offers MPD Patch documents shall also offer the complete MPD as specified in [Part
+    4](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-mpd-updates), so that clients
+    that do not use the patch documents can play the service.
+  fingerprint: a7de840e2060
+  source:
+    id: open
+    document: Interim rule for an open question (Part 11 open-issues)
+    locator: OQ-15/D-P11-08
+  check_basis: open question; see the Issue in the clause
+  classification: new-proposal
+  topic: by-reference
+  agreement: open
+  depends_on:
+  - D-P11-08
+  - OQ-15
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: open
+  rationale: 'Interim rule of OQ-15, stated as a Note in Part 4 #live-mpd-updates ("services that use
+    MPD Patch also provide the complete MPD"). Open: whether IOP v5 profiles MPD Patch (Issue in #mpd-patch).
+    Not checked: whether the complete MPD is offered is not visible in one MPD.'
+- id: P11-R030
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 451
+  anchor: cmcd
+  clause: 4.5.3
+  heading: Common Media Client Data
+  keywords:
+  - shall
+  text: A client that sends Common Media Client Data shall format and transmit it as specified in CTA-5004
+    [CTA5004].
+  fingerprint: 434fedb802e2
+  source:
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: c10-B/D-P11-09
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
+  classification: reference
+  topic: by-reference
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
+  depends_on:
+  - D-P11-09
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: editor-resolved
+  rationale: 'Editor-resolved (campaign 10 instruction B; D-P11-09): CMCD is specified by reference to
+    CTA-5004, without restating it. Edition of CTA-5004 to cite: verification task. Client behaviour.'
+- id: P11-R031
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 466
+  anchor: content-steering
+  clause: 4.5.4
+  heading: Content Steering
+  keywords:
+  - shall
+  text: A Media Presentation that uses Content Steering shall signal it as specified in clause 5.2 of
+    ETSI TS 103 998 [DASHIF-STEERING].
+  fingerprint: e490e2835866
+  source:
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: c10-B/D-P11-10
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
+  classification: reference
+  topic: by-reference
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
+  depends_on:
+  - D-P11-10
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: editor-resolved
+  rationale: 'Editor-resolved (campaign 10 instruction B; D-P11-10): Content Steering by reference to
+    ETSI TS 103 998 V1.1.1 clause 5.2 (text compared). The elements are in the 2026 MPD schema only. Checks
+    proposed to Part 12 (experimental); no local check.'
+- id: P11-R032
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 468
+  anchor: content-steering
+  clause: 4.5.4
+  heading: Content Steering
+  keywords:
+  - shall
+  text: A client that supports Content Steering shall follow the client procedures of clause 7 of ETSI
+    TS 103 998 [DASHIF-STEERING].
+  fingerprint: e8b1b42a04a3
+  source:
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: c10-B/D-P11-10
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
+  classification: reference
+  topic: by-reference
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
+  depends_on:
+  - D-P11-10
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: editor-resolved
+  rationale: 'Editor-resolved (campaign 10 instruction B; D-P11-10): client behaviour by reference to
+    ETSI TS 103 998 V1.1.1 clause 7 (text compared).'
+- id: P11-R033
+  file: specs/part11-additional-technologies/11-additional-technologies.inc.md
+  line: 486
+  anchor: url-parameters
+  clause: 4.5.5
+  heading: URL Query and Header Parameters
+  keywords:
+  - should
+  text: An MPD that instructs clients to add query or header parameters to their requests should use the
+    mechanisms of ISO/IEC 23009-1 for the flexible insertion of URL parameters.
+  fingerprint: 0a3d8d15e956
+  source:
+    id: ed
+    document: 'IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the
+      common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative
+      external specifications instead of restating them); locator: direction / Part 11 decision item'
+    locator: c10-B/D-P11-11
+  check_basis: editor direction applied; see docs/editor-candidate/part11-resolution-log.md
+  classification: reference
+  topic: by-reference
+  agreement: 'editor-resolved: Part 11 editor''s candidate decision (D-P11-nn), confirmed by the editor
+    (campaign 11 recommendation 2.1; Campaign 12 block B1)'
+  depends_on:
+  - D-P11-11
+  - '#30'
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editor-resolved
+  rationale: 'Editor-resolved (campaign 10 instruction B; D-P11-11; resolves OQ-17 for query and token
+    mechanisms and Part 1 E-P1-5): URL query and header parameters by reference to the flexible insertion
+    of URL parameters of ISO/IEC 23009-1 (annex number unchecked); "should" because other request parameters
+    (URL signing, application APIs) need no MPD signalling.'

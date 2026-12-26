@@ -2,6 +2,8 @@
 
 Status on 2026-12-21: step 0 is done. Step 1 is prepared but not in effect, because the old workflows are still on `main`; see [safety.md](safety.md). Steps 2 and 2b are in progress on branches.
 
+Status on 2026-12-25 (campaign 10, branch `campaign10/publication`, not on `main`): all 13 documents build with the template (`template: true` for every entry of `parts.yaml`); their PDFs print at full size; the text in the documents is unchanged from 04e76b2 (only link targets and the cover). Step 4 has a tool: `release_dry_run.py` rehearses a release including its rollback point, and `build.yml` runs it on every pull request. The Timing Model forwarding is prepared (architecture.md, "Redirects"), not in effect.
+
 Goal: replace the temporary preview at `https://dashif.org/IOPv5/` with the permanent site described in [architecture.md](architecture.md).
 
 Each step ends with a decision. Steps 1 to 4 do not change the public site.
@@ -13,7 +15,7 @@ Each step ends with a decision. Steps 1 to 4 do not change the public site.
 | 2. Roll out the template | Two or three parts per pull request; set versions and addresses | All 13 documents use the template, and the text check shows only clause numbers changed | Editors |
 | 2b. Reconcile | Work through the [reconciliation matrix](reconciliation-matrix.md). Can run in parallel with the other steps | A part is shown as an edition of its published version only after its check | Part editors |
 | 3. Collect published versions | Copy the published PDFs to GitHub Releases, with checksums | Every published version has a permanent address | Approval by DASH-IF |
-| 4. Rehearse | Build the complete site with `assemble_site.py` and check every old and new address in it. A first local run passed on 2026-12-21 | No broken link | Editors |
+| 4. Rehearse | Build the complete site with `assemble_site.py` and check every old and new address in it; rehearse the release with `release_dry_run.py` and the documents that will be approved. Local runs passed on 2026-12-21 and 2026-12-25 | No broken link; the rehearsal passes for the approved documents | Editors |
 | 5. Switch over | Save a copy of the current site, then deploy | The address list passes on the live site | Publication approval |
 | 6. Clean up | Update links on the DASH-IF website and add its redirects | Website links go to `/IOPv5/part-N/` | Website maintainers |
 

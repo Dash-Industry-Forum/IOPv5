@@ -1,25 +1,61 @@
-# Catalogue of the IOP v5 document set. Used by the publication template for the
-# cover pages, the navigation between parts and the landing page.
+# Catalogue of the IOP v5 document set. It drives the cover pages, the navigation between parts,
+# the landing page and the version archive of each part (docs/publication/architecture.md).
 #
-# Version and editors of a draft are read from the part's .bs file, not repeated here.
-# "published" lists what https://dashif.org/guidelines/iop-v5/ showed on 2026-12-21.
-# sha256 is the checksum of the PDF; fetch_published.py checks it.
-# "earlier" lists older published versions, newest first. They keep their address.
-# status: see docs/publication/architecture.md, "Status and version".
-# numbering: clause = tables and figures are numbered by clause, as in the published version (Table 6-1).
-# template: true = built with the new template when build_all.py runs with --template.
+# Editor decision of 2026-12-25 (settles P-01, and P-02 as far as independent versioning goes):
+#   - the permanent base address is https://dashif.org/IOPv5/ (site, below);
+#   - each part is versioned on its own: published versions 5.x.y, development candidates
+#     5.x.y-draft.N (architecture.md, "Status and version").
+#
+# Per document:
+#   status     see architecture.md, "Status and version".
+#   version    optional: the version of this build, for example 5.1.1-draft.1 for an errata candidate.
+#              Without it, a part whose .bs Revision is 0.N is the development candidate 5.0.0-draft.N
+#              (it has never been published), and any other Revision is used as written.
+#   published  the latest published version; earlier: older published versions, newest first.
+#              Together they are the version catalogue: each one keeps its address /IOPv5/part-N/<version>/
+#              for good. "published" lists what https://dashif.org/guidelines/iop-v5/ showed on 2026-12-21.
+#              sha256 is the checksum of the PDF; fetch_published.py checks it.
+#              ipr: the address of the IPR policy as printed in that PDF; designation: the designation
+#              printed on its cover (none on Part 8 5.1.0 and Part 10 5.0.0). Both are copied from the PDFs,
+#              see "legal" below.
+#              series, title: the series name and the title printed on the cover of that PDF. A web edition
+#              of the version and its version page show them (editor decision D1, 2026-12-25): the series
+#              of IOP v5 is "DASH-IF Interoperability Guidelines, Version 5" (IOPv5, "series" below), but a
+#              reproduction of a published edition keeps its historical series name and title. A version
+#              published from now on names the series of its PDF too, normally the series name above.
+#              date: the publication date. Part 6 5.1.0: 2025-12-08, as its own change history says
+#              (editor decision Q8.4, 2026-12-25; the PDF file was made on 2025-12-09).
+#   numbering  clause = tables and figures are numbered by clause, as in the published version (Table 6-1).
+#   template   true = built with the new template when build_all.py runs with --template.
 
+# Series name (editor decision D1, 2026-12-25), abbreviated IOPv5. Published editions keep the series
+# name printed in their PDF ("series" of each version entry).
 series: DASH-IF Interoperability Guidelines, Version 5
 short: DASH-IF IOP
 repository: https://github.com/Dash-Industry-Forum/IOPv5
+# The page about IOP v5 on the DASH-IF website. It is not part of this site and links to it.
 website: https://dashif.org/guidelines/iop-v5/
+# Permanent base address of the site (editor decision 2026-12-25, P-01). Used for the canonical
+# address of each page, for links between the parts in the PDFs and for the version archive.
+site: https://dashif.org/IOPv5/
+
+# Legal notices. Two questions are open with DASH-IF (P-06, P-07), so both variants are supported.
+# The default is the wording of the published PDFs.
+#   ipr_address   published:  a web edition of a published version prints the IPR policy address of
+#                             that PDF (its "ipr" value); other documents print the address in
+#                             specs/_boilerplate/ipr.inc.md.
+#                 harmonised: every document prints the address in specs/_boilerplate/ipr.inc.md.
+#   cover_notice  published:  a web edition of a published version reproduces the designation and the
+#                             notice of its PDF (specs/_boilerplate/cover-notice.html); others show none.
+#                 none:       no document shows them.
+legal: {ipr_address: published, cover_notice: published}
 
 parts:
   # Maintenance candidate 5.0.1-draft.3 of the published 5.0.0 (branch maintenance/part01-5.0.1-candidate). Status and
   # Revision mark the build as a draft on the cover and on every page; the published 5.0.0 entry is unchanged.
   - {number: 1, folder: part01-overview, title: "Overview, Architecture and Interfaces", status: Working Draft, template: true,
      summary: "Reference architecture, interfaces, registries, and how the parts fit together.",
-     published: {version: 5.0.0, date: 2022-06-23, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part1-v5.0.0.pdf", sha256: 624e4b8c2fbf20096ba152aeca52062440e24d3a19ddd5e597c4dada2cca3bc4}}
+     published: {version: 5.0.0, date: 2022-06-23, series: "DASH-IF Interoperability Points;", title: "Overview, Architecture and Interfaces", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part1-v5.0.0.pdf", sha256: 624e4b8c2fbf20096ba152aeca52062440e24d3a19ddd5e597c4dada2cca3bc4, ipr: "http://dashif.org/", designation: TECHNICAL SPECIFICATION}}
   - {number: 2, folder: part02-core-cmaf, title: "Core Principles and CMAF Mapping", status: Working Draft, template: true,
      summary: "The DASH data and timing model, and how CMAF structures map to DASH."}
   - {number: 3, folder: part03-on-demand, title: "On-Demand Services", status: Working Draft, template: true,
@@ -29,27 +65,27 @@ parts:
      related: {label: "Low-Latency Modes for DASH (pre-published)", url: "https://dash-industry-forum.github.io/docs/CR-Low-Latency-Live-r8.pdf"}}
   - {number: 5, folder: part05-ad-insertion, title: "Ad Insertion and Content Replacement", status: Unconfirmed Web Edition, template: true,
      summary: "Server-side and server-guided ad insertion for CMAF content delivered with DASH.",
-     published: {version: 5.0.0, date: 2021-11-29, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part5-v5.0.0.pdf", sha256: 9b121f10b4e2ccb5898cd218f693f33d2cfe144f325a2cb89d2418799d7cd7fa}}
+     published: {version: 5.0.0, date: 2021-11-29, series: "DASH-IF Interoperability Points;", title: "Ad Insertion in DASH", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part5-v5.0.0.pdf", sha256: 9b121f10b4e2ccb5898cd218f693f33d2cfe144f325a2cb89d2418799d7cd7fa, ipr: "http://dashif.org/", designation: TECHNICAL SPECIFICATION}}
   - {number: 6, folder: part06-content-protection, title: "Content Protection and Security", status: Unconfirmed Web Edition, template: true,
      summary: "Common encryption, key rotation, enhanced clear key and the content protection schema.",
-     published: {version: 5.1.0, date: 2025-12-09, url: "https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf", sha256: a2dd9f0280c926981d21018c52374459da4b2a47aac82b59446930dcd685ba38},
-     earlier: [{version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part6-v5.0.0.pdf", sha256: b2b3e95963474329e279412632ee30a8ace1e45827f22fc0e1bd0abcd922a2ca}]}
+     published: {version: 5.1.0, date: 2025-12-08, series: "DASH-IF Interoperability Points;", title: "Content Protection", url: "https://github.com/user-attachments/files/24056674/DASH-IF-IOPv5.1.0-Part6.pdf", sha256: a2dd9f0280c926981d21018c52374459da4b2a47aac82b59446930dcd685ba38, ipr: "https://www.dashif.org/", designation: TECHNICAL SPECIFICATION},
+     earlier: [{version: 5.0.0, date: 2022-01-04, series: "DASH-IF Interoperability Points;", title: "Content Protection", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part6-v5.0.0.pdf", sha256: b2b3e95963474329e279412632ee30a8ace1e45827f22fc0e1bd0abcd922a2ca, ipr: "https://www.dashif.org/", designation: TECHNICAL SPECIFICATION}]}
   - {number: 7, folder: part07-video, title: "Video", status: Unconfirmed Web Edition, template: true,
      summary: "CMAF media profiles and DASH signalling for video.",
-     published: {version: 5.1.0, date: 2026-11-24, url: "https://github.com/user-attachments/files/35342815/DASH-IF-IOP-Part-7-v5.1.0-Video.pdf", sha256: 196c6fd6edaac7567b95d576159ef058da5009541374e17f19fd0c82039fd66f},
-     earlier: [{version: 5.0.0, date: 2022-05-31, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part7-v5.0.0.pdf", sha256: 4357a81bea5c54b07b076f72e5e6953a91307bb80ffff48851c4e84aeacc0524}]}
+     published: {version: 5.1.0, date: 2026-11-24, series: "DASH-IF Interoperability Points;", title: "Video", url: "https://github.com/user-attachments/files/35342815/DASH-IF-IOP-Part-7-v5.1.0-Video.pdf", sha256: 196c6fd6edaac7567b95d576159ef058da5009541374e17f19fd0c82039fd66f, ipr: "http://dashif.org/", designation: TECHNICAL SPECIFICATION},
+     earlier: [{version: 5.0.0, date: 2022-05-31, series: "DASH-IF Interoperability Points;", title: "Video", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part7-v5.0.0.pdf", sha256: 4357a81bea5c54b07b076f72e5e6953a91307bb80ffff48851c4e84aeacc0524, ipr: "http://dashif.org/", designation: TECHNICAL SPECIFICATION}]}
   - {number: 8, folder: part08-audio, title: "Audio", status: Unconfirmed Web Edition, template: true, numbering: clause,
      summary: "Audio coding profiles, packaging and MPD parameters.",
-     published: {version: 5.1.0, date: 2024-03-12, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.1.0.pdf", sha256: 051dc189aa826b0656b383e0601e30ab12a9e99143857b2fb531c373d7a52e19},
-     earlier: [{version: 5.0.0, date: 2022-01-03, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.0.0.pdf", sha256: 4e4460a6ee40d567b5a3576e6a18670eb618861ae5280cf35ad0796a66759323}]}
+     published: {version: 5.1.0, date: 2024-03-12, series: "DASH-IF Interoperability Points;", title: "Audio", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.1.0.pdf", sha256: 051dc189aa826b0656b383e0601e30ab12a9e99143857b2fb531c373d7a52e19, ipr: "http://dashif.org/"},
+     earlier: [{version: 5.0.0, date: 2022-01-03, series: "DASH-IF Interoperability Points;", title: "Audio", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part8-v5.0.0.pdf", sha256: 4e4460a6ee40d567b5a3576e6a18670eb618861ae5280cf35ad0796a66759323, ipr: "http://dashif.org/", designation: TECHNICAL SPECIFICATION}]}
   - {number: 9, folder: part09-text, title: "Text", status: Unconfirmed Web Edition, template: true,
      summary: "Subtitles and captions.",
-     published: {version: 5.0.0, date: 2022-01-04, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part9-v5.0.0.pdf", sha256: 038d25eefdf6a2988d1308d80c9f711e7ed09c8eb060df588638641ced0237ba}}
+     published: {version: 5.0.0, date: 2022-01-04, series: "DASH-IF Interoperability Points;", title: "Text", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part9-v5.0.0.pdf", sha256: 038d25eefdf6a2988d1308d80c9f711e7ed09c8eb060df588638641ced0237ba, ipr: "http://dashif.org/", designation: TECHNICAL SPECIFICATION}}
   - {number: 10, folder: part10-events, title: "Events and Timed Metadata", status: Unconfirmed Web Edition, template: true, numbering: clause,
      summary: "MPD events, inband events and timed metadata tracks.",
-     published: {version: 5.0.0, date: 2023-01-26, url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part10-v5.0.0.pdf", sha256: b3b2f7d90b0cfe2f3ea4473b5de9c7fbcf0f8b4b3d9bc6eaef9622935a7fd873}}
+     published: {version: 5.0.0, date: 2023-01-26, series: "DASH-IF Interoperability Points;", title: "Events and Timed Metadata", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part10-v5.0.0.pdf", sha256: b3b2f7d90b0cfe2f3ea4473b5de9c7fbcf0f8b4b3d9bc6eaef9622935a7fd873, ipr: "http://dashif.org/"}}
   - {number: 11, folder: part11-additional-technologies, title: "Additional Functionalities", status: Working Draft, template: true,
-     summary: "Thumbnails, query and token mechanisms, metadata tracks."}
+     summary: "Trick modes and thumbnails; MPD Patch, CMCD, Content Steering, URL parameters and MPD anchors by reference."}
   - {number: 12, folder: part12-conformance-reference-tools, title: "Conformance and Reference Tools", status: Working Draft, template: true,
      summary: "Conformance software, the dash.js reference client, live simulator and test assets."}
 

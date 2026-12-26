@@ -53,7 +53,7 @@ examples:
       - service-description-latency
       - cmaf-chunked-delivery
       - availability-time-offset
-      - segmenttimeline-time
+      - explicit-addressing
     mpd: https://livesim2.dashif.org/livesim2/segtimeline_1/chunkdur_0.5/ato_7/ltgt_4000/testpic_2s/Manifest.mpd
     dashjs: https://reference.dashif.org/dash.js/latest/samples/dash-if-reference-player/index.html?stream=https%3A%2F%2Flivesim2.dashif.org%2Flivesim2%2Fsegtimeline_1%2Fchunkdur_0.5%2Fato_7%2Fltgt_4000%2Ftestpic_2s%2FManifest.mpd&autoLoad=true&autoplay=true&muted=true
     expected: Dynamic MPD uses SegmentTimeline and loads in dash.js.

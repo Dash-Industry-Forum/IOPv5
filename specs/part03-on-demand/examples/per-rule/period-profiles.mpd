@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mixed on-demand content signalled as IOP v4.3 clause 3.10.4 reads (Period@profiles, identifier spelling dash-if-mixed-ondemand). Invalid against the MPD schema on purpose; the Adaptation Sets carry no @profiles, so P3-R028 fails as well (D-P3-02). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011,http://dashif.org/guidelines/dash-if-mixed-ondemand" mediaPresentationDuration="PT40S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S" duration="PT20S" profiles="urn:mpeg:dash:profile:isoff-live:2011">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/>
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1"/>
+    </AdaptationSet>
+  </Period>
+  <Period id="p1" start="PT20S" duration="PT20S" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1">
+        <BaseURL>video-800k.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="842-1645"><Initialization range="0-841"/></SegmentBase>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

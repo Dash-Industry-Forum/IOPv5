@@ -3,9 +3,26 @@
   --iop-blue: #0b57d0; --iop-deep: #0a2f6b; --iop-ink: #1b1f24; --iop-muted: #57606a; --iop-line: #d0d7de; --iop-wash: #f6f8fa;
   --iop-draft: #b45309; --iop-review: #1d4ed8; --iop-published: #15803d;
   --iop-toc: 17rem;
+  /* Typography: one font stack for screen and print (template.FONT; the home page and the version
+     pages use the same). Sizes of headings, tables and code are set here for both media. */
+  --iop-font: Arial, Helvetica, "Liberation Sans", sans-serif;
+  --iop-mono: Consolas, "Liberation Mono", Menlo, monospace;
   scroll-padding-top: 4rem;
 }
-body { color: var(--iop-ink); }
+body { color: var(--iop-ink); font-family: var(--iop-font); }
+main h2 { font-size: 1.5em; } main h3 { font-size: 1.25em; } main h4 { font-size: 1.1em; } main :is(h5, h6) { font-size: 1em; }
+main :is(h2, h3, h4, h5, h6) { font-family: var(--iop-font); font-weight: bold; line-height: 1.25; }
+code, pre, samp, kbd { font-family: var(--iop-mono); }
+:not(pre) > code { font-size: .92em; }
+main table.data { font-size: .95em; }
+
+/* Not a DASH-IF publication: drafts, errata candidates, unconfirmed web editions (template.BANNER) */
+.iop-banner { margin: 0; padding: .45em 1em; font-size: .9rem; text-align: center; color: #fff; background: #9a3412; }
+.iop-banner a { color: #fff; text-decoration: underline; font-weight: 600; }   /* links in the banner (for example the latest version) on the dark background */
+.iop-mark { font-weight: bold; color: #9a3412; text-transform: uppercase; letter-spacing: .02em; }
+.iop-legal { margin: 0 0 2em; font-size: .9em; color: var(--iop-muted); }
+.iop-legal p { margin: 0 0 .75em; }
+.iop-panel .iop-designation { margin-top: .6em; font-size: .85em; font-weight: bold; letter-spacing: .08em; }
 .draft { --iop-state: var(--iop-draft); --iop-tint: #fff7e6; }
 .review { --iop-state: var(--iop-review); --iop-tint: #eaf1ff; }
 .published { --iop-state: var(--iop-published); --iop-tint: #e9f7ee; }
@@ -24,6 +41,14 @@ body { color: var(--iop-ink); }
 .iop-nav .end { margin-left: auto; display: flex; align-items: center; gap: 1.1em; }
 .iop-pill { padding: .15em .6em; font-weight: 600; font-size: .85em; white-space: nowrap; color: #fff; background: var(--iop-state); }
 @media (max-width: 40em) { .iop-nav .step { display: none; } }
+/* Phones: Bikeshed's fixed contents buttons (#toc-nav, bottom left) covered the start of the text lines
+   (campaign 11 visual review). They are hidden there; the bar above offers "Contents" instead, and the
+   contents list is inline at the top of the page. */
+.iop-nav .iop-contents { display: none; }
+@media screen and (max-width: 48em) {
+  #toc-nav { display: none !important; }
+  .iop-nav .iop-contents { display: inline; }
+}
 
 /* Cover */
 .iop-cover { margin: 1.25em 0 2em; }
@@ -92,6 +117,11 @@ body:not(.by-clause) main { counter-reset: iop-table; }  /* a reset here would k
 figcaption:not(.no-marker)::before { content: "Figure " counter(figure) ": " !important; }
 figure:not(.overlarge) img { max-width: 100%; height: auto; }
 .mermaid { text-align: center; }
+/* Sequence diagrams: Mermaid draws the lifelines past the bottom of the drawing, and the shared diagram
+   style lets drawings overflow, so the lines ran into the caption (Part 4, campaign 11 visual review).
+   A sequence diagram has no labels outside its box, so it is clipped to it (more specific than the shared
+   rule figure.diagram .mermaid svg, which comes later in the page). */
+figure.diagram .mermaid svg[aria-roledescription="sequence"] { overflow: hidden !important; }
 main table > caption { font-style: normal !important; font-size: .95em; caption-side: top; text-align: left; font-weight: 600; color: var(--iop-ink); margin-bottom: .5em; counter-increment: iop-table; }
 main table > caption::before { content: "Table " counter(iop-table) ": "; }
 /* Parts with "numbering: clause" in parts.yaml: Table 6-1, Figure 6-1 */
@@ -115,7 +145,10 @@ main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid
   @page { size: A4; margin: 24mm 20mm 20mm; @bottom-center { content: counter(page); font: 9pt Arial, sans-serif; } }
   @page :first { margin: 0; }
   html { font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; font-family: Arial, Helvetica, sans-serif; line-height: 1.42; }
+  body { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; font-family: var(--iop-font); line-height: 1.42; }
+  main h2 { font-size: 14pt; } main h3 { font-size: 12pt; } main h4 { font-size: 11pt; } main :is(h5, h6) { font-size: 10pt; }
+  .iop-banner { display: none; }   /* print: the cover says it, and the foot of every page (template.py) */
+  .iop-legal { margin: 0; padding: 40mm 0 0; font-size: 10pt; color: var(--iop-ink); break-after: page; }   /* page 2, as in the published PDFs */
   .iop-nav, .skip, #toc-nav, .self-link, #back-to-top, .dfn-panel, #toc button { display: none !important; }
 
   /* Cover page: logo, title panel, state, document data at the foot */
@@ -160,6 +193,15 @@ main table.data thead th { background: var(--iop-wash); border-bottom: 2px solid
   main .overlarge { display: block; overflow: visible; }
   main table.data { font-size: 8.5pt; line-height: 1.32; width: 100% !important; max-width: none !important; }
   main table.data :is(th, td) { padding: 1.1mm 1.7mm; overflow-wrap: break-word; }
+  /* A table wider than the page makes Chrome scale every page down (Part 13 was printed at 68 %,
+     Part 12 at 78 %, Part 7 at 88 %); make_pdf.py stops if that happens. Long URNs, identifiers and
+     links in code or link markup may break anywhere; words of plain text are not broken. Tables
+     with seven or more columns, and the heading or paragraph just before them, go on landscape pages. */
+  main table.data :is(th, td) * { overflow-wrap: anywhere; }
+  @page iop-wide { size: A4 landscape; }
+  /* Bikeshed's script wraps each table in div.overlarge */
+  main :is(table.data, .overlarge):has(> thead > tr > :nth-child(7), > table.data > thead > tr > :nth-child(7)),
+  main :is(h2, h3, h4, h5, p):has(+ table.data > thead > tr > :nth-child(7), + .overlarge > table.data > thead > tr > :nth-child(7)) { page: iop-wide; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8pt; line-height: 1.35; }
   main img, main svg { max-width: 100% !important; max-height: 165mm; height: auto; }
   .index { font-size: 8.5pt; }
