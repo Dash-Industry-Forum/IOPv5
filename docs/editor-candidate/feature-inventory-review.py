@@ -952,6 +952,16 @@ U('explicit-addressing', 'status', 'Decision 2.6 as qualified by the editor: Seg
 U('mpd-anchors', 'status', 'The Issue on #t= is now a note "ISO verification pending" (V-14).',
   incon='For a dynamic MPD with Period@start, the reference point of #t= and the handling of a time in a gap between Periods await ISO verification (V-14, note in P11#mpd-anchors; IOP v5 issue #77).')
 
+# --- Campaign 12 supplement, decision D3: Annexes Y and Z are not part of the published Part 1 5.0.0 ---------
+# The web edition of Part 1 reproduces 5.0.0 without them; they are kept in the next technical edition of Part 1
+# (development candidate). References to their anchors go to the published clause 7 or to the media parts.
+U('mpd-profiles', 'stale', 'Part 1 Annex Y (identifier types) is not part of the published 5.0.0 and left the web edition (decision D3); the DASH-IF identifiers are in P1#dash-if-identifiers.',
+  also_del=['P1#identifier-types-23009'], also_add=['P1#dash-if-identifiers'])
+U('mpd-descriptors', 'stale', 'Part 1 Annex Y (identifier types) is not part of the published 5.0.0 and left the web edition (decision D3); scheme identifiers are catalogued as P1#dash-if-identifiers describes.',
+  also_del=['P1#identifier-types-23009'], also_add=['P1#dash-if-identifiers'])
+U('mime-codecs', 'stale', 'The home was Part 1 Annex Y.2.2 (identifier types), which is not part of the published 5.0.0 and left the web edition (decision D3); the constraints are in the media parts, so the home is P7#content-requirements.',
+  owner='P7#content-requirements', also_del=['P7#content-requirements'])
+
 # Anchors whose requirements all belong to the feature (for requirement and check tracing).
 OWN_ALL = {
  'explicit-addressing': ['P2#explicit-addressing', 'P2#explicit-period-start'],

@@ -31,7 +31,7 @@ empty-adaptation-set,EmptyAdaptationSet,Periods and multi-Period content,exclude
 initialization-set,"InitializationSet, InitializationGroup, InitializationPresentation",Periods and multi-Period content,constrained,part,P5#ad-if2-content-preparation,,,published,P12-5-MPD-03,experimental 1,checked,,
 adaptation-set-structure,Adaptation Set as CMAF Switching Set (one media type per Adaptation Set),"Adaptation Sets, Representations and descriptors",constrained,part,P2#mapping-considerations,,P2-R030,agreed 1,P12-2-XV-05,agreed 1,checked,,
 content-component,Multiplexed Representations (ContentComponent),"Adaptation Sets, Representations and descriptors",excluded,part,P2#cmaf-exceptions,,P2-R036 P2-R205,"agreed 1, editor-resolved 1",P12-2-MPD-80 P12-2-XV-06,"agreed 1, editor-resolved 1",checked,,
-mime-codecs,@mimeType and @codecs,"Adaptation Sets, Representations and descriptors",constrained,part,P1#identifier-types-23009,,,published,P12-7-MPD-01 P12-8-MPD-04,experimental 2,checked,,
+mime-codecs,@mimeType and @codecs,"Adaptation Sets, Representations and descriptors",constrained,part,P7#content-requirements,,,published,P12-7-MPD-01 P12-8-MPD-04,experimental 2,checked,,
 lang,@lang,"Adaptation Sets, Representations and descriptors",constrained,part,P8#audio-constraints,,,published,P12-8-MPD-01 P12-9-MPD-01,experimental 2,checked,,
 content-type,@contentType,"Adaptation Sets, Representations and descriptors",constrained,part,P10#timed-metadata-signalling,,P11-R017,agreed 1,P12-9-MPD-01 P12-10-MPD-01 P12-11-MPD-05,"agreed 1, experimental 2",checked,,
 role,Role descriptor (urn:mpeg:dash:role:2011),"Adaptation Sets, Representations and descriptors",constrained,part,P7#content-requirements,,,published,P12-9-CLI-01 P12-9-MPD-01,experimental 2,checked,,

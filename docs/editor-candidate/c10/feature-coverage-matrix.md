@@ -48,13 +48,13 @@ Home part of the features assigned to a part, or the part with the IOP v5 pointe
 
 | Part | checked | specified | informative | by reference | not supported | future | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 3 | 0 | 0 | 0 | 0 | 4 |
+| 1 | 0 | 3 | 0 | 0 | 0 | 0 | 3 |
 | 2 | 59 | 0 | 1 | 1 | 0 | 0 | 61 |
 | 3 | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | 4 | 29 | 0 | 1 | 0 | 0 | 0 | 30 |
 | 5 | 8 | 1 | 0 | 0 | 0 | 0 | 9 |
 | 6 | 0 | 13 | 0 | 0 | 0 | 0 | 13 |
-| 7 | 5 | 4 | 0 | 0 | 0 | 0 | 9 |
+| 7 | 6 | 4 | 0 | 0 | 0 | 0 | 10 |
 | 8 | 10 | 2 | 0 | 0 | 0 | 0 | 12 |
 | 9 | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
 | 10 | 6 | 2 | 0 | 0 | 0 | 0 | 8 |
@@ -103,11 +103,11 @@ Home part of the features assigned to a part, or the part with the IOP v5 pointe
 | Kind | Meaning | Findings |
 |---|---|---:|
 | assignment | feature without an authoritative home assigned | 30 |
-| stale | record not updated after a change of the part | 5 |
+| stale | record not updated after a change of the part | 8 |
 | claim | record did not say what the source says | 27 |
 | status | support status inconsistent with the text | 29 |
 | resolved | open inconsistency resolved by the parts | 7 |
 | open | inconsistency or open question found in this review | 3 |
-| **all** | | 101 |
+| **all** | | 104 |
 
-Records with at least one finding: 88. The findings are listed in Part 13, clause "Consistency review of revision 0.4".
+Records with at least one finding: 90. The findings are listed in Part 13, clause "Consistency review of revision 0.4".
