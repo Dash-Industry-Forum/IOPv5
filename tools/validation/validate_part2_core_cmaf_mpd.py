@@ -21,6 +21,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Iterable
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import availability_offset as ao  # noqa: E402  (shared effective @availabilityTimeOffset, ED-12 supplement D5)
+
 # Finding code -> Part 2 requirement identifiers (read by tools/reconciliation/requirements_inventory.py).
 REQUIREMENTS = {
     "P2_PROFILES_MISSING": ("P2-R004",),
@@ -93,7 +96,10 @@ REQUIREMENTS = {
     "P2_AVAILABILITY_TIME_COMPLETE_TRUE": ("P2-R174",),
     "P2_AVAILABILITY_WINDOW_DIFFERS": ("P2-R169",),
     "P2_AVAILABILITY_REPRESENTATION_LEVEL": ("P2-R206",),
-    "P2_AVAILABILITY_TIME_OFFSET_MULTIPLE": ("P2-R171",),
+    # Code kept, rule changed (ED-12 supplement D5): an INFO observation that several offsets add; it checks no
+    # requirement (P2-R171, one offset per path, is retired).
+    "P2_AVAILABILITY_TIME_OFFSET_MULTIPLE": (),
+    "P2_AVAILABILITY_TIME_OFFSET_READING": ("P2-R217",),
     "P2_PRFT_LEVEL": ("P2-R175",),
     "P2_PRFT_MAPPING_DIFFERS": ("P2-R175", "P2-R176"),
     "P2_PRFT_TYPE_DUPLICATE": ("P2-R177",),
@@ -268,18 +274,8 @@ def low_latency_service(root: ET.Element) -> bool:
                for latency in children(sd, "Latency"))
 
 
-def ato_value(value: str | None) -> float | None:
-    """@availabilityTimeOffset as seconds (INF allowed); None if absent or not a number."""
-    if value is None:
-        return None
-    try:
-        return float("inf") if value.strip() == "INF" else float(value)
-    except ValueError:
-        return None
-
-
 def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
-    """Part 2 segment availability rules (editor direction D)."""
+    """Part 2 segment availability rules (editor direction D; ED-12 supplement D5, 2026-12-26)."""
     reported: set[tuple[int, str]] = set()
 
     def once(elem: ET.Element, key: str) -> bool:
@@ -302,76 +298,70 @@ def check_availability(root: ET.Element, is_dynamic: bool, add) -> None:
                 add("WARNING", "P2_AVAILABILITY_REPRESENTATION_LEVEL",
                     f"{label}: {local_name(elem.tag)}@{present[0]} should be given on the Adaptation Set level or above, "
                     "not on a Representation-level element.")
-        # at most one @availabilityTimeOffset on the segment information and BaseURL elements of one path
-        info = [e for e in elements if local_name(e.tag) != "BaseURL" and e.get("availabilityTimeOffset") is not None]
-        bases = [e for e in elements if local_name(e.tag) == "BaseURL" and e.get("availabilityTimeOffset") is not None]
-        base_levels = {id(level) for level in [root, period, adaptation_set, rep]
-                       for b in children(level, "BaseURL") if any(b is x for x in bases)}
-        if (len(info) > 1 or (info and bases) or len(base_levels) > 1) and once(rep, "ato-multiple"):
-            add("ERROR", "P2_AVAILABILITY_TIME_OFFSET_MULTIPLE",
-                f"{label}: @availabilityTimeOffset is given on more than one segment information or BaseURL "
-                "element that applies; give it on one element only.")
-        effective_info = ato_value(info[-1].get("availabilityTimeOffset")) if info else None
-        for elem in elements:
-            atc = elem.get("availabilityTimeComplete")
-            if atc is None:
-                continue
-            value = atc.strip()
-            if elem.get("availabilityTimeOffset") is None:
-                if once(elem, "atc"):
-                    add("ERROR", "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE",
-                        f"{label}: {local_name(elem.tag)}@availabilityTimeComplete='{atc}' is given on an element "
-                        "without @availabilityTimeOffset.")
-            elif value in ("false", "0"):
-                own = ato_value(elem.get("availabilityTimeOffset"))
-                effective = own if own is not None else effective_info
-                if (not effective or effective <= 0 or effective == float("inf")) and once(elem, "atc"):
-                    add("ERROR", "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE",
-                        f"{label}: @availabilityTimeComplete='false' requires an effective @availabilityTimeOffset "
-                        "greater than 0 and finite.")
-            elif value in ("true", "1") and once(elem, "atc-true"):
+            if elem.get("availabilityTimeComplete") is not None and elem.get("availabilityTimeOffset") is None \
+                    and once(elem, "atc"):
+                add("ERROR", "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE",
+                    f"{label}: {local_name(elem.tag)}@availabilityTimeComplete='{elem.get('availabilityTimeComplete')}' "
+                    "is given on an element without @availabilityTimeOffset.")
+            elif (elem.get("availabilityTimeComplete") or "").strip() in ("true", "1") and once(elem, "atc-true"):
                 add("WARNING", "P2_AVAILABILITY_TIME_COMPLETE_TRUE",
                     f"{label}: {local_name(elem.tag)}@availabilityTimeComplete='true' is the default and should not be "
                     "signalled.")
+        paths = ao.delivery_paths(root, period, adaptation_set, rep)
+        # ED-12 supplement D5: several applicable offsets are additive; an informative observation, no finding.
+        for path in paths:
+            if is_dynamic and len(path.contributions) > 1 and once(rep, "ato-additive"):
+                shown = " + ".join(f"{local_name(e.tag)} {ao.fmt(v)}" for e, v in path.contributions)
+                add("INFO", "P2_AVAILABILITY_TIME_OFFSET_MULTIPLE",
+                    f"{label}: several @availabilityTimeOffset values contribute on a delivery path; the effective "
+                    f"offset is their sum ({shown} = {ao.fmt(path.offset)} s).")
+        # P2-R173: false only with an effective offset greater than 0 and finite, on every path where it applies.
+        def bad(value: float) -> bool:
+            return not (0 < value < float("inf"))
+        failing = [p for p in paths if p.complete is False and bad(p.offset)]
+        if failing:
+            if all(all(bad(v) for v in p.candidates()) for p in failing):
+                if once(rep, "atc-false"):
+                    add("ERROR", "P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE",
+                        f"{label}: @availabilityTimeComplete='false' requires an effective @availabilityTimeOffset "
+                        f"greater than 0 and finite (effective {ao.fmt(failing[0].offset)} s).")
+            elif once(rep, "atc-false-reading"):
+                add("WARNING", "P2_AVAILABILITY_TIME_OFFSET_READING",
+                    f"{label}: @availabilityTimeComplete='false' with an effective @availabilityTimeOffset of "
+                    f"{ao.fmt(failing[0].offset)} s under the working reading of Part 2; other readings of the ISO "
+                    f"combination rule give {', '.join(ao.fmt(v) for v in sorted(failing[0].candidates()))} s "
+                    "(ISO verification pending, V-56).")
 
 
 def effective_availability(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
-                           rep: ET.Element) -> tuple[tuple[float, ...], str]:
-    """Effective (@availabilityTimeOffset per delivery path, @availabilityTimeComplete) of a Representation.
-
-    A delivery path chooses one BaseURL on each level that has BaseURL elements (Part 2
-    #availability-time-offset). The offset of a path is the value of the lowest segment information
-    element that gives it plus the values of the BaseURL elements of the path (under P2-R171 at most
-    one of them is present). The offsets of all paths are returned sorted. The completeness is the
-    value of the lowest element that gives it, 'true' by default."""
-    elements = applying_elements(root, period, adaptation_set, rep)
-    info = [e for e in elements if local_name(e.tag) != "BaseURL" and e.get("availabilityTimeOffset") is not None]
-    base_ato = (ato_value(info[-1].get("availabilityTimeOffset")) or 0.0) if info else 0.0
-    paths = [base_ato]
-    for level in (root, period, adaptation_set, rep):
-        bases = children(level, "BaseURL")
-        if bases:
-            paths = [p + (ato_value(b.get("availabilityTimeOffset")) or 0.0) for p in paths for b in bases]
-    ato = tuple(sorted(paths))
-    atc = "true"
-    for elem in elements:
-        if elem.get("availabilityTimeComplete") is not None:
-            value = elem.get("availabilityTimeComplete").strip()
-            atc = "false" if value in ("false", "0") else "true"
-    return ato, atc
+                           rep: ET.Element) -> list[ao.DeliveryPath]:
+    """Delivery paths of a Representation with their effective @availabilityTimeOffset and
+    @availabilityTimeComplete (shared computation, tools/validation/availability_offset.py)."""
+    return ao.delivery_paths(root, period, adaptation_set, rep)
 
 
 def check_availability_window(root: ET.Element, add) -> None:
     """P2-R169: for each delivery path, the same effective availability values for every Representation."""
     for p_idx, period in enumerate(children(root, "Period"), 1):
         for as_idx, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
-            values = {effective_availability(root, period, adaptation_set, r)
-                      for r in children(adaptation_set, "Representation")}
-            if len(values) > 1:
-                shown = ", ".join("/".join(f"{a:g}" for a in ato) + f" s/{atc}" for ato, atc in sorted(values))
+            groups = [effective_availability(root, period, adaptation_set, r)
+                      for r in children(adaptation_set, "Representation")]
+            working, settled = ao.differs(groups)
+            if not working:
+                continue
+            values = {frozenset(ao.path_values(g)) for g in groups}
+            shown = ", ".join("/".join(ao.fmt(a) for a, _ in sorted(v, key=repr)) + " s/" +
+                              "/".join(sorted({str(c).lower() for _, c in v})) for v in sorted(values, key=repr))
+            label = f"Period[{p_idx}]/AdaptationSet[{as_idx}]"
+            if settled:
                 add("ERROR", "P2_AVAILABILITY_WINDOW_DIFFERS",
-                    f"Period[{p_idx}]/AdaptationSet[{as_idx}]: @availabilityTimeOffset and @availabilityTimeComplete "
-                    f"shall have, for each delivery path, the same effective values for every Representation (found {shown}).")
+                    f"{label}: @availabilityTimeOffset and @availabilityTimeComplete shall have, for each delivery path, "
+                    f"the same effective values for every Representation (found {shown}).")
+            else:
+                add("WARNING", "P2_AVAILABILITY_TIME_OFFSET_READING",
+                    f"{label}: the effective availability values differ between Representations under the working "
+                    f"reading of Part 2 (found {shown}), but not under every reading of the ISO combination rule "
+                    "(ISO verification pending, V-56).")
 
 
 def prft_offset(prft: ET.Element, timescale: int | None) -> float | None:
@@ -870,7 +860,8 @@ def main(argv: list[str] | None = None) -> int:
     for mpd in args.mpd:
         findings = validate_mpd(mpd)
         print(format_findings(mpd, findings) if findings else f"{mpd}: OK")
-        if any(f.severity == "ERROR" for f in findings) or (args.warnings_as_errors and findings):
+        if any(f.severity == "ERROR" for f in findings) or \
+                (args.warnings_as_errors and any(f.severity == "WARNING" for f in findings)):
             exit_code = 1
     return exit_code
 

@@ -24,11 +24,11 @@ below comes from an accepted proposal, from an editor direction, or from an edit
 | — by proposal PC-P2-05 (accepted, editor direction C) | 7 |
 | — by proposal PC-P2-06 (accepted, editor direction C) | 27 |
 | — by proposal PC-P2-08 (accepted, editor direction A) | 2 |
-| New records since the baseline | 80 |
+| New records since the baseline | 81 |
 | — active, each from a proposal or an editor direction | 77 |
-| — retired again | 3 |
+| — retired again | 4 |
 | **Active requirements** (77 + 77) | **154** |
-| Retired identifiers now | 62 |
+| Retired identifiers now | 63 |
 
 The maturity report (`docs/reconciliation/maturity-parts-2-3-11-12-13.md`) counted 139 sentences in
 the same text, with the same 154 keywords. Its sentence splitter is not in the repository, so the
@@ -56,7 +56,7 @@ extractor): P2-R134.
 | Editor direction A | P2-R005, P2-R007, P2-R029, P2-R051, P2-R116 | P2-R161, P2-R162, P2-R163, P2-R164, P2-R192, P2-R193, P2-R205, P2-R213, P2-R216 |
 | Editor direction B | P2-R188 | P2-R184, P2-R185, P2-R186, P2-R187, P2-R189, P2-R190, P2-R191, P2-R194, P2-R195, P2-R209, P2-R211, P2-R212 |
 | Editor direction C | P2-R158 | P2-R197, P2-R198, P2-R199, P2-R200, P2-R201, P2-R202, P2-R203, P2-R204, P2-R210 |
-| Editor direction D | P2-R132 | P2-R166, P2-R167, P2-R168, P2-R169, P2-R170, P2-R171, P2-R172, P2-R173, P2-R174, P2-R206 |
+| Editor direction D | P2-R132, P2-R171 | P2-R166, P2-R167, P2-R168, P2-R169, P2-R170, P2-R172, P2-R173, P2-R174, P2-R206, P2-R217 |
 | Editor direction E | — | P2-R175, P2-R176, P2-R177, P2-R178, P2-R179, P2-R180, P2-R181, P2-R182, P2-R183, P2-R214 |
 | Editor direction F | — | P2-R196, P2-R215 |
 | Editor direction G | — | P2-R207, P2-R208 |
@@ -252,7 +252,7 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R168 | active | tm | Editor direction D: Timing Model robustness rule. |
 | P2-R169 | active | ed | Editor directions D and E, Part 2/4 reconciliation (2026-12-24): same effective values for every Representation of an Ad |
 | P2-R170 | active | ed | Editor direction D (2026-12-24): availability attributes have no use in a static MPD; validator P2_STATIC_AVAILABILITY_A |
-| P2-R171 | active | ed | Editor direction D (2026-12-24), issue #41 option (iii): one @availabilityTimeOffset per path, so the MPEG-DASH addition |
+| P2-R171 | retired | ed | Editor direction D (2026-12-24), issue #41 option (iii): one @availabilityTimeOffset per path, so the MPEG-DASH addition |
 | P2-R172 | active | ed | Editor direction D (2026-12-24), D-P2-01: @availabilityTimeComplete only together with @availabilityTimeOffset on the sa |
 | P2-R173 | active | ed | Editor direction D (2026-12-24), D-P2-01: false only with a positive finite effective offset (chunked availability). Val |
 | P2-R174 | active | ed | Editor direction D (2026-12-24): true is the MPEG-DASH default. Validator P2_AVAILABILITY_TIME_COMPLETE_TRUE (warning). |
@@ -298,3 +298,4 @@ Class from the source check, and what is proposed for the sentence.
 | P2-R214 | active | v43 | Editor direction E (2026-12-24), Part 13 coverage refresh (with R4-08): IOP v4.3 4.7.2 recommends a UTCTiming element wh |
 | P2-R215 | active | open | Editor direction F (2026-12-24), review fix R23-04: interim recommendation for the subset relation of @profiles recalled |
 | P2-R216 | active | v43 | IOP v4.3 6.2.6: the tile duration is in the timescale of @timescale "if present, otherwise in seconds", and the thumbnai |
+| P2-R217 | active | ed | Editor direction D as revised by IOPv5 editor decision ED-12 supplement D5 (2026-12-26, supersedes direction D issue #41 |

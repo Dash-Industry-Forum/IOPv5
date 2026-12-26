@@ -166,8 +166,9 @@ Without an effective `@availabilityTimeOffset` the two times are equal and the
 rule is that of IOP v4.3 [[DASHIF-IOP43]]; with chunked availability
 ([[#ll-chunked-as]]) the last Segment described is the one that is being
 produced and can already be requested. If the Representation can be requested
-through several <b>BaseURL</b> elements with different effective
-`@availabilityTimeOffset` values, the rule applies to the largest of them.
+through several delivery paths with different
+[effective availability time offsets](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset),
+the rule applies to the largest of them.
 
 A client <span class=modal-keyword>should</span> avoid requesting Segments exactly at their computed Segment
 availability start time, in particular if its synchronization with the server
@@ -334,7 +335,10 @@ In the live services of this Part, the availability window at wall-clock time `n
 extends from `now - MPD@timeShiftBufferDepth` (the start of the time shift buffer,
 [[#time-shift-buffer]]) to `now + ATO`, where `ATO` is the
 [effective availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)
-of the Representations of the Adaptation Set.
+of the Representations of the Adaptation Set for the delivery path used. Several
+`@availabilityTimeOffset` values that apply through distinct levels or mechanisms are added
+(IOPv5 editor decision ED-12 supplement D5); a value repeated on a lower level of the segment
+information is counted once.
 
 Note: If <code><b>MPD</b>@availabilityEndTime</code> is present, no Segment is available after
 that time [[!MPEGDASH]]. `@timeShiftBufferDepth` can also be signalled on
@@ -1033,6 +1037,14 @@ When a live service is offered on demand, the following applies:
     be present in the static MPD. The `emsg` boxes are not removed from the
     Segments, since this would change the cached Segments; clients ignore them
     in the absence of the <b>InbandEventStream</b> element.
+
+Note: Part 2 recommends that `@availabilityTimeOffset` and `@availabilityTimeComplete` are not
+present in a static MPD, and clients ignore them there
+([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
+Since the offsets of the live MPD are additive, the conversion removes every contribution, on the
+segment information and on each <b>BaseURL</b>; removing only some of them would leave the others in
+effect for a client that still processes the MPD as dynamic during the transition
+([[#live-to-vod-transition]]).
 
 The Period timing of the on-demand MPD is derived from the live MPD as follows,
 where *PeriodStart* is the Period start in the live MPD, in seconds on the MPD
