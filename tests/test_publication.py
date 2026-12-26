@@ -8,6 +8,8 @@
 - legal notices: both variants of parts.yaml "legal", default the wording of the published PDFs;
 - stable clause links: check_anchors.py finds removed anchors and accepts moved ones;
 - version archives: a release cannot change a version folder that is on the site;
+- supplementary HTML (D4): opt-in; unused, it changes no output; used, it adds a folder beside the
+  version folder and changes no published file;
 - separation: the publication tools name no path of the RAG or research material, and the
   template loads nothing from another server.
 """
@@ -438,6 +440,159 @@ class Archive(unittest.TestCase):
         with Catalogue(set_part7(status="Published")):
             with self.assertRaises(assemble_site.Immutable):
                 self.site("second", previous=first)
+
+
+def with_html(k: int = 1, status: str = "Published"):
+    """Part 5 5.0.0 (published as PDF only) gets the confirmed HTML representation number k (D4)."""
+    def change(data):
+        part5 = doc(data, "part05-ad-insertion")
+        part5["status"] = status
+        part5["published"]["html"] = {"k": k, "date": "2027-02-01", "reference": "test"}
+    return change
+
+
+def tree_digest(folder: Path) -> dict[str, str]:
+    return {p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(folder.rglob("*")) if p.is_file()}
+
+
+class Supplements(unittest.TestCase):
+    """Supplementary HTML representation of a version published as PDF only (editor decision D4,
+    docs/publication/supplementary-html-design.md): opt-in, never changes a published file."""
+
+    setUp, tearDown, pdfs = Archive.setUp, Archive.tearDown, Archive.pdfs
+
+    def make(self, name: str, pdfs: Path | None = None, previous: Path | None = None, supplements: bool = False) -> Path:
+        out = self.tmp / name
+        assemble_site.assemble(self.dist, out, pdfs, self.released, previous, supplements)
+        return out
+
+    def part5_page(self, text: str = "Part 5") -> None:
+        (self.dist / "part05-ad-insertion.html").write_text(
+            f'<meta content="x" name="iop-identity"><h2 id="scope">{text}</h2>'
+            '<span id="iop-pdf"><a href="part05-ad-insertion.pdf">PDF</a></span>', encoding="utf-8")
+        (self.dist / "part05-ad-insertion.pdf").write_bytes(b"PDF printed from the page")
+
+    def first_release(self) -> Path:
+        """The first release: Part 7 with its web edition, Part 5 as PDF only."""
+        self.released = {"part07-video"}
+        return self.make("first", self.pdfs("pdfs"))
+
+    def test_the_catalogue_lists_no_representation(self):
+        self.assertEqual([s for d in REAL["parts"] + REAL["companions"] for s in template.supplement_folders(d)], [])
+        self.assertNotIn("supplement", {template.kind(d) for d in REAL["parts"] + REAL["companions"]})
+
+    def test_unused_mechanism_changes_nothing(self):
+        # The first release, a PDF-only release and a preview are byte for byte the same with the option on or off.
+        pdfs = self.pdfs("pdfs")
+        for d in REAL["parts"] + REAL["companions"]:                         # a preview has every page
+            if not (self.dist / f"{d['folder']}.html").is_file():
+                (self.dist / f"{d['folder']}.html").write_text(f'<h2 id="scope">{d["folder"]}</h2>', encoding="utf-8")
+        for n, released in enumerate([{"part07-video"}, set(), None]):
+            self.released = released
+            off = self.make(f"off{n}", pdfs)
+            on = self.make(f"on{n}", pdfs, supplements=True)
+            self.assertEqual(tree_digest(off), tree_digest(on), released)
+            again = self.make(f"again{n}", pdfs, previous=off, supplements=True)
+            self.assertEqual(tree_digest(self.make(f"again-off{n}", pdfs, previous=off)), tree_digest(again), released)
+
+    def test_header_is_unchanged_without_a_representation(self):
+        for d in REAL["parts"] + REAL["companions"]:
+            self.assertNotEqual(template.kind(d), "supplement")
+            self.assertNotIn("-html.", template.canonical(REAL, d))
+
+    def test_entry_without_the_option_is_refused(self):
+        first = self.first_release()
+        self.part5_page()
+        self.released = {"part05-ad-insertion"}
+        with Catalogue(with_html()):
+            with self.assertRaises(assemble_site.Immutable):
+                self.make("second", self.pdfs("pdfs2"), previous=first)
+
+    def test_supplement_is_added_beside_the_unchanged_version_folder(self):
+        first = self.first_release()
+        before = tree_digest(first)
+        self.part5_page()
+        self.released = {"part05-ad-insertion"}
+        with Catalogue(with_html()):
+            second = self.make("second", self.pdfs("pdfs2"), previous=first, supplements=True)
+            self.assertEqual(tree_digest(first), before)                       # the deployed site is only read
+            for folder in [p for p in first.glob("*/*") if template.SEMVER.fullmatch(p.name)]:
+                self.assertEqual(tree_digest(folder), tree_digest(second / folder.relative_to(first)), folder)
+            here = second / "part-5/5.0.0-html.1"
+            made = json.loads((here / "supplement.json").read_text(encoding="utf-8"))
+            self.assertEqual((made["represents"], made["pdf"]), ("5.0.0", "DASH-IF-IOP-Part5-v5.0.0.pdf"))
+            self.assertEqual(sorted(p.name for p in here.iterdir()), ["index.html", "supplement.json"])   # no PDF of its own
+            self.assertIn('<a href="../5.0.0/DASH-IF-IOP-Part5-v5.0.0.pdf">', (here / "index.html").read_text(encoding="utf-8"))
+            self.assertIn('href="../5.0.0-html.1/">HTML representation</a> added 2027-02-01',
+                          (second / "part-5/versions/index.html").read_text(encoding="utf-8"))
+            self.assertIn('window.IOP_HTML = {"5.0.0": "5.0.0-html.1"}', (second / "part-5/latest.js").read_text(encoding="utf-8"))
+            self.assertIn('"5.0.0-html.1/"', (second / "part-5/index.html").read_text(encoding="utf-8"))   # #clause links
+            self.assertFalse((second / "part-5/draft").exists())
+            self.assertEqual(assemble_site.check(second), [])
+
+    def test_first_release_cannot_carry_a_supplement(self):
+        self.part5_page()
+        self.released = {"part05-ad-insertion"}
+        with Catalogue(with_html()):
+            with self.assertRaises(assemble_site.Immutable):
+                self.make("first", self.pdfs("pdfs"), supplements=True)
+
+    def test_deployed_supplement_is_immutable(self):
+        first = self.first_release()
+        self.part5_page()
+        self.released = {"part05-ad-insertion"}
+        with Catalogue(with_html()):
+            second = self.make("second", self.pdfs("pdfs2"), previous=first, supplements=True)
+            third = self.make("third", self.pdfs("pdfs3"), previous=second, supplements=True)
+            self.assertEqual(tree_digest(second / "part-5/5.0.0-html.1"), tree_digest(third / "part-5/5.0.0-html.1"))
+            # Other sources for the same representation: refused; a correction is the next html.k.
+            made = json.loads((second / "part-5/5.0.0-html.1/supplement.json").read_text(encoding="utf-8"))
+            made["sources"]["specs/part05-ad-insertion"] = "0" * 40
+            (second / "part-5/5.0.0-html.1/supplement.json").write_text(json.dumps(made), encoding="utf-8")
+            with self.assertRaises(assemble_site.Immutable):
+                self.make("fourth", self.pdfs("pdfs4"), previous=second, supplements=True)
+        # The catalogue drops the representation that is on the site: refused.
+        self.released = {"part07-video"}
+        with self.assertRaises(assemble_site.Immutable):
+            self.make("fifth", self.pdfs("pdfs5"), previous=third)
+
+    def test_corrected_representation_gets_its_own_folder(self):
+        first = self.first_release()
+        self.part5_page()
+        self.released = {"part05-ad-insertion"}
+        with Catalogue(with_html(1)):
+            second = self.make("second", self.pdfs("pdfs2"), previous=first, supplements=True)
+        self.part5_page("Part 5, corrected representation")
+        with Catalogue(with_html(2)):
+            third = self.make("third", self.pdfs("pdfs3"), previous=second, supplements=True)
+            self.assertEqual(tree_digest(second / "part-5/5.0.0-html.1"), tree_digest(third / "part-5/5.0.0-html.1"))
+            self.assertIn("corrected", (third / "part-5/5.0.0-html.2/index.html").read_text(encoding="utf-8"))
+            self.assertEqual(tree_digest(second / "part-5/5.0.0"), tree_digest(third / "part-5/5.0.0"))
+            self.assertEqual(assemble_site.check(third), [])
+
+    def test_cover_of_a_supplement(self):
+        with Catalogue(with_html()) as data:
+            page = template.header("part05-ad-insertion")
+            self.assertEqual(template.canonical(data, doc(data, "part05-ad-insertion")), "https://dashif.org/IOPv5/part-5/5.0.0-html.1/")
+        self.assertIn('name="iop-kind" content="supplement"', page)
+        self.assertIn("HTML representation of the published version 5.0.0", page)
+        self.assertIn("is the DASH-IF specification", page)
+        self.assertNotIn("not a DASH-IF publication", page)
+        self.assertIn('name="iop-identity" content="DASH-IF IOP-5 V5.0.0 (2021-11)"', page)
+
+    def test_deployed_site_check_knows_the_supplement_folders(self):
+        import check_deployed
+        self.assertFalse(any("-html." in f for f in check_deployed.version_folders()))
+        with Catalogue(with_html()):
+            self.assertIn("part-5/5.0.0-html.1", check_deployed.version_folders())
+
+    def test_malformed_entry_is_refused(self):
+        def bad(data):
+            doc(data, "part05-ad-insertion")["published"]["html"] = {"k": 0}
+        with Catalogue(bad) as data:
+            with self.assertRaises(ValueError):
+                template.supplement_folders(doc(data, "part05-ad-insertion"))
 
 
 class Tracked(unittest.TestCase):

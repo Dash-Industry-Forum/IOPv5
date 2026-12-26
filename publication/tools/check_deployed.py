@@ -82,7 +82,10 @@ def parse(text: str) -> dict[str, str]:
 def version_folders() -> list[str]:
     """Every version folder that the catalogue knows, for example part-7/5.1.0."""
     data = template.catalogue()
-    return [f"{template.address(d)}/{v['version']}" for d in data["parts"] + data["companions"] for v in template.versions(d)]
+    docs = data["parts"] + data["companions"]
+    # With the supplementary HTML representations that the catalogue lists (D4): part-1/5.0.0-html.1.
+    return ([f"{template.address(d)}/{v['version']}" for d in docs for v in template.versions(d)]
+            + [f"{template.address(d)}/{s}" for d in docs for s in template.supplement_folders(d)])
 
 
 def check(site: str) -> tuple[str | None, list[str]]:
