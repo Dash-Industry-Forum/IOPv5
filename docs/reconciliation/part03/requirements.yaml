@@ -593,7 +593,7 @@ requirements:
     previous_fingerprint: 6aac8182ba42
 - id: P3-R020
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 411
+  line: 417
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -632,7 +632,7 @@ requirements:
     previous_fingerprint: 3168b7cc692e
 - id: P3-R021
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 411
+  line: 417
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -695,7 +695,7 @@ requirements:
     every subsegment (P3-R019); text made informative in client-operation'
 - id: P3-R023
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 413
+  line: 419
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -728,7 +728,7 @@ requirements:
     previous_fingerprint: 54996becf092
 - id: P3-R024
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 413
+  line: 419
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -785,7 +785,7 @@ requirements:
     references to Part 2 segment-list-computation and segment-time-mapping'
 - id: P3-R026
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 432
+  line: 438
   anchor: client-operation
   clause: '4.9'
   heading: Client Operation, Requirements and Guidelines
@@ -811,7 +811,7 @@ requirements:
   rationale: IOP v4.3 3.10.3.6.1; client permission.
 - id: P3-R027
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 461
+  line: 467
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -836,7 +836,7 @@ requirements:
   rationale: IOP v4.3 3.10.4; permission, no check.
 - id: P3-R028
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 471
+  line: 480
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -886,7 +886,7 @@ requirements:
     previous_fingerprint: d4681618cea8
 - id: P3-R029
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 510
+  line: 519
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1027,7 +1027,7 @@ requirements:
   rationale: 'IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentStartsWithSAP 1 or 2.'
 - id: P3-R034
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 413
+  line: 419
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -1064,7 +1064,7 @@ requirements:
     previous_fingerprint: 6628f14237f5
 - id: P3-R035
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 469
+  line: 478
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1092,7 +1092,7 @@ requirements:
   rationale: 'IOP v4.3 3.10.4: all Representations of a Period conform to a live or to an on-demand profile.'
 - id: P3-R036
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 490
+  line: 499
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1128,7 +1128,7 @@ requirements:
     previous_fingerprint: 9723bc1dc922
 - id: P3-R037
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 505
+  line: 514
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1157,7 +1157,7 @@ requirements:
     should not be signalled.'
 - id: P3-R038
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 505
+  line: 514
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1245,7 +1245,7 @@ requirements:
     12).'
 - id: P3-R041
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 471
+  line: 480
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1303,17 +1303,20 @@ requirements:
   testability: mpd
   tests:
   - P3_ONDEMAND_PRESENCE_RULES
-  - P3_ONDEMAND_PRESENCE_RULES_PART8
   disposition: keep
   rationale: 'Campaign 12 editor decision Q1 (alternative B, OQ-06, decision T-09): the identifier keeps
     its IOP v4.3 meaning (direction F), which includes the IOP v4.3 3.2.4 presence rules for video and
     audio Adaptation Sets unless a media-specific part specifies otherwise; Part 8 makes @lang optional
-    for Adaptation Sets referenced by a Preselection. Original source v43#3.2.4 (applied by v4.3 3.1 and
-    8.4.2 to the interoperability points). The DASH-IF Conformance Software (schematron.sch 386-396, 420-426)
-    and dashcheck apply the same rules. Validator P3_ONDEMAND_PRESENCE_RULES (error).'
+    for Adaptation Sets referenced by a Preselection. Campaign 12 final decision D1 (supplement to ED-12,
+    2026-12-26): the explicit optional status of @audioSamplingRate (O) and the cardinality 0..N of AudioChannelConfiguration
+    in Part 8 take precedence over IOP v4.3 3.2.4, so their absence is not a finding; the interim warning
+    P3_ONDEMAND_PRESENCE_RULES_PART8 (review fixes F-2) is withdrawn. Original source v43#3.2.4 (applied
+    by v4.3 3.1 and 8.4.2 to the interoperability points). The DASH-IF Conformance Software (schematron.sch
+    386-396, 420-426) and dashcheck apply the same rules, including the two audio rules that Part 8 overrides
+    (expected tool divergence after D1). Validator P3_ONDEMAND_PRESENCE_RULES (error).'
 - id: P3-R043
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 374
+  line: 384
   anchor: ondemand-thumbnails
   clause: 4.7.3
   heading: Thumbnail Tile Adaptation Sets in On-Demand Content
@@ -1347,7 +1350,11 @@ requirements:
     the same-structure rule of mixed Periods; a normative exception, not only a Note, so that it does
     not depend on the unverified ISO @profiles semantics (V-09). The validator excludes such Adaptation
     Sets from the on-demand checks (positive example valid-on-demand-thumbnails.mpd); no finding code
-    of its own.'
+    of its own. Campaign 12 final decision D2 (supplement to ED-12): the addressing exception is kept
+    as its own requirement and separated from the profile signalling of Thumbnail Tile Adaptation Sets,
+    on which Part 3 sets no requirement (P3-R045 retired); the profile inheritance, subset and conformance
+    semantics are ISO verification task V-50 (note after this requirement; a permission, so the class
+    is unchanged). Positive examples ondemand-thumbnail-profiles.mpd and mixed-thumbnail-profiles.mpd.'
 - id: P3-R044
   file: specs/part03-on-demand/01-on-demand.inc.md
   line: 247
@@ -1410,12 +1417,18 @@ requirements:
   - part11
   contradicts: []
   testability: mpd
-  tests:
-  - P3_ONDEMAND_THUMBNAIL_PROFILES
+  tests: []
   disposition: keep
   rationale: 'Campaign 12 editor decision FR-04, review fixes F-4 and F-5: a Thumbnail Tile Adaptation
     Set excepted by P3-R043 does not claim the on-demand profiles: its own @profiles names the profile
     whose addressing it uses (for example urn:mpeg:dash:profile:isoff-live:2011) and no on-demand profile,
     and MPD@profiles lists it, since an MPEG profile cannot be waived by IOP text. Rests on the @profiles
     subset semantics of IOP v4.3 2.4.2 (ISO pending, V-09). Validator P3_ONDEMAND_THUMBNAIL_PROFILES (error;
-    outside mixed content, where the P3_MIXED_* checks apply).'
+    outside mixed content, where the P3_MIXED_* checks apply). Retired by Campaign 12 final decision D2
+    (supplement to ED-12): an unverified profile requirement is not enforced; V-50.'
+  status: retired
+  retired_because: 'Campaign 12 final editor decision D2 (supplement to ED-12, 2026-12-26): a Thumbnail
+    Tile Adaptation Set is not required to signal urn:mpeg:dash:profile:isoff-live:2011 (or another profile)
+    because it uses a SegmentTemplate; Part 3 sets no requirement on its @profiles until the ISO profile
+    inheritance, subset and conformance semantics are verified (V-50); no DASH-IF thumbnail profile identifier.
+    The addressing exception stays P3-R043. Validator code P3_ONDEMAND_THUMBNAIL_PROFILES withdrawn.'

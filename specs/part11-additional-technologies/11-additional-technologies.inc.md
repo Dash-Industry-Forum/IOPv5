@@ -304,6 +304,12 @@ Note: In on-demand content that signals the DASH-IF On-Demand Profile, a Thumbna
 Adaptation Set keeps the addressing specified here; Part 3 excludes it from the indexed
 addressing constraints of that profile
 ([Part 3](https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#ondemand-thumbnails)).
+This part sets no requirement on the profile signalling of a Thumbnail Tile Adaptation Set: the
+use of a <b>SegmentTemplate</b> does not require it to signal
+`urn:mpeg:dash:profile:isoff-live:2011` or another profile identifier, and DASH-IF defines no
+profile identifier for Thumbnail Tile Adaptation Sets; how the profiles of
+<code><b>MPD</b>@profiles</code> apply to an Adaptation Set of image files is pending ISO
+verification (V-50, see Part 3).
 Thumbnail Tiles are image files, not CMAF tracks: the constraints of
 [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#cmaf-exceptions) and of
 Parts 7 to 9 on CMAF media tracks do not apply to them.
@@ -547,6 +553,7 @@ documentation identifies:
   <caption>Part 11 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.4<td>2026-12-26<td>Campaign 12 final editor decisions (supplement to editor decision ED-12), D2: the note on Thumbnail Tile Adaptation Sets in on-demand content states that the addressing exception of Part 3 is separate from profile signalling, that no profile identifier is required because a <b>SegmentTemplate</b> is used, and that no DASH-IF thumbnail profile identifier is defined; the profile semantics are verification task V-50. No requirement changed.
     <tr><td>0.3<td>2026-12-25<td>Campaign 12: editor decisions implemented (instruction blocks A to E of the IOPv5 editor, recorded in the decision register): the thumbnail signalling, tile timing and absence of an Initialization Segment, and the treatment of CMCD, Content Steering and URL parameters, confirmed as editor-resolved requirements (recommendation 2.1, block B1); MPD Patch specified by reference to ISO/IEC 23009-1 only, with the statement that not profiling it is not a prohibition and the Issue replaced by a Note (recommendation 2.2); a Note on Thumbnail Tile Adaptation Sets in on-demand content (FR-04) and on the CMAF track constraints that do not apply to image Segments (recommendation 2.3); trick modes after conversion to on-demand: P11-R016 covers only repackaged trick-mode Representations and is editor-resolved (FR-01, live stream); the Issue on MPD anchors replaced by a note "ISO verification pending" (V-14); the drafting clause "Open Issues and Work Items" removed, its questions kept in the open-questions register of the editor's candidate. The Issue on the content type of timed metadata in [[#specific-metadata-tracks]] is replaced by a note recording `@contentType` `application` (editor decision Q3, an approved technical correction of Part 10; the published Part 10 5.0.0 says `meta` until that correction is published). Campaign 12 review fixes: the wording of that note is clarified, and it names the schema evidence and the verification task V-35.
     <tr><td>0.2<td>2026-12-24<td>Editor's candidate: trick modes from IOP v4.3 3.2.9 and 4.10 (Trick-Mode Adaptation Sets, client behaviour, live services, conversion to on-demand); thumbnail tiles from IOP v4.3 6.2.6, with the tile timing of Part 2 simple addressing, `$Number$` addressing and no Initialization Segment; metadata tracks left to Part 10; MPD Patch, CMCD, Content Steering, URL query and header parameters, MPD anchors and restart specified by reference to ISO/IEC 23009-1, CTA-5004, ETSI TS 103 998 and Part 4; registration and documentation process; requirement inventory, validator and examples.
     <tr><td>0.1<td>Initial<td>Created initial Bikeshed/Markdown shell for Part 11.
