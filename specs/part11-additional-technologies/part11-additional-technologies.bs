@@ -1,6 +1,6 @@
 <pre class=metadata>
-Revision: 0.3
-Date: 2026-12-25
+Revision: 0.4
+Date: 2026-12-26
 Title: DASH-IF IOP v5 Part 11: Additional Functionalities
 Status: LD
 Repository: Dash-Industry-Forum/IOPv5
@@ -11,9 +11,9 @@ Editor: DASH-IF Technical Working Group
 Abstract: Working draft of DASH-IF IOP v5 Part 11, covering trick modes and thumbnail tiles, migrated from DASH-IF IOP v4.3, and the treatment in IOP v5 of metadata tracks, MPD Patch, Common Media Client Data, Content Steering, URL query and header parameters, MPD anchors and the restart of a presentation, which are specified by reference to Part 10, ISO/IEC 23009-1, CTA-5004, ETSI TS 103 998 and Part 4.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F37" target="_blank">Currently open Part 11 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+11%5D%3A+" target="_blank">File a new Part 11 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/37" target="_blank">Part 11 project</a>)
-!Document Status: <strong>Working Draft 0.3 (editor's candidate)</strong>.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Part 1, Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Working Draft 0.3 (editor's candidate)</strong>.<br><small>Versioning and workflow: see Annex Z (Document Status) of the next technical edition of Part 1, a development candidate; Annex Z is not part of the published Part 1 version 5.0.0.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
-!Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1, Z.5: Contributing and Reviewing</a>.
+!Contributing: Issues and pull requests in the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>; see Annex Z.5 (Contributing and Reviewing) of the next technical edition of Part 1, a development candidate (not part of the published Part 1 version 5.0.0).
 !Key Words: Additional Functionalities, Trick Modes, Thumbnails, Metadata Tracks, MPD Patch, CMCD, Content Steering, URL Parameters, MPD Anchors
 </pre>
 

@@ -25,12 +25,17 @@ are warnings in both validators: Part 2 compares within the duration of one samp
 alone does not give, and PRFT_TOLERANCE is the working value of D-T-03. UTCTiming schemes are
 checked against the Part 2 list (P4-R063) and the low-latency subset (P4-R083).
 
-The effective @availabilityTimeOffset of a Representation is computed per BaseURL path (one of the
+The effective @availabilityTimeOffset of a Representation is computed per delivery path (one of the
 BaseURL elements of each of the MPD, Period, Adaptation Set and Representation levels that have
-any): the value of the segment information in effect (lowest level wins) plus the values of the
-BaseURL elements of the path. Part 2 #availability-time-offset permits at most one of them per path,
-so that the sum and the lowest-level value agree. The effective @availabilityTimeComplete of a path
-is the xs:boolean of the lowest-level element of the path that gives it, true if none does.
+any) by the module shared with the Part 2 validator (tools/validation/availability_offset.py,
+Part 2 #availability-time-offset): the value of the segment information in effect (lowest level
+wins) plus the values of the BaseURL elements of the path that are used to resolve the Segment URL.
+Editor decision ED-12 supplement D5 (2026-12-26): offsets are additive, not overwritten; several
+offsets on a path are no longer a finding. A check whose finding holds under the working reading of
+Part 2 but not under every candidate reading of the ISO-pending combination and completeness details (V-56 to V-58) reports
+P4_AVAILABILITY_TIME_OFFSET_READING (warning) instead of its own code. The effective
+@availabilityTimeComplete of a path is the xs:boolean of the lowest-level element of the path that
+gives it, true if none does.
 
 Revision 0.7 (review fixes, docs/editor-candidate/review-fixes-p4.md): availability values compared
 as numbers and xs:boolean (R4-19) and per BaseURL path (R4-20); media type also from the
@@ -67,6 +72,9 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import availability_offset as ao  # noqa: E402  (shared effective @availabilityTimeOffset, ED-12 supplement D5)
 
 LL_PROFILE = "http://www.dashif.org/guidelines/low-latency-live-v5"
 MPD_VALIDITY_SCHEME = "urn:mpeg:dash:event:2012"
@@ -124,6 +132,8 @@ OTHER_BASIS = {
     "P4_FIRST_PERIOD_START_NEGATIVE": "Part 2 #first-last-period-timing (Part 4 refers to it)",
     "P4_AVAILABILITY_WINDOW_DIFFERS": "Part 2 P2-R169 #segment-availability-general (Part 4 refers to it)",
     "P4_AVAILABILITY_ON_REPRESENTATION": "Part 2 P2-R206 #segment-availability-general (Part 4 refers to it)",
+    "P4_AVAILABILITY_TIME_OFFSET_READING": "Part 2 P2-R217 #availability-time-offset (Part 4 refers to it): a finding that "
+                                           "depends on the ISO-pending combination and completeness details (V-56 to V-58)",
     "P4_LL_PRFT_MAPPING_CONFLICT": "Part 2 P2-R176 #producer-reference-time (Part 4 refers to it)",
     "P4_LL_PRFT_ID_NOT_UNIQUE": "Part 2 P2-R178 #producer-reference-time (Part 4 refers to it)",
     "P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT": "Part 2 P2-R179 #producer-reference-time (Part 4 refers to it)",
@@ -284,13 +294,6 @@ def xs_boolean(value: str | None, default: bool = True) -> bool | None:
     return True if text in ("true", "1") else False if text in ("false", "0") else None
 
 
-def offset_value(value: str | None) -> float:
-    """@availabilityTimeOffset in seconds; INF as infinity, absent or invalid as 0."""
-    if value is not None and value.strip() == "INF":
-        return float("inf")
-    return number(value) or 0.0
-
-
 def base_paths(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
                representation: ET.Element | None) -> list[tuple[ET.Element, ...]]:
     """The BaseURL paths of a Representation: one BaseURL of every level that has BaseURL elements."""
@@ -298,39 +301,18 @@ def base_paths(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
     return [tuple(path) for path in itertools.product(*[bases for bases in per_level if bases])] or [()]
 
 
-def segment_info_chain(period: ET.Element, adaptation_set: ET.Element,
-                       representation: ET.Element | None) -> list[ET.Element]:
-    """The segment information elements that apply, from the Period to the Representation level."""
-    return [e for level in levels(period, adaptation_set, representation) for name in SEGMENT_INFO
-            for e in children(level, name)]
-
-
-def availability_elements(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
-                          representation: ET.Element | None, path: tuple[ET.Element, ...]) -> list[tuple[str, ET.Element]]:
-    """(level name, element) of the segment information and BaseURL elements of one path."""
-    out = []
-    for level in [root, *levels(period, adaptation_set, representation)]:
-        for name in SEGMENT_INFO:
-            out += [(local_name(level.tag), e) for e in children(level, name)]
-        out += [(local_name(level.tag), e) for e in children(level, "BaseURL") if e in path]
-    return out
+def delivery_paths(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
+                   representation: ET.Element | None) -> list[ao.DeliveryPath]:
+    """The delivery paths of a Representation with the effective @availabilityTimeOffset (working reading and
+    candidate readings) and @availabilityTimeComplete, from the module shared with the Part 2 validator."""
+    return ao.delivery_paths(root, period, adaptation_set, representation)
 
 
 def path_availability(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
                       representation: ET.Element | None) -> list[tuple[float, bool | None]]:
-    """(effective @availabilityTimeOffset, effective @availabilityTimeComplete) for every BaseURL path.
-    @availabilityTimeComplete: the value of the lowest-level element of the path that gives it (at one
-    level, a BaseURL after the segment information), as xs:boolean, true if none gives it."""
-    ato_info = offset_value(template_value(period, adaptation_set, representation, "availabilityTimeOffset",
-                                           SEGMENT_INFO))
-    out = []
-    for path in base_paths(root, period, adaptation_set, representation):
-        ato = ato_info + sum(offset_value(base.get("availabilityTimeOffset")) for base in path)
-        atc_text = None
-        for _level, element in availability_elements(root, period, adaptation_set, representation, path):
-            atc_text = element.get("availabilityTimeComplete", atc_text)
-        out.append((round(ato, 6) if ato != float("inf") else ato, xs_boolean(atc_text)))
-    return out
+    """(effective @availabilityTimeOffset, effective @availabilityTimeComplete) for every delivery path, working
+    reading of Part 2 #availability-time-offset."""
+    return [(p.offset, p.complete) for p in delivery_paths(root, period, adaptation_set, representation)]
 
 
 def is_chunked(root: ET.Element, period: ET.Element, adaptation_set: ET.Element) -> bool:
@@ -360,19 +342,23 @@ def media_type(adaptation_set: ET.Element) -> str | None:
 
 
 def time_shift_buffers(root: ET.Element, period: ET.Element, adaptation_set: ET.Element,
-                       representation: ET.Element | None) -> tuple:
+                       representation: ET.Element | None) -> frozenset:
     """The time shift buffer depths in effect for a Representation, in seconds: the segment information value
-    (lowest level wins) or MPD@timeShiftBufferDepth, and the BaseURL values of every path."""
+    (lowest level wins) or MPD@timeShiftBufferDepth, and the BaseURL values of every path; for each delivery
+    path key (the chosen BaseURL elements at and above the Adaptation Set level), the set of the depths of the
+    paths with that key, so that Representations are compared path by path, not by the number of paths."""
     info = template_value(period, adaptation_set, representation, "timeShiftBufferDepth", SEGMENT_INFO)
     default = seconds(info if info is not None else root.get("timeShiftBufferDepth"))
-    per_path = []
+    rep_bases = children(representation, "BaseURL")
+    by_key: dict[tuple, set] = {}
     for path in base_paths(root, period, adaptation_set, representation):
         value = default
         for base in path:
             if base.get("timeShiftBufferDepth") is not None:
                 value = seconds(base.get("timeShiftBufferDepth"))
-        per_path.append(value)
-    return tuple(sorted(per_path, key=lambda v: -1 if v is None else v))
+        key = tuple(id(b) for b in path if not any(b is r for r in rep_bases))
+        by_key.setdefault(key, set()).add(value)
+    return frozenset((k, frozenset(v)) for k, v in by_key.items())
 
 
 def seconds(value: str | None) -> float | None:
@@ -394,7 +380,7 @@ def prft_offset(prft: ET.Element, timescale: float) -> float | None:
     text = text.replace("Z", "+00:00")
     if "." in text:
         head, rest = text.split(".", 1)
-        digits = "".join(ch for ch in rest if ch.isdigit())
+        digits = re.match(r"\d*", rest).group(0)  # the fraction only, not the digits of the time zone
         text = head + "." + (digits[:6].ljust(6, "0")) + rest[len(digits):]
     try:
         return datetime.fromisoformat(text).timestamp() - presentation / timescale
@@ -419,7 +405,7 @@ def timestamp(text: str | None) -> float | None:
     text = text.replace("Z", "+00:00")
     if "." in text:
         head, rest = text.split(".", 1)
-        digits = "".join(ch for ch in rest if ch.isdigit())
+        digits = re.match(r"\d*", rest).group(0)  # the fraction only, not the digits of the time zone
         text = head + "." + (digits[:6].ljust(6, "0")) + rest[len(digits):]
     try:
         return datetime.fromisoformat(text).timestamp()
@@ -511,13 +497,15 @@ def last_timeline_segment(element: ET.Element) -> tuple[float, float] | None:
 
 
 def live_edge_problem(root: ET.Element, period: ET.Element, period_start: float | None,
-                      adaptation_set: ET.Element) -> str | None:
+                      adaptation_set: ET.Element) -> tuple[str | None, bool]:
     """P4-R175: the adjusted Segment availability start time of the last Segment of a SegmentTimeline with a
     non-negative last @r is before MPD@publishTime, and that time plus the Segment duration is after it.
-    The largest effective @availabilityTimeOffset of the BaseURL paths is used; leap seconds are ignored."""
+    The largest effective @availabilityTimeOffset of the delivery paths is used; leap seconds are ignored. Returns
+    (problem, settled): settled is False if the problem does not arise under every candidate reading of the
+    ISO-pending combination details (Part 2 V-56 and V-57)."""
     published, anchor = timestamp(root.get("publishTime")), timestamp(root.get("availabilityStartTime"))
     if published is None or anchor is None or period_start is None:
-        return None
+        return None, True
     for representation in representations_or_none(adaptation_set):
         element = timeline(period, adaptation_set, representation)
         last = last_timeline_segment(element) if element is not None else None
@@ -525,17 +513,23 @@ def live_edge_problem(root: ET.Element, period: ET.Element, period_start: float 
             continue
         timescale = number(template_value(period, adaptation_set, representation, "timescale", SEGMENT_INFO)) or 1.0
         pto = number(template_value(period, adaptation_set, representation, "presentationTimeOffset", SEGMENT_INFO)) or 0.0
-        ato = max(a for a, _ in path_availability(root, period, adaptation_set, representation))
-        if ato == float("inf"):
-            continue
+        paths = delivery_paths(root, period, adaptation_set, representation)
         start, duration = last
-        adjusted = anchor + period_start + (start + duration - pto) / timescale - ato
-        if not (adjusted < published < adjusted + duration / timescale):
+        unadjusted = anchor + period_start + (start + duration - pto) / timescale
+
+        def problem(ato: float) -> bool:
+            adjusted = ao.adjusted_availability_start(unadjusted, ato)
+            return ato != float("inf") and not (adjusted < published < adjusted + duration / timescale)
+
+        ato = max(p.offset for p in paths)
+        if problem(ato):
+            settled = all(problem(max(p.readings[r] for p in paths)) for r in ao.CANDIDATE_READINGS)
+            adjusted = unadjusted - ato
             return (f"the last Segment of the SegmentTimeline has the adjusted Segment availability start time "
-                    f"{adjusted - anchor:g} s after MPD@availabilityStartTime and a duration of "
-                    f"{duration / timescale:g} s; MPD@publishTime ({published - anchor:g} s) shall be after the "
-                    f"first and before their sum")
-    return None
+                    f"{adjusted - anchor:g} s after MPD@availabilityStartTime (effective @availabilityTimeOffset "
+                    f"{ato:g} s) and a duration of {duration / timescale:g} s; MPD@publishTime "
+                    f"({published - anchor:g} s) shall be after the first and before their sum"), settled
+    return None, True
 
 
 def validate_low_latency(root: ET.Element) -> list[Finding]:
@@ -732,36 +726,57 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
             # Chunked Adaptation Set: the rules apply to every low-latency BaseURL path (effective
             # @availabilityTimeOffset > 0 or @availabilityTimeComplete false); a path with neither is a regular
             # path. Without any low-latency path (a Resync element only), every path is checked.
-            paths = [p for r in owners for p in path_availability(root, period, adaptation_set, r)]
-            low_latency_paths = [p for p in paths if p[0] > 0 or p[1] is False] or paths
-            for ato, _atc in low_latency_paths:
-                if not (0 < ato < longest) or longest - ato >= target:
-                    findings.append(finding("ERROR", "P4_LL_CHUNKED_ATO_INVALID",
-                                            f"{label}: the effective @availabilityTimeOffset {ato:g} s shall be greater than 0, "
-                                            f"smaller than the maximum Segment duration ({longest:g} s), and the maximum Segment "
-                                            f"duration minus it shall be smaller than the target latency ({target:g} s)."))
-                    break
-            for _ato, atc in low_latency_paths:
-                if atc is not False:
-                    findings.append(finding("ERROR", "P4_LL_CHUNKED_ATC_NOT_FALSE",
-                                            f"{label}: the effective @availabilityTimeComplete shall be false, not "
-                                            f"{'true (default)' if atc else 'an invalid value'}."))
-                    break
-            # P4-R262: on the Adaptation Set level or above (including the low-latency BaseURL), and each attribute
-            # on one element only per BaseURL path.
+            all_paths = [p for r in owners for p in delivery_paths(root, period, adaptation_set, r)]
+            ll_paths = [p for p in all_paths if p.offset > 0 or p.complete is False] or all_paths
+
+            def out_of_bounds(ato: float) -> bool:
+                return not (0 < ato < longest) or longest - ato >= target
+
+            outside = [p for p in ll_paths if out_of_bounds(p.offset)]
+            settled_outside = [p for p in outside if all(out_of_bounds(v) for v in p.candidates())]
+            if settled_outside:
+                path = settled_outside[0]
+                findings.append(finding("ERROR", "P4_LL_CHUNKED_ATO_INVALID",
+                                        f"{label}: the effective @availabilityTimeOffset {ao.fmt(path.offset)} s shall be greater "
+                                        f"than 0, smaller than the maximum Segment duration ({longest:g} s), and the maximum "
+                                        f"Segment duration minus it shall be smaller than the target latency ({target:g} s)."))
+            elif outside:
+                path = outside[0]
+                findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
+                                        f"{label}: the effective @availabilityTimeOffset {ao.fmt(path.offset)} s of the working reading "
+                                        f"of Part 2 is outside the bounds of P4-R260, but not under every reading of the ISO "
+                                        f"combination rule ({', '.join(ao.fmt(v) for v in sorted(path.candidates()))} s; ISO "
+                                        f"verification pending, V-56 and V-57)."))
+            not_false = [p for p in ll_paths if p.complete is not False]
+            settled_not_false = [p for p in not_false if all(c is not False for _v, c in p.candidate_values())]
+            if settled_not_false:
+                atc = settled_not_false[0].complete
+                findings.append(finding("ERROR", "P4_LL_CHUNKED_ATC_NOT_FALSE",
+                                        f"{label}: the effective @availabilityTimeComplete shall be false, not "
+                                        f"{'true (default)' if atc else 'an invalid value'}."))
+            elif not_false:
+                findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
+                                        f"{label}: the effective @availabilityTimeComplete is not false under the working "
+                                        f"reading of Part 2, but is false under another reading of which "
+                                        f"@availabilityTimeComplete applies (ISO verification pending, V-58)."))
+            # P4-R262: on the Adaptation Set level or above (including the low-latency BaseURL), and
+            # @availabilityTimeComplete on one element only per delivery path. Several @availabilityTimeOffset values on
+            # a path are additive and no longer a finding (ED-12 supplement D5).
             misplaced = False
             for r in owners:
-                for base_path in base_paths(root, period, adaptation_set, r):
-                    elements = availability_elements(root, period, adaptation_set, r, base_path)
-                    for attribute in ("availabilityTimeOffset", "availabilityTimeComplete"):
-                        giving = [(lvl, e) for lvl, e in elements if e.get(attribute) is not None]
-                        if len(giving) > 1 or any(lvl == "Representation" for lvl, _e in giving):
-                            misplaced = True
+                for path in delivery_paths(root, period, adaptation_set, r):
+                    elements = path.segment_info + list(path.used)
+                    if r is not None and any(e in list(r) for e in elements
+                                             if e.get("availabilityTimeOffset") is not None
+                                             or e.get("availabilityTimeComplete") is not None):
+                        misplaced = True
+                    if len([e for e in elements if e.get("availabilityTimeComplete") is not None]) > 1:
+                        misplaced = True
             if misplaced:
                 findings.append(finding("WARNING", "P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET",
                                         f"{label}: @availabilityTimeOffset and @availabilityTimeComplete should be signalled "
-                                        f"on the Adaptation Set level or above (including the low-latency BaseURL), each on "
-                                        f"one element only."))
+                                        f"on the Adaptation Set level or above (including the low-latency BaseURL), and "
+                                        f"@availabilityTimeComplete on one element only."))
             if any(not descendants(r, "Resync") for r in representations) and not children(adaptation_set, "Resync"):
                 findings.append(finding("WARNING", "P4_LL_CHUNKED_RESYNC_MISSING",
                                         f"{label}: a Resync element should be assigned to each Representation."))
@@ -883,10 +898,19 @@ def validate_mpd(path: Path) -> list[Finding]:
             e.get(attribute) is not None for r in owners if r is not None
             for name in (*SEGMENT_INFO, "BaseURL") for e in children(r, name)
             for attribute in ("availabilityTimeOffset", "availabilityTimeComplete"))
-        if len({tuple(sorted(path_availability(root, period, adaptation_set, r), key=repr)) for r in owners}) > 1:
+        window_differs, window_settled = ao.differs([delivery_paths(root, period, adaptation_set, r) for r in owners])
+        if window_differs and window_settled:
             findings.append(finding("ERROR", "P4_AVAILABILITY_WINDOW_DIFFERS",
                                     f"{label}: @availabilityTimeOffset and @availabilityTimeComplete shall have the same "
                                     f"effective value for every Representation."))
+        elif window_differs:
+            findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
+                                    f"{label}: the effective availability values differ between Representations under the "
+                                    f"working reading of Part 2, but not under every reading of the ISO combination and "
+                                    f"completeness rules (ISO verification pending, V-56 to V-58)."))
+            if on_representation:
+                findings.append(finding("WARNING", "P4_AVAILABILITY_ON_REPRESENTATION",
+                                        f"{label}: the availability attributes should be signalled on Adaptation Set level or above."))
         elif on_representation:
             findings.append(finding("WARNING", "P4_AVAILABILITY_ON_REPRESENTATION",
                                     f"{label}: the availability attributes should be signalled on Adaptation Set level or above."))
@@ -895,10 +919,14 @@ def validate_mpd(path: Path) -> list[Finding]:
             findings.append(finding("ERROR", "P4_TIME_SHIFT_BUFFER_DIFFERS",
                                     f"{label}: the time shift buffer depth in effect shall be the same for every "
                                     f"Representation."))
-        problem = live_edge_problem(root, period, starts.get(id(period)), adaptation_set) \
-            if root.get("type") == "dynamic" and period is live_edge_period else None
-        if problem:
+        problem, settled = live_edge_problem(root, period, starts.get(id(period)), adaptation_set) \
+            if root.get("type") == "dynamic" and period is live_edge_period else (None, True)
+        if problem and settled:
             findings.append(finding("ERROR", "P4_LIVE_EDGE_TIMELINE", f"{label}: {problem}."))
+        elif problem:
+            findings.append(finding("WARNING", "P4_AVAILABILITY_TIME_OFFSET_READING",
+                                    f"{label}: under the working reading of Part 2, {problem}; not under every reading "
+                                    f"of the ISO combination rule (ISO verification pending, V-56 and V-57)."))
         if not adaptation_set.get("mimeType") and not adaptation_set.get("contentType"):
             findings.append(finding("WARNING", "P4_AS_TYPE_MISSING", f"{label} has neither @mimeType nor @contentType."))
         if not has_segment_timing(period_of[id(adaptation_set)], adaptation_set):

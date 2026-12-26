@@ -160,14 +160,21 @@ offered by the service is supported by the following rules [[DASHIF-IOP43]]:
 
 The second rule applies to the Period that contains PUBT; Periods that ended
 before PUBT or start after it are not at the live edge. The adjusted Segment availability start time is the Segment availability start
-time minus the effective `@availabilityTimeOffset`
+time minus the effective `@availabilityTimeOffset` of the delivery path used
 ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
 Without an effective `@availabilityTimeOffset` the two times are equal and the
 rule is that of IOP v4.3 [[DASHIF-IOP43]]; with chunked availability
 ([[#ll-chunked-as]]) the last Segment described is the one that is being
 produced and can already be requested. If the Representation can be requested
-through several <b>BaseURL</b> elements with different effective
-`@availabilityTimeOffset` values, the rule applies to the largest of them.
+through several delivery paths with different
+[effective availability time offsets](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset),
+the rule applies to the largest of them.
+
+Note: ISO verification pending (V-55): the effective values used here add the `@availabilityTimeOffset` of the <b>BaseURL</b> elements used to the value of the segment information, as decided by the editor (ED-12 supplement D5); whether ISO/IEC 23009-1 computes them in the same way is not yet verified ([Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)).
+
+Note: ISO verification pending (V-56): which levels and mechanisms contribute to the effective availability time offset used here is not yet verified ([Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)).
+
+Note: ISO verification pending (V-57): the treatment of `INF` and of an explicit 0 in the effective availability time offset used here is not yet verified ([Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)).
 
 A client <span class=modal-keyword>should</span> avoid requesting Segments exactly at their computed Segment
 availability start time, in particular if its synchronization with the server
@@ -193,7 +200,7 @@ Media Presentation accessible at time `NOW` at its location:
     `PSwc` is the Period start in wall-clock time, `EPT` the earliest presentation
     time of the Segment and `PTO` the `@presentationTimeOffset`, both in the
     `@timescale` `TS`, `d` the Segment duration in seconds and `ATO` the effective
-    `@availabilityTimeOffset`
+    `@availabilityTimeOffset` of the delivery path used
     ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
 
 Note: The derivation of SAST, SAET, and Segment URLs follows the addressing and
@@ -248,7 +255,7 @@ determined per ISO/IEC 23009-1:
 is present (and <code><b>SegmentTemplate</b>@duration</code> is not), the <b>SegmentTimeline</b> contains
 `S` elements with `@t` (start time), `@d` (duration), and `@r` (repeat count),
 from which the number and timing of Segments — and hence SAST/SAET and URLs — are
-derived using `@timescale` and the effective `@availabilityTimeOffset`. The use
+derived using `@timescale` and the effective `@availabilityTimeOffset` of the delivery path used. The use
 of a negative `@r` is constrained by
 [Part 2, Explicit addressing](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#explicit-addressing). A gap in the
 <b>SegmentTimeline</b> signals that no media is present for the gap; signalled
@@ -334,7 +341,10 @@ In the live services of this Part, the availability window at wall-clock time `n
 extends from `now - MPD@timeShiftBufferDepth` (the start of the time shift buffer,
 [[#time-shift-buffer]]) to `now + ATO`, where `ATO` is the
 [effective availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)
-of the Representations of the Adaptation Set.
+of the Representations of the Adaptation Set for the delivery path used. Several
+`@availabilityTimeOffset` values that apply through distinct levels or mechanisms are added
+(IOPv5 editor decision ED-12 supplement D5); a value repeated on a lower level of the segment
+information is counted once.
 
 Note: If <code><b>MPD</b>@availabilityEndTime</code> is present, no Segment is available after
 that time [[!MPEGDASH]]. `@timeShiftBufferDepth` can also be signalled on
@@ -1033,6 +1043,14 @@ When a live service is offered on demand, the following applies:
     be present in the static MPD. The `emsg` boxes are not removed from the
     Segments, since this would change the cached Segments; clients ignore them
     in the absence of the <b>InbandEventStream</b> element.
+
+Note: Part 2 recommends that `@availabilityTimeOffset` and `@availabilityTimeComplete` are not
+present in a static MPD, and clients ignore them there
+([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)).
+Since the offsets of the live MPD are additive, a conversion that follows this recommendation
+removes every contribution, on the segment information and on each <b>BaseURL</b>; removing only
+some of them would leave the others in the static MPD, where a client that does not ignore them
+would still add them.
 
 The Period timing of the on-demand MPD is derived from the live MPD as follows,
 where *PeriodStart* is the Period start in the live MPD, in seconds on the MPD

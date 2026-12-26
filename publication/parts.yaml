@@ -54,7 +54,7 @@ parts:
   # Maintenance candidate 5.0.1-draft.3 of the published 5.0.0 (branch maintenance/part01-5.0.1-candidate). Status and
   # Revision mark the build as a draft on the cover and on every page; the published 5.0.0 entry is unchanged.
   - {number: 1, folder: part01-overview, title: "Overview, Architecture and Interfaces", status: Working Draft, template: true,
-     summary: "Reference architecture, interfaces, registries, and how the parts fit together.",
+     summary: "Reference architecture, interfaces, DASH-IF identifiers, and how the parts fit together.",
      published: {version: 5.0.0, date: 2022-06-23, series: "DASH-IF Interoperability Points;", title: "Overview, Architecture and Interfaces", url: "https://dash-industry-forum.github.io/docs/IOP-Guidelines/DASH-IF-IOP-Part1-v5.0.0.pdf", sha256: 624e4b8c2fbf20096ba152aeca52062440e24d3a19ddd5e597c4dada2cca3bc4, ipr: "http://dashif.org/", designation: TECHNICAL SPECIFICATION}}
   - {number: 2, folder: part02-core-cmaf, title: "Core Principles and CMAF Mapping", status: Working Draft, template: true,
      summary: "The DASH data and timing model, and how CMAF structures map to DASH."}

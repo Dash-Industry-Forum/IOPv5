@@ -1,8 +1,8 @@
 edition_id,document,edition_or_revision,role_in_part12,used_by
-IOP5-P2,DASH-IF IOP v5 Part 2 (Core CMAF and timing),revision 0.6 (part02-core-cmaf.bs; generated),source of the P2 requirement IDs; statements record the revision as refers_to,all P12-2 statements
-IOP5-P3,DASH-IF IOP v5 Part 3 (On-demand),revision 0.5 (part03-on-demand.bs; generated),source of the P3 requirement IDs,all P12-3 statements
-IOP5-P4,DASH-IF IOP v5 Part 4 (Live and low-latency),revision 0.8 (part04-live-low-latency.bs; generated),source of the P4 requirement IDs,all P12-4 statements
-IOP5-P11,DASH-IF IOP v5 Part 11 (Additional technologies),revision 0.3 (part11-additional-technologies.bs; generated),source of the P11 requirement IDs,all P12-11 statements
+IOP5-P2,DASH-IF IOP v5 Part 2 (Core CMAF and timing),revision 0.7 (part02-core-cmaf.bs; generated),source of the P2 requirement IDs; statements record the revision as refers_to,all P12-2 statements
+IOP5-P3,DASH-IF IOP v5 Part 3 (On-demand),revision 0.6 (part03-on-demand.bs; generated),source of the P3 requirement IDs,all P12-3 statements
+IOP5-P4,DASH-IF IOP v5 Part 4 (Live and low-latency),revision 0.9 (part04-live-low-latency.bs; generated),source of the P4 requirement IDs,all P12-4 statements
+IOP5-P11,DASH-IF IOP v5 Part 11 (Additional technologies),revision 0.4 (part11-additional-technologies.bs; generated),source of the P11 requirement IDs,all P12-11 statements
 IOP5-P5-P9,"DASH-IF IOP v5 Parts 5, 7, 8 and 9",Part 5 5.0.0; Part 7 5.1.0; Part 8 5.1.0; Part 9 5.0.0 (from the .bs files; generated),feature-level mapping statements; no requirement inventory,P12-5/7/8/9 statements
 IOP5-P10,DASH-IF IOP v5 Part 10 (Events and timed metadata),revision 5.0.0 (part10-events.bs; generated),published edition; feature-level statement of the approved technical correction Q3 (timed metadata @contentType); no requirement inventory,P12-10 statements
 DASH-5,ISO/IEC 23009-1 MPD schema and text,5th edition (2022); schema MPEGGroup/DASHSchema 169fbd3 (tag 5th-Ed),normative baseline cited by the IOP v5 parts; primary schema check of the repository examples,tests/test_mpd_schema.py; Conformance Software 59d220b (resources/xsd/DASH5th.xsd)

@@ -1,12 +1,14 @@
 # Part 1: reconciliation with the published version 5.0.0
 
-**Result:** the specification follows DASH-IF IOP-1 v5.0.0 (2022-06-23) again. All clauses, figures, tables and requirements are back, with the published numbers. Text about the maintenance of the document set is kept in two new informative annexes.
+**Result:** the specification follows DASH-IF IOP-1 v5.0.0 (2022-06-23) again. All clauses, figures, tables and requirements are back, with the published numbers. Text about the maintenance of the document set was first kept in two new informative annexes, Y and Z; editor decision D3 (Campaign 12 supplement to ED-12) removed them from this web edition, because the published 5.0.0 does not have them. They are kept in the next technical edition of Part 1 (development candidate 5.1.0-draft.N, branch `campaign12/part01-next`).
 
 | Check | Result |
 |---|---|
 | Clauses | 41 compared by the tool, all 41 present with the same number |
 | Sentences with modal verbs | 46 compared by the tool: 46 identical, 0 changed, 0 missing (Campaign 12; the address of the IPR policy is the published one, see the [guide](../README.md)) |
 | All words, clauses 1 to 7, Annexes A and X | Same words in the same order, apart from the entries in `differences.md` |
+| Added text (`additions.csv`) | None since D3 (before: six sentences of Annexes Y and Z) |
+| Clauses not in the published version | None since D3 |
 | Figures | 2 of 2, original vector drawings from the PDF |
 | Tables | 3 of 3, all cells |
 
@@ -29,7 +31,9 @@ In `figures.csv`, "check" marks three sentences that only mention a figure or ta
 
 ## Anchors
 
-No anchor was removed. These moved to another clause or annex:
+Since D3 the anchors of Annexes Y and Z (`#registries` and the anchors below it, `#document-status` and the anchors below it) are no longer in this web edition. They were never anchors of the published 5.0.0 PDF, but they are on the public preview page of Part 1, so links to them can exist. `publication/anchors/part01-overview.txt` therefore keeps them, and `publication/anchors/moved.yaml` forwards each of them: the registry anchors to clause 7 (`#dash-if-identifiers`), the Document Status, workflow and contributing anchors to `#change-history`. A page forwards only an id it does not have, so the development candidate, which keeps the annexes, is not affected. Links to them from other parts were changed (Part 11 and Part 13 to clause 7; the Document Status and Contributing lines of the `.bs` files name the development candidate).
+
+Before D3 (record of the reconciliation): no anchor was removed. These moved to another clause or annex:
 
 | Anchor | Before | Now |
 |---|---|---|

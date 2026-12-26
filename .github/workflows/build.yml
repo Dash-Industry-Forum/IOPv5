@@ -64,8 +64,10 @@ jobs:
       - name: Check that the build reads nothing outside specs/ and publication/ (RAG, research, assets)
         run: python publication/tools/check_independence.py independence
 
-      - name: Test the MPD examples
-        run: python tests/run_mpd_tests.py
+      - name: Test the MPD examples and the shared effective availability time offset computation
+        run: |
+          python tests/run_mpd_tests.py
+          python tests/test_availability_offset.py
 
       - name: Test the Part 12 conformance proof of concept (synthetic on-demand segment vectors)
         run: python tests/test_conformance_poc.py

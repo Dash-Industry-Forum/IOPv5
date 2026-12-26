@@ -364,7 +364,7 @@ F('availability-window', 'Segment availability (availability window, SAST, SAET)
   res='Home moved to Part 2 (direction A/D): P2#segment-availability-general holds the definitions and general rules; P4#availability-window keeps the live-specific provisions and references Part 2.',
   re=[r'[Aa]vailability window|Segment Availability Start Time|SAST'], req=r'availab')
 F('availability-time-offset', '@availabilityTimeOffset', C, 'SegmentBase@availabilityTimeOffset; BaseURL@availabilityTimeOffset', 'present: availability-time-offset', 'constrained', 'P2#availability-time-offset',
-  cons='At most one applying value per Representation and BaseURL path; effective value defined (P2#availability-time-offset); same effective value for every Representation of an Adaptation Set, Adaptation Set level recommended, absent in static MPDs (P2#segment-availability-general). Low latency: greater than 0 and below the maximum Segment duration in Chunked Adaptation Sets (P4#ll-chunked-as), absent in Segment Adaptation Sets (P4#ll-segment-as), parsed by clients (P4#ll-client); set on BaseURL by the ad MPD proxy (P5#ad-if5-mpd-proxy-guidelines).',
+  cons='Several applying values on distinct levels or mechanisms are additive, not overwritten (ED-12 supplement D5); effective value defined per delivery path, without double counting of inherited values (P2#availability-time-offset); same effective value for every Representation of an Adaptation Set, Adaptation Set level recommended, absent in static MPDs (P2#segment-availability-general). Low latency: greater than 0 and below the maximum Segment duration in Chunked Adaptation Sets (P4#ll-chunked-as), absent in Segment Adaptation Sets (P4#ll-segment-as), parsed by clients (P4#ll-client); set on BaseURL by the ad MPD proxy (P5#ad-if5-mpd-proxy-guidelines).',
   also=['P2#segment-availability-general', 'P2#timing-model-general', 'P3#common-mpd-requirements', 'P4#availability-window', 'P4#live-timing-model', 'P4#ll-segment-as', 'P4#ll-chunked-as', 'P4#ll-client', 'P5#ad-if5-media-presentation-requirements', 'P5#ad-if5-mpd-proxy-guidelines'],
   res='Home moved to Part 2 (direction D): Representation-level signalling is accepted with the same effective values (P2#segment-availability-general), which r8 and P4#ll-chunked-as follow; the Issue in P4#ll-chunked-as is removed.',
   re=[r'availabilityTimeOffset'], req=r'availabilityTimeOffset|availability time offset')
@@ -868,7 +868,7 @@ U('resync', 'status', 'Part 4 recommends Resync with prescribed parameter values
 U('service-description', 'claim', 'ServiceDescription@id is required, not only preferred.',
   cons='At least one ServiceDescription in low-latency services, recommended on the MPD level, otherwise in every Period; ServiceDescription@id required; Scope optional; other parameters permitted; DVB scope URN (P4#ll-so-requirements, P4#ll-service-description, P4#ll-dvb). Which description applies when both MPD and Period carry one is not specified (P4#ll-client; OQ-08).')
 U('availability-time-offset', 'claim', 'In static presentations @availabilityTimeOffset "should not" be present; clients ignore it.',
-  cons='At most one applying value per Representation and BaseURL path; effective value defined (P2#availability-time-offset); same effective value for every Representation of an Adaptation Set, Adaptation Set level recommended, recommended absent in static MPDs, where clients ignore it (P2#segment-availability-general). Low latency: greater than 0 and below the maximum Segment duration in Chunked Adaptation Sets (P4#ll-chunked-as), absent in Segment Adaptation Sets (P4#ll-segment-as), parsed by clients (P4#ll-client); set on BaseURL by the ad MPD proxy (P5#ad-if5-mpd-proxy-guidelines).')
+  cons='Several applying values on distinct levels or mechanisms are additive, not overwritten (ED-12 supplement D5); effective value defined per delivery path, without double counting of inherited values (P2#availability-time-offset); same effective value for every Representation of an Adaptation Set, Adaptation Set level recommended, recommended absent in static MPDs, where clients ignore it (P2#segment-availability-general). Low latency: greater than 0 and below the maximum Segment duration in Chunked Adaptation Sets (P4#ll-chunked-as), absent in Segment Adaptation Sets (P4#ll-segment-as), parsed by clients (P4#ll-client); set on BaseURL by the ad MPD proxy (P5#ad-if5-mpd-proxy-guidelines).')
 U('availability-time-complete', 'claim', 'The value true "should not" be signalled explicitly.',
   cons='Only on an element that also gives @availabilityTimeOffset; false only with a positive finite effective offset; true recommended not to be signalled (default) (P2#availability-time-complete). Effective value false in Low-Latency Chunked Adaptation Sets (P4#ll-chunked-as); absent in Low-Latency Segment Adaptation Sets (P4#ll-segment-as); clients parse it (P4#ll-client).')
 U('end-of-live', 'claim', 'The end is defined by Period@duration of the last Period or by MPD@mediaPresentationDuration.',
@@ -951,6 +951,16 @@ U('explicit-addressing', 'status', 'Decision 2.6 as qualified by the editor: Seg
   action='Q4 verification (V-08); shall not only if ISO prohibits it or as a recorded additional IOP constraint.')
 U('mpd-anchors', 'status', 'The Issue on #t= is now a note "ISO verification pending" (V-14).',
   incon='For a dynamic MPD with Period@start, the reference point of #t= and the handling of a time in a gap between Periods await ISO verification (V-14, note in P11#mpd-anchors; IOP v5 issue #77).')
+
+# --- Campaign 12 supplement, decision D3: Annexes Y and Z are not part of the published Part 1 5.0.0 ---------
+# The web edition of Part 1 reproduces 5.0.0 without them; they are kept in the next technical edition of Part 1
+# (development candidate). References to their anchors go to the published clause 7 or to the media parts.
+U('mpd-profiles', 'stale', 'Part 1 Annex Y (identifier types) is not part of the published 5.0.0 and left the web edition (decision D3); the DASH-IF identifiers are in P1#dash-if-identifiers.',
+  also_del=['P1#identifier-types-23009'], also_add=['P1#dash-if-identifiers'])
+U('mpd-descriptors', 'stale', 'Part 1 Annex Y (identifier types) is not part of the published 5.0.0 and left the web edition (decision D3); scheme identifiers are catalogued as P1#dash-if-identifiers describes.',
+  also_del=['P1#identifier-types-23009'], also_add=['P1#dash-if-identifiers'])
+U('mime-codecs', 'stale', 'The home was Part 1 Annex Y.2.2 (identifier types), which is not part of the published 5.0.0 and left the web edition (decision D3); the constraints are in the media parts, so the home is P7#content-requirements.',
+  owner='P7#content-requirements', also_del=['P7#content-requirements'])
 
 # Anchors whose requirements all belong to the feature (for requirement and check tracing).
 OWN_ALL = {
