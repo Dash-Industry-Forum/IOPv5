@@ -190,3 +190,32 @@ order Q4 items 1, 3, 2, 7, 4, 5, 6, then V-01 numbers, V-12, V-03, V-02 and V-13
   pointers for V-11 and the BaseURL questions once the library is available.
 - dashcheck PR tobbee/dashcheck#29 (merged 2026-12-25) turns year and month units in IOP durations
   into an error for IOP profiles, citing IOP v4.3 3.2.7.4 (public text).
+
+## 10. Update 2026-12-26: tasks added by decisions D1 to D5, and the access procedure
+
+Status: still blocked. The project has no library grant, and no lookup has been made. Nothing in this report is verified.
+
+New verification tasks. They are recorded in `docs/editor-candidate/OPEN-QUESTIONS.md`, each with the consequence of each answer:
+
+| V | Decision | Question (summary) | Held until verified |
+|---|---|---|---|
+| V-50 | D2 | ISO/IEC 23009-1 `@profiles` inheritance, subset and conformance semantics for a SegmentTemplate Adaptation Set of image Segments | Profile signalling of thumbnail Adaptation Sets: no rule enforced; the addressing exception P3-R043 applies |
+| V-55 | D5 | Is the `@availabilityTimeOffset` of the BaseURL used added to the segment-information value (clause cited as 5.3.9.5.3, number unchecked)? | P2-R169, P2-R173, P4-R175 statements experimental; P12-2-CLI-29 experimental |
+| V-56 | D5 | Which levels and mechanisms add: segment-information levels (replace or add), BaseURL levels, alternative BaseURL paths | Findings that do not hold under every reading are warnings |
+| V-57 | D5 | INF with a finite value; explicit 0 on a lower level; negative values | as V-56 |
+| V-58 | D5 | Which `@availabilityTimeComplete` applies when several elements of a path give an offset | as V-56 |
+| V-59 | D5 | Clause numbers in Part 2 `#availability-time-offset`; changes in the 6th edition | the numbers stay "number unchecked" |
+
+V-40 (Campaign 12 review fixes) is superseded by V-55 to V-58.
+
+Access procedure. The owner's procedure is kept with the owner's private Campaign 12 papers, not in this repository. It contains:
+- the exact policy entry, in the shape shown in section 8, extended with an empty `editorial` list;
+- an owner-run script that makes a backup and adds only this entry;
+- a read-only check of the binding.
+
+Two points belong to the owner:
+- The gateway returns library register metadata, not text excerpts. Questions about substance (V-01, V-09, V-50, V-55 to V-58) may therefore need the editor's own reading of the licensed text, recorded with its edition and clause.
+- Whether clause numbers confirmed by a lookup may be cited in this public repository.
+
+A session binds to a project by its start folder. After the grant, Q4 must run in a new session started in an IOPv5 folder.
+
