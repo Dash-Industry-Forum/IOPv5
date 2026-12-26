@@ -54,7 +54,7 @@ WORKSPACE = re.compile(r"(?<![\w.-])rag/[\w./-]*")             # paths of the au
 OLD_PREVIEW = "previews/tstockhammer-rag-workflow"
 REF = re.compile(r'(\s(?:href|src)=)(?:"([^"]*)"|([^\s">]+))')
 STYLE = f"""body{{font:1rem/1.5 {template.FONT};color:#1b1f24;max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}}
-a{{color:#0b57d0}}h1{{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2}}table{{border-collapse:collapse;width:100%}}
+a{{color:#0165ff}}h1{{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2}}table{{border-collapse:collapse;width:100%}}
 th,td{{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid #d0d7de}}
 .old{{background:#fff8e1;border:1px solid #d9a400;padding:.6rem .9rem}}"""
 RELEASE = "release.json"                                   # in a version folder made from HTML: what it was made from

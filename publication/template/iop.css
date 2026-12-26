@@ -1,7 +1,10 @@
 /* DASH-IF IOP v5 publication template. Loaded after Bikeshed's own styles. */
 :root {
-  --iop-blue: #0b57d0; --iop-deep: #0a2f6b; --iop-ink: #1b1f24; --iop-muted: #57606a; --iop-line: #d0d7de; --iop-wash: #f6f8fa;
-  --iop-draft: #b45309; --iop-review: #1d4ed8; --iop-published: #15803d;
+  /* Blue: DASH-IF brand blue #0165FF, as on dashif.org (layouts/partials/head.html) and in the DASH-IF logo.
+     --iop-deep is the same hue, darker, for text on tints and for the review state (contrast 7:1 on the tint). */
+  --iop-brand: #0165ff; --iop-blue: var(--iop-brand); --iop-deep: #0047b8; --iop-tint-blue: #e6f0ff;
+  --iop-ink: #1b1f24; --iop-muted: #57606a; --iop-line: #d0d7de; --iop-wash: #f6f8fa;
+  --iop-draft: #b45309; --iop-review: var(--iop-deep); --iop-published: #15803d;
   --iop-toc: 17rem;
   /* Typography: one font stack for screen and print (template.FONT; the home page and the version
      pages use the same). Sizes of headings, tables and code are set here for both media. */
@@ -24,7 +27,7 @@ main table.data { font-size: .95em; }
 .iop-legal p { margin: 0 0 .75em; }
 .iop-panel .iop-designation { margin-top: .6em; font-size: .85em; font-weight: bold; letter-spacing: .08em; }
 .draft { --iop-state: var(--iop-draft); --iop-tint: #fff7e6; }
-.review { --iop-state: var(--iop-review); --iop-tint: #eaf1ff; }
+.review { --iop-state: var(--iop-review); --iop-tint: var(--iop-tint-blue); }
 .published { --iop-state: var(--iop-published); --iop-tint: #e9f7ee; }
 .skip { position: absolute; left: -999em; }
 .skip:focus { left: 1em; top: 1em; background: #fff; padding: .5em 1em; z-index: 10; }
@@ -55,7 +58,7 @@ main table.data { font-size: .95em; }
 .iop-cover .logo { float: none; margin: 0 0 1em; }
 .iop-cover .logo img { width: 180px; height: auto; margin-left: -10px; }
 .iop-cover .logo a { border: 0; }
-.iop-panel { padding: 1.5em 1.75em 1.6em; color: #fff; background: var(--iop-deep); }
+.iop-panel { padding: 1.5em 1.75em 1.6em; color: #fff; background: var(--iop-brand); }
 .iop-panel p { margin: 0; }
 .iop-series { font-size: 1.02em; opacity: .9; }
 h1#title { margin: .3em 0 .45em; padding: 0; font-size: clamp(1.7rem, 4vw, 2.35rem); font-weight: 600; line-height: 1.2; color: #fff; text-align: left; }
@@ -86,7 +89,7 @@ h1#title .sep { position: absolute; left: -999em; }
   #toc.folds li.open > button::before { rotate: 45deg; translate: 0 -.1rem; }
   #toc.folds li > button:hover { color: var(--iop-blue); }
   #toc.folds li:has(> ol) > a { margin-right: 1.75rem; }
-  #toc a[aria-current] { color: var(--iop-blue); font-weight: 600; background: #e3ecfb; }
+  #toc a[aria-current] { color: var(--iop-deep); font-weight: 600; background: var(--iop-tint-blue); }
   #toc:focus { outline: 0; }
   body.toc-sidebar #toc { box-shadow: none; border-right: 1px solid var(--iop-line); background: var(--iop-wash); }
 }
