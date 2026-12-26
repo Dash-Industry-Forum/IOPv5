@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DASH-IF On-Demand Profile with the IOP v4.3 clause 3.2.4 presence rules (P3-R042: video @maxWidth, @maxHeight, @maxFrameRate, @par, Representation @sar; audio @lang, @audioSamplingRate, AudioChannelConfiguration) and a Thumbnail Tile Adaptation Set of Part 11 that uses simple addressing with $Number$ instead of indexed addressing (P3-R043, #ondemand-thumbnails, FR-04). -->
-<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011,http://dashif.org/guidelines/dash-if-ondemand" mediaPresentationDuration="PT600S" minBufferTime="PT2S">
+<!-- DASH-IF On-Demand Profile with the IOP v4.3 clause 3.2.4 presence rules (P3-R042: video @maxWidth, @maxHeight, @maxFrameRate, @par, Representation @sar; audio @lang, @audioSamplingRate, AudioChannelConfiguration) and a Thumbnail Tile Adaptation Set of Part 11 that uses simple addressing with $Number$ instead of indexed addressing (P3-R043, #ondemand-thumbnails, FR-04). The Thumbnail Tile Adaptation Set does not claim the on-demand profiles: its own @profiles names the ISO BMFF live profile, whose addressing it uses, and MPD@profiles lists that profile too (P3-R045, V-09 pending). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011,http://dashif.org/guidelines/dash-if-ondemand,urn:mpeg:dash:profile:isoff-live:2011" mediaPresentationDuration="PT600S" minBufferTime="PT2S">
   <Period id="p0" duration="PT600S">
     <AdaptationSet id="1" contentType="video" mimeType="video/mp4" maxWidth="1920" maxHeight="1080" maxFrameRate="25" par="16:9" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
       <Representation id="v1" bandwidth="800000" codecs="avc1.4d401f" width="1280" height="720" frameRate="25" sar="1:1">
@@ -19,7 +19,7 @@
         <SegmentBase timescale="48000" indexRange="800-1399"><Initialization range="0-799"/></SegmentBase>
       </Representation>
     </AdaptationSet>
-    <AdaptationSet id="3" contentType="image" mimeType="image/jpeg">
+    <AdaptationSet id="3" contentType="image" mimeType="image/jpeg" profiles="urn:mpeg:dash:profile:isoff-live:2011">
       <SegmentTemplate media="$RepresentationID$/tile$Number$.jpg" duration="100" startNumber="1"/>
       <Representation id="thumbnails" bandwidth="10000" width="2560" height="144">
         <EssentialProperty schemeIdUri="http://dashif.org/guidelines/thumbnail_tile" value="10x1"/>

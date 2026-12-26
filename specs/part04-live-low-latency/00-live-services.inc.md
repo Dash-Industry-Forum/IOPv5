@@ -298,8 +298,14 @@ Note: A dynamic Media Presentation that is never updated and has no known end
 `@duration` of the last Period) is permitted by the Timing Model
 [[DASHIF-TIMING]] but is not supported by this Part: as in IOP v4.3 (clause
 4.4.2.1, Table 13) [[DASHIF-IOP43]], a dynamic MPD without a known end has
-<code><b>MPD</b>@minimumUpdatePeriod</code>. A first Period without <code><b>Period</b>@start</code> (an early available Period in the sense of
-ISO/IEC 23009-1) is therefore not used in a live service; clients differ in how they treat it.
+<code><b>MPD</b>@minimumUpdatePeriod</code>, as required above for a dynamic service
+offering of this Part. This is a constraint of this Part on its live service offerings,
+not a prohibition in MPEG-DASH: content can use such a Media Presentation outside the claim
+of this Part, and clients that implement only this Part need not support it. A first Period
+without <code><b>Period</b>@start</code> is not used in a live service of this Part, because the first
+Period has a <code><b>Period</b>@start</code> (the requirement above, with the note V-23); ISO/IEC
+23009-1 is taken to call such a Period an early available Period (clause to be verified;
+V-23), and clients differ in how they treat it.
 
 ### Availability Window ### {#availability-window}
 
@@ -419,7 +425,7 @@ durations, availability timing, network conditions, and buffer requirements.
 The information required to calculate an optimal presentation delay might not always
 be available to DASH clients. Services <span class=modal-keyword>may</span> define the
 <code><b>MPD</b>@suggestedPresentationDelay</code> attribute to provide a suggested presentation
-delay. Clients <span class=modal-keyword>should</span> use <code><b>MPD</b>@suggestedPresentationDelay</code> when provided by the MPD.
+delay. Clients <span class=modal-keyword>should</span> use <code><b>MPD</b>@suggestedPresentationDelay</code> when provided by the MPD, except as specified below for low-latency operation.
 When <code><b>MPD</b>@suggestedPresentationDelay</code> is used, the client ignores any presentation
 delay that it calculated itself.
 

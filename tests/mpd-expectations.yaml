@@ -340,6 +340,8 @@ validate_part2_core_cmaf_mpd.py:
   # Representation without the descriptor is not a Thumbnail Tile Representation, so it is still checked.
   specs/part11-additional-technologies/examples/valid-thumbnails.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-part8.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-thumbnail-profiles.mpd: {}
   specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd:
     errors:
     - P2_CODECS_MISSING
@@ -408,6 +410,15 @@ validate_part3_on_demand_mpd.py:
     errors:
     - P3_ONDEMAND_PRESENCE_RULES
   specs/part03-on-demand/examples/per-rule/ondemand-presence-preselection.mpd: {}
+  # Campaign 12 review fixes (F-2): @audioSamplingRate and AudioChannelConfiguration absent: warning only,
+  # because Part 8 gives them an optional status (open question, Part 3 #ondemand-presence-rules).
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-part8.mpd:
+    warnings:
+    - P3_ONDEMAND_PRESENCE_RULES_PART8
+  # Campaign 12 review fixes (F-4): a Thumbnail Tile Adaptation Set without its own @profiles (P3-R045).
+  specs/part03-on-demand/examples/per-rule/ondemand-thumbnail-profiles.mpd:
+    errors:
+    - P3_ONDEMAND_THUMBNAIL_PROFILES
   specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd:
     errors:
     - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
@@ -836,5 +847,7 @@ validate_part11_additional_mpd.py:
     - P11_TRICKMODE_VALUE_MISSING
   specs/part11-additional-technologies/examples/valid-thumbnails.mpd: {}
   specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-part8.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-thumbnail-profiles.mpd: {}
   specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
   specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: {}

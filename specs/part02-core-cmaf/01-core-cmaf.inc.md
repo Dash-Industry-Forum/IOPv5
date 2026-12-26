@@ -476,7 +476,9 @@ update. See Part 4 for additional live and low-latency service constraints.
 
 <code><b>MPD</b>@mediaPresentationDuration</code> <span class=modal-keyword>may</span> be present in an MPD. If present, it <span class=modal-keyword>shall</span>
 accurately match the duration between the zero point on the MPD timeline and the
-end of the last Period. Clients <span class=modal-keyword>shall</span> calculate the total duration of a static
+end of the last Period.
+
+Clients <span class=modal-keyword>shall</span> calculate the total duration of a static
 presentation by adding up the durations of each Period, where the duration of a last
 Period without <code><b>Period</b>@duration</code> is derived from
 <code><b>MPD</b>@mediaPresentationDuration</code> [[!MPEGDASH]].
@@ -493,6 +495,12 @@ MPD often only adds <code><b>MPD</b>@mediaPresentationDuration</code> to the liv
 Where both are present, they agree; in ISO/IEC 23009-1,
 <code><b>MPD</b>@mediaPresentationDuration</code> determines the end of the last Period
 [[!MPEGDASH]] (Annex A.3.2, number unchecked).
+
+Note: ISO verification pending (V-41): the client rule above takes from ISO/IEC 23009-1 (Annex
+A.3.2, number unchecked) that <code><b>MPD</b>@mediaPresentationDuration</code> determines the end
+of a last Period without <code><b>Period</b>@duration</code>; the claim, not only the clause number,
+has not been checked against the cited edition. Interim treatment: the rule applies as an
+editor-resolved requirement, and its Part 12 statement is experimental.
 
 ### Representation Timing ### {#representation-timing}
 
@@ -779,6 +787,14 @@ they combine several values. To make the effective value unambiguous:
 
 For a Representation and each <b>BaseURL</b> that can be used to request its Media Segments, `@availabilityTimeOffset` <span class=modal-keyword>shall</span> be given on at most one of the segment information elements and <b>BaseURL</b> elements that apply.
 
+Note: ISO verification pending (V-40): the requirement above rests on the reading of ISO/IEC
+23009-1 (clause 5.3.9.5.3, number unchecked) that a value of `@availabilityTimeOffset` on the
+<b>BaseURL</b> is combined with the value of the segment information by addition; the claim, not
+only the clause number, has not been checked against the cited edition. Interim treatment: the
+requirement applies as an editor-resolved requirement, since with one value per path the
+effective value does not depend on the combination rule, and its Part 12 statement is
+experimental.
+
 The <dfn export>effective availability time offset</dfn> of a Representation for a
 <b>BaseURL</b> (delivery path) is the value of the one `@availabilityTimeOffset` that applies
 on that path, or 0 if none applies. Under the rule above, adding the values and taking
@@ -861,7 +877,17 @@ If `prft` boxes are present for a Representation that also has a <b>ProducerRefe
 
 A `prft` box corresponds to a <b>ProducerReferenceTime</b> element if it is in a Media
 Segment of the same Representation, its `reference_track_ID` identifies the track of
-the Representation, and its flags correspond to `@type` [[!MPEGDASH]] [[!ISOBMFF]].
+the Representation, and its `flags` correspond to `@type` as specified in
+[Part 4, Linkage of ProducerReferenceTime and prft boxes](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#ll-prft-linkage),
+which takes the correspondence from the DASH-IF change request "Low-latency Modes for DASH"
+(r8): `flags` 0 for `encoder` and 24 for `captured`.
+
+Note: ISO verification pending (V-10): the correspondence of the `flags` of a `prft` box to
+`@type`, on which the requirement above depends to select the `prft` boxes it compares, is
+taken from the DASH-IF change request r8 and assumed to agree with the semantics of the
+`flags` of the Producer Reference Time Box in [[!ISOBMFF]] (clause to be verified). Interim
+treatment: the r8 correspondence is used, as in Part 4, and the Part 12 statement of the
+requirement is experimental until the semantics are verified.
 
 <code><b>ProducerReferenceTime</b>@presentationTime</code> <span class=modal-keyword>should</span> be equal to the `@presentationTimeOffset` of the Representation (0 if absent), so that the mapping is anchored at the Period start.
 
@@ -2052,6 +2078,13 @@ segment loss is described by "missing content segments" ([[!MPEGDASH]] clause
 Segment that is not made available); a gap signalled as specified in
 [[#signalled-gaps]] is not a missing segment.
 
+Note: ISO verification pending (V-42): the requirement above takes from ISO/IEC 23009-1 (clause
+6.2.6, number unchecked) that the standard describes a loss of Media Segments as "missing content
+segments", and that this description is distinct from a gap signalled as in
+[[#signalled-gaps]]; the claim, not only the clause number, has not been checked against the
+cited edition. Interim treatment: the requirement applies to both forms of segment loss as an
+editor-resolved requirement, and its Part 12 statement is experimental.
+
 <figure>
   <img src="images/MissingSegment-FixWithPeriodSplitting.png" alt="The simplest correction is to start a new Period that does not include the affected Representation for the duration of the loss. Other Representations remain present and a client can often continue seamless playback without the missing Representation.">
   <figcaption>The simplest correction is to start a new Period that does not
@@ -2092,6 +2125,12 @@ Clients <span class=modal-keyword>should</span> follow redirections (for example
 Note: These rules follow IOP v4.3 [[DASHIF-IOP43]] clause 4.8.2.1, which takes them from
 ISO/IEC 23009-1 (Annex A.7, number unchecked), and apply to all services. A 4xx response
 for a Segment can mean that the Segment is no longer or not yet available.
+
+Note: ISO verification pending (V-43): the client rules on HTTP responses above are taken, through
+IOP v4.3 clause 4.8.2.1, from ISO/IEC 23009-1 (Annex A.7, number unchecked); the agreement of the
+rules with the cited edition, not only the clause number, has not been checked. Interim treatment:
+the rules apply as published in IOP v4.3 (agreed); they are recommendations, and their Part 12
+statements cannot fail.
 
 Note: In a dynamic presentation, a Media Segment that is not yet available because
 the client clock or the service is late is not lost; clients retry within the
@@ -2175,7 +2214,7 @@ MPD fields having datatype `xs:duration` <span class=modal-keyword>shall not</sp
   <caption>Part 2 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
-    <tr><td>0.6<td>2026-12-25<td>Campaign 12: editor decisions implemented (instruction blocks A to E of the IOPv5 editor, recorded in the decision register): in a Thumbnail Tile Adaptation Set, the permission to omit `@timescale` and `@codecs` covers all levels of the segment information, an inherited `@timescale` still applies, and the CMAF track constraints do not apply to image Segments (recommendation 2.3); <code><b>SegmentTemplate</b>@duration</code> with explicit addressing stays "should not" with an experimental check until the ISO/IEC 23009-1 text is checked, and the Note separates an ISO-derived requirement from an additional IOP constraint (recommendation 2.6, V-08); notes "ISO verification pending" on `$Time$` with `$Number$` (V-08), on the `@profiles` subset and inheritance (V-09) and on the five restatements P2-R111, P2-R112, P2-R189, P2-R191 and P2-R197 (V-01), the Issue on `$Time$` with `$Number$` replaced by its note; the Issue on edit lists and producer reference time replaced by a note "ISO verification pending (V-20)", without a requirement change (live stream); the drafting clause "Open Issues and Work Items" removed, its questions kept in the open-questions register of the editor's candidate.
+    <tr><td>0.6<td>2026-12-25<td>Campaign 12: editor decisions implemented (instruction blocks A to E of the IOPv5 editor, recorded in the decision register): in a Thumbnail Tile Adaptation Set, the permission to omit `@timescale` and `@codecs` covers all levels of the segment information, an inherited `@timescale` still applies, and the CMAF track constraints do not apply to image Segments (recommendation 2.3); <code><b>SegmentTemplate</b>@duration</code> with explicit addressing returns to "should not" (the campaign 11 recommendation of row 0.5 (campaign 11) had made it "shall not"), with an experimental check until the ISO/IEC 23009-1 text is checked, and the Note separates an ISO-derived requirement from an additional IOP constraint (recommendation 2.6, V-08); notes "ISO verification pending" on `$Time$` with `$Number$` (V-08), on the `@profiles` subset and inheritance (V-09) and on the five restatements P2-R111, P2-R112, P2-R189, P2-R191 and P2-R197 (V-01), the Issue on `$Time$` with `$Number$` replaced by its note; the Issue on edit lists and producer reference time replaced by a note "ISO verification pending (V-20)", without a requirement change (live stream); the drafting clause "Open Issues and Work Items" removed, its questions kept in the open-questions register of the editor's candidate. Campaign 12 review fixes: the correspondence of the `prft` `flags` to `@type` is attributed to the DASH-IF change request r8 through Part 4, with a note "ISO verification pending (V-10)"; notes "ISO verification pending" on the ISO-derived claims whose substance a requirement rests on, not only their clause number: the end of the last Period from `MPD@mediaPresentationDuration` (V-41), the addition of `@availabilityTimeOffset` values (V-40), "missing content segments" (V-42) and the HTTP response rules (V-43).
     <tr><td>0.5 (campaign 11)<td>2026-12-25<td>Recommendations of the campaign 11 editor review package (`docs/editor-candidate/c11/EDITOR-REVIEW-PACKAGE.md`, category 2), to apply on the editor's acceptance; the revision number changes when the candidate goes to WG review: <code><b>SegmentTemplate</b>@duration</code> shall not be present with explicit addressing (DASH-IF Timing Model; OQ-03); in a Thumbnail Tile Adaptation Set, `@timescale` and `@codecs` may be absent (IOP v4.3 clause 6.2.6; OQ-21).
     <tr><td>0.5<td>2026-12-24<td>Corrections after an independent technical review (`docs/editor-candidate/review-fixes-p2-p3.md`): definition of a low-latency service used by Parts 2 and 4; range of `@eptDelta` with simple addressing; early terminated Periods, excluded by the gap-free constraint set; Segment availability end time; availability window, effective `@availabilityTimeOffset` and the same-value rule per delivery path; low-latency BaseURL on the Adaptation Set level or above; element-level `@timeShiftBufferDepth` left to Part 4; MPD updates may replace a negative `S@r` and remove content at the end as Part 4 permits; testable `prft` `media_time` rule; profile identifiers in <code><b>MPD</b>@profiles</code> (IOP v4.3 2.4.2) and a recommendation for the `@profiles` subset relation; later-edition addressing features completed from the 2022 and 2026 schemas; recommendations against `$Time$` with `$Number$` and against `@duration` with a SegmentTimeline (open questions); UTCTiming recommended for a static MPD with `@availabilityStartTime`; MPEG-2 TS profile identifiers excluded; the DASH-IF On-Demand Profile identifier named among the identifiers Part 3 specifies.
     <tr><td>0.4<td>2026-12-24<td>Reconciliation with Part 4 revision 0.5 (`docs/editor-candidate/p2-p4-consistency.md`): availability attributes may be given in every Representation with the same effective values (Adaptation Set level recommended), listed as a difference from the Timing Model; general handling of HTTP responses and redirections (IOP v4.3 4.8.2.1); links to the Part 4 time shift buffer, MPD validity, chunked Adaptation Set and robustness clauses; a static MPD with `@availabilityStartTime` and UTCTiming; open question on `$Time$` and `$Number$` in one template; same-URL transition of live presentations listed as a difference from the Timing Model.

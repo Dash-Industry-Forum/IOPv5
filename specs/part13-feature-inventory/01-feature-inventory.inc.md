@@ -101,7 +101,7 @@ Each record of [[#feature-inventory]] has these fields:
   <dd>The owning part and the anchor of the clause that states the main constraints. For a feature assigned to an external specification, the IOP v5 clause that points to it; "none" if no part has text.</dd>
 
   <dt>Assignment</dt>
-  <dd>Exactly one of: an IOP v5 part (the home clause is authoritative), an external specification (named with its edition, or "edition to be verified"), not supported in IOP v5 (with a one-line rationale), or future enhancement (with the target part and work item). See [[#coverage-matrix]].</dd>
+  <dd>Exactly one of: an IOP v5 part (the home clause is authoritative), an external specification (named with its edition, or "edition to be verified"), not supported in IOP v5 (with a one-line rationale; this is not a prohibition: MPEG-DASH permits the feature, content can use it outside the IOP v5 claim, and IOP v5 clients need not support it), or future enhancement (with the target part and work item). See [[#coverage-matrix]].</dd>
 
   <dt>Constraints and exceptions</dt>
   <dd>A short summary with the anchors of the clauses that state the constraints, and any CMAF exception or exclusion of Part 2.</dd>

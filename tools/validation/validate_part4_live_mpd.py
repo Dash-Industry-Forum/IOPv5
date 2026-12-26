@@ -549,7 +549,8 @@ def validate_low_latency(root: ET.Element) -> list[Finding]:
                                 "or in every Period."))
     elif not descriptions:
         findings.append(finding("WARNING", "P4_LL_SERVICE_DESCRIPTION_ON_PERIOD",
-                                "The ServiceDescription should be a child of the MPD element."))
+                                "The ServiceDescription should be a child of the MPD element, except where the service "
+                                "configuration changes intentionally at a Period boundary (not visible in the MPD)."))
     for level, label in [(root, "MPD")] + [(p, f"Period[{i}]") for i, p in enumerate(periods, 1)]:
         scopes: dict[tuple, int] = {}
         for description in children(level, "ServiceDescription"):

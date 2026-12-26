@@ -158,9 +158,18 @@ recommendations:
 - At least one <b>ServiceDescription</b> element <span class=modal-keyword>shall</span> be present. If the MPD has no
     <b>ServiceDescription</b> element as a child of the <b>MPD</b> element, every Period
     <span class=modal-keyword>shall</span> contain one. The <b>ServiceDescription</b> <span class=modal-keyword>should</span> be a child of the <b>MPD</b>
-    element. `ServiceDescription@id` <span class=modal-keyword>shall</span> be present; the MPD schema of the 6th
+    element, except where the service configuration changes intentionally at a Period boundary;
+    a <b>ServiceDescription</b> of the new Period then carries the new values (see the last item of
+    this list). `ServiceDescription@id` <span class=modal-keyword>shall</span> be present; the MPD schema of the 6th
     edition of [[!MPEGDASH]] requires it (in the 5th edition schema it is optional).
     At each level, that is, among the children of the <b>MPD</b> element and among the children of each <b>Period</b> element, at most one <b>ServiceDescription</b> element without a <b>Scope</b> element <span class=modal-keyword>should</span> be present, and at most one for each distinct <b>Scope</b>.
+
+    Note: ISO verification pending (V-11): the precedence between a <b>ServiceDescription</b> of
+    the MPD and one of the current Period is taken to be given by ISO/IEC 23009-1, in the table
+    that DVB-DASH clause 10.20.3 cites as its Table 4 (clause to be verified); interim treatment:
+    where a <b>ServiceDescription</b> of a Period applies, it takes effect for that Period
+    ([[#ll-client]]), this Part states no other precedence rule, and the multiplicity check
+    `P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS` stays a warning.
 - One or several <b>Scope</b> elements <span class=modal-keyword>may</span> be present. The <b>Scope</b> element specifies
     the scope of the service description element. If present, the service
     description only targets DASH clients within the scope of this descriptor.
@@ -183,10 +192,20 @@ recommendations:
     <b>ProducerReferenceTime</b> element of the MPD. If <b>ProducerReferenceTime</b>
     elements with different `@type` values are present, `Latency@referenceId`
     <span class=modal-keyword>should</span> be present, except where the following recommendation applies.
+
     In a Media Presentation with more than one Period, `Latency@referenceId`
     <span class=modal-keyword>should not</span> be present in a <b>ServiceDescription</b> that is a child of the
     <b>MPD</b> element, unless the time mapping of the <b>ProducerReferenceTime</b> element
     that it identifies applies throughout the Media Presentation.
+
+    Note: ISO verification pending (V-24): ISO/IEC 23009-1 (clause to be verified) is
+    taken to leave the selection of the <b>ProducerReferenceTime</b> element, and of its
+    `@type`, to the client when `Latency@referenceId` is absent, and to give no rule for
+    an MPD-level `Latency@referenceId` in a Media Presentation with more than one Period;
+    interim treatment: the recommendation above and the client recommendation of
+    [[#ll-client]] are IOP recommendations (editor-resolved), an MPD-level
+    `Latency@referenceId` in a multi-Period MPD is reported as a warning only, and the
+    Part 12 statements are experimental.
 
     Note: `ProducerReferenceTime@id` is unique within the MPD
     ([Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time)),
@@ -199,14 +218,6 @@ recommendations:
     <b>ProducerReferenceTime</b> element of the current Period ([[#ll-client]]). A
     <b>ServiceDescription</b> of a Period can identify a <b>ProducerReferenceTime</b>
     element of that Period.
-
-    Note: ISO verification pending (V-24): ISO/IEC 23009-1 (clause to be verified) is
-    taken to leave the selection of the <b>ProducerReferenceTime</b> element, and of its
-    `@type`, to the client when `Latency@referenceId` is absent, and to give no rule for
-    an MPD-level `Latency@referenceId` in a Media Presentation with more than one Period;
-    interim treatment: the two recommendations above are IOP recommendations
-    (editor-resolved), an MPD-level `Latency@referenceId` in a multi-Period MPD is reported
-    as a warning only, and the Part 12 statement is experimental.
 - A <b>PlaybackRate</b> element <span class=modal-keyword>may</span> be present to provide a permission on the
     boundaries for this service. If present, it <span class=modal-keyword>shall</span> contain at least one of the
     following:
@@ -315,20 +326,24 @@ which the movie fragment is finalized or written, are not assigned to `encoder` 
 `captured` by [[DASHIF-LL-R8]]; this Part does not declare them invalid. No `flags`
 value is specified for `application`.
 
-Note: ISO verification pending (V-10): the correspondence above, `flags` 0 for `encoder`
-and 24 for `captured`, is taken from [[DASHIF-LL-R8]] and assumed to agree with the
-semantics of the `flags` of the Producer Reference Time Box in [[ISOBMFF]] (clause to be
-verified), which may also give a value for `application` and a meaning to other values;
-interim treatment: the r8 correspondence is applied and is not normative beyond r8,
-conformance checks accept 0 for `encoder` and 24 for `captured` and report other values
-for information only, and no value is specified for `application`.
-
 The offsets of an element and of a `prft` box, the criterion for the same mapping
 (within the duration of one sample), the requirement that both describe the same
 mapping, and the constraints on the `media_time` and the version of the box are
 specified in [Part 2, Producer reference time](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time).
 
-If `@inband` is `true`, the Representations <span class=modal-keyword>shall</span> carry `prft` boxes with the corresponding `flags`.
+If `@inband` is `true`, the Representations <span class=modal-keyword>shall</span> carry `prft` boxes.
+
+The `flags` of these `prft` boxes <span class=modal-keyword>should</span> correspond to `@type` as specified above, that is, as in [[DASHIF-LL-R8]].
+
+Note: ISO verification pending (V-10): the correspondence above, `flags` 0 for `encoder`
+and 24 for `captured`, is taken from [[DASHIF-LL-R8]] and assumed to agree with the
+semantics of the `flags` of the Producer Reference Time Box in [[ISOBMFF]] (clause to be
+verified), which may also give a value for `application` and a meaning to other values;
+interim treatment: the presence of the `prft` boxes is required, while the correspondence of
+their `flags` to `@type` is a recommendation, not a requirement, until the ISO semantics are
+verified; conformance checks accept 0 for `encoder` and 24 for `captured`, report other
+values for information only and do not fail content on them, and no value is specified for
+`application`.
 
 Note: How the `media_time` of a `prft` box relates to edit lists is not settled by the text available
 to the editors; the constraint and its interim treatment are in
@@ -552,14 +567,7 @@ consuming legacy low-latency content are also provided.
         presentation time target and constraints of clause 10.20.4 of the DVB-DASH
         specification [[DVBDASH]].
     - A <b>ServiceDescription</b> whose <b>Scope</b> the client does not recognize is
-        ignored ([[#ll-so-requirements]]). A <b>ServiceDescription</b> that is a child of the <b>MPD</b> element applies to the whole Media Presentation, and one that is a child of a <b>Period</b> element applies to that Period only [[DVBDASH]] (clause 10.20.3); the precedence between the two levels is that of [[!MPEGDASH]] (clause to be verified). Deployed clients differ in how they resolve the two levels, so a service that needs a defined behaviour uses the MPD level only.
-
-        Note: ISO verification pending (V-11): the precedence between a
-        <b>ServiceDescription</b> of the MPD and one of the current Period is taken to be
-        given by ISO/IEC 23009-1, in the table that DVB-DASH clause 10.20.3 cites as its
-        Table 4 (clause to be verified); interim treatment: this Part states no precedence
-        rule, a service that needs a defined behaviour uses the MPD level only, and the
-        multiplicity check `P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS` stays a warning.
+        ignored ([[#ll-so-requirements]]). A <b>ServiceDescription</b> that is a child of the <b>MPD</b> element applies to the whole Media Presentation, and one that is a child of a <b>Period</b> element applies to that Period only [[DVBDASH]] (clause 10.20.3); the precedence between the two levels is that of [[!MPEGDASH]] (clause to be verified). The MPD level is recommended ([[#ll-so-requirements]]). A <b>ServiceDescription</b> of a Period is used where the service configuration changes intentionally at a Period boundary, and where it applies, it takes effect for that Period; beyond this, the precedence is pending verification (V-11, noted in [[#ll-so-requirements]]), and deployed clients differ in how they resolve the two levels.
     - If the max latency is set, the service provider indicates the maximum
         presentation latency in milliseconds. This value indicates a content
         provider's desire for the content not to be presented if the latency exceeds

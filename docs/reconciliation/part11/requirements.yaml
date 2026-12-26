@@ -733,7 +733,7 @@ requirements:
     the Segments.
 - id: P11-R026
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 305
+  line: 313
   anchor: thumbnail-timing
   clause: 4.3.3
   heading: Tile and Thumbnail Timing
@@ -769,7 +769,7 @@ requirements:
     1 and no @presentationTimeOffset. Not checked by the MPD validator (definition).'
 - id: P11-R027
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 309
+  line: 317
   anchor: thumbnail-timing
   clause: 4.3.3
   heading: Tile and Thumbnail Timing
@@ -796,7 +796,7 @@ requirements:
     top row"); "shall" because it defines the layout. Needs the image.
 - id: P11-R028
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 318
+  line: 326
   anchor: thumbnail-timing
   clause: 4.3.3
   heading: Tile and Thumbnail Timing
@@ -824,7 +824,7 @@ requirements:
     pixel, e.g. black). Permissions.
 - id: P11-R029
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 421
+  line: 433
   anchor: mpd-patch
   clause: 4.5.2
   heading: MPD Patch
@@ -854,7 +854,7 @@ requirements:
     Not checked: whether the complete MPD is offered is not visible in one MPD.'
 - id: P11-R030
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 442
+  line: 451
   anchor: cmcd
   clause: 4.5.3
   heading: Common Media Client Data
@@ -884,7 +884,7 @@ requirements:
     CTA-5004, without restating it. Edition of CTA-5004 to cite: verification task. Client behaviour.'
 - id: P11-R031
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 457
+  line: 466
   anchor: content-steering
   clause: 4.5.4
   heading: Content Steering
@@ -915,7 +915,7 @@ requirements:
     proposed to Part 12 (experimental); no local check.'
 - id: P11-R032
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 459
+  line: 468
   anchor: content-steering
   clause: 4.5.4
   heading: Content Steering
@@ -945,7 +945,7 @@ requirements:
     ETSI TS 103 998 V1.1.1 clause 7 (text compared).'
 - id: P11-R033
   file: specs/part11-additional-technologies/11-additional-technologies.inc.md
-  line: 477
+  line: 486
   anchor: url-parameters
   clause: 4.5.5
   heading: URL Query and Header Parameters
