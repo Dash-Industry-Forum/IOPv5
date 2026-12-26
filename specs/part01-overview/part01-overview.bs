@@ -11,9 +11,9 @@ Editor: Mike Dolan, Pearl TV, https://www.linkedin.com/in/michael-dolan-50872355
 Abstract: Overview of DASH-IF Interoperability Guidelines (IOP) v5: scope, the multi-part document structure, references, terms, symbols, abbreviations, and conformance/style conventions. Working draft authored in the IOPv5 workspace.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F27" target="_blank">Currently open Part 1 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+1%5D%3A+" target="_blank">File a new Part 1 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/27" target="_blank">Part 1 project</a>)
-!Document Status: <strong>Working Draft 0.3</strong>, Bikeshed edition of the published version 5.0.0.<br><small>See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#document-status">Annex Z: Document Status</a> for versioning and workflow.</small>
+!Document Status: <strong>Working Draft 0.3</strong>, Bikeshed edition of the published version 5.0.0.<br><small>Annexes Y and Z of earlier drafts are not part of the published version 5.0.0 and are not in this edition; they are kept in the next technical edition of Part 1, a development candidate.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
-!Contributing: See <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#contributing">Part 1 Annex Z.5 Contributing and Reviewing</a>.
+!Contributing: Issues and pull requests in the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>; see Annex Z.5 (Contributing and Reviewing) of the next technical edition of Part 1, a development candidate (not part of the published Part 1 version 5.0.0).
 !Key Words: Overview, Architecture, Interfaces
 </pre>
 
@@ -133,16 +133,6 @@ Abstract: Overview of DASH-IF Interoperability Guidelines (IOP) v5: scope, the m
   "ETSI103769": {
     "title": "ETSI TS 103769: Adaptive media streaming over IP multicast",
     "publisher": "ETSI"
-  },
-  "DASHIF-IDENTIFIERS": {
-    "href": "https://dashif.org/identifiers/introduction/",
-    "title": "DASH-IF Identifier Registry",
-    "publisher": "DASH Industry Forum"
-  },
-  "DASHIF-CODECS": {
-    "href": "https://dashif.org/codecs/introduction/",
-    "title": "DASH-IF Codec Registry",
-    "publisher": "DASH Industry Forum"
   }
 }
 </pre>
@@ -161,8 +151,4 @@ path: 01-overview.inc.md
 
 <pre class=include>
 path: 02-architecture.inc.md
-</pre>
-
-<pre class=include>
-path: 03-maintenance.inc.md
 </pre>

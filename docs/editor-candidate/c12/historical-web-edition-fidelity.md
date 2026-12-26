@@ -7,6 +7,17 @@ document gives the verdicts.
 
 ## 1. Verdicts
 
+**Update after editor decision D3 (Campaign 12 supplement, branch `campaign12/final-d34`).** Annexes Y and Z are
+removed from the web edition of Part 1 5.0.0 and kept in the next technical edition. FR-09 rerun for Part 1
+(`compare_published.py` and the word diff of `fidelity/fr09/scripts/worddiff.py` on the template build): 41 of 41
+clauses with the published numbers, 46 of 46 modal sentences identical, `additions.csv` empty, no clause that the PDF
+lacks, the word diff has the same six presentation-only places as before (IPR disclaimer sub-heading, figure labels
+of 5.1 and 5.3, captions of 5.2 and Annex X, typed table number of Annex A); cover series, title, identity line and
+designation as in the PDF (H-1 done). Verdict for Part 1: **web edition can be confirmed** by its editor. The first
+release nevertheless stays PDF-only for Part 1 unless the editor decides otherwise (D3: "may remain PDF-only for
+Part 1 until its historical HTML reproduction passes fidelity verification"); confirming it before the first release
+is now possible. The table below is the verdict before D3.
+
 | Part | Published version reproduced | Verdict | Reasons |
 |---|---|---|---|
 | 1 | 5.0.0 (2022-06-23) | **Not yet: PDF-only first release** | Content of clauses 1 to 7, Annex A and Annex X matches (46 of 46 modal sentences identical). But the web edition adds **Annex Y (DASH-IF Registries) and Annex Z (Document Status)**, about 1,700 words of informative text that the published PDF does not contain (section 4.1). Also H-1 (historical cover title) |

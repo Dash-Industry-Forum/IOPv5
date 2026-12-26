@@ -8,7 +8,7 @@ All seven published parts now carry the text of their published version, on the 
 
 | Part | Baseline | Requirement sentences: published / identical / changed / missing | Records | Open |
 |---|---|---|---|---|
-| 1 | 5.0.0 | 46 / 45 / 1 / 0 | [part01](../reconciliation/part01/README.md) | Editor confirms; annexes Y and Z are new and informative |
+| 1 | 5.0.0 | 46 / 45 / 1 / 0 | [part01](../reconciliation/part01/README.md) | Editor confirms; Annexes Y and Z removed by D3 (Campaign 12; kept in the development candidate); Campaign 12 rerun: 46 / 46 identical, no added text |
 | 5 | 5.0.0 | 268 / 264 / 4 / 0 | [part05](../reconciliation/part05/README.md) | Editor confirms; 20 proposals from the earlier draft |
 | 6 | 5.1.0 | 152 / 152 / 0 / 0 | [part06](../reconciliation/part06/README.md) | Editor confirms |
 | 7 | 5.1.0 | 73 / 68 / 5 / 0 | [part07](../reconciliation/part07/README.md) | Issues #111 to #117 |

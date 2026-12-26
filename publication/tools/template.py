@@ -28,6 +28,11 @@ OLD_ADDRESS = "https://dashif.org/Guidelines/iop-v5/"     # written in the sourc
 WEB_EDITIONS = ("Unconfirmed Web Edition", "Published")   # statuses of a web edition of a published version
 DRAFT_REVISION = re.compile(r"0\.(\d+)")                    # Revision of a part that was never published
 SEMVER = re.compile(r"5\.\d+\.\d+(?:-draft\.\d+)?")         # version of a part: 5.x.y, or 5.x.y-draft.N
+# Folder of a supplementary HTML representation of a published version (editor decision D4, Campaign 12;
+# docs/publication/supplementary-html-design.md): part-1/5.0.0-html.1/. It is outside SEMVER, so it is
+# never taken for a version folder. Opt-in: only a catalogue entry "html" and assemble_site.py
+# --supplements make one; without both, every output is the same as without the mechanism.
+SUPPLEMENT = re.compile(r"(5\.\d+\.\d+)-html\.([1-9]\d*)")
 FONT = 'Arial, Helvetica, "Liberation Sans", sans-serif'    # the one font stack of HTML, PDF, home and archive pages
 
 # A page of a published version names no later version, so that it never has to change. It finds
@@ -202,19 +207,47 @@ def web_edition(doc: dict) -> bool:
     return doc["status"] in WEB_EDITIONS and "published" in doc and version(doc) == str(doc["published"]["version"])
 
 
+def html_entry(item: dict) -> dict | None:
+    """The supplementary HTML representation that the catalogue lists for a published version, or None.
+
+    "html": {k: 1, date: ..., reference: ...} in a version entry of parts.yaml says that the confirmed HTML
+    representation number k of that version is published at part-N/<version>-html.<k>/ (k = 1, 2, ...;
+    a corrected representation gets the next k, and the earlier ones stay)."""
+    entry = item.get("html")
+    if entry is None:
+        return None
+    if not isinstance(entry, dict) or not isinstance(entry.get("k"), int) or entry["k"] < 1 or "date" not in entry:
+        raise ValueError(f"version {item.get('version')}: html needs k (1, 2, ...) and date, not {entry!r}")
+    return entry
+
+
+def supplement_folders(doc: dict) -> list[str]:
+    """Every supplement folder of doc that the catalogue lists, for example ["5.0.0-html.1"]."""
+    return [f"{item['version']}-html.{k}" for item in versions(doc) if (entry := html_entry(item))
+            for k in range(1, entry["k"] + 1)]
+
+
 def kind(doc: dict) -> str:
     """release: a DASH-IF publication (status Published, version of the latest published version).
+    supplement: a release whose version is published already as PDF only; the confirmed HTML representation
+    of that version, at its own folder (the catalogue names it with "html", see html_entry).
     web-edition: an unconfirmed web edition of a published version.
     candidate: everything else, that is a draft, an errata candidate or a version under review.
     """
     if web_edition(doc):
-        return "release" if doc["status"] == "Published" else "web-edition"
+        if doc["status"] != "Published":
+            return "web-edition"
+        return "supplement" if html_entry(doc["published"]) else "release"
     return "candidate"
 
 
 def folder_name(doc: dict) -> str:
-    """Folder of this build on the site: the version for a release, draft/ for anything else."""
-    return str(doc["published"]["version"]) if kind(doc) == "release" else "draft"
+    """Folder of this build on the site: the version for a release, <version>-html.<k> for a supplement,
+    draft/ for anything else."""
+    what = kind(doc)
+    if what == "supplement":
+        return f"{doc['published']['version']}-html.{html_entry(doc['published'])['k']}"
+    return str(doc["published"]["version"]) if what == "release" else "draft"
 
 
 def canonical(data: dict, doc: dict) -> str:
@@ -307,8 +340,12 @@ def header(folder: str) -> str:
     ident = identity(data, doc, day)
     edition = reproduced(doc)                      # a web edition shows the series and title of its PDF
     what = kind(doc)
-    if what == "release":
+    if what in ("release", "supplement"):
         day = str(doc["published"]["date"])       # a release is dated by its publication, as its cover and PDF show
+    if what == "supplement":                      # S-3: the published PDF stays the specification
+        p = doc["published"]
+        sentence = (f"This is an HTML representation of the published version {p['version']}, confirmed to match its PDF. "
+                    f"The published PDF (SHA-256 {p.get('sha256', '')}) is the DASH-IF specification.")
     banner = BANNER.get(what, "")
     name = html.escape(label(doc, edition))
     shown = name if "number" not in doc else (
@@ -321,6 +358,10 @@ def header(folder: str) -> str:
     commit = git("rev-parse", "--short", "HEAD")
     if what == "release":
         shown_version = f"{number_}, published {long_date(doc['published']['date'])}"
+    elif what == "supplement":
+        entry = html_entry(doc["published"])
+        shown_version = (f"{number_}, published {long_date(doc['published']['date'])}. "
+                         f"HTML representation {entry['k']}, added {long_date(entry['date'])}")
     elif web_edition(doc):
         shown_version = (f"{number_}, published {long_date(doc['published']['date'])}. "
                          + (f"Web edition, last changed {long_date(day)}" if day else "Web edition"))
@@ -345,7 +386,7 @@ def header(folder: str) -> str:
     facts = {"identity": ident, "version": number_, "status": doc["status"], "date": day, "kind": what,
              "canonical": canonical(data, doc)}
     metas = "".join(f'\n  <meta name="iop-{k}" content="{html.escape(str(v))}">' for k, v in facts.items())
-    robots = "" if what == "release" else '\n  <meta name="robots" content="noindex, nofollow">'
+    robots = "" if what in ("release", "supplement") else '\n  <meta name="robots" content="noindex, nofollow">'
     moved = moved_anchors(folder)
     moved_json = (f'\n<script type="application/json" id="iop-moved">{json.dumps(moved, sort_keys=True)}</script>'
                   if moved else "")

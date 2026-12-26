@@ -26,6 +26,14 @@ empty FILE is a PDF-only release: the home page and the version pages with the p
 last release). Version folders are immutable: every part-N/<version>/ of OLD is copied unchanged,
 and the assembly stops if this release would put other content there (another PDF, or a release
 of the same version from changed sources), or if the catalogue no longer lists a version of OLD.
+
+--supplements: opt-in, off by default (editor decision D4, Campaign 12; supplementary-html-design.md).
+A version published as PDF only may get a confirmed HTML representation later, in its own folder
+part-N/<version>-html.<k>/, without a new version number and without touching part-N/<version>/.
+The catalogue names it ("html" in the version entry) and the part is released with status Published.
+Without this option such a catalogue entry stops the assembly, and nothing else changes: with no
+"html" entry the site is byte for byte the same with or without the option. Supplement folders of OLD
+are as immutable as version folders.
 """
 from __future__ import annotations
 
@@ -50,6 +58,7 @@ a{{color:#0b57d0}}h1{{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2}}tabl
 th,td{{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid #d0d7de}}
 .old{{background:#fff8e1;border:1px solid #d9a400;padding:.6rem .9rem}}"""
 RELEASE = "release.json"                                   # in a version folder made from HTML: what it was made from
+SUPPLEMENT = "supplement.json"                             # in a supplement folder: what it represents and was made from
 SUPERSEDED = template.SUPERSEDED
 
 
@@ -95,24 +104,34 @@ def version_page(doc: dict, item: dict, pdf: str) -> str:
                     '<html lang="en">', f'<html lang="en" data-version="{html.escape(str(item["version"]))}">', 1)
 
 
-def latest_script(doc: dict) -> str:
+def latest_script(doc: dict, supplements: bool = False) -> str:
     newest = versions(doc)[0]["version"] if versions(doc) else ""
-    return f"window.IOP_LATEST = {json.dumps(str(newest))};\n"
+    text = f"window.IOP_LATEST = {json.dumps(str(newest))};\n"
+    shown = {str(v["version"]): f"{v['version']}-html.{e['k']}" for v in versions(doc) if (e := template.html_entry(v))}
+    if supplements and shown:
+        # Mutable, read by later pages: which published versions have an HTML representation (S-6).
+        text += f"window.IOP_HTML = {json.dumps(shown, sort_keys=True)};\n"
+    return text
 
 
-def history_page(doc: dict, with_draft: bool = True, with_html: frozenset[str] = frozenset()) -> str:
+def history_page(doc: dict, with_draft: bool = True, with_html: frozenset[str] = frozenset(),
+                 supplements: dict[str, tuple[str, str]] | None = None) -> str:
     """The version archive of a part. with_html: the versions whose folder on the site holds an HTML
     edition; the others are published as PDF only, and the page says so (D3: the missing HTML
-    edition is recorded)."""
+    edition is recorded). supplements: version -> (folder, date) of its latest HTML representation
+    on the site (D4); only given with --supplements."""
     def name(v: dict) -> str:
         shown = template.title(doc, v)
         return "" if shown == doc["title"] else f'<br><span class="old">Published as “{html.escape(shown)}”</span>'
 
     def formats(v: dict, i: int) -> str:
+        if supplements and str(v["version"]) in supplements:
+            folder, date = supplements[str(v["version"])]
+            return f'PDF; <a href="../{folder}/">HTML representation</a> added {date}'
         return "PDF and HTML" if str(v["version"]) in with_html else "PDF only; no HTML edition"
     rows = "".join(f'<tr><td><a href="../{v["version"]}/">V{v["version"]}</a>{name(v)}<td>{v["date"]}'
                    f'<td>{"Published" if i == 0 else "Superseded"}<td>{formats(v, i)}' for i, v in enumerate(versions(doc)))
-    if with_draft and template.kind(doc) != "release":
+    if with_draft and template.kind(doc) not in ("release", "supplement"):
         draft = template.version(doc)
         rows += f'<tr><td><a href="../draft/">{draft}</a><td><td>{doc["status"]}, not a DASH-IF publication<td>HTML and PDF'
     return page(f"{template.label(doc)}: versions",
@@ -206,6 +225,39 @@ def same_tree(a: Path, b: Path) -> bool:
     return files_a == files_b and all(filecmp.cmp(a / f, b / f, shallow=False) for f in files_a)
 
 
+def keep_supplements(site: Path, previous: Path, docs: list[dict], notes: list[str], problems: list[str]) -> None:
+    """Supplement folders (part-N/<version>-html.<k>/) of the deployed site are immutable like version folders (S-5)."""
+    listed = {(address(d), s) for d in docs for s in template.supplement_folders(d)}
+    for old in sorted(p for p in previous.glob("*/*") if p.is_dir() and template.SUPPLEMENT.fullmatch(p.name)):
+        key = (old.parent.name, old.name)
+        new = site / key[0] / key[1]
+        if key not in listed:
+            problems.append(f"{key[0]}/{key[1]}/ is on the site, but parts.yaml no longer lists this HTML representation")
+            continue
+        made, kept = new / SUPPLEMENT, old / SUPPLEMENT
+        if made.is_file() and kept.is_file():
+            if text_of(json.loads(made.read_text(encoding="utf-8"))["sources"]) != text_of(json.loads(kept.read_text(encoding="utf-8"))["sources"]):
+                problems.append(f"{key[0]}/{key[1]}/ is published already; a corrected HTML representation needs the next html.k")
+        elif made.is_file():
+            problems.append(f"{key[0]}/{key[1]}/ is on the site without {SUPPLEMENT}; it cannot be replaced")
+        if new.exists() and not same_tree(new, old):
+            notes.append(f"{key[0]}/{key[1]}/ kept as it is on the site")
+        shutil.rmtree(new, ignore_errors=True)
+        shutil.copytree(old, new)
+
+
+def new_supplements(site: Path, previous: Path | None, docs: list[dict], problems: list[str]) -> None:
+    """A supplement folder is added only for a version that is on the deployed site already (S-4)."""
+    for doc in docs:
+        for folder in template.supplement_folders(doc):
+            if not (site / address(doc) / folder).is_dir():
+                continue
+            version = template.SUPPLEMENT.fullmatch(folder)[1]
+            if previous is None or not (previous / address(doc) / version).is_dir():
+                problems.append(f"{address(doc)}/{folder}/: version {version} is not on the deployed site, so it "
+                                "has no published PDF to represent (a supplement needs --previous)")
+
+
 def keep_versions(site: Path, previous: Path, docs: list[dict]) -> list[str]:
     """Version folders are immutable: copy those of the previous site, and refuse to change them.
 
@@ -237,19 +289,27 @@ def keep_versions(site: Path, previous: Path, docs: list[dict]) -> list[str]:
             notes.append(f"{key[0]}/{key[1]}/ kept as it is on the site")
         shutil.rmtree(new, ignore_errors=True)
         shutil.copytree(old, new)
+    if any(template.supplement_folders(d) for d in docs) or any(
+            template.SUPPLEMENT.fullmatch(p.name) for p in previous.glob("*/*") if p.is_dir()):
+        keep_supplements(site, previous, docs, notes, problems)
     if problems:
         raise Immutable("\n".join(problems))
     return notes
 
 
 def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | None = None,
-             previous: Path | None = None) -> list[str]:
+             previous: Path | None = None, supplements: bool = False) -> list[str]:
     """released: folders whose web edition goes on the site; None = all (a preview).
+    supplements: allow supplementary HTML representations (D4); off by default.
 
     Returns notes; raises Immutable if a version folder of the previous site would change.
     """
     data = template.catalogue()
     docs = data["parts"] + data["companions"]
+    asked = [f"{address(d)}/{s}" for d in docs for s in template.supplement_folders(d)]
+    if asked and not supplements:
+        raise Immutable("parts.yaml lists HTML representations (" + ", ".join(asked) + "), but the supplementary-HTML "
+                        "mechanism is off; it needs --supplements (docs/publication/supplementary-html-design.md)")
     write(site / "index.html", rewrite((dist / "index.html").read_text(encoding="utf-8"), "./", docs, released))
     shutil.copy2(dist / template.LOGO, site / template.LOGO)
     write(site / "404.html", page("Page not found", '<h1>Page not found</h1><p>See the <a href="/IOPv5/">list of all parts</a>.</p>'))
@@ -264,15 +324,24 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
             write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../#{template.anchor(doc)}", data["series"]))
             continue
         release = web and template.kind(doc) == "release"
+        supplement = web and template.kind(doc) == "supplement"
         if web:
             source = (dist / f"{folder}.html").read_text(encoding="utf-8")
             where = here / template.folder_name(doc)
-            write(where / "index.html", rewrite(source, "../../", docs, released, stable=release))
+            write(where / "index.html", rewrite(source, "../../", docs, released, stable=release or supplement))
             copy_resources(source, dist, where)
             if release:
                 write(where / RELEASE, json.dumps({"document": folder, "version": template.version(doc),
                                                    "commit": template.git("rev-parse", "HEAD"),
                                                    "sources": content_id(doc)}, indent=1) + "\n")
+            if supplement:
+                p = doc["published"]
+                write(where / SUPPLEMENT, json.dumps({"document": folder, "represents": str(p["version"]),
+                                                      "html": template.html_entry(p), "pdf": p["url"].rsplit("/", 1)[1],
+                                                      "pdf_sha256": p.get("sha256", ""),
+                                                      "commit": template.git("rev-parse", "HEAD"),
+                                                      "sources": content_id(doc)}, indent=1, default=str) + "\n")
+                supplement_pdf(doc, where)
         for item in versions(doc):
             pdf, name = item["url"], item["url"].rsplit("/", 1)[1]
             folder_v = here / str(item["version"])
@@ -289,7 +358,7 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
                 write(folder_v / "index.html", version_page(doc, item, pdf))
         if release:
             one_pdf(doc, where)
-        write(here / "latest.js", latest_script(doc))
+        write(here / "latest.js", latest_script(doc, supplements))
         latest = f"{doc['published']['version']}/" if "published" in doc else "draft/"
         clause = template.folder_name(doc) + "/" if web else latest
         write(here / "index.html", forward(latest, template.label(doc), clause))
@@ -298,14 +367,34 @@ def assemble(dist: Path, site: Path, pdfs: Path | None, released: set[str] | Non
         write(site / OLD_PREVIEW / f"{folder}.html", forward(f"../../{address(doc)}/{clause}", template.label(doc)))
     write(site / OLD_PREVIEW / "index.html", forward("../../", data["series"]))
     notes = keep_versions(site, previous, docs) if previous else []
+    if asked:
+        problems: list[str] = []
+        new_supplements(site, previous, docs, problems)
+        if problems:
+            raise Immutable("\n".join(problems))
     # The version archives last: a version folder kept from the site as deployed may hold an HTML edition.
     for doc in docs:
         here = site / address(doc)
         if not here.is_dir() or not versions(doc) and (released is not None and doc["folder"] not in released):
             continue
         with_html = frozenset(str(v["version"]) for v in versions(doc) if (here / str(v["version"]) / RELEASE).is_file())
-        write(here / "versions/index.html", history_page(doc, released is None or doc["folder"] in released, with_html))
+        shown = None
+        if supplements:
+            shown = {str(v["version"]): (f"{v['version']}-html.{e['k']}", str(e["date"])) for v in versions(doc)
+                     if (e := template.html_entry(v)) and (here / f"{v['version']}-html.{e['k']}" / SUPPLEMENT).is_file()}
+        write(here / "versions/index.html", history_page(doc, released is None or doc["folder"] in released, with_html, shown))
     return notes
+
+
+def supplement_pdf(doc: dict, where: Path) -> None:
+    """A supplement folder holds no PDF: its page links to the published PDF in the version folder (S-3)."""
+    p = doc["published"]
+    printed = where / f"{doc['folder']}.pdf"
+    page = where / "index.html"
+    text = page.read_text(encoding="utf-8")
+    target = f"../{p['version']}/{html.escape(p['url'].rsplit('/', 1)[1])}"
+    write(page, text.replace(f'<span id="iop-pdf"><a href="{printed.name}">', f'<span id="iop-pdf"><a href="{target}">', 1))
+    printed.unlink(missing_ok=True)
 
 
 FORWARD = re.compile(r"location\.replace\(\(location\.hash \? (\"[^\"]*\") : (\"[^\"]*\")\) \+ location\.hash\)")
@@ -383,6 +472,8 @@ def main() -> int:
     ap.add_argument("--pdfs", type=Path, help="folder with the published PDFs")
     ap.add_argument("--only", type=Path, help="file with the released folders (a release); default: all (a preview)")
     ap.add_argument("--previous", type=Path, help="the site as deployed now; its version folders are kept unchanged")
+    ap.add_argument("--supplements", action="store_true",
+                    help="allow the supplementary HTML representations that parts.yaml lists (D4; off by default)")
     args = ap.parse_args()
     site = args.site.resolve()
     if site.exists() and any(site.iterdir()):
@@ -398,7 +489,7 @@ def main() -> int:
             print("--only: no web edition is released: a PDF-only release (home page and version pages)")
     try:
         notes = assemble(args.dist.resolve(), site, args.pdfs and args.pdfs.resolve(), released,
-                         args.previous and args.previous.resolve())
+                         args.previous and args.previous.resolve(), args.supplements)
     except Immutable as stop:
         print(f"Published versions cannot change:\n{stop}", file=sys.stderr)
         return 1

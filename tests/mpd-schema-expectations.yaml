@@ -21,6 +21,16 @@ files:
   specs/part02-core-cmaf/examples/per-rule/availability-window-differs.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-false-zero-offset.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/availability-time-offset-multiple-levels.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-per-path-differs.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-path-inf-complete-false.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-inf.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-zero-override.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-window-same-additive.mpd: valid
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-zero-baseurl-additive.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/content-component.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/gap-free-positive.mpd: valid
   specs/part02-core-cmaf/examples/per-rule/gap-free-timeline-gap.mpd: valid
@@ -134,6 +144,7 @@ files:
   specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: valid
   specs/part03-on-demand/examples/per-rule/ondemand-presence-part8.mpd: valid
   specs/part03-on-demand/examples/per-rule/ondemand-thumbnail-profiles.mpd: valid
+  specs/part03-on-demand/examples/per-rule/mixed-thumbnail-profiles.mpd: valid
   specs/part03-on-demand/examples/per-rule/ondemand-presence-rules.mpd: valid
   specs/part03-on-demand/examples/per-rule/ondemand-presence-preselection.mpd: valid
   specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: valid
@@ -166,6 +177,10 @@ files:
   specs/part04-live-low-latency/examples/per-rule/ll-availability-not-on-adaptation-set.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-chunked-atc-not-false.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-chunked-ato-invalid.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ato-c2-ll-additive.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ato-c6-ll-additive-exceeds.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-additive.mpd: valid
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-reading.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-unknown.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-prft-id-not-unique.mpd: valid
   specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-conflict.mpd: valid

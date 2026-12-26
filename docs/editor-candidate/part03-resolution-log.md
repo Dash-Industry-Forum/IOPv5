@@ -96,3 +96,12 @@ Part 3 questions. Report: `docs/editor-candidate/c12/profiles-report.md`.
 | FR-04 | Thumbnail Tile Adaptation Sets in on-demand content: a normative exception | New P3-R043 (may) and subclause `#ondemand-thumbnails`; validator exclusion; example `valid-on-demand-thumbnails.mpd`; P12-3-MPD-25 |
 | 2.7 (OQ-05) | Accepted, subject to the profile inheritance and subset semantics (Q4) | P3-R041 unchanged; notes "ISO verification pending (V-09)" in `#mixed-on-demand` |
 | 2.32 | Drafting clause removed at the review milestone | `#open-issues` removed; its row (clause numbers) is verification task V-01, with a note in `#ondemand-profile` |
+
+## Campaign 12 final decisions D1 and D2 (revision 0.6)
+
+Supplement to editor decision ED-12 (2026-12-26). Report: `docs/editor-candidate/c12/final-d12-report.md`.
+
+| Item | Decision | Implementation |
+|---|---|---|
+| D1 | The explicit optionality in Part 8 (`@audioSamplingRate` "O", AudioChannelConfiguration "0..N") takes precedence over the IOP v4.3 3.2.4 presence rules (application of Q1) | `#ondemand-presence-rules` lists the three Part 8 exceptions; editor's note and interim warning removed; P3-R042 unchanged in wording; `P3_ONDEMAND_PRESENCE_RULES_PART8` withdrawn; `ondemand-presence-part8.mpd` positive; P12-3-MPD-24 keeps `P3_ONDEMAND_PRESENCE_RULES` |
+| D2 | A Thumbnail Tile Adaptation Set is not required to signal `isoff-live:2011` because it uses a SegmentTemplate; no thumbnail profile identifier; the addressing exception is kept apart from the unresolved profile semantics, and no unverified profile rule is enforced | P3-R043 kept, note "ISO verification pending (V-50)"; P3-R045 retired with `P3_ONDEMAND_THUMBNAIL_PROFILES` (P12-3-MPD-26 retired); `#mixed-on-demand` profile rules do not apply to Thumbnail Tile Adaptation Sets (validator passes them over); `ondemand-thumbnail-profiles.mpd` positive; new positive `mixed-thumbnail-profiles.mpd`; Part 11 Note |

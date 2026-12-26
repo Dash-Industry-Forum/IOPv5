@@ -51,13 +51,13 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
   <caption>Coverage verdicts by authoritative part (for external features: the part with the IOP v5 pointer).</caption>
   <thead><tr><th>Part<th>checked<th>specified<th>informative<th>by reference<th>not supported<th>future<th>Total
   <tbody>
-    <tr><td>1<td>1<td>3<td>0<td>0<td>0<td>0<td>4
+    <tr><td>1<td>0<td>3<td>0<td>0<td>0<td>0<td>3
     <tr><td>2<td>59<td>0<td>1<td>1<td>0<td>0<td>61
     <tr><td>3<td>4<td>0<td>0<td>0<td>0<td>0<td>4
     <tr><td>4<td>29<td>0<td>1<td>0<td>0<td>0<td>30
     <tr><td>5<td>8<td>1<td>0<td>0<td>0<td>0<td>9
     <tr><td>6<td>0<td>13<td>0<td>0<td>0<td>0<td>13
-    <tr><td>7<td>5<td>4<td>0<td>0<td>0<td>0<td>9
+    <tr><td>7<td>6<td>4<td>0<td>0<td>0<td>0<td>10
     <tr><td>8<td>10<td>2<td>0<td>0<td>0<td>0<td>12
     <tr><td>9<td>5<td>0<td>0<td>0<td>0<td>0<td>5
     <tr><td>10<td>6<td>2<td>0<td>0<td>0<td>0<td>8
@@ -103,7 +103,7 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
     <tr><td><a href="#feature-initialization-set"><code>initialization-set</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part05-ad-insertion.html#ad-if2-content-preparation">P5#ad-if2-content-preparation</a><td>published<td>1 (experimental 1)<td>checked
     <tr><td><a href="#feature-adaptation-set-structure"><code>adaptation-set-structure</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#mapping-considerations">P2#mapping-considerations</a><td>1 (agreed 1)<td>1 (agreed 1)<td>checked
     <tr><td><a href="#feature-content-component"><code>content-component</code></a><td>excluded<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#cmaf-exceptions">P2#cmaf-exceptions</a><td>2 (agreed 1, editor-resolved 1)<td>2 (agreed 1, editor-resolved 1)<td>checked
-    <tr><td><a href="#feature-mime-codecs"><code>mime-codecs</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#identifier-types-23009">P1#identifier-types-23009</a><td>published<td>2 (experimental 2)<td>checked
+    <tr><td><a href="#feature-mime-codecs"><code>mime-codecs</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part07-video.html#content-requirements">P7#content-requirements</a><td>published<td>2 (experimental 2)<td>checked
     <tr><td><a href="#feature-lang"><code>lang</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part08-audio.html#audio-constraints">P8#audio-constraints</a><td>published<td>2 (experimental 2)<td>checked
     <tr><td><a href="#feature-content-type"><code>content-type</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part10-events.html#timed-metadata-signalling">P10#timed-metadata-signalling</a><td>1 (agreed 1)<td>3 (agreed 1, experimental 2)<td>checked
     <tr><td><a href="#feature-role"><code>role</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part07-video.html#content-requirements">P7#content-requirements</a><td>published<td>2 (experimental 2)<td>checked
@@ -164,9 +164,9 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
     <tr><td><a href="#feature-leap-seconds"><code>leap-seconds</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-sync-service">P4#live-sync-service</a><td>4 (agreed 4)<td>4 (agreed 4)<td>checked
     <tr><td><a href="#feature-producer-reference-time"><code>producer-reference-time</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time">P2#producer-reference-time</a><td>29 (agreed 11, editor-resolved 17, open 1)<td>29 (agreed 7, editor-resolved 15, experimental 7)<td>checked
     <tr><td><a href="#feature-edit-lists"><code>edit-lists</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#producer-reference-time">P2#producer-reference-time</a><td>1 (open 1)<td>1 (experimental 1)<td>checked
-    <tr><td><a href="#feature-availability-window"><code>availability-window</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general">P2#segment-availability-general</a><td>15 (agreed 10, editor-resolved 5)<td>15 (agreed 9, editor-resolved 5, experimental 1)<td>checked
-    <tr><td><a href="#feature-availability-time-offset"><code>availability-time-offset</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset">P2#availability-time-offset</a><td>8 (agreed 3, editor-resolved 5)<td>9 (agreed 2, editor-resolved 5, experimental 2)<td>checked
-    <tr><td><a href="#feature-availability-time-complete"><code>availability-time-complete</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-complete">P2#availability-time-complete</a><td>9 (agreed 3, editor-resolved 6)<td>10 (editor-resolved 10)<td>checked
+    <tr><td><a href="#feature-availability-window"><code>availability-window</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general">P2#segment-availability-general</a><td>15 (agreed 10, editor-resolved 5)<td>15 (agreed 9, editor-resolved 3, experimental 3)<td>checked
+    <tr><td><a href="#feature-availability-time-offset"><code>availability-time-offset</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset">P2#availability-time-offset</a><td>8 (agreed 3, editor-resolved 5)<td>9 (agreed 2, editor-resolved 4, experimental 3)<td>checked
+    <tr><td><a href="#feature-availability-time-complete"><code>availability-time-complete</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-complete">P2#availability-time-complete</a><td>9 (agreed 3, editor-resolved 6)<td>10 (editor-resolved 8, experimental 2)<td>checked
     <tr><td><a href="#feature-time-shift-buffer"><code>time-shift-buffer</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#time-shift-buffer">P4#time-shift-buffer</a><td>11 (agreed 10, editor-resolved 1)<td>11 (agreed 10, editor-resolved 1)<td>checked
     <tr><td><a href="#feature-mpd-updates"><code>mpd-updates</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-mpd-updates">P4#live-mpd-updates</a><td>33 (agreed 29, editor-resolved 3, open 1)<td>33 (agreed 28, editor-resolved 2, experimental 3)<td>checked
     <tr><td><a href="#feature-mpd-refresh"><code>mpd-refresh</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-mpd-refreshes">P4#live-mpd-refreshes</a><td>8 (agreed 8)<td>8 (agreed 8)<td>checked
@@ -193,7 +193,7 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
     <tr><td><a href="#feature-profile-isoff-live"><code>profile-isoff-live</code></a><td>supported<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#ondemand-live-profile-structures">P3#ondemand-live-profile-structures</a><td>4 (agreed 3, editor-resolved 1)<td>4 (agreed 3, experimental 1)<td>checked
     <tr><td><a href="#feature-profile-cmaf"><code>profile-cmaf</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#cmaf-structural-model">P2#cmaf-structural-model</a><td>1 (agreed 1)<td>1 (agreed 1)<td>checked
     <tr><td><a href="#feature-profile-other-iso"><code>profile-other-iso</code></a><td>excluded<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#cmaf-exceptions">P2#cmaf-exceptions</a><td>1 (editor-resolved 1)<td>1 (editor-resolved 1)<td>checked
-    <tr><td><a href="#feature-profile-dashif-ondemand"><code>profile-dashif-ondemand</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#ondemand-profile">P3#ondemand-profile</a><td>19 (agreed 10, editor-resolved 9)<td>22 (agreed 13, editor-resolved 5, experimental 4)<td>checked
+    <tr><td><a href="#feature-profile-dashif-ondemand"><code>profile-dashif-ondemand</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#ondemand-profile">P3#ondemand-profile</a><td>18 (agreed 10, editor-resolved 8)<td>21 (agreed 13, editor-resolved 5, experimental 3)<td>checked
     <tr><td><a href="#feature-profile-dashif-mixed"><code>profile-dashif-mixed</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part03-on-demand.html#mixed-on-demand">P3#mixed-on-demand</a><td>10 (agreed 4, editor-resolved 5, open 1)<td>10 (agreed 4, editor-resolved 3, experimental 3)<td>checked
     <tr><td><a href="#feature-profile-dashif-low-latency"><code>profile-dashif-low-latency</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#ll-so-general">P4#ll-so-general</a><td>3 (agreed 3)<td>3 (agreed 2, experimental 1)<td>checked
     <tr><td><a href="#feature-profile-dashif-ad-content"><code>profile-dashif-ad-content</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part05-ad-insertion.html#ad-if4d-ad-content-storage">P5#ad-if4d-ad-content-storage</a><td>published<td>1 (experimental 1)<td>checked
@@ -215,7 +215,7 @@ This clause traces each feature to its authority (an IOP v5 part and clause, or 
     <tr><td><a href="#feature-text-cea608"><code>text-cea608</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part09-text.html#codecs-cea608">P9#codecs-cea608</a><td>published<td>1 (experimental 1)<td>checked
     <tr><td><a href="#feature-text-standalone"><code>text-standalone</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#standalone-text-timing">P2#standalone-text-timing</a><td>2 (agreed 2)<td>2 (agreed 2)<td>checked
     <tr><td><a href="#feature-text-non-cmaf"><code>text-non-cmaf</code></a><td>supported<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part09-text.html#text-cmaf-media-profiles">P9#text-cmaf-media-profiles</a><td>published<td>1 (experimental 1)<td>checked
-    <tr><td><a href="#feature-thumbnails"><code>thumbnails</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#thumbnail-tile-signalling">P11#thumbnail-tile-signalling</a><td>15 (agreed 10, editor-resolved 5)<td>15 (agreed 10, editor-resolved 4, experimental 1)<td>checked
+    <tr><td><a href="#feature-thumbnails"><code>thumbnails</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#thumbnail-tile-signalling">P11#thumbnail-tile-signalling</a><td>14 (agreed 10, editor-resolved 4)<td>14 (agreed 10, editor-resolved 4)<td>checked
     <tr><td><a href="#feature-content-protection"><code>content-protection</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part06-content-protection.html#MPDConstraints">P6#MPDConstraints</a><td>published<td>&mdash;<td>specified
     <tr><td><a href="#feature-mpd-level-content-protection"><code>mpd-level-content-protection</code></a><td>excluded<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part06-content-protection.html#SignalingDRM">P6#SignalingDRM</a><td>published<td>&mdash;<td>specified
     <tr><td><a href="#feature-cenc-schemes"><code>cenc-schemes</code></a><td>constrained<td>part<td><a href="https://dashif.org/Guidelines/iop-v5/part06-content-protection.html#Encryption">P6#Encryption</a><td>published<td>&mdash;<td>specified
@@ -308,12 +308,12 @@ Every record was checked against the sources at `34c82df`: whether the home clau
   <thead><tr><th>Kind<th>Meaning<th>Findings
   <tbody>
     <tr><td>assignment<td>feature without an authoritative home assigned<td>30
-    <tr><td>stale<td>record not updated after a change of the part<td>5
+    <tr><td>stale<td>record not updated after a change of the part<td>8
     <tr><td>claim<td>record did not say what the source says<td>27
     <tr><td>status<td>support status inconsistent with the text<td>29
     <tr><td>resolved<td>open inconsistency resolved by the parts<td>7
     <tr><td>open<td>inconsistency or open question found in this review<td>3
-    <tr><td><b>All</b><td><td><b>101</b>
+    <tr><td><b>All</b><td><td><b>104</b>
 </table>
 
 <table class="data" id="table-consistency-findings">
@@ -321,16 +321,19 @@ Every record was checked against the sources at `34c82df`: whether the home clau
   <thead><tr><th>Feature ID<th>Kind<th>Finding
   <tbody>
     <tr><td><a href="#feature-mpd-profiles"><code>mpd-profiles</code></a><td>claim<td>MPD@profiles is required; the @profiles of Adaptation Sets and Representations are additional, not an alternative.
+    <tr><td><a href="#feature-mpd-profiles"><code>mpd-profiles</code></a><td>stale<td>Part 1 Annex Y (identifier types) is not part of the published 5.0.0 and left the web edition (decision D3); the DASH-IF identifiers are in <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#dash-if-identifiers">P1#dash-if-identifiers</a>.
     <tr><td><a href="#feature-mpd-media-presentation-duration"><code>mpd-media-presentation-duration</code></a><td>claim<td>Part 5 forbids it in DASH-IF ad content MPDs, which use Period@duration.
     <tr><td><a href="#feature-mpd-time-shift-buffer-depth"><code>mpd-time-shift-buffer-depth</code></a><td>stale<td><a href="https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#availability-window">P4#availability-window</a> now admits element-level @timeShiftBufferDepth with the same effective value for every Representation of an Adaptation Set.
     <tr><td><a href="#feature-mpd-suggested-presentation-delay"><code>mpd-suggested-presentation-delay</code></a><td>open<td>Part 4 has an Issue: which of MPD@suggestedPresentationDelay and Latency@target the client follows is not specified.
     <tr><td><a href="#feature-mpd-suggested-presentation-delay"><code>mpd-suggested-presentation-delay</code></a><td>resolved<td>Recommendation 2.10 (OQ-09): in low-latency mode at the live edge the client follows Latency@target, otherwise MPD@suggestedPresentationDelay (P4-R277); the Issue is replaced.
     <tr><td><a href="#feature-mpd-max-segment-duration"><code>mpd-max-segment-duration</code></a><td>claim<td>Part 5 forbids both attributes in DASH-IF ad content MPDs.
+    <tr><td><a href="#feature-mpd-descriptors"><code>mpd-descriptors</code></a><td>stale<td>Part 1 Annex Y (identifier types) is not part of the published 5.0.0 and left the web edition (decision D3); scheme identifiers are catalogued as <a href="https://dashif.org/Guidelines/iop-v5/part01-overview.html#dash-if-identifiers">P1#dash-if-identifiers</a> describes.
     <tr><td><a href="#feature-period-connectivity"><code>period-connectivity</code></a><td>status<td>Part 2 adds shall-not and should rules; "supported" did not fit.
     <tr><td><a href="#feature-period-xlink"><code>period-xlink</code></a><td>status<td>Parts 5 and 10 restrict xlink (absent on main and ad content Periods and Adaptation Sets; xlink:actuate onLoad).
     <tr><td><a href="#feature-period-asset-identifier"><code>period-asset-identifier</code></a><td>claim<td>Part 5 recommends (should) an AssetIdentifier with a unique content ID and gives urn:eidr and the DASH-IF scheme as examples; the record named only the DASH-IF scheme.
     <tr><td><a href="#feature-initialization-set"><code>initialization-set</code></a><td>status<td>Part 5 recommends an Initialization Set per CMAF Switching Set and @initializationSetRef; InitializationGroup and InitializationPresentation are not used.
     <tr><td><a href="#feature-adaptation-set-structure"><code>adaptation-set-structure</code></a><td>claim<td>Part 2 says a CMAF Switching Set is "typically" one Adaptation Set and recommends compatible decoder configurations; only the shared sample timeline is a requirement.
+    <tr><td><a href="#feature-mime-codecs"><code>mime-codecs</code></a><td>stale<td>The home was Part 1 Annex Y.2.2 (identifier types), which is not part of the published 5.0.0 and left the web edition (decision D3); the constraints are in the media parts, so the home is <a href="https://dashif.org/Guidelines/iop-v5/part07-video.html#content-requirements">P7#content-requirements</a>.
     <tr><td><a href="#feature-content-type"><code>content-type</code></a><td>status<td>Parts 5, 10 and 11 constrain @contentType; Part 10 requires the value meta, which the MPD schemas do not allow (Issue in <a href="https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#specific-metadata-tracks">P11#specific-metadata-tracks</a>).
     <tr><td><a href="#feature-content-type"><code>content-type</code></a><td>resolved<td>Editor decision Q3: a Part 10 timed metadata Adaptation Set has @contentType application, an approved technical correction of Part 10; the published Part 10 5.0.0 says meta until the corrected edition is published.
     <tr><td><a href="#feature-role"><code>role</code></a><td>claim<td>Part 7 recommends (should) the DASH role scheme for video; Parts 8 and 9 require it.

@@ -153,8 +153,10 @@ To register a new identifier, use the
 [DASH-IF Identifier Registration Form](https://docs.google.com/forms/d/e/1FAIpQLSfoMH4BL-1VwEpnVrYSnlvzwdO_7VAFeP1OfifxKW7nXVeWjg/viewform)
 or file an issue at [Dash-Industry-Forum/Identifiers/issues](https://github.com/Dash-Industry-Forum/Identifiers/issues).
 
-See Part 1, Annex Y (registries) for the full description and registration
-workflow.
+The published Part 1 (version 5.0.0, clause 7 "DASH-IF Identifiers") describes the
+identifier catalogue. The fuller description and the registration workflow (Annex Y of
+earlier drafts) are kept in the next technical edition of Part 1, a development
+candidate; they are not part of the published version 5.0.0.
 
 ## Contributing and Reviewing
 
@@ -203,7 +205,8 @@ All projects are under the [Dash-Industry-Forum organization](https://github.com
 - **WG Review**: WG members review the release candidate; file issues or PRs.
 - **Community Review**: anyone may file issues with label `Community Review`.
 
-See Part 1, Annex Z.5 (contributing and reviewing) for the full workflow.
+The full workflow is in Annex Z.5 (contributing and reviewing) of the next technical
+edition of Part 1, a development candidate; it is not part of the published version 5.0.0.
 
 ## Local setup
 
