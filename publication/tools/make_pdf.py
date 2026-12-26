@@ -2,7 +2,9 @@
 
     python publication/tools/make_pdf.py dist/part01-overview.html
 
-Needs Chrome, Edge or Chromium (set CHROME to choose one). The PDF is made from the built
+Needs Playwright's Chromium of the pinned build (PLAYWRIGHT_VERSION below; install it with
+`npx playwright@<version> install chromium`), or the browser that CHROME names; an installed Chrome or
+Edge is refused. Each print uses a new temporary profile that is deleted afterwards. The PDF is made from the built
 HTML page itself, so HTML and PDF come from the same Bikeshed source and build; nothing else
 is read. Mermaid is the file next to the page (build_all.py copies it), so no network is needed.
 The page is printed at least twice: the first PDF gives the page of each heading, the next one
@@ -21,9 +23,11 @@ import collections
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -33,38 +37,111 @@ import template
 
 COVER_TEXT_PT = 9.5                                       # size of the document data on the cover, iop.css
 
-CANDIDATES = [
-    os.environ.get("CHROME"),
-    "google-chrome", "chromium", "chromium-browser", "chrome", "msedge",
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-]
+# The browser (docs/publication/pdf-browser.md): Playwright's own Chromium, the build pinned by PLAYWRIGHT_VERSION.
+# Installed Chrome and Edge are never used: on a personal computer they can attach a new profile to the user's
+# account. CI installs the same Playwright version, so local and CI PDFs come from the same Chromium build.
+PLAYWRIGHT_VERSION = "1.64.1"          # Chromium 156.0.8078.4, Playwright build 1248
+PLAYWRIGHT_BUILD = 1248
+TIMEOUT = 150                          # seconds for one print
+INSTALLED = re.compile(r"(google[\\/]chrome[\\/]application|microsoft[\\/]edge|google chrome\.app|"
+                       r"/opt/google/chrome|/usr/bin/google-chrome|msedge)", re.I)
+FLAGS = ["--headless=new", "--disable-gpu", "--no-sandbox",        # local build pages only (as Playwright's default)
+         "--no-first-run", "--no-default-browser-check", "--disable-sync", "--disable-extensions",
+         "--disable-background-networking", "--disable-component-update", "--disable-features=Translate,MediaRouter",
+         "--no-pdf-header-footer", "--generate-pdf-document-outline", "--virtual-time-budget=20000"]
+
+
+def playwright_root() -> Path:
+    if os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+        return Path(os.environ["PLAYWRIGHT_BROWSERS_PATH"])
+    if sys.platform == "win32":
+        return Path(os.environ["LOCALAPPDATA"]) / "ms-playwright"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Caches" / "ms-playwright"
+    return Path.home() / ".cache" / "ms-playwright"
 
 
 def browser() -> str:
-    for name in filter(None, CANDIDATES):
-        found = shutil.which(name)
-        if found:
-            return found
-    sys.exit("No Chrome, Edge or Chromium found. Set CHROME to its path.")
+    """Playwright's Chromium of the pinned build, or the one CHROME names (never an installed Chrome or Edge)."""
+    named = os.environ.get("CHROME")
+    if named:
+        found = shutil.which(named) or (named if Path(named).is_file() else None)
+        if not found:
+            sys.exit(f"CHROME={named} was not found.")
+        if INSTALLED.search(found):
+            sys.exit(f"CHROME={named} is an installed Chrome or Edge, which make_pdf.py does not use. "
+                     f"Install Playwright's Chromium: npx playwright@{PLAYWRIGHT_VERSION} install chromium")
+        return found
+    exe = {"win32": ("chrome-win64/chrome.exe", "chrome-win/chrome.exe"),
+           "darwin": ("chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+                      "chrome-mac/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+                      "chrome-mac/Chromium.app/Contents/MacOS/Chromium")}.get(sys.platform, ("chrome-linux64/chrome", "chrome-linux/chrome"))
+    folder = playwright_root() / f"chromium-{PLAYWRIGHT_BUILD}"
+    for rel in exe:
+        if (folder / rel).is_file():
+            return str(folder / rel)
+    sys.exit(f"Playwright Chromium build {PLAYWRIGHT_BUILD} not found in {playwright_root()}. "
+             f"Install it: npx playwright@{PLAYWRIGHT_VERSION} install chromium")
+
+
+def _kill(proc: subprocess.Popen) -> None:
+    """End Chromium with all its child processes (they hold the profile open).
+
+    On Windows a forced end can take a minute or more before the process is gone; wait for it (up to 180 s).
+    """
+    if proc.poll() is not None:
+        return
+    for _ in range(18):
+        if sys.platform == "win32":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True)
+        else:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        try:
+            proc.wait(timeout=10)
+            return
+        except subprocess.TimeoutExpired:
+            continue
+    raise RuntimeError(f"Chromium (process {proc.pid}) did not end; end it by hand")
+
+
+def _remove_profile(profile: Path) -> None:
+    """Delete the temporary profile; Windows may release its files late after Chromium ended (up to 180 s)."""
+    deadline = time.monotonic() + 180
+    while True:
+        shutil.rmtree(profile, ignore_errors=True)
+        if not profile.exists():
+            return
+        if time.monotonic() > deadline:
+            raise RuntimeError(f"temporary browser profile NOT deleted, delete it by hand: {profile}")
+        time.sleep(1)
 
 
 def print_page(chrome: str, page: Path, pdf: Path) -> None:
+    """Print one page with a new temporary profile, which is deleted afterwards, also after an error."""
     pdf.unlink(missing_ok=True)
-    for attempt in (1, 2):                                # Chrome sometimes does not exit; then try once more
-        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+    for attempt in (1, 2):                                # Chromium sometimes does not exit; then try once more
+        profile = Path(tempfile.mkdtemp(prefix="make-pdf-"))
+        proc = None
+        try:
+            proc = subprocess.Popen([chrome, *FLAGS, f"--user-data-dir={profile}", f"--print-to-pdf={pdf}", page.as_uri()],
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                    start_new_session=sys.platform != "win32")
             try:
-                subprocess.run(
-                    [chrome, "--headless", "--disable-gpu", f"--user-data-dir={profile}", "--no-pdf-header-footer",
-                     "--generate-pdf-document-outline", "--virtual-time-budget=20000",
-                     f"--print-to-pdf={pdf}", page.as_uri()],
-                    check=True, timeout=150, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                proc.wait(timeout=TIMEOUT)
                 break
             except subprocess.TimeoutExpired:
                 pdf.unlink(missing_ok=True)
                 if attempt == 2:
                     raise
+        finally:
+            try:
+                if proc is not None:
+                    _kill(proc)
+            finally:
+                _remove_profile(profile)                  # also when the process could not be ended
     if not pdf.is_file():
         sys.exit(f"{chrome} did not write {pdf}")
 
@@ -131,6 +208,7 @@ def main() -> int:
     source = args.html.resolve()
     target = (args.out or source.with_suffix(".pdf")).resolve()
     chrome = browser()
+    print(f"browser: {chrome}")
     # Next to the source, so that relative image paths work.
     numbered = source.with_name(f"_{source.stem}.print.html")
     try:

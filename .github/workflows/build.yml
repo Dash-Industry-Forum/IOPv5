@@ -87,6 +87,12 @@ jobs:
       - name: Test the MCP server tools
         run: python tests/test_mcp_server.py
 
+      - name: Test the browser isolation of make_pdf.py (Playwright Chromium only, profiles deleted, workflows pinned)
+        run: python tests/test_make_pdf_browser.py
+
+      - name: Install the pinned Chromium for PDFs (Playwright 1.64.1, Chromium build 1248; make_pdf.py uses only this browser)
+        run: npx --yes playwright@1.64.1 install --with-deps chromium
+
       - name: Make PDFs of the parts that use the publication layout (each checked against its page)
         run: |
           for part in $(python publication/tools/template.py); do
