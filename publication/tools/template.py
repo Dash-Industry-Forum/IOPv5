@@ -509,10 +509,10 @@ def landing(built: list[str], note: str = "Not in this build", release: bool = F
 body {{ font: 1rem/1.5 {FONT}; color: #1b1f24; margin: 0; }}
 code {{ font-family: Consolas, "Liberation Mono", Menlo, monospace; }}
 header > *, main {{ max-width: 68rem; margin: 0 auto; padding: 0 1rem; }}
-header .band {{ max-width: none; background: #0a2f6b; color: #fff; }}
+header .band {{ max-width: none; background: #0165ff; color: #fff; }}
 header .band > * {{ max-width: 66rem; margin: 0 auto; padding: 0; }}
 header img {{ display: block; width: 180px; height: auto; margin: 1rem 0 1rem -10px; }}
-a {{ color: #0b57d0; }}
+a {{ color: #0165ff; }}
 h1 {{ font-size: clamp(1.6rem, 4.5vw, 2.3rem); font-weight: 600; line-height: 1.2; }}
 header .band h1 {{ padding: 1.75rem 0 .5rem; }}
 header .band p {{ padding-bottom: 1.75rem; }}
@@ -525,11 +525,11 @@ th, td {{ text-align: left; vertical-align: top; padding: .7rem .75rem; border-b
 thead th {{ background: #f6f8fa; }}
 tbody th {{ font-weight: 600; }}
 tbody th p {{ margin: .1rem 0 0; font-weight: 400; color: #57606a; }}
-tr:target {{ background: #e3ecfb; }}
+tr:target {{ background: #e6f0ff; }}
 td:nth-child(n+3) {{ width: 10rem; }}
 .old {{ color: #57606a; font-size: .9em; }}
 .pill {{ padding: .1em .55em; font-size: .85em; font-weight: 600; color: #fff; background: #b45309; white-space: nowrap; }}
-.pill.review {{ background: #1d4ed8; }}
+.pill.review {{ background: #0047b8; }}
 .pill.published {{ background: #15803d; }}
 @media (max-width: 44rem) {{
   thead {{ position: absolute; left: -999em; }}
