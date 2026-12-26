@@ -25,14 +25,16 @@ Without `--template` the shared IPR clause has number 1, so every clause number 
 
 | No. | Place | Content | Class |
 |---|---|---|---|
-| 13 | Annex Y | DASH-IF Registries, from clause "DASH-IF Registries" of the earlier draft, without P1, P2, P3 and P6 | New informative text |
-| 14 | Annex Z | Document status, workflow, issue reporting, contributing, from "Annex A" of the earlier draft, without P4 and P5 | New informative text |
+| 13 | Annex Y | DASH-IF Registries, from clause "DASH-IF Registries" of the earlier draft, without P1, P2, P3 and P6 | Removed (editor decision D3); kept in the Part 1 development candidate |
+| 14 | Annex Z | Document status, workflow, issue reporting, contributing, from "Annex A" of the earlier draft, without P4 and P5 | Removed (editor decision D3); kept in the Part 1 development candidate |
 
-Both annexes start with a note that they are new and informative. The words are those of the earlier draft. Only the numbers changed, and these sentences were added: the two notes, and four sentences that say that a proposal is with the Working Group (Y.1, Y.2.3, Y.4.3, Z.4).
+Editor decision D3 (Campaign 12 supplement to ED-12): the two annexes are not in the published 5.0.0 PDF, so they are removed from this web edition and kept in the next technical edition of Part 1. Since then `additions.csv` has no row, and the web edition has no clause that the published version lacks. The rest of this section and the open questions below are the record of the annexes as they were; they now concern the development candidate.
+
+Both annexes started with a note that they are new and informative. The words are those of the earlier draft. Only the numbers changed, and these sentences were added: the two notes, and four sentences that say that a proposal is with the Working Group (Y.1, Y.2.3, Y.4.3, Z.4).
 
 `additions.csv` lists six sentences from these annexes. They describe a process: "recommended entry point" (Y.4.2), "can freely develop" (Z.3), "may be applied directly" (Z.5.3), "may submit feedback" and "if no substantive changes are required" (Z.5.4), "optional but recommended" (Z.5.5). None contains shall or should.
 
-## Open questions about the kept text
+## Open questions about the kept text (now: the development candidate)
 
 1. Y.1 calls the registries "authoritative" and Y.2.1 and Y.3.1 speak of "canonical" values. The published clause 7 only speaks of an online catalogue. This is no requirement, but the Working Group should confirm the words.
 2. Z.1 and Z.3 say that drafts have versions 0.x and approved versions 1.x. The published parts use 5.x. `docs/publication/architecture.md` proposes other rules.
