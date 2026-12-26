@@ -499,7 +499,9 @@ class TemplateSegments(unittest.TestCase):
         prt = ('<ProducerReferenceTime id="0" type="encoder" wallClockTime="2026-12-25T00:00:00Z" presentationTime="0">'
                '<UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="http://example.com/utc"/></ProducerReferenceTime>')
         w0 = 1798156800  # 2026-12-25T00:00:00Z
-        for shift, want in ((0, ["pass"]), (1000, ["fail"])):
+        # P2-R180 selects the prft boxes it compares by the flags correspondence of r8, whose ISO semantics are pending
+        # (V-10, Campaign 12 review fixes F-9): the statement is experimental, so a differing mapping is an observation
+        for shift, want in ((0, ["pass"]), (1000, ["observation"])):
             with tempfile.TemporaryDirectory() as tmp:
                 segs = [self.segment(k * 2000, prft=(1, w0 + 2 * k, k * 2000 + (shift if k == 1 else 0))) for k in range(3)]
                 mpd = self.service(tmp, {"v": segs}, more=prt)

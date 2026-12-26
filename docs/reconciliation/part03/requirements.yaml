@@ -450,7 +450,7 @@ requirements:
   rationale: IOP v4.3 3.10.3.2; permission, no check.
 - id: P3-R016
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 257
+  line: 272
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -488,7 +488,7 @@ requirements:
     previous_fingerprint: 5b29f90fc05c
 - id: P3-R017
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 258
+  line: 279
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -522,7 +522,7 @@ requirements:
     previous_fingerprint: c445ea6a40e5
 - id: P3-R018
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 259
+  line: 280
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -553,7 +553,7 @@ requirements:
     previous_fingerprint: cd550b1db658
 - id: P3-R019
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 260
+  line: 281
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -593,7 +593,7 @@ requirements:
     previous_fingerprint: 6aac8182ba42
 - id: P3-R020
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 371
+  line: 411
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -632,7 +632,7 @@ requirements:
     previous_fingerprint: 3168b7cc692e
 - id: P3-R021
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 371
+  line: 411
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -695,7 +695,7 @@ requirements:
     every subsegment (P3-R019); text made informative in client-operation'
 - id: P3-R023
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 373
+  line: 413
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -728,7 +728,7 @@ requirements:
     previous_fingerprint: 54996becf092
 - id: P3-R024
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 373
+  line: 413
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -785,7 +785,7 @@ requirements:
     references to Part 2 segment-list-computation and segment-time-mapping'
 - id: P3-R026
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 392
+  line: 432
   anchor: client-operation
   clause: '4.9'
   heading: Client Operation, Requirements and Guidelines
@@ -811,7 +811,7 @@ requirements:
   rationale: IOP v4.3 3.10.3.6.1; client permission.
 - id: P3-R027
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 421
+  line: 461
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -836,7 +836,7 @@ requirements:
   rationale: IOP v4.3 3.10.4; permission, no check.
 - id: P3-R028
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 431
+  line: 471
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -886,7 +886,7 @@ requirements:
     previous_fingerprint: d4681618cea8
 - id: P3-R029
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 470
+  line: 510
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -919,7 +919,7 @@ requirements:
     previous_fingerprint: 121d92c6560d
 - id: P3-R030
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 256
+  line: 265
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -946,7 +946,7 @@ requirements:
     (clause number unchecked); not checkable by the MPD validator.'
 - id: P3-R031
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 262
+  line: 283
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -975,7 +975,7 @@ requirements:
     (P2-R193, should) are mandatory for the profile. Segment checks (Part 12 P12-3-SEG-02 to SEG-05).'
 - id: P3-R032
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 263
+  line: 284
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -1001,7 +1001,7 @@ requirements:
   rationale: 'IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentAlignment true.'
 - id: P3-R033
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 264
+  line: 285
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -1027,7 +1027,7 @@ requirements:
   rationale: 'IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentStartsWithSAP 1 or 2.'
 - id: P3-R034
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 373
+  line: 413
   anchor: service-offering
   clause: '4.8'
   heading: Service Offering Requirements and Guidelines
@@ -1064,7 +1064,7 @@ requirements:
     previous_fingerprint: 6628f14237f5
 - id: P3-R035
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 429
+  line: 469
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1092,7 +1092,7 @@ requirements:
   rationale: 'IOP v4.3 3.10.4: all Representations of a Period conform to a live or to an on-demand profile.'
 - id: P3-R036
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 450
+  line: 490
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1128,7 +1128,7 @@ requirements:
     previous_fingerprint: 9723bc1dc922
 - id: P3-R037
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 465
+  line: 505
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1157,7 +1157,7 @@ requirements:
     should not be signalled.'
 - id: P3-R038
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 465
+  line: 505
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1184,7 +1184,7 @@ requirements:
     preserving interoperability with content made after IOP v4.3 3.10.4.'
 - id: P3-R039
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 247
+  line: 256
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -1215,7 +1215,7 @@ requirements:
     Set/Representation signalling is additional. Validator P3_ONDEMAND_PROFILE_NOT_IN_MPD.'
 - id: P3-R040
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 261
+  line: 282
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -1245,7 +1245,7 @@ requirements:
     12).'
 - id: P3-R041
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 431
+  line: 471
   anchor: mixed-on-demand
   clause: '4.11'
   heading: Mixed On-Demand Content
@@ -1276,7 +1276,7 @@ requirements:
     the v4.3 spelling is accepted there and reported by P3_MIXED_IDENTIFIER_V43.'
 - id: P3-R042
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 265
+  line: 286
   anchor: ondemand-profile
   clause: '4.7'
   heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
@@ -1303,6 +1303,7 @@ requirements:
   testability: mpd
   tests:
   - P3_ONDEMAND_PRESENCE_RULES
+  - P3_ONDEMAND_PRESENCE_RULES_PART8
   disposition: keep
   rationale: 'Campaign 12 editor decision Q1 (alternative B, OQ-06, decision T-09): the identifier keeps
     its IOP v4.3 meaning (direction F), which includes the IOP v4.3 3.2.4 presence rules for video and
@@ -1312,7 +1313,7 @@ requirements:
     and dashcheck apply the same rules. Validator P3_ONDEMAND_PRESENCE_RULES (error).'
 - id: P3-R043
   file: specs/part03-on-demand/01-on-demand.inc.md
-  line: 351
+  line: 374
   anchor: ondemand-thumbnails
   clause: 4.7.3
   heading: Thumbnail Tile Adaptation Sets in On-Demand Content
@@ -1347,3 +1348,74 @@ requirements:
     not depend on the unverified ISO @profiles semantics (V-09). The validator excludes such Adaptation
     Sets from the on-demand checks (positive example valid-on-demand-thumbnails.mpd); no finding code
     of its own.'
+- id: P3-R044
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 247
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: Content that signals the DASH-IF On-Demand Profile shall meet the constraints of IOP v4.3 clause
+    3.10.3 [DASHIF-IOP43].
+  fingerprint: 00b458a9dfc5
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/Q1
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - P3-R042
+  - P3-R015
+  - P3-R031
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: 'Campaign 12 editor decision Q1 (alternative B), review fixes F-1: content that signals the
+    DASH-IF On-Demand Profile meets the constraints of IOP v4.3 clause 3.10.3; the list of #ondemand-profile
+    restates them for convenience, and where it differs IOP v4.3 applies unless the difference is a recorded
+    deliberate correction (the SegmentBase attributes of Table 6; the sidx field values, V-06). Original
+    source v43#3.10.3. Tested through the restated list (P3-R015 to P3-R033, P3-R042), not as a whole.'
+- id: P3-R045
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 388
+  anchor: ondemand-thumbnails
+  clause: 4.7.3
+  heading: Thumbnail Tile Adaptation Sets in On-Demand Content
+  keywords:
+  - shall
+  - shall
+  text: The @profiles attribute of such a Thumbnail Tile Adaptation Set shall contain the identifier of
+    a profile whose addressing the Adaptation Set uses, for example urn:mpeg:dash:profile:isoff-live:2011
+    for simple addressing with $Number$, and no identifier of an on-demand profile, and MPD@profiles shall
+    also contain that identifier.
+  fingerprint: 445dea90212f
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/FR-04
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: new-proposal
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - P3-R043
+  - P3-R028
+  - P3-R036
+  - part02
+  - part11
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_THUMBNAIL_PROFILES
+  disposition: keep
+  rationale: 'Campaign 12 editor decision FR-04, review fixes F-4 and F-5: a Thumbnail Tile Adaptation
+    Set excepted by P3-R043 does not claim the on-demand profiles: its own @profiles names the profile
+    whose addressing it uses (for example urn:mpeg:dash:profile:isoff-live:2011) and no on-demand profile,
+    and MPD@profiles lists it, since an MPEG profile cannot be waived by IOP text. Rests on the @profiles
+    subset semantics of IOP v4.3 2.4.2 (ISO pending, V-09). Validator P3_ONDEMAND_THUMBNAIL_PROFILES (error;
+    outside mixed content, where the P3_MIXED_* checks apply).'

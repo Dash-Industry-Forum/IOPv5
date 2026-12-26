@@ -1026,7 +1026,9 @@ INVENTORY_PARTS = (2, 3, 4, 11)
 DISPOSITIONS = {
     'part': 'an IOP v5 part is authoritative (home clause)',
     'external': 'an external specification is authoritative; the home, if any, is the IOP v5 pointer',
-    'unsupported': 'not supported in IOP v5 (no interoperability is described; one-line rationale)',
+    'unsupported': ('not supported in IOP v5 (no interoperability is described; one-line rationale); this is not a '
+                    'prohibition: MPEG-DASH permits the feature, content can use it outside the IOP v5 claim, and '
+                    'IOP v5 clients need not support it'),
     'future': 'future enhancement (target part and work item)',
 }
 # Coverage verdicts of the feature coverage matrix, from strongest to weakest.

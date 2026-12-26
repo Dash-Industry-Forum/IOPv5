@@ -63,7 +63,7 @@ validate_part2_core_cmaf_mpd.py,P2_ADDRESSING_MODE_UNDEFINED,ERROR,P12-2-MPD-69,
 validate_part2_core_cmaf_mpd.py,P2_AS_TYPE_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
 validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_REPRESENTATION_LEVEL,WARNING,P12-2-MPD-82,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R206
 validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_COMPLETE_TRUE,WARNING,P12-2-MPD-62,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R174
-validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_OFFSET_MULTIPLE,ERROR,P12-2-MPD-59,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R171
+validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_OFFSET_MULTIPLE,ERROR,P12-2-MPD-59,2,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R171
 validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_WINDOW_DIFFERS,ERROR,P12-2-MPD-57,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R169
 validate_part2_core_cmaf_mpd.py,P2_BANDWIDTH_INVALID,ERROR,P12-2-XV-13,1,agreed,error,error,part,exact,fail,inconclusive,requirement tests: P2-R108
 validate_part2_core_cmaf_mpd.py,P2_CODECS_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
@@ -162,11 +162,13 @@ validate_part3_on_demand_mpd.py,P3_ONDEMAND_INDEX_RANGE_MISSING,ERROR,P12-3-XV-0
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_MPD_INFORMATION_MISSING,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_NOT_INDEXED,ERROR,P12-3-SEG-07,3,experimental,error,error,part,exact,observation,inconclusive,requirement tests: P3-R016
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_PRESENCE_RULES,ERROR,P12-3-MPD-24,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R042
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_PRESENCE_RULES_PART8,WARNING,P12-3-MPD-24,3,editor-resolved,error,warning,part,exact,warn,inconclusive,"Campaign 12 review fixes (F-2): the absence of @audioSamplingRate or AudioChannelConfiguration alone, to which Part 8 gives an optional status; whether that specifies otherwise than IOP v4.3 3.2.4 is open (Part 3 editor's note), so the check is a warning and never fails content"
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R039
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R032
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_SAP,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
 validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_SAP,ERROR,P12-3-MPD-17,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R033
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_THUMBNAIL_PROFILES,ERROR,P12-3-MPD-26,1,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R045
 validate_part3_on_demand_mpd.py,P3_PERIOD_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
 validate_part3_on_demand_mpd.py,P3_PERIOD_PROFILES_NOT_IN_SCHEMA,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
 validate_part3_on_demand_mpd.py,P3_PERIOD_TIMING_INCONSISTENT,ERROR,P12-3-MPD-18,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R034
@@ -199,7 +201,7 @@ validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION,WARNING,P12-4-MPD-52,1
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF,WARNING,P12-4-MPD-52,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R118
 validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF,WARNING,P12-4-MPD-85,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R117
 validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_MULTI_PERIOD,WARNING,P12-4-MPD-88,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R284
-validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_UNKNOWN,ERROR,P12-4-MPD-74,2,experimental,error,error,full,exact,observation,pass,requirement tests: P4-R251
+validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_UNKNOWN,ERROR,P12-4-MPD-74,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R251
 validate_part4_live_mpd.py,P4_LL_LATENCY_TARGET_MISSING,ERROR,P12-4-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R077
 validate_part4_live_mpd.py,P4_LL_LEAP_SECOND_INFORMATION_MISSING,WARNING,P12-4-MPD-62,2,agreed,error,error,full,approximate,warn,pass,the exception of P4-R208 (presentation not meant to remain accessible across a possible leap second) depends on the intent of the service
 validate_part4_live_mpd.py,P4_LL_MPD_VALIDITY_EVENTS_MISSING,WARNING,P12-4-MPD-29,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R087
@@ -222,7 +224,7 @@ validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS,WARNING,P12-4-MPD
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ID_MISSING,ERROR,P12-4-MPD-83,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R275
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-20,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R075
 validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-72,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R249
-validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ON_PERIOD,WARNING,P12-4-MPD-73,2,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P4-R250
+validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ON_PERIOD,WARNING,P12-4-MPD-73,3,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P4-R250
 validate_part4_live_mpd.py,P4_LL_UTC_TIMING_SCHEME,ERROR,P12-4-MPD-27,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R083
 validate_part4_live_mpd.py,P4_MINIMUM_UPDATE_PERIOD_MISSING,ERROR,P12-4-MPD-09,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R017
 validate_part4_live_mpd.py,P4_PERIOD_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)

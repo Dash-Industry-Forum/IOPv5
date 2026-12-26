@@ -498,7 +498,9 @@ def sync(rows: list[dict], req: dict[str, dict]) -> tuple[list[dict], list[str]]
             r["requirement_fingerprint"] = fp
         elif r["requirement_fingerprint"] != fp and r["statement_state"] == "active":
             r["statement_rev"] = str(int(r["statement_rev"] or "1") + 1)
-            r["revision_note"] = f"requirement text changed (fingerprint {r['requirement_fingerprint']} -> {fp})"
+            # The notes of earlier revisions are kept (revision history), the new one appended.
+            note = f"requirement text changed (fingerprint {r['requirement_fingerprint']} -> {fp})"
+            r["revision_note"] = f"{r['revision_note']}; rev {r['statement_rev']}: {note}" if r["revision_note"] else note
             r["requirement_fingerprint"] = fp
             log.append(f"{sid} rev {r['statement_rev']}: {rid} changed")
         elif r["requirement_fingerprint"] != fp:

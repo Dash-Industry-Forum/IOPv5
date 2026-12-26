@@ -31,9 +31,15 @@ P3-R033) apply to Representations whose profile contains its identifier and, in 
 on-demand content, to every Representation with indexed addressing, whatever on-demand
 identifier it signals (P3-R035). They include the IOP v4.3 clause 3.2.4 presence rules for video
 and audio Adaptation Sets (P3-R042, Campaign 12 question Q1), except the @lang rule for an audio
-Adaptation Set referenced by a Preselection (Part 8). Thumbnail Tile Adaptation Sets of Part 11
+Adaptation Set referenced by a Preselection (Part 8). Whether the optional statuses of Part 8 for
+@audioSamplingRate and AudioChannelConfiguration specify otherwise is open (Part 3 editor's note in
+#ondemand-presence-rules): their absence alone is reported as P3_ONDEMAND_PRESENCE_RULES_PART8
+(WARNING), never as the error P3_ONDEMAND_PRESENCE_RULES. Thumbnail Tile Adaptation Sets of Part 11
 (@contentType image with the thumbnail_tile EssentialProperty) are excluded from the checks of the
-DASH-IF On-Demand Profile and from the same-structure rule of mixed Periods (P3-R043, FR-04).
+DASH-IF On-Demand Profile and from the same-structure rule of mixed Periods (P3-R043, FR-04); outside
+mixed content, their own @profiles names a profile whose addressing they use and no on-demand
+profile, and MPD@profiles lists it (P3_ONDEMAND_THUMBNAIL_PROFILES; in mixed content the
+P3_MIXED_* checks apply).
 The identifier is required in MPD@profiles (P3-R039, outside
 mixed content; P3-R036 in mixed content). The checks of
 mixed on-demand content (P3-R028, P3-R035 to P3-R037) apply when MPD@profiles contains
@@ -76,6 +82,8 @@ REQUIREMENTS = {
     "P3_ONDEMAND_SUBSEGMENT_ALIGNMENT": ("P3-R032", "P3-R020"),
     "P3_ONDEMAND_SUBSEGMENT_SAP": ("P3-R033", "P3-R020"),
     "P3_ONDEMAND_PRESENCE_RULES": ("P3-R042",),
+    "P3_ONDEMAND_PRESENCE_RULES_PART8": ("P3-R042",),
+    "P3_ONDEMAND_THUMBNAIL_PROFILES": ("P3-R045",),
     "P3_PERIOD_TIMING_NOT_EXPLICIT": ("P3-R023",),
     "P3_PERIOD_TIMING_INCONSISTENT": ("P3-R034",),
     "P3_MIXED_PERIOD_STRUCTURES_DIFFER": ("P3-R035",),
@@ -238,11 +246,14 @@ def referenced_by_preselection(period: ET.Element, adaptation_set: ET.Element) -
                                      for p in children(period, "Preselection"))
 
 
-def presence_rule_gaps(period: ET.Element, adaptation_set: ET.Element) -> list[str]:
-    """The IOP v4.3 clause 3.2.4 presence rules that an Adaptation Set does not meet (P3-R042)."""
+def presence_rule_gaps(period: ET.Element, adaptation_set: ET.Element) -> tuple[list[str], list[str]]:
+    """The IOP v4.3 clause 3.2.4 presence rules that an Adaptation Set does not meet (P3-R042): the gaps,
+    and separately the gaps of @audioSamplingRate and AudioChannelConfiguration, for which Part 8 gives an
+    optional status (open question, Part 3 #ondemand-presence-rules; reported as a warning only)."""
     kind = media_type(adaptation_set)
     reps = children(adaptation_set, "Representation")
     gaps: list[str] = []
+    part8: list[str] = []
     if kind == "video":
         for wide, narrow in (("maxWidth", "width"), ("maxHeight", "height"), ("maxFrameRate", "frameRate")):
             if adaptation_set.get(wide) is None and adaptation_set.get(narrow) is None:
@@ -265,10 +276,10 @@ def presence_rule_gaps(period: ET.Element, adaptation_set: ET.Element) -> list[s
         for rep in reps:
             rid = rep.get("id", "?")
             if rep.get("audioSamplingRate") is None and adaptation_set.get("audioSamplingRate") is None:
-                gaps.append(f"Representation[{rid}]@audioSamplingRate")
+                part8.append(f"Representation[{rid}]@audioSamplingRate")
             if not children(rep, "AudioChannelConfiguration") and not children(adaptation_set, "AudioChannelConfiguration"):
-                gaps.append(f"Representation[{rid}]/AudioChannelConfiguration")
-    return gaps
+                part8.append(f"Representation[{rid}]/AudioChannelConfiguration")
+    return gaps, part8
 
 
 def validate_mpd(path: Path) -> list[Finding]:
@@ -362,11 +373,16 @@ def validate_mpd(path: Path) -> list[Finding]:
             continue
         checked_sets.add(id(adaptation_set))
         set_label = label.rsplit("/", 1)[0]
-        gaps = presence_rule_gaps(levels[1], adaptation_set)
+        gaps, part8 = presence_rule_gaps(levels[1], adaptation_set)
         if gaps:
             add("ERROR", "P3_ONDEMAND_PRESENCE_RULES",
                 f"{set_label}: the IOP v4.3 clause 3.2.4 presence rules of the DASH-IF On-Demand Profile are not met: "
                 f"{', '.join(gaps)}.")
+        if part8:
+            add("WARNING", "P3_ONDEMAND_PRESENCE_RULES_PART8",
+                f"{set_label}: the IOP v4.3 clause 3.2.4 presence rules for audio are not met: {', '.join(part8)}; "
+                "Part 8 gives these an optional status, and whether that specifies otherwise is open "
+                "(Part 3 #ondemand-presence-rules), so this is reported as a warning only.")
         if adaptation_set.get("subsegmentAlignment") != "true":
             add("ERROR", "P3_ONDEMAND_SUBSEGMENT_ALIGNMENT",
                 f"{set_label}: AdaptationSet@subsegmentAlignment shall be true "
@@ -375,6 +391,27 @@ def validate_mpd(path: Path) -> list[Finding]:
             add("ERROR", "P3_ONDEMAND_SUBSEGMENT_SAP",
                 f"{set_label}: AdaptationSet@subsegmentStartsWithSAP shall be 1 or 2 "
                 f"(found {adaptation_set.get('subsegmentStartsWithSAP') or 'absent, default 0'}).")
+
+    # Thumbnail Tile Adaptation Sets in DASH-IF On-Demand Profile content (P3-R045); in mixed content the
+    # P3_MIXED_* checks apply to them as to every Adaptation Set.
+    if DASHIF_ONDEMAND in mpd_profiles and not mixed:
+        for p_index, period in enumerate(periods, 1):
+            for a_index, adaptation_set in enumerate(children(period, "AdaptationSet"), 1):
+                if not is_thumbnail_tile_set(adaptation_set):
+                    continue
+                own = split_profiles(adaptation_set.get("profiles"))
+                problem = ("has no @profiles of its own" if adaptation_set.get("profiles") is None
+                           else f"signals an on-demand profile ({', '.join(sorted(own & ONDEMAND_PROFILES))})"
+                           if own & ONDEMAND_PROFILES
+                           else "signals no identifier of a profile for live-profile Segment structures"
+                           if not own & LIVE_PROFILES
+                           else f"signals identifiers not in MPD@profiles ({', '.join(sorted(own - mpd_profiles))})"
+                           if own - mpd_profiles else "")
+                if problem:
+                    add("ERROR", "P3_ONDEMAND_THUMBNAIL_PROFILES",
+                        f"Period[{p_index}]/AdaptationSet[{a_index}]: the Thumbnail Tile Adaptation Set {problem}; its "
+                        "@profiles names the profile whose addressing it uses and no on-demand profile, and MPD@profiles "
+                        "lists it.")
 
     # Period timing.
     first_start = seconds(periods[0].get("start"))
