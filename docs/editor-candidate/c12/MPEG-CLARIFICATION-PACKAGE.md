@@ -6,7 +6,7 @@ Campaign 11 state (decision document, item F-01). Status: 2026-12-25.
 **Not for circulation. Not submitted.** The IOPv5 editor alone decides whether and when anything
 is submitted to MPEG (instruction 7 E1). The draft contains no ISO text.
 
-**No ISO text has been verified** (standards library not granted to this project; see
+**No ISO text has been verified** (the standards library returns register metadata, not text, and the licensed text has not yet been read; see
 `ISO-VERIFICATION-REPORT.md`). Every question is therefore marked:
 
 > *To be confirmed after library verification; remove if the standard answers it.*

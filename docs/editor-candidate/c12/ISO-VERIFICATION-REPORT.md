@@ -1,6 +1,6 @@
 # ISO verification report (Campaign 12, editor decision Q4; deliverable 3)
 
-Status: 2026-12-25, coordination stream, branch `campaign12/coordination` from ca01af5.
+Status: 2026-12-25, coordination stream, branch `campaign12/coordination` from ca01af5. Updated 2026-12-26: access granted, nothing verified (section 11).
 This report contains no ISO text. ISO documents are cited by number, edition and year only.
 Clause numbers appear only where an earlier campaign recorded them **from a secondary source**,
 and they are marked "to be verified". Nothing in this report is marked verified, because no ISO
@@ -219,3 +219,67 @@ Two points belong to the owner:
 
 A session binds to a project by its start folder. After the grant, Q4 must run in a new session started in an IOPv5 folder.
 
+
+## 11. Update 2026-12-26 (Campaign 13): access granted; what the gateway provides
+
+Status: **access in place, verification still open.** Nothing in this report is marked verified.
+Branch `campaign13/iso-verification` from 0835a44.
+
+### 11.1 Access check, recorded
+
+| Call | Result |
+|---|---|
+| `gateway_status` | project binding `iopv5`, sources `["library"]`, search off, download off, AI-derived content off; token present; upstream `ok` (v1) |
+| `standards_library_lookup`, standard `ISO/IEC 23009-1` (the one authorized MPEG-DASH lookup) | answered (evidence class `LIBRARY_REGISTER`) |
+| Further lookups, by clause, for the numbers marked "number unchecked" or "to be verified" in Parts 2, 3 and 4, and one lookup each for ISO/IEC 14496-12 and ISO/IEC 23000-19 | answered |
+
+No search, download or export was made. The library folder and the registered source files were
+not opened outside the gateway.
+
+### 11.2 What is accessible
+
+The gateway answers with **register metadata only**: for each registered source its edition,
+stage and eligibility class, and, where a clause index exists, clause numbers with their titles.
+It returns **no normative text and no excerpts.** The gateway marks the answers as confidential
+working data for the local session ("never commit"). This report therefore records only the kind
+of answer; the item-level results were given to the owner in the session and are not in this
+repository.
+
+Consequences:
+
+1. **Claims of substance cannot be verified through the gateway.** This covers Q4 items 1 to 6,
+   V-03, V-08 to V-12, V-14, V-20 to V-24, V-35, the claims of V-41 to V-43, V-50 and V-55 to V-58.
+   They need the editor's own reading of the licensed text, recorded with edition and clause
+   (section 10). Their status, their Notes "ISO verification pending (V-NN)" and the strength and
+   severity of the dependent requirements and Part 12 checks are unchanged.
+2. **Clause numbers can be checked against a clause index, but the result is not applied here**,
+   for two reasons the owner and editor decide:
+   - the citation in this public repository of clause numbers obtained from the register
+     (section 10, second owner point);
+   - the edition: Parts 2, 3, 4 and 11 cite ISO/IEC 23009-1:2022 (5th edition). A check against
+     another edition does not confirm a number in the cited edition. Applying such numbers needs
+     the move to the 2026 edition (D-P2-12) or a check in the 5th edition.
+   Until then every "number unchecked" and "clause to be verified" marking stays (V-01, V-13,
+   V-41 to V-43, V-59).
+3. **ISO BMFF and CMAF items** (V-10, V-20 and the CMAF parts of V-02 and V-13) need, in addition,
+   an accepted text of the cited edition; the owner was told the register state in the session.
+
+### 11.3 Changes made
+
+No normative text, requirement status, check severity or test vector was changed, because no
+claim was verified. Changed: this section; the Q4 row of the editor decision register; the
+status line of the MPEG clarification package; the "held by" column of the V-items in
+`OPEN-QUESTIONS.md` ("standards library grant pending" becomes "licensed-text reading pending;
+the library grant gives register metadata only").
+
+### 11.4 Remaining blockers (owner or editor)
+
+| # | Blocker | Who | Unblocks |
+|---|---|---|---|
+| B-1 | Reading of the licensed text for the claims of substance, recorded with edition and clause | editor | items in 11.2 (1) |
+| B-2 | Whether clause numbers obtained from the register may be cited in this public repository | owner | items in 11.2 (2) |
+| B-3 | Edition used for ISO/IEC 23009-1 clause numbers: stay on 2022 (needs that text) or move to 2026 (D-P2-12) | editor | items in 11.2 (2) |
+| B-4 | Accepted texts of the cited editions of ISO/IEC 14496-12 and ISO/IEC 23000-19 | owner (acquisition) | items in 11.2 (3) |
+
+Once B-1 to B-3 are settled, each result is one small change: the outcomes are prepared in
+sections 3, 4 and 10 and in `c11/EDITOR-DECISIONS-FINAL.md` (Q4).
