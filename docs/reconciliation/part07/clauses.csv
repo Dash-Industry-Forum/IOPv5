@@ -1,0 +1,38 @@
+﻿published clause,title,words,draft clause,draft title,anchor,published words kept,draft words added,same number
+,Intellectual Property Rights,340,,Intellectual Property Rights,ipr,0%,0%,yes
+,Foreword,14,,Foreword,foreword,100%,0%,yes
+,Modal verbs terminology,56,,Modal verbs terminology,ipr-modal-verbs,100%,0%,yes
+,Executive summary,30,,Executive summary,exec_summary,100%,0%,yes
+,Introduction,54,,Introduction,intro,100%,0%,yes
+1,Scope,30,1,Scope,scope,100%,0%,yes
+2,References,0,2,References,references_local,100%,0%,yes
+2.1,Normative references,442,2.1,Normative references,normative-references,100%,0%,yes
+2.2,Informative references,182,2.2,Informative references,informative-references,100%,0%,yes
+3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",definitions,100%,0%,yes
+3.1,Terms,11,3.1,Terms,terms,100%,0%,yes
+3.2,Symbols,11,3.2,Symbols,symbols,100%,0%,yes
+3.3,Abbreviations,49,3.3,Abbreviations,abbreviations,100%,0%,yes
+4,CMAF Media Profiles,108,4,CMAF Media Profiles,cmaf-media-profiles,100%,0%,yes
+5,Mapping to delivery,0,5,Mapping to delivery,mapping-to-delivery,100%,0%,yes
+5.1,CMAF track definition,69,5.1,CMAF track definition,cmaf-track-definition,100%,0%,yes
+5.2,CMAF switching set definition,71,5.2,CMAF switching set definition,cmaf-switching-set-definition,100%,0%,yes
+5.3,Content requirements,411,5.3,Content requirements,content-requirements,96%,1%,yes
+5.4,Video source metadata signalling,0,5.4,Video source metadata signalling,video-source-metadata-signalling,100%,0%,yes
+5.4.1,General,673,5.4.1,General,video-source-metadata-general,98%,0%,yes
+5.4.2,Source metadata signalling for HDR video,250,5.4.2,Source metadata signalling for HDR video,source-metadata-signalling-for-hdr-video,99%,0%,yes
+5.4.3,Signalling for presence of HDR dynamic mapping information,381,5.4.3,Signalling for presence of HDR dynamic mapping information,signalling-for-presence-of-hdr-dynamic-mapping-information,100%,0%,yes
+5.5,Codec-specific signaling,0,5.5,Codec-specific signaling,codec-specific,100%,0%,yes
+5.5.1,“Backward-compatible” scalable LCEVC,329,5.5.1,“Backward-compatible” scalable LCEVC,LCEVC_BC,100%,0%,yes
+,5.5.2,0,,,,100%,,no
+,Non-scalable LCEVC,170,5.5.2,Non-scalable LCEVC,LCEVC_NS,100%,0%,no
+6,Playback requirements and recommendations,0,6,Playback requirements and recommendations,playback-requirements-and-recommendations,100%,0%,yes
+6.1,General,132,6.1,General,playback-general,100%,0%,yes
+6.2,Recommendations for track selection,237,6.2,Recommendations for track selection,recommendations-for-track-selection,100%,0%,yes
+6.3,Capability discovery for HDR metadata,0,6.3,Capability discovery for HDR metadata,capability-discovery-for-hdr-metadata,100%,0%,yes
+6.3.1,General,43,6.3.1,General,hdr-capability-general,100%,0%,yes
+6.3.2,Video metadata parameter mapping,170,6.3.2,Video metadata parameter mapping,video-metadata-parameter-mapping,97%,0%,yes
+6.3.3,HDR dynamic metadata capability mapping,74,6.3.3,HDR dynamic metadata capability mapping,hdr-dynamic-metadata-capability-mapping,97%,0%,yes
+6.4,Codec-specific considerations,0,6.4,Codec-specific considerations,playback_codec-specific,100%,0%,yes
+6.4.1,Support for “backward-compatible” scalable LCEVC,110,6.4.1,Support for “backward-compatible” scalable LCEVC,playback_LCEVC_BC,100%,0%,yes
+6.4.2,Support for non-scalable LCEVC,64,6.4.2,Support for non-scalable LCEVC,playback_LCEVC_NS,100%,0%,yes
+A,Change History,376,A,Change History,change-history,98%,1%,yes

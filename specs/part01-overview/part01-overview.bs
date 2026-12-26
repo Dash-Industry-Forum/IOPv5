@@ -1,0 +1,154 @@
+<pre class=metadata>
+Revision: 5.0.0
+Title: DASH-IF IOP v5 Part 1: Overview, Architecture and Interfaces
+Status: LD
+Repository: Dash-Industry-Forum/IOPv5
+Shortname: iop-v5-part1
+URL: https://dashif.org/Guidelines/iop-v5/part01-overview.html
+Group: dashif
+Editor: Thomas Stockhammer, Qualcomm, https://www.linkedin.com/in/stockhammer/
+Editor: Mike Dolan, Pearl TV, https://www.linkedin.com/in/michael-dolan-50872355/
+Abstract: Overview of DASH-IF Interoperability Guidelines (IOP) v5: scope, the multi-part document structure, references, terms, symbols, abbreviations, and conformance/style conventions. Working draft authored in the IOPv5 workspace.
+
+!Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F27" target="_blank">Currently open Part 1 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+1%5D%3A+" target="_blank">File a new Part 1 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/27" target="_blank">Part 1 project</a>)
+!Document Status: <strong>Working Draft 0.3</strong>, Bikeshed edition of the published version 5.0.0.<br><small>Annexes Y and Z of earlier drafts are not part of the published version 5.0.0 and are not in this edition; they are kept in the next technical edition of Part 1, a development candidate.</small>
+!Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
+!Contributing: Issues and pull requests in the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>; see Annex Z.5 (Contributing and Reviewing) of the next technical edition of Part 1, a development candidate (not part of the published Part 1 version 5.0.0).
+!Key Words: Overview, Architecture, Interfaces
+</pre>
+
+<pre class=biblio>
+{
+  "MPEGDASH": {
+    "href": "https://www.iso.org/standard/83314.html",
+    "title": "Information technology - Dynamic adaptive streaming over HTTP (DASH) - Part 1: Media presentation description and segment formats",
+    "publisher": "ISO/IEC",
+    "date": "2022"
+  },
+  "ISOBMFF": {
+    "title": "Information technology - Coding of audio-visual objects - Part 12: ISO base media file format",
+    "publisher": "ISO/IEC",
+    "date": "2021"
+  },
+  "MPEGCMAF": {
+    "title": "Information technology - Multimedia application format (MPEG-A) - Part 19: Common media application format (CMAF) for segmented media",
+    "publisher": "ISO/IEC",
+    "date": "2022"
+  },
+  "DASHIF-IOP5-PART12": {
+    "href": "https://dashif.org/Guidelines/iop-v5/part12-conformance-reference-tools.html",
+    "title": "DASH-IF IOP v5, Part 12: Conformance and Test Tools",
+    "publisher": "DASH Industry Forum"
+  },
+  "RFC5246": {
+    "href": "https://www.rfc-editor.org/rfc/rfc5246",
+    "title": "The Transport Layer Security (TLS) Protocol, Version 1.2",
+    "publisher": "IETF",
+    "date": "2008"
+  },
+  "RFC6265": {
+    "href": "https://www.rfc-editor.org/rfc/rfc6265",
+    "title": "HTTP State Management Mechanism",
+    "publisher": "IETF",
+    "date": "2011"
+  },
+  "RFC7230": {
+    "href": "https://www.rfc-editor.org/rfc/rfc7230",
+    "title": "Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing",
+    "publisher": "IETF",
+    "date": "2014"
+  },
+  "RFC7231": {
+    "href": "https://www.rfc-editor.org/rfc/rfc7231",
+    "title": "Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content",
+    "publisher": "IETF",
+    "date": "2014"
+  },
+  "RFC7232": {
+    "href": "https://www.rfc-editor.org/rfc/rfc7232",
+    "title": "Hypertext Transfer Protocol (HTTP/1.1): Conditional Requests",
+    "publisher": "IETF",
+    "date": "2014"
+  },
+  "RFC7233": {
+    "href": "https://www.rfc-editor.org/rfc/rfc7233",
+    "title": "Hypertext Transfer Protocol (HTTP/1.1): Range Requests",
+    "publisher": "IETF",
+    "date": "2014"
+  },
+  "RFC7234": {
+    "href": "https://www.rfc-editor.org/rfc/rfc7234",
+    "title": "Hypertext Transfer Protocol (HTTP/1.1): Caching",
+    "publisher": "IETF",
+    "date": "2014"
+  },
+  "DASHIF-IOP5-PART2": {
+    "href": "https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html",
+    "title": "DASH-IF IOP v5, Part 2: Core Functionalities",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-IOP5-PART6": {
+    "href": "https://dashif.org/Guidelines/iop-v5/part06-content-protection.html",
+    "title": "DASH-IF IOP v5, Part 6: Content Protection and Security",
+    "publisher": "DASH Industry Forum"
+  },
+  "CTA5003": {
+    "title": "CTA 5003: Device Playback Capabilities Specification",
+    "publisher": "CTA"
+  },
+  "DASHIF-CPIX": {
+    "title": "Content Protection Information Exchange (CPIX)",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-ATSC3": {
+    "title": "DASH-IF Guidelines for Implementation: DASH-IF Interoperability Point for ATSC 3.0",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-SAND": {
+    "title": "DASH-IF Guidelines for Implementation: DASH-IF SAND Interoperability",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-TAC": {
+    "title": "DASH-IF Implementation Guidelines: Token-based Access Control for DASH (TAC)",
+    "publisher": "DASH Industry Forum"
+  },
+  "DASHIF-INGEST": {
+    "title": "DASH-IF Live Media Ingest Protocol",
+    "publisher": "DASH Industry Forum"
+  },
+  "RFC2616": {
+    "href": "https://www.rfc-editor.org/rfc/rfc2616",
+    "title": "Hypertext Transfer Protocol -- HTTP/1.1",
+    "publisher": "IETF",
+    "date": "1999"
+  },
+  "3GPP26346": {
+    "title": "3GPP TS 26.346: Multimedia Broadcast/Multicast Service (MBMS); Protocols and codecs",
+    "publisher": "3GPP"
+  },
+  "DASHIF-ATSC3-I9": {
+    "title": "Guidelines for Implementation: DASH-IF Interoperability Point for ATSC 3.0",
+    "publisher": "DASH Industry Forum"
+  },
+  "ETSI103769": {
+    "title": "ETSI TS 103769: Adaptive media streaming over IP multicast",
+    "publisher": "ETSI"
+  }
+}
+</pre>
+
+<pre class=include>
+path: _shared-ipr.inc.md
+</pre>
+
+<pre class=include>
+path: _shared-diagram-style.inc.md
+</pre>
+
+<pre class=include>
+path: 01-overview.inc.md
+</pre>
+
+<pre class=include>
+path: 02-architecture.inc.md
+</pre>

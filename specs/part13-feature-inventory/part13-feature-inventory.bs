@@ -1,0 +1,42 @@
+<pre class=metadata>
+Revision: 0.6
+Date: 2026-12-26
+Title: DASH-IF IOP v5 Part 13: Feature Inventory
+Status: LD
+Repository: Dash-Industry-Forum/IOPv5
+Shortname: iop-v5-part13
+URL: https://dashif.org/Guidelines/iop-v5/part13-feature-inventory.html
+Group: dashif
+Editor: Thomas Stockhammer, Qualcomm, https://www.linkedin.com/in/stockhammer/
+Abstract: Informative inventory of the DASH features covered by DASH-IF IOP v5: for each feature its support status, the authoritative part and clause or external specification, constraints, CMAF exceptions, coverage in other parts, requirement identifiers and conformance checks, a coverage verdict, and the inconsistencies found between parts.
+
+!Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F39" target="_blank">Currently open Part 13 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+13%5D%3A+" target="_blank">File a new Part 13 issue</a>
+!Document Status: <strong>Working Draft 0.6</strong> (feature coverage and traceability review of the editor's candidate).<br><small>Versioning and workflow: see Annex Z (Document Status) of the next technical edition of Part 1, a development candidate; Annex Z is not part of the published Part 1 version 5.0.0.</small>
+!Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
+!Contributing: Issues and pull requests in the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>; see Annex Z.5 (Contributing and Reviewing) of the next technical edition of Part 1, a development candidate (not part of the published Part 1 version 5.0.0).
+!Key Words: Feature Inventory, DASH Features, Support Status, CMAF Exceptions, Conformance Coverage, Traceability, Coverage Matrix, DASH-IF-IOP, Reference Tools
+</pre>
+
+<pre class=include>
+path: _shared-ipr.inc.md
+</pre>
+
+<pre class=include>
+path: _shared-diagram-style.inc.md
+</pre>
+
+<pre class=include>
+path: 01-feature-inventory.inc.md
+</pre>
+
+<pre class=include>
+path: 02-inventory-tables.inc.md
+</pre>
+
+<pre class=include>
+path: 04-coverage-matrix.inc.md
+</pre>
+
+<pre class=include>
+path: 03-timeline-maintenance.inc.md
+</pre>

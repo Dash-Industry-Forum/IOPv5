@@ -1,0 +1,913 @@
+# Expected result of every MPD example under specs/, by validator.
+# {} = accepted without findings. "errors" = must be rejected with exactly these codes.
+# Change an entry only together with a reviewed change to the example or validator.
+validate_part2_core_cmaf_mpd.py:
+  # Part 2/4 reconciliation: Part 4 examples of rules that both parts state or that Part 4 references
+  # in Part 2 (docs/editor-candidate/p2-p4-consistency.md); the verdicts agree with validate_part4_live_mpd.py.
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
+  specs/part04-live-low-latency/examples/valid-live.mpd: {}
+  specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: {}
+  specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/availability-on-representation.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part04-live-low-latency/examples/per-rule/availability-window-differs.mpd:
+    errors:
+    - P2_AVAILABILITY_WINDOW_DIFFERS
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-not-on-adaptation-set.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-conflict.mpd:
+    warnings:
+    - P2_PRFT_MAPPING_DIFFERS
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-differs.mpd:
+    warnings:
+    - P2_PRFT_MAPPING_DIFFERS
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-id-not-unique.mpd:
+    errors:
+    - P2_PRFT_ID_DUPLICATE
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-wall-clock-time-format.mpd:
+    errors:
+    - P2_PRFT_WALLCLOCK_FORMAT
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time.mpd:
+    warnings:
+    - P2_PRFT_PRESENTATION_TIME_NOT_PTO
+  specs/part04-live-low-latency/examples/per-rule/publish-time-missing.mpd:
+    errors:
+    - P2_DYNAMIC_PUBLISHTIME_MISSING
+  specs/part04-live-low-latency/examples/per-rule/suggested-presentation-delay-too-large.mpd:
+    errors:
+    - P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-scheme-not-permitted.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
+  specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-http-ntp.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-scheme.mpd: {}
+  # Campaign 9 example fixes (docs/editor-candidate/c9-example-fixes.md): Part 4 examples with distinct
+  # Segment URLs (R-3) and the completed Part 5 and Part 9 examples (R-2), checked as complete Part 2 MPDs.
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-not-on-every-representation.mpd:
+    errors:
+    - P2_PRFT_LEVEL
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-level.mpd: {}
+  specs/part05-ad-insertion/examples/scte35/valid-scte35-eventstream.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-continuity-transition.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-eventstream-split.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-exact-duration.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-multi-ad-pod.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-overrun-truncation.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-underrun-slate.mpd: {}
+  specs/part05-ad-insertion/examples/table5/valid-if5-spliced.mpd: {}
+  specs/part09-text/examples/cea-captions/valid-cea608-multichannel.mpd: {}
+  specs/part09-text/examples/cea-captions/valid-cea608-shorthand.mpd: {}
+  specs/part09-text/examples/cea-captions/valid-cea708-service.mpd: {}
+  specs/part09-text/examples/text/valid-text-tracks.mpd: {}
+  specs/part02-core-cmaf/examples/invalid-core-cmaf.mpd:
+    errors:
+    - P2_AS_TYPE_MISSING
+    - P2_BANDWIDTH_INVALID
+    - P2_CODECS_MISSING
+    - P2_PROFILES_MISSING
+    - P2_SEGMENT_DURATION_INVALID
+    - P2_SEGMENT_INIT_MISSING
+    - P2_SEGMENT_MEDIA_MISSING
+    - P2_SEGMENT_START_NUMBER_INVALID
+    - P2_SEGMENT_TIMESCALE_INVALID
+    - P2_STATIC_LAST_PERIOD_DURATION
+  specs/part02-core-cmaf/examples/valid-core-cmaf.mpd: {}
+  specs/part02-core-cmaf/examples/valid-static-explicit.mpd: {}
+  specs/part02-core-cmaf/examples/valid-dynamic-multiperiod.mpd: {}
+  specs/part02-core-cmaf/examples/valid-low-latency-chunked.mpd: {}
+  specs/part02-core-cmaf/examples/valid-indexed.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-end-number.mpd:
+    errors:
+    - P2_ADDRESSING_FEATURE_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-failover-content.mpd:
+    errors:
+    - P2_ADDRESSING_FEATURE_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/addressing-feature-tolerance.mpd:
+    errors:
+    - P2_ADDRESSING_FEATURE_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/addressing-mode-mixed.mpd:
+    errors:
+    - P2_ADDRESSING_MODE_MIXED
+  specs/part02-core-cmaf/examples/per-rule/as-mimetype-missing.mpd:
+    errors:
+    - P2_AS_TYPE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/availability-chunked-minimal.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/availability-low-latency-baseurl.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/availability-path-differs.mpd:
+    errors:
+    - P2_AVAILABILITY_WINDOW_DIFFERS
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/availability-representation-level.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/availability-representation-level-same.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/availability-window-differs.mpd:
+    errors:
+    - P2_AVAILABILITY_WINDOW_DIFFERS
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-false-zero-offset.mpd:
+    errors:
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-period-level.mpd:
+    errors:
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+    warnings:
+    - P2_STATIC_AVAILABILITY_ATTRIBUTE
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-true.mpd:
+    warnings:
+    - P2_AVAILABILITY_TIME_COMPLETE_TRUE
+  specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-offset.mpd:
+    errors:
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+  # ED-12 supplement D5 (2026-12-26): offsets are additive; P2-R171 retired. The code
+  # P2_AVAILABILITY_TIME_OFFSET_MULTIPLE is now an INFO observation (not compared here).
+  specs/part02-core-cmaf/examples/per-rule/availability-time-offset-multiple-levels.mpd: {}
+  # ED-12 supplement D5 regression vectors, cases 1 to 7 (also listed for validate_part4_live_mpd.py).
+  specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-per-path-differs.mpd:
+    errors:
+    - P2_AVAILABILITY_WINDOW_DIFFERS
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-path-inf-complete-false.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+    - P2_AVAILABILITY_TIME_OFFSET_READING
+  specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-zero-override.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+    - P2_AVAILABILITY_TIME_OFFSET_READING
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-inf.mpd:
+    errors:
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-zero-baseurl-additive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-window-same-additive.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part04-live-low-latency/examples/per-rule/ato-c2-ll-additive.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c6-ll-additive-exceeds.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-additive.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-reading.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/connectivity-addressing-differs.mpd:
+    errors:
+    - P2_CONNECTIVITY_ADDRESSING_DIFFERS
+  specs/part02-core-cmaf/examples/per-rule/connectivity-and-continuity.mpd:
+    errors:
+    - P2_PERIOD_CONNECTIVITY_CONFLICT
+  specs/part02-core-cmaf/examples/per-rule/connectivity-period-unknown.mpd:
+    errors:
+    - P2_CONNECTIVITY_PERIOD_UNKNOWN
+  specs/part02-core-cmaf/examples/per-rule/connectivity-representations-differ.mpd:
+    errors:
+    - P2_CONNECTIVITY_REPRESENTATIONS_DIFFER
+  specs/part02-core-cmaf/examples/per-rule/content-component.mpd:
+    errors:
+    - P2_CONTENT_COMPONENT_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/dynamic-first-period-negative-start.mpd:
+    errors:
+    - P2_DYNAMIC_FIRST_PERIOD_START
+  specs/part02-core-cmaf/examples/per-rule/gap-free-early-terminated-period.mpd:
+    errors:
+    - P2_GAP_FREE_VIOLATION
+    warnings:
+    - P2_PERIOD_GAP
+  specs/part02-core-cmaf/examples/per-rule/gap-free-positive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/gap-free-timeline-gap.mpd:
+    errors:
+    - P2_GAP_FREE_VIOLATION
+    warnings:
+    - P2_TIMELINE_GAP
+  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-adaptation-set-level.mpd:
+    errors:
+    - P2_INDEXED_BASEURL_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-baseurl-missing.mpd:
+    errors:
+    - P2_INDEXED_BASEURL_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-indexrange-missing.mpd:
+    errors:
+    - P2_INDEXED_INDEXRANGE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-range-missing.mpd:
+    errors:
+    - P2_INDEXED_INIT_RANGE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/indexed-initialization-sourceurl.mpd:
+    errors:
+    - P2_INDEXED_INIT_SOURCEURL
+  specs/part02-core-cmaf/examples/per-rule/indexed-timescale-missing.mpd:
+    errors:
+    - P2_TIMESCALE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/init-template-variable.mpd:
+    errors:
+    - P2_INIT_TEMPLATE_VARIABLE
+  specs/part02-core-cmaf/examples/per-rule/last-period-duration-zero.mpd:
+    errors:
+    - P2_PERIOD_ZERO_DURATION
+  specs/part02-core-cmaf/examples/per-rule/last-period-mpd-duration-before-start.mpd:
+    errors:
+    - P2_MPD_DURATION_MISMATCH
+  specs/part02-core-cmaf/examples/per-rule/mpd-duration-mismatch.mpd:
+    errors:
+    - P2_MPD_DURATION_MISMATCH
+  specs/part02-core-cmaf/examples/per-rule/period-early-terminated.mpd:
+    warnings:
+    - P2_PERIOD_GAP
+  specs/part02-core-cmaf/examples/per-rule/period-overlap.mpd:
+    errors:
+    - P2_PERIOD_OVERLAP
+  specs/part02-core-cmaf/examples/per-rule/period-zero-duration.mpd:
+    errors:
+    - P2_PERIOD_ZERO_DURATION
+  specs/part02-core-cmaf/examples/per-rule/presentation-duration.mpd:
+    errors:
+    - P2_FORBIDDEN_PRESENTATION_DURATION
+  specs/part02-core-cmaf/examples/per-rule/prft-id-duplicate.mpd:
+    errors:
+    - P2_PRFT_ID_DUPLICATE
+  specs/part02-core-cmaf/examples/per-rule/prft-level.mpd:
+    errors:
+    - P2_PRFT_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/prft-mapping-differs.mpd:
+    warnings:
+    - P2_PRFT_MAPPING_DIFFERS
+  specs/part02-core-cmaf/examples/per-rule/prft-mapping-within-tolerance.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/prft-presentation-time-not-pto.mpd:
+    warnings:
+    - P2_PRFT_PRESENTATION_TIME_NOT_PTO
+  specs/part02-core-cmaf/examples/per-rule/prft-type-duplicate.mpd:
+    errors:
+    - P2_PRFT_TYPE_DUPLICATE
+  specs/part02-core-cmaf/examples/per-rule/prft-utctiming-scheme.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
+  specs/part02-core-cmaf/examples/per-rule/prft-wallclock-format.mpd:
+    errors:
+    - P2_PRFT_WALLCLOCK_FORMAT
+  specs/part02-core-cmaf/examples/per-rule/profile-mp2t.mpd:
+    errors:
+    - P2_PROFILE_MP2T
+  specs/part02-core-cmaf/examples/per-rule/segment-duration-exceeds-max.mpd:
+    errors:
+    - P2_SEGMENT_DURATION_EXCEEDS_MAX
+  specs/part02-core-cmaf/examples/per-rule/segment-info-mixed.mpd:
+    errors:
+    - P2_SEGMENT_INFO_MIXED
+  specs/part02-core-cmaf/examples/per-rule/segment-list.mpd:
+    errors:
+    - P2_ADDRESSING_MODE_UNDEFINED
+  specs/part02-core-cmaf/examples/per-rule/segment-timeline-multiple.mpd:
+    errors:
+    - P2_SEGMENT_TIMELINE_MULTIPLE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-before-period.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative-start.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-negative.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/simple-eptdelta-positive.mpd:
+    errors:
+    - P2_EPTDELTA_OUT_OF_RANGE
+  specs/part02-core-cmaf/examples/per-rule/simple-time-addressing.mpd:
+    warnings:
+    - P2_SIMPLE_TIME_ADDRESSING
+  specs/part02-core-cmaf/examples/per-rule/standalone-text-presentation-time-offset.mpd:
+    errors:
+    - P2_STANDALONE_TEXT_PTO_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-no-utctiming.mpd:
+    warnings:
+    - P2_UTCTIMING_MISSING_STATIC_AST
+  specs/part02-core-cmaf/examples/per-rule/static-availability-start-time-utctiming.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/static-availability-time-offset.mpd:
+    warnings:
+    - P2_STATIC_AVAILABILITY_ATTRIBUTE
+  specs/part02-core-cmaf/examples/per-rule/static-dynamic-only-attribute.mpd:
+    warnings:
+    - P2_STATIC_DYNAMIC_ATTRIBUTE
+  specs/part02-core-cmaf/examples/per-rule/static-first-period-start.mpd:
+    errors:
+    - P2_STATIC_FIRST_PERIOD_START
+  specs/part02-core-cmaf/examples/per-rule/static-last-period-media-presentation-duration.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/static-minimum-update-period.mpd:
+    errors:
+    - P2_STATIC_MUP_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/template-number-and-time.mpd:
+    warnings:
+    - P2_TEMPLATE_NUMBER_AND_TIME
+  specs/part02-core-cmaf/examples/per-rule/template-variable-missing.mpd:
+    errors:
+    - P2_SEGMENT_TEMPLATE_VARIABLE_MISSING
+  specs/part02-core-cmaf/examples/per-rule/timeline-eptdelta.mpd:
+    errors:
+    - P2_EPTDELTA_WITH_TIMELINE
+  specs/part02-core-cmaf/examples/per-rule/timeline-gap.mpd:
+    warnings:
+    - P2_TIMELINE_GAP
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-after-end.mpd:
+    errors:
+    - P2_UNNECESSARY_SEGMENT_REFERENCE
+    warnings:
+    - P2_TIMELINE_GAP
+  specs/part02-core-cmaf/examples/per-rule/timeline-negative-repeat-not-last.mpd:
+    errors:
+    - P2_S_R_NEGATIVE_NOT_LAST
+  specs/part02-core-cmaf/examples/per-rule/timeline-overlap.mpd:
+    errors:
+    - P2_TIMELINE_OVERLAP
+  specs/part02-core-cmaf/examples/per-rule/timeline-period-not-covered.mpd:
+    warnings:
+    - P2_TIMELINE_PERIOD_NOT_COVERED
+  specs/part02-core-cmaf/examples/per-rule/timeline-period-start-not-covered.mpd:
+    warnings:
+    - P2_TIMELINE_PERIOD_NOT_COVERED
+  specs/part02-core-cmaf/examples/per-rule/timeline-s-n.mpd:
+    errors:
+    - P2_S_N_PRESENT
+  specs/part02-core-cmaf/examples/per-rule/timeline-time-exceeds-safe-integer.mpd:
+    errors:
+    - P2_TIME_VALUE_EXCEEDS_JS_MAX
+  specs/part02-core-cmaf/examples/per-rule/timeline-with-duration.mpd:
+    warnings:
+    - P2_TIMELINE_WITH_DURATION
+  specs/part02-core-cmaf/examples/per-rule/unnecessary-segment-reference.mpd:
+    errors:
+    - P2_UNNECESSARY_SEGMENT_REFERENCE
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-latency-without-target.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-low-latency-profile.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
+  specs/part02-core-cmaf/examples/per-rule/utctiming-missing.mpd:
+    errors:
+    - P2_UTCTIMING_MISSING_DYNAMIC
+  specs/part02-core-cmaf/examples/per-rule/utctiming-scheme-ntp.mpd:
+    errors:
+    - P2_UTCTIMING_SCHEME_INVALID
+  specs/part02-core-cmaf/examples/per-rule/xsduration-month.mpd:
+    errors:
+    - P2_XSDURATION_YEAR_MONTH
+  # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
+  specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: {}
+  specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: {}
+  # Part 11 thumbnail examples: a Thumbnail Tile Representation needs no SegmentTemplate@initialization
+  # (P2 #cmaf-exceptions item 4, P11-R023), and its @timescale and @codecs may be absent (P2
+  # #cmaf-exceptions item 4, IOP v4.3 6.2.6; OQ-21). In thumbnail-descriptor-partial.mpd the
+  # Representation without the descriptor is not a Thumbnail Tile Representation, so it is still checked.
+  specs/part11-additional-technologies/examples/valid-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-part8.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-thumbnail-profiles.mpd: {}
+  specs/part03-on-demand/examples/per-rule/mixed-thumbnail-profiles.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd:
+    errors:
+    - P2_CODECS_MISSING
+    - P2_SEGMENT_INIT_MISSING
+    - P2_TIMESCALE_MISSING
+validate_part3_on_demand_mpd.py:
+  specs/part03-on-demand/examples/invalid-on-demand.mpd:
+    errors:
+    - P3_MINIMUM_UPDATE_PERIOD_PRESENT
+    - P3_PRESENTATION_DURATION_UNDETERMINED
+    - P3_TYPE_NOT_STATIC
+    warnings:
+    - P3_SEGMENT_ADDRESSING_MISSING
+    - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
+  specs/part03-on-demand/examples/per-rule/first-period-start-not-zero.mpd:
+    errors:
+    - P3_FIRST_PERIOD_START_NOT_ZERO
+  specs/part03-on-demand/examples/per-rule/last-period-duration-from-mpd.mpd: {}
+  specs/part03-on-demand/examples/per-rule/last-period-duration-not-positive.mpd:
+    errors:
+    - P3_LAST_PERIOD_DURATION_NOT_POSITIVE
+  specs/part03-on-demand/examples/per-rule/live-structure-time-shift-buffer-depth.mpd:
+    warnings:
+    - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
+  specs/part03-on-demand/examples/per-rule/minimum-update-period-present.mpd:
+    errors:
+    - P3_MINIMUM_UPDATE_PERIOD_PRESENT
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-missing.mpd:
+    errors:
+    - P3_MIXED_IDENTIFIER_MISSING
+  specs/part03-on-demand/examples/per-rule/mixed-identifier-v43.mpd:
+    warnings:
+    - P3_MIXED_IDENTIFIER_V43
+  specs/part03-on-demand/examples/per-rule/mixed-live-period-cmaf-profile.mpd: {}
+  specs/part03-on-demand/examples/per-rule/mixed-ondemand-period-isoff-profile.mpd:
+    errors:
+    - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
+    - P3_ONDEMAND_SUBSEGMENT_SAP
+  specs/part03-on-demand/examples/per-rule/mixed-period-structures-differ.mpd:
+    errors:
+    - P3_MIXED_PERIOD_STRUCTURES_DIFFER
+  specs/part03-on-demand/examples/per-rule/mixed-profile-mismatch.mpd:
+    errors:
+    - P3_MIXED_PROFILE_MISMATCH
+  specs/part03-on-demand/examples/per-rule/mixed-profile-missing.mpd:
+    errors:
+    - P3_MIXED_PROFILE_MISSING
+  specs/part03-on-demand/examples/per-rule/mixed-profile-not-in-mpd.mpd:
+    errors:
+    - P3_MIXED_PROFILE_NOT_IN_MPD
+  specs/part03-on-demand/examples/per-rule/ondemand-index-range-missing.mpd:
+    errors:
+    - P3_ONDEMAND_INDEX_RANGE_MISSING
+  specs/part03-on-demand/examples/per-rule/ondemand-mpd-information-missing.mpd:
+    errors:
+    - P3_ONDEMAND_MPD_INFORMATION_MISSING
+  specs/part03-on-demand/examples/per-rule/ondemand-not-indexed.mpd:
+    errors:
+    - P3_ONDEMAND_NOT_INDEXED
+  specs/part03-on-demand/examples/per-rule/ondemand-profile-not-in-mpd.mpd:
+    errors:
+    - P3_ONDEMAND_PROFILE_NOT_IN_MPD
+  # Campaign 12, question Q1: the IOP v4.3 clause 3.2.4 presence rules of the DASH-IF On-Demand Profile
+  # (P3-R042), with the Part 8 exception for audio Adaptation Sets referenced by a Preselection.
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-rules.mpd:
+    errors:
+    - P3_ONDEMAND_PRESENCE_RULES
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-preselection.mpd: {}
+  # Campaign 12 final decision D1 (supplement to ED-12): @audioSamplingRate and AudioChannelConfiguration
+  # absent: no finding, because Part 8 makes them optional (O, 0..N), which takes precedence over IOP v4.3
+  # 3.2.4 (Part 3 #ondemand-presence-rules). Replaces the interim warning of review fixes F-2.
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-part8.mpd: {}
+  # Campaign 12 final decision D2: a Thumbnail Tile Adaptation Set without its own @profiles, in DASH-IF
+  # On-Demand Profile content and in mixed content: no finding; Part 3 sets no requirement on its profile
+  # signalling (P3-R045 retired, V-50). Replaces the error of review fixes F-4.
+  specs/part03-on-demand/examples/per-rule/ondemand-thumbnail-profiles.mpd: {}
+  specs/part03-on-demand/examples/per-rule/mixed-thumbnail-profiles.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-subsegment-alignment.mpd:
+    errors:
+    - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
+  specs/part03-on-demand/examples/per-rule/ondemand-subsegment-sap.mpd:
+    errors:
+    - P3_ONDEMAND_SUBSEGMENT_SAP
+  specs/part03-on-demand/examples/per-rule/period-profiles.mpd:
+    errors:
+    - P3_MIXED_PROFILE_MISSING
+    - P3_PERIOD_PROFILES_NOT_IN_SCHEMA
+    warnings:
+    - P3_MIXED_IDENTIFIER_V43
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent-derived-start.mpd:
+    errors:
+    - P3_PERIOD_TIMING_INCONSISTENT
+  specs/part03-on-demand/examples/per-rule/period-timing-inconsistent.mpd:
+    errors:
+    - P3_PERIOD_TIMING_INCONSISTENT
+  specs/part03-on-demand/examples/per-rule/period-timing-not-explicit.mpd:
+    errors:
+    - P3_PERIOD_TIMING_NOT_EXPLICIT
+  specs/part03-on-demand/examples/per-rule/presentation-duration-undetermined.mpd:
+    errors:
+    - P3_PRESENTATION_DURATION_UNDETERMINED
+  specs/part03-on-demand/examples/per-rule/signalled-gap-at-period-end.mpd: {}
+  specs/part03-on-demand/examples/per-rule/static-availability-start-time.mpd: {}
+  specs/part03-on-demand/examples/per-rule/suggested-presentation-delay-present.mpd:
+    warnings:
+    - P3_SUGGESTED_PRESENTATION_DELAY_PRESENT
+  specs/part03-on-demand/examples/per-rule/time-shift-buffer-depth-present.mpd:
+    warnings:
+    - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
+  specs/part03-on-demand/examples/valid-mixed-on-demand.mpd: {}
+  specs/part03-on-demand/examples/valid-on-demand-indexed.mpd: {}
+  specs/part03-on-demand/examples/valid-on-demand-multiperiod.mpd: {}
+  # FR-04: a Thumbnail Tile Adaptation Set in DASH-IF On-Demand Profile content keeps the Part 11
+  # addressing (P3-R043, #ondemand-thumbnails).
+  specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/valid-on-demand.mpd: {}
+  specs/part04-live-low-latency/examples/live2vod-scheduled-static.mpd: {}
+  # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
+  specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: {}
+validate_part4_live_mpd.py:
+  specs/part04-live-low-latency/examples/invalid-live.mpd:
+    errors:
+    - P4_AVAILABILITY_START_TIME_MISSING
+    - P4_AVAILABILITY_TIME_OFFSET_INVALID
+    - P4_LATENCY_TARGET_INVALID
+    - P4_PUBLISH_TIME_MISSING
+    - P4_TYPE_NOT_DYNAMIC
+    - P4_UTC_TIMING_MISSING
+    warnings:
+    - P4_AS_TYPE_MISSING
+    - P4_SEGMENT_TIMING_MISSING
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-missing.mpd:
+    errors:
+    - P4_FIRST_PERIOD_START_MISSING
+  specs/part04-live-low-latency/examples/per-rule/first-period-start-negative.mpd:
+    errors:
+    - P4_FIRST_PERIOD_START_NEGATIVE
+  specs/part04-live-low-latency/examples/per-rule/ll-adaptation-set-missing.mpd:
+    errors:
+    - P4_LL_ADAPTATION_SET_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-addressing.mpd:
+    errors:
+    - P4_LL_ADDRESSING
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-resync-missing.mpd:
+    warnings:
+    - P4_LL_CHUNKED_RESYNC_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration.mpd:
+    warnings:
+    - P4_LL_CHUNKED_SEGMENT_DURATION
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-target-missing.mpd:
+    errors:
+    - P4_LL_LATENCY_TARGET_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-leap-second-information-missing.mpd:
+    warnings:
+    - P4_LL_LEAP_SECOND_INFORMATION_MISSING
+  # R4-18: @value codes other than 1 are reported for information (INFO, not compared here).
+  specs/part04-live-low-latency/examples/per-rule/ll-mpd-validity-event-value.mpd:
+    warnings:
+    - P4_LL_MPD_VALIDITY_EVENTS_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-mpd-validity-events-missing.mpd:
+    warnings:
+    - P4_LL_MPD_VALIDITY_EVENTS_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-playback-rate-empty.mpd:
+    errors:
+    - P4_LL_PLAYBACK_RATE_EMPTY
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time-representation.mpd:
+    warnings:
+    - P4_LL_PRFT_PRESENTATION_TIME
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-presentation-time.mpd:
+    warnings:
+    - P4_LL_PRFT_PRESENTATION_TIME
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-type-application.mpd:
+    errors:
+    - P4_LL_PRFT_TYPE_INVALID
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-utc-timing-missing.mpd:
+    errors:
+    - P4_LL_PRFT_UTC_TIMING_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-duration-above-recommended.mpd:
+    warnings:
+    - P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-duration-too-long.mpd:
+    errors:
+    - P4_LL_SEGMENT_DURATION_TOO_LONG
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-missing.mpd:
+    errors:
+    - P4_LL_SERVICE_DESCRIPTION_MISSING
+  specs/part04-live-low-latency/examples/per-rule/minimum-update-period-missing.mpd:
+    errors:
+    - P4_MINIMUM_UPDATE_PERIOD_MISSING
+  specs/part04-live-low-latency/examples/per-rule/publish-time-missing.mpd:
+    errors:
+    - P4_PUBLISH_TIME_MISSING
+  specs/part04-live-low-latency/examples/valid-live.mpd: {}
+  specs/part04-live-low-latency/examples/valid-low-latency-chunked.mpd: {}
+  specs/part04-live-low-latency/examples/valid-low-latency-segment.mpd: {}
+  specs/part04-live-low-latency/examples/live2vod-scheduled-dynamic.mpd: {}
+  specs/part04-live-low-latency/examples/live2vod-scheduled-ended.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/adaptation-set-id-missing.mpd:
+    errors:
+    - P4_ADAPTATION_SET_ID_MISSING
+  specs/part04-live-low-latency/examples/per-rule/availability-on-representation.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+  specs/part04-live-low-latency/examples/per-rule/availability-window-differs.mpd:
+    errors:
+    - P4_AVAILABILITY_WINDOW_DIFFERS
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-not-on-adaptation-set.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+    - P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-atc-not-false.mpd:
+    errors:
+    - P4_LL_CHUNKED_ATC_NOT_FALSE
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-ato-invalid.mpd:
+    errors:
+    - P4_LL_CHUNKED_ATO_INVALID
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-unknown.mpd:
+    errors:
+    - P4_LL_LATENCY_REFERENCE_UNKNOWN
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-id-not-unique.mpd:
+    errors:
+    - P4_LL_PRFT_ID_NOT_UNIQUE
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-conflict.mpd:
+    warnings:
+    - P4_LL_PRFT_MAPPING_CONFLICT
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-mapping-differs.mpd:
+    warnings:
+    - P4_LL_PRFT_MAPPING_DIFFERS
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-not-on-every-representation.mpd:
+    errors:
+    - P4_LL_ADAPTATION_SET_MISSING
+    - P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-level.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-wall-clock-time-format.mpd:
+    errors:
+    - P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-period.mpd:
+    warnings:
+    - P4_LL_SERVICE_DESCRIPTION_ON_PERIOD
+  specs/part04-live-low-latency/examples/per-rule/suggested-presentation-delay-too-large.mpd:
+    errors:
+    - P4_SUGGESTED_PRESENTATION_DELAY_TOO_LARGE
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-scheme-not-permitted.mpd:
+    errors:
+    - P4_UTC_TIMING_SCHEME_NOT_PERMITTED
+  specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-scheme.mpd:
+    errors:
+    - P4_LL_UTC_TIMING_SCHEME
+  specs/part04-live-low-latency/examples/per-rule/ll-utc-timing-http-ntp.mpd: {}
+  # Part 4 revision 0.7, review fixes (docs/editor-candidate/review-fixes-p4.md).
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-on-period.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ll-availability-on-baseurl.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/availability-boolean-forms.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+    - P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET
+  specs/part04-live-low-latency/examples/per-rule/ll-adaptation-set-missing-type-on-representation.mpd:
+    errors:
+    - P4_LL_ADAPTATION_SET_MISSING
+    warnings:
+    - P4_AS_TYPE_MISSING
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-timescale-representation.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ll-prft-representation-unchecked.mpd:
+    errors:
+    - P4_LL_PRFT_TYPE_INVALID
+    - P4_LL_PRFT_UTC_TIMING_MISSING
+    - P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT
+  specs/part04-live-low-latency/examples/per-rule/ll-segment-availability-present.mpd:
+    errors:
+    - P4_LL_SEGMENT_AVAILABILITY_PRESENT
+  specs/part04-live-low-latency/examples/per-rule/ll-chunked-segment-duration-above-half.mpd:
+    warnings:
+    - P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-ambiguous.mpd:
+    warnings:
+    - P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-multi-period.mpd:
+    warnings:
+    - P4_LL_LATENCY_REFERENCE_MULTI_PERIOD
+  specs/part04-live-low-latency/examples/per-rule/ll-latency-reference-multi-period-continuous.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ll-service-description-id-missing.mpd:
+    errors:
+    - P4_LL_SERVICE_DESCRIPTION_ID_MISSING
+  specs/part04-live-low-latency/examples/per-rule/time-shift-buffer-same.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/time-shift-buffer-differs.mpd:
+    errors:
+    - P4_TIME_SHIFT_BUFFER_DIFFERS
+  specs/part04-live-low-latency/examples/per-rule/live-edge-timeline.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/live-edge-timeline-stale.mpd:
+    errors:
+    - P4_LIVE_EDGE_TIMELINE
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-target.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/utc-timing-http-ntp-latency-without-target.mpd:
+    errors:
+    - P4_UTC_TIMING_SCHEME_NOT_PERMITTED
+  # Two-snapshot rule (end-of-presentation deadline); not checkable from one MPD (Part 12 vector).
+  specs/part04-live-low-latency/examples/per-rule/live-end-published-late.mpd: {}
+  # Part 2/4 reconciliation: Part 2 examples of shared rules; the verdicts agree with validate_part2_core_cmaf_mpd.py.
+  specs/part02-core-cmaf/examples/per-rule/availability-representation-level-same.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+  specs/part02-core-cmaf/examples/per-rule/availability-window-differs.mpd:
+    errors:
+    - P4_AVAILABILITY_WINDOW_DIFFERS
+  specs/part02-core-cmaf/examples/per-rule/prft-mapping-within-tolerance.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/utctiming-scheme-ntp.mpd:
+    errors:
+    - P4_UTC_TIMING_SCHEME_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-not-low-latency.mpd:
+    errors:
+    - P4_UTC_TIMING_SCHEME_NOT_PERMITTED
+  specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-low-latency-profile.mpd: {}
+  # ED-12 supplement D5 regression vectors, cases 1 to 7 (shared computation with validate_part2_core_cmaf_mpd.py).
+  specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-per-path-differs.mpd:
+    errors:
+    - P4_AVAILABILITY_WINDOW_DIFFERS
+  specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-zero-override.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+    - P4_AVAILABILITY_TIME_OFFSET_READING
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-inf.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-zero-baseurl-additive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-window-same-additive.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+  specs/part04-live-low-latency/examples/per-rule/ato-c2-ll-additive.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c6-ll-additive-exceeds.mpd:
+    errors:
+    - P4_LL_CHUNKED_ATO_INVALID
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-additive.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-reading.mpd:
+    warnings:
+    - P4_AVAILABILITY_TIME_OFFSET_READING
+  # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
+  specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
+validate_part5_scte35_events.py:
+  specs/part05-ad-insertion/examples/scte35/invalid-scte35-eventstream.mpd:
+    errors:
+    - SCTE35_EVENT_DURATION_INVALID
+    - SCTE35_EVENT_PRESENTATION_TIME_MISSING
+    - SCTE35_SCHEME_UNSUPPORTED
+    - SCTE35_XML_BIN_BINARY_MISSING
+    warnings:
+    - SCTE35_EVENT_ID_DUPLICATE_CONFLICTING_PAYLOAD
+    - SCTE35_EVENT_TIME_AFTER_PERIOD
+  specs/part05-ad-insertion/examples/scte35/valid-scte35-eventstream.mpd: {}
+validate_part5_ad_content_mpd.py:
+  specs/part05-ad-insertion/examples/table4/invalid-ad-content.mpd:
+    errors:
+    - ADAPTATION_SET_EPT_DELTA_PRESENT
+    - ADAPTATION_SET_PD_DELTA_NEGATIVE
+    - ADAPTATION_SET_PTO_PRESENT
+    - ADAPTATION_SET_REPRESENTATION_MISSING
+    - ADAPTATION_SET_XLINK_HREF_PRESENT
+    - MPD_BASEURL_PRESENT
+    - MPD_PROFILE_CMAF_MISSING
+    - MPD_TYPE_NOT_STATIC
+    - MPD_minimumUpdatePeriod_PRESENT
+    - PERIOD_BASEURL_MISSING
+    - PERIOD_DURATION_MISSING
+    - PERIOD_START_PRESENT
+    warnings:
+    - PERIOD_ASSET_IDENTIFIER_MISSING
+  specs/part05-ad-insertion/examples/table4/per-rule/adaptation-set-contenttype-missing.mpd:
+    errors:
+    - ADAPTATION_SET_CONTENT_TYPE_MISSING
+  specs/part05-ad-insertion/examples/table4/per-rule/adaptation-set-xlink-present.mpd:
+    errors:
+    - ADAPTATION_SET_XLINK_HREF_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/dynamic-mpd.mpd:
+    errors:
+    - MPD_TYPE_NOT_STATIC
+  specs/part05-ad-insertion/examples/table4/per-rule/empty-adaptation-set-present.mpd:
+    errors:
+    - PERIOD_EMPTY_ADAPTATION_SET_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/forbidden-minimum-update-period.mpd:
+    errors:
+    - MPD_minimumUpdatePeriod_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/leap-second-information-present.mpd:
+    errors:
+    - MPD_LEAP_SECOND_INFORMATION_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/missing-cmaf-profile.mpd:
+    errors:
+    - MPD_PROFILE_CMAF_MISSING
+  specs/part05-ad-insertion/examples/table4/per-rule/mpd-baseurl-present.mpd:
+    errors:
+    - MPD_BASEURL_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/multiple-periods.mpd:
+    errors:
+    - MPD_PERIOD_COUNT
+  specs/part05-ad-insertion/examples/table4/per-rule/period-baseurl-missing.mpd:
+    errors:
+    - PERIOD_BASEURL_MISSING
+  specs/part05-ad-insertion/examples/table4/per-rule/period-duration-missing.mpd:
+    errors:
+    - PERIOD_DURATION_MISSING
+  specs/part05-ad-insertion/examples/table4/per-rule/period-start-present.mpd:
+    errors:
+    - PERIOD_START_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/representation-missing.mpd:
+    errors:
+    - ADAPTATION_SET_REPRESENTATION_MISSING
+  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-eptdelta-present.mpd:
+    errors:
+    - ADAPTATION_SET_EPT_DELTA_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-pddelta-negative.mpd:
+    errors:
+    - ADAPTATION_SET_PD_DELTA_NEGATIVE
+  specs/part05-ad-insertion/examples/table4/per-rule/segmentbase-pto-present.mpd:
+    errors:
+    - ADAPTATION_SET_PTO_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/segmentlist-present.mpd:
+    errors:
+    - ADAPTATION_SET_SEGMENT_LIST_PRESENT
+  specs/part05-ad-insertion/examples/table4/per-rule/utc-timing-present.mpd:
+    errors:
+    - MPD_UTC_TIMING_PRESENT
+  specs/part05-ad-insertion/examples/table4/valid-ad-content.mpd: {}
+validate_part5_if5_spliced_mpd.py:
+  specs/part05-ad-insertion/examples/table5/invalid-if5-spliced.mpd:
+    errors:
+    - MPD_MINIMUM_UPDATE_PERIOD_INVALID
+    - MPD_PROFILE_CMAF_OR_EXTENDED_MISSING
+    - PERIOD_AD_ADAPTATION_SET_MISSING
+    - PERIOD_AD_ATO_MISSING
+    - PERIOD_AD_BASEURL_MISSING
+    - PERIOD_AD_ID_MISSING
+    - PERIOD_MAIN_ADAPTATION_SET_MISSING
+    - PERIOD_MAIN_BEFORE_INSERTION_DURATION_PRESENT
+    - PERIOD_MAIN_RETURN_DURATION_PRESENT
+    - PERIOD_SLATE_ADAPTATION_SET_MISSING
+    - PERIOD_SLATE_ATO_MISSING
+    - PERIOD_SLATE_BASEURL_MISSING
+    - PERIOD_START_MISSING
+    warnings:
+    - INITIALIZATION_SET_IN_ALL_PERIODS_REQUIRES_COMPATIBILITY_REVIEW
+    - PERIOD_SLATE_DURATION_PRESENT
+    - PERIOD_SLATE_EVENTSTREAM_PRESENT
+  specs/part05-ad-insertion/examples/table5/scenario-continuity-transition.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-eventstream-split.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-exact-duration.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-multi-ad-pod.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-overrun-truncation.mpd: {}
+  specs/part05-ad-insertion/examples/table5/scenario-underrun-slate.mpd: {}
+  specs/part05-ad-insertion/examples/table5/valid-if5-spliced.mpd: {}
+validate_part9_text_mpd.py:
+  specs/part09-text/examples/cea-captions/invalid-cea608-channel.mpd:
+    errors:
+    - CEA608_ACCESSIBILITY_VALUE_INVALID
+  specs/part09-text/examples/cea-captions/invalid-cea608-duplicate-channel.mpd:
+    errors:
+    - CEA608_ACCESSIBILITY_CHANNEL_DUPLICATE
+  specs/part09-text/examples/cea-captions/invalid-cea708-duplicate-service.mpd:
+    errors:
+    - CEA708_ACCESSIBILITY_SERVICE_DUPLICATE
+  specs/part09-text/examples/cea-captions/invalid-cea708-service.mpd:
+    errors:
+    - CEA708_ACCESSIBILITY_VALUE_INVALID
+  specs/part09-text/examples/cea-captions/valid-cea608-multichannel.mpd: {}
+  specs/part09-text/examples/cea-captions/valid-cea608-shorthand.mpd: {}
+  specs/part09-text/examples/cea-captions/valid-cea708-service.mpd: {}
+  specs/part09-text/examples/text/invalid-text-tracks.mpd:
+    errors:
+    - CEA608_ACCESSIBILITY_VALUE_INVALID
+    - TEXT_CODECS_MISSING
+    - TEXT_MIME_TYPE_MISSING
+    - TEXT_SELECTION_PRIORITY_INVALID
+    warnings:
+    - TEXT_LANG_MISSING_OR_INVALID
+    - TEXT_ROLE_VALUE_UNRECOGNIZED
+  specs/part09-text/examples/text/valid-text-tracks.mpd: {}
+validate_part11_additional_mpd.py:
+  # Part 11 revision 0.2 (docs/editor-candidate/part11-resolution-log.md): trick modes and thumbnail tiles.
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-content-type.mpd:
+    errors:
+    - P11_THUMBNAIL_CONTENT_TYPE
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-on-adaptation-set.mpd:
+    errors:
+    - P11_THUMBNAIL_DESCRIPTOR_MISSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-descriptor-partial.mpd:
+    errors:
+    - P11_THUMBNAIL_DESCRIPTOR_MISSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-grid-not-divisible.mpd:
+    warnings:
+    - P11_THUMBNAIL_GRID_NOT_DIVISIBLE
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-initialization-present.mpd:
+    errors:
+    - P11_THUMBNAIL_INITIALIZATION_PRESENT
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-mime-type.mpd:
+    errors:
+    - P11_THUMBNAIL_MIME_TYPE
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-scheme-unspecified.mpd:
+    warnings:
+    - P11_IMAGE_WITHOUT_THUMBNAIL_DESCRIPTOR
+    - P11_THUMBNAIL_SCHEME_UNSPECIFIED
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-size-missing.mpd:
+    errors:
+    - P11_THUMBNAIL_SIZE_MISSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-tile-value-invalid.mpd:
+    errors:
+    - P11_THUMBNAIL_TILE_VALUE_INVALID
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-timeline.mpd:
+    errors:
+    - P11_THUMBNAIL_ADDRESSING
+  specs/part11-additional-technologies/examples/per-rule/thumbnail-two-resolutions.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-live-segment-duration.mpd:
+    warnings:
+    - P11_TRICKMODE_LIVE_SEGMENT_DURATION
+  specs/part11-additional-technologies/examples/per-rule/trickmode-main-is-trickmode.mpd:
+    errors:
+    - P11_TRICKMODE_MAIN_IS_TRICKMODE
+  specs/part11-additional-technologies/examples/per-rule/trickmode-main-unknown.mpd:
+    errors:
+    - P11_TRICKMODE_MAIN_UNKNOWN
+  specs/part11-additional-technologies/examples/per-rule/trickmode-max-playout-rate-missing.mpd:
+    warnings:
+    - P11_TRICKMODE_MAX_PLAYOUT_RATE_MISSING
+  specs/part11-additional-technologies/examples/per-rule/trickmode-several-main.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-supplemental.mpd: {}
+  specs/part11-additional-technologies/examples/per-rule/trickmode-value-missing.mpd:
+    errors:
+    - P11_TRICKMODE_VALUE_MISSING
+  specs/part11-additional-technologies/examples/valid-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/valid-on-demand-thumbnails.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-presence-part8.mpd: {}
+  specs/part03-on-demand/examples/per-rule/ondemand-thumbnail-profiles.mpd: {}
+  specs/part03-on-demand/examples/per-rule/mixed-thumbnail-profiles.mpd: {}
+  specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
+  specs/part11-additional-technologies/examples/valid-trick-mode-ondemand.mpd: {}

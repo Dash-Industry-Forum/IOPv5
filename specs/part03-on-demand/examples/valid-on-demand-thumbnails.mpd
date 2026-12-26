@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DASH-IF On-Demand Profile with the IOP v4.3 clause 3.2.4 presence rules (P3-R042: video @maxWidth, @maxHeight, @maxFrameRate, @par, Representation @sar; audio @lang; @audioSamplingRate and AudioChannelConfiguration are present, although Part 8 makes them optional) and a Thumbnail Tile Adaptation Set of Part 11 that uses simple addressing with $Number$ instead of indexed addressing (P3-R043, #ondemand-thumbnails, FR-04). The Thumbnail Tile Adaptation Set signals the ISO BMFF live profile in its own @profiles and MPD@profiles lists it; Part 3 permits this but does not require it (decision D2, V-50 pending). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011,http://dashif.org/guidelines/dash-if-ondemand,urn:mpeg:dash:profile:isoff-live:2011" mediaPresentationDuration="PT600S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT600S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" maxWidth="1920" maxHeight="1080" maxFrameRate="25" par="16:9" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401f" width="1280" height="720" frameRate="25" sar="1:1">
+        <BaseURL>video-800k.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="842-1645"><Initialization range="0-841"/></SegmentBase>
+      </Representation>
+      <Representation id="v2" bandwidth="3000000" codecs="avc1.640028" width="1920" height="1080" frameRate="25" sar="1:1">
+        <BaseURL>video-3000k.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="850-1653"><Initialization range="0-849"/></SegmentBase>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
+      <Representation id="a1" bandwidth="128000" codecs="mp4a.40.2" audioSamplingRate="48000">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:mpegB:cicp:ChannelConfiguration" value="2"/>
+        <BaseURL>audio-128k.mp4</BaseURL>
+        <SegmentBase timescale="48000" indexRange="800-1399"><Initialization range="0-799"/></SegmentBase>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="3" contentType="image" mimeType="image/jpeg" profiles="urn:mpeg:dash:profile:isoff-live:2011">
+      <SegmentTemplate media="$RepresentationID$/tile$Number$.jpg" duration="100" startNumber="1"/>
+      <Representation id="thumbnails" bandwidth="10000" width="2560" height="144">
+        <EssentialProperty schemeIdUri="http://dashif.org/guidelines/thumbnail_tile" value="10x1"/>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

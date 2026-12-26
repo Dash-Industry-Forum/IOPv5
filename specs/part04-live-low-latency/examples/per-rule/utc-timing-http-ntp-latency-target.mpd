@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Positive (Part 2 #clock-sync and #low-latency-service; R4-31): no low-latency profile identifier, but a ServiceDescription with Latency@target, so the presentation is a low-latency service (a legacy offering, Part 4 #ll-legacy) and urn:mpeg:dash:utc:http-ntp:2014 is permitted. The Low-Latency Service Offering checks apply only with the profile identifier. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011"
+     availabilityStartTime="2026-07-22T10:00:00Z" publishTime="2026-07-22T10:00:00Z"
+     minimumUpdatePeriod="PT30S" timeShiftBufferDepth="PT60S" minBufferTime="PT1S">
+  <ServiceDescription id="0">
+    <Latency target="3500"/>
+  </ServiceDescription>
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" duration="90000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/>
+      <Representation id="v1" bandwidth="2000000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-ntp:2014" value="https://time.example.com/ntp"/>
+</MPD>

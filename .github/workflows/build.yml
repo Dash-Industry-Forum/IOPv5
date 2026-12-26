@@ -1,0 +1,132 @@
+name: Build and test
+
+# Runs for pull requests, or by hand for any branch. It never publishes: the result
+# is attached to the run as downloads, which is how drafts are previewed.
+
+on:
+  pull_request:
+    branches: [main, tstockhammer-rag-workflow]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the documents show the date of their last change
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the locked toolchain and DASH-IF boilerplate
+        run: python tools/env/setup_env.py --no-venv
+
+      - name: Check that no other workflow can publish
+        run: |
+          python tests/test_workflows.py
+          python tests/test_release_gate.py
+          python tests/test_restore.py
+
+      - name: Check links and images
+        run: python publication/tools/check_links.py
+
+      - name: Test the publication architecture (versions, marking of candidates, legal variants, anchors, archive)
+        run: python tests/test_publication.py
+
+      - name: Check the requirement inventories
+        run: |
+          python tools/reconciliation/requirements_inventory.py all check
+          python tests/test_requirements_inventory.py
+
+      - name: Check the Part 2 inventory on its text and the baseline accounting
+        run: python tests/test_part02_inventory.py
+
+      - name: Build all specs (fails on Bikeshed warnings)
+        run: python publication/tools/build_all.py --out dist --die-on warning
+
+      - name: Build with the publication layout
+        run: python publication/tools/build_all.py --template --out preview --die-on warning
+
+      - name: Check that the anchors of the latest published versions are kept (stable clause links)
+        run: python publication/tools/check_anchors.py preview
+
+      - name: Check that the build reads nothing outside specs/ and publication/ (RAG, research, assets)
+        run: python publication/tools/check_independence.py independence
+
+      - name: Test the MPD examples and the shared effective availability time offset computation
+        run: |
+          python tests/run_mpd_tests.py
+          python tests/test_availability_offset.py
+
+      - name: Test the Part 12 conformance proof of concept (synthetic on-demand segment vectors)
+        run: python tests/test_conformance_poc.py
+
+      - name: Check the Part 12 statement catalogue, crosswalk and Annex A against the inventories
+        run: python tools/conformance/part12_catalogue.py check
+
+      - name: Check that the Part 13 feature inventory, its review table and coverage check are up to date
+        run: python docs/editor-candidate/feature-inventory-review.py --check
+
+      - name: Test the invariants of the Part 13 feature coverage matrix
+        run: python tests/test_feature_inventory.py
+
+      - name: Check the MPD examples against the pinned DASH schemas, 5th and 6th edition (schema validity, not IOP conformance)
+        run: python tests/test_mpd_schema.py
+
+      - name: Test the MCP server tools
+        run: python tests/test_mcp_server.py
+
+      - name: Make PDFs of the parts that use the publication layout (each checked against its page)
+        run: |
+          for part in $(python publication/tools/template.py); do
+            python publication/tools/make_pdf.py "preview/$part.html"
+          done
+          python publication/tools/check_pdf.py preview
+
+      - name: Assemble the site
+        run: python publication/tools/assemble_site.py preview site
+
+      - name: Assemble a release of one part, as release-site.yml does
+        run: |
+          echo part07-video > released.txt
+          python publication/tools/build_all.py --template --only released.txt --out release-test --die-on warning
+          python publication/tools/assemble_site.py release-test release-site --only released.txt
+          drafts=$(cd release-site && ls -d */draft | sort | tr '\n' ' ')
+          [ "$drafts" = "part-7/draft " ] || { echo "Drafts in the release other than Part 7: $drafts"; exit 1; }
+          ! grep -rqi "6th.edition" release-site || { echo "Unreleased content in the release"; exit 1; }
+          ! grep -qiE "working draft (0\.|5\.[0-9]+\.[0-9]+-draft)" release-site/index.html || { echo "The home page shows data of unreleased drafts"; exit 1; }
+
+      - name: Rehearse a release of a published part and a draft, with its rollback point (publishes nothing)
+        run: python publication/tools/release_dry_run.py rehearsal --approve part07-video --approve part02-core-cmaf --no-pdf
+
+      - name: Check the prepared forwarding of superseded documents (not deployed)
+        run: python tests/test_redirects.py
+
+      - name: Upload the documents
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Upload the preview with the publication layout
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: preview
+          path: preview
+
+      - name: Upload the assembled site
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site
+          path: site

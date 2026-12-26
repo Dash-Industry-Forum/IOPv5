@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 11 negative: SegmentTemplate@initialization in a Thumbnail Tile Adaptation Set (P11-R023). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011" mediaPresentationDuration="PT899S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT899S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/>
+      <Representation id="v1" bandwidth="1500000" codecs="avc1.4d401f" width="1280" height="720" frameRate="25"/>
+    </AdaptationSet>
+    <AdaptationSet id="3" contentType="image" mimeType="image/jpeg">
+      <SegmentTemplate media="$RepresentationID$/tile$Number$.jpg" initialization="$RepresentationID$/init.jpg" duration="125" startNumber="1"/>
+      <Representation id="thumbnails" bandwidth="10000" width="6400" height="180">
+        <EssentialProperty schemeIdUri="http://dashif.org/guidelines/thumbnail_tile" value="25x1"/>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"
+     xmlns:scte35="urn:scte:scte35:2014:xml+bin"
+     profiles="urn:mpeg:dash:profile:cmaf:2019"
+     type="dynamic"
+     minBufferTime="PT2S">
+  <Period id="p0" start="PT0S" duration="PT60S">
+    <EventStream schemeIdUri="urn:scte:scte35:2099:unknown" timescale="1">
+      <Event duration="-1" id="7">
+        <scte35:Signal>
+          <scte35:Binary>not-valid-base64</scte35:Binary>
+        </scte35:Signal>
+      </Event>
+      <Event presentationTime="120" id="7">
+        <scte35:Signal>
+          <scte35:Binary>AAAA</scte35:Binary>
+        </scte35:Signal>
+      </Event>
+    </EventStream>
+    <EventStream schemeIdUri="urn:scte:scte35:2014:xml+bin">
+      <Event presentationTime="10" id="8"/>
+    </EventStream>
+    <AdaptationSet id="1" contentType="video">
+      <Representation id="v1" bandwidth="1000000"/>
+    </AdaptationSet>
+  </Period>
+</MPD>

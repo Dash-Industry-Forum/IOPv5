@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -11,7 +13,7 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 
 ROOT = Path(__file__).resolve().parents[1]
-AUTHORING_ROOT = ROOT / "rag-authoring-starter"
+AUTHORING_ROOT = ROOT
 SPECS = AUTHORING_ROOT / "specs"
 REPORTS = AUTHORING_ROOT / "rag" / "reports"
 METANORMA_REPORT = REPORTS / "metanorma-part12-poc-status.md"
@@ -23,21 +25,29 @@ MODALS = ("shall", "should", "may", "must", "shall not", "should not")
 mcp = FastMCP("DASH-IF-IOP")
 
 
-def _run(command: list[str], cwd: Path | None = None) -> dict[str, Any]:
-    proc = subprocess.run(
-        command,
-        cwd=str(cwd or ROOT),
-        capture_output=True,
-        text=True,
-        shell=False,
-    )
-    return {
-        "command": command,
-        "cwd": str(cwd or ROOT),
-        "returncode": proc.returncode,
-        "stdout": proc.stdout,
-        "stderr": proc.stderr,
-    }
+def _run(command: list[str], cwd: Path | None = None, timeout: float = 600) -> dict[str, Any]:
+    """Run a child process and capture its output.
+
+    stdin must not be inherited: over the stdio transport it is the MCP protocol
+    stream, and a child that holds it can block the server indefinitely.
+    """
+    result: dict[str, Any] = {"command": command, "cwd": str(cwd or ROOT)}
+    try:
+        proc = subprocess.run(
+            command,
+            cwd=result["cwd"],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "PYTHONUTF8": "1"},
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return {**result, "returncode": 124, "stdout": "", "stderr": f"timed out after {timeout} s"}
+    except OSError as exc:
+        return {**result, "returncode": 127, "stdout": "", "stderr": str(exc)}
+    return {**result, "returncode": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr}
 
 
 def _authored_files() -> list[Path]:
@@ -147,13 +157,15 @@ def search_part(part: str, query: str, limit: int = 10) -> str:
 
 @mcp.tool()
 def build_iop(part: str | None = None) -> str:
-    """Build all parts, or one part by folder name, using the local Bikeshed workflow."""
+    """Build all parts, or one part by folder name, into dist/."""
     if not AUTHORING_ROOT.exists():
-        return json.dumps({"error": "rag-authoring-starter not found in this checkout"}, indent=2)
+        return json.dumps({"error": "repository root not found"}, indent=2)
+    command = [sys.executable, str(AUTHORING_ROOT / "publication" / "tools" / "build_all.py"), "--out", "dist"]
     if part:
-        result = _run(["powershell", "-ExecutionPolicy", "Bypass", "-File", "build.ps1", part], cwd=AUTHORING_ROOT)
-    else:
-        result = _run(["powershell", "-ExecutionPolicy", "Bypass", "-File", "build.ps1"], cwd=AUTHORING_ROOT)
+        if part not in {p.name for p in _part_dirs()}:
+            return json.dumps({"error": f"part not found: {part}"}, indent=2)
+        command += ["--part", part]
+    result = _run(command, cwd=AUTHORING_ROOT)
     return json.dumps(result, indent=2)
 
 
@@ -174,20 +186,20 @@ def build_and_validate_part(part: str) -> str:
 @mcp.tool()
 def build_publication_bundle() -> str:
     """Build the publication bundle into repository-root dist/."""
-    script = AUTHORING_ROOT / "tools" / "publication" / "build_all.py"
+    script = AUTHORING_ROOT / "publication" / "tools" / "build_all.py"
     if not script.exists():
         return json.dumps({"error": "build_all.py not found"}, indent=2)
-    result = _run(["python", str(script), "--out", "../dist"], cwd=AUTHORING_ROOT)
+    result = _run([sys.executable, str(script), "--out", "dist"], cwd=AUTHORING_ROOT)
     return json.dumps(result, indent=2)
 
 
 @mcp.tool()
 def validate_links() -> str:
     """Run the repository publication checker over authored specs."""
-    checker = AUTHORING_ROOT / "tools" / "publication" / "check_links.py"
+    checker = AUTHORING_ROOT / "publication" / "tools" / "check_links.py"
     if not checker.exists():
         return json.dumps({"error": "check_links.py not found"}, indent=2)
-    result = _run(["python", str(checker)], cwd=AUTHORING_ROOT)
+    result = _run([sys.executable, str(checker)], cwd=AUTHORING_ROOT)
     return json.dumps(result, indent=2)
 
 
@@ -221,10 +233,10 @@ def find_broken_refs(limit: int = 100) -> str:
 @mcp.tool()
 def wrap_modals() -> str:
     """Run the modal-keyword normalization helper over authored sources."""
-    script = AUTHORING_ROOT / "tools" / "publication" / "wrap_modals.py"
+    script = AUTHORING_ROOT / "publication" / "tools" / "wrap_modals.py"
     if not script.exists():
         return json.dumps({"error": "wrap_modals.py not found"}, indent=2)
-    result = _run(["python", str(script)], cwd=AUTHORING_ROOT)
+    result = _run([sys.executable, str(script)], cwd=AUTHORING_ROOT)
     return json.dumps(result, indent=2)
 
 

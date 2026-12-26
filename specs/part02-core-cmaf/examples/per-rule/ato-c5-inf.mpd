@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule example (ED-12 supplement D5, additive @availabilityTimeOffset; Part 2 #availability-time-offset) case 5, INF: Adaptation Set 1 has an Adaptation Set BaseURL with INF and a SegmentTemplate with 1 s (effective INF, no finding); Adaptation Set 2 has a SegmentTemplate with INF and @availabilityTimeComplete false, which needs a finite effective offset under every reading. Expected: error P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE (P2-R173). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
+     timeShiftBufferDepth="PT30S" minBufferTime="PT1S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <BaseURL availabilityTimeOffset="INF">https://prepared.example.com/</BaseURL>
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number%05d$.m4s" initialization="video/init.mp4" availabilityTimeOffset="1"/>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number%05d$.m4s" initialization="video/init.mp4" availabilityTimeOffset="INF" availabilityTimeComplete="false"/>
+      <Representation id="v9" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/iso"/>
+</MPD>

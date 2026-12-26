@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule example (ED-12 supplement D5, additive @availabilityTimeOffset; Part 2 #availability-time-offset) case 3, two delivery paths judged separately: the Adaptation Set has a regular BaseURL (no offset) and a BaseURL with INF; the SegmentTemplate gives 1.5 s with @availabilityTimeComplete false and the SegmentTemplate of v1 gives 0. Under the working reading v1 has 0 s with false on the regular path and INF with false on the INF path, so P2-R173 is not met on either path. Both depend on unverified details: with an explicit 0 treated as absent (V-57 b) the regular path has 1.5 s, and with the completeness of the element that gives the offset (V-58) both paths are complete. Expected: warnings P2_AVAILABILITY_TIME_OFFSET_READING and P2_AVAILABILITY_REPRESENTATION_LEVEL; no error. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
+     timeShiftBufferDepth="PT30S" minBufferTime="PT1S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <BaseURL>https://cdn.example.com/</BaseURL>
+      <BaseURL availabilityTimeOffset="INF">https://prepared.example.com/</BaseURL>
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number%05d$.m4s" initialization="video/init.mp4" availabilityTimeOffset="1.5" availabilityTimeComplete="false"/>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720">
+        <SegmentTemplate availabilityTimeOffset="0"/>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/iso"/>
+</MPD>

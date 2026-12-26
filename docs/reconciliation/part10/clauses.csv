@@ -1,0 +1,64 @@
+﻿published clause,title,words,draft clause,draft title,anchor,published words kept,draft words added,same number
+,Intellectual Property Rights,340,,Intellectual Property Rights,ipr,0%,0%,yes
+,Foreword,14,,Foreword,foreword,100%,0%,yes
+,Modal verbs terminology,56,,Modal verbs terminology,ipr-modal-verbs,100%,0%,yes
+,Executive summary,126,,Executive summary,exec_summary,100%,0%,yes
+,Introduction,65,,Introduction,intro,100%,0%,yes
+1,Scope,188,1,Scope,scope,100%,0%,yes
+2,References,0,2,References,doc-references,100%,0%,yes
+,Normative references,140,2.1,Normative references,normative-references,100%,0%,no
+,Informative references,129,2.2,Informative references,informative-references,100%,0%,no
+3,"Definition of terms, symbols and abbreviations",0,3,"Definition of terms, symbols and abbreviations",definitions,100%,0%,yes
+,Terms,30,3.1,Terms,terms,100%,0%,no
+,Symbols,11,3.2,Symbols,symbols,100%,0%,no
+,Abbreviations,54,3.3,Abbreviations,abbreviations,100%,0%,no
+4,Introduction,135,4,Introduction,events-introduction,100%,0%,yes
+5,Client processing for DASH Event streams and timed metadata tracks,22,5,Client processing for DASH Event streams and timed metadata tracks,client-processing,100%,0%,yes
+6,Inband event authoring,0,6,Inband event authoring,inband-event-authoring,100%,0%,yes
+,General characteristics and constraints,602,6.1,General characteristics and constraints,inband-general,99%,0%,no
+,Authoring guidelines for Inband Events,0,6.2,Authoring guidelines for Inband Events,inband-authoring-guidelines,100%,0%,no
+,Dispatch mode selection,374,6.2.1,Dispatch mode selection,inband-dispatch-mode,100%,0%,no
+,Duplication of Inband Events in Periods,0,6.2.2,Duplication of Inband Events in Periods,inband-duplication,100%,0%,no
+6.2.2.1,Duplicating the event instances in representations in one Adaptation Set,91,6.2.2.1,Duplicating the event instances in representations in one Adaptation Set,inband-duplication-one-adaptation-set,100%,0%,yes
+6.2.2.2,Duplicating the event instances in different Adaptation Sets,95,6.2.2.2,Duplicating the event instances in different Adaptation Sets,inband-duplication-different-adaptation-sets,100%,0%,yes
+6.2.2.3,Repeating the event instances in one Period,169,6.2.2.3,Repeating the event instances in one Period,inband-repeating-one-period,100%,0%,yes
+6.2.2.4,Repeating the event in different Periods,28,6.2.2.4,Repeating the event in different Periods,inband-repeating-different-periods,100%,0%,yes
+,Event timing constraints,0,6.2.3,Event timing constraints,inband-event-timing,100%,0%,no
+6.2.3.1,Early insertion of Inband Events,159,6.2.3.1,Early insertion of Inband Events,inband-early-insertion,100%,0%,yes
+6.2.3.2,Early insertion of InbandEventStream Element,37,6.2.3.2,Early insertion of InbandEventStream Element,inbandeventstream-early-insertion,100%,0%,yes
+6.2.3.3,The ‘event_duration’ field,65,6.2.3.3,The ‘event_duration’ field,inband-event-duration,100%,0%,yes
+,Inband Event message_data and payload size constraints,34,6.2.4,Inband Event message_data and payload size constraints,inband-payload-size,100%,0%,no
+,MPD update constraints,64,6.2.5,MPD update constraints,inband-mpd-update,100%,0%,no
+,Efficiency and Deployment Constraints,52,6.2.6,Efficiency and Deployment Constraints,inband-efficiency,100%,0%,no
+,Common use-cases,57,6.3,Common use-cases,inband-use-cases,100%,0%,no
+7,MPD event authoring,0,7,MPD event authoring,mpd-events,100%,0%,yes
+,General Properties and constraints,493,7.1,General Properties and constraints,mpd-events-general,99%,0%,no
+,Authoring guidelines for MPD events,0,7.2,Authoring guidelines for MPD events,mpd-events-authoring-guidelines,100%,0%,no
+,Dispatch mode selection,5,7.2.1,Dispatch mode selection,mpd-events-dispatch-mode,100%,0%,no
+,Event instances order,19,7.2.2,Event instances order,mpd-events-order,100%,0%,no
+,Event instances without @id,33,7.2.3,Event instances without @id,mpd-events-without-id,100%,0%,no
+,Repeating events,0,7.2.4,Repeating events,mpd-events-repeating,100%,0%,no
+7.2.4.1,Repeating event instances in one Period,28,7.2.4.1,Repeating event instances in one Period,mpd-events-repeating-one-period,100%,0%,yes
+7.2.4.2,Repeating the event cross Period,46,7.2.4.2,Repeating the event cross Period,mpd-events-repeating-cross-period,100%,0%,yes
+,Event timing considerations,91,7.2.5,Event timing considerations,mpd-events-timing,100%,0%,no
+,Announcement and removal of Events in the MPD,183,7.2.6,Announcement and removal of Events in the MPD,mpd-events-announcement-removal,100%,0%,no
+,Event payload size constraints,82,7.2.7,Event payload size constraints,mpd-events-payload-size,100%,0%,no
+,Event payload character coding constraints,90,7.2.8,Event payload character coding constraints,mpd-events-character-coding,100%,0%,no
+,Event and EventStream MPD update constraints,51,7.2.9,Event and EventStream MPD update constraints,mpd-events-update-constraints,100%,0%,no
+,MPD Event Efficiency and Deployment recommendations.,147,7.2.10,MPD Event Efficiency and Deployment recommendations.,mpd-events-efficiency,100%,0%,no
+,Common use-cases,22,7.3,Common use-cases,mpd-events-use-cases,100%,0%,no
+8,Combination of MPD events and Inband events,50,8,Combination of MPD events and Inband events,combination,100%,0%,yes
+9,Timed Metadata Representations,0,9,Timed Metadata Representations,timed-metadata,100%,0%,yes
+,Characteristics of timed metadata Representations,37,9.1,Characteristics of timed metadata Representations,timed-metadata-general,100%,0%,no
+,Authoring guidelines,0,9.2,Authoring guidelines,timed-metadata-authoring-guidelines,100%,0%,no
+,Dispatch mode selection,46,9.2.1,Dispatch mode selection,timed-metadata-dispatch-mode,100%,0%,no
+,Metadata sample timing considerations,48,9.2.2,Metadata sample timing considerations,timed-metadata-timing,100%,0%,no
+,Payload considerations,24,9.2.3,Payload considerations,timed-metadata-payload,100%,0%,no
+,Scheme signaling and Sample Entry Requirements,21,9.2.4,Scheme signaling and Sample Entry Requirements,timed-metadata-sample-entry,100%,0%,no
+,MPD signaling,292,9.2.5,MPD signaling,timed-metadata-signalling,99%,0%,no
+,Metadata samples carrying the same event instances,305,9.2.6,Metadata samples carrying the same event instances,timed-metadata-duplicates,99%,0%,no
+,Application processing considerations,17,9.2.7,Application processing considerations,timed-metadata-application-processing,100%,0%,no
+,Common use-cases,25,9.3,Common use-cases,timed-metadata-use-cases,100%,0%,no
+10,Support of DASH events,66,10,Support of DASH events,dash-events-support,95%,0%,yes
+11,Externally defined event schemes,12,11,Externally defined event schemes,external-event-schemes,100%,0%,yes
+A,(Informative): Change History,35,A,(Informative): Change History,change-history,100%,0%,yes
