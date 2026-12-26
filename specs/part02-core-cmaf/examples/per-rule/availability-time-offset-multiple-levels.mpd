@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Part 2 per-rule example 'availability-time-offset-multiple-levels': expected finding P2_AVAILABILITY_TIME_OFFSET_MULTIPLE (P2-R171): @availabilityTimeOffset on the Period BaseURL and on the SegmentTemplate. -->
+<!-- Part 2 per-rule example 'availability-time-offset-multiple-levels': @availabilityTimeOffset on the Period BaseURL (1.0 s) and on the SegmentTemplate (1.5 s). Until Part 2 revision 0.6 this was the negative example of P2-R171 (one offset per path). ED-12 supplement D5 (2026-12-26): the offsets are additive, the effective offset is 2.5 s, P2-R171 is retired. Expected: no finding (INFO P2_AVAILABILITY_TIME_OFFSET_MULTIPLE reports the sum). -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
      availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
      timeShiftBufferDepth="PT30S" minBufferTime="PT1S">

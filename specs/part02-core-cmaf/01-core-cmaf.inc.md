@@ -372,6 +372,7 @@ services only are specified in Part 4.
   <thead><tr><th>Topic<th>DASH-IF Timing Model<th>This part<th>Reason
   <tbody>
     <tr><td>Gaps in the segment references<td>Forbidden<td>Permitted when signalled in a SegmentTimeline; forbidden in the gap-free constraint set ([[#gap-handling]], [[#gap-free-constraints]])<td>Editor direction C; existing practice of IOP v4.3 and [[DASHIF-LIVE2VOD]]
+    <tr><td>Combination of several `@availabilityTimeOffset` values<td>Sum of all values that apply through <b>SegmentBase</b>, <b>SegmentTemplate</b> or <b>BaseURL</b> elements<td>Sum, with the value of the segment information taken by inheritance (a lower level replaces a higher level) and only the <b>BaseURL</b> elements used to resolve the URL counted ([[#availability-time-offset]])<td>ED-12 supplement D5 (additive, no double counting); working reading, ISO verification pending (V-56)
     <tr><td>`@availabilityTimeComplete`<td>Not used<td>Permitted with rules on levels and values ([[#availability-time-complete]])<td>Editor direction D; low-latency chunked delivery
     <tr><td>Availability attributes on the Representation level<td>Not permitted<td>Same effective values for every Representation of an Adaptation Set; Adaptation Set level or above recommended ([[#segment-availability-general]])<td>Editor directions D and E (MPEG-DASH semantics, equivalent signalling); r8 9.X.4.5 item 5; packager output
     <tr><td>Static presentation at the URL of the live presentation<td>May remain at the same URL<td>A new URL is recommended; the same URL only under the conditions of Part 4 ([Part 4, Transition at the same MPD URL](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#live-to-vod-transition))<td>[[DASHIF-LIVE2VOD]]
@@ -719,7 +720,8 @@ effective availability start time ([[#dynamic-services]]). For a Media Segment w
 segment end point `SE` on the MPD timeline, the Segment availability start time
 without adjustment is the effective availability start time plus `SE` [[!MPEGDASH]].
 The adjusted Segment availability start time is that time minus the effective
-`@availabilityTimeOffset` of the Representation ([[#availability-time-offset]]). The
+availability time offset of the delivery path used to request the Media Segment
+([[#availability-time-offset]]). The
 <dfn export>Segment availability end time</dfn> (SAET) of a Media Segment is its Segment
 availability start time without adjustment plus <code><b>MPD</b>@timeShiftBufferDepth</code> plus
 the duration of the Media Segment [[DASHIF-IOP43]] [[!MPEGDASH]]; without
@@ -734,9 +736,9 @@ availability start time if <code><b>MPD</b>@timeShiftBufferDepth</code> is absen
 `now + ATO`, where `ATO` is the effective `@availabilityTimeOffset`. Media Segments
 whose segment end point lies inside or at the end of the availability window are
 available [[!MPEGDASH]]. Each Adaptation Set has its own availability window for each
-delivery path, that is, for each <b>BaseURL</b> that can be used to request its Media
-Segments, since the effective `@availabilityTimeOffset` can differ between paths
-([[#availability-time-offset]]).
+delivery path, that is, for each choice of the <b>BaseURL</b> elements that can be used to
+request its Media Segments, since the effective `@availabilityTimeOffset` can differ between
+paths ([[#availability-time-offset]]).
 
 Note: The availability window ends the availability of a Media Segment when its segment
 end point leaves the time shift buffer, one Media Segment duration before its Segment
@@ -779,33 +781,105 @@ value `INF` indicates that availability is not restricted by the segment end poi
 [[!MPEGDASH]]. The attribute can be given on <b>SegmentBase</b>,
 <b>SegmentTemplate</b> and <b>BaseURL</b> elements [[!MPEGDASH]].
 
-In ISO/IEC 23009-1, the value given on segment information follows the inheritance
-of segment information ([[#segment-information-inheritance]]), and a value given on
-the <b>BaseURL</b> used to request a Media Segment is combined with it by addition
-[[!MPEGDASH]] (clause 5.3.9.5.3, number unchecked). Deployed clients differ in how
-they combine several values. To make the effective value unambiguous:
+Availability time offsets are additive: the values that apply to a Media Segment
+through distinct contributing levels or mechanisms are added; they do not overwrite each
+other (IOPv5 editor decision ED-12 supplement D5). IOP v4.3 computes the offset of a
+Segment as the sum of the values present on all levels that are processed in
+determining its URL [[DASHIF-IOP43]] (clause 4.3.2.2.5), and the DASH-IF Timing Model
+as the sum of all values that apply through <b>SegmentBase</b>, <b>SegmentTemplate</b>
+or <b>BaseURL</b> elements [[DASHIF-TIMING]]. ISO/IEC 23009-1 is read here (ISO verification
+pending, V-55 and V-56, see the notes below) as follows: the value given on segment information
+follows the inheritance of segment information ([[#segment-information-inheritance]]), and a
+value given on the <b>BaseURL</b> used to request a Media Segment is combined with it by
+addition [[!MPEGDASH]] (clause 5.3.9.5.3, number unchecked). Addition is distinguished from three relations that do not add values:
 
-For a Representation and each <b>BaseURL</b> that can be used to request its Media Segments, `@availabilityTimeOffset` <span class=modal-keyword>shall</span> be given on at most one of the segment information elements and <b>BaseURL</b> elements that apply.
+- Inheritance within the segment information: a <b>SegmentBase</b> or
+    <b>SegmentTemplate</b> on a lower level that gives `@availabilityTimeOffset`
+    replaces the value of the higher levels; the values are not added.
+- Selection of a delivery path: where a level has several <b>BaseURL</b> elements, a
+    request uses one of them; the values of the alternatives that are not used do not
+    contribute.
+- Repetition of an inherited value: a value that a lower level states again, for example
+    the same value in the <b>SegmentTemplate</b> of every Representation, is the inherited
+    value and is counted once.
 
-Note: ISO verification pending (V-40): the requirement above rests on the reading of ISO/IEC
-23009-1 (clause 5.3.9.5.3, number unchecked) that a value of `@availabilityTimeOffset` on the
-<b>BaseURL</b> is combined with the value of the segment information by addition; the claim, not
-only the clause number, has not been checked against the cited edition. Interim treatment: the
-requirement applies as an editor-resolved requirement, since with one value per path the
-effective value does not depend on the combination rule, and its Part 12 statement is
-experimental.
+<b>BaseURL</b> elements are not inherited: values given on <b>BaseURL</b> elements of different
+levels of one delivery path are added, also when they are equal (for example 1 s on the
+Adaptation Set <b>BaseURL</b> and 1 s on a relative Representation <b>BaseURL</b> give 2 s). A
+service that means one offset gives it on one of them.
+
+A <dfn export>delivery path</dfn> of a Representation is a choice of one <b>BaseURL</b>
+on each of the MPD, Period, Adaptation Set and Representation levels that have
+<b>BaseURL</b> elements. The <b>BaseURL</b> elements of a path that are processed in
+determining the URL of a Media Segment are those from the lowest level up to and including
+the first one that is an absolute URL (a network-path reference, starting with `//`, is
+treated in the same way); a <b>BaseURL</b> above it is not used to resolve the URL.
 
 The <dfn export>effective availability time offset</dfn> of a Representation for a
-<b>BaseURL</b> (delivery path) is the value of the one `@availabilityTimeOffset` that applies
-on that path, or 0 if none applies. Under the rule above, adding the values and taking
-the value of the lowest level give the same result. Where the text refers to the
-effective availability time offset of a Representation without naming a path, the value
-applies to each of its paths.
+delivery path is the sum of two contributions:
 
-Note: A service that offers the same content on a low-latency and a regular
-delivery path can give `@availabilityTimeOffset` on the low-latency <b>BaseURL</b>
-only, on the Adaptation Set level or above as recommended above; each path then has one
-value, and the Representations of the Adaptation Set have the same value on each path.
+1. The segment information contribution: the `@availabilityTimeOffset` of the segment
+    information in effect for the Representation, that is, the value given on the lowest
+    level of the segment information that gives it ([[#segment-information-inheritance]]),
+    or 0 if no level gives it.
+2. The <b>BaseURL</b> contribution: the sum of the `@availabilityTimeOffset` values of the
+    <b>BaseURL</b> elements of the path that are processed in determining the URL, each
+    counted once; a <b>BaseURL</b> without the attribute contributes 0.
+
+If a contribution is `INF`, the effective availability time offset is `INF`. The value 0,
+given or by default, adds nothing; given on a lower level of the segment information, it
+replaces a value of a higher level. Where the text refers to the effective availability
+time offset of a Representation without naming a path, the value applies to each of its
+paths. Parts 2 and 4 use this one value for the adjusted Segment availability start time
+and the availability window ([[#segment-availability-general]]), for chunked availability
+([[#availability-time-complete]]), and for the low-latency rules of Part 4
+([Part 4, Low-latency chunked Adaptation Set](https://dashif.org/Guidelines/iop-v5/part04-live-low-latency.html#ll-chunked-as)).
+The <dfn export>effective availability time completeness</dfn> of a delivery path is the
+`@availabilityTimeComplete` of the lowest-level element that gives it among the segment
+information and the <b>BaseURL</b> elements of the path processed in determining the URL, the
+segment information being taken before the <b>BaseURL</b> of the same level, or `true` if no
+such element gives it.
+
+Clients <span class=modal-keyword>shall</span> use, for a Media Segment that they request through a delivery path, the effective availability time offset of that path to compute the adjusted Segment availability start time of the Media Segment and the availability window.
+
+Note: The requirement above and the effective values it uses follow the working reading of this
+clause; the details listed in the following notes are not verified, and Part 12 holds the checks
+that depend on them experimental.
+
+Note: ISO verification pending (V-55): whether ISO/IEC 23009-1:2022 adds a `@availabilityTimeOffset`
+given on the <b>BaseURL</b> used for a request to the value of the segment information (cited as
+clause 5.3.9.5.3, number unchecked) has not been checked against the cited edition. Working reading:
+addition, as decided by the editor (ED-12 supplement D5) and as IOP v4.3 and the DASH-IF Timing
+Model compute it.
+
+Note: ISO verification pending (V-56): which levels and mechanisms add is not confirmed against the
+cited edition: within the segment information, inheritance (working reading) or addition of the
+values of all levels (the wording of IOP v4.3 clause 4.3.2.2.5); for <b>BaseURL</b> elements on several
+levels of one path, addition (working reading) or the lowest value only; and whether a <b>BaseURL</b>
+above an absolute <b>BaseURL</b> contributes (working reading: no). Checks whose result depends on
+these details are experimental.
+
+Note: ISO verification pending (V-57): the treatment of the special and boundary values is not
+confirmed against the cited edition: `INF` combined with a finite value (working reading: `INF`), the
+value 0 on a lower level of the segment information (working reading: it replaces the inherited
+value), and whether negative values are permitted (this part does not use them).
+
+Note: ISO verification pending (V-58): which `@availabilityTimeComplete` applies when several elements
+of a delivery path give `@availabilityTimeOffset` is not confirmed against the cited edition. Working
+reading: the effective availability time completeness defined above.
+
+Note: ISO verification pending (V-59): the clause numbers cited in this clause (5.3.9.5.3 for the
+combination, and the clauses of the <b>SegmentBase</b> and <b>BaseURL</b> semantics) and any change of
+these semantics in the 6th edition of ISO/IEC 23009-1 are not checked.
+
+Note: Deployed clients differ in how they combine several values: some add them, others use the
+value of the lowest level only. A service that gives the whole offset of each path on one element
+obtains the same effective value from both; this part does not require it.
+
+Note: A service that offers the same content on a low-latency and a regular delivery path can give
+`@availabilityTimeOffset` on the low-latency <b>BaseURL</b> only, on the Adaptation Set level or above
+as recommended above; the regular path then has the effective availability time offset of the
+segment information, and the Representations of the Adaptation Set have the same value on each path.
 
 #### Availability Time Complete #### {#availability-time-complete}
 
@@ -2214,6 +2288,7 @@ MPD fields having datatype `xs:duration` <span class=modal-keyword>shall not</sp
   <caption>Part 2 change history.</caption>
   <thead><tr><th>Version<th>Date<th>Change
   <tbody>
+    <tr><td>0.7<td>2026-12-26<td>Campaign 12, editor decision ED-12 supplement D5 (availability time offsets are additive, not overwritten): the requirement that `@availabilityTimeOffset` be given on at most one element of a delivery path (P2-R171, editor direction D, issue #41 option iii) is removed; the effective availability time offset of a delivery path is defined as the segment information contribution (by inheritance) plus the values of the <b>BaseURL</b> elements used to resolve the URL, distinguished from inheritance, from the selection of a delivery path and from repeated inherited values (no double counting), with `INF` and 0 covered; definitions of delivery path and effective availability time completeness; a client requirement to use the effective value of the path (P2-R217); notes "ISO verification pending" V-55 to V-59 replace V-40; a row on the combination of several values added to the differences from the Timing Model.
     <tr><td>0.6<td>2026-12-25<td>Campaign 12: editor decisions implemented (instruction blocks A to E of the IOPv5 editor, recorded in the decision register): in a Thumbnail Tile Adaptation Set, the permission to omit `@timescale` and `@codecs` covers all levels of the segment information, an inherited `@timescale` still applies, and the CMAF track constraints do not apply to image Segments (recommendation 2.3); <code><b>SegmentTemplate</b>@duration</code> with explicit addressing returns to "should not" (the campaign 11 recommendation of row 0.5 (campaign 11) had made it "shall not"), with an experimental check until the ISO/IEC 23009-1 text is checked, and the Note separates an ISO-derived requirement from an additional IOP constraint (recommendation 2.6, V-08); notes "ISO verification pending" on `$Time$` with `$Number$` (V-08), on the `@profiles` subset and inheritance (V-09) and on the five restatements P2-R111, P2-R112, P2-R189, P2-R191 and P2-R197 (V-01), the Issue on `$Time$` with `$Number$` replaced by its note; the Issue on edit lists and producer reference time replaced by a note "ISO verification pending (V-20)", without a requirement change (live stream); the drafting clause "Open Issues and Work Items" removed, its questions kept in the open-questions register of the editor's candidate. Campaign 12 review fixes: the correspondence of the `prft` `flags` to `@type` is attributed to the DASH-IF change request r8 through Part 4, with a note "ISO verification pending (V-10)"; notes "ISO verification pending" on the ISO-derived claims whose substance a requirement rests on, not only their clause number: the end of the last Period from `MPD@mediaPresentationDuration` (V-41), the addition of `@availabilityTimeOffset` values (V-40), "missing content segments" (V-42) and the HTTP response rules (V-43).
     <tr><td>0.5 (campaign 11)<td>2026-12-25<td>Recommendations of the campaign 11 editor review package (`docs/editor-candidate/c11/EDITOR-REVIEW-PACKAGE.md`, category 2), to apply on the editor's acceptance; the revision number changes when the candidate goes to WG review: <code><b>SegmentTemplate</b>@duration</code> shall not be present with explicit addressing (DASH-IF Timing Model; OQ-03); in a Thumbnail Tile Adaptation Set, `@timescale` and `@codecs` may be absent (IOP v4.3 clause 6.2.6; OQ-21).
     <tr><td>0.5<td>2026-12-24<td>Corrections after an independent technical review (`docs/editor-candidate/review-fixes-p2-p3.md`): definition of a low-latency service used by Parts 2 and 4; range of `@eptDelta` with simple addressing; early terminated Periods, excluded by the gap-free constraint set; Segment availability end time; availability window, effective `@availabilityTimeOffset` and the same-value rule per delivery path; low-latency BaseURL on the Adaptation Set level or above; element-level `@timeShiftBufferDepth` left to Part 4; MPD updates may replace a negative `S@r` and remove content at the end as Part 4 permits; testable `prft` `media_time` rule; profile identifiers in <code><b>MPD</b>@profiles</code> (IOP v4.3 2.4.2) and a recommendation for the `@profiles` subset relation; later-edition addressing features completed from the 2022 and 2026 schemas; recommendations against `$Time$` with `$Number$` and against `@duration` with a SegmentTimeline (open questions); UTCTiming recommended for a static MPD with `@availabilityStartTime`; MPEG-2 TS profile identifiers excluded; the DASH-IF On-Demand Profile identifier named among the identifiers Part 3 specifies.

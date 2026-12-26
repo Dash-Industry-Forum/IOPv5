@@ -437,8 +437,8 @@ recommendations:
 - The effective `@availabilityTimeComplete` <span class=modal-keyword>shall</span> be `false` for every Representation, so that the Segments have [chunked availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-complete).
 - `@availabilityTimeOffset` and `@availabilityTimeComplete` <span class=modal-keyword>should</span> be signalled
     on the Adaptation Set level or above, including the low-latency <b>BaseURL</b>, and
-    each of them <span class=modal-keyword>should</span> be signalled on one element only for each <b>BaseURL</b> that
-    can be used to request the Segments. The effective values follow the
+    `@availabilityTimeComplete` <span class=modal-keyword>should</span> be signalled on one element only for each
+    delivery path. The effective values follow the
     rules of [Part 2, Availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset).
 
 The bound on the effective `@availabilityTimeOffset` refers to the maximum Segment duration. The Segment availability start time without adjustment of a Media Segment is the effective availability start time plus the segment end point of the Media Segment on the MPD timeline, and its adjusted Segment availability start time is that time minus the effective `@availabilityTimeOffset` ([Part 2, Segment availability](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-availability-general)). For a Segment whose duration is shorter than the effective `@availabilityTimeOffset`, for example the last Segment of a Period, the adjusted Segment availability start time is earlier than the Segment availability start time without adjustment minus the Segment duration, which is the wall-clock time that corresponds to the start of the Segment on the MPD timeline. A client <span class=modal-keyword>should not</span> request such a Segment before its Segment availability start time without adjustment minus its duration, that is, it applies the effective `@availabilityTimeOffset` to a Segment only up to the duration of that Segment. This limits when the client requests the Segment; it does not change the Segment availability times of [[!MPEGDASH]] and Part 2.
@@ -446,6 +446,15 @@ The bound on the effective `@availabilityTimeOffset` refers to the maximum Segme
 Note: The origin can still receive earlier requests from clients that do not apply this limit; it
 then holds them until the media is produced. Services can avoid this by an effective
 `@availabilityTimeOffset` smaller than the duration of every Segment.
+
+Note: Availability time offsets are additive (IOPv5 editor decision ED-12 supplement D5). Where a
+Low-Latency Chunked Adaptation Set gives `@availabilityTimeOffset` both on the segment information
+and on the low-latency <b>BaseURL</b>, the bounds above apply to their sum, the
+[effective availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)
+of the path; for example 1.5 s on the <b>SegmentTemplate</b> and 0.75 s on the <b>BaseURL</b> give
+2.25 s, which is not smaller than a Segment duration of 2 s. The same effective value is used for
+the adjusted Segment availability start times, the live edge ([[#live-edge]]) and the request
+limit for short Segments above.
 
 Note: The second option permits downswitching within Segments and Resynchronization
 within Segments. For details on content generation, refer to [[#ll-resync]].
@@ -587,6 +596,11 @@ consuming legacy low-latency content are also provided.
     `@availabilityTimeOffset`). Clients <span class=modal-keyword>shall</span> parse the `@availabilityTimeComplete`,
     and if set to false, clients <span class=modal-keyword>should</span> request the next segment after the last HTTP
     chunk of the previous Segment is received.
+
+    Note: The offset that compensates the Segment availability times is the
+    [effective availability time offset](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#availability-time-offset)
+    of the delivery path used, the sum of the applicable values (ED-12 supplement D5), and the
+    completeness is the effective availability time completeness of that path.
 - The Clients <span class=modal-keyword>should</span> implement an appropriate joining algorithm to support fast
     enough random access and at the same time meet the latency constraints. The
     following aspects <span class=modal-keyword>should</span> be considered:

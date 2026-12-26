@@ -458,12 +458,25 @@ codes count for the Part 2 statements: `P4_LL_PRFT_ID_NOT_UNIQUE` for `P12-2-MPD
 `P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT` for `P12-2-MPD-67` (P2-R179, a time zone is present),
 not for the Part 4 recommendation of UTC (P4-R254).
 
-Effective `@availabilityTimeOffset`. P2-R171 (cited by Part 4 for low-latency services,
-P4-R260) allows the attribute on at most one of the elements that apply, so its effective value
-is that single value. The Part 4 validator adds the values of the BaseURL levels; on content
-that meets P2-R171 the sum is the single value, and content with more than one value already
-fails `P12-2-MPD-59`. `P4_AVAILABILITY_WINDOW_DIFFERS` and `P4_LL_CHUNKED_ATO_INVALID` are
-therefore normative checks of their statements.
+Effective `@availabilityTimeOffset`. Editor decision ED-12 supplement D5 (2026-12-26): availability
+time offsets are additive, not overwritten. P2-R171 (at most one value per delivery path) is retired
+and its statement `P12-2-MPD-59` with it; several applicable values are not a failure. Both
+repository validators take the effective value of each delivery path from one shared computation
+(`tools/validation/availability_offset.py`): the value of the segment information in effect plus
+the values of the <b>BaseURL</b> elements used to resolve the URL (Part 2 `#availability-time-offset`).
+Of the details that rest on unverified ISO text (V-55 to V-59), the three questions of V-56 (inheritance
+or addition within the segment information; addition or the lowest value for <b>BaseURL</b> levels; whether a
+<b>BaseURL</b> above an absolute one counts) are evaluated under all eight combinations of their answers.
+V-55 (addition of the <b>BaseURL</b> value to the segment information value) is the editor's decision and holds
+in every combination; V-57 (`INF` absorbs a finite value) and V-58 (which `@availabilityTimeComplete` applies)
+follow the working reading only, so a finding that rests on them alone is not distinguished. A finding of `P2_AVAILABILITY_WINDOW_DIFFERS`, `P4_AVAILABILITY_WINDOW_DIFFERS`,
+`P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE` (P2-R173), `P4_LL_CHUNKED_ATO_INVALID` or `P4_LIVE_EDGE_TIMELINE`
+is reported only if it holds under every candidate reading, and these stay normative checks of their
+statements. A finding that holds under the working reading only is reported as
+`P2_AVAILABILITY_TIME_OFFSET_READING` or `P4_AVAILABILITY_TIME_OFFSET_READING` (warning); both count for the
+statement of P2-R217, which is experimental until the ISO verification, so their outcome is observation.
+`P2_AVAILABILITY_TIME_OFFSET_MULTIPLE` is now an informative observation that reports the sum; it tests
+no statement. The regression vectors `ato-c*` of Parts 2 and 4 cover the cases 1 to 7 of the decision.
 
 LeapSecondInformation. P4-R208 (`P12-4-MPD-62`) applies to every dynamic presentation. The
 repository validator raises `P4_LL_LEAP_SECOND_INFORMATION_MISSING` only for low-latency MPDs,
@@ -1015,8 +1028,8 @@ define new Part 2 requirements.
       <td>Test assets should include presentations with 90 kHz and other common timescales, plus negative cases with oversized timescale values and year/month duration units.
     <tr>
       <td>Forbidden techniques and availability attributes (`@presentationDuration`, `@availabilityTimeOffset`, `@availabilityTimeComplete`)
-      <td>`@presentationDuration` is absent. `@availabilityTimeComplete` is given only on an element that also gives `@availabilityTimeOffset`, and `false` only with a positive finite effective `@availabilityTimeOffset`; `@availabilityTimeOffset` is given on at most one level and not on a Representation.
-      <td>Test assets should include negative cases with `@presentationDuration`, with `@availabilityTimeComplete` without `@availabilityTimeOffset`, and with `@availabilityTimeOffset` on several levels, and positive low-latency chunked cases.
+      <td>`@presentationDuration` is absent. `@availabilityTimeComplete` is given only on an element that also gives `@availabilityTimeOffset`, and `false` only with a positive finite effective `@availabilityTimeOffset`; `@availabilityTimeOffset` is not given on a Representation. Several values on distinct levels or mechanisms are additive (ED-12 supplement D5) and are not a failure.
+      <td>Test assets should include negative cases with `@presentationDuration`, with `@availabilityTimeComplete` without `@availabilityTimeOffset`, and positive cases with additive `@availabilityTimeOffset` values on several levels (no failure), and positive low-latency chunked cases.
     <tr>
       <td>Segment loss handling and signalled gaps
       <td>No Period has missing segments ("missing content segments", or not described); gaps are permitted only when signalled in the SegmentTimeline, and not under the gap-free profile; the segment references of a Representation do not overlap (checkable from the MPD); and each Media Segment contains the samples of its segment reference (needs the Media Segments).
@@ -1134,8 +1147,8 @@ define new Part 4 requirements. The requirement identifiers are those of
       <td>Test assets should include chunked streams with and without <b>Resync</b> signalling, and with Segment durations around the limits.
     <tr>
       <td>Availability time offset and completeness in low-latency services
-      <td>In a Low-Latency Chunked Adaptation Set the effective `@availabilityTimeOffset` is positive and finite and `@availabilityTimeComplete` is `false`, given on the Adaptation Set level; all Representations have the same effective availability values (error, P2-R169), and Representation-level attributes are a warning (P2-R206). The effective `@availabilityTimeOffset` is given on at most one level (P2-R171), so the summation over BaseURL levels in the repository validator gives the same value on conforming content; these are normative checks.
-      <td>P2-R169, P2-R171 to P2-R174, P2-R206, P4-R106, P4-R142, P4-R143, P4-R260 to P4-R262
+      <td>In a Low-Latency Chunked Adaptation Set the effective `@availabilityTimeOffset` is positive and finite and `@availabilityTimeComplete` is `false`, given on the Adaptation Set level; all Representations have the same effective availability values (error, P2-R169), and Representation-level attributes are a warning (P2-R206). The effective `@availabilityTimeOffset` is the sum of the contributions of the delivery path (ED-12 supplement D5, Part 2 `#availability-time-offset`), computed once for both repository validators; a finding that depends on the ISO-pending details of the combination (V-56) is an observation of the experimental statement of P2-R217, every other finding is a normative check.
+      <td>P2-R169, P2-R172 to P2-R174, P2-R206, P2-R217, P4-R106, P4-R142, P4-R143, P4-R260 to P4-R262
       <td>Test assets should include chunked streams with `@availabilityTimeOffset` on SegmentTemplate and BaseURL.
     <tr>
       <td>Live client joining and presentation delay

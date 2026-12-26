@@ -128,9 +128,36 @@ validate_part2_core_cmaf_mpd.py:
   specs/part02-core-cmaf/examples/per-rule/availability-time-complete-without-offset.mpd:
     errors:
     - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
-  specs/part02-core-cmaf/examples/per-rule/availability-time-offset-multiple-levels.mpd:
+  # ED-12 supplement D5 (2026-12-26): offsets are additive; P2-R171 retired. The code
+  # P2_AVAILABILITY_TIME_OFFSET_MULTIPLE is now an INFO observation (not compared here).
+  specs/part02-core-cmaf/examples/per-rule/availability-time-offset-multiple-levels.mpd: {}
+  # ED-12 supplement D5 regression vectors, cases 1 to 7 (also listed for validate_part4_live_mpd.py).
+  specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-path-inf-complete-false.mpd:
     errors:
-    - P2_AVAILABILITY_TIME_OFFSET_MULTIPLE
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-zero-override.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+    - P2_AVAILABILITY_TIME_OFFSET_READING
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-inf.mpd:
+    errors:
+    - P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-zero-baseurl-additive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-window-same-additive.mpd:
+    warnings:
+    - P2_AVAILABILITY_REPRESENTATION_LEVEL
+  specs/part04-live-low-latency/examples/per-rule/ato-c2-ll-additive.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c6-ll-additive-exceeds.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-additive.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-reading.mpd: {}
   specs/part02-core-cmaf/examples/per-rule/connectivity-addressing-differs.mpd:
     errors:
     - P2_CONNECTIVITY_ADDRESSING_DIFFERS
@@ -657,6 +684,30 @@ validate_part4_live_mpd.py:
     errors:
     - P4_UTC_TIMING_SCHEME_NOT_PERMITTED
   specs/part02-core-cmaf/examples/per-rule/utctiming-http-ntp-low-latency-profile.mpd: {}
+  # ED-12 supplement D5 regression vectors, cases 1 to 7 (shared computation with validate_part2_core_cmaf_mpd.py).
+  specs/part02-core-cmaf/examples/per-rule/ato-c1-single-offset.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c2-additive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c3-alternative-paths.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c4-inheritance-repeated.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-zero-override.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+    - P4_AVAILABILITY_TIME_OFFSET_READING
+  specs/part02-core-cmaf/examples/per-rule/ato-c5-inf.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-zero-baseurl-additive.mpd: {}
+  specs/part02-core-cmaf/examples/per-rule/ato-c6-window-same-additive.mpd:
+    warnings:
+    - P4_AVAILABILITY_ON_REPRESENTATION
+  specs/part04-live-low-latency/examples/per-rule/ato-c2-ll-additive.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c6-ll-additive-exceeds.mpd:
+    errors:
+    - P4_LL_CHUNKED_ATO_INVALID
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-additive.mpd: {}
+  specs/part04-live-low-latency/examples/per-rule/ato-c7-live-edge-reading.mpd:
+    warnings:
+    - P4_AVAILABILITY_TIME_OFFSET_READING
   # Part 11 trick-mode examples, checked as complete MPDs of this part (Part 11 revision 0.2).
   specs/part11-additional-technologies/examples/valid-trick-mode-live.mpd: {}
 validate_part5_scte35_events.py:

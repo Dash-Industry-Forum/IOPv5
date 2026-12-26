@@ -50,6 +50,8 @@ Implement the earlier recommendations (discussion package cluster D, D-P2-03/07,
 ### D. Low-latency availability
 Harmonize `@availabilityTimeOffset`, `@availabilityTimeComplete`, inheritance, effective values, and chunked versus complete-segment availability, on the MPEG-DASH semantics. Part 2 holds the general semantics, and Part 4 only the low-latency use. No contradiction between Parts 2 and 4 remains.
 
+*Revision recorded 2026-12-26 (ED-12 supplement D5, explicit editor direction):* availability time offsets are additive, not overwritten. This supersedes the implementation of this direction for issue #41 (option iii, "one `@availabilityTimeOffset` per path", P2-R171). The direction itself is unchanged; see `part02-resolution-log.md` and `c12/final-d5-report.md`.
+
 ### E. Clock synchronization and latency
 One consistent timing model for:
 - clock synchronization;

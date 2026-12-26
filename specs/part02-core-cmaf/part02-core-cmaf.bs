@@ -1,5 +1,5 @@
 <pre class=metadata>
-Revision: 0.6
+Revision: 0.7
 Date: 2026-12-25
 Title: DASH-IF IOP v5 Part 2: Core Principles and CMAF Mapping
 Status: LD
@@ -11,7 +11,7 @@ Editor: Thomas Stockhammer, Qualcomm, https://www.linkedin.com/in/stockhammer/
 Abstract: Working draft of DASH-IF IOP v5 Part 2, covering core DASH principles and the mapping of CMAF content structures to DASH Media Presentations. Incorporates the DASH-IF Timing Model as the common technical reference for DASH timing and segment addressing in IOP v5.
 
 !Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F28" target="_blank">Currently open Part 2 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+2%5D%3A+" target="_blank">File a new Part 2 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/28" target="_blank">Part 2 project</a>)
-!Document Status: <strong>Working Draft 0.6 (editor's candidate)</strong>.<br><small>Versioning and workflow: see Annex Z (Document Status) of the next technical edition of Part 1, a development candidate; Annex Z is not part of the published Part 1 version 5.0.0.</small>
+!Document Status: <strong>Working Draft 0.7 (editor's candidate)</strong>.<br><small>Versioning and workflow: see Annex Z (Document Status) of the next technical edition of Part 1, a development candidate; Annex Z is not part of the published Part 1 version 5.0.0.</small>
 !Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
 !Contributing: Issues and pull requests in the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>; see Annex Z.5 (Contributing and Reviewing) of the next technical edition of Part 1, a development candidate (not part of the published Part 1 version 5.0.0).
 !Key Words: Core Principles, CMAF, DASH, Timing Model, SegmentTemplate, SegmentTimeline, Multi-Period
