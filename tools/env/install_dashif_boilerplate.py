@@ -19,6 +19,7 @@ import hashlib
 import json
 import shutil
 import sys
+import time
 from pathlib import Path
 
 COMMIT = "f5b3b227f4392c124c6d2ae439819259b1fb19b0"
@@ -45,6 +46,37 @@ org "dashif" {
 """
 
 
+ATTEMPTS = 4                 # transient failures only: HTTP 5xx, 429, connection errors, timeouts
+BACKOFF = (5, 15, 30)        # seconds before attempts 2, 3 and 4
+
+
+def fetch(url: str, get=None, sleep=time.sleep) -> bytes:
+    """Return the body of url. Retry a transient failure a few times; anything else fails at once.
+
+    A 4xx answer (other than 429) is not retried. The caller still checks the SHA-256 of the
+    result, so a retry can never accept other content than the pinned file.
+    """
+    import requests
+
+    get = get or requests.get
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            response = get(url, timeout=30)
+            if response.status_code >= 500 or response.status_code == 429:
+                raise requests.HTTPError(f"{response.status_code} Server Error for url: {url}", response=response)
+            response.raise_for_status()
+            return response.content
+        except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            transient = status is None or status >= 500 or status == 429
+            if not transient or attempt == ATTEMPTS:
+                raise
+            wait = BACKOFF[attempt - 1]
+            print(f"[retry] {url}: {exc}; attempt {attempt + 1} of {ATTEMPTS} in {wait} s", file=sys.stderr)
+            sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def main() -> int:
     import bikeshed
     import requests
@@ -61,16 +93,15 @@ def main() -> int:
     content: dict[str, bytes] = {}
     for name, expected in FILES.items():
         try:
-            response = requests.get(f"{RAW}/{name}", timeout=30)
-            response.raise_for_status()
+            body = fetch(f"{RAW}/{name}")
         except requests.RequestException as exc:
             print(f"[error] {name}: {exc}", file=sys.stderr)
             return 1
-        actual = hashlib.sha256(response.content).hexdigest()
+        actual = hashlib.sha256(body).hexdigest()
         if actual != expected:
             print(f"[error] {name}: SHA-256 mismatch ({actual})", file=sys.stderr)
             return 1
-        content[name] = response.content
+        content[name] = body
 
     defaults = json.loads(content["defaults.include"])
     for key in REMOVED_DEFAULTS:
