@@ -1,7 +1,8 @@
-# Owner action list (Campaign 13, 2026-12-26)
+# Owner action list (Campaign 13, updated 2026-12-31)
 
-One list for the owner and editor (Thomas Stockhammer). Branch `campaign13/consolidation`. Nothing has been merged, pushed,
-published, deployed or submitted, and no GitHub or standards-gateway setting has been changed.
+One list for the owner and editor (Thomas Stockhammer). Branch `campaign13/consolidation`. Nothing has been merged, published,
+deployed or submitted, and no GitHub or standards-gateway setting has been changed. Pushed (owner direction 2026-12-31):
+`infra/clean-browser`, as PR #139 only.
 
 ## A. Decisions already taken (no action)
 
@@ -12,17 +13,18 @@ published, deployed or submitted, and no GitHub or standards-gateway setting has
 | ED-13 D3 | Verified designations, editions and clause references may be cited publicly, subject to the library terms | register ED-13; ISO report 11.5 |
 | Browser policy | Browser automation only with Playwright's Chromium / clean launchers; implemented locally (owner approval 2026-12-26) | owner's `BROWSER-MIGRATION.md` |
 | ED-13 D4 | DASH-IF brand blue `#0165FF`, full brand-blue cover panel, accessible darker variant `#0047b8` | `campaign13/publication-brand` |
+| Browser migration results (2026-12-31) | Accepted, including the hyphenation and pagination differences in newly generated documents; PR #139 opened and verified on Linux CI | register ED-13 |
 | Gateway grant | Library-only access for project `iopv5` (in place, verified 2026-12-26) | ISO report 11.1 |
 
 ## B. Remaining technical decisions (editor)
 
 | # | Decision | Input ready | Effort |
 |---|---|---|---|
-| B1 | **ISO verification session**: answer the worksheet (7 groups, about 2.5 h) | [ISO-VERIFICATION-WORKSHEET.md](ISO-VERIFICATION-WORKSHEET.md) | one session |
+| B1 | **ISO verification session**: answer the worksheet (7 groups, about 2.5 h), on paper or interactively in ChatGPT (no ISO text or register output pasted) | [ISO-VERIFICATION-WORKSHEET.md](ISO-VERIFICATION-WORKSHEET.md), [ISO-REVIEW-CHATGPT.md](ISO-REVIEW-CHATGPT.md) | one session |
 | B2 | Questions answered "unclear" → which go to MPEG (M-1 prft/edit list is high priority) | `c12/MPEG-CLARIFICATION-PACKAGE.md` | after B1 |
 | B3 | When to move to ISO/IEC 23009-1:2026 (recommended: one coordinated revision after the first releases) | [DASH-2026-MIGRATION-ASSESSMENT.md](DASH-2026-MIGRATION-ASSESSMENT.md) | decision only |
-| B4 | Integration: approve opening a pull request for `campaign13/consolidation` into the working branch | [INTEGRATION-RECOMMENDATION.md](INTEGRATION-RECOMMENDATION.md) | review |
-| B6 | Approve a pull request for `infra/clean-browser` (PDFs with Playwright's pinned Chromium only; rendering difference: hyphenation) | owner's Campaign 13 `browser-migration/MIGRATION-REPORT.md`; `docs/publication/pdf-browser.md` | review |
+| B4 | Integration: approve opening a pull request for `campaign13/consolidation` into the working branch **after PR #139 is merged** (merge compatibility verified) | [INTEGRATION-RECOMMENDATION.md](INTEGRATION-RECOMMENDATION.md) | review |
+| B6 | **Merge PR #139** (`infra/clean-browser`; CI passed on Linux) — the next approval gate | PR #139; owner's Campaign 13 `browser-migration/MIGRATION-REPORT.md` | review |
 | B5 | Version-page hook for a later supplementary HTML edition (before the first release; not a blocker) | `docs/publication/supplementary-html-design.md` | decision only |
 
 ## C. External actions (owner or third parties)
@@ -30,11 +32,11 @@ published, deployed or submitted, and no GitHub or standards-gateway setting has
 | # | Action | Who | Note |
 |---|---|---|---|
 | C1 | Make the **licensed texts of the cited editions** available for the session: ISO/IEC 23009-1:2022, 14496-12:2022, 23000-19:2024. Confirm which editions you can read; a later edition can be recorded only as background | owner | Without the 2022 DASH text, B1 verifies nothing for the 2022 citation |
-| C2 | **GitHub plan**: decide whether DASH-IF moves from the legacy Bronze plan to GitHub Free (recommended) or Team. The move is one-way. Before it, record the current `github-pages` environment rules; after it, check them again | DASH-IF organisation owner / billing manager | owner's papers: Campaign 13 `github-plan/PLAN-MIGRATION-ASSESSMENT.md` |
+| C2 | **GitHub plan**: decide whether DASH-IF moves from the legacy Bronze plan to GitHub Free (recommended) or Team. The move is one-way. Six confirmations are needed beforehand (authority, billing record, private repositories, path in the UI, environment rules, 2FA) | DASH-IF organisation owner / billing manager | owner's papers: Campaign 13 `github-plan/ADMIN-BRIEFING.md` (briefing), `PLAN-MIGRATION-ASSESSMENT.md` |
 | C3 | Optional: send the drafted GitHub Support request (cause of the 404s; whether the existing rules are enforced) | org owner | owner's papers: Campaign 13 `github-environments/DIAGNOSIS.md`; not sent |
 | C4 | DASH-IF confirmations: IPR address (PR-15), designation and notice (PR-14), Mermaid licence notice | DASH-IF | unchanged from Campaign 12 |
 | C5 | Names of release starter, approvers and publication authority; at least one more release reviewer | editor, DASH-IF | `approvals.yaml` |
-| C6 | Re-run the failed `build` check of draft PR #124 only after the CI fix is on the working branch (the failure was a transient HTTP 503; a plain re-run would most likely also pass) | editor | `campaign13/ci-boilerplate-retry` |
+| C6 | ~~Re-run the failed `build` check of draft PR #124~~ **Done 2026-12-31:** a re-run of the failed job on the unchanged head 0835a44 passed (run 51960355300, attempt 2). The failure was transient (HTTP 503 "Backend.max_conn reached" from raw.githubusercontent.com); the retry fix in the consolidation branch stays as hardening | — | — |
 
 ## D. Publication prerequisites (first release)
 
@@ -47,7 +49,7 @@ published, deployed or submitted, and no GitHub or standards-gateway setting has
 | D5 | Merge of the integration branch into `main` through a PR whose `build` check passed on its final head | after B4 and your approval |
 | D6 | Editors confirm the web editions of Parts 5–10 (status `Published`); Part 1 PDF-only | open |
 | D7 | Retire the old layout in CI (P-08) | after the first release preparation |
-| D8 | PDFs of new versions printed by CI with the pinned Chromium (`infra/clean-browser` merged; one CI rehearsal compared with the local PDFs) | after B6 |
+| D8 | PDFs of new versions printed by CI with the pinned Chromium | CI verified on PR #139 (same page counts as local); in force after B6 (merge). Before the first release, the release workflow's own PDF step runs for the first time; it is not exercised by PR CI |
 
 The ISO questions (B1) do **not** block the first release: it contains only published parts (D2 of ED-12). They block the
 first releases of the development parts 2, 3, 4, 11 and 12.

@@ -1,7 +1,7 @@
 # Campaign 13 integration recommendation
 
-Status 2026-12-26. Base: working baseline `tstockhammer-rag-workflow` at 0835a44 (PR #138 merged; head of draft PR #124).
-**Nothing merged or pushed.** Recommendation for the editor's decision.
+Status 2026-12-31. Base: working baseline `tstockhammer-rag-workflow` at 0835a44 (PR #138 merged; head of draft PR #124).
+**Nothing merged.** `infra/clean-browser` is pushed as PR #139 (owner direction 2026-12-31); `campaign13/consolidation` is local. Recommendation for the editor's decision.
 
 ## Branches
 
@@ -39,6 +39,16 @@ Status 2026-12-26. Base: working baseline `tstockhammer-rag-workflow` at 0835a44
 - No release gate was changed: `release-site.yml` is untouched; `build.yml` gains one test step; the boilerplate is still
   verified by SHA-256 from a pinned commit.
 
+## Integration order (recommended, checked 2026-12-31)
+
+| Step | Pull request | State | Check |
+|---|---|---|---|
+| 1 | **PR #139** `infra/clean-browser` → `tstockhammer-rag-workflow` | open; CI `build` passed on Linux (run 52942326103) | merges into 0835a44 without conflict |
+| 2 | `campaign13/consolidation` → `tstockhammer-rag-workflow`, opened **after #139 is merged** | local, ready | `git merge-tree` of 0835a44 + #139 + consolidation: no conflict (`build.yml` merges automatically: the boilerplate test and the Chromium install step are both kept). On that combined tree, all non-build gates pass locally: 19 test and check commands, including `test_make_pdf_browser`, `test_install_boilerplate`, `test_release_gate`, `test_workflows`, `test_restore`, and `run_mpd_tests` 336/336. The builds, PDFs and release rehearsal of the combined tree run in the PR's CI (no local builds while the disk-space warning is active) |
+| 3 | Draft PR #124 (working branch → `main`) | stays a draft; its `build` check re-runs on the new head after steps 1 and 2 | first-release sequence, not Campaign 13 |
+
+The consolidation branch needs no rebase. Its base is still the head of the working branch, and PR #139 adds no commit that conflicts with it.
+
 ## Recommendation
 
 1. Open one pull request **`campaign13/consolidation` → `tstockhammer-rag-workflow`** (the head branch of draft PR #124), after
@@ -46,8 +56,7 @@ Status 2026-12-26. Base: working baseline `tstockhammer-rag-workflow` at 0835a44
    the new head.
 2. Merge order if the editor prefers separate PRs: `ci-boilerplate-retry` first (unblocks CI), then `publication-brand`
    (visual approval), then the two documentation branches. They do not conflict.
-3. `infra/clean-browser` as its **own** pull request into the working branch, before the next run of the PDF gate in CI
-   (it changes the browser of the PDF gate; the CI run is the first verification on Linux). It touches `build.yml`, as
+3. `infra/clean-browser` as its **own** pull request into the working branch, before the consolidation PR: now PR #139, verified on Linux. It touches `build.yml`, as
    `ci-boilerplate-retry` does; the two edits are in different places of the file and merge without conflict.
 4. Do not merge into `main` from Campaign 13; `main` is reached only through PR #124 under the first-release sequence.
 5. After the merge: remove the worktree used for the ISO branch (`IOPv5-verify`, now on `campaign13/iso-verification`) once its
