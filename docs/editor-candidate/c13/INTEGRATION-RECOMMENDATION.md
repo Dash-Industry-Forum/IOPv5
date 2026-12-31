@@ -1,7 +1,7 @@
 # Campaign 13 integration recommendation
 
-Status 2026-12-31. Base: working baseline `tstockhammer-rag-workflow` at 0835a44 (PR #138 merged; head of draft PR #124).
-**Nothing merged.** `infra/clean-browser` is pushed as PR #139 (owner direction 2026-12-31); `campaign13/consolidation` is local. Recommendation for the editor's decision.
+Status 2026-12-31 (afternoon). Base: working branch `tstockhammer-rag-workflow` at **`bc7c780`** (PR #139 merged with the owner's approval; head of draft PR #124).
+`campaign13/consolidation` was updated to that baseline (merge commit) and is open as **PR #140**. It is not merged. Recommendation for the editor's decision.
 
 ## Branches
 
@@ -43,11 +43,11 @@ Status 2026-12-31. Base: working baseline `tstockhammer-rag-workflow` at 0835a44
 
 | Step | Pull request | State | Check |
 |---|---|---|---|
-| 1 | **PR #139** `infra/clean-browser` → `tstockhammer-rag-workflow` | open; CI `build` passed on Linux (run 52942326103) | merges into 0835a44 without conflict |
-| 2 | `campaign13/consolidation` → `tstockhammer-rag-workflow`, opened **after #139 is merged** | local, ready | `git merge-tree` of 0835a44 + #139 + consolidation: no conflict (`build.yml` merges automatically: the boilerplate test and the Chromium install step are both kept). On that combined tree, all non-build gates pass locally: 19 test and check commands, including `test_make_pdf_browser`, `test_install_boilerplate`, `test_release_gate`, `test_workflows`, `test_restore`, and `run_mpd_tests` 336/336. The builds, PDFs and release rehearsal of the combined tree run in the PR's CI (no local builds while the disk-space warning is active) |
+| 1 | **PR #139** `infra/clean-browser` → `tstockhammer-rag-workflow` | **merged** 2026-12-31 as `bc7c780` (merge commit) | CI passed before the merge (run 52942326103) and on `bc7c780` (run 52955809990) |
+| 2 | **PR #140** `campaign13/consolidation` → `tstockhammer-rag-workflow` | open; **CI passed on the combined code** (run 52956383691, head `676745c`): builds, PDFs, site, release rehearsal | before the merge with `bc7c780`: `git merge-tree` of 0835a44 + #139 + consolidation: no conflict (`build.yml` merges automatically: the boilerplate test and the Chromium install step are both kept). On that combined tree, all non-build gates pass locally: 19 test and check commands, including `test_make_pdf_browser`, `test_install_boilerplate`, `test_release_gate`, `test_workflows`, `test_restore`, and `run_mpd_tests` 336/336. The builds, PDFs and release rehearsal of the combined tree run in the PR's CI (no local builds while the disk-space warning is active) |
 | 3 | Draft PR #124 (working branch → `main`) | stays a draft; its `build` check re-runs on the new head after steps 1 and 2 | first-release sequence, not Campaign 13 |
 
-The consolidation branch needs no rebase. Its base is still the head of the working branch, and PR #139 adds no commit that conflicts with it.
+The consolidation branch merged `bc7c780` without conflict, so no rebase is needed.
 
 ## Recommendation
 

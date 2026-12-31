@@ -1,8 +1,8 @@
 # Owner action list (Campaign 13, updated 2026-12-31)
 
 One list for the owner and editor (Thomas Stockhammer). Branch `campaign13/consolidation`. Nothing has been merged, published,
-deployed or submitted, and no GitHub or standards-gateway setting has been changed. Pushed (owner direction 2026-12-31):
-`infra/clean-browser`, as PR #139 only.
+deployed or submitted, and no GitHub or standards-gateway setting has been changed. PR #139 (`infra/clean-browser`) was merged
+into the working branch on 2026-12-31 with the owner's approval. `campaign13/consolidation` is open as PR #140, not merged.
 
 ## A. Decisions already taken (no action)
 
@@ -23,8 +23,8 @@ deployed or submitted, and no GitHub or standards-gateway setting has been chang
 | B1 | **ISO verification session**: answer the worksheet (7 groups, about 2.5 h), on paper or interactively in ChatGPT (no ISO text or register output pasted) | [ISO-VERIFICATION-WORKSHEET.md](ISO-VERIFICATION-WORKSHEET.md), [ISO-REVIEW-CHATGPT.md](ISO-REVIEW-CHATGPT.md) | one session |
 | B2 | Questions answered "unclear" → which go to MPEG (M-1 prft/edit list is high priority) | `c12/MPEG-CLARIFICATION-PACKAGE.md` | after B1 |
 | B3 | When to move to ISO/IEC 23009-1:2026 (recommended: one coordinated revision after the first releases) | [DASH-2026-MIGRATION-ASSESSMENT.md](DASH-2026-MIGRATION-ASSESSMENT.md) | decision only |
-| B4 | Integration: approve opening a pull request for `campaign13/consolidation` into the working branch **after PR #139 is merged** (merge compatibility verified) | [INTEGRATION-RECOMMENDATION.md](INTEGRATION-RECOMMENDATION.md) | review |
-| B6 | **Merge PR #139** (`infra/clean-browser`; CI passed on Linux) — the next approval gate | PR #139; owner's Campaign 13 `browser-migration/MIGRATION-REPORT.md` | review |
+| B4 | **Approve merging PR #140** (`campaign13/consolidation`; CI passed on the combined code). This is the next approval gate. Visual approval D1 belongs with it | [INTEGRATION-RECOMMENDATION.md](INTEGRATION-RECOMMENDATION.md) | review |
+| B6 | ~~Merge PR #139~~ **Done 2026-12-31** (`bc7c780`) | — | — |
 | B5 | Version-page hook for a later supplementary HTML edition (before the first release; not a blocker) | `docs/publication/supplementary-html-design.md` | decision only |
 
 ## C. External actions (owner or third parties)
@@ -49,7 +49,7 @@ deployed or submitted, and no GitHub or standards-gateway setting has been chang
 | D5 | Merge of the integration branch into `main` through a PR whose `build` check passed on its final head | after B4 and your approval |
 | D6 | Editors confirm the web editions of Parts 5–10 (status `Published`); Part 1 PDF-only | open |
 | D7 | Retire the old layout in CI (P-08) | after the first release preparation |
-| D8 | PDFs of new versions printed by CI with the pinned Chromium | CI verified on PR #139 (same page counts as local); in force after B6 (merge). Before the first release, the release workflow's own PDF step runs for the first time; it is not exercised by PR CI |
+| D8 | PDFs of new versions printed by CI with the pinned Chromium | **In force** on the working branch since `bc7c780` (CI on #139, #124 and #140: same page counts as local). Before the first release, the release workflow's own PDF step runs for the first time; it is not exercised by PR CI |
 
 The ISO questions (B1) do **not** block the first release: it contains only published parts (D2 of ED-12). They block the
 first releases of the development parts 2, 3, 4, 11 and 12.
