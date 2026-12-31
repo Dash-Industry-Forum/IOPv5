@@ -1,0 +1,7 @@
+﻿published clause,number,caption (start),draft caption,result
+5.3,Table 1,Video track Adaptation Set attributes and elements,Video track Adaptation Set attributes and elements,found
+5.4.1,Table 2,@schemeIdUri values of descriptors that signal video source metadata @schemeIdUri,@schemeIdUri values of descriptors that signal video source metadata,found
+5.4.2,Table 3,Values for typical HDR configurations,Values for typical HDR configurations,found
+6.3.2,Table 4,Mapping of DASH descriptors with,,check
+6.3.2,Table 5,Mapping of DASH descriptors with,,check
+6.3.3,Table 6,Mapping of DASH descriptors with @schemeIdUri=”urn:dvb:dash:hdr-dmi” to W3C,Mapping of DASH descriptors with @schemeIdUri=”urn:dvb:dash:hdr-dmi” to W3C MediaCapabilities-API hdrMetadataType,found

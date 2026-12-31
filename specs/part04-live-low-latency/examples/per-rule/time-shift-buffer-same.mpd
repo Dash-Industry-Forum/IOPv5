@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Positive (P4-R020, R4-12): an element-level @timeShiftBufferDepth (5th and 6th edition schemas) on the SegmentTemplate of the Adaptation Set; every Representation has the same time shift buffer depth in effect. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011"
+     availabilityStartTime="2026-07-22T10:00:00Z" publishTime="2026-07-22T10:00:00Z"
+     minimumUpdatePeriod="PT30S" timeShiftBufferDepth="PT60S" minBufferTime="PT1S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timeShiftBufferDepth="PT30S" timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
+      <Representation id="v1" bandwidth="2000000" codecs="avc1.4d401f" width="1280" height="720"/>
+      <Representation id="v2" bandwidth="800000" codecs="avc1.4d401f" width="640" height="360"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="https://time.example.com/xsdate"/>
+</MPD>

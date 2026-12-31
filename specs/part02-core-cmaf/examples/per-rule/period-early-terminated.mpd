@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule example 'period-early-terminated' (#period-timing-general): Period p0 ends at 10 s, Period p1 starts at 12 s (an early terminated Period, permitted outside the gap-free constraint set). Expected warning P2_PERIOD_GAP. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     mediaPresentationDuration="PT30S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT10S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" presentationTimeOffset="0" media="video/$Time$.m4s" initialization="video/init.mp4">
+        <SegmentTimeline><S t="0" d="180000" r="4"/></SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+  <Period id="p1" start="PT12S" duration="PT18S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" presentationTimeOffset="1080000" media="video/$Time$.m4s" initialization="video/init.mp4">
+        <SegmentTimeline><S t="1080000" d="180000" r="8"/></SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+</MPD>

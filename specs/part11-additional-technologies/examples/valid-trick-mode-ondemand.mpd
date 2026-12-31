@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 11: on-demand service with a Trick-Mode Adaptation Set (EssentialProperty trickmode, value = @id of the Main Adaptation Set). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011" mediaPresentationDuration="PT10M" minBufferTime="PT2S">
+  <Period id="p0" duration="PT10M">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" subsegmentAlignment="true" subsegmentStartsWithSAP="1" startWithSAP="1">
+      <Representation id="v1" bandwidth="1500000" codecs="avc1.4d401f" width="1280" height="720" frameRate="24">
+        <BaseURL>video-1500k.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="900-1499">
+          <Initialization range="0-899"/>
+        </SegmentBase>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" lang="en" segmentAlignment="true" subsegmentAlignment="true" subsegmentStartsWithSAP="1" startWithSAP="1">
+      <Representation id="a1" bandwidth="128000" codecs="mp4a.40.2" audioSamplingRate="48000">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:mpegB:cicp:ChannelConfiguration" value="2"/>
+        <BaseURL>audio-128k.mp4</BaseURL>
+        <SegmentBase timescale="48000" indexRange="800-1399">
+          <Initialization range="0-799"/>
+        </SegmentBase>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="3" contentType="video" mimeType="video/mp4" segmentAlignment="true" subsegmentAlignment="true" subsegmentStartsWithSAP="1" startWithSAP="1">
+      <EssentialProperty schemeIdUri="http://dashif.org/guidelines/trickmode" value="1"/>
+      <Representation id="v-trick3" bandwidth="500000" codecs="avc1.4d401f" width="1280" height="720" frameRate="1" maxPlayoutRate="24" codingDependency="false">
+        <BaseURL>video-trick3.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="900-1499">
+          <Initialization range="0-899"/>
+        </SegmentBase>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

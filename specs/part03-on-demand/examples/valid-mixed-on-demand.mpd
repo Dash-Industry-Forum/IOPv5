@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mixed on-demand content (P3-R028, P3-R035, P3-R036): MPD@profiles lists the mixed identifier and the profiles used; each Adaptation Set signals the profile of its Representations together with the mixed identifier (OQ-05), live-profile Segment structures in p0, the DASH-IF On-Demand Profile in p1. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="http://dashif.org/guidelines/dash-if-mixed,urn:mpeg:dash:profile:isoff-live:2011,http://dashif.org/guidelines/dash-if-ondemand" mediaPresentationDuration="PT40S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S" duration="PT20S">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1" profiles="urn:mpeg:dash:profile:isoff-live:2011,http://dashif.org/guidelines/dash-if-mixed">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/>
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1"/>
+    </AdaptationSet>
+  </Period>
+  <Period id="p1" start="PT20S" duration="PT20S">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" subsegmentAlignment="true" subsegmentStartsWithSAP="1" profiles="http://dashif.org/guidelines/dash-if-ondemand,http://dashif.org/guidelines/dash-if-mixed">
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1">
+        <BaseURL>video-800k.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="842-1645"><Initialization range="0-841"/></SegmentBase>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

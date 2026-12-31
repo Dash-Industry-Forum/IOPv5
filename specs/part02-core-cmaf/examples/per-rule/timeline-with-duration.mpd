@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule negative example 'timeline-with-duration': expected finding P2_TIMELINE_WITH_DURATION. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     mediaPresentationDuration="PT30S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S" duration="PT30S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" presentationTimeOffset="900000" duration="180000" media="video/$Time$.m4s" initialization="video/init.mp4">
+        <SegmentTimeline><S t="900000" d="180000" r="14"/></SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+</MPD>

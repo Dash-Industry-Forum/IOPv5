@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Positive (Campaign 12 final decision D2): mixed on-demand content (P3-R028, P3-R035, P3-R036, P3-R041) with a Thumbnail Tile Adaptation Set of Part 11 in each Period, one with live-profile Segment structures (p0) and one that uses the DASH-IF On-Demand Profile (p1, P3-R043). The Thumbnail Tile Adaptation Sets have no @profiles of their own: the rules of #mixed-on-demand on profile signalling do not apply to them, and no profile identifier is required because they use a SegmentTemplate (#ondemand-thumbnails, V-50). -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="http://dashif.org/guidelines/dash-if-mixed,urn:mpeg:dash:profile:isoff-live:2011,http://dashif.org/guidelines/dash-if-ondemand" mediaPresentationDuration="PT40S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S" duration="PT20S">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1" profiles="urn:mpeg:dash:profile:isoff-live:2011,http://dashif.org/guidelines/dash-if-mixed">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/>
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="image" mimeType="image/jpeg">
+      <SegmentTemplate media="p0/$RepresentationID$/tile$Number$.jpg" duration="10" startNumber="1"/>
+      <Representation id="thumbnails" bandwidth="10000" width="2560" height="144">
+        <EssentialProperty schemeIdUri="http://dashif.org/guidelines/thumbnail_tile" value="10x1"/>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+  <Period id="p1" start="PT20S" duration="PT20S">
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" mimeType="video/mp4" subsegmentAlignment="true" subsegmentStartsWithSAP="1" profiles="http://dashif.org/guidelines/dash-if-ondemand,http://dashif.org/guidelines/dash-if-mixed">
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720" frameRate="30" sar="1:1">
+        <BaseURL>video-800k.mp4</BaseURL>
+        <SegmentBase timescale="90000" indexRange="842-1645"><Initialization range="0-841"/></SegmentBase>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="image" mimeType="image/jpeg">
+      <SegmentTemplate media="p1/$RepresentationID$/tile$Number$.jpg" duration="10" startNumber="1"/>
+      <Representation id="thumbnails" bandwidth="10000" width="2560" height="144">
+        <EssentialProperty schemeIdUri="http://dashif.org/guidelines/thumbnail_tile" value="10x1"/>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

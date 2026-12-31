@@ -1,0 +1,2 @@
+﻿draft clause,title,draft text,result,similarity,published clause,closest published text
+5.6.5,IF-4d: DASH-IF Ad Content Storage format,should include a profile indicator signalling http://dashif.org/guidelines/dashif-ad-content and shall include a profile identifier for the DASH CMAF profile “urn:mpeg:dash:profile:cmaf:2019” profile.,changed,0.91,5.6.5,should include a profile indicator signalling http://dashif.org/guidelines/da shif-ad-content and shall include a profile identifier for the DASH CMAF profile “urn:mpeg:dash:profile:cmaf:201 9” profile.

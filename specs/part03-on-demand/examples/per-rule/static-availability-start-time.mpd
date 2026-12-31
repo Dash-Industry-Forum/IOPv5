@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Positive (Part 2 P2-R197, D-P3-03): a static MPD with MPD@availabilityStartTime; all Segments are available from that time. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011" availabilityStartTime="2026-07-22T18:00:00Z" mediaPresentationDuration="PT20S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT20S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/>
+      <Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+</MPD>

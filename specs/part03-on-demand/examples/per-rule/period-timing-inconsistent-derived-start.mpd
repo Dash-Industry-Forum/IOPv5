@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- P3-R034, review fix R23-02: the first Period has no @start (start 0) and @duration 10 s, the second starts at 12 s. Expected finding P3_PERIOD_TIMING_INCONSISTENT. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011" mediaPresentationDuration="PT32S" minBufferTime="PT2S">
+  <Period id="p0" duration="PT10S"><AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1"><SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/><Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720"/></AdaptationSet></Period>
+  <Period id="p1" start="PT12S" duration="PT20S"><AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1"><SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$Number$.m4s" initialization="video/init.mp4"/><Representation id="v1" bandwidth="800000" codecs="avc1.4d401e" width="1280" height="720"/></AdaptationSet></Period>
+</MPD>

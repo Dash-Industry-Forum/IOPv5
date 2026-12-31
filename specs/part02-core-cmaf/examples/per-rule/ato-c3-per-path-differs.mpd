@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule example (ED-12 supplement D5, additive @availabilityTimeOffset; Part 2 #availability-time-offset, P2-R169) case 3, values compared for each delivery path: the Adaptation Set has two absolute BaseURL elements, a.example.com (1 s) and b.example.com (2 s). v1 has no BaseURL; v2 has a relative BaseURL (no offset) and an absolute BaseURL (1 s). Taken together, both Representations have the effective offsets 1 s and 2 s, but on the path through b.example.com v1 has 2 s only and v2 has 2 s or 1 s, so the values differ for that path under every reading. Expected: error P2_AVAILABILITY_WINDOW_DIFFERS and warning P2_AVAILABILITY_REPRESENTATION_LEVEL. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     availabilityStartTime="2026-01-01T00:00:00Z" publishTime="2026-01-01T00:10:00Z" minimumUpdatePeriod="PT2S"
+     timeShiftBufferDepth="PT30S" minBufferTime="PT1S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <BaseURL availabilityTimeOffset="1">https://a.example.com/</BaseURL>
+      <BaseURL availabilityTimeOffset="2">https://b.example.com/</BaseURL>
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number%05d$.m4s" initialization="video/init.mp4"/>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+      <Representation id="v2" bandwidth="2400000" codecs="avc1.4d401f" width="1280" height="720">
+        <BaseURL>v2/</BaseURL>
+        <BaseURL availabilityTimeOffset="1">https://c.example.com/</BaseURL>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-iso:2014" value="https://time.example.com/iso"/>
+</MPD>

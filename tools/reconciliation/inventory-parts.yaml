@@ -1,0 +1,173 @@
+# Parts with a requirement inventory (tools/reconciliation/requirements_inventory.py).
+# Paths are relative to the repository root. Per part:
+#   title            name used in the generated matrix
+#   prefix           identifier prefix, e.g. P4-R (identifiers are prefix + three digits)
+#   specs            the specification files, in the order the .bs file includes them
+#   inventory        YAML file with the records (generated; edit only through the tool)
+#   matrix           generated traceability matrix (Markdown)
+#   annotations      optional tab-separated annotations (id, source, classification, topic,
+#                    testability, disposition, depends_on, contradicts, rationale)
+#   validator        optional validator whose REQUIREMENTS table maps finding codes to ids
+#   validator_codes  regular expression of the validator's finding codes
+#   decisions        regular expression of decision identifiers shown in the matrix
+#   sources          source class -> document; agreement and check_basis per source class
+#   matrix_note      text printed under the matrix heading
+parts:
+  part02:
+    title: Part 2
+    prefix: P2-R
+    specs:
+    - specs/part02-core-cmaf/01-core-cmaf.inc.md
+    inventory: docs/reconciliation/part02/requirements.yaml
+    matrix: docs/reconciliation/part02/traceability.md
+    annotations: tools/reconciliation/part02_annotations.tsv
+    validator: tools/validation/validate_part2_core_cmaf_mpd.py
+    validator_codes: P2_[A-Z0-9_]+
+    decisions: D-P2-\d+|D-T-\d+
+    sources:
+      tm: "DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)"
+      v43: "DASH-IF IOP v4.3 (2018-11-15)"
+      r8: "DASH-IF CR Low-latency Modes for DASH, r8"
+      l2v: "DASH-IF Conversion of Live Services to VoD (DASH-IF-IOP live2vod, commit 5618939)"
+      dash: "Restates ISO/IEC 23009-1; edition 2022 text not checked"
+      ed: "IOPv5 editor directions A to H (2026-12-24); locator: direction/decision item"
+      open: "Interim rule for an open question (Part 2 open-issues)"
+      none: "No source found"
+    agreement:
+      tm: "agreed: published DASH-IF guideline, incorporated by editor direction A"
+      v43: "agreed: published in IOP v4.3"
+      r8: "agreed: change request r8 (source status: see Part 4)"
+      l2v: "agreed: published DASH-IF guideline, incorporated by editor direction C"
+      dash: "agreed: restates ISO/IEC 23009-1"
+      ed: "editor-resolved"
+      open: "open"
+    check_basis:
+      tm: "guideline text compared"
+      v43: "guideline text compared"
+      r8: "change request text compared"
+      l2v: "guideline text compared"
+      dash: "standard text not available; not checked"
+      ed: "editor direction applied; see docs/editor-candidate/part02-resolution-log.md"
+      open: "open question; see the Issue in the clause"
+    matrix_note: >-
+      Status follows the source class: tm, v43, r8, l2v and dash are agreed (published
+      text carried over with its meaning); ed is editor-resolved (editor directions of
+      2026-12-24, locator = direction/decision item; the rationale names the original
+      source); open marks an interim rule for an open question. Source *dash* means the
+      sentence restates ISO/IEC 23009-1, whose text was not available: it was not
+      checked against the standard.
+  part03:
+    title: Part 3
+    prefix: P3-R
+    specs:
+    - specs/part03-on-demand/01-on-demand.inc.md
+    inventory: docs/reconciliation/part03/requirements.yaml
+    matrix: docs/reconciliation/part03/traceability.md
+    annotations: tools/reconciliation/part03_annotations.tsv
+    validator: tools/validation/validate_part3_on_demand_mpd.py
+    validator_codes: P3_[A-Z0-9_]+
+    decisions: D-P[234]-\d+
+    sources:
+      v43: "DASH-IF IOP v4.3 (2018-11-15)"
+      tm: "DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)"
+      ed: "IOPv5 editor direction F (2026-12-24); locator: direction/decision item"
+      open: "Interim rule for an open question (Part 3 open-issues)"
+      draft: "Part 3 draft text with no earlier source found"
+      none: "No source found"
+    agreement:
+      v43: "agreed: published in IOP v4.3"
+      tm: "agreed: published DASH-IF guideline (Timing Model)"
+      ed: "editor-resolved"
+      open: "open"
+    check_basis:
+      v43: "guideline text compared"
+      tm: "guideline text compared"
+      ed: "editor direction applied; see docs/editor-candidate/part03-resolution-log.md"
+      open: "open question; see the clause"
+      draft: "no source"
+    matrix_note: >-
+      Status follows the source class: v43 and tm are agreed (published text carried over
+      with its meaning), ed is editor-resolved (editor direction F of 2026-12-24, locator =
+      direction/decision item; the rationale names the original source), open marks an
+      interim rule for an open question. Retired identifiers keep their source class; the
+      draft class remains only on retired identifiers. Decision shows the Part 3 decision
+      items D-P3-01 to D-P3-11 (and D-P2-nn where a Part 2 decision is involved); all are
+      resolved, see docs/editor-candidate/part03-resolution-log.md.
+  part04:
+    title: Part 4
+    prefix: P4-R
+    specs:
+    - specs/part04-live-low-latency/01-part04.inc.md
+    - specs/part04-live-low-latency/00-live-services.inc.md
+    - specs/part04-live-low-latency/02-low-latency.inc.md
+    - specs/part04-live-low-latency/03-change-history.inc.md
+    inventory: docs/reconciliation/part04/requirements.yaml
+    matrix: docs/reconciliation/part04/traceability.md
+    annotations: tools/reconciliation/part04_annotations.tsv
+    validator: tools/validation/validate_part4_live_mpd.py
+    validator_codes: P4_[A-Z0-9_]+
+    decisions: (?:D-P[234]-\d+|D-T-0\d[a-z]?|dir-[A-H]|(?<![\w-])(?:W0|I-3|C52|C[1-8])(?![\w-])|#\d+|(?<![\w-])P(?:1[01]|[1-9])(?![\w-]))
+    sources:
+      r8: "DASH-IF change request Low-latency Modes for DASH, r8 (2020-03-27, status Agreed)"
+      v43: "DASH-IF IOP v4.3 (2018-11-15)"
+      tm: "DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)"
+      l2v: "DASH-IF feature Conversion of Live Services to VoD (live2vod, commit 5618939; https://dashif.org/DASH-IF-IOP/live2vod/)"
+      ed: "IOPv5 editor decision of 2026-12-24 (docs/editor-candidate/EDITOR-DIRECTIONS.md)"
+      dash: "Restates ISO/IEC 23009-1; the standard text was not checked"
+      draft: "Part 4 draft text with no earlier source found"
+      none: "No source found"
+    agreement:
+      r8: "Change request r8, cover status Agreed; approving body beyond the Live Task Force and IPR review not recorded"
+      v43: "Published DASH-IF IOP v4.3 (agreed DASH-IF text)"
+      tm: "Published DASH-IF guideline (Timing Model)"
+      l2v: "Pre-published DASH-IF feature (live2vod)"
+      dash: "Restates the standard; standard text not checked"
+      ed: "Editor-resolved under the IOPv5 editor directions; not yet a Working Group agreement"
+    check_basis:
+      r8: "change request text compared"
+      v43: "guideline text compared"
+      tm: "guideline text compared"
+      dash: "standard text not available; not checked"
+      draft: "no source"
+      l2v: "guideline text compared"
+      ed: "editor direction applied"
+    matrix_note: >-
+      Disposition is the status of the editor's candidate (docs/editor-candidate/EDITOR-DIRECTIONS.md):
+      agreed means unchanged in substance from the recorded source (r8, IOP v4.3, Timing Model,
+      live2vod or ISO/IEC 23009-1); editor-resolved means the sentence implements an editor direction
+      (dir-A to dir-H) and resolves the earlier register items shown under Decision (W0, D-P2-nn,
+      D-P3-nn, D-T-nn, I-3, C-nn, Pn of proposals.md, #nn issues); open means a question that the
+      sources cannot settle. Source r8 is the change request "Low-latency Modes for DASH" (r8), its
+      locator the sentence identifier of requirements-r8.csv. The resolution record is
+      docs/editor-candidate/part04-resolution-log.md.
+  part11:
+    title: Part 11
+    prefix: P11-R
+    specs:
+    - specs/part11-additional-technologies/11-additional-technologies.inc.md
+    inventory: docs/reconciliation/part11/requirements.yaml
+    matrix: docs/reconciliation/part11/traceability.md
+    annotations: tools/reconciliation/part11_annotations.tsv
+    validator: tools/validation/validate_part11_additional_mpd.py
+    validator_codes: P11_[A-Z0-9_]+
+    decisions: (?:D-P11-\d+|D-P2-\d+|OQ-\d+|dir-[A-H]|c10-B|#\d+)
+    sources:
+      v43: "DASH-IF IOP v4.3 (2018-11-15)"
+      ed: "IOPv5 editor directions of 2026-12-24 (EDITOR-DIRECTIONS.md, direction A: Part 2 is the common technical reference) and editor instruction B of campaign 10 (2026-12-24: refer to authoritative external specifications instead of restating them); locator: direction / Part 11 decision item"
+      open: "Interim rule for an open question (Part 11 open-issues)"
+      none: "No source found"
+    agreement:
+      v43: "agreed: published in IOP v4.3"
+      ed: "editor-resolved: Part 11 editor's candidate decision (D-P11-nn), confirmed by the editor (campaign 11 recommendation 2.1; Campaign 12 block B1)"
+      open: "open"
+    check_basis:
+      v43: "guideline text compared"
+      ed: "editor direction applied; see docs/editor-candidate/part11-resolution-log.md"
+      open: "open question; see the Issue in the clause"
+    matrix_note: >-
+      Status (disposition) follows the source class: v43 is agreed (IOP v4.3 text carried
+      over with its meaning; locator = IOP v4.3 clause); ed is editor-resolved (a Part 11
+      decision D-P11-nn under editor direction A or the campaign 10 instruction B to refer to
+      external specifications, confirmed by the editor in campaign 11 recommendation 2.1 and
+      Campaign 12 block B1; recorded in docs/editor-candidate/part11-resolution-log.md);
+      open marks an interim rule for an open question with an Issue in the clause.

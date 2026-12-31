@@ -1,0 +1,279 @@
+validator,code,validator_severity,statement_id,statement_rev,class,statement_severity,check_severity,mapping,method,outcome_on_finding,outcome_without_finding,basis
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_CONTENT_TYPE_MISSING,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_EPT_DELTA_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_PD_DELTA_INVALID,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_PD_DELTA_NEGATIVE,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_PTO_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_REPRESENTATION_MISSING,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_SEGMENT_LIST_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_XLINK_ACTUATE_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,ADAPTATION_SET_XLINK_HREF_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part9_text_mpd.py,CEA608_ACCESSIBILITY_CHANNEL_DUPLICATE,ERROR,P12-9-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-02 (R12-06)
+validate_part9_text_mpd.py,CEA608_ACCESSIBILITY_VALUE_INVALID,ERROR,P12-9-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-02 (R12-06)
+validate_part9_text_mpd.py,CEA708_ACCESSIBILITY_SERVICE_DUPLICATE,ERROR,P12-9-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-02 (R12-06)
+validate_part9_text_mpd.py,CEA708_ACCESSIBILITY_VALUE_INVALID,ERROR,P12-9-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-02 (R12-06)
+validate_part5_if5_spliced_mpd.py,INITIALIZATION_SET_IN_ALL_PERIODS_REQUIRES_COMPATIBILITY_REVIEW,WARNING,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_ad_content_mpd.py,MPD_BASEURL_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,MPD_LEAP_SECOND_INFORMATION_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_if5_spliced_mpd.py,MPD_MINIMUM_UPDATE_PERIOD_INVALID,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_ad_content_mpd.py,MPD_MIN_BUFFER_TIME_MISSING,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,MPD_PERIOD_COUNT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_if5_spliced_mpd.py,MPD_PERIOD_MISSING,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_ad_content_mpd.py,MPD_PROFILE_CMAF_MISSING,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_if5_spliced_mpd.py,MPD_PROFILE_CMAF_OR_EXTENDED_MISSING,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_ad_content_mpd.py,MPD_PROFILE_DASHIF_AD_CONTENT_MISSING,WARNING,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part2_core_cmaf_mpd.py,MPD_ROOT_NOT_MPD,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part3_on_demand_mpd.py,MPD_ROOT_NOT_MPD,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part4_live_mpd.py,MPD_ROOT_NOT_MPD,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part5_ad_content_mpd.py,MPD_ROOT_NOT_MPD,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part5_if5_spliced_mpd.py,MPD_ROOT_NOT_MPD,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part5_scte35_events.py,MPD_ROOT_NOT_MPD,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part9_text_mpd.py,MPD_ROOT_NOT_MPD,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part5_ad_content_mpd.py,MPD_TYPE_NOT_STATIC,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,MPD_UTC_TIMING_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part2_core_cmaf_mpd.py,MPD_XML_PARSE_ERROR,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part3_on_demand_mpd.py,MPD_XML_PARSE_ERROR,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part4_live_mpd.py,MPD_XML_PARSE_ERROR,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part5_ad_content_mpd.py,MPD_XML_PARSE_ERROR,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part5_if5_spliced_mpd.py,MPD_XML_PARSE_ERROR,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part5_scte35_events.py,MPD_XML_PARSE_ERROR,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part9_text_mpd.py,MPD_XML_PARSE_ERROR,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part11_additional_mpd.py,P11_IMAGE_WITHOUT_THUMBNAIL_DESCRIPTOR,WARNING,,,,,,,,none,,plausibility information of the validator (image Adaptation Set without the thumbnail_tile descriptor; P11-R017 is a permission); no IOP v5 statement
+validate_part11_additional_mpd.py,P11_MPD_NOT_PARSED,ERROR,,,,,,,,none,,the input is not an MPD: the run gives no result for any statement (reported as inconclusive)
+validate_part11_additional_mpd.py,P11_THUMBNAIL_ADDRESSING,ERROR,P12-11-MPD-10,1,agreed,error,error,full,exact,fail,pass,requirement tests: P11-R022
+validate_part11_additional_mpd.py,P11_THUMBNAIL_CONTENT_TYPE,ERROR,,,,,,,,none,,"checks the Part 11 definition of a Thumbnail Tile Adaptation Set (#terms: @contentType image); a definition is not a requirement sentence, so there is no IOP v5 statement (R12-14)"
+validate_part11_additional_mpd.py,P11_THUMBNAIL_DESCRIPTOR_MISSING,ERROR,P12-11-MPD-07,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P11-R019
+validate_part11_additional_mpd.py,P11_THUMBNAIL_GRID_NOT_DIVISIBLE,WARNING,,,,,,,,none,,plausibility information of the validator (tile size not divisible into whole-pixel thumbnails); no IOP v5 requirement and no IOP v5 statement
+validate_part11_additional_mpd.py,P11_THUMBNAIL_INITIALIZATION_PRESENT,ERROR,P12-11-MPD-11,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P11-R023
+validate_part11_additional_mpd.py,P11_THUMBNAIL_JPEG_TOO_LARGE,WARNING,,,,,,,,none,,plausibility information of the validator (JPEG limit of 65535 pixels per dimension); no IOP v5 requirement and no IOP v5 statement
+validate_part11_additional_mpd.py,P11_THUMBNAIL_MIME_TYPE,ERROR,P12-11-MPD-09,1,agreed,error,error,full,exact,fail,pass,requirement tests: P11-R021
+validate_part11_additional_mpd.py,P11_THUMBNAIL_SCHEME_UNSPECIFIED,WARNING,,,,,,,,none,,"plausibility information of the validator (scheme http://dashif.org/thumbnail_tile, not the DASH-IF scheme); no IOP v5 requirement and no IOP v5 statement"
+validate_part11_additional_mpd.py,P11_THUMBNAIL_SIZE_MISSING,ERROR,P12-11-MPD-12,1,agreed,error,error,full,exact,fail,pass,requirement tests: P11-R024
+validate_part11_additional_mpd.py,P11_THUMBNAIL_TILE_VALUE_INVALID,ERROR,P12-11-MPD-08,1,agreed,error,error,full,exact,fail,pass,requirement tests: P11-R020
+validate_part11_additional_mpd.py,P11_TRICKMODE_LIVE_SEGMENT_DURATION,WARNING,P12-11-XV-04,1,agreed,warning,warning,part,exact,warn,inconclusive,requirement tests: P11-R012
+validate_part11_additional_mpd.py,P11_TRICKMODE_MAIN_IS_TRICKMODE,ERROR,P12-11-MPD-02,1,agreed,error,error,full,exact,fail,pass,requirement tests: P11-R004
+validate_part11_additional_mpd.py,P11_TRICKMODE_MAIN_UNKNOWN,ERROR,P12-11-MPD-02,1,agreed,error,error,full,exact,fail,pass,requirement tests: P11-R004
+validate_part11_additional_mpd.py,P11_TRICKMODE_MAX_PLAYOUT_RATE_MISSING,WARNING,P12-11-MPD-03,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P11-R006
+validate_part11_additional_mpd.py,P11_TRICKMODE_VALUE_MISSING,ERROR,P12-11-MPD-02,1,agreed,error,error,full,exact,fail,pass,requirement tests: P11-R004
+validate_part2_core_cmaf_mpd.py,P2_ADAPTATION_SET_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R004
+validate_part2_core_cmaf_mpd.py,P2_ADDRESSING_FEATURE_NOT_PERMITTED,ERROR,P12-2-MPD-70,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R185
+validate_part2_core_cmaf_mpd.py,P2_ADDRESSING_MODE_MIXED,ERROR,P12-2-MPD-14,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R031
+validate_part2_core_cmaf_mpd.py,P2_ADDRESSING_MODE_UNDEFINED,ERROR,P12-2-MPD-45,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R138
+validate_part2_core_cmaf_mpd.py,P2_ADDRESSING_MODE_UNDEFINED,ERROR,P12-2-MPD-69,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R184
+validate_part2_core_cmaf_mpd.py,P2_AS_TYPE_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_REPRESENTATION_LEVEL,WARNING,P12-2-MPD-82,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R206
+validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_COMPLETE_TRUE,WARNING,P12-2-MPD-62,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R174
+validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_OFFSET_MULTIPLE,INFO,,,,,,,,none,,"ED-12 supplement D5 (2026-12-26): informative observation that several @availabilityTimeOffset values add on a delivery path, with their sum; not a failure and no IOP v5 statement (P2-R171 and its statement P12-2-MPD-59 are retired)"
+validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_TIME_OFFSET_READING,WARNING,P12-2-CLI-29,1,experimental,error,warning,part,exact,observation,inconclusive,"ED-12 supplement D5: an MPD finding (P2-R169, P2-R173) that holds under the working reading of the effective availability time offset but not under every candidate reading of the ISO-pending combination details (V-56); it counts for the experimental statement of P2-R217, so it is an observation"
+validate_part2_core_cmaf_mpd.py,P2_AVAILABILITY_WINDOW_DIFFERS,ERROR,P12-2-MPD-57,4,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R169
+validate_part2_core_cmaf_mpd.py,P2_BANDWIDTH_INVALID,ERROR,P12-2-XV-13,1,agreed,error,error,part,exact,fail,inconclusive,requirement tests: P2-R108
+validate_part2_core_cmaf_mpd.py,P2_CODECS_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part2_core_cmaf_mpd.py,P2_CONNECTIVITY_ADDRESSING_DIFFERS,ERROR,P12-2-MPD-46,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R140
+validate_part2_core_cmaf_mpd.py,P2_CONNECTIVITY_AS_ID_MISSING,ERROR,P12-2-MPD-50,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R147
+validate_part2_core_cmaf_mpd.py,P2_CONNECTIVITY_PERIOD_UNKNOWN,ERROR,,,,,,,,none,,ISO/IEC 23009-1 signalling described in Part 2 without a requirement sentence; no IOP v5 statement (R12-14)
+validate_part2_core_cmaf_mpd.py,P2_CONNECTIVITY_REPRESENTATIONS_DIFFER,ERROR,P12-2-MPD-50,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R147
+validate_part2_core_cmaf_mpd.py,P2_CONTENT_COMPONENT_PRESENT,ERROR,P12-2-MPD-80,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R205
+validate_part2_core_cmaf_mpd.py,P2_DYNAMIC_FIRST_PERIOD_START,ERROR,P12-2-MPD-04,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R013
+validate_part2_core_cmaf_mpd.py,P2_DYNAMIC_PUBLISHTIME_MISSING,ERROR,P12-4-XV-03,2,agreed,error,error,full,exact,fail,pass,"P4-R016 (MPD@publishTime present), checked from one MPD (R12-14)"
+validate_part2_core_cmaf_mpd.py,P2_DYNAMIC_TIMESHIFT_DELAY_CONFLICT,ERROR,P12-4-MPD-59,1,agreed,error,error,full,exact,fail,pass,"P4-R182, the Part 4 rule the code names (R12-14)"
+validate_part2_core_cmaf_mpd.py,P2_EPTDELTA_OUT_OF_RANGE,ERROR,P12-2-MPD-83,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R209
+validate_part2_core_cmaf_mpd.py,P2_EPTDELTA_WITH_TIMELINE,ERROR,P12-2-MPD-49,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R143
+validate_part2_core_cmaf_mpd.py,P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE,ERROR,P12-2-MPD-60,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R172
+validate_part2_core_cmaf_mpd.py,P2_FORBIDDEN_AVAILABILITY_TIME_COMPLETE,ERROR,P12-2-MPD-61,2,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R173
+validate_part2_core_cmaf_mpd.py,P2_FORBIDDEN_PRESENTATION_DURATION,ERROR,P12-2-MPD-39,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R131
+validate_part2_core_cmaf_mpd.py,P2_GAP_FREE_VIOLATION,ERROR,P12-2-MPD-78,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R202
+validate_part2_core_cmaf_mpd.py,P2_GAP_FREE_VIOLATION,ERROR,P12-2-MPD-79,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R203
+validate_part2_core_cmaf_mpd.py,P2_GAP_FREE_VIOLATION,ERROR,P12-2-MPD-84,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R210
+validate_part2_core_cmaf_mpd.py,P2_INDEXED_BASEURL_MISSING,ERROR,P12-2-MPD-17,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R037
+validate_part2_core_cmaf_mpd.py,P2_INDEXED_INDEXRANGE_MISSING,ERROR,P12-2-MPD-18,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R038
+validate_part2_core_cmaf_mpd.py,P2_INDEXED_INIT_RANGE_MISSING,ERROR,P12-2-XV-07,1,agreed,error,error,part,exact,fail,inconclusive,requirement tests: P2-R040
+validate_part2_core_cmaf_mpd.py,P2_INDEXED_INIT_SOURCEURL,ERROR,P12-2-MPD-19,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R041
+validate_part2_core_cmaf_mpd.py,P2_INIT_TEMPLATE_VARIABLE,ERROR,P12-2-MPD-73,2,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R189
+validate_part2_core_cmaf_mpd.py,P2_MPD_DURATION_MISMATCH,ERROR,P12-2-MPD-07,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R016
+validate_part2_core_cmaf_mpd.py,P2_PERIOD_CONNECTIVITY_CONFLICT,ERROR,P12-2-MPD-27,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R068
+validate_part2_core_cmaf_mpd.py,P2_PERIOD_GAP,WARNING,,,,,,,,none,,informative warning: an early terminated Period is permitted (Part 2 #period-timing-general has no requirement; handoff-fix23-to-p12)
+validate_part2_core_cmaf_mpd.py,P2_PERIOD_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R004
+validate_part2_core_cmaf_mpd.py,P2_PERIOD_OVERLAP,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part2_core_cmaf_mpd.py,P2_PERIOD_ZERO_DURATION,ERROR,P12-2-MPD-02,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R010
+validate_part2_core_cmaf_mpd.py,P2_PRFT_ID_DUPLICATE,ERROR,P12-2-MPD-66,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R178
+validate_part2_core_cmaf_mpd.py,P2_PRFT_LEVEL,ERROR,P12-2-MPD-63,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R175
+validate_part2_core_cmaf_mpd.py,P2_PRFT_MAPPING_DIFFERS,WARNING,P12-2-MPD-63,1,editor-resolved,error,error,full,approximate,warn,pass,MPD-only bound of 2 ms for 'within one sample' (P2-R176; D-T-03 working value)
+validate_part2_core_cmaf_mpd.py,P2_PRFT_MAPPING_DIFFERS,WARNING,P12-2-MPD-64,1,editor-resolved,error,error,full,approximate,warn,pass,MPD-only bound of 2 ms for 'within one sample' (P2-R176; D-T-03 working value)
+validate_part2_core_cmaf_mpd.py,P2_PRFT_PRESENTATION_TIME_NOT_PTO,WARNING,P12-2-MPD-68,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R181
+validate_part2_core_cmaf_mpd.py,P2_PRFT_TYPE_DUPLICATE,ERROR,P12-2-MPD-65,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R177
+validate_part2_core_cmaf_mpd.py,P2_PRFT_WALLCLOCK_FORMAT,ERROR,P12-2-MPD-67,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R179
+validate_part2_core_cmaf_mpd.py,P2_PROFILES_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R004
+validate_part2_core_cmaf_mpd.py,P2_PROFILES_NOT_SUBSET,WARNING,P12-2-MPD-89,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P2-R215
+validate_part2_core_cmaf_mpd.py,P2_PROFILES_UNRECOGNIZED,WARNING,,,,,,,,none,,informative warning: MPD@profiles has no profile the validator knows; no IOP v5 statement
+validate_part2_core_cmaf_mpd.py,P2_PROFILE_MP2T,ERROR,P12-2-MPD-87,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R213
+validate_part2_core_cmaf_mpd.py,P2_REPRESENTATION_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R004
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_ADDRESSING_MISSING,WARNING,P12-2-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R035
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_DURATION_EXCEEDS_MAX,ERROR,P12-2-MPD-75,2,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R191
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_DURATION_INVALID,ERROR,P12-2-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R035
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_INFO_MIXED,ERROR,P12-2-MPD-71,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R186
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_INIT_MISSING,ERROR,P12-2-MPD-21,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R043
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_INIT_MISSING,ERROR,P12-2-MPD-25,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R047
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_MEDIA_MISSING,ERROR,P12-2-MPD-20,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R042
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_MEDIA_MISSING,ERROR,P12-2-MPD-24,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R046
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_START_NUMBER_INVALID,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_TEMPLATE_VARIABLE_MISSING,ERROR,P12-2-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R044
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_TEMPLATE_VARIABLE_MISSING,ERROR,P12-2-MPD-26,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R048
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_TIMELINE_MULTIPLE,ERROR,P12-2-MPD-72,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R187
+validate_part2_core_cmaf_mpd.py,P2_SEGMENT_TIMESCALE_INVALID,ERROR,P12-2-MPD-09,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R020
+validate_part2_core_cmaf_mpd.py,P2_SIMPLE_TIME_ADDRESSING,WARNING,P12-2-MPD-74,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R190
+validate_part2_core_cmaf_mpd.py,P2_STANDALONE_TEXT_PTO_PRESENT,ERROR,P12-2-MPD-38,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R130
+validate_part2_core_cmaf_mpd.py,P2_STATIC_AVAILABILITY_ATTRIBUTE,WARNING,P12-2-MPD-58,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R170
+validate_part2_core_cmaf_mpd.py,P2_STATIC_DYNAMIC_ATTRIBUTE,WARNING,P12-2-MPD-33,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P2-R114
+validate_part2_core_cmaf_mpd.py,P2_STATIC_FIRST_PERIOD_START,ERROR,P12-2-MPD-03,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R012
+validate_part2_core_cmaf_mpd.py,P2_STATIC_LAST_PERIOD_DURATION,ERROR,P12-2-MPD-03,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R012
+validate_part2_core_cmaf_mpd.py,P2_STATIC_MUP_PRESENT,ERROR,P12-2-MPD-32,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R113
+validate_part2_core_cmaf_mpd.py,P2_S_N_PRESENT,ERROR,P12-2-MPD-48,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R142
+validate_part2_core_cmaf_mpd.py,P2_S_R_NEGATIVE_NOT_LAST,ERROR,P12-2-MPD-47,1,agreed,permission,error,full,exact,fail,pass,"P2-R141 is the constraint 'S@r is nonnegative except for the last S'; the 'may' permits only the exception, so this check has severity error (R12-04)"
+validate_part2_core_cmaf_mpd.py,P2_TEMPLATE_NUMBER_AND_TIME,WARNING,P12-2-MPD-85,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P2-R211
+validate_part2_core_cmaf_mpd.py,P2_TIMELINE_EMPTY,ERROR,P12-2-MPD-23,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R045
+validate_part2_core_cmaf_mpd.py,P2_TIMELINE_GAP,WARNING,P12-2-MPD-77,1,editor-resolved,permission,permission,full,exact,observation,pass,requirement tests: P2-R198
+validate_part2_core_cmaf_mpd.py,P2_TIMELINE_OVERLAP,ERROR,P12-2-MPD-54,2,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R160
+validate_part2_core_cmaf_mpd.py,P2_TIMELINE_PERIOD_NOT_COVERED,WARNING,P12-2-MPD-11,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R022
+validate_part2_core_cmaf_mpd.py,P2_TIMELINE_PERIOD_NOT_COVERED,WARNING,P12-2-MPD-77,1,editor-resolved,permission,permission,full,exact,observation,pass,requirement tests: P2-R198
+validate_part2_core_cmaf_mpd.py,P2_TIMELINE_WITH_DURATION,WARNING,P12-2-MPD-86,3,experimental,warning,warning,full,exact,observation,pass,requirement tests: P2-R212
+validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_EXCEEDS_JS_MAX,ERROR,P12-2-MPD-42,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R134
+validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_MISSING,ERROR,P12-2-MPD-09,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R020
+validate_part2_core_cmaf_mpd.py,P2_TIMESCALE_MISSING,ERROR,P12-2-XV-01,1,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P2-R039
+validate_part2_core_cmaf_mpd.py,P2_TIME_VALUE_EXCEEDS_JS_MAX,ERROR,P12-2-MPD-42,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R134
+validate_part2_core_cmaf_mpd.py,P2_UNNECESSARY_SEGMENT_REFERENCE,ERROR,P12-2-MPD-55,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R163
+validate_part2_core_cmaf_mpd.py,P2_UTCTIMING_MISSING_DYNAMIC,ERROR,P12-2-MPD-13,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R026
+validate_part2_core_cmaf_mpd.py,P2_UTCTIMING_MISSING_STATIC_AST,WARNING,P12-2-MPD-88,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P2-R214
+validate_part2_core_cmaf_mpd.py,P2_UTCTIMING_SCHEME_INVALID,ERROR,P12-2-MPD-44,2,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R137
+validate_part2_core_cmaf_mpd.py,P2_UTCTIMING_SCHEME_INVALID,ERROR,P12-2-MPD-53,1,editor-resolved,permission,permission,full,exact,observation,pass,requirement tests: P2-R159
+validate_part2_core_cmaf_mpd.py,P2_UTCTIMING_SCHEME_INVALID,ERROR,P12-2-MPD-56,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P2-R165
+validate_part2_core_cmaf_mpd.py,P2_XSDURATION_YEAR_MONTH,ERROR,P12-2-MPD-43,1,agreed,error,error,full,exact,fail,pass,requirement tests: P2-R136
+validate_part3_on_demand_mpd.py,P3_ADAPTATION_SET_MISSING,WARNING,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part3_on_demand_mpd.py,P3_FIRST_PERIOD_START_NOT_ZERO,ERROR,P12-2-MPD-03,2,editor-resolved,error,error,full,exact,fail,pass,"Part 2 P2-R012, referenced by Part 3 (R12-14)"
+validate_part3_on_demand_mpd.py,P3_LAST_PERIOD_DURATION_NOT_POSITIVE,ERROR,P12-2-MPD-02,1,agreed,error,error,related,exact,inconclusive,inconclusive,"derived last Period duration not positive: P2-R010 or P2-R016, the code does not say which (R12-14)"
+validate_part3_on_demand_mpd.py,P3_LAST_PERIOD_DURATION_NOT_POSITIVE,ERROR,P12-2-MPD-07,1,agreed,error,error,related,exact,inconclusive,inconclusive,"derived last Period duration not positive: P2-R010 or P2-R016, the code does not say which (R12-14)"
+validate_part3_on_demand_mpd.py,P3_MINIMUM_UPDATE_PERIOD_PRESENT,ERROR,P12-3-MPD-01,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R002
+validate_part3_on_demand_mpd.py,P3_MIXED_IDENTIFIER_MISSING,ERROR,P12-3-MPD-23,2,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R041
+validate_part3_on_demand_mpd.py,P3_MIXED_IDENTIFIER_V43,WARNING,P12-3-MPD-21,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P3-R037
+validate_part3_on_demand_mpd.py,P3_MIXED_PERIOD_STRUCTURES_DIFFER,ERROR,P12-3-MPD-19,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R035
+validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISMATCH,ERROR,P12-3-MPD-15,4,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R028
+validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISMATCH,ERROR,P12-3-MPD-19,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R035
+validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_MISSING,ERROR,P12-3-MPD-15,4,experimental,error,error,full,exact,observation,pass,requirement tests: P3-R028
+validate_part3_on_demand_mpd.py,P3_MIXED_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-20,2,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R036
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_INDEX_RANGE_MISSING,ERROR,P12-3-XV-01,2,editor-resolved,error,error,part,exact,fail,inconclusive,requirement tests: P3-R017 P3-R021
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_MPD_INFORMATION_MISSING,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_NOT_INDEXED,ERROR,P12-3-SEG-07,3,experimental,error,error,part,exact,observation,inconclusive,requirement tests: P3-R016
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_PRESENCE_RULES,ERROR,P12-3-MPD-24,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R042
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_PROFILE_NOT_IN_MPD,ERROR,P12-3-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R039
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_ALIGNMENT,ERROR,P12-3-MPD-16,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R032
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_SAP,ERROR,P12-3-MPD-12,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R020
+validate_part3_on_demand_mpd.py,P3_ONDEMAND_SUBSEGMENT_SAP,ERROR,P12-3-MPD-17,1,agreed,error,error,full,exact,fail,pass,requirement tests: P3-R033
+validate_part3_on_demand_mpd.py,P3_PERIOD_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part3_on_demand_mpd.py,P3_PERIOD_PROFILES_NOT_IN_SCHEMA,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part3_on_demand_mpd.py,P3_PERIOD_TIMING_INCONSISTENT,ERROR,P12-3-MPD-18,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R034
+validate_part3_on_demand_mpd.py,P3_PERIOD_TIMING_NOT_EXPLICIT,ERROR,P12-3-MPD-13,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R023
+validate_part3_on_demand_mpd.py,P3_PRESENTATION_DURATION_UNDETERMINED,ERROR,P12-3-MPD-01,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R002
+validate_part3_on_demand_mpd.py,P3_REPRESENTATION_MISSING,WARNING,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part3_on_demand_mpd.py,P3_SEGMENT_ADDRESSING_MISSING,WARNING,,,,,,,,none,,plausibility warning of the validator (no segment information found); no IOP v5 statement
+validate_part3_on_demand_mpd.py,P3_SUGGESTED_PRESENTATION_DELAY_PRESENT,,P12-3-MPD-01,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R002
+validate_part3_on_demand_mpd.py,P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT,,P12-3-MPD-01,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R002
+validate_part3_on_demand_mpd.py,P3_TYPE_NOT_STATIC,ERROR,P12-3-MPD-01,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P3-R002
+validate_part4_live_mpd.py,P4_ADAPTATION_SET_ID_MISSING,ERROR,P12-4-MPD-60,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R191
+validate_part4_live_mpd.py,P4_ADAPTATION_SET_MISSING,WARNING,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part4_live_mpd.py,P4_AS_TYPE_MISSING,WARNING,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part4_live_mpd.py,P4_AVAILABILITY_ON_REPRESENTATION,WARNING,P12-2-MPD-82,1,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P2-R206
+validate_part4_live_mpd.py,P4_AVAILABILITY_START_TIME_MISSING,ERROR,P12-4-MPD-08,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R015
+validate_part4_live_mpd.py,P4_AVAILABILITY_TIME_OFFSET_INVALID,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part4_live_mpd.py,P4_AVAILABILITY_TIME_OFFSET_READING,WARNING,P12-2-CLI-29,1,experimental,error,warning,part,exact,observation,inconclusive,"ED-12 supplement D5: a Part 4 finding (P2-R169 through P4, P4-R175, P4-R260) that holds under the working reading of the effective availability time offset of Part 2 but not under every candidate reading of the ISO-pending combination details (V-56); it counts for the experimental statement of P2-R217, so it is an observation"
+validate_part4_live_mpd.py,P4_AVAILABILITY_WINDOW_DIFFERS,ERROR,P12-2-MPD-57,4,experimental,error,error,full,exact,observation,pass,requirement tests: P2-R169
+validate_part4_live_mpd.py,P4_FIRST_PERIOD_START_MISSING,ERROR,P12-4-MPD-86,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R276
+validate_part4_live_mpd.py,P4_FIRST_PERIOD_START_NEGATIVE,ERROR,P12-2-MPD-04,1,agreed,error,error,full,exact,fail,pass,"Part 2 P2-R013 #first-last-period-timing, referenced by Part 4 (R12-14)"
+validate_part4_live_mpd.py,P4_LATENCY_TARGET_INVALID,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part4_live_mpd.py,P4_LIVE_EDGE_TIMELINE,ERROR,P12-4-XV-27,3,experimental,error,error,part,exact,observation,inconclusive,requirement tests: P4-R175
+validate_part4_live_mpd.py,P4_LL_ADAPTATION_SET_MISSING,ERROR,P12-4-MPD-31,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R089
+validate_part4_live_mpd.py,P4_LL_ADDRESSING,ERROR,P12-4-MPD-43,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R101
+validate_part4_live_mpd.py,P4_LL_AVAILABILITY_NOT_ON_ADAPTATION_SET,WARNING,P12-4-MPD-81,3,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P4-R262
+validate_part4_live_mpd.py,P4_LL_CHUNKED_ATC_NOT_FALSE,ERROR,P12-4-MPD-80,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R261
+validate_part4_live_mpd.py,P4_LL_CHUNKED_ATO_INVALID,ERROR,P12-4-MPD-79,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R260
+validate_part4_live_mpd.py,P4_LL_CHUNKED_RESYNC_MISSING,WARNING,P12-4-MPD-49,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R112
+validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION,WARNING,P12-4-MPD-51,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R117
+validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION,WARNING,P12-4-MPD-52,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R118
+validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF,WARNING,P12-4-MPD-52,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R118
+validate_part4_live_mpd.py,P4_LL_CHUNKED_SEGMENT_DURATION_ABOVE_HALF,WARNING,P12-4-MPD-85,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R117
+validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_MULTI_PERIOD,WARNING,P12-4-MPD-88,1,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R284
+validate_part4_live_mpd.py,P4_LL_LATENCY_REFERENCE_UNKNOWN,ERROR,P12-4-MPD-74,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R251
+validate_part4_live_mpd.py,P4_LL_LATENCY_TARGET_MISSING,ERROR,P12-4-MPD-22,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R077
+validate_part4_live_mpd.py,P4_LL_LEAP_SECOND_INFORMATION_MISSING,WARNING,P12-4-MPD-62,2,agreed,error,error,full,approximate,warn,pass,the exception of P4-R208 (presentation not meant to remain accessible across a possible leap second) depends on the intent of the service
+validate_part4_live_mpd.py,P4_LL_MPD_VALIDITY_EVENTS_MISSING,WARNING,P12-4-MPD-29,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R087
+validate_part4_live_mpd.py,P4_LL_MPD_VALIDITY_EVENT_VALUE,INFO,P12-4-MPD-30,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R088
+validate_part4_live_mpd.py,P4_LL_PLAYBACK_RATE_EMPTY,ERROR,P12-4-MPD-25,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R081
+validate_part4_live_mpd.py,P4_LL_PRFT_ID_NOT_UNIQUE,ERROR,P12-2-MPD-66,1,editor-resolved,error,error,full,exact,fail,pass,validator basis P2-R178 (R12-15)
+validate_part4_live_mpd.py,P4_LL_PRFT_MAPPING_CONFLICT,WARNING,P12-2-MPD-64,1,editor-resolved,error,error,full,approximate,warn,pass,validator basis P2-R176; successor of the retired P12-4-MPD-78 (R12-15)
+validate_part4_live_mpd.py,P4_LL_PRFT_MAPPING_DIFFERS,WARNING,P12-4-MPD-36,3,editor-resolved,error,error,full,approximate,warn,pass,MPD-only bound of 2 ms for 'within one sample' (P4-R094; D-T-03 working value)
+validate_part4_live_mpd.py,P4_LL_PRFT_NOT_ON_EVERY_REPRESENTATION,ERROR,P12-4-MPD-36,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R094
+validate_part4_live_mpd.py,P4_LL_PRFT_PRESENTATION_TIME,WARNING,P12-2-MPD-68,1,editor-resolved,warning,warning,full,exact,warn,pass,validator basis P2-R181 (R12-15)
+validate_part4_live_mpd.py,P4_LL_PRFT_TYPE_INVALID,ERROR,P12-4-MPD-37,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R095
+validate_part4_live_mpd.py,P4_LL_PRFT_UTC_TIMING_DIFFERS,ERROR,P12-4-MPD-33,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R091
+validate_part4_live_mpd.py,P4_LL_PRFT_UTC_TIMING_MISSING,ERROR,P12-4-MPD-38,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R096
+validate_part4_live_mpd.py,P4_LL_PRFT_WALL_CLOCK_TIME_FORMAT,ERROR,P12-2-MPD-67,1,editor-resolved,error,error,full,exact,fail,pass,"validator basis P2-R179 (shall, ERROR), not P4-R254 (R12-15)"
+validate_part4_live_mpd.py,P4_LL_PRFT_WALL_CLOCK_TIME_MISSING,ERROR,P12-4-MPD-39,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R097
+validate_part4_live_mpd.py,P4_LL_SEGMENT_AVAILABILITY_PRESENT,ERROR,P12-4-MPD-45,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R106
+validate_part4_live_mpd.py,P4_LL_SEGMENT_DURATION_ABOVE_RECOMMENDED,WARNING,P12-4-MPD-84,1,agreed,warning,warning,full,exact,warn,pass,requirement tests: P4-R107
+validate_part4_live_mpd.py,P4_LL_SEGMENT_DURATION_TOO_LONG,ERROR,P12-4-MPD-46,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R107
+validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_AMBIGUOUS,WARNING,P12-4-MPD-87,2,experimental,warning,warning,full,exact,observation,pass,requirement tests: P4-R279
+validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ID_MISSING,ERROR,P12-4-MPD-83,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R275
+validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-20,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R075
+validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_MISSING,ERROR,P12-4-MPD-72,1,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R249
+validate_part4_live_mpd.py,P4_LL_SERVICE_DESCRIPTION_ON_PERIOD,WARNING,P12-4-MPD-73,3,editor-resolved,warning,warning,full,exact,warn,pass,requirement tests: P4-R250
+validate_part4_live_mpd.py,P4_LL_UTC_TIMING_SCHEME,ERROR,P12-4-MPD-27,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R083
+validate_part4_live_mpd.py,P4_MINIMUM_UPDATE_PERIOD_MISSING,ERROR,P12-4-MPD-09,2,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R017
+validate_part4_live_mpd.py,P4_PERIOD_MISSING,ERROR,P12-2-MPD-01,1,agreed,error,error,part,exact,fail,inconclusive,ISO/IEC 23009-1 or schema rule checked directly: a necessary part of P2-R004 (R12-14)
+validate_part4_live_mpd.py,P4_PUBLISH_TIME_MISSING,ERROR,P12-4-XV-03,2,agreed,error,error,part,exact,fail,inconclusive,requirement tests: P4-R016
+validate_part4_live_mpd.py,P4_SEGMENT_TIMING_MISSING,WARNING,,,,,,,,none,,plausibility warning of the validator (no segment information found); no IOP v5 statement
+validate_part4_live_mpd.py,P4_SUGGESTED_PRESENTATION_DELAY_TOO_LARGE,ERROR,P12-4-MPD-59,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R182
+validate_part4_live_mpd.py,P4_TIME_SHIFT_BUFFER_DIFFERS,ERROR,P12-4-MPD-12,4,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R020
+validate_part4_live_mpd.py,P4_TYPE_NOT_DYNAMIC,ERROR,P12-4-MPD-07,1,agreed,error,error,full,exact,fail,pass,requirement tests: P4-R014
+validate_part4_live_mpd.py,P4_UTC_TIMING_MISSING,ERROR,P12-4-MPD-17,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R063
+validate_part4_live_mpd.py,P4_UTC_TIMING_SCHEME_NOT_PERMITTED,ERROR,P12-4-MPD-17,3,editor-resolved,error,error,full,exact,fail,pass,requirement tests: P4-R063
+validate_part5_ad_content_mpd.py,PERIOD_ADAPTATION_SET_MISSING,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,PERIOD_ASSET_IDENTIFIER_MISSING,WARNING,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,PERIOD_ASSET_IDENTIFIER_MULTIPLE,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,PERIOD_BASEURL_MISSING,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,PERIOD_DURATION_MISSING,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,PERIOD_EMPTY_ADAPTATION_SET_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_if5_spliced_mpd.py,PERIOD_ID_DUPLICATE,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_if5_spliced_mpd.py,PERIOD_MAIN_ADAPTATION_SET_MISSING,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_if5_spliced_mpd.py,PERIOD_MAIN_BEFORE_INSERTION_DURATION_PRESENT,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_if5_spliced_mpd.py,PERIOD_MAIN_RETURN_DURATION_PRESENT,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_if5_spliced_mpd.py,PERIOD_SLATE_EVENTSTREAM_PRESENT,WARNING,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_if5_spliced_mpd.py,PERIOD_START_INVALID,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_if5_spliced_mpd.py,PERIOD_START_MISSING,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_if5_spliced_mpd.py,PERIOD_START_NON_MONOTONIC,ERROR,P12-5-MPD-03,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_if5_spliced_mpd.py implements the feature-level statement P12-5-MPD-03 (R12-06)
+validate_part5_ad_content_mpd.py,PERIOD_START_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,PERIOD_XLINK_ACTUATE_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_ad_content_mpd.py,PERIOD_XLINK_HREF_PRESENT,ERROR,P12-5-MPD-02,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_ad_content_mpd.py implements the feature-level statement P12-5-MPD-02 (R12-06)
+validate_part5_scte35_events.py,SCTE35_EVENTSTREAM_MISSING,WARNING,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_EVENT_DURATION_INVALID,ERROR,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_EVENT_ID_DUPLICATE_CONFLICTING_PAYLOAD,WARNING,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_EVENT_PRESENTATION_TIME_INVALID,ERROR,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_EVENT_PRESENTATION_TIME_MISSING,ERROR,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_EVENT_TIME_AFTER_PERIOD,WARNING,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_EVENT_TIME_BEFORE_PERIOD,WARNING,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_PAYLOAD_COMMAND_TYPE_NOT_OPPORTUNITY_SIGNAL,WARNING,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_PAYLOAD_COMMAND_TYPE_UNPARSEABLE,ERROR,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_SCHEME_UNSUPPORTED,ERROR,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_SEGMENTATION_DESCRIPTOR_MISSING,WARNING,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_TIME_SIGNAL_SPLICE_TIME_MISSING,WARNING,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_XML_BIN_BINARY_INVALID_BASE64,ERROR,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part5_scte35_events.py,SCTE35_XML_BIN_BINARY_MISSING,ERROR,P12-5-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 5 validator validate_part5_scte35_events.py implements the feature-level statement P12-5-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_CAPTION_ACCESSIBILITY_MISSING,WARNING,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_CODECS_MISSING,ERROR,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_CODECS_UNRECOGNIZED,WARNING,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_CONTENT_TYPE_NOT_TEXT,WARNING,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_LANG_MISSING_OR_INVALID,WARNING,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_MIME_TYPE_MISSING,ERROR,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_MIME_TYPE_UNSUPPORTED,ERROR,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_ROLE_MISSING,WARNING,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_ROLE_VALUE_UNRECOGNIZED,WARNING,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_SELECTION_PRIORITY_INVALID,ERROR,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)
+validate_part9_text_mpd.py,TEXT_TRACK_SIGNALLING_MISSING,WARNING,P12-9-MPD-01,1,experimental,info,info,part,exact,observation,inconclusive,Part 9 validator implements the feature-level statement P12-9-MPD-01 (R12-06)

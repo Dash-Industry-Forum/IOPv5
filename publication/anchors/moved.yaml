@@ -1,0 +1,41 @@
+# Anchors that a version of a part renamed or removed, by document folder: old id -> new id.
+# check_anchors.py accepts a removed anchor of the latest published version only if it is listed
+# here (or kept in the source); the template writes the list into the page, and the page sends a
+# link with the old #id to the new clause. Add an entry together with the change that renames
+# the clause, and never remove one: links to the old id stay in use.
+#
+# Example:
+#   part07-video:
+#     hdr-signalling: video-source-metadata-hdr
+part07-video:
+  # FR-05 (Campaign 12): the web edition's Annex A heading now follows the published 5.1.0 PDF,
+  # "Annex A (informative): Change History"; the added Document Status subclause was removed.
+  annex: change-history
+  document-status: change-history
+part01-overview:
+  # Editor decision D3 (Campaign 12, ED-12 supplement): Annexes Y (DASH-IF Registries) and Z
+  # (Document Status) of the earlier web edition are not part of the published 5.0.0 and were
+  # removed; their material is in the next technical edition of Part 1. Links to their ids lead
+  # to the published clause 7 (registries) or the change history (document status, workflow).
+  registries: dash-if-identifiers
+  registries-overview: dash-if-identifiers
+  registry-registration: dash-if-identifiers
+  registry-registration-general: dash-if-identifiers
+  identifier-registry: dash-if-identifiers
+  identifier-registry-general: dash-if-identifiers
+  identifier-types-23009: dash-if-identifiers
+  identifier-usage: dash-if-identifiers
+  register-identifier: dash-if-identifiers
+  codec-registry: dash-if-identifiers
+  codec-registry-general: dash-if-identifiers
+  register-codec: dash-if-identifiers
+  document-status: change-history
+  document-workflow: change-history
+  living-document: change-history
+  stable-dev-branches: change-history
+  contributing: change-history
+  contributing-general: change-history
+  contributing-pr: change-history
+  contributing-wd: change-history
+  contributing-wg-review: change-history
+  contributing-community-review: change-history

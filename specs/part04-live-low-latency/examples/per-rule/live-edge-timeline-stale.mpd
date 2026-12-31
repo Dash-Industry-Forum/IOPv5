@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Negative (P4-R175, R4-01): a SegmentTimeline of five 2 s Segments (last Segment [8 s, 10 s), Segment availability start time 10:00:10) in an MPD published at 10:00:14. The Segments [10 s, 12 s) and [12 s, 14 s) are complete at PUBT but not described, so the last Segment is not at the live edge. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011"
+     availabilityStartTime="2026-07-22T10:00:00Z" publishTime="2026-07-22T10:00:14Z"
+     minimumUpdatePeriod="PT2S" timeShiftBufferDepth="PT60S" minBufferTime="PT1S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" media="video/$Time$.m4s" initialization="video/init.mp4">
+        <SegmentTimeline>
+          <S t="0" d="180000" r="4"/>
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="v1" bandwidth="2000000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="https://time.example.com/xsdate"/>
+</MPD>

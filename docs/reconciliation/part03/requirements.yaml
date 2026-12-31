@@ -1,0 +1,1434 @@
+requirements:
+- id: P3-R001
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 34
+  anchor: terms
+  clause: '3'
+  heading: Terms and Definitions
+  keywords:
+  - may
+  text: Multi-Period on-demand content in which different Periods may use different on-demand-compatible
+    representation structures, subject to explicit profile signalling.
+  fingerprint: '362919594565'
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-02
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: editorial
+  rationale: 'Retired (editorial): a modal keyword inside a definition; the definition now describes,
+    the rules are P3-R035 and P3-R028.'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24): editorial; the definition of Mixed On-Demand Content
+    describes, the rules are P3-R035, P3-R028 (D-P3-02)'
+- id: P3-R002
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 96
+  anchor: common-mpd-requirements
+  clause: '4.2'
+  heading: Common MPD Requirements
+  keywords:
+  - shall
+  - shall
+  text: The MPD of an on-demand service shall have MPD@type set to static and shall conform to the rules
+    for static services of [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#static-services).
+  fingerprint: 17d25ad7885d
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-03
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: mpd
+  agreement: editor-resolved
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_MINIMUM_UPDATE_PERIOD_PRESENT
+  - P3_PRESENTATION_DURATION_UNDETERMINED
+  - P3_SUGGESTED_PRESENTATION_DELAY_PRESENT
+  - P3_TIME_SHIFT_BUFFER_DEPTH_PRESENT
+  - P3_TYPE_NOT_STATIC
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), D-P3-03 and D-P3-08: MPD@type static (IOP v4.3 3.10.2.2.2)
+    and conformance to the Part 2 static-service rules (P2-R111 to P2-R114, P2-R012, P2-R170, P2-R197)
+    instead of restating them; the validator reports the Part 2 rules it refers to (MUP shall not, TSBD/SPD
+    should not, duration determinable).'
+  history:
+  - change: 'Editor direction F (2026-12-24): rule restated as conformance to the Part 2 static-service
+      rules (D-P3-03, D-P3-08)'
+    previous_text: MPD@type shall be static.
+    previous_fingerprint: 9a7513763150
+- id: P3-R003
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 65
+  anchor: common-mpd-requirements
+  clause: '4.2'
+  heading: Common MPD Requirements
+  keywords:
+  - shall
+  text: The Media Presentation duration shall be determinable from MPD@mediaPresentationDuration or from
+    the duration of the last Period.
+  fingerprint: b67a99731abe
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: period-timing
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Retired: restated Part 2 rule (P2-R112, P2-R012); covered by P3-R002 (D-P3-08).'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24): restated Part 2 rule; replaced by the reference to
+    Part 2 static-services and first-last-period-timing (P2-R112, P2-R012) in P3-R002 (D-P3-08)'
+- id: P3-R004
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 67
+  anchor: common-mpd-requirements
+  clause: '4.2'
+  heading: Common MPD Requirements
+  keywords:
+  - shall not
+  text: MPD@minimumUpdatePeriod shall not be present.
+  fingerprint: 83e8b31ec029
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Retired: restated Part 2 rule (P2-R113); covered by P3-R002.'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24): restated Part 2 rule; replaced by the reference to
+    Part 2 static-services (P2-R113) in P3-R002'
+- id: P3-R005
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 68
+  anchor: common-mpd-requirements
+  clause: '4.2'
+  heading: Common MPD Requirements
+  keywords:
+  - should not
+  text: MPD@timeShiftBufferDepth should not be present; if present, a client is expected to ignore it.
+  fingerprint: 6aecd08d8f23
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-03
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Retired: restated Part 2 rule (P2-R114, should not); covered by P3-R002; one level for all
+    on-demand services (D-P3-03).'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24): restated Part 2 rule; replaced by the reference to
+    Part 2 static-services (P2-R114, should not, live2vod) in P3-R002; one level for all on-demand services
+    (D-P3-03)'
+- id: P3-R006
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 70
+  anchor: common-mpd-requirements
+  clause: '4.2'
+  heading: Common MPD Requirements
+  keywords:
+  - should not
+  text: MPD@suggestedPresentationDelay should not be present; if present, a client is expected to ignore
+    it.
+  fingerprint: 201e2d6c074c
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mpd
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-03
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Retired: as P3-R005.'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24): restated Part 2 rule; replaced by the reference to
+    Part 2 static-services (P2-R114, should not, live2vod) in P3-R002; one level for all on-demand services
+    (D-P3-03)'
+- id: P3-R007
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 72
+  anchor: common-mpd-requirements
+  clause: '4.2'
+  heading: Common MPD Requirements
+  keywords:
+  - shall not
+  text: Segment availability shall not depend on wall-clock publication over time.
+  fingerprint: 4436acc5d47e
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: mpd
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - D-P3-03
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: delete
+  rationale: 'Retired (D-P3-03): no source; conflicted with MPD@availabilityStartTime in a static MPD
+    (IOP v4.3 Table 6, P2-R197).'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24), D-P3-03: withdrawn; no source, and MPD@availabilityStartTime
+    is permitted in a static MPD (IOP v4.3 Table 6, Part 2 P2-R197)'
+- id: P3-R008
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 78
+  anchor: period-timing
+  clause: '4.3'
+  heading: Period Timing
+  keywords:
+  - shall
+  text: The first Period shall start at the zero point of the MPD timeline (with a Period@start value
+    of 0 seconds).
+  fingerprint: 5ea6b6e501e7
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-period-static
+  check_basis: guideline text compared
+  classification: restriction
+  topic: period-timing
+  agreement: 'agreed: published DASH-IF guideline (Timing Model)'
+  depends_on:
+  - D-P3-06
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Retired: restated Part 2 rule (P2-R012); no exception for converted content (D-P3-06, live2vod).'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24): restated Part 2 rule (P2-R012, first Period of a
+    static MPD at 0); no exception for converted content (D-P3-06, live2vod)'
+- id: P3-R009
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 80
+  anchor: period-timing
+  clause: '4.3'
+  heading: Period Timing
+  keywords:
+  - shall
+  text: The last Period shall have a Period@duration.
+  fingerprint: 91681df07ddd
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#timing-period-static
+  check_basis: guideline text compared
+  classification: restriction
+  topic: period-timing
+  agreement: 'agreed: published DASH-IF guideline (Timing Model)'
+  depends_on:
+  - D-P3-08
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: delete
+  rationale: 'Retired (D-P3-08): the last Period duration may be given by MPD@mediaPresentationDuration
+    (P2-R012, P2-R017, live2vod).'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24), D-P3-08: withdrawn; the last Period duration may
+    come from MPD@mediaPresentationDuration (Part 2 P2-R012, P2-R017, live2vod)'
+- id: P3-R010
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 86
+  anchor: period-timing
+  clause: '4.3'
+  heading: Period Timing
+  keywords:
+  - shall
+  text: In a static presentation, every Representation shall provide enough Media Segments to cover the
+    entire time span of its Period (see Part 2, Section "Necessary Segment References in Static Presentations").
+  fingerprint: 4cf1de8136e0
+  source:
+    id: tm
+    document: DASH-IF Timing Model (Guidelines-TimingModel, commit 6202416)
+    locator: 21-Timing#necessary-references-static
+  check_basis: guideline text compared
+  classification: migrated
+  topic: addressing
+  agreement: 'agreed: published DASH-IF guideline (Timing Model)'
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Retired: restated Part 2 rule (P2-R022, with the signalled-gap exception P2-R198; D-P3-09).'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24): restated Part 2 rule (P2-R022, coverage except signalled
+    gaps, D-P3-09); now a reference in period-timing'
+- id: P3-R011
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 108
+  anchor: segment-information-derivation
+  clause: '4.4'
+  heading: Segment Information Derivation
+  keywords:
+  - may
+  text: Each Media Segment has an earliest presentation time and an accurate Segment duration, which may
+    be estimated from the MPD or determined from the Segment itself.
+  fingerprint: 545a63fdec1f
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.5
+  check_basis: guideline text compared
+  classification: migrated
+  topic: addressing
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-09
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: 'Retired: informative restatement of Part 2 segment-list-computation and segment-time-mapping.'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24): informative restatement of Part 2 segment-list-computation
+    and segment-time-mapping; replaced by references (D-P3-09)'
+- id: P3-R012
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 113
+  anchor: segment-information-derivation
+  clause: '4.4'
+  heading: Segment Information Derivation
+  keywords:
+  - shall
+  text: Clients shall use presentation time, not download order, as the synchronization basis across Adaptation
+    Sets and within switchable Representations.
+  fingerprint: 6f1657cccb74
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.2.2.7
+  check_basis: guideline text compared
+  classification: restriction
+  topic: client
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-10
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Retired (D-P3-10): moved to Part 2 P2-R196.'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24), D-P3-10: moved to Part 2 P2-R196 (segment-time-mapping)'
+- id: P3-R013
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 168
+  anchor: ondemand-live-profile-structures
+  clause: '4.5'
+  heading: On-Demand Services Using Live-Profile Segment Structures
+  keywords:
+  - may
+  text: On-demand content may use simple addressing or explicit addressing, the Segment structures also
+    used by live services, instead of indexed addressing ([Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#segment-information)).
+  fingerprint: d03ad4989ca8
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: general
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-07
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'IOP v4.3 3.10.1 permission; editor direction F (D-P3-07): live-profile Segment structures
+    named as the Part 2 simple and explicit addressing; the v4.3 Table 5 is replaced by references to
+    Part 2.'
+  history:
+  - change: 'Editor direction F (2026-12-24): live-profile Segment structures named as Part 2 simple or
+      explicit addressing (D-P3-07)'
+    previous_text: On-demand content may use Segment structures also used by live services, for example
+      SegmentTemplate with $Number$ or $Time$.
+    previous_fingerprint: cb05511940bc
+- id: P3-R014
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 120
+  anchor: ondemand-live-profile-structures
+  clause: '4.5'
+  heading: On-Demand Services Using Live-Profile Segment Structures
+  keywords:
+  - shall not
+  text: When such structures are used for an on-demand service, the MPD remains static and the dynamic-service
+    attributes listed in [#common-mpd-requirements] shall not be used.
+  fingerprint: cd7a4ec41810
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: mpd
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - D-P3-03
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: delete
+  rationale: 'Retired (D-P3-03): no source; the attributes of dynamic services are should not for every
+    on-demand service (P2-R114).'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24), D-P3-03: withdrawn; no source; the attributes of
+    dynamic services are should not for all on-demand services (Part 2 P2-R114)'
+- id: P3-R015
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 236
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - may
+  text: On-demand services may use on-demand DASH profiles defined by ISO/IEC 23009-1.
+  fingerprint: 0e38e31dd010
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-01
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: IOP v4.3 3.10.3.2; permission, no check.
+- id: P3-R016
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 272
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  - shall
+  text: Each Representation shall contain one Segment that complies with the Indexed Self-Initializing
+    Media Segment format of ISO/IEC 23009-1 (clause 6.3.5.2 in the edition cited by IOP v4.3; number unchecked)
+    and shall use indexed addressing as specified in [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#indexed-addressing).
+  fingerprint: cf57689b8752
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-01
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - D-P3-01
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_NOT_INDEXED
+  disposition: keep
+  rationale: 'Original source v43#3.10.3.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction F adds the Part 2 indexed addressing rules and deletes the condition ''unless superseded''.
+    IOP v4.3 3.10.3.2 restored (complies with the Indexed Self-Initializing Media Segment; condition "unless
+    superseded" deleted, D-P3-01); indexed addressing per Part 2 (P2-R036 to P2-R039). Clause number unchecked.'
+  history:
+  - change: 'Editor direction F (2026-12-24): Indexed Self-Initializing Media Segment with Part 2 indexed
+      addressing; condition ''unless superseded'' deleted (D-P3-01)'
+    previous_text: Each Representation shall contain one Segment that complies with the Indexed Self-Initializing
+      Media Segment structure.
+    previous_fingerprint: 5b29f90fc05c
+- id: P3-R017
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 279
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: SegmentBase@indexRange shall be present in the MPD.
+  fingerprint: 257325f35fba
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-01
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - D-P3-01
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_INDEX_RANGE_MISSING
+  disposition: keep
+  rationale: 'Original source v43#3.10.3.2. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction F names SegmentBase@indexRange where IOP v4.3 Table 6 writes SegmentTemplate@indexRange
+    (a deviation the Conformance Software does not follow, #787). IOP v4.3 3.10.3.2; @indexRange of SegmentBase
+    (v4.3 Table 6 writes SegmentTemplate@indexRange, an error the DASH-IF Conformance Software reproduces).
+    Coincides with P2-R038; kept as a profile item.'
+  history:
+  - change: 'Editor direction F (2026-12-24): @indexRange named on SegmentBase (D-P3-01)'
+    previous_text: '@indexRange shall be present in the MPD.'
+    previous_fingerprint: c445ea6a40e5
+- id: P3-R018
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 280
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: The Segment shall contain a single Segment Index Box (sidx), which is the index segment of [Part
+    2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#index-segment-structure).
+  fingerprint: 15d4dddad5fe
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: sidx
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: IOP v4.3 3.10.3.2 (single sidx); coincides with P2-R192; kept as a profile item. Segment
+    check (Part 12 P12-3-SEG-01).
+  history:
+  - change: 'Editor direction F (2026-12-24): single sidx tied to the Part 2 index segment (D-P3-04)'
+    previous_text: Only a single sidx box shall be present for the Representation index.
+    previous_fingerprint: cd550b1db658
+- id: P3-R019
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 281
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: The Segment Index Box shall reference every subsegment of the Segment, in order, so that the referenced
+    subsegments follow each other without gaps up to the end of the Segment.
+  fingerprint: 7cbc26bddcef
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.4.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: sidx
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'IOP v4.3 3.10.3.4.2 in own words (reference_count = all subsegments, referenced_size up
+    to the next fragment or the end of the file). Review fix R23-14: the parenthesis equating subsegment
+    and movie fragment moved into P3-R040. Segment check (Part 12 P12-3-SEG-06).'
+  history:
+  - change: 'Editor direction F (2026-12-24): sidx coverage of all subsegments stated in own words (D-P3-04)'
+    previous_text: The sidx box shall describe the subsegments (movie fragments) needed for client request
+      construction.
+    previous_fingerprint: f7251a80c1fb
+  - change: 'Review fixes R23-02, R23-04, R23-05, R23-14 (2026-12-24): P3-R019 without the parenthesis
+      equating subsegment and movie fragment (now P3-R040); P3-R028 open identifier lists including cmaf:2019;
+      P3-R034 with the derived start of the previous Period; P3-R036 shall (IOP v4.3 2.4.2)'
+    previous_text: The Segment Index Box shall reference every subsegment (movie fragment) of the Segment,
+      in order, so that the referenced subsegments follow each other without gaps up to the end of the
+      Segment.
+    previous_fingerprint: 6aac8182ba42
+- id: P3-R020
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 417
+  anchor: service-offering
+  clause: '4.8'
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: Content that signals the DASH-IF On-Demand Profile shall provide the MPD information that [#ondemand-profile-mpd]
+    lists as present.
+  fingerprint: 6f00f626abfe
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-01
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - D-P3-01
+  - D-P3-07
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_MPD_INFORMATION_MISSING
+  - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
+  - P3_ONDEMAND_SUBSEGMENT_SAP
+  disposition: keep
+  rationale: 'Original source v43#3.10.3.4.1. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction F restates the IOP v4.3 Table 6 parameters with SegmentBase instead of SegmentTemplate.
+    IOP v4.3 3.10.3.4.1 ("the parameters of Table 6 shall be present") with Table 6 restated as ondemand-profile-mpd-table
+    (SegmentBase instead of SegmentTemplate). The validator checks BaseURL, SegmentBase@timescale, Initialization@range
+    and the subsegment attributes.'
+  history:
+  - change: 'Editor direction F (2026-12-24): MPD information table of IOP v4.3 restored (D-P3-01, D-P3-07)'
+    previous_text: An on-demand service offering shall provide all MPD information required by the selected
+      Segment information mode or profile.
+    previous_fingerprint: 3168b7cc692e
+- id: P3-R021
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 417
+  anchor: service-offering
+  clause: '4.8'
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: The byte range given by SegmentBase@indexRange shall contain the complete Segment Index Box, so
+    that a client can retrieve the Segment Index with one request.
+  fingerprint: dcd7d22b1f4a
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-01
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - D-P3-01
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Original source v43#3.10.3.3. Editor-resolved (Part 12 review R12-03, coordinator decision
+    Q6): direction F: the byte range of SegmentBase@indexRange (IOP v4.3 Table 6: SegmentTemplate@indexRange)
+    contains the complete sidx. IOP v4.3 Table 6 (@indexRange specifies the byte range that contains the
+    Segment Index). Cross check of MPD and Segment (Part 12 P12-3-XV-01).'
+  history:
+  - change: 'Editor direction F (2026-12-24): @indexRange range contains the complete sidx (D-P3-01)'
+    previous_text: If the On-Demand profile is used, @indexRange shall allow the client to retrieve the
+      Segment Index.
+    previous_fingerprint: c0972d0d564f
+- id: P3-R022
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 166
+  anchor: service-offering
+  clause: '4.7'
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - should
+  text: The Segment Index should be sufficient to build the subsegment request timeline for the Representation.
+  fingerprint: e2f2226c867e
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.6.1
+  check_basis: guideline text compared
+  classification: restriction
+  topic: sidx
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-04
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: informative
+  rationale: 'Retired (D-P3-04): always met when the sidx references every subsegment (P3-R019); text
+    informative in client-operation.'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24), D-P3-04: always met when the single sidx references
+    every subsegment (P3-R019); text made informative in client-operation'
+- id: P3-R023
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 419
+  anchor: service-offering
+  clause: '4.8'
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: 'For multi-Period on-demand content, the start of every Period shall be determinable from the
+    MPD: each Period after the first has a Period@start, or the previous Period has a Period@duration.'
+  fingerprint: 99ff32441bd4
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-08
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: restriction
+  topic: multi-period
+  agreement: editor-resolved
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_PERIOD_TIMING_NOT_EXPLICIT
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24): the draft "explicit and consistent" replaced by "start
+    determinable from the MPD" (Period start derivation of IOP v4.3 3.10.2.2.3 and ISO/IEC 23009-1); consistency
+    is P3-R034.'
+  history:
+  - change: 'Editor direction F (2026-12-24): ''explicit and consistent'' replaced by determinable Period
+      start (consistency now P3-R034)'
+    previous_text: For multi-Period on-demand content, Period timing shall be explicit and consistent.
+    previous_fingerprint: 54996becf092
+- id: P3-R024
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 419
+  anchor: service-offering
+  clause: '4.8'
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - should
+  text: Adjacent Periods that are intended for continuous playout should follow the Good Multi-Period
+    CMAF Content requirements of Part 2.
+  fingerprint: 6136e7f3dd2b
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-07
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: restriction
+  topic: multi-period
+  agreement: editor-resolved
+  depends_on:
+  - part02
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction F: IOP v4.3 3.10.3.5 (multiple Periods, continuous and connected) referred
+    to the Part 2 Good Multi-Period CMAF Content rules (should).'
+- id: P3-R025
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 178
+  anchor: client-operation
+  clause: '4.8'
+  heading: Client Operation, Requirements and Guidelines
+  keywords:
+  - shall
+  text: A client supporting on-demand services shall parse the MPD, determine the Period and Representation
+    timing, derive the Segment or byte-range request list, and schedule playback according to presentation
+    time.
+  fingerprint: 2b396ae74dbf
+  source:
+    id: draft
+    document: Part 3 draft text with no earlier source found
+    locator: null
+  check_basis: no source
+  classification: new-proposal
+  topic: client
+  agreement: Not agreed (Part 3 draft)
+  depends_on:
+  - D-P3-10
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: informative
+  rationale: 'Retired (D-P3-10): generic client description, replaced by references to Part 2.'
+  status: retired
+  retired_because: 'Editor direction F (2026-12-24), D-P3-10: generic client description; replaced by
+    references to Part 2 segment-list-computation and segment-time-mapping'
+- id: P3-R026
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 438
+  anchor: client-operation
+  clause: '4.9'
+  heading: Client Operation, Requirements and Guidelines
+  keywords:
+  - may
+  text: A client may retrieve only the initial portion of a Representation index to reduce startup delay,
+    provided it can continue retrieving index information as needed without violating the presentation
+    timeline.
+  fingerprint: 26df310b0811
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.6.1
+  check_basis: guideline text compared
+  classification: migrated
+  topic: client
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on: []
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: IOP v4.3 3.10.3.6.1; client permission.
+- id: P3-R027
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 467
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - may
+  text: On-demand content may be offered as multiple Periods.
+  fingerprint: 2959f3e66202
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-02
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: IOP v4.3 3.10.4; permission, no check.
+- id: P3-R028
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 480
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - shall
+  text: 'Each Adaptation Set shall signal, in its own @profiles attribute or in the @profiles attribute
+    of each of its Representations, the identifier of the profile to which its Representations conform:
+    an identifier of a profile for live-profile Segment structures (for example urn:mpeg:dash:profile:isoff-live:2011
+    or urn:mpeg:dash:profile:cmaf:2019), or an identifier of an on-demand profile (for example http://dashif.org/guidelines/dash-if-ondemand
+    or urn:mpeg:dash:profile:isoff-on-demand:2011) for the DASH-IF On-Demand Profile.'
+  fingerprint: ad130e2ac944
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-02
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: mixed
+  agreement: editor-resolved
+  depends_on:
+  - D-P3-02
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_MIXED_PROFILE_MISMATCH
+  - P3_MIXED_PROFILE_MISSING
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), D-P3-02 with D-P2-10: the v4.3 "@profiles in each Period"
+    (Period@profiles is in no schema edition) implemented by @profiles on each Adaptation Set or on each
+    of its Representations (option 1 of the Period@profiles investigation; P2-R106). Review fix R23-05:
+    both identifier lists are examples; cmaf:2019 named for live-profile structures.'
+  history:
+  - change: 'Editor direction F (2026-12-24): per-Adaptation-Set @profiles signalling replaces the non-existent
+      Period@profiles (D-P3-02, D-P2-10)'
+    previous_text: A mixed on-demand service may contain multiple Periods, and each Period shall explicitly
+      signal the applicable profile or representation structure.
+    previous_fingerprint: d3aa88c73de7
+  - change: 'Review fixes R23-02, R23-04, R23-05, R23-14 (2026-12-24): P3-R019 without the parenthesis
+      equating subsegment and movie fragment (now P3-R040); P3-R028 open identifier lists including cmaf:2019;
+      P3-R034 with the derived start of the previous Period; P3-R036 shall (IOP v4.3 2.4.2)'
+    previous_text: 'Each Adaptation Set shall signal, in its own @profiles attribute or in the @profiles
+      attribute of each of its Representations, the identifier of the profile to which its Representations
+      conform: an identifier of a live profile (for example urn:mpeg:dash:profile:isoff-live:2011) for
+      live-profile Segment structures, or an identifier of an on-demand profile (urn:mpeg:dash:profile:isoff-on-demand:2011
+      or http://dashif.org/guidelines/dash-if-ondemand) for the DASH-IF On-Demand Profile.'
+    previous_fingerprint: d4681618cea8
+- id: P3-R029
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 519
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - shall
+  text: A client claiming support for mixed on-demand content shall support multi-Period playback, indexed
+    addressing and the live-profile Segment structures used by the Periods.
+  fingerprint: e8b1a8a221af
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-02
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: IOP v4.3 3.10.4 (multi-Period, mixture of on-demand and live Periods) with the structures
+    named.
+  history:
+  - change: 'Editor direction F (2026-12-24): structures named: indexed addressing and live-profile Segment
+      structures (D-P3-02)'
+    previous_text: A client claiming support for mixed on-demand content shall support multi-Period playback
+      and the representation structures used by the Periods.
+    previous_fingerprint: 121d92c6560d
+- id: P3-R030
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 265
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: The service offering shall conform to the Extended ISO Base Media File Format On Demand profile
+    of ISO/IEC 23009-1 [MPEGDASH] (clause 8.9 in the edition cited by IOP v4.3; number unchecked).
+  fingerprint: 234b2af2168f
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-01
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'IOP v4.3 3.10.3.2 restored (D-P3-01): conformance to the Extended ISO BMFF On-Demand profile
+    (clause number unchecked); not checkable by the MPD validator.'
+- id: P3-R031
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 283
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: The fields of the Segment Index Box shall have the values that [Part 2](https://dashif.org/Guidelines/iop-v5/part02-core-cmaf.html#index-segment-structure)
+    recommends for all indexed addressing; in particular, reference_type is 0 for every reference, starts_with_SAP
+    is 1, SAP_type is 1 or 2, and SAP_delta_time is 0.
+  fingerprint: dacb73f98f8e
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.4.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: sidx
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-04
+  - part02
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'IOP v4.3 3.10.3.4.2 restored (D-P3-04): the sidx field values of Part 2 index-segment-structure
+    (P2-R193, should) are mandatory for the profile. Segment checks (Part 12 P12-3-SEG-02 to SEG-05).'
+- id: P3-R032
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 284
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: AdaptationSet@subsegmentAlignment shall be true.
+  fingerprint: b2ba8a6cb0ff
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.3
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_SUBSEGMENT_ALIGNMENT
+  disposition: keep
+  rationale: 'IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentAlignment true.'
+- id: P3-R033
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 285
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: AdaptationSet@subsegmentStartsWithSAP shall be 1 or 2.
+  fingerprint: f906b4acdced
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.3
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-04
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_SUBSEGMENT_SAP
+  disposition: keep
+  rationale: 'IOP v4.3 Table 6 restored (D-P3-04, #51): AdaptationSet@subsegmentStartsWithSAP 1 or 2.'
+- id: P3-R034
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 419
+  anchor: service-offering
+  clause: '4.8'
+  heading: Service Offering Requirements and Guidelines
+  keywords:
+  - shall
+  text: Where the start of a Period is given both by its Period@start and by the start of the previous
+    Period (explicit, or derived as for the first Period) plus the Period@duration of the previous Period,
+    the two values shall be equal.
+  fingerprint: 90edd1e2a09a
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-08
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: restriction
+  topic: multi-period
+  agreement: editor-resolved
+  depends_on: []
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_PERIOD_TIMING_INCONSISTENT
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24): consistency of Period@start with the previous Period start
+    and @duration (second half of the draft P3-R023); ISO/IEC 23009-1 gives @start precedence, IOP v5
+    requires agreement. Review fix R23-02: the previous start may be derived (first Period without @start);
+    excludes early terminated Periods from on-demand content.'
+  history:
+  - change: 'Review fixes R23-02, R23-04, R23-05, R23-14 (2026-12-24): P3-R019 without the parenthesis
+      equating subsegment and movie fragment (now P3-R040); P3-R028 open identifier lists including cmaf:2019;
+      P3-R034 with the derived start of the previous Period; P3-R036 shall (IOP v4.3 2.4.2)'
+    previous_text: Where the start of a Period is given both by its Period@start and by the Period@start
+      and Period@duration of the previous Period, the two values shall be equal.
+    previous_fingerprint: 6628f14237f5
+- id: P3-R035
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 478
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - shall
+  text: All Representations of one Period shall conform either to the live-profile Segment structures
+    of [#ondemand-live-profile-structures] or to the DASH-IF On-Demand Profile of [#ondemand-profile].
+  fingerprint: 06c8becae806
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.4
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_MIXED_PERIOD_STRUCTURES_DIFFER
+  - P3_MIXED_PROFILE_MISMATCH
+  disposition: keep
+  rationale: 'IOP v4.3 3.10.4: all Representations of a Period conform to a live or to an on-demand profile.'
+- id: P3-R036
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 499
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - shall
+  text: MPD@profiles shall also contain each identifier that is signalled on the Adaptation Sets and Representations.
+  fingerprint: 22f979d9b841
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 2.4.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: mixed
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-02
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_MIXED_PROFILE_NOT_IN_MPD
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), D-P3-02, review fix R23-04: MPD@profiles lists the identifiers
+    used on the Adaptation Sets, now shall: under IOP v4.3 2.4.2 only MPD@profiles claims a profile (the
+    ISO/IEC 23009-1 subset relation is recalled, not checked). Validator P3_MIXED_PROFILE_NOT_IN_MPD (ERROR).'
+  history:
+  - change: 'Review fixes R23-02, R23-04, R23-05, R23-14 (2026-12-24): P3-R019 without the parenthesis
+      equating subsegment and movie fragment (now P3-R040); P3-R028 open identifier lists including cmaf:2019;
+      P3-R034 with the derived start of the previous Period; P3-R036 shall (IOP v4.3 2.4.2)'
+    previous_text: MPD@profiles should also contain each identifier that is signalled on the Adaptation
+      Sets and Representations.
+    previous_fingerprint: 9723bc1dc922
+- id: P3-R037
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 514
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - should not
+  text: Content should not signal http://dashif.org/guidelines/dash-if-mixed-ondemand.
+  fingerprint: 7225159674b8
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-02
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: mixed
+  agreement: editor-resolved
+  depends_on:
+  - D-P3-02
+  - part01
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_MIXED_IDENTIFIER_V43
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), D-P3-02: one identifier, dash-if-mixed (IOP v4.3 Table
+    1, Part 1 Annex A, DASH-IF Conformance Software); the v4.3 3.10.4 spelling dash-if-mixed-ondemand
+    should not be signalled.'
+- id: P3-R038
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 514
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - should
+  text: Clients that support mixed on-demand content should treat http://dashif.org/guidelines/dash-if-mixed-ondemand
+    as equivalent to http://dashif.org/guidelines/dash-if-mixed.
+  fingerprint: 4276c5c07753
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/D-P3-02
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: mixed
+  agreement: editor-resolved
+  depends_on:
+  - D-P3-02
+  contradicts: []
+  testability: client
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), D-P3-02: clients treat the v4.3 spelling as equivalent,
+    preserving interoperability with content made after IOP v4.3 3.10.4.'
+- id: P3-R039
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 256
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  - may
+  text: Content that claims the DASH-IF On-Demand Profile shall signal its identifier in MPD@profiles;
+    the identifier may additionally be signalled in the @profiles attribute of the Adaptation Sets or
+    Representations to which it applies.
+  fingerprint: 22e44e2097d2
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 2.4.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: ondemand-profile
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - part02
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_PROFILE_NOT_IN_MPD
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), review fix R23-04: content claiming the DASH-IF On-Demand
+    Profile signals it in MPD@profiles (IOP v4.3 2.4.2 profile conformance; Annex A examples); Adaptation
+    Set/Representation signalling is additional. Validator P3_ONDEMAND_PROFILE_NOT_IN_MPD.'
+- id: P3-R040
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 282
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: Each subsegment shall consist of one CMAF Fragment (one movie fragment), as in IOP v4.3, which
+    equates subsegments and movie fragments for this profile.
+  fingerprint: 247348a0e501
+  source:
+    id: v43
+    document: DASH-IF IOP v4.3 (2018-11-15)
+    locator: 3.10.3.4.2
+  check_basis: guideline text compared
+  classification: migrated
+  topic: sidx
+  agreement: 'agreed: published in IOP v4.3'
+  depends_on:
+  - D-P3-04
+  - part02
+  contradicts: []
+  testability: media
+  tests: []
+  disposition: keep
+  rationale: 'Editor direction F (2026-12-24), review fix R23-14: IOP v4.3 3.10.3.4.2 equates subsegments
+    and movie fragments for the DASH-IF On-Demand Profile (reference_count = number of movie fragments);
+    stated explicitly because Part 2 lets a Media Segment hold several CMAF Fragments. Segment check (Part
+    12).'
+- id: P3-R041
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 480
+  anchor: mixed-on-demand
+  clause: '4.11'
+  heading: Mixed On-Demand Content
+  keywords:
+  - shall
+  text: The same @profiles attribute shall also contain http://dashif.org/guidelines/dash-if-mixed.
+  fingerprint: f2394f941206
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/OQ-05
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: new-proposal
+  topic: mixed
+  agreement: editor-resolved
+  depends_on:
+  - P3-R028
+  - P3-R036
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_MIXED_IDENTIFIER_MISSING
+  disposition: keep
+  rationale: 'Editor direction F (per-Adaptation-Set signalling, D-P3-02) combined with the IOP v4.3 2.4.2
+    procedure that P3-R036 and P3-R039 cite: campaign 11 recommendation 2.7 (OQ-05 option A, T-08). Without
+    the mixed identifier in the @profiles that carries the structure identifier, every Adaptation Set
+    is removed from the profile-specific MPD of dash-if-mixed. Check P3_MIXED_IDENTIFIER_MISSING (error);
+    the v4.3 spelling is accepted there and reported by P3_MIXED_IDENTIFIER_V43.'
+- id: P3-R042
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 286
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: The Adaptation Sets and Representations shall meet the rules of IOP v4.3 clause 3.2.4 on the presence
+    of attributes and elements [DASHIF-IOP43], as listed in [#ondemand-presence-rules], except where a
+    media-specific part of IOP v5 specifies otherwise for the media type concerned.
+  fingerprint: d2c6bebc8356
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/Q1
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - P3-R016
+  - part07
+  - part08
+  - part09
+  contradicts: []
+  testability: mpd
+  tests:
+  - P3_ONDEMAND_PRESENCE_RULES
+  disposition: keep
+  rationale: 'Campaign 12 editor decision Q1 (alternative B, OQ-06, decision T-09): the identifier keeps
+    its IOP v4.3 meaning (direction F), which includes the IOP v4.3 3.2.4 presence rules for video and
+    audio Adaptation Sets unless a media-specific part specifies otherwise; Part 8 makes @lang optional
+    for Adaptation Sets referenced by a Preselection. Campaign 12 final decision D1 (supplement to ED-12,
+    2026-12-26): the explicit optional status of @audioSamplingRate (O) and the cardinality 0..N of AudioChannelConfiguration
+    in Part 8 take precedence over IOP v4.3 3.2.4, so their absence is not a finding; the interim warning
+    P3_ONDEMAND_PRESENCE_RULES_PART8 (review fixes F-2) is withdrawn. Original source v43#3.2.4 (applied
+    by v4.3 3.1 and 8.4.2 to the interoperability points). The DASH-IF Conformance Software (schematron.sch
+    386-396, 420-426) and dashcheck apply the same rules, including the two audio rules that Part 8 overrides
+    (expected tool divergence after D1). Validator P3_ONDEMAND_PRESENCE_RULES (error).'
+- id: P3-R043
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 384
+  anchor: ondemand-thumbnails
+  clause: 4.7.3
+  heading: Thumbnail Tile Adaptation Sets in On-Demand Content
+  keywords:
+  - may
+  text: In content that signals the DASH-IF On-Demand Profile, and in a Period of mixed on-demand content
+    that uses the DASH-IF On-Demand Profile ([#mixed-on-demand]), a Thumbnail Tile Adaptation Set of [Part
+    11](https://dashif.org/Guidelines/iop-v5/part11-additional-technologies.html#thumbnail-tile-signalling)
+    may use the addressing that Part 11 specifies for it, simple addressing with $Number$, instead of
+    indexed addressing.
+  fingerprint: 8905726c1535
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/FR-04
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: new-proposal
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - P3-R016
+  - P3-R035
+  - part11
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Campaign 12 editor decision FR-04 (block B3): a Thumbnail Tile Adaptation Set of Part 11
+    (P11-R022, simple addressing with $Number$) in DASH-IF On-Demand Profile content, or in an on-demand
+    Period of mixed content, is excluded from the indexed addressing constraints of the profile and from
+    the same-structure rule of mixed Periods; a normative exception, not only a Note, so that it does
+    not depend on the unverified ISO @profiles semantics (V-09). The validator excludes such Adaptation
+    Sets from the on-demand checks (positive example valid-on-demand-thumbnails.mpd); no finding code
+    of its own. Campaign 12 final decision D2 (supplement to ED-12): the addressing exception is kept
+    as its own requirement and separated from the profile signalling of Thumbnail Tile Adaptation Sets,
+    on which Part 3 sets no requirement (P3-R045 retired); the profile inheritance, subset and conformance
+    semantics are ISO verification task V-50 (note after this requirement; a permission, so the class
+    is unchanged). Positive examples ondemand-thumbnail-profiles.mpd and mixed-thumbnail-profiles.mpd.'
+- id: P3-R044
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 247
+  anchor: ondemand-profile
+  clause: '4.7'
+  heading: On-Demand Services Using the MPEG-DASH On-Demand Profile
+  keywords:
+  - shall
+  text: Content that signals the DASH-IF On-Demand Profile shall meet the constraints of IOP v4.3 clause
+    3.10.3 [DASHIF-IOP43].
+  fingerprint: 00b458a9dfc5
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/Q1
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: migrated
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - P3-R042
+  - P3-R015
+  - P3-R031
+  contradicts: []
+  testability: not-testable
+  tests: []
+  disposition: keep
+  rationale: 'Campaign 12 editor decision Q1 (alternative B), review fixes F-1: content that signals the
+    DASH-IF On-Demand Profile meets the constraints of IOP v4.3 clause 3.10.3; the list of #ondemand-profile
+    restates them for convenience, and where it differs IOP v4.3 applies unless the difference is a recorded
+    deliberate correction (the SegmentBase attributes of Table 6; the sidx field values, V-06). Original
+    source v43#3.10.3. Tested through the restated list (P3-R015 to P3-R033, P3-R042), not as a whole.'
+- id: P3-R045
+  file: specs/part03-on-demand/01-on-demand.inc.md
+  line: 388
+  anchor: ondemand-thumbnails
+  clause: 4.7.3
+  heading: Thumbnail Tile Adaptation Sets in On-Demand Content
+  keywords:
+  - shall
+  - shall
+  text: The @profiles attribute of such a Thumbnail Tile Adaptation Set shall contain the identifier of
+    a profile whose addressing the Adaptation Set uses, for example urn:mpeg:dash:profile:isoff-live:2011
+    for simple addressing with $Number$, and no identifier of an on-demand profile, and MPD@profiles shall
+    also contain that identifier.
+  fingerprint: 445dea90212f
+  source:
+    id: ed
+    document: 'IOPv5 editor direction F (2026-12-24); locator: direction/decision item'
+    locator: F/FR-04
+  check_basis: editor direction applied; see docs/editor-candidate/part03-resolution-log.md
+  classification: new-proposal
+  topic: ondemand-profile
+  agreement: editor-resolved
+  depends_on:
+  - P3-R043
+  - P3-R028
+  - P3-R036
+  - part02
+  - part11
+  contradicts: []
+  testability: mpd
+  tests: []
+  disposition: keep
+  rationale: 'Campaign 12 editor decision FR-04, review fixes F-4 and F-5: a Thumbnail Tile Adaptation
+    Set excepted by P3-R043 does not claim the on-demand profiles: its own @profiles names the profile
+    whose addressing it uses (for example urn:mpeg:dash:profile:isoff-live:2011) and no on-demand profile,
+    and MPD@profiles lists it, since an MPEG profile cannot be waived by IOP text. Rests on the @profiles
+    subset semantics of IOP v4.3 2.4.2 (ISO pending, V-09). Validator P3_ONDEMAND_THUMBNAIL_PROFILES (error;
+    outside mixed content, where the P3_MIXED_* checks apply). Retired by Campaign 12 final decision D2
+    (supplement to ED-12): an unverified profile requirement is not enforced; V-50.'
+  status: retired
+  retired_because: 'Campaign 12 final editor decision D2 (supplement to ED-12, 2026-12-26): a Thumbnail
+    Tile Adaptation Set is not required to signal urn:mpeg:dash:profile:isoff-live:2011 (or another profile)
+    because it uses a SegmentTemplate; Part 3 sets no requirement on its @profiles until the ISO profile
+    inheritance, subset and conformance semantics are verified (V-50); no DASH-IF thumbnail profile identifier.
+    The addressing exception stays P3-R043. Validator code P3_ONDEMAND_THUMBNAIL_PROFILES withdrawn.'

@@ -1,0 +1,13 @@
+# Direct dependencies of the IOPv5 authoring toolchain, pinned to verified versions.
+#
+# Install from requirements.lock, not from this file:
+#   python tools/env/setup_env.py
+#
+# After changing a pin, regenerate the lock (see docs/building.md) and rebuild
+# all parts. Bikeshed 9 and mcp 2 are known to break this toolchain; see
+# docs/decisions/0006-pinned-reproducible-toolchain.md.
+
+PyYAML==6.0.5        # sources.yaml and registry parsing
+python-docx==1.2.0   # DOCX text extraction (tools/ingest/extract_text.py)
+pypdf==7.4.2        # PDF text extraction (tools/ingest/extract_text.py)
+bikeshed==8.0.3      # spec build (specs/<part>/<part>.bs -> HTML)

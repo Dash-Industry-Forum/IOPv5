@@ -1,0 +1,121 @@
+key,p12_ids
+CS-D04__iop-main-year-unit#ym,P12-2-MPD-43
+CS-D04__dash264-year-unit#ym,P12-2-MPD-43
+CS-D04__control-guidelines-dash-year-unit#ym,P12-2-MPD-43
+CS-D04__iop-main-year-unit#abort,P12-2-MPD-43
+CS-D04__dash264-year-unit#abort,P12-2-MPD-43
+CS-D05__month-unit-no-time-part#mpd,P12-2-MPD-43
+CS-D05__month-unit-no-time-part#period,P12-2-MPD-43
+CS-D06__hevc-no-bitstreamswitching#ascodecs,P12-2-XV-10
+CS-D06__avc3-bitstreamswitching-true#ascodecs,P12-2-XV-10
+CS-D06__avc3-bitstreamswitching-true#paramsets,P12-2-XV-10
+CS-D06__avc3-bitstreamswitching-true#editlist,P12-2-XV-10
+CS-D06__avc3-bitstreamswitching-true#firstct,P12-2-XV-10
+CS-D07__avc1-bitstreamswitching-false#bs,P12-2-XV-10
+CS-D08__segmenttemplate-at-adaptationset#indexrange,P12-2-MPD-18 P12-2-MPD-54 P12-4-MPD-35
+CS-D08__segmenttemplate-at-representation#indexrange,P12-2-MPD-18 P12-2-MPD-54 P12-4-MPD-35
+CS-D09__ondemand-profiles-space-after-comma#unknown,
+CS-D09__ondemand-profiles-space-after-comma#iop,
+CS-D09__ondemand-profiles-no-space#unknown,
+CS-D09__ondemand-profiles-no-space#iop,
+CS-D10__ll-leapsecondinformation#lsi,P12-4-MPD-28
+CS-D11__ll-playbackrate-min-max#playbackrate,P12-4-MPD-25
+CS-D11__ll-playbackrate-max-only#playbackrate,P12-4-MPD-25
+CS-D12__ll-utctiming-only-in-prt#utc,P12-4-MPD-27
+CS-D13__ll-prt-without-type#prt,P12-4-MPD-36 P12-4-MPD-37 P12-4-MPD-38 P12-4-MPD-39 P12-4-MPD-40
+CS-D14__ll-timeline-time#addr,P12-4-MPD-43 P12-4-MPD-11
+CS-D14__ll-timeline-number-and-time#addr,P12-4-MPD-43 P12-4-MPD-11
+CS-D14__control-ll-template-number#addr,P12-4-MPD-43 P12-4-MPD-11
+CS-D15__ll-inbandeventstream-adaptationset#inband,P12-4-MPD-29 P12-4-MPD-30 P12-4-MPD-15
+CS-D15__control-ll-inbandeventstream-representation#inband,P12-4-MPD-29 P12-4-MPD-30 P12-4-MPD-15
+CS-D16__ll-segment-adaptationset#class,P12-4-MPD-32 P12-4-MPD-42 P12-4-MPD-44 P12-4-MPD-47 P12-4-MPD-50 P12-4-MPD-51
+CS-D16__ll-chunked-adaptationset#class,P12-4-MPD-32 P12-4-MPD-42 P12-4-MPD-44 P12-4-MPD-47 P12-4-MPD-50 P12-4-MPD-51
+CS-D17__ll-chunked-schema-valid#attrs,P12-2-MPD-40
+CS-D17__ll-chunked-attributes-on-adaptationset-INVALID#xsd,P12-2-MPD-40
+CS-D19__ll-segment-1s-target-1500ms#50,P12-4-MPD-46
+CS-D19__ll-segment-1s-target-1500ms#30,P12-4-MPD-46
+CS-D19__ll-segment-1s-target-5000ms#50,P12-4-MPD-46
+CS-D19__ll-segment-1s-target-5000ms#30,P12-4-MPD-46
+CS-D20__ll-chunked-two-representations#7a,P12-4-MPD-50 P12-4-MPD-51
+CS-D20__ll-chunked-two-representations-mpdsd-chunked#7a,P12-4-MPD-50 P12-4-MPD-51
+CS-D21__ll-resync-representation-level#orig#marker,P12-4-MPD-52 P12-4-MPD-54 P12-4-MPD-49
+CS-D21__ll-resync-representation-level#orig#dT,P12-4-MPD-52 P12-4-MPD-54 P12-4-MPD-49
+CS-D21__ll-resync-representation-level#chunked#marker,P12-4-MPD-52 P12-4-MPD-54 P12-4-MPD-49
+CS-D21__ll-resync-representation-level#chunked#dT,P12-4-MPD-52 P12-4-MPD-54 P12-4-MPD-49
+CS-D21__ll-resync-adaptationset-level#orig#inherit,P12-4-MPD-52 P12-4-MPD-54 P12-4-MPD-49
+CS-D21__ll-resync-adaptationset-level#chunked#inherit,P12-4-MPD-52 P12-4-MPD-54 P12-4-MPD-49
+CS-D22__ll-timeline-in-representation#report,P12-2-MPD-54
+CS-D22__ll-timeline-in-representation#td,P12-2-MPD-54
+CS-D23__ll-segmenttemplate-timescale#ts,P12-4-MPD-48 P12-2-XV-01
+CS-D25__cmaf-five-fragments-per-segment#tfdt,P12-2-SEG-01 P12-2-MPD-54
+CS-D25__cmaf-five-fragments-per-segment#dataoffset,P12-2-SEG-01
+CS-D25__control-cmaf-one-fragment-per-segment#tfdt,P12-2-SEG-01 P12-2-MPD-54
+CS-D25__control-cmaf-one-fragment-per-segment#dataoffset,P12-2-SEG-01
+CS-D26__cmaf-aac-trun-v0-no-elst#elst,P12-2-SEG-01
+CS-D26__cmaf-aac-trun-v0-no-elst#dataoffset,P12-2-SEG-01
+CS-D29__ondemand-dash264-subsegmentalignment-false#align,
+CS-D30__dashif-ondemand-sap1#sap,P12-3-MPD-12
+CS-D30__dashif-ondemand-sap2#sap,P12-3-MPD-12
+P12POC__valid#sap,P12-3-MPD-12
+CS-D31__static-last-period-duration#mpd,P12-2-MPD-06
+CS-D32__period-duration-zero-two-sets#zero,P12-2-MPD-02
+CS-D32__segmentbase-tsbd-smaller-than-mpd#tsbd,P12-2-MPD-02
+CS-D33__ll-v5-profile-static#unknown,
+CS-D33__control-without-ll-v5-profile#unknown,
+CS-D34__dash264-ondemand-no-segmentbase#segbase,P12-2-MPD-18
+CS-D35__dynamic-number-ast-2026-01-01#window,
+CS-D35__dynamic-timeline-negative-r#neg-r,
+CS-D39__static-no-mpd-duration-no-period-duration#mpd,
+CS-D39__dash264-live-first-period-without-start#start,
+CS-D03__mixed-ondemand-no-period-profiles#profiles,P12-3-MPD-15
+CS-D40__static-live-valid#report,P12-2-MPD-01 P12-2-MPD-23
+P4R015__dynamic-ok#ast,P12-4-MPD-08
+P4R015__dynamic-ok#publishtime,P12-4-XV-03
+P4R015__dynamic-ast-missing#ast,P12-4-MPD-08
+P4R015__dynamic-ast-missing#publishtime,P12-4-XV-03
+P4R015__dynamic-publishtime-missing#ast,P12-4-MPD-08
+P4R015__dynamic-publishtime-missing#publishtime,P12-4-XV-03
+P4R015__static-ok#ast,P12-4-MPD-08
+P4R015__static-ok#publishtime,P12-4-XV-03
+PRFT__gpac-g1-ntp-yes__live#prt,P12-4-MPD-36
+PRFT__gpac-g2-ntp-keep-prft-both__live#prt,P12-4-MPD-36
+PRFT__gpac-g3-av-cmaf__live#prt,P12-4-MPD-36
+PRFT__synthetic-n6-wallclocktime-misspelt__manifest.live#prt,P12-4-MPD-36
+PRFT__public-livesim2-ll-segtimeline__manifest#prt,P12-4-MPD-36
+PRFT__public-livesim2-ll-testpic-2s__manifest#prt,P12-4-MPD-36
+PRFT__ffmpeg-f1-1rep-number__manifest.live#prt,P12-4-MPD-36
+PRFT__ffmpeg-f2-2rep-av-timeline__manifest.live#prt,P12-4-MPD-36
+PRFT__ffmpeg-f8-part4-example1__manifest.live#prt,P12-4-MPD-36
+PRFT__gpac-g4-rewrite-presentationtime__in#prt,P12-4-MPD-36
+PRFT__gpac-g4-rewrite-presentationtime__out#prt,P12-4-MPD-36
+PRFT__synthetic-n1-presentationtime-wrong-timescale__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-n2-prft-media-time-shift__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-n3-ntp-plus-1s__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-n4-prft-utctiming-mismatch__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-n5-inband-but-no-prft__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-n7-pto-without-media-shift__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-n8-type-vs-flags__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-p1-equivalent-anchor__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-p2-equivalent-timescale__manifest.live#prt,P12-4-MPD-36
+PRFT__synthetic-n1-presentationtime-wrong-timescale__manifest.live#mpd-vs-prft,P12-4-MPD-38 P12-4-MPD-39 P12-4-MPD-40
+PRFT__synthetic-n2-prft-media-time-shift__manifest.live#mpd-vs-prft,P12-4-MPD-38 P12-4-MPD-39 P12-4-MPD-40
+PRFT__synthetic-n3-ntp-plus-1s__manifest.live#mpd-vs-prft,P12-4-MPD-38 P12-4-MPD-39 P12-4-MPD-40
+PRFT__synthetic-n4-prft-utctiming-mismatch__manifest.live#mpd-vs-prft,P12-4-MPD-38 P12-4-MPD-39 P12-4-MPD-40
+PRFT__synthetic-n7-pto-without-media-shift__manifest.live#mpd-vs-prft,P12-4-MPD-38 P12-4-MPD-39 P12-4-MPD-40
+PRFT__synthetic-n8-type-vs-flags__manifest.live#mpd-vs-prft,P12-4-MPD-38 P12-4-MPD-39 P12-4-MPD-40
+P12EX__part02__valid-core-cmaf#xsd,
+P12EX__part02__invalid-core-cmaf#xsd,
+P12EX__part03__valid-on-demand#xsd,
+P12EX__part03__invalid-on-demand#xsd,
+P12EX__part04__valid-live#xsd,
+P12EX__part04__invalid-live#xsd,
+P12EX__part04__valid-live#publishtime,P12-4-XV-03
+P12POC__valid#sidx,
+P12POC__two-sidx#sidx,
+P12POC__index-range-short#sidx,
+P12POC__hierarchical-reference#sidx,
+P12POC__references-short#sidx,
+P12POC__reference-id-differs#sidx,
+P12POC__mdhd-timescale-differs#sidx,
+P12POC__sap-missing#sidx,
+P12POC__segmentbase-timescale-missing#sidx,

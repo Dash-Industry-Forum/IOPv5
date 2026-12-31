@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 11: live service; the trick-mode Segments (8 s) aggregate four Segments (2 s) of the Main Adaptation Set. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011" availabilityStartTime="2026-07-22T10:00:00Z" publishTime="2026-07-22T10:00:00Z" minimumUpdatePeriod="PT2S" timeShiftBufferDepth="PT5M" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1" media="video/$RepresentationID$/$Number$.m4s" initialization="video/$RepresentationID$/init.mp4"/>
+      <Representation id="v1" bandwidth="1500000" codecs="avc1.4d401f" width="1280" height="720" frameRate="25"/>
+    </AdaptationSet>
+    <AdaptationSet id="3" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1">
+      <EssentialProperty schemeIdUri="http://dashif.org/guidelines/trickmode" value="1"/>
+      <SegmentTemplate timescale="90000" duration="720000" startNumber="1" media="trick/$RepresentationID$/$Number$.m4s" initialization="trick/$RepresentationID$/init.mp4"/>
+      <Representation id="v-trick" bandwidth="400000" codecs="avc1.4d401f" width="1280" height="720" frameRate="1" maxPlayoutRate="25" codingDependency="false"/>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="https://time.akamai.com/?iso"/>
+</MPD>

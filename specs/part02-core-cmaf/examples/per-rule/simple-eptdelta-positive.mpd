@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Part 2 per-rule negative example 'simple-eptdelta-positive' (#simple-addressing): @eptDelta=90000 leaves the first second of the Period without a Media Segment. Expected finding P2_EPTDELTA_OUT_OF_RANGE. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:mpeg:dash:profile:cmaf:2019"
+     mediaPresentationDuration="PT30S" minBufferTime="PT2S">
+  <Period id="p0" start="PT0S" duration="PT30S">
+    <AdaptationSet id="1" contentType="video" mimeType="video/mp4" segmentAlignment="true">
+      <SegmentTemplate timescale="90000" media="video/$Number$.m4s" initialization="video/init.mp4" duration="180000" presentationTimeOffset="900000" eptDelta="90000"/>
+      <Representation id="v1" bandwidth="1200000" codecs="avc1.4d401f" width="1280" height="720"/>
+    </AdaptationSet>
+  </Period>
+</MPD>

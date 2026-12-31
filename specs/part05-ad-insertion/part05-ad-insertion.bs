@@ -1,0 +1,133 @@
+<pre class=metadata>
+Revision: 5.0.0
+Title: DASH-IF IOP v5 Part 5: Ad Insertion and Content Replacement
+Status: LD
+Repository: Dash-Industry-Forum/IOPv5
+Shortname: iop-v5-part5
+URL: https://dashif.org/Guidelines/iop-v5/part05-ad-insertion.html
+Group: dashif
+Editor: DASH-IF Technical Working Group
+Abstract: Ad insertion and content replacement guidelines, including SSAI and SGAI workflows. Working draft authored in the IOPv5 workspace.
+
+!Issue Tracking: <a href="https://github.com/Dash-Industry-Forum/IOPv5/issues?q=is%3Aopen+project%3ADash-Industry-Forum%2F31" target="_blank">Currently open Part 5 issues</a><br><a href="https://github.com/Dash-Industry-Forum/IOPv5/issues/new?title=%5BPart+5%5D%3A+" target="_blank">File a new Part 5 issue</a> (then assign to <a href="https://github.com/orgs/Dash-Industry-Forum/projects/31" target="_blank">Part 5 project</a>)
+!Document Status: <strong>Working Draft 0.1</strong>, Bikeshed edition of the published version 5.0.0.<br><small>Versioning and workflow: see Annex Z (Document Status) of the next technical edition of Part 1, a development candidate; Annex Z is not part of the published Part 1 version 5.0.0.</small>
+!Contributors: Contributors are maintained via GitHub pull requests to the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>.
+!Contributing: Issues and pull requests in the <a href="https://github.com/Dash-Industry-Forum/IOPv5">IOPv5 repository</a>; see Annex Z.5 (Contributing and Reviewing) of the next technical edition of Part 1, a development candidate (not part of the published Part 1 version 5.0.0).
+!Key Words: Ad Insertion, Content Replacement, SSAI, SGAI
+</pre>
+
+<pre class=biblio>
+{
+  "MPEGDASH": {
+    "title": "ISO/IEC 23009-1: Information technology - Dynamic adaptive streaming over HTTP (DASH) - Part 1: Media presentation description and segment formats",
+    "publisher": "ISO/IEC"
+  },
+  "DASHIF-IOP5-PART1": {
+    "title": "DASH-IF IOP-1: DASH-IF Interoperability Points; Part 1: Overview, Architectures and Interfaces",
+    "publisher": "DASH-IF"
+  },
+  "SCTE35": {
+    "title": "ANSI/SCTE 35 2015: Digital Program Insertion Cueing Message for Cable",
+    "publisher": "ANSI/SCTE",
+    "date": "2015"
+  },
+  "SCTE104": {
+    "title": "ANSI/SCTE 104 2019A: Automation System to Compression System Communications Applications Programming Interface (API)",
+    "publisher": "ANSI/SCTE",
+    "date": "2019"
+  },
+  "MPEGCMAF": {
+    "title": "ISO/IEC 23000-19: Information technology — Multimedia application format (MPEG-A) — Part 19: Common media application format (CMAF) for segmented media",
+    "publisher": "ISO/IEC"
+  },
+  "DASHIF-INGEST": {
+    "href": "https://dashif-documents.azurewebsites.net/Ingest/master/DASH-IF-Ingest.html",
+    "title": "DASH-IF Live Media Ingest Protocol",
+    "publisher": "DASH-IF"
+  },
+  "CTA5003": {
+    "title": "CTA-5003: Web Application Video Ecosystem – Device Playback Capabilities",
+    "publisher": "CTA"
+  },
+  "SMPTE-RP2079": {
+    "title": "SMPTE RP 2079-2013: Digital Object Identifier (DOI) Name and Entertainment ID Registry (EIDR) Identifier Representations",
+    "publisher": "SMPTE",
+    "date": "2013"
+  },
+  "EIDR-FORMAT": {
+    "href": "http://eidr.org/documents/EIDR_ID_Format_v1.2.pdf",
+    "title": "EIDR ID Format – IEDR: ID Format, v1.2",
+    "publisher": "EIDR",
+    "date": "March 2014"
+  },
+  "SCTE214-1": {
+    "title": "ANSI/SCTE 214-1: MPEG DASH for IP-Based Cable Services, Part 1: MPD Constraints and Extensions",
+    "publisher": "ANSI/SCTE"
+  },
+  "SCTE214-3": {
+    "title": "ANSI/SCTE 214-3: MPEG DASH for IP-Based Cable Services, Part 3: DASH/FF Profile",
+    "publisher": "ANSI/SCTE"
+  },
+  "SCTE130-3": {
+    "title": "ANST/SCTE 130-3 2013: Digital Program Insertion-Advertising Systems Interface Part 3",
+    "publisher": "ANSI/SCTE",
+    "date": "2013"
+  },
+  "SMPTE-RP2092-1": {
+    "title": "SMPTE RP 2092-1-2015: Advertising Digital Identifier (AD-ID®) Representations",
+    "publisher": "SMPTE",
+    "date": "2015"
+  },
+  "CABLELABS-VOD": {
+    "href": "https://specification-search.cablelabs.com/cablelabs-video-on-demand-content-specification-version-1-1",
+    "title": "CableLabs Video-On-Demand Content Specification, Version 1.1",
+    "publisher": "CableLabs"
+  },
+  "MPEG2-SYSTEMS": {
+    "title": "ISO/IEC 1318-1: MPEG-2 Part 1, Systems",
+    "publisher": "ISO/IEC"
+  },
+  "RIST": {
+    "href": "https://www.videoservicesforum.org/download/technical_recommendations/VSF_TR-06-1_2018_10_17.pdf",
+    "title": "Reliable Internet Stream Transport (RIST), TR-06-1",
+    "publisher": "Video Services Forum",
+    "date": "October 17, 2018"
+  },
+  "MSE": {
+    "href": "https://www.w3.org/TR/media-source/",
+    "title": "W3C: Media Source Extensions",
+    "publisher": "W3C"
+  },
+  "EME": {
+    "href": "https://www.w3.org/TR/encrypted-media/",
+    "title": "W3C: Encrypted Media Extensions",
+    "publisher": "W3C"
+  },
+  "VAST": {
+    "href": "https://www.iab.com/guidelines/digital-video-ad-serving-template-vast/",
+    "title": "Video Ad Serving Template (VAST)",
+    "publisher": "IAB"
+  },
+  "OPENMEASUREMENT": {
+    "href": "https://iabtechlab.com/standards/open-measurement-sdk/",
+    "title": "Open Measurement SDK",
+    "publisher": "IAB Lab Tech"
+  },
+  "ITU-R-BS1770-4": {
+    "title": "ITU-R BS.1770-4: Algorithms to measure audio programme loudness and true-peak audio level",
+    "publisher": "ITU-R"
+  }
+}
+</pre>
+
+<pre class=include>
+path: _shared-ipr.inc.md
+</pre>
+
+<pre class=include>
+path: _shared-diagram-style.inc.md
+</pre>
+
+<pre class=include>
+path: 05-ad-insertion.inc.md
+</pre>
