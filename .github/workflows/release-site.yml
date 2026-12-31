@@ -161,6 +161,10 @@ jobs:
           python publication/tools/restore_site.py "previous-archive/$name.tar.gz" "$name" previous
           { echo "### Site as deployed now"; echo "$name, $(find previous -type f | wc -l) files, every checksum matches its list and the deployed site"; } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Install the pinned Chromium for PDFs (Playwright 1.64.1, Chromium build 1248; make_pdf.py uses only this browser)
+        if: inputs.restore == ''
+        run: npx --yes playwright@1.64.1 install --with-deps chromium
+
       - name: Build the complete site
         if: inputs.restore == ''
         run: |
